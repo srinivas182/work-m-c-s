@@ -7,13 +7,28 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   plugins: [
     laravel({
-      input: ['resources/css/app.css', 'resources/js/app.tsx', 'resources/css/public-site.css', 'resources/js/site-islands.ts', 'resources/js/site-chat.ts'],
+      input: [
+        'resources/css/app.css',
+        'resources/js/app.tsx',
+        'resources/css/public-site.css',
+        'resources/js/site-islands.ts',
+        'resources/js/site-chat.ts',
+      ],
       ssr: 'resources/js/ssr.tsx',
       refresh: ['modules/*/routes/**', 'modules/*/resources/**', 'resources/views/**'],
     }),
     react(),
     tailwindcss(),
   ],
+  // Shared chunks are named by their hash alone: the app's list of every chunk it may preload stays small as pages are
+  // added (Sprint 40, data budget). Pages keep their names, for reading the build.
+  build: {
+    rollupOptions: {
+      output: {
+        chunkFileNames: (c) => (c.isDynamicEntry ? 'assets/[name]-[hash].js' : 'assets/[hash].js'),
+      },
+    },
+  },
   // The SSR bundle carries its dependencies, so production needs only the Node binary.
   ssr: { noExternal: true },
   resolve: {
