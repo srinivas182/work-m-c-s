@@ -39,6 +39,8 @@ final readonly class WhatsAppGraph
         WhatsAppBusiness::REVIEW_REQUEST => ['body' => 'Hi {{1}}, thank you for choosing {{2}}. How was your {{3}}? It takes a few seconds: {{4}} Reply STOP to get no more of these.',
             'example' => ['Thandi', 'Glow Salon', 'Knotless braids', 'https://glow-salon.wurk.co.za/review/01J'], ],
         WhatsAppBusiness::LOYALTY_PROGRESS => ['body' => 'Thank you, {{1}}! Your {{2}} loyalty card: {{3}}', 'example' => ['Thandi', 'Glow Salon', '6 of 8 — 2 more to your free cut.']],
+        WhatsAppBusiness::MISSED_CALL => ['body' => 'Sorry we missed your call — this is {{1}}. You can book online here: {{2}} or just reply to this message and we’ll help you.',
+            'example' => ['Glow Salon', 'https://glow-salon.wurk.co.za/book']],
     ];
 
     public function __construct(private ProviderCredentials $providers) {}

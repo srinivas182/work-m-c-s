@@ -66,6 +66,7 @@ final class DirectoryController
             'area' => implode(', ', array_filter([$l->suburb, $l->city])), 'photo' => $l->photo, 'website' => $l->website,
             'book' => $l->bookable ? $l->website.'book' : null, 'whatsapp' => $wa === null || $wa === '' ? null : 'https://wa.me/'.$wa, 'phone' => $l->phone,
             'rating' => $l->rating === null ? null : (float) $l->rating, 'reviews' => $l->reviews,
-            'from' => collect($l->services ?? [])->where('price', '>', 0)->min('price')];
+            'from' => collect($l->services ?? [])->where('price', '>', 0)->min('price'),
+            'next' => $l->next_slot !== null && $l->next_slot->isFuture() ? $l->next_slot->toIso8601String() : null]; // 35
     }
 }

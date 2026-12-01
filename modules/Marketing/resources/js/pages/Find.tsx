@@ -13,6 +13,7 @@ interface Card {
   rating: number | null;
   reviews: number;
   from: number | null;
+  next: string | null;
 }
 
 interface Props extends SiteProps {
@@ -122,6 +123,19 @@ export default function Find(props: Props) {
                     ` · ★ ${c.rating.toFixed(1)} (${c.reviews})`}
                   {c.from !== null && ` · from ${rand(Math.round(c.from))}`}
                 </p>
+                {c.next && (
+                  <p className="text-sm font-semibold text-[#1F7A4D]">
+                    Next free:{' '}
+                    {new Date(c.next).toLocaleString('en-ZA', {
+                      weekday: 'short',
+                      day: 'numeric',
+                      month: 'short',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      timeZone: 'Africa/Johannesburg',
+                    })}
+                  </p>
+                )}
                 {c.summary && <p className="line-clamp-2">{c.summary}</p>}
                 <p className="mt-2 flex flex-wrap gap-2">
                   {c.book && (

@@ -1,0 +1,17 @@
+{
+    "name": "Calls",
+    "key": "calls",
+    "version": "0.1.0",
+    "description": "Missed calls (Sprint 35): calls the owner can't take ring through to the business's WURK number; the caller gets a WhatsApp (or SMS) with a link to book or chat, can leave a voice message, and the owner gets it as text with a one-line summary, in their customer list.",
+    "core": false,
+    "entitlement": "chatbot",
+    "depends_on": [
+        "platform",
+        "tenancy",
+        "audit",
+        "ai",
+        "messaging",
+        "crm",
+        "plans"
+    ]
+}

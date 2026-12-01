@@ -49,6 +49,7 @@ use Wurk\Bookings\Receptionist\TableTimesTool;
 use Wurk\Bookings\Reports\BookingsSection;
 use Wurk\Bookings\Setup\BookingsSetupStep;
 use Wurk\Bookings\Support\Booker;
+use Wurk\Bookings\Support\BookingsNextOpening;
 use Wurk\Bookings\Support\Deposits;
 use Wurk\Bookings\Support\HealthPractice;
 use Wurk\Bookings\Support\MessageWording;
@@ -67,6 +68,7 @@ use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\MoneyOwed;
+use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
@@ -101,6 +103,7 @@ final class BookingsServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
+        $this->app->bind(NextOpening::class, BookingsNextOpening::class); // 35: the directory's "next free"
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void {
             foreach (MessageWording::definitions() as $key => $def) {
                 $t->define($key, $def); // Settings → Messages

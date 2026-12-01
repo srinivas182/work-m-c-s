@@ -80,6 +80,10 @@ final class Drivers
             'social.meta' => ['meta' => ['name' => 'Meta (Facebook and Instagram posting)', 'fields' => ['app_id' => ['label' => 'App ID', 'secret' => false], 'app_secret' => ['label' => 'App secret', 'secret' => true]], 'settings' => [
                 'config_id' => 'Facebook Login for Business configuration ID (optional)', 'api_version' => 'Graph API version (default v23.0)',
             ]]],
+            // Missed calls (Sprint 35): WURK's numbers ring here; set the voice callback to /webhooks/voice/{webhook token}.
+            'voice' => ['africastalking' => ['name' => 'Africa’s Talking (voice)', 'fields' => ['username' => ['label' => 'Username', 'secret' => false], 'api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => [
+                'webhook_token' => 'Webhook token (16+ letters and digits, also in the voice callback URL)',
+            ]]],
             'meetings.zoom' => ['zoom' => ['name' => 'Zoom', 'fields' => ['client_id' => ['label' => 'OAuth client ID', 'secret' => false], 'client_secret' => ['label' => 'OAuth client secret', 'secret' => true]], 'settings' => []]],
             'ai.anthropic' => ['anthropic' => ['name' => 'Anthropic (Claude)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],
             'ai.google' => ['google' => ['name' => 'Google (Gemini)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],

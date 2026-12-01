@@ -21,6 +21,7 @@ use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\LoyaltyCards;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
+use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\PlatformMetrics;
@@ -52,6 +53,7 @@ use Wurk\Platform\Support\MoneyOwedRegistry;
 use Wurk\Platform\Support\NeedsYouRegistry;
 use Wurk\Platform\Support\NoBusinessFacts;
 use Wurk\Platform\Support\NoLoyaltyCards;
+use Wurk\Platform\Support\NoNextOpening;
 use Wurk\Platform\Support\NoPushNotifications;
 use Wurk\Platform\Support\NoSearchPings;
 use Wurk\Platform\Support\NoSitePhotos;
@@ -98,6 +100,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(RecentlyDeleted::class, DeletedRegistry::class);
         $this->app->bind(SupportSessions::class, NoSupportSessions::class); // the Support module answers for real
         $this->app->bind(PlatformCredit::class, ConfiguredPlatformCredit::class); // 28.3: the Marketing module's admin setting takes over
+        $this->app->bind(NextOpening::class, NoNextOpening::class); // 35: Bookings tells the directory
         $this->app->bind(SitePhotos::class, NoSitePhotos::class); // 33: the Website module's media
         $this->app->bind(BusinessFacts::class, NoBusinessFacts::class); // 31: the Website module tells what's published
         $this->app->bind(SearchPings::class, NoSearchPings::class); // 28.4: the Marketing module sends IndexNow pings
