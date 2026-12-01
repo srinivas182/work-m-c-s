@@ -7,19 +7,23 @@ namespace Wurk\Website\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Platform\Support\Framing;
 use Wurk\Website\Support\Branding;
 use Wurk\Website\Support\Templates;
 
 /**
  * Public preview of a published template (signup's "Preview" link). Drafts are never shown. `?primary=#rrggbb` and
  * `?secondary=#rrggbb` show it in other colours (Sprint 18.5b: every template is checked for contrast in many colours);
- * `?style=luxury|minimal|bold` in another of its three styles (20.1).
+ * `?style=luxury|minimal|bold` in another of its three styles (20.1). For signup's live preview (27.3): `?name=` shows
+ * the business's name, `?embed=1` leaves out the sample banner and page menu, and WURK's own pages may frame it.
  */
 final class TemplatePreviewController
 {
     public function __invoke(Request $request, string $template, Templates $templates): Response
     {
         $published = $templates->published($template) ?? abort(404);
+        Framing::allowSameOrigin($request);
+        $name = trim(mb_substr(preg_replace('/\s+/u', ' ', (string) $request->query('name', '')) ?? '', 0, 80));
         $definition = $published['definition'];
         $pageKey = (string) $request->query('page', '');
         /** @var list<array{key: string, title: string, is_home: bool, content: array<string, mixed>}> $list */
@@ -38,6 +42,8 @@ final class TemplatePreviewController
             'branding' => [...(array) $definition['branding'], ...$this->style($request), ...$this->colours($request), 'logo' => null, 'favicon' => null],
             'menus' => ['header' => $menu($definition['menus']['header'] ?? []), 'footer' => $menu($definition['menus']['footer'] ?? [])],
             'previewBase' => $base,
+            'businessName' => $name !== '' ? $name : null,
+            'embed' => $request->boolean('embed'),
         ]);
     }
 

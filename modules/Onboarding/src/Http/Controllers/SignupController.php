@@ -25,14 +25,21 @@ use Wurk\Tenancy\Events\TenantClaimed;
 use Wurk\Website\Contracts\SiteTemplates;
 
 /**
- * Self-service signup (PRD §5.2, Sprint 3 scope): details → verify → package →
- * web address → finish. Category, template and AI site steps join later.
+ * Self-service signup (PRD §5.2; Sprint 27: four steps). You (details, then the code) → Your business (name, industry,
+ * web address) → Your look (design and style, when designs are on offer) → Go live (package, then the business is
+ * created). The package comes last, once the owner has seen their site take shape beside the form.
  */
 final class SignupController
 {
     private const SESSION = 'signup.id';
 
     private const CLAIM = 'signup.claim'; // the demo being claimed (14.8b)
+
+    /** What the visitor arrived with (?industry=&template=&package=&period=), kept while they sign up (27.2). */
+    private const INTENT = 'signup.intent';
+
+    /** The industry a visitor last looked at on the marketing site (Sprint 28 sets it), used when the link has none. */
+    public const INDUSTRY_COOKIE = 'wurk_industry';
 
     public function __construct(
         private readonly Verification $verification,
@@ -61,27 +68,36 @@ final class SignupController
             $request->session()->forget(self::SESSION);
             $signup = null;
         }
+        $this->rememberIntent($request);
+        $intent = $this->intent($request);
 
         $packages = $this->catalog->onSale();
         $data = $signup->data ?? [];
         $demo = $this->claimedDemo($request, $data);
+        $catalogue = $this->offersTemplates() && $demo === null ? $this->catalogue() : [];
+        $category = (string) ($data['category'] ?? $this->categoryIn($catalogue, $intent['industry'] ?? null) ?? '');
+        $template = (string) ($data['template'] ?? '');
+        $wanted = $intent['template'] ?? '';
+        if ($template === '' && $this->offeredIn($catalogue, $category, $wanted)) {
+            $template = $wanted;
+        }
 
         return Inertia::render('Onboarding::Signup', [
-            'step' => $signup->step ?? 'details',
-            'steps' => $this->offersTemplates() && $demo === null ? Signup::STEPS_WITH_TEMPLATES : Signup::STEPS,
+            'step' => $signup?->currentStep() ?? 'details',
+            'steps' => $catalogue !== [] ? Signup::STEPS_WITH_TEMPLATES : Signup::STEPS,
             'claim' => $demo === null ? null : ['business' => $demo->displayName(), 'site' => $request->getScheme().'://'.$demo->handle().'.'.config('wurk.domains.root')],
-            'catalogue' => $this->offersTemplates() ? $this->templates()?->catalogue() : [],
+            'catalogue' => $catalogue,
             'data' => [
                 'business_name' => $data['business_name'] ?? $demo?->displayName() ?? '',
                 'first_name' => $data['first_name'] ?? '',
                 'last_name' => $data['last_name'] ?? '',
                 'contact' => $data['contact'] ?? '',
                 'country' => $data['country'] ?? 'ZA',
-                'package_id' => $data['package_id'] ?? $this->packageFromQuery($request, $packages),
-                'period' => $data['period'] ?? ($request->query('period') === 'yearly' ? 'yearly' : 'monthly'),
+                'package_id' => $data['package_id'] ?? $this->packageId($intent['package'] ?? null, $packages),
+                'period' => $data['period'] ?? (($intent['period'] ?? null) === 'yearly' ? 'yearly' : 'monthly'),
                 'handle' => $data['handle'] ?? ($demo === null ? '' : (string) preg_replace('/-demo-[a-z0-9]{4}$/', '', $demo->handle())),
-                'category' => $data['category'] ?? '',
-                'template' => $data['template'] ?? '',
+                'category' => $category,
+                'template' => $template,
                 'style' => $data['style'] ?? 'minimal',
             ],
             'maskedContact' => $data['masked'] ?? null,
@@ -95,12 +111,15 @@ final class SignupController
     public function details(Request $request, Countries $countries): RedirectResponse
     {
         $data = $request->validate([
-            'business_name' => ['required', 'string', 'min:2', 'max:120'],
+            'business_name' => ['nullable', 'string', 'min:2', 'max:120'], // asked on Your business since Sprint 27
             'first_name' => ['required', 'string', 'max:80'],
             'last_name' => ['required', 'string', 'max:80'],
             'contact' => ['required', 'string', 'max:255'],
             'country' => ['required', 'string', 'size:2'],
         ]);
+        if (($data['business_name'] ?? null) === null) {
+            unset($data['business_name']);
+        }
 
         if (! in_array($data['country'], array_column($countries->enabled(), 'code'), true)) {
             throw ValidationException::withMessages(['country' => 'WURK isn’t available in that country yet.']);
@@ -148,49 +167,53 @@ final class SignupController
             throw ValidationException::withMessages(['code' => 'That code isn’t right or has expired. Check it, or ask for a new one.']);
         }
 
-        // Resume: a package or address chosen earlier is kept.
-        $next = isset($signup->data['package_id']) ? $this->nextAfterPackage($signup->data) : 'package';
-        $signup->update(['verified_at' => now(), 'step' => $next]);
+        // Resume: what was chosen earlier is kept, and they carry on where they stopped.
+        $signup->update(['verified_at' => now(), 'step' => $this->resumeAt($signup->data)]);
 
         return back();
     }
 
-    public function package(Request $request): RedirectResponse
+    /** Your business: its name, what kind of business it is (chooses the designs) and its web address. */
+    public function business(Request $request): RedirectResponse
     {
-        $signup = $this->require($request, 'package', 'category', 'template', 'address', 'finish');
-        $data = $request->validate([
-            'package_id' => ['required', 'string', 'in:'.implode(',', array_column($this->catalog->onSale(), 'id'))],
-            'period' => ['required', 'in:monthly,yearly'],
+        $signup = $this->require($request, 'business');
+        $needsIndustry = $this->needsDesign($signup->data);
+        $d = $request->validate([
+            'business_name' => ['required', 'string', 'min:2', 'max:120'],
+            'category' => $needsIndustry ? ['required', 'string', 'max:60'] : ['nullable', 'string', 'max:60'],
+            'handle' => ['required', 'string', 'max:40'],
         ]);
-        $merged = [...$signup->data, ...$data];
-        $signup->update(['step' => $this->nextAfterPackage($merged), 'data' => $merged]);
-
-        return back();
-    }
-
-    public function category(Request $request): RedirectResponse
-    {
-        $signup = $this->require($request, 'category', 'template', 'address', 'finish');
-        $key = (string) $request->validate(['category' => ['required', 'string']])['category'];
-        if (! in_array($key, array_column($this->templates()?->catalogue() ?? [], 'key'), true)) {
-            throw ValidationException::withMessages(['category' => 'Choose one of the categories shown.']);
+        $category = $needsIndustry ? (string) $d['category'] : null;
+        if ($category !== null && $this->categoryIn($this->catalogue(), $category) === null) {
+            throw ValidationException::withMessages(['category' => 'Choose one of the kinds of business shown.']);
         }
-        $changed = ($signup->data['category'] ?? null) !== $key;
-        $data = [...$signup->data, 'category' => $key, ...($changed ? ['template' => null] : [])];
-        $signup->update(['step' => 'template', 'data' => $data]);
+
+        $handle = strtolower(trim((string) $d['handle']));
+        $demo = isset($signup->data['claim_tenant_id']) ? app(TenantDirectory::class)->find((string) $signup->data['claim_tenant_id']) : null;
+        if ($handle !== $demo?->handle() && ($problem = $this->tenants->handleProblem($handle)) !== null) { // a claimed demo may keep its own address
+            throw ValidationException::withMessages(['handle' => $problem]);
+        }
+
+        $data = [...$signup->data, 'business_name' => trim((string) $d['business_name']), 'handle' => $handle];
+        if ($category !== null) {
+            $keep = $this->offeredIn($this->catalogue(), $category, (string) ($data['template'] ?? '')); // a design of another industry goes
+            $data = [...$data, 'category' => $category, ...($keep ? [] : ['template' => null])];
+        }
+        $signup->update(['step' => $this->needsDesign($data) ? 'template' : 'plan', 'data' => $data]);
 
         return back();
     }
 
+    /** Your look: one of the industry's designs, in one of its three styles (20.1). */
     public function template(Request $request): RedirectResponse
     {
-        $signup = $this->require($request, 'template', 'address', 'finish');
+        $signup = $this->require($request, 'template');
         $d = $request->validate(['template' => ['required', 'string'], 'style' => ['nullable', 'in:luxury,minimal,bold']]);
         $key = (string) $d['template'];
         if (! ($this->templates()?->offers((string) ($signup->data['category'] ?? ''), $key) ?? false)) {
             throw ValidationException::withMessages(['template' => 'Choose one of the designs shown.']);
         }
-        $signup->update(['step' => isset($signup->data['handle']) ? 'finish' : 'address', 'data' => [...$signup->data, 'template' => $key, 'style' => $d['style'] ?? 'minimal']]);
+        $signup->update(['step' => 'plan', 'data' => [...$signup->data, 'template' => $key, 'style' => $d['style'] ?? 'minimal']]);
 
         return back();
     }
@@ -202,24 +225,10 @@ final class SignupController
         return new JsonResponse(['available' => $problem === null, 'problem' => $problem]);
     }
 
-    public function address(Request $request): RedirectResponse
-    {
-        $signup = $this->require($request, 'address', 'finish');
-        $handle = strtolower(trim((string) $request->validate(['handle' => ['required', 'string', 'max:40']])['handle']));
-
-        $demo = isset($signup->data['claim_tenant_id']) ? app(TenantDirectory::class)->find((string) $signup->data['claim_tenant_id']) : null;
-        if ($handle !== $demo?->handle() && ($problem = $this->tenants->handleProblem($handle)) !== null) { // a claimed demo may keep its own address
-            throw ValidationException::withMessages(['handle' => $problem]);
-        }
-        $signup->update(['step' => 'finish', 'data' => [...$signup->data, 'handle' => $handle]]);
-
-        return back();
-    }
-
     public function back(Request $request, string $step): RedirectResponse
     {
-        $signup = $this->require($request, 'package', 'category', 'template', 'address', 'finish');
-        $allowed = $this->offersTemplates() ? ['package', 'category', 'template', 'address'] : ['package', 'address'];
+        $signup = $this->require($request, 'business', 'template', 'plan');
+        $allowed = $this->needsDesign($signup->data) ? ['business', 'template'] : ['business'];
         if (in_array($step, $allowed, true)) {
             $signup->update(['step' => $step]);
         }
@@ -227,9 +236,15 @@ final class SignupController
         return back();
     }
 
+    /** Go live: the package and how often to pay, then the business is created. */
     public function complete(Request $request, Accounts $accounts): RedirectResponse
     {
-        $signup = $this->require($request, 'finish');
+        $signup = $this->require($request, 'plan');
+        $choice = $request->validate([
+            'package_id' => ['required', 'string', 'in:'.implode(',', array_column($this->catalog->onSale(), 'id'))],
+            'period' => ['required', 'in:monthly,yearly'],
+        ]);
+        $signup->update(['data' => [...$signup->data, ...$choice]]);
         $d = $signup->data;
 
         // One free trial per verified email or number; otherwise the business starts unpaid
@@ -266,7 +281,7 @@ final class SignupController
             return ['handle' => $tenant->handle(), 'identity' => $identityId, 'tenant' => $tenant];
         });
 
-        $request->session()->forget([self::SESSION, self::CLAIM]);
+        $request->session()->forget([self::SESSION, self::CLAIM, self::INTENT]);
 
         // The chosen template becomes the website. Outside the signup transaction, and never
         // fatal: if it fails the business still exists and gets the starter layout instead.
@@ -291,17 +306,29 @@ final class SignupController
     }
 
     /**
-     * After the package: category and template (when templates are on offer), then the address.
+     * Where a sign-up carries on after the code: Your business until its name and address (and industry, when designs
+     * are on offer) are in, then Your look until a design is chosen, then Go live.
      *
      * @param  array<string, mixed>  $data
      */
-    private function nextAfterPackage(array $data): string
+    private function resumeAt(array $data): string
     {
-        if ($this->offersTemplates() && empty($data['template']) && empty($data['claim_tenant_id'])) { // a claimed demo already has its site
-            return empty($data['category']) ? 'category' : 'template';
+        $needsDesign = $this->needsDesign($data);
+        if (empty($data['business_name']) || empty($data['handle']) || ($needsDesign && empty($data['category']))) {
+            return 'business';
         }
 
-        return isset($data['handle']) ? 'finish' : 'address';
+        return $needsDesign && empty($data['template']) ? 'template' : 'plan';
+    }
+
+    /**
+     * Designs are chosen when any are on offer, except for a claimed demo (it already has its site).
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function needsDesign(array $data): bool
+    {
+        return $this->offersTemplates() && empty($data['claim_tenant_id']);
     }
 
     private function templates(): ?SiteTemplates
@@ -309,16 +336,68 @@ final class SignupController
         return app()->bound(SiteTemplates::class) ? app(SiteTemplates::class) : null;
     }
 
+    /** @return list<array{key: string, name: string, description: string|null, icon: string, templates: list<array{key: string, name: string, description: string|null, colour: string|null, image: string|null}>}> */
+    private function catalogue(): array
+    {
+        return $this->templates()?->catalogue() ?? [];
+    }
+
     private function offersTemplates(): bool
     {
-        return ($this->templates()?->catalogue() ?? []) !== [];
+        return $this->catalogue() !== [];
+    }
+
+    /** @param  list<array{key: string, templates: list<array{key: string}>}>  $catalogue */
+    private function categoryIn(array $catalogue, mixed $key): ?string
+    {
+        return is_string($key) && in_array($key, array_column($catalogue, 'key'), true) ? $key : null;
+    }
+
+    /** @param  list<array{key: string, templates: list<array{key: string}>}>  $catalogue */
+    private function offeredIn(array $catalogue, string $category, string $template): bool
+    {
+        foreach ($catalogue as $c) {
+            if ($c['key'] === $category) {
+                return in_array($template, array_column($c['templates'], 'key'), true);
+            }
+        }
+
+        return false;
+    }
+
+    /** Keeps what the visitor arrived with for the rest of their sign-up; anything that isn't a plain short value is ignored. */
+    private function rememberIntent(Request $request): void
+    {
+        $intent = [];
+        foreach (['industry', 'template', 'package', 'period'] as $key) {
+            $value = $request->query($key);
+            if (is_string($value) && preg_match('/^[a-z0-9-]{1,60}$/', $value) === 1) {
+                $intent[$key] = $value;
+            }
+        }
+        if ($intent !== []) {
+            $request->session()->put(self::INTENT, [...$this->intent($request), ...$intent]);
+        }
+    }
+
+    /** @return array{industry?: string, template?: string, package?: string, period?: string} */
+    private function intent(Request $request): array
+    {
+        /** @var array{industry?: string, template?: string, package?: string, period?: string} $intent */
+        $intent = (array) $request->session()->get(self::INTENT, []);
+        $cookie = $request->cookie(self::INDUSTRY_COOKIE);
+        if (! isset($intent['industry']) && is_string($cookie) && preg_match('/^[a-z0-9-]{1,60}$/', $cookie) === 1) {
+            $intent['industry'] = $cookie;
+        }
+
+        return $intent;
     }
 
     private function require(Request $request, string ...$steps): Signup
     {
         $signup = $this->current($request);
         $verifiedOk = $signup !== null && ($signup->verified_at !== null || $steps === ['verify']);
-        if ($signup === null || ! $signup->isOpen() || ! in_array($signup->step, $steps, true) || ! $verifiedOk) {
+        if ($signup === null || ! $signup->isOpen() || ! in_array($signup->currentStep(), $steps, true) || ! $verifiedOk) {
             throw ValidationException::withMessages(['signup' => 'Your signup expired. Please start again.']);
         }
 
@@ -331,9 +410,8 @@ final class SignupController
     }
 
     /** @param  list<array{id: string, key: string}>  $packages */
-    private function packageFromQuery(Request $request, array $packages): string
+    private function packageId(?string $key, array $packages): string
     {
-        $key = (string) $request->query('package', '');
         foreach ($packages as $p) {
             if ($p['key'] === $key) {
                 return $p['id'];

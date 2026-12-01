@@ -7,7 +7,11 @@ namespace Wurk\Website\Contracts;
 /** What signup may ask the website module: which templates are offered, and apply one. */
 interface SiteTemplates
 {
-    /** @return list<array{key: string, name: string, description: string|null, icon: string, templates: list<array{key: string, name: string, description: string|null}>}> */
+    /**
+     * The categories with published designs, each design with its main colour and first photo (signup's cards, 27.3).
+     *
+     * @return list<array{key: string, name: string, description: string|null, icon: string, templates: list<array{key: string, name: string, description: string|null, colour: string|null, image: string|null}>}>
+     */
     public function catalogue(): array;
 
     public function offers(string $categoryKey, string $templateKey): bool;

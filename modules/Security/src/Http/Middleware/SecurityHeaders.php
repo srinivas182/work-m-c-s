@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
+use Wurk\Platform\Support\Framing;
 
 /**
  * Security headers on every response (Sprint 18.1): no MIME sniffing, no framing, a strict referrer and permissions
@@ -26,9 +27,11 @@ final class SecurityHeaders
         $response = $next($request);
         $h = $response->headers;
 
+        // A page may let WURK's own pages frame it (signup's live preview of a design, 27.3); never another site.
+        $sameOrigin = Framing::sameOriginAllowed($request);
         $defaults = [
             'X-Content-Type-Options' => 'nosniff',
-            'X-Frame-Options' => 'DENY',
+            'X-Frame-Options' => $sameOrigin ? 'SAMEORIGIN' : 'DENY',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
             'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
             'Cross-Origin-Opener-Policy' => 'same-origin-allow-popups',
@@ -44,7 +47,7 @@ final class SecurityHeaders
         }
         $html = str_contains((string) $h->get('Content-Type', 'text/html'), 'text/html');
         if ($csp && $html && ! $h->has('Content-Security-Policy') && ! $h->has('Content-Security-Policy-Report-Only')) {
-            $h->set(self::mode() === 'report-only' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy', self::policy((string) Vite::cspNonce(), $request->isSecure()));
+            $h->set(self::mode() === 'report-only' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy', self::policy((string) Vite::cspNonce(), $request->isSecure(), $sameOrigin));
         }
 
         return $response;
@@ -62,7 +65,7 @@ final class SecurityHeaders
      * The back office's policy: WURK's own scripts (with this request's nonce), its own styles (inline styles allowed —
      * React sets them as attributes), and files from wherever uploads are stored.
      */
-    public static function policy(string $nonce, bool $secure): string
+    public static function policy(string $nonce, bool $secure, bool $frameableBySelf = false): string
     {
         $assets = self::hosts([(string) config('app.asset_url')]);
         $storage = self::hosts(self::storageUrls());
@@ -77,7 +80,7 @@ final class SecurityHeaders
             'font-src '.$src(['data:', ...$assets]),
             'connect-src '.$src($storage),
             "frame-src 'self'",
-            "frame-ancestors 'none'",
+            $frameableBySelf ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
             "form-action 'self'",
             "base-uri 'self'",
             "object-src 'none'",

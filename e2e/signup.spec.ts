@@ -41,11 +41,11 @@ test('a new owner signs up from the pricing page and lands in their back office'
     .getAttribute('href');
   await page.goto(`/signup${href?.slice(href.indexOf('?')) ?? ''}`);
 
+  // Sprint 27: You → Your business → Your look → Go live.
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Tell us about your business' }),
+    page.getByRole('heading', { level: 1, name: 'Start your free trial' }),
   ).toBeVisible();
   await expectAccessible(page);
-  await page.getByLabel(/^Business name/).fill(`E2E Studio ${digits}`);
   await page.getByLabel(/^First name/).fill('Ayanda');
   await page.getByLabel(/^Last name/).fill('Khumalo');
   await page.getByLabel(/^Email or mobile number/).fill(local);
@@ -59,42 +59,40 @@ test('a new owner signs up from the pricing page and lands in their back office'
     .first()
     .fill(latestCode(e164));
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Choose a package' })).toBeVisible();
-  await expectAccessible(page);
-  await page.getByRole('radio', { name: /Starter/ }).click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-
-  // Category and design (sample designs are published by the e2e setup).
-
   await expect(
-    page.getByRole('heading', { level: 1, name: 'What kind of business is it?' }),
+    page.getByRole('heading', { level: 1, name: 'Tell us about your business' }),
   ).toBeVisible();
-
-  await expectAccessible(page);
-
+  await page.getByLabel(/^Business name/).fill(`E2E Studio ${digits}`);
+  // The web address follows the name until the owner types their own.
+  await expect(page.getByLabel(/^Your web address/)).toHaveValue(`e2e-studio-${digits}`);
+  await page.getByRole('searchbox', { name: 'Search kinds of business' }).fill('salon');
   await page.getByRole('radio', { name: /Salon & beauty/ }).click();
-
-  await page.getByRole('button', { name: 'Continue' }).click();
-
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Choose your website design' }),
-  ).toBeVisible();
-
-  await expectAccessible(page);
-
-  await page.getByRole('radio', { name: /Warm salon \(sample\)/ }).click();
-
-  await page.getByRole('button', { name: 'Continue' }).click();
-
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Pick your web address' }),
-  ).toBeVisible();
   await page.getByLabel(/^Your web address/).fill(handle);
   await expect(page.getByLabel('Available')).toBeVisible();
+  // Their website, live beside the form, in the industry's design with their name (desktop; behind a toggle on phones).
+  if (testInfo.project.name === 'desktop') {
+    await expect(page.getByTitle('Preview of your website')).toHaveAttribute(
+      'src',
+      new RegExp(`/templates/[a-z0-9-]+/preview\\?embed=1.*name=E2E%20Studio%20${digits}`),
+    );
+  } else {
+    await page.getByText('Preview your website').click();
+    await expect(page.getByTitle('Preview of your website')).toBeAttached();
+  }
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Continue' }).click();
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Ready to go' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Choose your look' })).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole('radio', { name: /Warm salon \(sample\)/ }).click();
+  await page.getByRole('radio', { name: /Luxury/ }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Choose a package and go live' }),
+  ).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole('radio', { name: /Starter/ }).click();
   await expect(page.getByText('14-day free trial starts now')).toBeVisible();
   await page.getByRole('button', { name: 'Create my business' }).click();
 

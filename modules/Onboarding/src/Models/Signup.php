@@ -23,16 +23,29 @@ final class Signup extends Model implements CentralModel
 {
     use HasUlids;
 
-    public const STEPS = ['details', 'verify', 'package', 'address', 'finish'];
+    /**
+     * You (details, then the code) → Your business (name, industry, web address) → Go live (package, create).
+     * Sprint 27: four steps instead of seven, the package last.
+     */
+    public const STEPS = ['details', 'verify', 'business', 'plan'];
 
-    /** With templates on offer, the business chooses its category and template after the package. */
-    public const STEPS_WITH_TEMPLATES = ['details', 'verify', 'package', 'category', 'template', 'address', 'finish'];
+    /** With designs on offer, Your look (design and style) comes before Go live. */
+    public const STEPS_WITH_TEMPLATES = ['details', 'verify', 'business', 'template', 'plan'];
+
+    /** Steps of the sign-up before Sprint 27, mapped to where an unfinished one carries on. */
+    private const LEGACY = ['package' => 'business', 'category' => 'business', 'address' => 'business', 'finish' => 'plan'];
 
     protected $fillable = ['fingerprint', 'step', 'data', 'verified_at', 'tenant_id', 'completed_at', 'ip'];
 
     protected function casts(): array
     {
         return ['data' => 'encrypted:array', 'verified_at' => 'datetime', 'completed_at' => 'datetime'];
+    }
+
+    /** The step to show: an unfinished sign-up from the old seven-step flow carries on at the nearest new step. */
+    public function currentStep(): string
+    {
+        return self::LEGACY[$this->step] ?? $this->step;
     }
 
     public function isOpen(): bool
