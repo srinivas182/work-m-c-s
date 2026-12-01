@@ -48,13 +48,18 @@ artisan() { # run an artisan command in a one-off container (works before the we
 }
 
 wait_healthy() {
-  local port domain code=""
-  port="$(setting WURK_HTTP_PORT)"; port="${port:-8100}"
+  # Checked from inside the web container, so a host firewall (e.g. CSF on cPanel servers) that blocks
+  # 127.0.0.1 → Docker doesn't matter: visitors come in through the tunnel, inside Docker, too.
+  local domain code=""
   domain="$(setting WURK_ROOT_DOMAIN)"
-  for i in $(seq 1 40); do
-    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -H "Host: app.${domain}" "http://127.0.0.1:${port}/health/ready" || true)"
+  for i in $(seq 1 60); do
+    # shellcheck disable=SC2016 # PHP code, not shell
+    code="$(compose exec -T web php -r '
+      $c = stream_context_create(["http" => ["header" => "Host: app.".$argv[1], "timeout" => 5, "ignore_errors" => true]]);
+      @file_get_contents("http://127.0.0.1:8000/health/ready", false, $c);
+      echo isset($http_response_header[0]) ? explode(" ", $http_response_header[0])[1] : "000";' "${domain}" 2>/dev/null || true)"
     [ "${code}" = "200" ] && { echo "WURK is up: https://${domain} (app: https://app.${domain}, admin: https://admin.${domain})"; return 0; }
-    echo "waiting for WURK to be ready (${i}/40, last answer ${code:-none})"; sleep 5
+    echo "waiting for WURK to be ready (${i}/60, last answer ${code:-none})"; sleep 5
   done
   compose logs --tail=80 web >&2 || true
   die "WURK did not become ready — see the log above"
