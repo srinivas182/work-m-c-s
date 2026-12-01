@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Website\Support;
 
 use Illuminate\Support\Facades\Storage;
+use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\PageRender;
@@ -16,7 +17,7 @@ use Wurk\Website\Models\Site;
  * published. Opening hours only once the owner has confirmed them (templates ship sample hours);
  * a price of 0 means "ask us", so such services carry no price.
  */
-final readonly class SiteFacts
+final readonly class SiteFacts implements BusinessFacts
 {
     public function __construct(private TenantContext $context) {}
 

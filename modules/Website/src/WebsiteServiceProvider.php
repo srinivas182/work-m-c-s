@@ -23,6 +23,7 @@ use Wurk\Messaging\Events\WhatsAppSent;
 use Wurk\Messaging\Events\WhatsAppStatusChanged;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Contracts\UsageMeter;
+use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\DataExports;
@@ -75,6 +76,7 @@ use Wurk\Website\Support\PageRenderer;
 use Wurk\Website\Support\Pages;
 use Wurk\Website\Support\SiteAssets;
 use Wurk\Website\Support\SiteBuilder;
+use Wurk\Website\Support\SiteFacts;
 use Wurk\Website\Support\SiteLaunchLookup;
 use Wurk\Website\Support\SiteMediaLibrary;
 use Wurk\Website\Support\StorageMeter;
@@ -89,6 +91,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(BusinessFacts::class, SiteFacts::class); // 31: compared with the Google listing
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages
         // CLAMAV_HOST=off: a test server without ClamAV releases files unscanned — never in production (VPS test server).
         $this->app->bind(VirusScanner::class, fn ($app) => config('wurk.clamav.host') === 'off' && ! $app->environment('production')

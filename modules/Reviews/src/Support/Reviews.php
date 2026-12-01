@@ -155,9 +155,11 @@ final class Reviews implements PublicReviews
      */
     public function summary(int $limit = 12): array
     {
-        $count = Review::query()->count();
-        $average = $count === 0 ? null : round((float) Review::query()->avg('rating'), 1);
-        $shown = Review::query()->whereNull('hidden_at')->orderByDesc('created_at')->limit($limit)->get();
+        // WURK's own reviews only: Google's stay on Google (its terms), and the site links there (31).
+        $own = fn () => Review::query()->where('source', 'wurk');
+        $count = $own()->count();
+        $average = $count === 0 ? null : round((float) $own()->avg('rating'), 1);
+        $shown = $own()->whereNull('hidden_at')->orderByDesc('created_at')->limit($limit)->get();
 
         return ['count' => $count, 'average' => $average, 'reviews' => array_values($shown->map(fn (Review $r) => ['name' => $r->name, 'rating' => $r->rating,
             'comment' => $r->comment, 'reply' => $r->reply, 'date' => $r->created_at->format('Y-m-d')])->all())];

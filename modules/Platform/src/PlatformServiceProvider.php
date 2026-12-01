@@ -11,6 +11,7 @@ use Wurk\Platform\Console\ListModulesCommand;
 use Wurk\Platform\Console\MakeModuleCommand;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\AudienceSegments;
+use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\DashboardTiles;
@@ -48,6 +49,7 @@ use Wurk\Platform\Support\HealthRegistry;
 use Wurk\Platform\Support\MetricsRegistry;
 use Wurk\Platform\Support\MoneyOwedRegistry;
 use Wurk\Platform\Support\NeedsYouRegistry;
+use Wurk\Platform\Support\NoBusinessFacts;
 use Wurk\Platform\Support\NoLoyaltyCards;
 use Wurk\Platform\Support\NoPushNotifications;
 use Wurk\Platform\Support\NoSearchPings;
@@ -94,6 +96,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(RecentlyDeleted::class, DeletedRegistry::class);
         $this->app->bind(SupportSessions::class, NoSupportSessions::class); // the Support module answers for real
         $this->app->bind(PlatformCredit::class, ConfiguredPlatformCredit::class); // 28.3: the Marketing module's admin setting takes over
+        $this->app->bind(BusinessFacts::class, NoBusinessFacts::class); // 31: the Website module tells what's published
         $this->app->bind(SearchPings::class, NoSearchPings::class); // 28.4: the Marketing module sends IndexNow pings
         $this->app->bind(PushNotifications::class, NoPushNotifications::class); // the Push module sends for real (26.2)
         $this->app->bind(LoyaltyCards::class, NoLoyaltyCards::class); // the Loyalty module for real (26.5)
