@@ -12,6 +12,7 @@ use Wurk\Marketing\Actions\RecordContactMessage;
 use Wurk\Marketing\Models\Guide;
 use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndustryPages;
+use Wurk\Marketing\Support\RendersMarketingPages;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\PackageExtras;
@@ -22,6 +23,8 @@ use Wurk\Website\Contracts\SiteTemplates;
 /** wurk.co.za. Pages are server-rendered for search engines (Inertia SSR on this host only). */
 final class MarketingController
 {
+    use RendersMarketingPages;
+
     public function __construct(private readonly Catalog $catalog) {}
 
     /** The home page's questions (28.4): the answer first, in owners' words — also its FAQPage structured data. */
@@ -180,30 +183,6 @@ final class MarketingController
         ], $request->ip());
 
         return back()->with('status', 'Thanks — we’ll be in touch within one working day.');
-    }
-
-    /**
-     * @param  array<string, mixed>  $props
-     * @param  list<array<string, mixed>>  $jsonLd  structured data for search engines and AI answers (28.4)
-     */
-    private function page(string $component, array $props = [], array $jsonLd = []): Response
-    {
-        $modules = array_map(fn ($m) => (string) ($m['name'] ?? ''), (array) config('wurk.modules', []));
-        $site = app(SiteSettings::class)->all();
-        $digits = $site['whatsapp'] === null ? null : preg_replace('/\D/', '', $site['whatsapp']);
-
-        return Inertia::render($component, [...$props, 'moduleNames' => $modules, 'signupUrl' => 'https://'.config('wurk.domains.app').'/signup',
-            'signInUrl' => 'https://'.config('wurk.domains.app').'/sign-in', 'helpUrl' => 'https://'.config('wurk.domains.help').'/', 'whatsapp' => $digits])
-            ->withViewData([
-                // Server-written into <head> (app.blade.php), so search engines see it with or without JavaScript.
-                'seo' => [
-                    'canonical' => request()->getSchemeAndHttpHost().request()->getPathInfo(),
-                    'jsonLd' => $jsonLd === [] ? null : json_encode(count($jsonLd) === 1 ? $jsonLd[0] : ['@context' => 'https://schema.org', '@graph' => $jsonLd],
-                        JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG),
-                    'google' => $site['google_verification'],
-                    'bing' => $site['bing_verification'],
-                ],
-            ]);
     }
 
     /** @return array<string, mixed> */

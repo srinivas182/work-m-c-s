@@ -13,4 +13,9 @@ final class NoBusinessFacts implements BusinessFacts
     {
         return ['name' => '', 'description' => '', 'image' => null, 'contact' => ['address' => '', 'phone' => '', 'whatsapp' => '', 'email' => ''], 'hours' => null, 'services' => [], 'pages' => []];
     }
+
+    public function category(): ?string
+    {
+        return null;
+    }
 }

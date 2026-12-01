@@ -16,4 +16,7 @@ interface BusinessFacts
      *   pages: list<array{title: string, path: string, description: string|null, lastmod: string|null}>}
      */
     public function collect(): array;
+
+    /** The kind of business its website was set up as (a design category key, e.g. "salon-beauty"), or null (Sprint 34). */
+    public function category(): ?string;
 }

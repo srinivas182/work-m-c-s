@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Wurk\Marketing\Http\Controllers;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Wurk\Marketing\Models\Guide;
+use Wurk\Marketing\Models\Listing;
+use Wurk\Marketing\Support\Directory;
 use Wurk\Marketing\Support\IndustryPages;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Plans\Contracts\Catalog;
@@ -115,7 +118,17 @@ final class SeoController
             $out[] = ['loc' => route('marketing.industry', ['industry' => $p['slug']]), 'title' => 'WURK for '.$p['name'], 'freq' => 'monthly', 'priority' => '0.8'];
         }
         $out[] = ['loc' => route('marketing.guides'), 'title' => 'Guides for small business owners', 'freq' => 'daily', 'priority' => '0.7']; // 32
+        $out[] = ['loc' => route('marketing.find'), 'title' => 'Find a local business', 'freq' => 'daily', 'priority' => '0.7']; // 34
         try {
+            foreach (app(Directory::class)->places() as $p) {
+                if ($p['trade'] !== null) {
+                    $out[] = ['loc' => route('marketing.find.place', ['trade' => $p['trade'], 'city' => Str::slug($p['city'])]),
+                        'title' => (IndustryPages::bySlug($p['trade'])['name'] ?? $p['trade']).' in '.$p['city'], 'freq' => 'weekly', 'priority' => '0.6'];
+                }
+            }
+            foreach (Listing::query()->where('visible', true)->orderBy('handle')->limit(20000)->pluck('handle') as $h) {
+                $out[] = ['loc' => route('marketing.listing', ['handle' => (string) $h]), 'title' => (string) $h, 'freq' => 'weekly', 'priority' => '0.5'];
+            }
             foreach (Guide::query()->where('status', 'published')->orderByDesc('published_at')->limit(5000)->get(['slug', 'title']) as $g) {
                 $out[] = ['loc' => route('marketing.guide', ['slug' => $g->slug]), 'title' => $g->title, 'freq' => 'monthly', 'priority' => '0.6'];
             }

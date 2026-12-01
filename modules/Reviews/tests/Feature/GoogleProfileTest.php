@@ -43,6 +43,11 @@ beforeEach(function () {
     $this->in = fn (callable $fn) => app(TenantContext::class)->run($this->glow, $fn);
     app()->instance(BusinessFacts::class, new class implements BusinessFacts
     {
+        public function category(): ?string
+        {
+            return 'salon-beauty';
+        }
+
         public function collect(): array
         {
             return ['name' => 'Glow Salon', 'description' => 'Braids, colour and cuts in the city centre.', 'image' => null,

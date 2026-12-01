@@ -6,6 +6,7 @@ namespace Wurk\Marketing;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
+use Wurk\Marketing\Console\RefreshDirectoryCommand;
 use Wurk\Marketing\Console\WriteGuidesCommand;
 use Wurk\Marketing\Sales\ContactWurkTool;
 use Wurk\Marketing\Support\HeadlineTest;
@@ -37,6 +38,7 @@ final class MarketingServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Marketing site', 'route' => 'admin.site', 'icon' => 'globe', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 58],
+            ['label' => 'Directory listing', 'route' => 'tenant.listing', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 106], // 34
             ['label' => 'Guides', 'route' => 'admin.guides', 'icon' => 'book-open', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 32
         ];
     }
@@ -45,9 +47,12 @@ final class MarketingServiceProvider extends ModuleServiceProvider
     {
         $this->loadViewsFrom($this->modulePath('resources/views'), 'marketing');
         // 32: the day's guide drafts, early in the morning (South African time).
-        $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('marketing:write-guides')->dailyAt('05:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping());
+        $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
+            $s->command('marketing:write-guides')->dailyAt('05:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
+            $s->command('marketing:directory-refresh')->dailyAt('02:40')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 34
+        });
         if ($this->app->runningInConsole()) {
-            $this->commands([WriteGuidesCommand::class]);
+            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class]);
         }
         // WURK's sales assistant (19.5) hands over to WURK through the contact form.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(ContactWurkTool::class));
