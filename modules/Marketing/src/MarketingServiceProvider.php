@@ -8,9 +8,11 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
 use Wurk\Marketing\Console\RefreshDirectoryCommand;
 use Wurk\Marketing\Console\WriteGuidesCommand;
+use Wurk\Marketing\Contracts\NearbyPrices;
 use Wurk\Marketing\Sales\ContactWurkTool;
 use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndexNowPings;
+use Wurk\Marketing\Support\ListingPrices;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\SalesTools;
@@ -25,6 +27,7 @@ final class MarketingServiceProvider extends ModuleServiceProvider
         $this->app->singleton(SiteSettings::class);
         $this->app->bind(PlatformCredit::class, SiteSettings::class); // 28.3: Admin → Marketing site
         $this->app->bind(SearchPings::class, IndexNowPings::class); // 28.4
+        $this->app->bind(NearbyPrices::class, ListingPrices::class); // 39
     }
 
     /** @return list<array{key: string, label: string, scope?: string}> */

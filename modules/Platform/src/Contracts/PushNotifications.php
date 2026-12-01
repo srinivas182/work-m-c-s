@@ -18,6 +18,13 @@ interface PushNotifications
         'payment' => 'Payments received',
         'credits' => 'Credits running low',
         'website' => 'Your website and domain', // 17.3
+        'review' => 'New reviews', // 31
+        'social' => 'Social posts', // 33
+        'call' => 'Missed calls and voice messages', // 35
+        'regulars' => 'Memberships and gift vouchers', // 36
+        'deadline' => 'Tax and paperwork deadlines', // 37
+        'stock' => 'Stock running low', // 38
+        'funding' => 'Funding requests', // 39
     ];
 
     /**
