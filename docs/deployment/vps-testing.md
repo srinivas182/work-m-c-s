@@ -106,8 +106,11 @@ If `free -h` shows less than about 4 GB **available**, set these in `docker/vps/
 OCTANE_WORKERS=2                       # two web processes are plenty for a test team
 MYSQL_BUFFER_POOL=256M                 # MySQL's data memory
 CLAMAV_SHARED_CONTAINER=t2t-clamav-1   # use the ClamAV another project already runs (saves ~1.5 GB)
+# or, with no working ClamAV on the server:  CLAMAV_HOST=off
 WURK_HTTP_PORT=8110                    # if 8100 is taken
 ```
+
+**No ClamAV to share?** Leave `CLAMAV_SHARED_CONTAINER` empty and set `CLAMAV_HOST=off` instead. WURK then runs no virus scanner, and files attached to forms are released **unscanned**. Each one is logged as a warning. This is for test servers only, with test files only: in production, `off` is just a scanner that can't be reached, and every file stays held.
 
 With `CLAMAV_SHARED_CONTAINER` set, WURK doesn't start its own ClamAV. Instead, `scripts/vps up` joins that container to WURK's network under the name `clamav`. Nothing changes for the other project. If the other project recreates that container (on its own deploy), run `scripts/vps restart` to join it again. Until you do, files attached to forms wait as "being checked".
 

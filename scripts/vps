@@ -23,11 +23,11 @@ need_env() { [ -f "${ENV_FILE}" ] || die "no docker/vps/.env yet — run: script
 setting() { grep -E "^$1=" "${ENV_FILE}" | tail -n1 | cut -d= -f2-; }
 secret() { openssl rand -hex "${1:-24}"; }
 
-# Start the tunnel when a token is set, and WURK's own ClamAV unless another one on this server is shared.
+# Start the tunnel when a token is set, and WURK's own ClamAV unless another one is shared or scanning is off.
 profiles() {
   local p=""
   [ -n "$(setting CLOUDFLARE_TUNNEL_TOKEN)" ] && p="--profile tunnel"
-  [ -z "$(setting CLAMAV_SHARED_CONTAINER)" ] && p="${p} --profile clamav"
+  [ -z "$(setting CLAMAV_SHARED_CONTAINER)" ] && [ "$(setting CLAMAV_HOST)" != "off" ] && p="${p} --profile clamav"
   echo "${p}"
 }
 ALL_PROFILES=(--profile tunnel --profile clamav)
