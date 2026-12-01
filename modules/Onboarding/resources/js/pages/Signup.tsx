@@ -726,10 +726,14 @@ function GoLive({
               </span>
               <span className="shrink-0 text-right text-[#1A1433]">
                 <span className="block font-semibold">
-                  {rand(form.data.period === 'monthly' ? p.monthly_cents : p.yearly_cents)}
+                  {rand(
+                    Math.round(
+                      (form.data.period === 'monthly' ? p.monthly_cents : p.yearly_cents) * 1.15,
+                    ),
+                  )}
                 </span>
                 <span className="block text-xs font-normal text-[#1A1433]/65">
-                  / {form.data.period === 'monthly' ? __('month') : __('year')} {__('excl. VAT')}
+                  / {form.data.period === 'monthly' ? __('month') : __('year')} {__('incl. VAT')}
                 </span>
               </span>
             </button>

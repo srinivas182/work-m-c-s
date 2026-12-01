@@ -35,9 +35,9 @@ test('the marketing site is accessible and shows live prices, VAT included (Spri
   if (testInfo.project.name === 'desktop') {
     // The Industries menu: grouped, searchable, and remembered for sign-up.
     await page.getByRole('button', { name: 'Industries', exact: true }).click();
-    const menu = page.getByRole('region', { name: 'Industries' });
+    const menu = page.getByRole('region', { name: 'Industries', exact: true });
     await menu.getByPlaceholder(/Find your kind of business/).fill('braid');
-    await expect(menu.getByRole('link', { name: /Salons/ })).toBeVisible();
+    await expect(menu.getByRole('link', { name: /^Salons/ }).first()).toBeVisible();
     await expectAccessible(page);
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();

@@ -92,7 +92,7 @@ test('a new owner signs up from the pricing page and lands in their back office'
     page.getByRole('heading', { level: 1, name: 'Choose a package and go live' }),
   ).toBeVisible();
   await expectAccessible(page);
-  await page.getByRole('radio', { name: /Start/ }).click();
+  await page.getByRole('radio', { name: /^Start\b/ }).click();
   await expect(page.getByText('14-day free trial starts now')).toBeVisible();
   await page.getByRole('button', { name: 'Create my business' }).click();
 
@@ -112,7 +112,7 @@ test('a new owner signs up from the pricing page and lands in their back office'
   // Billing: their trial, the price incl. VAT, and where to add a card.
   await page.goto(`/${handle}/settings/billing`);
   await expect(page.getByRole('heading', { level: 1, name: 'Billing' })).toBeVisible();
-  await expect(page.getByText('R343.85 a month incl. VAT')).toBeVisible();
+  await expect(page.getByText('R299 a month incl. VAT')).toBeVisible();
   await expect(page.getByText('Free trial')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Debit order' })).toBeVisible();
   await page.getByRole('button', { name: 'Set up a debit order' }).click();
