@@ -15,9 +15,11 @@ final readonly class IndexNowPings implements SearchPings
 {
     public function __construct(private SiteSettings $site) {}
 
-    public function key(): string
+    public function key(): ?string
     {
-        return $this->site->all()['indexnow_key'];
+        $key = $this->site->all()['indexnow_key'];
+
+        return $key === '' ? null : $key; // no database to keep one in yet
     }
 
     public function changed(array $urls): void

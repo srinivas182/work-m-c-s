@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Support;
 
+use Throwable;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Security\Contracts\PlatformSettings;
@@ -24,13 +25,18 @@ final readonly class SiteSettings implements PlatformCredit
     /** @return Site */
     public function all(): array
     {
-        $s = (array) $this->settings->get(self::KEY, []);
+        try {
+            $s = (array) $this->settings->get(self::KEY, []);
+        } catch (Throwable) {
+            $s = null; // no database yet (a new server, or the image's smoke test): the configured defaults
+        }
         $key = (string) ($s['indexnow_key'] ?? '');
-        if (! preg_match('/^[a-f0-9]{32}$/', $key)) {
+        if ($s !== null && ! preg_match('/^[a-f0-9]{32}$/', $key)) {
             // IndexNow (28.4): a public key proving the site is WURK's, served at /{key}.txt. Made once.
             $key = bin2hex(random_bytes(16));
             $this->settings->set(self::KEY, [...$s, 'indexnow_key' => $key], null);
         }
+        $s ??= [];
 
         return [
             'credit_text' => array_key_exists('credit_text', $s) ? (string) $s['credit_text'] : (string) config('wurk.credit.text', ''),
