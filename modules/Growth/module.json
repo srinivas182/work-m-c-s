@@ -1,0 +1,18 @@
+{
+    "name": "Growth",
+    "key": "growth",
+    "version": "0.1.0",
+    "description": "Growth (Sprint 39): funding from the business's own WURK records (with its consent, to partner lenders WURK has vetted; WURK earns a referral fee, never interest), a weekly AI business coach on WhatsApp, and its prices compared with similar businesses nearby.",
+    "core": false,
+    "depends_on": [
+        "platform",
+        "tenancy",
+        "access",
+        "audit",
+        "ai",
+        "crm",
+        "identity",
+        "messaging",
+        "marketing"
+    ]
+}

@@ -15,6 +15,7 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string $id
  * @property Carbon $spent_on
  * @property int $amount_cents
+ * @property int|null $vat_cents VAT on the slip, for VAT returns (37.1)
  * @property string $category
  * @property string|null $note
  * @property string|null $slip_path

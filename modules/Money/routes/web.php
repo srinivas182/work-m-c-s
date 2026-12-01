@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Wurk\Money\Http\Controllers\MoneyBookController;
 use Wurk\Money\Http\Controllers\OwedController;
+use Wurk\Money\Http\Controllers\PaperworkController;
 use Wurk\Money\Http\Controllers\PublicInvoiceController;
 
 Route::tenant(function (): void {
@@ -20,6 +21,10 @@ Route::tenant(function (): void {
         Route::post('/invoices/{invoice}/refund', [OwedController::class, 'refund'])->middleware('throttle:30,1,money-refunds')->name('invoices.refund'); // 25.5
         // Expenses and profit (23.5b).
         Route::get('/expenses', [MoneyBookController::class, 'expenses'])->name('expenses');
+        Route::get('/paperwork', [PaperworkController::class, 'show'])->name('paperwork'); // 37
+        Route::put('/paperwork', [PaperworkController::class, 'saveProfile'])->name('paperwork.profile');
+        Route::post('/paperwork/done', [PaperworkController::class, 'done'])->name('paperwork.done');
+        Route::get('/paperwork/export', [PaperworkController::class, 'export'])->name('paperwork.export');
         Route::post('/expenses', [MoneyBookController::class, 'addExpense'])->middleware('throttle:60,1,money-expenses')->name('expenses.store');
         Route::post('/expenses/slip', [MoneyBookController::class, 'readSlip'])->middleware('throttle:20,1,money-slips')->name('expenses.slip');
         Route::delete('/expenses/{expense}', [MoneyBookController::class, 'deleteExpense'])->name('expenses.destroy');

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\BusinessFacts;
+use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\CustomDomains;
@@ -50,7 +51,8 @@ final readonly class Directory
                 'phone' => $facts['contact']['phone'] ?: null, 'whatsapp' => $facts['contact']['whatsapp'] ?: null,
                 'website' => 'https://'.$host.'/', 'photo' => $facts['image'], 'services' => $services,
                 'rating' => $reviews['average'], 'reviews' => (int) $reviews['count'],
-                'bookable' => $this->entitlements->entitled($tenant->tenantId(), 'bookings'),
+                'bookable' => $bookable = $this->entitlements->entitled($tenant->tenantId(), 'bookings'),
+                'next_slot' => $bookable && app()->bound(NextOpening::class) ? app(NextOpening::class)->next() : null,
                 ...($listing->owner_set ? [] : ['suburb' => $suburb, 'city' => $city]),
             ]);
             $listing->search = mb_strtolower(implode(' ', array_filter([$listing->name, $listing->summary, $listing->suburb, $listing->city,

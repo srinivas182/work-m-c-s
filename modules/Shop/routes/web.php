@@ -8,6 +8,7 @@ use Wurk\Shop\Http\Controllers\PhotosController;
 use Wurk\Shop\Http\Controllers\ProductsController;
 use Wurk\Shop\Http\Controllers\PublicCheckoutController;
 use Wurk\Shop\Http\Controllers\ShopSettingsController;
+use Wurk\Shop\Http\Controllers\StockController;
 
 Route::tenant(function (): void {
     // Orders: owners and branch managers (who see only their branches' orders).
@@ -21,6 +22,13 @@ Route::tenant(function (): void {
     });
     Route::middleware(['entitled:shop', 'permission:shop.manage'])->prefix('shop')->name('tenant.shop.')->group(function (): void {
         Route::get('/products', [ProductsController::class, 'index'])->name('products');
+        Route::get('/stock', [StockController::class, 'index'])->name('stock'); // 38
+        Route::get('/stock/find', [StockController::class, 'find'])->middleware('throttle:120,1,shop-stock-find')->name('stock.find');
+        Route::post('/stock', [StockController::class, 'adjust'])->name('stock.adjust');
+        Route::put('/stock/items/{variant}', [StockController::class, 'saveItem'])->name('stock.item');
+        Route::post('/stock/suppliers', [StockController::class, 'saveSupplier'])->name('stock.suppliers.store');
+        Route::put('/stock/suppliers/{supplier}', [StockController::class, 'saveSupplier'])->name('stock.suppliers.update');
+        Route::post('/stock/suppliers/{supplier}/ordered', [StockController::class, 'ordered'])->name('stock.suppliers.ordered');
         Route::post('/products', [ProductsController::class, 'save'])->name('products.store');
         Route::put('/products/{product}', [ProductsController::class, 'save'])->name('products.update');
         Route::delete('/products/{product}', [ProductsController::class, 'destroy'])->name('products.destroy');

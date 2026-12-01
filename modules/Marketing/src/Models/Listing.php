@@ -27,6 +27,7 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property string|null $rating
  * @property int $reviews
  * @property bool $bookable
+ * @property Carbon|null $next_slot
  * @property bool $listed
  * @property bool $visible
  * @property bool $owner_set
@@ -46,6 +47,6 @@ final class Listing extends Model implements CentralModel
 
     protected function casts(): array
     {
-        return ['services' => 'array', 'reviews' => 'integer', 'bookable' => 'boolean', 'listed' => 'boolean', 'visible' => 'boolean', 'owner_set' => 'boolean', 'refreshed_at' => 'datetime'];
+        return ['services' => 'array', 'reviews' => 'integer', 'bookable' => 'boolean', 'next_slot' => 'datetime', 'listed' => 'boolean', 'visible' => 'boolean', 'owner_set' => 'boolean', 'refreshed_at' => 'datetime'];
     }
 }

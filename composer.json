@@ -75,7 +75,11 @@
             "Wurk\\Push\\": "modules/Push/src/",
             "Wurk\\Shifts\\": "modules/Shifts/src/",
             "Wurk\\Loyalty\\": "modules/Loyalty/src/",
-            "Wurk\\Social\\": "modules/Social/src/"
+            "Wurk\\Social\\": "modules/Social/src/",
+            "Wurk\\Calls\\": "modules/Calls/src/",
+            "Wurk\\Regulars\\": "modules/Regulars/src/",
+            "Wurk\\Growth\\": "modules/Growth/src/",
+            "Wurk\\Counter\\": "modules/Counter/src/"
         }
     },
     "autoload-dev": {

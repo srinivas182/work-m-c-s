@@ -170,6 +170,9 @@ return [
 
     // The developer credit at the foot of every page and business website (Sprint 28.3). WURK's staff change it in
     // Admin → Marketing site; businesses can't. Links on business websites are rel="nofollow".
+    // Payslips (Sprint 37): UIF is 1% each on pay up to this ceiling a month (R17,712 since 1 June 2021); change it when the Minister does.
+    'payroll' => ['uif_ceiling_cents' => (int) env('WURK_UIF_CEILING_CENTS', 1771200)],
+
     'credit' => [
         'text' => env('WURK_CREDIT_TEXT', 'Developed by Mayura Consultancy Services'),
         'url' => env('WURK_CREDIT_URL', 'https://www.mayuraconsultancy.com'),

@@ -36,13 +36,17 @@ function Flexible({ extras }: { extras: Extras }) {
         .filter(Boolean)
         .join(' '),
     },
+    {
+      title: '0% of your sales',
+      text: 'Card, SnapScan, Zapper, PayFast or Yoco: customers pay straight into your own account. WURK never takes a cut.',
+    },
   ].filter((t): t is { title: string; text: string } => Boolean(t));
   return (
     <section aria-labelledby="flexible" className="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
       <h2 id="flexible" className="font-display text-3xl font-extrabold tracking-[-0.02em]">
         Bends with your business
       </h2>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((t) => (
           <li key={t.title} className="rounded-2xl bg-white p-6 ring-1 ring-[#E7E3F5]">
             <h3 className="font-semibold">{t.title}</h3>

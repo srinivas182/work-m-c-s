@@ -14,6 +14,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Access\Contracts\TeamDirectory;
+use Wurk\Counter\Contracts\CounterCharges;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\CustomerIdentity;
 use Wurk\Payments\Contracts\Refunds;
@@ -41,11 +42,13 @@ final class SalesController
         return Inertia::render('Sales::Record', [
             'branches' => $this->branches->several() ? array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], $open) : [],
             'methods' => Sales::METHODS,
+            'counter' => ['providers' => array_map(fn (string $p) => ['key' => $p, 'name' => CounterCharges::PROVIDERS[$p]], app(CounterCharges::class)->providers()),
+                'tap' => app(CounterCharges::class)->tapPartner()],
             'threshold' => $this->sales->threshold(),
             'canApprove' => Gate::allows('sales.approve'),
             'canManage' => Gate::allows('sales.manage'),
             'sales' => $rows->map(fn (Sale $s) => ['id' => $s->id, 'customer' => $names[$s->contact_id ?? ''] ?? 'Customer', 'amount_cents' => $s->amount_cents,
-                'method' => Sales::METHODS[$s->method] ?? $s->method, 'status' => $s->status, 'by' => $s->recorded_by_name, 'refunded_cents' => $s->refunded_cents,
+                'method' => Sales::METHODS[$s->method] ?? $s->method, 'method_key' => $s->method, 'status' => $s->status, 'by' => $s->recorded_by_name, 'refunded_cents' => $s->refunded_cents,
                 'at' => $s->recorded_at->setTimezone($tz)->format('j M, H:i'), 'note' => $s->note])->all(),
         ]);
     }
@@ -87,16 +90,29 @@ final class SalesController
             'method' => ['required', Rule::in(array_keys(Sales::METHODS))],
             'note' => ['nullable', 'string', 'max:200'],
             'branch_id' => ['nullable', Rule::in($limit ?? $open)],
+            'charge_id' => ['nullable', 'string', 'size:26'],
         ], ['phone.required_without' => 'Give the customer’s phone or email, so the sale is theirs.', 'email.required_without' => 'Give the customer’s phone or email, so the sale is theirs.',
             'amount.min' => 'Enter the amount paid.']);
         $branch = $d['branch_id'] ?? ($limit[0] ?? ($this->branches->several() ? null : $this->branches->main()));
         if ($this->branches->several() && $branch === null) {
             throw ValidationException::withMessages(['branch_id' => 'Choose the branch the sale was made at.']);
         }
+        $cents = (int) round((float) $d['amount'] * 100);
+        $qr = app(CounterCharges::class);
+        $charge = $d['method'] === 'qr' && $qr->providers() !== [] ? ($d['charge_id'] ?? null) : null; // set up: the provider confirms it (40)
+        if ($d['method'] === 'qr' && $qr->providers() !== [] && $charge === null) {
+            throw ValidationException::withMessages(['method' => 'Show the QR code and wait for the payment to come through.']);
+        }
+        if ($charge !== null) {
+            $qr->assertClaimable($charge, $cents);
+        }
         $user = $request->user();
-        $sale = $this->sales->record(['name' => (string) ($d['name'] ?? ''), 'phone' => $d['phone'] ?? null, 'email' => $d['email'] ?? null, 'amount_cents' => (int) round((float) $d['amount'] * 100),
+        $sale = $this->sales->record(['name' => (string) ($d['name'] ?? ''), 'phone' => $d['phone'] ?? null, 'email' => $d['email'] ?? null, 'amount_cents' => $cents,
             'method' => $d['method'], 'note' => $d['note'] ?? null, 'branch_id' => $branch, 'contact_id' => $proven],
             (string) $user?->getAuthIdentifier(), $this->who($request), mb_substr((string) $request->userAgent(), 0, 120), Gate::allows('sales.approve'));
+        if ($charge !== null) {
+            $qr->claim($charge, $cents, 'sale', $sale->id);
+        }
 
         return back()->with('status', $sale->status === 'pending' ? 'Sale saved — it needs a manager’s approval (over '.Money::format((int) ($this->sales->threshold())).').' : 'Sale recorded.');
     }

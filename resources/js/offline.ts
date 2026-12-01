@@ -25,6 +25,7 @@ const QUEUEABLE = [
   /^\/[^/]+\/website\/chats\/ai\/[^/]+\/reply$/,
   /^\/[^/]+\/bookings\/today\/[^/]+\/(start|status|paid)$/, // Today's buttons (26.2)
   /^\/[^/]+\/shop\/orders\/[^/]+\/advance$/,
+  /^\/[^/]+\/shop\/stock$/, // counts and deliveries during load-shedding (38)
 ];
 const LABELS: [RegExp, string][] = [
   [/\/sales$/, 'Sale'],
@@ -36,6 +37,7 @@ const LABELS: [RegExp, string][] = [
   [/\/start$/, 'Booking started'],
   [/\/today\/[^/]+\/status$/, 'Booking done or no-show'],
   [/\/advance$/, 'Order packed'],
+  [/\/shop\/stock$/, 'Stock count'],
 ];
 
 const listeners = new Set<() => void>();

@@ -29,6 +29,7 @@ return new class extends Migration
             $table->decimal('rating', 2, 1)->nullable();
             $table->unsignedInteger('reviews')->default(0);
             $table->boolean('bookable')->default(false);
+            $table->dateTime('next_slot')->nullable(); // the next free time to book, when it was refreshed (35)
             $table->boolean('listed')->default(true); // the owner's choice
             $table->boolean('visible')->default(false); // listed, live, published and not a demo
             $table->boolean('owner_set')->default(false); // the owner chose the area themselves

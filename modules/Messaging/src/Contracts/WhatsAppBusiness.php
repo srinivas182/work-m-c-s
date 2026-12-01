@@ -26,6 +26,9 @@ interface WhatsAppBusiness
     /** A loyalty card's progress after a paid visit or order (26.5): name, business, the progress line. */
     public const LOYALTY_PROGRESS = 'wurk_loyalty_progress';
 
+    /** Sprint 35: to someone whose call wasn't taken — the business's name and its booking link. */
+    public const MISSED_CALL = 'wurk_missed_call';
+
     /** Whether the current business has connected its own number. */
     public function connected(): bool;
 

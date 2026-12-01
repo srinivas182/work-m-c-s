@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Wurk\Shifts\Http\Controllers\MyShiftsController;
+use Wurk\Shifts\Http\Controllers\PayslipsController;
 use Wurk\Shifts\Http\Controllers\RosterController;
 
 Route::tenant(function (): void {
@@ -18,6 +19,8 @@ Route::tenant(function (): void {
     // Team → Shifts (26.4): the owner's.
     Route::middleware(['entitled:shifts', 'permission:shifts.manage'])->prefix('shifts')->name('tenant.shifts.')->group(function (): void {
         Route::get('/', [RosterController::class, 'show'])->name('roster');
+        Route::get('/payslips', [PayslipsController::class, 'show'])->name('payslips'); // 37
+        Route::put('/payslips/{member}', [PayslipsController::class, 'save'])->whereUlid('member')->name('payslips.save');
         Route::post('/fill', [RosterController::class, 'fill'])->name('fill');
         Route::post('/', [RosterController::class, 'store'])->name('store');
         Route::delete('/{shift}', [RosterController::class, 'destroy'])->name('destroy');

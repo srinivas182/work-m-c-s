@@ -21,7 +21,14 @@ interface Props {
   }[];
   categories: Record<string, string>;
   today: string;
-  slip: { id: string; amount: string; spent_on: string; category: string; note: string } | null;
+  slip: {
+    id: string;
+    amount: string;
+    vat?: string;
+    spent_on: string;
+    category: string;
+    note: string;
+  } | null;
   weekly: { on: boolean; phone: boolean };
   reasonAbove: number;
 }
@@ -43,13 +50,21 @@ export default function Expenses({
   const page = usePage();
   const warning = (page.props.flash as { warning?: string | null } | undefined)?.warning;
   const slipError = (page.props.errors as Record<string, string | undefined>).slip;
-  const form = useForm({ amount: '', category: 'stock', spent_on: today, note: '', slip_id: '' });
+  const form = useForm({
+    amount: '',
+    vat: '',
+    category: 'stock',
+    spent_on: today,
+    note: '',
+    slip_id: '',
+  });
   const photo = useForm<{ slip: File | null }>({ slip: null });
   const fileInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (slip) {
       form.setData({
         amount: slip.amount,
+        vat: slip.vat ?? '',
         category: slip.category,
         spent_on: slip.spent_on,
         note: slip.note,
@@ -143,6 +158,17 @@ export default function Expenses({
                     inputMode="decimal"
                     value={form.data.amount}
                     onChange={(e) => form.setData('amount', e.target.value)}
+                  />
+                </Field>
+                <Field
+                  label={__('VAT on the slip (optional)')}
+                  hint={__('For your VAT return, when you’re VAT-registered.')}
+                  error={form.errors.vat}
+                >
+                  <Input
+                    inputMode="decimal"
+                    value={form.data.vat}
+                    onChange={(e) => form.setData('vat', e.target.value)}
                   />
                 </Field>
                 <Field label={__('Category')} error={form.errors.category}>
