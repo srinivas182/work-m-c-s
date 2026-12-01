@@ -31,6 +31,7 @@ use Wurk\Website\Http\Controllers\WebsiteChatController;
 
 Route::get('/_blocks', BlockBoardController::class)->name('website.block-board');
 
+// Signup frames it (27.3): WebsiteServiceProvider lets WURK's own pages frame this route.
 Route::domain((string) config('wurk.domains.app'))->middleware('throttle:120,1,template-preview')
     ->get('/templates/{template}/preview', TemplatePreviewController::class)->name('website.template-preview');
 

@@ -35,6 +35,7 @@ use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Events\BadgeChanged;
 use Wurk\Platform\Events\ReviewsChanged;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Platform\Support\Framing;
 use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Events\CustomDomainChanged;
@@ -141,6 +142,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        Framing::allowRoute('website.template-preview'); // signup's live preview of a design (27.3)
         $this->callAfterResolving(OwnerDigest::class, fn (OwnerDigest $d) => $d->register(ChatsDigest::class)); // the owner's evening WhatsApp summary (21.6)
         $this->callAfterResolving(BusinessSetup::class, fn (BusinessSetup $s) => $s->register(WebsiteSetupStep::class)); // set up by talking (23.1)
         // Recently deleted (16.6b): pages.

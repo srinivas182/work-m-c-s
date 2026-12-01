@@ -4,6 +4,14 @@ All notable changes to WURK are documented here. Format: [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Sprint 27: a sign-up that sells
+- **Four steps instead of seven:** You (details, then the code) → Your business (name, kind of business, web address on one screen) → Your look (design and style) → Go live (package, then create). The package comes last.
+- **Their website, live beside the form:** the real design they chose, with their business name, at their web address. It updates as they type and choose. On phones it's behind "Preview your website".
+- **Arrive with a choice made:** `/signup?industry=&template=&package=&period=` fills these in, as does the industry last looked at on the marketing site (`wurk_industry` cookie). Bad values are ignored.
+- All 26 kinds of business as large buttons with search; design cards show each design's photo and colour.
+- Template preview takes `?name=` and `?embed=1`, and may be framed by WURK's own pages only (`frame-ancestors 'self'`); every other page still refuses framing.
+- Unfinished sign-ups from the old flow carry on at the nearest new step.
+
 ### Temporary test server on a VPS
 - **`docker/vps` and `scripts/vps`**: run WURK for the team's testing on one VPS until the AWS accounts are open. It uses the same production image, with MySQL (central database and two shards), Redis, Meilisearch, ClamAV and Mailpit (which catches every email) next to it.
 - Reached only through a **Cloudflare Tunnel**: no ports open, and it is kept apart from anything else on the server (its own Compose project and network, memory limits).
