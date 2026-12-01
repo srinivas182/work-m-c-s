@@ -69,7 +69,7 @@ services:
       MYSQL_USER: wurk
       MYSQL_PASSWORD: ${DB_PASSWORD:?run scripts/vps init first}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run scripts/vps init first}
-    command: ["--innodb-buffer-pool-size=768M", "--max-connections=200"]
+    command: ["--innodb-buffer-pool-size=${MYSQL_BUFFER_POOL:-768M}", "--max-connections=200", "--performance-schema=OFF"]
     volumes:
       - mysql:/var/lib/mysql
       - ./mysql-init:/docker-entrypoint-initdb.d:ro
@@ -114,8 +114,10 @@ services:
     logging: *logging
 
   # Scans files visitors attach to forms. Takes 1–2 minutes to load its virus list after starting.
+  # Not started when CLAMAV_SHARED_CONTAINER names another project's ClamAV to use instead (saves ~1.5 GB).
   clamav:
     image: clamav/clamav:1.4
+    profiles: [clamav]
     restart: unless-stopped
     volumes:
       - clamav:/var/lib/clamav

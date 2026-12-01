@@ -80,6 +80,7 @@ use Wurk\Website\Support\StorageMeter;
 use Wurk\Website\Support\Templates;
 use Wurk\Website\Support\TemplateSwitcher;
 use Wurk\Website\Support\Uploads\ClamdScanner;
+use Wurk\Website\Support\Uploads\UnscannedTestScanner;
 use Wurk\Website\Support\Uploads\VirusScanner;
 use Wurk\Website\Support\WhatsAppChats;
 
@@ -88,7 +89,9 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages
-        $this->app->bind(VirusScanner::class, ClamdScanner::class);
+        // CLAMAV_HOST=off: a test server without ClamAV releases files unscanned — never in production (VPS test server).
+        $this->app->bind(VirusScanner::class, fn ($app) => config('wurk.clamav.host') === 'off' && ! $app->environment('production')
+            ? new UnscannedTestScanner : new ClamdScanner);
         $this->app->tag([StorageMeter::class], UsageMeter::TAG);
         $this->mergeConfigFrom($this->modulePath('config/website.php'), 'website');
         $this->app->singleton(Branding::class);
