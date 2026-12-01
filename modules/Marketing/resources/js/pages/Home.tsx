@@ -2,7 +2,7 @@ import { Pause, Play } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { PriceCards, type SalePackage } from '../components/PriceCards';
 import { Site, type SiteProps } from '../components/Site';
-import { GROUPS, rememberIndustry, signupFor } from '../industries';
+import { GROUPS, industryPage, rememberIndustry, signupFor } from '../industries';
 
 interface Slide {
   key: string;
@@ -456,7 +456,7 @@ export default function Home(props: HomeProps) {
                   {g.industries.map((x) => (
                     <li key={x.key}>
                       <a
-                        href={signupFor(props.signupUrl, x.key)}
+                        href={industryPage(x.slug)}
                         onClick={() => rememberIndustry(x.key)}
                         className="inline-flex min-h-8 items-center rounded-full bg-[#F7F3EC] px-3 text-[13px] text-[#4D4766] hover:bg-[#EFEAFF] hover:text-[#3B23A6]"
                       >

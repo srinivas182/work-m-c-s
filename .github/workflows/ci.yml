@@ -37,6 +37,7 @@ jobs:
       frontend: ${{ steps.filter.outputs.frontend }}
       docker: ${{ steps.filter.outputs.docker }}
       infra: ${{ steps.filter.outputs.infra }}
+      photos: ${{ steps.filter.outputs.photos }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -48,6 +49,9 @@ jobs:
               - '.semgrep.yml'
               - '.gitleaks.toml'
               - '.zap/**'
+            photos: # 29.2: every template photo must still load
+              - 'modules/Website/templates/photos/**'
+              - 'scripts/check-template-photos'
             backend:
               - *shared
               - 'app/**'
@@ -144,6 +148,9 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
+      - name: Template photos load (29.2)
+        if: needs.changes.outputs.photos == 'true'
+        run: scripts/check-template-photos
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ env.PHP_VERSION }}

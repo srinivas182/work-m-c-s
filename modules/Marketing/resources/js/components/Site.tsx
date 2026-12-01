@@ -1,7 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { GROUPS, INDUSTRIES, rememberIndustry, signupFor } from '../industries';
+import { GROUPS, INDUSTRIES, industryPage, rememberIndustry } from '../industries';
 import { SalesChat } from './SalesChat';
 export { rand } from '@/lib/money';
 
@@ -59,10 +59,10 @@ function IndustriesMenu({ signupUrl }: { signupUrl: string }) {
     };
   }, [open]);
 
-  const item = (key: string, name: string, hint: string) => (
+  const item = (key: string, slug: string, name: string, hint: string) => (
     <li key={key}>
       <a
-        href={signupFor(signupUrl, key)}
+        href={industryPage(slug)}
         onClick={() => rememberIndustry(key)}
         className="block rounded-xl px-3 py-2 hover:bg-[#F5F1EA] focus-visible:bg-[#F5F1EA]"
       >
@@ -114,7 +114,7 @@ function IndustriesMenu({ signupUrl }: { signupUrl: string }) {
                   </a>
                 </li>
               ) : (
-                found.map((i) => item(i.key, i.name, i.hint))
+                found.map((i) => item(i.key, i.slug, i.name, i.hint))
               )}
             </ul>
           ) : (
@@ -125,7 +125,7 @@ function IndustriesMenu({ signupUrl }: { signupUrl: string }) {
                     {g.name}
                   </p>
                   <ul className="mt-1 grid">
-                    {g.industries.map((i) => item(i.key, i.name, i.hint))}
+                    {g.industries.map((i) => item(i.key, i.slug, i.name, i.hint))}
                   </ul>
                 </div>
               ))}
@@ -252,7 +252,7 @@ export function Site({
             {INDUSTRIES.map((i) => (
               <li key={i.key}>
                 <a
-                  href={signupFor(signupUrl, i.key)}
+                  href={industryPage(i.slug)}
                   onClick={() => rememberIndustry(i.key)}
                   className="block py-1.5 text-[15px]"
                 >
@@ -341,7 +341,7 @@ export function Site({
               return (
                 <a
                   key={k}
-                  href={signupFor(signupUrl, k)}
+                  href={industryPage(i.slug)}
                   onClick={() => rememberIndustry(k)}
                   className="hover:text-[#1A1433]"
                 >

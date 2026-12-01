@@ -10,6 +10,9 @@ use Wurk\Plans\Models\TenantSubscription;
 
 final class EntitlementService implements Entitlements
 {
+    /** Modules that were on for every business until Sprint 28.2 made them switchable. */
+    public const BEFORE_SWITCHES = ['chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'];
+
     /** @var array<string, array{modules: list<string>, limits: array<string, mixed>|null}> */
     private array $memo = [];
 
@@ -48,7 +51,9 @@ final class EntitlementService implements Entitlements
         }
 
         $version = TenantSubscription::query()->with('version')->find($tenantId)?->version;
-        $modules = $version === null ? [] : $version->modules;
+        // A business without a package (made by WURK's staff, or from before packages) keeps the modules every business
+        // had before they could be switched (28.2); a package decides from then on.
+        $modules = $version === null ? self::BEFORE_SWITCHES : $version->modules;
 
         foreach (EntitlementOverride::query()->where('tenant_id', $tenantId)->get() as $override) {
             $modules = $override->granted

@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Checks that every template photo link answers (Sprint 29.2). A broken link means a new business's site would
+show an empty space. Exits 1 and lists the broken ones. Retries twice, so a slow moment at the photo site isn't a
+failure. Usage: scripts/check-template-photos [photos.json]"""
+import concurrent.futures
+import json
+import sys
+import time
+import urllib.request
+
+path = sys.argv[1] if len(sys.argv) > 1 else 'modules/Website/templates/photos/photos.json'
+photos = json.load(open(path))
+
+
+def answers(link: str) -> bool:
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(link.replace('w=1920', 'w=40'), method='GET', headers={'User-Agent': 'WURK photo check'})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                if r.status == 200 and r.headers.get('Content-Type', '').startswith('image/'):
+                    return True
+        except Exception:
+            pass
+        time.sleep(1 + attempt * 2)
+    return False
+
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    results = list(pool.map(lambda p: (p, answers(p['link'])), photos))
+
+broken = [p for p, ok in results if not ok]
+for p in broken:
+    print(f"broken: {p['template']} / {p['slot']} → {p['link']}")
+print(f"{len(photos) - len(broken)} of {len(photos)} template photos answer.")
+sys.exit(1 if broken else 0)

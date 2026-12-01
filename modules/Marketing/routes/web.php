@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Wurk\Marketing\Http\Controllers\Admin\SiteController;
 use Wurk\Marketing\Http\Controllers\MarketingController;
 use Wurk\Marketing\Http\Controllers\SeoController;
+use Wurk\Marketing\Support\IndustryPages;
 
 Route::domain((string) config('wurk.domains.root'))->group(function (): void {
     Route::get('/', [MarketingController::class, 'home'])->name('marketing.home');
@@ -22,6 +23,8 @@ Route::domain((string) config('wurk.domains.root'))->group(function (): void {
     Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('marketing.sitemap');
     Route::get('/llms.txt', [SeoController::class, 'llms'])->name('marketing.llms');
     Route::get('/{key}.txt', [SeoController::class, 'indexNowKey'])->where('key', '[a-f0-9]{32}')->name('marketing.indexnow');
+    // A page for every industry (29.1): wurk.co.za/salons, /mechanics, …
+    Route::get('/{industry}', [MarketingController::class, 'industry'])->whereIn('industry', array_values(IndustryPages::slugs()))->name('marketing.industry');
 });
 
 // The signed-in addresses are never in search results (28.4).

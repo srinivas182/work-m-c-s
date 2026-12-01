@@ -33,7 +33,8 @@ function Meter({
   unit: string;
 }) {
   const pct = included ? Math.min(100, Math.round((used / included) * 100)) : 0;
-  const text = `${num(used)}${unit ? ` ${unit}` : ''}${included ? ` of ${num(included)}${unit ? ` ${unit}` : ''}` : ''}`;
+  // No limit in the package (e.g. unlimited staff, 28.2): say so rather than leave the number on its own.
+  const text = `${num(used)}${unit ? ` ${unit}` : ''}${included ? ` of ${num(included)}${unit ? ` ${unit}` : ''}` : ` · ${__('no limit')}`}`;
   return (
     <div className="grid gap-1.5">
       <div className="flex justify-between gap-3 text-sm">

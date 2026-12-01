@@ -9,8 +9,8 @@
  {
   "template": "education-early-learning",
   "slot": "play",
-  "link": "https://images.pexels.com/photos/5905444/pexels-photo-5905444.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/focused-black-female-teacher-explaining-class-plan-to-pupils-5905444/",
+  "link": "https://images.pexels.com/photos/3276967/pexels-photo-3276967.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/3276967/",
   "licence": "Pexels licence"
  },
  {
@@ -93,8 +93,8 @@
  {
   "template": "fitness-gym-studio",
   "slot": "class",
-  "link": "https://images.pexels.com/photos/7894538/pexels-photo-7894538.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/a-group-of-women-in-black-sportswear-doing-exercise-7894538/",
+  "link": "https://images.pexels.com/photos/3775566/pexels-photo-3775566.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/group-of-women-doing-exercise-inside-the-building-3775566/",
   "licence": "Pexels licence"
  },
  {
@@ -128,8 +128,8 @@
  {
   "template": "health-dental",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/12917374/pexels-photo-12917374.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/dentist-and-her-patient-posing-at-the-camera-12917374/",
+  "link": "https://images.pexels.com/photos/16903641/pexels-photo-16903641.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/16903641/",
   "licence": "Pexels licence"
  },
  {
@@ -205,8 +205,8 @@
  {
   "template": "hospitality-restaurant",
   "slot": "kitchen",
-  "link": "https://images.pexels.com/photos/5794152/pexels-photo-5794152.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/a-man-in-black-shirt-cooking-in-the-kitchen-5794152/",
+  "link": "https://images.pexels.com/photos/14621560/pexels-photo-14621560.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/14621560/",
   "licence": "Pexels licence"
  },
  {
@@ -226,8 +226,8 @@
  {
   "template": "mechanics-panel-auto-electrical",
   "slot": "work",
-  "link": "https://images.pexels.com/photos/6870332/pexels-photo-6870332.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/man-in-blue-coveralls-standing-beside-an-orange-car-using-an-automotive-diagnostic-tool-6870332/",
+  "link": "https://images.pexels.com/photos/4439585/pexels-photo-4439585.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/young-black-man-repairing-vehicle-in-workshop-4439585/",
   "licence": "Pexels licence"
  },
  {
@@ -247,8 +247,8 @@
  {
   "template": "professional-advisory",
   "slot": "meeting",
-  "link": "https://images.pexels.com/photos/8112231/pexels-photo-8112231.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/male-lawyer-talking-to-his-clients-8112231/",
+  "link": "https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/1181396/",
   "licence": "Pexels licence"
  },
  {
@@ -261,8 +261,8 @@
  {
   "template": "professional-agency",
   "slot": "studio",
-  "link": "https://images.pexels.com/photos/39190472/pexels-photo-39190472.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/creative-team-collaborating-in-modern-office-space-39190472/",
+  "link": "https://images.pexels.com/photos/20209020/pexels-photo-20209020.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/20209020/",
   "licence": "Pexels licence"
  },
  {
@@ -310,15 +310,15 @@
  {
   "template": "salon-hair-braids",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/13212603/pexels-photo-13212603.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/person-braiding-a-woman-s-hair-13212603/",
+  "link": "https://images.pexels.com/photos/36587243/pexels-photo-36587243.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/36587243/",
   "licence": "Pexels licence"
  },
  {
   "template": "salon-hair-braids",
   "slot": "story",
-  "link": "https://images.pexels.com/photos/9709014/pexels-photo-9709014.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/a-woman-in-black-clothes-sitting-on-a-barber-chair-while-holding-scissors-9709014/",
+  "link": "https://images.pexels.com/photos/36441633/pexels-photo-36441633.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/36441633/",
   "licence": "Pexels licence"
  },
  {
@@ -366,8 +366,8 @@
  {
   "template": "salon-nails-lashes-barbers",
   "slot": "studio",
-  "link": "https://images.pexels.com/photos/35844833/pexels-photo-35844833.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/modern-hair-salon-interior-with-stylish-lighting-35844833/",
+  "link": "https://images.pexels.com/photos/35157699/pexels-photo-35157699.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/35157699/",
   "licence": "Pexels licence"
  },
  {
@@ -541,8 +541,8 @@
  {
   "template": "barbershop-studio",
   "slot": "work-2",
-  "link": "https://images.pexels.com/photos/7388920/pexels-photo-7388920.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/plump-woman-dying-hair-of-black-man-7388920/",
+  "link": "https://images.pexels.com/photos/18491010/pexels-photo-18491010.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/smiling-young-black-man-with-dreadlocks-posing-in-studio-18491010/",
   "licence": "Pexels licence"
  },
  {
@@ -583,8 +583,8 @@
  {
   "template": "cleaning-home",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/5591903/pexels-photo-5591903.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/woman-cleaning-a-kitchen-counter-5591903/",
+  "link": "https://images.pexels.com/photos/6195198/pexels-photo-6195198.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6195198/",
   "licence": "Pexels licence"
  },
  {
@@ -597,8 +597,8 @@
  {
   "template": "cleaning-commercial",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/6196677/pexels-photo-6196677.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/cleaners-walking-while-holding-cleaning-equipment-6196677/",
+  "link": "https://images.pexels.com/photos/6195197/pexels-photo-6195197.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6195197/",
   "licence": "Pexels licence"
  },
  {
@@ -856,8 +856,8 @@
  {
   "template": "tailor-made-to-measure",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/6765658/pexels-photo-6765658.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/a-tailor-measuring-his-client-using-a-tape-measure-6765658/",
+  "link": "https://images.pexels.com/photos/5934226/pexels-photo-5934226.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5934226/",
   "licence": "Pexels licence"
  },
  {
@@ -1073,8 +1073,8 @@
  {
   "template": "school-high",
   "slot": "lab",
-  "link": "https://images.pexels.com/photos/8924160/pexels-photo-8924160.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/a-boy-and-girl-doing-experiment-in-the-laboratory-8924160/",
+  "link": "https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/a-tutor-teaching-a-student-5311406/",
   "licence": "Pexels licence"
  },
  {
@@ -1262,8 +1262,8 @@
  {
   "template": "rentals-management",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/8815915/pexels-photo-8815915.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/real-estate-agent-handing-house-keys-8815915/",
+  "link": "https://images.pexels.com/photos/6000137/pexels-photo-6000137.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6000137/",
   "licence": "Pexels licence"
  },
  {
@@ -1283,8 +1283,8 @@
  {
   "template": "law-firm",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/8112166/pexels-photo-8112166.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/clients-and-lawyer-in-an-office-8112166/",
+  "link": "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/1181406/",
   "licence": "Pexels licence"
  },
  {
@@ -1318,8 +1318,8 @@
  {
   "template": "beauty-makeup-bridal",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/35538643/pexels-photo-35538643.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/makeup-artist-applying-lipstick-to-a-bride-35538643/",
+  "link": "https://images.pexels.com/photos/26797256/pexels-photo-26797256.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/26797256/",
   "licence": "Pexels licence"
  },
  {
@@ -1346,15 +1346,15 @@
  {
   "template": "health-physio",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/20860622/pexels-photo-20860622.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/physiotherapist-with-exercising-man-20860622/",
+  "link": "https://images.pexels.com/photos/6456299/pexels-photo-6456299.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6456299/",
   "licence": "Pexels licence"
  },
  {
   "template": "health-physio",
   "slot": "rehab",
-  "link": "https://images.pexels.com/photos/20860621/pexels-photo-20860621.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/woman-helping-patient-exercising-20860621/",
+  "link": "https://images.pexels.com/photos/20860607/pexels-photo-20860607.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/20860607/",
   "licence": "Pexels licence"
  },
  {
@@ -1409,15 +1409,15 @@
  {
   "template": "professional-consultant",
   "slot": "workshop",
-  "link": "https://images.pexels.com/photos/8554281/pexels-photo-8554281.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/woman-at-a-business-meeting-standing-next-to-a-whiteboard-and-holding-a-laptop-8554281/",
+  "link": "https://images.pexels.com/photos/6000098/pexels-photo-6000098.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6000098/",
   "licence": "Pexels licence"
  },
  {
   "template": "mechanics-tyres-fitment",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/3807695/pexels-photo-3807695.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/serious-car-mechanic-pumping-up-car-wheel-in-modern-service-garage-3807695/",
+  "link": "https://images.pexels.com/photos/3894030/pexels-photo-3894030.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/vehicle-on-a-car-lift-3894030/",
   "licence": "Pexels licence"
  },
  {
@@ -1430,15 +1430,15 @@
  {
   "template": "hospitality-cafe-bakery",
   "slot": "hero",
-  "link": "https://images.pexels.com/photos/34104120/pexels-photo-34104120.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/delightful-brunch-table-with-pastries-and-coffee-34104120/",
+  "link": "https://images.pexels.com/photos/205961/pexels-photo-205961.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/205961/",
   "licence": "Pexels licence"
  },
  {
   "template": "hospitality-cafe-bakery",
   "slot": "cakes",
-  "link": "https://images.pexels.com/photos/18133723/pexels-photo-18133723.jpeg?auto=compress&cs=tinysrgb&w=1920",
-  "source": "https://www.pexels.com/photo/decorated-birthday-cake-18133723/",
+  "link": "https://images.pexels.com/photos/1721932/pexels-photo-1721932.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/1721932/",
   "licence": "Pexels licence"
  },
  {

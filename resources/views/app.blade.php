@@ -48,7 +48,8 @@
             {{-- The developer credit (Sprint 28.3): WURK's staff set it in Admin → Marketing site; businesses can't change it.
                  Outside the app's root, so every page has it whatever its layout. nofollow on businesses' addresses. --}}
             @php($own = in_array(request()->getHost(), array_map('strval', [config('wurk.domains.root'), config('wurk.domains.app'), config('wurk.domains.admin'), config('wurk.domains.my'), config('wurk.domains.help')]), true))
-            <aside aria-label="Credit" data-wurk-credit class="bg-canvas text-fg-muted px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-xs">
+            {{-- On a phone, the back office's bottom bar is fixed over the foot of the page: room for it, so the link is never hidden. --}}
+            <aside aria-label="Credit" data-wurk-credit class="bg-canvas text-fg-muted px-4 pt-3 text-center text-xs {{ request()->getHost() === config('wurk.domains.root') ? 'pb-[max(1rem,env(safe-area-inset-bottom))]' : 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-4' }}">
                 @if ($credit['url'] !== '')
                     <a href="{{ $credit['url'] }}" rel="{{ $own ? 'noopener' : 'nofollow noopener' }}" target="_blank" class="underline underline-offset-2 hover:no-underline">{{ $credit['text'] }}</a>
                 @else

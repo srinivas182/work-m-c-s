@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Marketing\Http\Controllers;
 
 use Illuminate\Http\Response;
+use Wurk\Marketing\Support\IndustryPages;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Plans\Contracts\Catalog;
 
@@ -108,6 +109,9 @@ final class SeoController
         foreach (self::PAGES as $p) {
             $title = $titles[$p['route']] ?? (($p['params']['page'] ?? '') === 'terms' ? 'Terms of service' : 'Privacy policy');
             $out[] = ['loc' => route($p['route'], $p['params']), 'title' => $title, 'freq' => $p['freq'], 'priority' => $p['priority']];
+        }
+        foreach (IndustryPages::all() as $p) { // 29.1
+            $out[] = ['loc' => route('marketing.industry', ['industry' => $p['slug']]), 'title' => 'WURK for '.$p['name'], 'freq' => 'monthly', 'priority' => '0.8'];
         }
 
         return $out;

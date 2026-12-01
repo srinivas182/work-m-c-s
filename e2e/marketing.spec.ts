@@ -75,3 +75,27 @@ test('the marketing site is accessible and shows live prices, VAT included (Spri
     await expectAccessible(page);
   }
 });
+
+test('each industry has its own page, linked from the menu (Sprint 29)', async ({ page }) => {
+  await page.goto(`${site}/salons`);
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Fill every chair without answering the phone all day.',
+    }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /Start free for salons/ }).first()).toHaveAttribute(
+    'href',
+    /industry=salon-beauty/,
+  );
+  await expect(page.getByRole('link', { name: /Use this design/ }).first()).toHaveAttribute(
+    'href',
+    /template=/,
+  );
+  await expectAccessible(page);
+
+  await page.getByRole('link', { name: 'Barbers' }).last().click();
+  await expect(page).toHaveURL(/\/barbers$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expectAccessible(page);
+});

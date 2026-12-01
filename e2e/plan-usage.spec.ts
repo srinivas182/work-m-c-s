@@ -9,7 +9,8 @@ test('an owner sees their plan and usage, sets a spending limit, and can downloa
 
   await page.goto(`/${handle}/settings/credits`);
   await expect(page.getByRole('heading', { level: 1, name: 'Plan & usage' })).toBeVisible();
-  await expect(page.getByRole('progressbar', { name: 'Team members' })).toBeVisible();
+  // Unlimited staff on every package (Sprint 28.2): no meter, just the count and "no limit".
+  await expect(page.getByText(/^\d+ · no limit$/).first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Download statement (CSV)' })).toHaveAttribute(
     'href',
     /statement\.csv$/,

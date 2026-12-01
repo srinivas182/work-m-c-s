@@ -4,6 +4,8 @@
  */
 export interface Industry {
   key: string;
+  /** The industry page's address on the marketing site (Sprint 29.1), e.g. /salons. */
+  slug: string;
   name: string;
   /** Who it's for, in the owner's words (shown in the menu and searched). */
   hint: string;
@@ -23,11 +25,22 @@ export const GROUPS: IndustryGroup[] = [
     name: 'Beauty & wellness',
     photo: 'group-beauty',
     industries: [
-      { key: 'salon-beauty', name: 'Salons', hint: 'Hair, braids, nails, lashes' },
-      { key: 'barbershop', name: 'Barbers', hint: 'Barbershops and mobile barbers' },
-      { key: 'spa-wellness', name: 'Spas & wellness', hint: 'Day spas, massage, therapists' },
+      { key: 'salon-beauty', slug: 'salons', name: 'Salons', hint: 'Hair, braids, nails, lashes' },
+      {
+        key: 'barbershop',
+        slug: 'barbers',
+        name: 'Barbers',
+        hint: 'Barbershops and mobile barbers',
+      },
+      {
+        key: 'spa-wellness',
+        slug: 'spas',
+        name: 'Spas & wellness',
+        hint: 'Day spas, massage, therapists',
+      },
       {
         key: 'beauty-supplies',
+        slug: 'beauty-supplies',
         name: 'Beauty supplies',
         hint: 'Beauty stores and skin care brands',
       },
@@ -38,8 +51,18 @@ export const GROUPS: IndustryGroup[] = [
     name: 'Health & fitness',
     photo: 'hero-clinic',
     industries: [
-      { key: 'health', name: 'Doctors & dentists', hint: 'Practices, clinics, physio' },
-      { key: 'fitness', name: 'Gyms & trainers', hint: 'Gyms, studios, personal trainers' },
+      {
+        key: 'health',
+        slug: 'doctors-and-dentists',
+        name: 'Doctors & dentists',
+        hint: 'Practices, clinics, physio',
+      },
+      {
+        key: 'fitness',
+        slug: 'gyms',
+        name: 'Gyms & trainers',
+        hint: 'Gyms, studios, personal trainers',
+      },
     ],
   },
   {
@@ -49,22 +72,35 @@ export const GROUPS: IndustryGroup[] = [
     industries: [
       {
         key: 'spaza-grocery',
+        slug: 'spaza-shops',
         name: 'Spaza & grocery',
         hint: 'Corner shops, fresh produce, wholesale',
       },
       {
         key: 'hospitality',
+        slug: 'restaurants',
         name: 'Restaurants & guesthouses',
         hint: 'Restaurants, takeaways, B&Bs',
       },
-      { key: 'catering', name: 'Catering', hint: 'Events, offices, home kitchens' },
-      { key: 'retail', name: 'Retail', hint: 'Boutiques and general stores' },
+      {
+        key: 'catering',
+        slug: 'caterers',
+        name: 'Catering',
+        hint: 'Events, offices, home kitchens',
+      },
+      { key: 'retail', slug: 'retail-shops', name: 'Retail', hint: 'Boutiques and general stores' },
       {
         key: 'tailoring-fashion',
+        slug: 'tailors',
         name: 'Tailoring & fashion',
         hint: 'Tailors, labels, alterations',
       },
-      { key: 'agriculture', name: 'Agriculture', hint: 'Farms, agri supplies, co-ops' },
+      {
+        key: 'agriculture',
+        slug: 'farms',
+        name: 'Agriculture',
+        hint: 'Farms, agri supplies, co-ops',
+      },
     ],
   },
   {
@@ -74,15 +110,32 @@ export const GROUPS: IndustryGroup[] = [
     industries: [
       {
         key: 'car-mechanics',
+        slug: 'mechanics',
         name: 'Mechanics',
         hint: 'Workshops, panel beaters, auto electricians',
       },
-      { key: 'car-wash', name: 'Car wash', hint: 'Car washes and detailing' },
-      { key: 'cleaning', name: 'Cleaning', hint: 'Home, office and specialist cleaning' },
-      { key: 'trades-home', name: 'Trades', hint: 'Plumbing, electrical, solar, building' },
-      { key: 'security', name: 'Security', hint: 'Armed response, guarding, installations' },
+      { key: 'car-wash', slug: 'car-washes', name: 'Car wash', hint: 'Car washes and detailing' },
+      {
+        key: 'cleaning',
+        slug: 'cleaning-services',
+        name: 'Cleaning',
+        hint: 'Home, office and specialist cleaning',
+      },
+      {
+        key: 'trades-home',
+        slug: 'trades',
+        name: 'Trades',
+        hint: 'Plumbing, electrical, solar, building',
+      },
+      {
+        key: 'security',
+        slug: 'security-companies',
+        name: 'Security',
+        hint: 'Armed response, guarding, installations',
+      },
       {
         key: 'transport-logistics',
+        slug: 'transport',
         name: 'Transport',
         hint: 'Shuttles, tours, couriers, removals',
       },
@@ -93,16 +146,33 @@ export const GROUPS: IndustryGroup[] = [
     name: 'Schools & community',
     photo: 'group-schools',
     industries: [
-      { key: 'school', name: 'Schools & colleges', hint: 'Schools and skills academies' },
+      {
+        key: 'school',
+        slug: 'schools',
+        name: 'Schools & colleges',
+        hint: 'Schools and skills academies',
+      },
       {
         key: 'education-training',
+        slug: 'tutors',
         name: 'Tutors & training',
         hint: 'Tutors, classes, crèches, early learning',
       },
-      { key: 'church-ngo', name: 'Churches & NGOs', hint: 'Ministries, charities, NGOs' },
-      { key: 'funeral-services', name: 'Funeral services', hint: 'Funeral homes and cover' },
+      {
+        key: 'church-ngo',
+        slug: 'churches-and-ngos',
+        name: 'Churches & NGOs',
+        hint: 'Ministries, charities, NGOs',
+      },
+      {
+        key: 'funeral-services',
+        slug: 'funeral-services',
+        name: 'Funeral services',
+        hint: 'Funeral homes and cover',
+      },
       {
         key: 'events-creative',
+        slug: 'events',
         name: 'Events & creative',
         hint: 'Photographers, venues, planners',
       },
@@ -115,15 +185,22 @@ export const GROUPS: IndustryGroup[] = [
     industries: [
       {
         key: 'professional-services',
+        slug: 'consultants',
         name: 'Consultants & agencies',
         hint: 'Advisers, agencies, consultants',
       },
       {
         key: 'legal-accounting',
+        slug: 'attorneys-and-accountants',
         name: 'Legal & accounting',
         hint: 'Attorneys, accountants, bookkeepers',
       },
-      { key: 'real-estate', name: 'Real estate', hint: 'Estate agents, rentals, developments' },
+      {
+        key: 'real-estate',
+        slug: 'estate-agents',
+        name: 'Real estate',
+        hint: 'Estate agents, rentals, developments',
+      },
     ],
   },
 ];
@@ -149,4 +226,9 @@ export function signupFor(signupUrl: string, industry?: string, extra = ''): str
     .filter(Boolean)
     .join('&');
   return q ? `${signupUrl}?${q}` : signupUrl;
+}
+
+/** The industry's own page on the marketing site (Sprint 29.1). */
+export function industryPage(slug: string): string {
+  return `/${slug}`;
 }

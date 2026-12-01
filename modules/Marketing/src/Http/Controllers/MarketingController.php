@@ -10,9 +10,11 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Marketing\Actions\RecordContactMessage;
 use Wurk\Marketing\Support\HeadlineTest;
+use Wurk\Marketing\Support\IndustryPages;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Security\Contracts\PlatformSettings;
+use Wurk\Website\Contracts\SiteTemplates;
 
 /** wurk.co.za. Pages are server-rendered for search engines (Inertia SSR on this host only). */
 final class MarketingController
@@ -44,6 +46,38 @@ final class MarketingController
         $packages = $this->catalog->onSale();
 
         return $this->page('Marketing::Pricing', ['packages' => $packages, 'foundingLeft' => $site->foundingPlacesLeft()], jsonLd: [$this->software($packages)]);
+    }
+
+    /** An industry's page (29.1): what WURK does for that trade, its three designs, the price and its questions. */
+    public function industry(string $industry, SiteTemplates $templates): Response
+    {
+        $page = IndustryPages::bySlug($industry) ?? abort(404);
+        $category = collect($templates->catalogue())->firstWhere('key', $page['key']);
+        $designs = array_map(fn (array $t) => ['key' => $t['key'], 'name' => $t['name'], 'description' => $t['description'], 'colour' => $t['colour'], 'image' => $t['image']],
+            (array) ($category['templates'] ?? []));
+        $related = array_values(array_map(fn (array $p) => ['slug' => $p['slug'], 'name' => $p['name']],
+            array_filter(IndustryPages::all(), fn (array $p) => $p['group'] === $page['group'] && $p['slug'] !== $page['slug'])));
+        $root = 'https://'.config('wurk.domains.root');
+        $url = $root.'/'.$page['slug'];
+        $faq = array_map(fn (array $f) => ['q' => $f[0], 'a' => $f[1]], $page['faq']);
+        $from = collect($this->catalog->onSale())->min(fn (array $p) => (int) $p['monthly_cents']);
+
+        return $this->page('Marketing::Industry', [
+            'industry' => [...$page, 'faq' => $faq, 'groupName' => IndustryPages::GROUPS[$page['group']] ?? ''],
+            'designs' => $designs, 'related' => $related, 'fromCents' => $from === null ? null : (int) round($from * 1.15),
+            'previewBase' => 'https://'.config('wurk.domains.app').'/templates',
+        ], jsonLd: [
+            ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => 'WURK for '.$page['name'], 'serviceType' => 'Business management software',
+                'description' => $page['lead'], 'url' => $url, 'areaServed' => 'ZA', 'provider' => ['@type' => 'Organization', 'name' => 'WURK', 'url' => $root.'/'],
+                ...($from === null ? [] : ['offers' => ['@type' => 'Offer', 'priceCurrency' => 'ZAR', 'price' => number_format(round($from * 1.15 / 100), 2, '.', ''),
+                    'priceSpecification' => ['@type' => 'UnitPriceSpecification', 'price' => number_format(round($from * 1.15 / 100), 2, '.', ''), 'priceCurrency' => 'ZAR',
+                        'billingDuration' => 'P1M', 'valueAddedTaxIncluded' => true]]])],
+            $this->faqPage($faq),
+            ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'WURK', 'item' => $root.'/'],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $page['name'], 'item' => $url],
+            ]],
+        ]);
     }
 
     public function faq(): Response
