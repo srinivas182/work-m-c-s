@@ -32,6 +32,7 @@ interface Extras {
   pause_on: boolean;
   pause_rand: number;
   addons: Record<string, number | null>;
+  yearly_bonus_site: boolean;
   yearly_bonus_credits: number;
   keep_days: number;
   delete: boolean;
@@ -116,6 +117,26 @@ function ExtrasSettings({ extras }: { extras: Extras }) {
               ))}
             </div>
           </fieldset>
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={form.data.yearly_bonus_site}
+              onChange={(e) => form.setData('yearly_bonus_site', e.target.checked)}
+            />
+            <span>
+              <span className="font-medium">
+                {__('Yearly bonus: a free .co.za domain and a website built by WURK')}
+              </span>
+              <span className="text-fg-muted block">
+                {__('After each yearly payment the owner chooses a name; requests wait in')}{' '}
+                <a className="text-link underline" href="/billing/bonuses">
+                  {__('Yearly bonuses')}
+                </a>
+                .
+              </span>
+            </span>
+          </label>
           <Field
             label={__('Bonus AI credits with every yearly payment')}
             error={form.errors.yearly_bonus_credits}
@@ -150,7 +171,7 @@ function ExtrasSettings({ extras }: { extras: Extras }) {
                 <span className="font-medium">{__('Remove it for good after that')}</span>
                 <span className="text-fg-muted block">
                   {__(
-                    'Owners are emailed a week before, with how to download it or start again. Removed data can’t be brought back.',
+                    'Owners are emailed a week before, with how to download it or start again. Removed data can’t be brought back. Switch off to keep it until someone removes it.',
                   )}
                 </span>
               </span>

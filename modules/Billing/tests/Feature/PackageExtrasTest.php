@@ -14,6 +14,7 @@ use Wurk\Billing\Mail\ClosedDataMail;
 use Wurk\Billing\Models\BillingAccount;
 use Wurk\Billing\Models\Payment;
 use Wurk\Billing\Models\PaymentMethod;
+use Wurk\Billing\Models\YearlyBonus;
 use Wurk\Billing\Support\BillingSettings;
 use Wurk\Billing\Support\Payments;
 use Wurk\Credits\Contracts\CreditWallet;
@@ -161,14 +162,32 @@ it('adds a feature free during a trial and includes it in the first payment; nev
     expect(($this->charged)())->toBe([['subscription', 29900 + 6900]]);
 });
 
-it('gives bonus credits with every yearly payment, and none with a monthly one', function () {
+it('earns a free .co.za domain and a WURK-built website with every yearly payment; the owner claims it and WURK delivers it', function () {
     ($this->onMonthly)('yearly');
     app(Payments::class)->chargeSaved($this->glow->id, 'subscription', 260000, ['package' => 'start', 'period' => 'yearly']);
-    $balance = app(TenantContext::class)->run($this->glow, fn () => app(CreditWallet::class)->balance());
-    expect($balance['balance_milli'] - $balance['allowance_milli'])->toBe(500 * 1000);
+    app(Payments::class)->chargeSaved($this->glow->id, 'subscription', 260000, ['package' => 'start', 'period' => 'yearly']);
+    expect(YearlyBonus::query()->count())->toBe(2); // one per yearly period
+    YearlyBonus::query()->orderBy('period_start')->first()->update(['status' => 'done']);
+
+    $this->actingAs($this->owner)->get($this->app('/glow-salon/settings/billing'))->assertInertia(fn (Assert $p) => $p->where('bonus.status', 'waiting')->where('yearlyBonusSite', true));
+    $this->actingAs($this->owner)->post($this->app('/glow-salon/settings/billing/bonus'), ['domain' => 'glow salon.com', 'wants_build' => true])->assertSessionHasErrors('domain');
+    $this->actingAs($this->owner)->post($this->app('/glow-salon/settings/billing/bonus'), ['domain' => 'GlowSalon.co.za', 'wants_build' => true])->assertSessionHas('status');
+
+    $staff = $this->staffWithRole('finance', 'money@wurk.co.za');
+    $this->actingAs($staff)->get($this->admin('/billing/bonuses'))->assertInertia(fn (Assert $p) => $p->where('bonuses.0.domain', 'glowsalon.co.za')->where('bonuses.0.status', 'requested'));
+    $id = YearlyBonus::query()->where('status', 'requested')->value('id');
+    $this->actingAs($staff)->put($this->admin('/billing/bonuses/'.$id.'/done'))->assertSessionHas('status');
+    expect(YearlyBonus::query()->where('status', '!=', 'done')->count())->toBe(0);
+
+    // Bonus AI credits too, when WURK offers them (none by default).
+    $balance = fn () => app(TenantContext::class)->run($this->glow, fn () => app(CreditWallet::class)->balance());
+    expect($balance()['balance_milli'] - $balance()['allowance_milli'])->toBe(0);
+    app(PackageExtras::class)->save([...app(PackageExtras::class)->all(), 'yearly_bonus_credits' => 500], null);
+    app(Payments::class)->chargeSaved($this->glow->id, 'subscription', 260000, ['package' => 'start', 'period' => 'yearly']);
+    expect($balance()['balance_milli'] - $balance()['allowance_milli'])->toBe(500 * 1000);
 });
 
-it('keeps a closed business’s data, warns a week before, and removes it only when WURK has switched that on', function () {
+it('keeps a closed business’s data 30 days, warns a week before, then removes it — unless WURK has switched that off', function () {
     Mail::fake();
     ($this->onMonthly)();
     app(Catalog::class)->cancel($this->glow->id, null);
@@ -177,22 +196,23 @@ it('keeps a closed business’s data, warns a week before, and removes it only w
     $closedAt = TenantSubscription::query()->find($this->glow->id)->cancel_at;
 
     $this->actingAs($this->owner)->get($this->app('/glow-salon/settings/billing'))->assertInertia(fn (Assert $p) => $p->where('reason', 'closed')
-        ->where('closed.keep_until', fn ($d) => $closedAt->copy()->addDays(90)->isSameDay($d)));
+        ->where('closed.keep_until', fn ($d) => $closedAt->copy()->addDays(30)->isSameDay($d)));
     $this->actingAs($this->owner)->get($this->app('/glow-salon/settings/your-data'))->assertOk(); // download it any time
 
-    $this->travelTo($closedAt->copy()->addDays(82));
+    $this->travelTo($closedAt->copy()->addDays(22));
     $this->artisan('billing:closed-data');
     Mail::assertNothingSent();
-    $this->travelTo($closedAt->copy()->addDays(84));
+    $this->travelTo($closedAt->copy()->addDays(24));
     $this->artisan('billing:closed-data');
     $this->artisan('billing:closed-data');
     Mail::assertSent(ClosedDataMail::class, 1);
 
-    $this->travelTo($closedAt->copy()->addDays(91));
+    $this->travelTo($closedAt->copy()->addDays(31));
+    app(PackageExtras::class)->save([...app(PackageExtras::class)->all(), 'closed' => ['keep_days' => 30, 'delete' => false]], null);
     $this->artisan('billing:closed-data');
-    expect(Tenant::query()->find($this->glow->id)->status)->toBe('active'); // removal is off by default
+    expect(Tenant::query()->find($this->glow->id)->status)->toBe('active'); // WURK switched removal off
 
-    app(PackageExtras::class)->save([...app(PackageExtras::class)->all(), 'closed' => ['keep_days' => 90, 'delete' => true]], null);
+    app(PackageExtras::class)->save([...app(PackageExtras::class)->all(), 'closed' => ['keep_days' => 30, 'delete' => true]], null);
     $this->artisan('billing:closed-data');
     expect(Tenant::query()->find($this->glow->id))->status->toBe('deleted')->purged_at->not->toBeNull();
 });
@@ -201,10 +221,10 @@ it('lets WURK’s staff set the extras in rand including VAT', function () {
     $staff = $this->staffWithRole('finance', 'money@wurk.co.za');
     $this->actingAs($staff)->get($this->admin('/billing/settings'))->assertInertia(fn (Assert $p) => $p->where('extras.pause_rand', 99)->where('extras.addons.shop', 139));
     $this->actingAs($staff)->put($this->admin('/billing/extras'), ['pause_on' => true, 'pause_rand' => 99, 'addons' => ['shop' => 149],
-        'yearly_bonus_credits' => 1000, 'keep_days' => 60, 'delete' => true])->assertSessionHasErrors(['addons.shop' => 'R149 can’t be charged exactly once VAT is added. Try R147 or R151.']);
+        'yearly_bonus_site' => true, 'yearly_bonus_credits' => 1000, 'keep_days' => 60, 'delete' => true])->assertSessionHasErrors(['addons.shop' => 'R149 can’t be charged exactly once VAT is added. Try R147 or R151.']);
     $this->actingAs($staff)->put($this->admin('/billing/extras'), ['pause_on' => true, 'pause_rand' => 69, 'addons' => ['shop' => 199, 'loyalty' => null],
-        'yearly_bonus_credits' => 1000, 'keep_days' => 60, 'delete' => true])->assertSessionHasNoErrors();
+        'yearly_bonus_site' => false, 'yearly_bonus_credits' => 1000, 'keep_days' => 60, 'delete' => true])->assertSessionHasNoErrors();
     $e = app(PackageExtras::class)->all();
     expect($e['pause']['monthly_cents'])->toBe(6000)->and($e['addons'])->toBe(['shop' => 17304])
-        ->and($e['yearly_bonus_credits'])->toBe(1000)->and($e['closed'])->toBe(['keep_days' => 60, 'delete' => true]);
+        ->and($e['yearly_bonus_credits'])->toBe(1000)->and($e['yearly_bonus_site'])->toBeFalse()->and($e['closed'])->toBe(['keep_days' => 60, 'delete' => true]);
 });

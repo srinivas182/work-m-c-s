@@ -168,7 +168,10 @@ final readonly class Payments
                 $this->context->run($tenant, fn () => $this->wallet->grant('allowance', $credits * 1000, 'allowance:'.$start->format('Y-m'), "Monthly allowance ({$credits} credits)"));
             }
             $bonus = $this->extras->all()['yearly_bonus_credits'];
-            if (! $paused && ($sub['period'] ?? '') === 'yearly' && $bonus > 0) { // 30b: a thank-you for paying yearly
+            if (! $paused && ($sub['period'] ?? '') === 'yearly' && $this->extras->all()['yearly_bonus_site']) {
+                YearlyBonuses::earn($payment->tenant_id, $start); // 30b: a free .co.za domain and a website built by WURK
+            }
+            if (! $paused && ($sub['period'] ?? '') === 'yearly' && $bonus > 0) { // 30b: bonus credits, when WURK offers them
                 $this->context->run($tenant, fn () => $this->wallet->grant('purchase', $bonus * 1000, 'yearly-bonus:'.$start->format('Y-m-d'), "Yearly bonus ({$bonus} credits)"));
             }
         }

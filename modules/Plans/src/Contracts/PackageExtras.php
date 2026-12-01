@@ -22,11 +22,11 @@ interface PackageExtras
     public const MAX_PAUSE_MONTHS = 3;
 
     /**
-     * @return array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}}
+     * @return array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_site: bool, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}}
      */
     public function all(): array;
 
-    /** @param array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}} $extras */
+    /** @param array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_site: bool, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}} $extras */
     public function save(array $extras, ?string $by): void;
 
     /** The add-on's monthly price (excl. VAT), or null when it isn't sold. */

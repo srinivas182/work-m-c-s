@@ -13,7 +13,8 @@ use Wurk\Security\Contracts\PlatformSettings;
  *
  * - pause: an owner on a monthly package pauses for 1–3 months at a small monthly price; the website stays up.
  * - addons: one module added to a package that doesn't include it, per month.
- * - yearly_bonus_credits: AI credits given once with every yearly payment (on top of 2 months free).
+ * - yearly_bonus_site: with every yearly payment, a free .co.za domain for that year and a website built by WURK.
+ * - yearly_bonus_credits: AI credits given with every yearly payment (0 = none).
  * - closed: how long a closed business's data is kept, and whether it's removed automatically after that.
  */
 final readonly class ConfiguredPackageExtras implements PackageExtras
@@ -21,7 +22,7 @@ final readonly class ConfiguredPackageExtras implements PackageExtras
     public function __construct(private PlatformSettings $settings) {}
 
     /**
-     * @return array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}}
+     * @return array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_site: bool, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}}
      */
     public function all(): array
     {
@@ -42,12 +43,13 @@ final readonly class ConfiguredPackageExtras implements PackageExtras
         return [
             'pause' => ['on' => (bool) ($pause['on'] ?? true), 'monthly_cents' => max(0, (int) ($pause['monthly_cents'] ?? PackageExtras::PAUSE_CENTS))],
             'addons' => $addons,
-            'yearly_bonus_credits' => max(0, (int) ($s['yearly_bonus_credits'] ?? 500)),
-            'closed' => ['keep_days' => max(30, (int) ($closed['keep_days'] ?? 90)), 'delete' => (bool) ($closed['delete'] ?? false)],
+            'yearly_bonus_site' => (bool) ($s['yearly_bonus_site'] ?? true),
+            'yearly_bonus_credits' => max(0, (int) ($s['yearly_bonus_credits'] ?? 0)),
+            'closed' => ['keep_days' => max(30, (int) ($closed['keep_days'] ?? 30)), 'delete' => (bool) ($closed['delete'] ?? true)],
         ];
     }
 
-    /** @param array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}} $extras */
+    /** @param array{pause: array{on: bool, monthly_cents: int}, addons: array<string, int>, yearly_bonus_site: bool, yearly_bonus_credits: int, closed: array{keep_days: int, delete: bool}} $extras */
     public function save(array $extras, ?string $by): void
     {
         $this->settings->set('package_extras', $extras, $by);

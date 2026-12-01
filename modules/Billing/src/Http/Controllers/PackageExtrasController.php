@@ -11,8 +11,10 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Wurk\Billing\Models\BillingAccount;
+use Wurk\Billing\Models\YearlyBonus;
 use Wurk\Billing\Support\Payments;
 use Wurk\Billing\Support\Proration;
+use Wurk\Billing\Support\YearlyBonuses;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Contracts\PackageExtras;
@@ -65,6 +67,8 @@ final readonly class PackageExtrasController
                 'on' => in_array($module, $modules, true),
             ], array_keys($extras['addons']), $extras['addons']))),
             'yearlyBonusCredits' => $extras['yearly_bonus_credits'],
+            'yearlyBonusSite' => $extras['yearly_bonus_site'],
+            'bonus' => YearlyBonuses::current(app(TenantContext::class)->id()),
         ];
     }
 
@@ -128,6 +132,18 @@ final readonly class PackageExtrasController
         return $result['url'] === null
             ? back()->with('warning', 'Card payments aren’t available right now. Please try again shortly.')
             : Inertia::location($result['url']);
+    }
+
+    /** The owner claims the yearly bonus: the domain they want, and whether WURK builds the website. */
+    public function claimBonus(Request $request): RedirectResponse
+    {
+        $request->merge(['domain' => strtolower(trim((string) $request->input('domain')))]); // GlowSalon.co.za is fine
+        $d = $request->validate(['domain' => ['required', 'string', 'max:120', 'regex:'.YearlyBonuses::DOMAIN], 'wants_build' => ['required', 'boolean'], 'notes' => ['nullable', 'string', 'max:1000']],
+            ['domain.regex' => 'Enter a name ending in .co.za, like glowsalon.co.za.']);
+        $bonus = YearlyBonus::query()->where('tenant_id', $this->context->id())->where('status', '!=', 'done')->latest('period_start')->firstOrFail();
+        $bonus->update(['domain' => strtolower($d['domain']), 'wants_build' => (bool) $d['wants_build'], 'notes' => $d['notes'] ?? null, 'status' => 'requested', 'requested_at' => now()]);
+
+        return back()->with('status', 'Thanks! WURK registers '.strtolower($d['domain']).' for you (if it’s free) and gets in touch within 2 working days.');
     }
 
     public function remove(Request $request, string $module): RedirectResponse

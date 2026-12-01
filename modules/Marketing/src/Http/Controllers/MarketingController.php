@@ -48,7 +48,7 @@ final class MarketingController
 
         $e = app(PackageExtras::class)->all(); // 30b
         $extras = ['pause_cents' => $e['pause']['on'] ? (int) round($e['pause']['monthly_cents'] * 1.15) : null,
-            'addon_from_cents' => $e['addons'] === [] ? null : (int) round(min($e['addons']) * 1.15), 'yearly_bonus_credits' => $e['yearly_bonus_credits']];
+            'addon_from_cents' => $e['addons'] === [] ? null : (int) round(min($e['addons']) * 1.15), 'yearly_bonus_credits' => $e['yearly_bonus_credits'], 'yearly_bonus_site' => $e['yearly_bonus_site']];
 
         return $this->page('Marketing::Pricing', ['packages' => $packages, 'foundingLeft' => $site->foundingPlacesLeft(), 'extras' => $extras], jsonLd: [$this->software($packages)]);
     }

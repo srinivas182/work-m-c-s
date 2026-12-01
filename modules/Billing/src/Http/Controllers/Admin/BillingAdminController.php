@@ -16,6 +16,7 @@ use Wurk\Billing\Events\PaymentChargedBack;
 use Wurk\Billing\Models\CreditNote;
 use Wurk\Billing\Models\Invoice;
 use Wurk\Billing\Models\Payment;
+use Wurk\Billing\Models\YearlyBonus;
 use Wurk\Billing\Support\BillingSettings;
 use Wurk\Billing\Support\Dunning;
 use Wurk\Billing\Support\Invoices;
@@ -93,7 +94,28 @@ final class BillingAdminController
         }
 
         return ['pause_on' => $e['pause']['on'], 'pause_rand' => $rand($e['pause']['monthly_cents']), 'addons' => $addons,
-            'yearly_bonus_credits' => $e['yearly_bonus_credits'], 'keep_days' => $e['closed']['keep_days'], 'delete' => $e['closed']['delete']];
+            'yearly_bonus_site' => $e['yearly_bonus_site'], 'yearly_bonus_credits' => $e['yearly_bonus_credits'], 'keep_days' => $e['closed']['keep_days'], 'delete' => $e['closed']['delete']];
+    }
+
+    /** Yearly bonuses to deliver (30b): register the domain, build the site, mark done. */
+    public function bonuses(TenantDirectory $tenants): Response
+    {
+        Gate::authorize('invoices.manage');
+        $rows = YearlyBonus::query()->whereIn('status', ['requested', 'waiting'])->orderByRaw("case when status = 'requested' then 0 else 1 end")->orderBy('requested_at')->limit(200)->get();
+
+        return Inertia::render('Billing::Admin/Bonuses', ['bonuses' => $rows->map(fn (YearlyBonus $b) => ['id' => $b->id, 'business' => $tenants->find($b->tenant_id)?->displayName() ?? $b->tenant_id,
+            'handle' => $tenants->find($b->tenant_id)?->handle(), 'status' => $b->status, 'domain' => $b->domain, 'wants_build' => $b->wants_build, 'notes' => $b->notes,
+            'requested_at' => $b->requested_at?->toIso8601String(), 'earned' => $b->period_start->toIso8601String()])->all()]);
+    }
+
+    public function bonusDone(Request $request, string $bonus, AuditLog $audit): RedirectResponse
+    {
+        Gate::authorize('invoices.manage');
+        $b = YearlyBonus::query()->findOrFail($bonus);
+        $b->update(['status' => 'done', 'done_at' => now(), 'done_by' => (string) $request->user()?->getAuthIdentifier()]);
+        $audit->record('billing.yearly_bonus_done', 'tenant', $b->tenant_id, ['domain' => $b->domain, 'built' => $b->wants_build]);
+
+        return back()->with('status', 'Marked as delivered.');
     }
 
     /** Package extras (Sprint 30b): pause, add-ons, the yearly bonus, and closed businesses' data. */
@@ -103,7 +125,7 @@ final class BillingAdminController
         $d = $request->validate([
             'pause_on' => ['required', 'boolean'], 'pause_rand' => ['required', 'integer', 'min:0', 'max:5000'],
             'addons' => ['array'], 'addons.*' => ['nullable', 'integer', 'min:1', 'max:20000'],
-            'yearly_bonus_credits' => ['required', 'integer', 'min:0', 'max:100000'],
+            'yearly_bonus_site' => ['required', 'boolean'], 'yearly_bonus_credits' => ['required', 'integer', 'min:0', 'max:100000'],
             'keep_days' => ['required', 'integer', 'min:30', 'max:3650'], 'delete' => ['required', 'boolean'],
         ]);
         // Prices are whole rand including VAT; each must come to exactly that once VAT is added (R79 can't; R78 and R80 can).
@@ -128,7 +150,7 @@ final class BillingAdminController
             throw ValidationException::withMessages($unreachable);
         }
         $saved = ['pause' => ['on' => (bool) $d['pause_on'], 'monthly_cents' => $pauseCents], 'addons' => $addons,
-            'yearly_bonus_credits' => (int) $d['yearly_bonus_credits'], 'closed' => ['keep_days' => (int) $d['keep_days'], 'delete' => (bool) $d['delete']]];
+            'yearly_bonus_site' => (bool) $d['yearly_bonus_site'], 'yearly_bonus_credits' => (int) $d['yearly_bonus_credits'], 'closed' => ['keep_days' => (int) $d['keep_days'], 'delete' => (bool) $d['delete']]];
         $extras->save($saved, (string) $request->user()?->getAuthIdentifier());
         $audit->record('billing.package_extras', 'platform', 'package_extras', $saved);
 

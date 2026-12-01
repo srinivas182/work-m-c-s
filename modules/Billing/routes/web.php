@@ -28,6 +28,7 @@ Route::tenant(function (): void {
         Route::post('/pause', [PackageExtrasController::class, 'pause'])->middleware('throttle:10,1,.pause')->name('.pause'); // 30b
         Route::post('/resume', [PackageExtrasController::class, 'resume'])->name('.resume');
         Route::post('/addons', [PackageExtrasController::class, 'add'])->middleware('throttle:10,1,.addons')->name('.addons');
+        Route::post('/bonus', [PackageExtrasController::class, 'claimBonus'])->middleware('throttle:10,1,.bonus')->name('.bonus');
         Route::delete('/addons/{module}', [PackageExtrasController::class, 'remove'])->where('module', '[a-z-]+')->name('.addons.remove');
         Route::get('/return', [BillingController::class, 'returned'])->name('.return');
         Route::post('/debit-order', [DebitOrderController::class, 'store'])->middleware('throttle:5,10,.debit-order')->name('.debit-order');
@@ -55,6 +56,8 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::get('/billing/settings', [BillingAdminController::class, 'settings'])->name('admin.billing.settings');
     Route::put('/billing/settings', [BillingAdminController::class, 'saveSettings'])->name('admin.billing.settings.save');
     Route::put('/billing/trials', [BillingAdminController::class, 'saveTrials'])->name('admin.billing.trials'); // 30
+    Route::get('/billing/bonuses', [BillingAdminController::class, 'bonuses'])->name('admin.billing.bonuses'); // 30b
+    Route::put('/billing/bonuses/{bonus}/done', [BillingAdminController::class, 'bonusDone'])->whereUlid('bonus')->name('admin.billing.bonuses.done');
     Route::put('/billing/extras', [BillingAdminController::class, 'saveExtras'])->name('admin.billing.extras'); // 30b
     Route::post('/billing/payments/{payment}/chargeback', [BillingAdminController::class, 'chargeback'])->name('admin.billing.chargeback');
     Route::get('/billing/failed', [BillingAdminController::class, 'queue'])->name('admin.billing.failed');

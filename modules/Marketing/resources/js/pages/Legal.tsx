@@ -76,7 +76,7 @@ function terms({ company, contact }: LegalProps): Section[] {
         'You can cancel at any time in Settings → Billing. Your business stays open until the end of the period you’ve paid for and is not renewed after that. Monthly payments are not refunded for part of a month; where the Consumer Protection Act applies to your business, you keep every right it gives you.',
         'Instead of cancelling, a business on a monthly package can pause for 1 to 3 months at the pause price shown on the Pricing page. The pause starts when the paid month ends; the website and chat stay on, other features rest, and nothing is deleted. You can resume at any time, and the package is charged again from then.',
         'You can add one feature to a package that doesn’t include it, at the add-on price shown when you add it. You pay for the rest of the current period straight away and the add-on renews with your package. Removing it stops it at the end of the period you’ve paid for.',
-        'After a business closes, we keep its data for 90 days so you can download all of it or start again where you left off; we email you a week before the end. After that we delete your business and its data when you ask us to, or in our regular clean-up of closed businesses, except what the law requires us to keep (such as invoices and health records for the periods the law sets).',
+        'After a business closes, we keep its data for 30 days so you can download all of it or start again where you left off; we email you a week before the end. After that we delete your business and its data automatically, except what the law requires us to keep (such as invoices and health records for the periods the law sets).',
       ],
     },
     {
@@ -233,7 +233,7 @@ function privacy({ company, contact }: LegalProps): Section[] {
       id: 'keep',
       title: '6. How long we keep it',
       body: [
-        'While your business uses WURK, and for 90 days after it closes (so it can download everything or start again). After that it is deleted when the business asks, or in our regular clean-up of closed businesses, except what the law requires us to keep: invoices and tax records for 5 years, and health records for the periods health law sets (at least 6 years).',
+        'While your business uses WURK, and for 30 days after it closes (so it can download everything or start again). After that it is deleted automatically, except what the law requires us to keep: invoices and tax records for 5 years, and health records for the periods health law sets (at least 6 years).',
         'Backups are kept for a limited time and then overwritten.',
       ],
     },

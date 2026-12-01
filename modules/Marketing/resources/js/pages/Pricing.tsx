@@ -5,6 +5,7 @@ interface Extras {
   pause_cents: number | null;
   addon_from_cents: number | null;
   yearly_bonus_credits: number;
+  yearly_bonus_site?: boolean;
 }
 
 const rands = (cents: number) => `R${Math.round(cents / 100).toLocaleString('en-ZA')}`;
@@ -26,10 +27,14 @@ function Flexible({ extras }: { extras: Extras }) {
     },
     {
       title: 'Pay yearly: 2 months free',
-      text:
-        extras.yearly_bonus_credits > 0
-          ? `And ${extras.yearly_bonus_credits.toLocaleString('en-ZA')} bonus AI credits every year.`
-          : 'Twelve months for the price of ten.',
+      text: [
+        'Twelve months for the price of ten.',
+        extras.yearly_bonus_site && 'Plus a free .co.za domain and we build your website for you.',
+        extras.yearly_bonus_credits > 0 &&
+          `And ${extras.yearly_bonus_credits.toLocaleString('en-ZA')} bonus AI credits.`,
+      ]
+        .filter(Boolean)
+        .join(' '),
     },
   ].filter((t): t is { title: string; text: string } => Boolean(t));
   return (

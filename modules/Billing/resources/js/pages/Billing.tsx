@@ -73,6 +73,14 @@ interface Props {
     on: boolean;
   }[];
   yearlyBonusCredits: number;
+  yearlyBonusSite: boolean;
+  /** The yearly bonus waiting to be claimed or delivered (30b). */
+  bonus: {
+    id: string;
+    status: 'waiting' | 'requested';
+    domain: string | null;
+    wants_build: boolean;
+  } | null;
   /** A closed business: its data is kept until… (30b). */
   closed: { keep_until: string; export_url: string | null } | null;
   needsPayment: boolean;
@@ -701,6 +709,64 @@ function AddOns({ addons, period }: { addons: Props['addons']; period: string })
   );
 }
 
+/** The yearly bonus (30b): a free .co.za domain and a website built by WURK. */
+function YearlyBonus({ bonus }: { bonus: NonNullable<Props['bonus']> }) {
+  const form = useForm({ domain: bonus.domain ?? '', wants_build: bonus.wants_build, notes: '' });
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{__('Your yearly bonus')}</CardTitle>
+        <CardDescription>
+          {bonus.status === 'requested'
+            ? `Thanks — WURK is registering ${bonus.domain ?? 'your domain'}${bonus.wants_build ? ' and building your website' : ''}. We’ll be in touch within 2 working days.`
+            : __(
+                'Thank you for paying yearly. Choose a free .co.za web address for this year, and WURK can build your website for you.',
+              )}
+        </CardDescription>
+      </CardHeader>
+      {bonus.status === 'waiting' && (
+        <CardContent>
+          <form
+            className="grid gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              form.post('billing/bonus', { preserveScroll: true });
+            }}
+          >
+            <Field
+              label={__('Web address you’d like')}
+              hint={__('e.g. glowsalon.co.za')}
+              error={form.errors.domain}
+            >
+              <Input
+                value={form.data.domain}
+                onChange={(e) => form.setData('domain', e.target.value.trim().toLowerCase())}
+              />
+            </Field>
+            <label className="flex items-center gap-2 text-sm">
+              <Checkbox
+                checked={form.data.wants_build}
+                onCheckedChange={(v) => form.setData('wants_build', v === true)}
+              />
+              {__('Build my website for me')}
+            </label>
+            <Field label={__('Anything we should know? (optional)')}>
+              <Input
+                value={form.data.notes}
+                maxLength={1000}
+                onChange={(e) => form.setData('notes', e.target.value)}
+              />
+            </Field>
+            <Button type="submit" className="w-fit" loading={form.processing}>
+              {__('Claim my bonus')}
+            </Button>
+          </form>
+        </CardContent>
+      )}
+    </Card>
+  );
+}
+
 /** Pause for a quiet season instead of closing (Sprint 30b). */
 function Pause({ pause }: { pause: Props['pause'] }) {
   const [months, setMonths] = useState('1');
@@ -828,6 +894,8 @@ export default function Billing({
   pause,
   addons,
   yearlyBonusCredits,
+  yearlyBonusSite,
+  bonus,
   closed,
 }: Props) {
   const [payWith, setPayWith] = useState<string>(
@@ -1004,12 +1072,21 @@ export default function Billing({
         {subscription &&
           subscription.period === 'monthly' &&
           subscription.status === 'active' &&
-          yearlyBonusCredits > 0 &&
+          (yearlyBonusSite || yearlyBonusCredits > 0) &&
           !subscription.cancel_at && (
             <p className="text-fg-muted text-sm">
-              {`Pay yearly and get 2 months free, plus ${yearlyBonusCredits} bonus AI credits every year. Switch under Change package.`}
+              {[
+                'Pay yearly and get 2 months free',
+                yearlyBonusSite && ', a free .co.za domain and a website built by WURK',
+                yearlyBonusCredits > 0 && `, plus ${yearlyBonusCredits} bonus AI credits`,
+                '. Switch under Change package.',
+              ]
+                .filter(Boolean)
+                .join('')}
             </p>
           )}
+
+        {bonus && <YearlyBonus bonus={bonus} />}
 
         {subscription && <Pause pause={pause} />}
 
