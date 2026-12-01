@@ -37,9 +37,9 @@ final class GrowthServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Weekly coach', 'route' => 'tenant.coach', 'icon' => 'sparkles', 'section' => 'Reports', 'permission' => 'growth.coach', 'order' => 610],
-            ['label' => 'Prices near you', 'route' => 'tenant.prices', 'icon' => 'scale', 'section' => 'Reports', 'permission' => 'growth.coach', 'order' => 611],
-            ['label' => 'Funding', 'route' => 'tenant.funding', 'icon' => 'landmark', 'section' => 'Money', 'permission' => 'growth.funding', 'order' => 540],
-            ['label' => 'Funding partners', 'route' => 'admin.funding', 'icon' => 'landmark', 'section' => 'Platform', 'permission' => 'growth.partners', 'order' => 63],
+            ['label' => 'Prices near you', 'route' => 'tenant.prices', 'icon' => 'tag', 'section' => 'Reports', 'permission' => 'growth.coach', 'order' => 611],
+            ['label' => 'Funding', 'route' => 'tenant.funding', 'icon' => 'hand-coins', 'section' => 'Money', 'permission' => 'growth.funding', 'order' => 540],
+            ['label' => 'Funding partners', 'route' => 'admin.funding', 'icon' => 'hand-coins', 'section' => 'Platform', 'permission' => 'growth.partners', 'order' => 63],
         ];
     }
 }

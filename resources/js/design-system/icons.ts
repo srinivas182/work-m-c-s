@@ -1,6 +1,4 @@
 import {
-  Landmark,
-  Scale,
   Newspaper,
   Link2,
   Bell,
@@ -66,8 +64,6 @@ export const icons: Record<string, LucideIcon> = {
   'credit-card': CreditCard,
   'file-lock': FileLock,
   gift: Gift,
-  landmark: Landmark,
-  scale: Scale,
   'map-pin': MapPin,
   columns: Columns3,
   truck: Truck,
