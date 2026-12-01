@@ -579,7 +579,7 @@ jobs:
           for f in wurk.sql.gz wurk_shard_1.sql.gz wurk_shard_2.sql.gz files.tar.gz; do [ -s "$backup/$f" ]; done
           gunzip -c "$backup/wurk_shard_1.sql.gz" | grep -q 'CREATE TABLE'
           [ -z "$(git status --porcelain --untracked-files=no)" ]   # nothing it writes is tracked
-          git check-ignore -q docker/vps/.env docker/vps/backups
+          git check-ignore -q docker/vps/.env && git check-ignore -q docker/vps/backups/
       - name: Container logs
         if: failure()
         run: |
