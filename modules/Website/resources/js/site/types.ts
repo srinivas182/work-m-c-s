@@ -57,6 +57,8 @@ export interface SiteContext {
   products?: ProductSummary[];
   /** The business's reviews (Reviews module, 25.3b); undefined in the editor and previews (samples shown). */
   reviews?: ReviewsSummary | null;
+  /** The business's latest posts (Sprint 32); undefined in the editor and previews (samples shown). */
+  posts?: { title: string; path: string; excerpt: string | null; date: string | null }[];
   /** "Verified by WURK" (Trust module, 25.4): shown in the footer, linked to what was checked. */
   badge?: { verified: boolean; registered: boolean; checked_on: string | null; url: string } | null;
   /** On a product page (/shop/{slug}): the product shown. */

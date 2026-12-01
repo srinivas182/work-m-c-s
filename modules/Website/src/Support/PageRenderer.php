@@ -73,6 +73,10 @@ final readonly class PageRenderer
                 'reviews' => app()->bound(PublicReviews::class) ? app(PublicReviews::class)->summary() : null,
                 // "Verified by WURK" in the footer (25.4), when the Trust module is installed.
                 'badge' => app()->bound(BusinessBadge::class) ? app(BusinessBadge::class)->for($this->context->id()) : null,
+                // The business's latest posts (32), for "Latest posts" sections.
+                'posts' => Page::query()->where('kind', 'post')->whereNotNull('published_version_id')->orderByDesc('posted_at')->limit(12)
+                    ->get(['title', 'slug', 'seo_description', 'posted_at'])->map(fn (Page $p) => ['title' => $p->title, 'path' => '/'.$p->slug,
+                        'excerpt' => $p->seo_description, 'date' => $p->posted_at?->toDateString()])->all(),
                 'formAction' => '/forms/quote', // posts to the business's own address (allowed by its content policy)
                 ...$site,
             ],

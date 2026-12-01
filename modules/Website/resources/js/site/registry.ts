@@ -10,6 +10,7 @@ import { ImageText } from './blocks/ImageText';
 import { OpeningHours } from './blocks/OpeningHours';
 import { ServicesPrices } from './blocks/ServicesPrices';
 import { Team } from './blocks/Team';
+import { LatestPosts } from './blocks/LatestPosts';
 import { Reviews } from './blocks/Reviews';
 import { Testimonials } from './blocks/Testimonials';
 import { Text } from './blocks/Text';
@@ -48,6 +49,7 @@ export const BLOCKS: Record<string, AnyBlock> = Object.fromEntries(
     Gallery,
     Testimonials,
     Reviews,
+    LatestPosts,
     Team,
     OpeningHours,
     Contact,

@@ -27,7 +27,7 @@ final class PagesController
         $this->pages->ensureSite();
 
         return Inertia::render('Website::Pages', [
-            'pages' => Page::query()->orderBy('position')->get()->map(fn (Page $p) => [
+            'pages' => Page::query()->where('kind', 'page')->orderBy('position')->get()->map(fn (Page $p) => [ // posts are listed under Posts (32)
                 'id' => $p->id, 'title' => $p->title, 'slug' => $p->slug, 'is_home' => $p->is_home,
                 'published' => $p->published_version_id !== null, 'updated_at' => $p->updated_at?->toIso8601String(),
             ])->all(),

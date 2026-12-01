@@ -17,6 +17,9 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string $slug
  * @property int $position
  * @property bool $is_home
+ * @property string $kind page | post (Sprint 32)
+ * @property Carbon|null $created_at
+ * @property Carbon|null $posted_at first published, for a post
  * @property string|null $seo_title
  * @property string|null $seo_description
  * @property string $draft
@@ -36,6 +39,6 @@ final class Page extends Model
 
     protected function casts(): array
     {
-        return ['is_home' => 'boolean', 'draft_revision' => 'integer', 'position' => 'integer'];
+        return ['is_home' => 'boolean', 'draft_revision' => 'integer', 'position' => 'integer', 'posted_at' => 'datetime'];
     }
 }

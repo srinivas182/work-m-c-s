@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Marketing\Http\Controllers;
 
 use Illuminate\Http\Response;
+use Wurk\Marketing\Models\Guide;
 use Wurk\Marketing\Support\IndustryPages;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Plans\Contracts\Catalog;
@@ -112,6 +113,14 @@ final class SeoController
         }
         foreach (IndustryPages::all() as $p) { // 29.1
             $out[] = ['loc' => route('marketing.industry', ['industry' => $p['slug']]), 'title' => 'WURK for '.$p['name'], 'freq' => 'monthly', 'priority' => '0.8'];
+        }
+        $out[] = ['loc' => route('marketing.guides'), 'title' => 'Guides for small business owners', 'freq' => 'daily', 'priority' => '0.7']; // 32
+        try {
+            foreach (Guide::query()->where('status', 'published')->orderByDesc('published_at')->limit(5000)->get(['slug', 'title']) as $g) {
+                $out[] = ['loc' => route('marketing.guide', ['slug' => $g->slug]), 'title' => $g->title, 'freq' => 'monthly', 'priority' => '0.6'];
+            }
+        } catch (\Throwable) {
+            // no database yet: the fixed pages only
         }
 
         return $out;

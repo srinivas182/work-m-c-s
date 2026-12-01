@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing;
 
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
+use Wurk\Marketing\Console\WriteGuidesCommand;
 use Wurk\Marketing\Sales\ContactWurkTool;
 use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndexNowPings;
@@ -27,18 +29,26 @@ final class MarketingServiceProvider extends ModuleServiceProvider
     /** @return list<array{key: string, label: string, scope?: string}> */
     public function permissions(): array
     {
-        return [['key' => 'site.manage', 'label' => 'Manage WURK’s marketing site: the developer credit, founding offer, WhatsApp number and search engines', 'scope' => 'platform']];
+        return [['key' => 'site.manage', 'label' => 'Manage WURK’s marketing site: the developer credit, founding offer, WhatsApp number, search engines and guides', 'scope' => 'platform']];
     }
 
     /** @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, order?: int}> */
     public function menu(): array
     {
-        return [['label' => 'Marketing site', 'route' => 'admin.site', 'icon' => 'globe', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 58]];
+        return [
+            ['label' => 'Marketing site', 'route' => 'admin.site', 'icon' => 'globe', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 58],
+            ['label' => 'Guides', 'route' => 'admin.guides', 'icon' => 'book-open', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 32
+        ];
     }
 
     protected function bootModule(): void
     {
         $this->loadViewsFrom($this->modulePath('resources/views'), 'marketing');
+        // 32: the day's guide drafts, early in the morning (South African time).
+        $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('marketing:write-guides')->dailyAt('05:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping());
+        if ($this->app->runningInConsole()) {
+            $this->commands([WriteGuidesCommand::class]);
+        }
         // WURK's sales assistant (19.5) hands over to WURK through the contact form.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(ContactWurkTool::class));
         // 28.1: a business signed up by someone who saw one of the home page's headlines counts for that headline.
