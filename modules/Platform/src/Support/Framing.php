@@ -7,20 +7,24 @@ namespace Wurk\Platform\Support;
 use Illuminate\Http\Request;
 
 /**
- * Every page refuses to be framed (Security's headers), except one a controller marks here: WURK's own pages may then
- * frame it, never another site. Signup's live preview of a design uses it (Sprint 27.3).
+ * Every page refuses to be framed (Security's headers), except routes a module names here: WURK's own pages may then
+ * frame them, never another site. Decided by the route, so whatever the route answers — the page, a redirect, a rate
+ * limit or a not-found — can show inside the frame. Signup's live preview of a design uses it (Sprint 27.3).
  */
 final class Framing
 {
-    public const SAME_ORIGIN = 'wurk.frameable-by-self';
+    /** @var array<string, true> */
+    private static array $routes = [];
 
-    public static function allowSameOrigin(Request $request): void
+    public static function allowRoute(string $name): void
     {
-        $request->attributes->set(self::SAME_ORIGIN, true);
+        self::$routes[$name] = true;
     }
 
     public static function sameOriginAllowed(Request $request): bool
     {
-        return $request->attributes->get(self::SAME_ORIGIN) === true;
+        $name = $request->route()?->getName();
+
+        return is_string($name) && isset(self::$routes[$name]);
     }
 }
