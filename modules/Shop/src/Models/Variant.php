@@ -6,6 +6,7 @@ namespace Wurk\Shop\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +20,10 @@ use Wurk\Tenancy\Contracts\TenantContext;
  * @property array<string, string>|null $values
  * @property string|null $label
  * @property string|null $sku
+ * @property string|null $barcode (38)
+ * @property int|null $low_at running low at this many, per branch (38)
+ * @property int|null $reorder_qty
+ * @property string|null $supplier_id
  * @property int $price_cents
  * @property int|null $compare_at_cents
  * @property int|null $stock
@@ -28,6 +33,7 @@ use Wurk\Tenancy\Contracts\TenantContext;
  * @property int|null $width_mm
  * @property int|null $height_mm
  * @property Carbon|null $deleted_at
+ * @property-read Product|null $product
  */
 final class Variant extends Model
 {
@@ -45,6 +51,12 @@ final class Variant extends Model
     }
 
     /** Created with stock but no branch stock (tests, demo data, imports): it's held at the main branch. */
+    /** @return BelongsTo<Product, $this> */
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
+
     protected static function booted(): void
     {
         self::created(function (self $variant): void {

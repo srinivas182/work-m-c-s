@@ -29,6 +29,7 @@ const REVIEWED_RAW_QUERIES = [
     'Records/src/Http/Controllers/RecordsController.php' => ['record_access_logs' => 'by patient id'],
     'Shop/src/Http/Controllers/OrdersController.php' => ['shop_order_events' => 'by order id'],
     'Shop/src/Support/BranchStock.php' => ['shop_stock' => 'by variant id', 'shop_variant_prices' => 'by variant id'],
+    'Shop/src/Support/StockKeeping.php' => ['shop_stock' => 'by variant id (the variant was found in this business)'],
     'Shop/src/Support/OrderMessages.php' => ['shop_order_events' => 'by order id'],
     'Team/src/Support/Settlements.php' => ['branch_settlements' => 'settling: by the business’s branch ids (the statement filters by tenant_id)'],
     'Website/src/Http/Controllers/PublicChatController.php' => ['chat_taps' => 'the key array includes tenant_id'],
