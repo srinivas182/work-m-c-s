@@ -10,6 +10,7 @@ All notable changes to WURK are documented here. Format: [Keep a Changelog](http
 - `scripts/vps init|up|update|admin|backup|status|logs|destroy`. Nightly backups are reported to Watchtower.
 - Guide: `docs/deployment/vps-testing.md`. CI boots the whole stack on every Docker change.
 - **On a busy server:** fewer web workers (`OCTANE_WORKERS`), a smaller MySQL buffer (`MYSQL_BUFFER_POOL`), and sharing another project's ClamAV (`CLAMAV_SHARED_CONTAINER`). WURK then needs about 1.5 GB of memory instead of 5 GB.
+- `scripts/vps` checks WURK's health from inside its container, so a host firewall (CSF on cPanel servers) that blocks 127.0.0.1 → Docker no longer fails `up`. Visitors come in through the tunnel and aren't affected.
 - `CLAMAV_HOST=off` (test servers only): files attached to forms are released unscanned, with a warning in the log. Production ignores it and holds every file.
 
 ### Fixed

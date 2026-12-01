@@ -77,10 +77,11 @@ cd /opt/wurk-test
 
    | Subdomain | Domain | Service |
    |---|---|---|
-   | `mail` | your test domain | `HTTP` → `mailpit:8025` |
+   | `mailpit` | your test domain | `HTTP` → `mailpit:8025` |
    | *(empty)* | your test domain | `HTTP` → `web:8000` |
    | `*` | your test domain | `HTTP` → `web:8000` |
 
+   Use `mailpit`, not `mail`: `mail.<domain>` stays free for real email on the domain (see *Real email on the test domain* below).
 4. Check **DNS → Records**. If Cloudflare didn't add the wildcard record itself, add a **CNAME** with name `*`, target `<tunnel-id>.cfargotunnel.com` (the tunnel's ID is on its page) and **Proxied** switched on.
 
 ## 4. Configure
@@ -136,7 +137,7 @@ When it prints **"WURK is up"**, open `https://<domain>`. ClamAV takes another 1
 scripts/vps admin someone@example.com First Last
 ```
 
-That person signs in at `https://admin.<domain>`. The sign-in code arrives in **Mailpit**: open `https://mail.<domain>`, user `wurk`, password from `MAILPIT_UI_AUTH` in `.env`. They then set up MFA. Invite other staff from **Admin → Staff**.
+That person signs in at `https://admin.<domain>`. The sign-in code arrives in **Mailpit**: open `https://mailpit.<domain>`, user `wurk`, password from `MAILPIT_UI_AUTH` in `.env`. They then set up MFA. Invite other staff from **Admin → Staff**.
 
 **Set up for testing in Admin:**
 
@@ -177,6 +178,27 @@ Do the same for `wurk_shard_1` and `wurk_shard_2`. For uploaded files:
 ```bash
 docker exec -i wurk-test-web-1 tar -C /app/storage -xzf - < docker/vps/backups/<stamp>/files.tar.gz
 ```
+
+## Real email on the test domain (optional)
+
+The team may want real mailboxes on the test domain, e.g. for applying to payment gateways. cPanel on the same server can host them alongside WURK:
+
+1. In WHM, create a cPanel account for the domain, then create the mailboxes in cPanel → **Email Accounts**.
+2. In Cloudflare **DNS**, add these records, all **DNS only** (grey cloud). Specific names take precedence over the tunnel's `*` record.
+
+   | Type | Name | Content |
+   |---|---|---|
+   | A | `mail` | the server's IP |
+   | A | `webmail` | the server's IP |
+   | MX | `@` | `mail.<domain>`, priority 0 |
+   | TXT | `@` | `v=spf1 ip4:<server IP> ~all` |
+   | TXT | `default._domainkey` | the DKIM value from cPanel → **Email Deliverability** |
+   | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:<a mailbox>` |
+
+3. In cPanel → **Email Routing**, choose **Local Mail Exchanger**.
+4. Run AutoSSL in WHM so `mail.` and `webmail.` get certificates. Webmail is then at `https://webmail.<domain>`.
+
+This doesn't change WURK: on the test server, every email WURK sends still goes to Mailpit.
 
 ## 8. What can't be tested here
 
