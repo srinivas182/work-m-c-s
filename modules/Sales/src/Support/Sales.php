@@ -25,7 +25,7 @@ use Wurk\Tenancy\Contracts\TenantContext;
  */
 final readonly class Sales implements SalesTotals
 {
-    public const METHODS = ['cash' => 'Cash', 'card' => 'Card', 'eft' => 'EFT', 'account' => 'On account (pays later)']; // account: 23.5a
+    public const METHODS = ['cash' => 'Cash', 'card' => 'Card', 'qr' => 'SnapScan / Zapper', 'eft' => 'EFT', 'account' => 'On account (pays later)']; // account: 23.5a; qr: 40
 
     /** The receipt (Settings → Messages): standard wording. */
     public const RECEIPT = [
@@ -116,7 +116,7 @@ final readonly class Sales implements SalesTotals
 
     /** A refund in store — only within the return window (decision D), never more than was paid. */
     /** The ways a sale paid in each way can be paid back (store credit is always a choice, never forced: 25.5). */
-    public const REFUND_METHODS = ['cash' => ['cash', 'store_credit'], 'card' => ['card_machine', 'eft', 'store_credit'], 'eft' => ['eft', 'cash', 'store_credit'],
+    public const REFUND_METHODS = ['cash' => ['cash', 'store_credit'], 'card' => ['card_machine', 'eft', 'store_credit'], 'qr' => ['eft', 'cash', 'store_credit'], 'eft' => ['eft', 'cash', 'store_credit'],
         'account' => ['cash', 'eft', 'store_credit']];
 
     public function refund(Sale $sale, int $cents, string $by, ?string $method = null, string $reason = 'Refund', ?string $note = null, ?string $byId = null): void

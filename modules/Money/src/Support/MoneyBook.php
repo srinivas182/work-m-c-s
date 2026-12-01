@@ -69,7 +69,7 @@ final readonly class MoneyBook
 
         return ['cash' => (int) ($inPerson['cash'] ?? 0) + (int) ($sales['cash'] ?? 0) - (int) ($back['cash'] ?? 0),
             'card_machine' => (int) ($inPerson['card_machine'] ?? 0) + (int) ($sales['card'] ?? 0) - (int) ($back['card_machine'] ?? 0),
-            'qr' => (int) ($inPerson['qr'] ?? 0) - (int) ($back['qr'] ?? 0)];
+            'qr' => (int) ($inPerson['qr'] ?? 0) + (int) ($sales['qr'] ?? 0) - (int) ($back['qr'] ?? 0)]; // sales by QR at the counter (40)
     }
 
     /**

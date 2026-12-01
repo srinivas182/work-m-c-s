@@ -1,0 +1,8 @@
+{
+  "name": "Counter",
+  "key": "counter",
+  "version": "0.1.0",
+  "description": "Payments at the counter (Sprint 40): a SnapScan or Zapper QR code for the exact amount, confirmed by the provider automatically and counted in the day's takings; tap-to-pay through the business's own card partner. Paid straight to the business — WURK takes nothing from its sales.",
+  "core": false,
+  "depends_on": ["platform", "tenancy", "audit", "payments"]
+}

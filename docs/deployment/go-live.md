@@ -19,6 +19,20 @@ This is the checklist that takes WURK from code to its first paying business. St
 - [ ] **GitHub environments** `staging` and `production`. Production has required reviewers (`infra/README.md` → Releases).
 - [ ] **Pen test firm** engaged (CREST-accredited, grey-box) and dates booked. Lead time is about 2–3 weeks.
 
+### Approvals from outside WURK for Sprints 29–40 (WURK)
+
+These take days to weeks, so start them now. Until each one is approved, its feature tells the business it's coming instead of failing.
+
+- [ ] **Google Business Profile API** access for WURK's Google Cloud project (Sprint 31). Without it, the Google profile sync and reviews can't connect.
+- [ ] **Meta app review**:
+  - `pages_manage_posts` and `instagram_content_publish` for the social calendar (33);
+  - WhatsApp templates on WURK's own number: `wurk_owner_summary` (21.6) and `wurk_weekly_coach` (39), worded as in `docker.md`.
+  - Businesses' own templates, including `wurk_missed_call` (35), are submitted automatically when they connect.
+- [ ] **Africa's Talking voice numbers** for missed calls (35), added in Admin → Call numbers.
+- [ ] **Funding partners** (39): sign referral agreements with at least one NCR-registered lender, then add them in Admin → Funding partners with the fee and the email requests go to.
+- [ ] **Tap-to-pay partner** (40): choose Yoco, Adumo or iKhokha and apply for their SDK. Built-in tap-to-pay needs the native Android app; until then, staff tap in the partner's own app.
+- [ ] **DebiCheck provider** for collecting subscriptions by debit order (30), and **confirm the UIF ceiling** (R17,712 a month) with the accountant (37).
+
 ## 2. Build staging (eng)
 
 - [ ] `infra/bootstrap` in each account.

@@ -13,6 +13,7 @@
         "crm",
         "payments",
         "team",
-        "messaging"
+        "messaging",
+        "counter"
     ]
 }

@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import CounterQr, { type Charge, startCharge } from '@/components/CounterQr';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
 import { __, currencySymbol } from '@/i18n';
@@ -15,6 +16,7 @@ interface SaleRow {
   customer: string;
   amount_cents: number;
   method: string;
+  method_key: string;
   status: 'recorded' | 'pending' | 'declined';
   by: string;
   refunded_cents: number;
@@ -28,6 +30,7 @@ interface Props {
   canApprove: boolean;
   canManage: boolean;
   sales: SaleRow[];
+  counter: { providers: { key: string; name: string }[]; tap: string | null };
 }
 
 export default function RecordSale({
@@ -37,6 +40,7 @@ export default function RecordSale({
   canApprove,
   canManage,
   sales,
+  counter,
 }: Props) {
   const base = window.location.pathname.replace(/\/$/, '');
   const errors = (usePage().props.errors ?? {}) as Record<string, string | undefined>;
@@ -49,7 +53,18 @@ export default function RecordSale({
     note: '',
     branch_id: branches[0]?.id ?? '',
     customer_code: '',
+    charge_id: '',
   });
+  // Sprint 40: a QR for the exact amount when the customer pays with SnapScan or Zapper.
+  const [charge, setCharge] = useState<Charge | null>(null);
+  const [qrError, setQrError] = useState<string | null>(null);
+  const qrLive = form.data.method === 'qr' && counter.providers.length > 0;
+  const done = () => {
+    form.reset();
+    setFound(null);
+    setProven(null);
+    setCharge(null);
+  };
   const [proven, setProven] = useState<{ name: string; email: boolean } | null>(null);
   const [codeError, setCodeError] = useState<string | null>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -130,6 +145,11 @@ export default function RecordSale({
       ['cash', __('Cash')],
       ['store_credit', __('Store credit')],
     ],
+    qr: [
+      ['eft', __('EFT')],
+      ['cash', __('Cash')],
+      ['store_credit', __('Store credit')],
+    ],
     account: [
       ['cash', __('Cash')],
       ['eft', __('EFT')],
@@ -171,14 +191,10 @@ export default function RecordSale({
               className="grid gap-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                form.post(base, {
-                  preserveScroll: true,
-                  onSuccess: () => {
-                    form.reset();
-                    setFound(null);
-                    setProven(null);
-                  },
-                });
+                if (qrLive) {
+                  return; // the QR buttons below take the payment first
+                }
+                form.post(base, { preserveScroll: true, onSuccess: done });
               }}
             >
               <div className="flex flex-wrap items-end gap-2">
@@ -325,9 +341,54 @@ export default function RecordSale({
                   {__('Sales over')} {rand(threshold)} {__('need a manager’s approval.')}
                 </p>
               )}
-              <Button type="submit" className="justify-self-start" loading={form.processing}>
-                {__('Record sale')}
-              </Button>
+              {form.data.method === 'card' && counter.tap && (
+                <p className="text-fg-muted text-sm">
+                  {__('Tap their card on your phone in the :app app, then record the sale here.', {
+                    app: counter.tap,
+                  })}
+                </p>
+              )}
+              {qrLive && !charge && (
+                <div className="flex flex-wrap gap-2">
+                  {counter.providers.map((p) => (
+                    <Button
+                      key={p.key}
+                      type="button"
+                      disabled={form.data.amount === ''}
+                      onClick={async () => {
+                        const c = await startCharge(p.key, form.data.amount, form.data.branch_id);
+                        if (typeof c === 'string') setQrError(c);
+                        else {
+                          setQrError(null);
+                          setCharge(c);
+                        }
+                      }}
+                    >
+                      {__('Show :app QR code', { app: p.name })}
+                    </Button>
+                  ))}
+                </div>
+              )}
+              {qrError && (
+                <p role="alert" className="text-danger text-sm">
+                  {qrError}
+                </p>
+              )}
+              {charge && (
+                <CounterQr
+                  charge={charge}
+                  onCancel={() => setCharge(null)}
+                  onPaid={(c) => {
+                    form.transform((d) => ({ ...d, charge_id: c.id }));
+                    form.post(base, { preserveScroll: true, onSuccess: done });
+                  }}
+                />
+              )}
+              {!qrLive && (
+                <Button type="submit" className="justify-self-start" loading={form.processing}>
+                  {__('Record sale')}
+                </Button>
+              )}
             </form>
           </CardContent>
         </Card>
@@ -402,7 +463,7 @@ export default function RecordSale({
                               value={refund.method}
                               onChange={(e) => setRefund({ ...refund, method: e.target.value })}
                             >
-                              {backFor(s.method).map(([k, label]) => (
+                              {backFor(s.method_key).map(([k, label]) => (
                                 <option key={k} value={k}>
                                   {label}
                                 </option>
@@ -433,7 +494,7 @@ export default function RecordSale({
                           setRefund({
                             id: s.id,
                             amount: String((s.amount_cents - s.refunded_cents) / 100),
-                            method: backFor(s.method)[0]?.[0] ?? 'cash',
+                            method: backFor(s.method_key)[0]?.[0] ?? 'cash',
                             reason: '',
                           })
                         }
