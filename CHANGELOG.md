@@ -10,6 +10,10 @@ All notable changes to WURK are documented here. Format: [Keep a Changelog](http
 - `scripts/vps init|up|update|admin|backup|status|logs|destroy`. Nightly backups are reported to Watchtower.
 - Guide: `docs/deployment/vps-testing.md`. CI boots the whole stack on every Docker change.
 
+### Fixed
+- **Release steps with their own options now run.** Before this fix, `credits:rollup-usage --since=…` stopped the first deploy with "command does not exist". A test now checks that every step in `config/release.php` names a real command with options it accepts.
+- Symfony security updates (http-kernel, routing, mailer 7.4.24+): forwarded-header URL and STARTTLS advisories.
+
 ## [1.0.0-rc.1] — 2026-11-20 — Sprint 17: Cloud & going live (release candidate)
 
 The first release built to run in the cloud. It becomes **v1.0.0** once staging has passed the go-live checks: the load test, the restore drill, the pen test and UAT (`docs/deployment/go-live.md`). None of that can run until WURK's AWS accounts exist.
