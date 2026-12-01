@@ -44,7 +44,7 @@ it('welcomes search engines and AI crawlers on the marketing site, with its site
 
     $sitemap = (string) $this->get(rootUrl('/sitemap.xml'))->assertOk()->assertHeader('content-type', 'application/xml; charset=UTF-8')->getContent();
     $xml = simplexml_load_string($sitemap);
-    expect($xml)->not->toBeFalse()->and(count($xml->url))->toBe(count(SeoController::PAGES) + 26)
+    expect($xml)->not->toBeFalse()->and(count($xml->url))->toBe(count(SeoController::PAGES) + 26 + 2) // + the guides index (32) and the directory (34)
         ->and($sitemap)->toContain(rootUrl('/pricing'))->toContain(rootUrl('/legal/privacy'))->toContain('<lastmod>');
 });
 

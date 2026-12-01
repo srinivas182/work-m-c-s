@@ -9,17 +9,22 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Marketing\Actions\RecordContactMessage;
+use Wurk\Marketing\Models\Guide;
 use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndustryPages;
+use Wurk\Marketing\Support\RendersMarketingPages;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\PackageExtras;
+use Wurk\Platform\Support\ArticleText;
 use Wurk\Security\Contracts\PlatformSettings;
 use Wurk\Website\Contracts\SiteTemplates;
 
 /** wurk.co.za. Pages are server-rendered for search engines (Inertia SSR on this host only). */
 final class MarketingController
 {
+    use RendersMarketingPages;
+
     public function __construct(private readonly Catalog $catalog) {}
 
     /** The home page's questions (28.4): the answer first, in owners' words — also its FAQPage structured data. */
@@ -51,6 +56,36 @@ final class MarketingController
             'addon_from_cents' => $e['addons'] === [] ? null : (int) round(min($e['addons']) * 1.15), 'yearly_bonus_credits' => $e['yearly_bonus_credits'], 'yearly_bonus_site' => $e['yearly_bonus_site']];
 
         return $this->page('Marketing::Pricing', ['packages' => $packages, 'foundingLeft' => $site->foundingPlacesLeft(), 'extras' => $extras], jsonLd: [$this->software($packages)]);
+    }
+
+    /** Guides for owners (32), newest first. */
+    public function guides(): Response
+    {
+        $guides = Guide::query()->where('status', 'published')->orderByDesc('published_at')->limit(120)
+            ->get(['slug', 'title', 'description', 'industry', 'published_at']);
+
+        return $this->page('Marketing::Guides', ['guides' => $guides->map(fn (Guide $g) => ['slug' => $g->slug, 'title' => $g->title, 'description' => $g->description,
+            'industry' => $g->industry === null ? null : (IndustryPages::bySlug($g->industry)['name'] ?? null), 'date' => $g->published_at?->toDateString()])->all()]);
+    }
+
+    /** One guide (32): Article and FAQPage structured data; the trade's page and sign-up at the end. */
+    public function guide(string $slug): Response
+    {
+        $g = Guide::query()->where('slug', $slug)->where('status', 'published')->firstOrFail();
+        $root = 'https://'.config('wurk.domains.root');
+        $trade = $g->industry === null ? null : IndustryPages::bySlug($g->industry);
+        $jsonLd = [['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $g->title, 'description' => $g->description,
+            'datePublished' => $g->published_at?->toIso8601String(), 'dateModified' => $g->updated_at?->toIso8601String(), 'url' => $root.'/guides/'.$g->slug,
+            'author' => ['@type' => 'Organization', 'name' => 'WURK', 'url' => $root], 'publisher' => ['@type' => 'Organization', 'name' => 'WURK', 'url' => $root]]];
+        if (($g->faq ?? []) !== []) {
+            $jsonLd[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn (array $f) => ['@type' => 'Question', 'name' => $f['q'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], $g->faq ?? [])];
+        }
+
+        return $this->page('Marketing::Guide', ['guide' => ['title' => $g->title, 'description' => $g->description, 'blocks' => ArticleText::blocks($g->body), 'faq' => $g->faq ?? [],
+            'date' => $g->published_at?->toDateString(), 'trade' => $trade === null ? null : ['slug' => $trade['slug'], 'name' => $trade['name']]],
+            'more' => Guide::query()->where('status', 'published')->where('id', '!=', $g->id)->when($g->industry !== null, fn ($q) => $q->orderByRaw('industry = ? desc', [$g->industry]))
+                ->orderByDesc('published_at')->limit(3)->get(['slug', 'title'])->map(fn (Guide $x) => ['slug' => $x->slug, 'title' => $x->title])->all()], jsonLd: $jsonLd);
     }
 
     /** An industry's page (29.1): what WURK does for that trade, its three designs, the price and its questions. */
@@ -148,30 +183,6 @@ final class MarketingController
         ], $request->ip());
 
         return back()->with('status', 'Thanks — we’ll be in touch within one working day.');
-    }
-
-    /**
-     * @param  array<string, mixed>  $props
-     * @param  list<array<string, mixed>>  $jsonLd  structured data for search engines and AI answers (28.4)
-     */
-    private function page(string $component, array $props = [], array $jsonLd = []): Response
-    {
-        $modules = array_map(fn ($m) => (string) ($m['name'] ?? ''), (array) config('wurk.modules', []));
-        $site = app(SiteSettings::class)->all();
-        $digits = $site['whatsapp'] === null ? null : preg_replace('/\D/', '', $site['whatsapp']);
-
-        return Inertia::render($component, [...$props, 'moduleNames' => $modules, 'signupUrl' => 'https://'.config('wurk.domains.app').'/signup',
-            'signInUrl' => 'https://'.config('wurk.domains.app').'/sign-in', 'helpUrl' => 'https://'.config('wurk.domains.help').'/', 'whatsapp' => $digits])
-            ->withViewData([
-                // Server-written into <head> (app.blade.php), so search engines see it with or without JavaScript.
-                'seo' => [
-                    'canonical' => request()->getSchemeAndHttpHost().request()->getPathInfo(),
-                    'jsonLd' => $jsonLd === [] ? null : json_encode(count($jsonLd) === 1 ? $jsonLd[0] : ['@context' => 'https://schema.org', '@graph' => $jsonLd],
-                        JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG),
-                    'google' => $site['google_verification'],
-                    'bing' => $site['bing_verification'],
-                ],
-            ]);
     }
 
     /** @return array<string, mixed> */

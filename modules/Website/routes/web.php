@@ -18,6 +18,7 @@ use Wurk\Website\Http\Controllers\EnquiriesController;
 use Wurk\Website\Http\Controllers\MediaController;
 use Wurk\Website\Http\Controllers\MenusController;
 use Wurk\Website\Http\Controllers\PagesController;
+use Wurk\Website\Http\Controllers\PostsController;
 use Wurk\Website\Http\Controllers\PreviewController;
 use Wurk\Website\Http\Controllers\PublicChatController;
 use Wurk\Website\Http\Controllers\PublicSeoController;
@@ -46,6 +47,9 @@ Route::tenant(function (): void {
     });
     Route::middleware(['entitled:website', 'permission:website.edit'])->prefix('website')->name('tenant.website.')->group(function (): void {
         Route::get('/pages', [PagesController::class, 'index'])->name('pages');
+        Route::get('/posts', [PostsController::class, 'index'])->name('posts'); // 32
+        Route::post('/posts', [PostsController::class, 'store'])->middleware('throttle:10,10,website-posts')->name('posts.store');
+        Route::put('/posts/settings', [PostsController::class, 'settings'])->name('posts.settings');
         Route::post('/pages', [PagesController::class, 'store'])->name('pages.store');
         Route::put('/pages/order', [PagesController::class, 'reorder'])->name('pages.reorder');
         Route::put('/pages/{page}', [PagesController::class, 'update'])->name('pages.update');

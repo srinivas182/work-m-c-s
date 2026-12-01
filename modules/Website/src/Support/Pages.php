@@ -162,7 +162,7 @@ final readonly class Pages
                 'number' => (int) PageVersion::query()->where('page_id', $locked->id)->max('number') + 1,
                 'title' => $locked->title, 'content' => $locked->draft, 'note' => $note, 'published_by' => $by,
             ]);
-            $locked->update(['published_version_id' => $version->id]);
+            $locked->update(['published_version_id' => $version->id, ...($locked->kind === 'post' && $locked->posted_at === null ? ['posted_at' => now()] : [])]);
 
             // Rendered once, after the publish commits; visitors get the stored HTML.
             RenderPublishedPage::dispatch($this->context->id(), $version->id)->afterCommit();
@@ -176,8 +176,22 @@ final readonly class Pages
         });
         $this->audit->record('website.page_published', 'page', $page->id, ['title' => $page->title, 'version' => $version->number, 'note' => $note]);
         $this->tellSearchEngines($page);
+        if ($page->kind === 'post') {
+            $this->rerenderShowing('LatestPosts'); // 32: the pages listing posts show the new one
+        }
 
         return $version;
+    }
+
+    /** Re-renders the published pages that hold a section of $type (they show data that just changed). */
+    public function rerenderShowing(string $type): void
+    {
+        foreach (Page::query()->whereNotNull('published_version_id')->get(['id', 'published_version_id']) as $p) {
+            $content = (string) PageVersion::query()->whereKey($p->published_version_id)->value('content');
+            if (str_contains($content, '"type":"'.$type.'"')) {
+                RenderPublishedPage::dispatch($this->context->id(), (string) $p->published_version_id)->afterCommit();
+            }
+        }
     }
 
     /**

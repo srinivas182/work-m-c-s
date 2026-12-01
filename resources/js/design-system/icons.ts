@@ -1,4 +1,5 @@
 import {
+  Newspaper,
   Link2,
   Bell,
   Sun,
@@ -107,6 +108,7 @@ export const icons: Record<string, LucideIcon> = {
   sun: Sun,
   'shopping-bag': ShoppingBag,
   wallet: Wallet,
+  newspaper: Newspaper,
 };
 
 export function icon(name: string): LucideIcon {

@@ -32,6 +32,7 @@ use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\RecentlyDeleted;
+use Wurk\Platform\Contracts\SitePhotos;
 use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Events\BadgeChanged;
 use Wurk\Platform\Events\ReviewsChanged;
@@ -51,6 +52,7 @@ use Wurk\Website\Console\RerenderDatedPagesCommand;
 use Wurk\Website\Console\SeedCategoriesCommand;
 use Wurk\Website\Console\SeedSampleTemplatesCommand;
 use Wurk\Website\Console\SweepConversationsCommand;
+use Wurk\Website\Console\WritePostsCommand;
 use Wurk\Website\Contracts\CatalogChanged;
 use Wurk\Website\Contracts\MediaLibrary;
 use Wurk\Website\Contracts\ProductCatalog;
@@ -71,6 +73,7 @@ use Wurk\Website\Support\DomainNotices;
 use Wurk\Website\Support\EloquentSiteTemplates;
 use Wurk\Website\Support\LaunchChecklist;
 use Wurk\Website\Support\LaunchSignal;
+use Wurk\Website\Support\MediaPhotos;
 use Wurk\Website\Support\NoProductCatalog;
 use Wurk\Website\Support\PageRenderer;
 use Wurk\Website\Support\Pages;
@@ -92,6 +95,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(BusinessFacts::class, SiteFacts::class); // 31: compared with the Google listing
+        $this->app->bind(SitePhotos::class, MediaPhotos::class); // 33: photos for social posts
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages
         // CLAMAV_HOST=off: a test server without ClamAV releases files unscanned — never in production (VPS test server).
         $this->app->bind(VirusScanner::class, fn ($app) => config('wurk.clamav.host') === 'off' && ! $app->environment('production')
@@ -129,6 +133,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         return [
             ['label' => 'Set up by talking', 'route' => 'tenant.website.setup', 'icon' => 'mic', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 99],
             ['label' => 'Share', 'route' => 'tenant.website.share', 'icon' => 'share-2', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 101],
+            ['label' => 'Posts', 'route' => 'tenant.website.posts', 'icon' => 'newspaper', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100], // 32
             ['label' => 'Pages', 'route' => 'tenant.website.pages', 'icon' => 'globe', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100],
             ['label' => 'Your domain', 'route' => 'tenant.website.domain', 'icon' => 'link', 'section' => 'Website', 'permission' => 'website.publish', 'entitlement' => 'website', 'order' => 103],
             ['label' => 'Branding', 'route' => 'tenant.website.branding', 'icon' => 'palette', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 102],
@@ -266,13 +271,14 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         RateLimiter::for('quote-form', fn (Request $r) => Limit::perMinutes(10, 10)->by('quote-form|'.(string) $r->route('handle').'|'.$r->ip()));
         // Dated content (promotions, expiring specials) refreshed just after midnight.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
+            $schedule->command('website:write-posts')->weeklyOn(1, '06:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 32
             $schedule->command('website:rerender-dated')->dailyAt('00:05')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
             $schedule->command('website:expire-form-files')->dailyAt('03:15')->onOneServer()->withoutOverlapping();
             $schedule->command('website:sweep-conversations')->dailyAt('03:25')->onOneServer()->withoutOverlapping(); // 19.2
         });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'website');
         if ($this->app->runningInConsole()) {
-            $this->commands([ExpireFormFilesCommand::class,
+            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class,
                 SweepConversationsCommand::class, SeedCategoriesCommand::class, SeedSampleTemplatesCommand::class, InstallTemplatesCommand::class, ImportTemplatePhotosCommand::class, RerenderDatedPagesCommand::class, DemoSitesCommand::class]);
         }
     }

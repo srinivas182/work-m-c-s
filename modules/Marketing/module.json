@@ -12,6 +12,7 @@
         "access",
         "audit",
         "tenancy",
-        "website"
+        "website",
+        "ai"
     ]
 }
