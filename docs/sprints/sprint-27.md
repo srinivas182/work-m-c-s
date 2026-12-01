@@ -98,4 +98,4 @@ The marketing pages that link in (Sprints 28–29), and replacing the template p
 | 7 | Catalogue carries each design's colour and photo | `SignupTest` (`catalogue.0.templates.0.colour`) | ✅ |
 | 8 | Live preview follows name, industry, design and style | e2e (desktop: frame `src` carries name; phone: behind the toggle) and a manual walk-through on both | ✅ |
 | 9 | Accessible at every step, desktop and phone | e2e axe at every step, both projects | ✅ |
-| 10 | MySQL, PHPStan, Pint, ESLint, types, i18n, CI green | CI | ⏳ |
+| 10 | MySQL, PHPStan, Pint, ESLint, types, i18n, CI green | CI on PR #300 | ✅ |
