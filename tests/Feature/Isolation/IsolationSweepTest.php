@@ -38,6 +38,9 @@ const ISOLATION_VALUES = [
     'number' => ['1', '1001'], 'step' => ['1', 'business', 'design'], 'type' => ['products', 'customers', 'bookings', 'pages'],
 ];
 
+/** WURK's own catalogues that every business sees by design; their seeded rows are WURK's, not Bravo's. */
+const PLATFORM_CATALOGUES = ['funding_partners' => 'WURK’s funding partners, shown to every business (39)'];
+
 /** The tables a route parameter could point at: "contact" → contacts, "timeOff" → booking_time_off. */
 function isolationTablesFor(string $param, array $tables): array
 {
@@ -149,6 +152,12 @@ beforeEach(function () {
     $this->seeded = (new SeedsEveryTable($this->conn, $this->bravo->id))->run();
     // Bravo's rows in the central database too: its invoices, support tickets, subscriptions, credit ledger…
     $this->central = (new SeedsEveryTable((string) config('database.default'), $this->bravo->id, tenantTablesOnly: true))->run();
+    foreach (array_keys(PLATFORM_CATALOGUES) as $table) { // seeded as the parent of Bravo's rows, but platform-wide
+        $columns = collect(Schema::getColumns($table))->filter(fn ($c) => in_array($c['type_name'], ['varchar', 'text', 'char', 'string'], true))->pluck('name');
+        foreach ($columns as $col) {
+            DB::table($table)->where($col, 'like', '%'.SeedsEveryTable::MARKER.'%')->update([$col => DB::raw("REPLACE({$col}, '".SeedsEveryTable::MARKER."', 'WURK')")]);
+        }
+    }
 });
 
 it('fills every table of a business for the sweep — its shard and its rows in the central database', function () {
