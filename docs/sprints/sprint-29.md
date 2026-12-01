@@ -52,12 +52,12 @@ Rewriting every design's sample wording (reviewed per trade in Sprint 32 with th
 
 | # | Check | How | Result |
 |---|---|---|---|
-| 1 | 26 pages answer, each with its own title, outcome, problems, features, 4 questions | `IndustryPagesTest` | |
-| 2 | FAQPage, Service and BreadcrumbList structured data; canonical | `IndustryPagesTest` | |
-| 3 | Pages in the sitemap and llms.txt | `IndustryPagesTest` | |
-| 4 | Designs shown with preview and "use this design" links to sign-up | `IndustryPagesTest` | |
-| 5 | Unknown addresses are 404; old `?industry=` links still work | `IndustryPagesTest` | |
-| 6 | Menu, home and footer link to the pages | e2e `marketing.spec.ts` | |
-| 7 | Accessible on desktop and phone | e2e axe | |
-| 8 | Every template photo loads | `scripts/check-template-photos` in CI | |
-| 9 | CI green | CI | |
+| 1 | 26 pages answer, each with its own title, outcome, problems, features, 4 questions | `IndustryPagesTest` | Pass |
+| 2 | FAQPage, Service and BreadcrumbList structured data; canonical | `IndustryPagesTest` | Pass |
+| 3 | Pages in the sitemap and llms.txt | `IndustryPagesTest` | Pass |
+| 4 | Designs shown with preview and "use this design" links to sign-up | `IndustryPagesTest` | Pass |
+| 5 | Unknown addresses are 404; old `?industry=` links still work | `IndustryPagesTest` | Pass |
+| 6 | Menu, home and footer link to the pages | e2e `marketing.spec.ts` | Pass |
+| 7 | Accessible on desktop and phone | e2e axe | Pass |
+| 8 | Every template photo loads | `scripts/check-template-photos` in CI | Pass (215 photos, all unique, all load) |
+| 9 | CI green | CI | See PR #303 |

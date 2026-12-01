@@ -153,6 +153,14 @@ return [
         'customer-portal' => ['name' => 'Customer accounts', 'sprint' => 13],
     ],
 
+    // Trials (Sprint 30): the defaults until WURK's staff choose in Admin → Billing settings. A card at the start (when
+    // card payments are set up) and every feature of the most complete package during the trial.
+    'trials' => [
+        'card' => (bool) env('WURK_TRIAL_CARD', true),
+        'all_features' => (bool) env('WURK_TRIAL_ALL_FEATURES', true),
+        'remind_days' => 3,
+    ],
+
     // The company behind WURK, for the terms and privacy notice (28). Address and registration number come from
     // Admin → Billing settings (WURK's invoice details) once they're entered.
     'company' => [

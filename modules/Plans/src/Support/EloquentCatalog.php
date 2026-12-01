@@ -64,6 +64,7 @@ final readonly class EloquentCatalog implements Catalog
             'current_period_end' => $s->current_period_end?->toIso8601String(),
             'past_due_since' => $s->past_due_since?->toIso8601String(),
             'pending' => $pending,
+            'cancel_at' => $s->cancel_at?->toIso8601String(),
         ];
     }
 
@@ -124,6 +125,7 @@ final readonly class EloquentCatalog implements Catalog
     {
         TenantSubscription::query()->whereKey($tenantId)->update([
             'status' => 'active', 'current_period_start' => $periodStart, 'current_period_end' => $periodEnd, 'past_due_since' => null,
+            'cancel_at' => null, // paying again after cancelling (or closing) carries on (30.4)
         ]);
         $this->entitlements->flush();
         $this->audit->record('subscription.paid', 'tenant', $tenantId, ['until' => $periodEnd->format(DATE_ATOM)], ['platform' => true]);
@@ -137,10 +139,66 @@ final readonly class EloquentCatalog implements Catalog
 
     public function dueForRenewal(\DateTimeInterface $before): array
     {
-        return array_values(array_map('strval', TenantSubscription::query()->where('status', 'active')
+        return array_values(array_map('strval', TenantSubscription::query()->where('status', 'active')->whereNull('cancel_at') // 30.4: closing, not renewing
             ->whereNotNull('current_period_end')->where('current_period_end', '<=', $before)
             ->whereHas('version', fn ($q) => $q->where('prepaid', false)) // pay as you go is taken daily from credits, never invoiced
             ->pluck('tenant_id')->all()));
+    }
+
+    public function trialsEnding(\DateTimeInterface $before): array
+    {
+        return array_values(array_map('strval', TenantSubscription::query()->where('status', 'trial')->whereNull('cancel_at')
+            ->whereNotNull('trial_ends_at')->where('trial_ends_at', '<=', $before)->pluck('tenant_id')->all()));
+    }
+
+    public function trialsToRemind(\DateTimeInterface $before): array
+    {
+        return array_values(array_map('strval', TenantSubscription::query()->where('status', 'trial')->whereNull('cancel_at')->whereNull('trial_reminded_at')
+            ->whereNotNull('trial_ends_at')->where('trial_ends_at', '>', now())->where('trial_ends_at', '<=', $before)->pluck('tenant_id')->all()));
+    }
+
+    public function markTrialReminded(string $tenantId): void
+    {
+        TenantSubscription::query()->whereKey($tenantId)->update(['trial_reminded_at' => now()]);
+    }
+
+    public function cancel(string $tenantId, ?string $by): ?\DateTimeInterface
+    {
+        $s = TenantSubscription::query()->find($tenantId);
+        if ($s === null || in_array($s->status, ['cancelled'], true)) {
+            return null;
+        }
+        // At the end of what's been given or paid for; a business that never paid closes now.
+        $at = match (true) {
+            $s->status === 'trial' && $s->trial_ends_at !== null => $s->trial_ends_at,
+            $s->current_period_end !== null && $s->current_period_end->isFuture() => $s->current_period_end,
+            default => now(),
+        };
+        $s->update(['cancel_at' => $at, 'pending_package_id' => null, 'pending_period' => null]);
+        $this->audit->record('subscription.cancelled', 'tenant', $tenantId, ['at' => $at->toIso8601String(), 'by' => $by], ['platform' => true]);
+
+        return $at;
+    }
+
+    public function keep(string $tenantId, ?string $by): void
+    {
+        $updated = TenantSubscription::query()->whereKey($tenantId)->whereNotNull('cancel_at')->where('status', '!=', 'cancelled')->update(['cancel_at' => null]);
+        if ($updated > 0) {
+            $this->audit->record('subscription.kept', 'tenant', $tenantId, ['by' => $by], ['platform' => true]);
+        }
+    }
+
+    public function closeCancelled(\DateTimeInterface $now): int
+    {
+        $closed = 0;
+        foreach (TenantSubscription::query()->whereNotNull('cancel_at')->where('cancel_at', '<=', $now)->where('status', '!=', 'cancelled')->get() as $s) {
+            $s->update(['status' => 'cancelled']);
+            $this->audit->record('subscription.closed', 'tenant', $s->tenant_id, [], ['platform' => true]);
+            $closed++;
+        }
+        $this->entitlements->flush();
+
+        return $closed;
     }
 
     public function prepaidSubscribers(): array

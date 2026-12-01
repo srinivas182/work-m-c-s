@@ -51,8 +51,12 @@ interface Props {
     period_total_cents: number;
     trial_ends_at: string | null;
     current_period_end: string | null;
+    cancel_at: string | null;
   } | null;
   needsPayment: boolean;
+  /** Why only Billing is open (Sprint 30). */
+  reason: 'card' | 'trial_ended' | 'unpaid' | 'overdue' | 'closed' | null;
+  trial: { ends_at: string | null; first_charge_cents: number; every_feature: boolean } | null;
   vatPercent: number;
   account: {
     billing_email: string;
@@ -589,9 +593,55 @@ function DebitOrder({ debitOrders }: Pick<Props, 'debitOrders'>) {
   );
 }
 
+/** Cancel at the end of the trial or the paid period, or change your mind before then (Sprint 30.4). */
+function CancelOrKeep({ cancelAt, trial }: { cancelAt: string | null; trial: boolean }) {
+  const [sure, setSure] = useState(false);
+  const post = (url: string) => router.post(url, {}, { preserveScroll: true });
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          {cancelAt ? __('Closing') : trial ? __('Cancel your trial') : __('Cancel')}
+        </CardTitle>
+        <CardDescription>
+          {cancelAt
+            ? `Your business closes on ${date(cancelAt)}. Changed your mind? Keep it and nothing changes.`
+            : trial
+              ? __(
+                  'Cancel before your trial ends and you pay nothing. Your business closes when the trial ends.',
+                )
+              : __(
+                  'Your business keeps working until the end of the period you’ve paid for; you won’t be charged again.',
+                )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap gap-3">
+        {cancelAt ? (
+          <Button onClick={() => post('billing/keep')}>{__('Keep my business')}</Button>
+        ) : sure ? (
+          <>
+            <Button variant="danger" onClick={() => post('billing/cancel')}>
+              {__('Yes, cancel')}
+            </Button>
+            <Button variant="secondary" onClick={() => setSure(false)}>
+              {__('No, keep it')}
+            </Button>
+          </>
+        ) : (
+          <Button variant="secondary" onClick={() => setSure(true)}>
+            {trial ? __('Cancel my trial') : __('Cancel my subscription')}
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function Billing({
   subscription,
   needsPayment,
+  reason,
+  trial,
   vatPercent,
   account,
   card,
@@ -628,16 +678,32 @@ export default function Billing({
           description={`Your package, payments and WURK Credits. Prices include ${vatPercent}% VAT.`}
         />
 
-        {needsPayment && (
+        {reason === 'card' && subscription && trial && (
+          <div role="alert" className="border-brand-6 bg-brand-3 rounded-2xl border p-5">
+            <p className="font-semibold">{__('Add a card to start your free trial.')}</p>
+            <p className="mt-1 text-sm">
+              {`Free until ${date(trial.ends_at)}. Then ${rand(trial.first_charge_cents)} ${subscription.period === 'yearly' ? 'a year' : 'a month'} for ${subscription.package}, VAT included. We’ll remind you 3 days before. Cancel any time before then and you pay nothing.`}
+            </p>
+            <Button className="mt-3" disabled={!canPay} onClick={() => post('billing/card')}>
+              {__('Add a card')}
+            </Button>
+            <p className="text-fg-muted mt-2 text-xs">
+              {__('A R1 check is refunded straight away. Prefer a debit order? Set one up below.')}
+            </p>
+          </div>
+        )}
+        {needsPayment && reason !== 'card' && (
           <div role="alert" className="border-warning-6 bg-warning-3 rounded-2xl border p-5">
             <p className="font-semibold">
               {stage === 'suspended'
                 ? 'Your business is suspended because the subscription hasn’t been paid. Pay now and everything comes back at once — nothing has been deleted.'
                 : stage === 'restricted'
                   ? 'Your last payment didn’t go through, so only Billing is open. Pay now to restore everything.'
-                  : subscription?.status === 'trial'
-                    ? 'Your free trial has ended.'
-                    : 'Your business is ready — pay for your first period to start using it.'}
+                  : reason === 'closed'
+                    ? 'Your business is closed. Pay for a period to open it again — everything is still here.'
+                    : subscription?.status === 'trial'
+                      ? 'Your free trial has ended.'
+                      : 'Your business is ready — pay for your first period to start using it.'}
             </p>
             <p className="text-fg-muted mt-1 text-sm">
               {account.saved
@@ -722,8 +788,19 @@ export default function Billing({
             </CardHeader>
             <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-fg-muted text-sm">
+                {subscription.cancel_at &&
+                  `Cancelled: everything keeps working until ${date(subscription.cancel_at)}, and nothing more is charged. `}
                 {subscription.status === 'trial' &&
-                  `Trial ends ${date(subscription.trial_ends_at)}.`}
+                  !subscription.cancel_at &&
+                  (trial?.every_feature
+                    ? `Trial with every feature until ${date(subscription.trial_ends_at)}, then ${subscription.package}. `
+                    : `Trial ends ${date(subscription.trial_ends_at)}. `)}
+                {subscription.status === 'trial' &&
+                  !subscription.cancel_at &&
+                  trial &&
+                  (card
+                    ? `First payment: ${rand(trial.first_charge_cents)} on ${date(subscription.trial_ends_at)} to your ${card.brand ?? 'card'} ending ${card.last4}.`
+                    : `First payment: ${rand(trial.first_charge_cents)} on ${date(subscription.trial_ends_at)} — add a card or a debit order so it happens by itself.`)}
                 {subscription.status === 'active' &&
                   `Renews ${date(subscription.current_period_end)}${card ? ` on your ${card.brand ?? 'card'} ending ${card.last4}` : ''}.`}
                 {(subscription.status === 'pending_payment' ||
@@ -743,8 +820,12 @@ export default function Billing({
           </Card>
         )}
 
-        {subscription && packagesOnSale.length > 0 && (
+        {subscription && packagesOnSale.length > 0 && !subscription.cancel_at && (
           <ChangePackage subscription={subscription} packagesOnSale={packagesOnSale} />
+        )}
+
+        {subscription && ['trial', 'active', 'past_due'].includes(subscription.status) && (
+          <CancelOrKeep cancelAt={subscription.cancel_at} trial={subscription.status === 'trial'} />
         )}
 
         <Details account={account} />

@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Wurk\Billing\Console\ChargePrepaidCommand;
 use Wurk\Billing\Console\DunningCommand;
 use Wurk\Billing\Console\RenewSubscriptionsCommand;
+use Wurk\Billing\Console\TrialsCommand;
 use Wurk\Billing\Console\UsageSummariesCommand;
 use Wurk\Billing\Contracts\CreditTopUps;
 use Wurk\Billing\Contracts\ServiceStatus;
@@ -148,12 +149,13 @@ final class BillingServiceProvider extends ModuleServiceProvider
 
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('billing:renew')->hourly()->onOneServer()->withoutOverlapping();
+            $schedule->command('billing:trials')->hourlyAt(5)->onOneServer()->withoutOverlapping(); // 30.2
             $schedule->command('billing:dunning')->dailyAt('08:00')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
             $schedule->command('billing:charge-prepaid')->dailyAt('00:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
         });
 
         if ($this->app->runningInConsole()) {
-            $this->commands([ChargePrepaidCommand::class, UsageSummariesCommand::class, RenewSubscriptionsCommand::class, DunningCommand::class]);
+            $this->commands([TrialsCommand::class, ChargePrepaidCommand::class, UsageSummariesCommand::class, RenewSubscriptionsCommand::class, DunningCommand::class]);
         }
     }
 }

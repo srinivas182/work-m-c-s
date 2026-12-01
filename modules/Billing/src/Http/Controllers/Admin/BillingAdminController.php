@@ -33,7 +33,7 @@ final class BillingAdminController
     {
         Gate::authorize('invoices.manage');
 
-        return Inertia::render('Billing::Admin/InvoiceSettings', ['issuer' => $this->settings->issuer(), 'placeholder' => $this->settings->issuerIsPlaceholder(), 'refundDays' => $this->settings->refundDays(), 'dunning' => $this->settings->dunning()]);
+        return Inertia::render('Billing::Admin/InvoiceSettings', ['issuer' => $this->settings->issuer(), 'placeholder' => $this->settings->issuerIsPlaceholder(), 'refundDays' => $this->settings->refundDays(), 'dunning' => $this->settings->dunning(), 'trials' => $this->settings->trials()]);
     }
 
     public function saveSettings(Request $request): RedirectResponse
@@ -63,6 +63,18 @@ final class BillingAdminController
         }
 
         return back()->with('status', 'Invoice and dunning settings saved. Invoices already issued keep their original details.');
+    }
+
+    /** Trials (Sprint 30): a card at the start; every feature while trying. */
+    public function saveTrials(Request $request, AuditLog $audit): RedirectResponse
+    {
+        Gate::authorize('invoices.manage');
+        $data = $request->validate(['card' => ['required', 'boolean'], 'all_features' => ['required', 'boolean']]);
+        $trials = ['card' => (bool) $data['card'], 'all_features' => (bool) $data['all_features']];
+        $this->settings->setTrials($trials, (string) $request->user()?->getAuthIdentifier());
+        $audit->record('billing.trial_settings', 'platform', 'trials', $trials);
+
+        return back()->with('status', 'Trial settings saved. They apply to new sign-ups.');
     }
 
     public function business(string $tenant): Response

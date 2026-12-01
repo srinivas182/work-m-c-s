@@ -39,9 +39,10 @@ final class DemoBookingsCommand extends Command
 
             return self::FAILURE;
         }
-        $start = collect($catalog->onSale())->firstWhere('key', 'start');
+        // The demo sites show everything a business can do: Pro (28.2), or Start when it's the only package.
+        $start = collect($catalog->onSale())->firstWhere('key', 'pro') ?? collect($catalog->onSale())->firstWhere('key', 'start');
         if ($start === null) {
-            $this->error('No Start package: run packages:seed-placeholders first.');
+            $this->error('No Pro or Start package: run packages:seed-placeholders first.');
 
             return self::FAILURE;
         }

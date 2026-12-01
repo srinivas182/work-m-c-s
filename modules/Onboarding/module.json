@@ -12,6 +12,8 @@
         "plans",
         "regions",
         "audit",
-        "website"
+        "website",
+        "security",
+        "messaging"
     ]
 }

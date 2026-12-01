@@ -46,7 +46,9 @@ function terms({ company, contact }: LegalProps): Section[] {
       title: '2. Your free trial',
       body: [
         'New businesses get a free trial (14 days unless the package says otherwise) with the package they chose. You can change package or cancel at any time during the trial, and pay nothing.',
-        'When the trial ends, you choose to pay to carry on; until you do, your business can only open Billing. Your website and data are kept, so you can pick up where you left off.',
+        'If we ask for a card (or a debit order) when your trial starts, nothing is charged until the trial ends. We show you the date and the amount of your first payment, remind you 3 days before, and then charge it automatically. Cancel any time before that date and you pay nothing.',
+        'If you start without a card, or the first payment doesn’t go through, you choose to pay to carry on when the trial ends; until you do, your business can only open Billing. Your website and data are kept.',
+        'During the trial you may use every feature of our most complete package; from your first payment, the package you chose applies.',
       ],
     },
     {

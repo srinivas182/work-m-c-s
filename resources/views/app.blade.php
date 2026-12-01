@@ -44,7 +44,8 @@
     <body class="antialiased">
         @inertia
         @php($credit = app(\Wurk\Platform\Contracts\PlatformCredit::class)->get())
-        @if ($credit)
+        {{-- Not over the full-screen editors (website and template editors): tools, not pages; the credit is on every other one. --}}
+        @if ($credit && ! request()->routeIs('tenant.website.editor', 'admin.templates.pages.edit'))
             {{-- The developer credit (Sprint 28.3): WURK's staff set it in Admin → Marketing site; businesses can't change it.
                  Outside the app's root, so every page has it whatever its layout. nofollow on businesses' addresses. --}}
             @php($own = in_array(request()->getHost(), array_map('strval', [config('wurk.domains.root'), config('wurk.domains.app'), config('wurk.domains.admin'), config('wurk.domains.my'), config('wurk.domains.help')]), true))

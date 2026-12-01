@@ -14,9 +14,11 @@ use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\Accounts;
 use Wurk\Identity\Contracts\Verification;
+use Wurk\Messaging\Contracts\ProviderCredentials;
 use Wurk\Onboarding\Models\Signup;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Regions\Contracts\Countries;
+use Wurk\Security\Contracts\PlatformSettings;
 use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
@@ -104,8 +106,17 @@ final class SignupController
             'packages' => $packages,
             'countries' => array_map(fn (array $c) => ['code' => $c['code'], 'name' => $c['name'], 'vat' => $c['vat_bp'] / 100], $countries->enabled()),
             'trialAvailable' => $signup === null || ! $this->trialClaimed($signup->fingerprint),
+            'trialCard' => self::trialCard(), // 30.1: the next step is adding a card (nothing charged until the trial ends)
             'rootDomain' => config('wurk.domains.root'),
         ]);
+    }
+
+    /** Whether a new trial starts with a card (Admin → Billing settings → trials, Sprint 30.1, when card payments are set up). */
+    public static function trialCard(): bool
+    {
+        $card = (bool) (((array) app(PlatformSettings::class)->get('trials', []))['card'] ?? config('wurk.trials.card', true));
+
+        return $card && app(ProviderCredentials::class)->active('payments.paystack') !== null;
     }
 
     public function details(Request $request, Countries $countries): RedirectResponse

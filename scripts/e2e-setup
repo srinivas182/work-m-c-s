@@ -20,6 +20,8 @@ sed -i \
 cat >> .env.e2e <<ENV
 DB_DATABASE=${root}/database/e2e.sqlite
 WURK_DESIGN_SHOWCASE=true
+# Sprint 30: the browser tests pick their package on purpose; feature tests cover the every-feature trial.
+WURK_TRIAL_ALL_FEATURES=false
 WURK_ROOT_DOMAIN=wurk.test
 WURK_APP_DOMAIN=127.0.0.1
 WURK_ADMIN_DOMAIN=localhost

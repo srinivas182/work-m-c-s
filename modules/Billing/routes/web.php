@@ -22,6 +22,8 @@ Route::tenant(function (): void {
         Route::post('/credits', [BillingController::class, 'buyCredits'])->middleware('throttle:10,1,.credits')->name('.credits');
         Route::put('/credit-settings', [BillingController::class, 'saveCreditSettings'])->name('.credit-settings'); // 15.5b
         Route::post('/card', [BillingController::class, 'updateCard'])->middleware('throttle:10,1,.card')->name('.card');
+        Route::post('/cancel', [BillingController::class, 'cancel'])->middleware('throttle:10,1,.cancel')->name('.cancel'); // 30.4
+        Route::post('/keep', [BillingController::class, 'keep'])->name('.keep');
         Route::get('/return', [BillingController::class, 'returned'])->name('.return');
         Route::post('/debit-order', [DebitOrderController::class, 'store'])->middleware('throttle:5,10,.debit-order')->name('.debit-order');
         Route::post('/debit-order/use-card', [DebitOrderController::class, 'useCard'])->name('.use-card');
@@ -47,6 +49,7 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::post('/credits/packs/{pack}/toggle', [CreditPacksController::class, 'toggle'])->name('admin.credits.packs.toggle');
     Route::get('/billing/settings', [BillingAdminController::class, 'settings'])->name('admin.billing.settings');
     Route::put('/billing/settings', [BillingAdminController::class, 'saveSettings'])->name('admin.billing.settings.save');
+    Route::put('/billing/trials', [BillingAdminController::class, 'saveTrials'])->name('admin.billing.trials'); // 30
     Route::post('/billing/payments/{payment}/chargeback', [BillingAdminController::class, 'chargeback'])->name('admin.billing.chargeback');
     Route::get('/billing/failed', [BillingAdminController::class, 'queue'])->name('admin.billing.failed');
     Route::get('/businesses/{tenant}/billing', [BillingAdminController::class, 'business'])->name('admin.businesses.billing');

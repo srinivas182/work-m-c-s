@@ -22,6 +22,8 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property Carbon|null $past_due_since
  * @property string|null $pending_package_id
  * @property string|null $pending_period
+ * @property Carbon|null $cancel_at the owner asked to close then (the end of the trial or the paid period, Sprint 30)
+ * @property Carbon|null $trial_reminded_at
  * @property-read PackageVersion|null $version
  * @property-read Package|null $package
  */
@@ -33,11 +35,11 @@ final class TenantSubscription extends Model implements CentralModel
 
     protected $keyType = 'string';
 
-    protected $fillable = ['tenant_id', 'package_id', 'package_version_id', 'status', 'billing_period', 'current_period_start', 'current_period_end', 'past_due_since', 'pending_package_id', 'pending_period', 'started_at', 'trial_ends_at'];
+    protected $fillable = ['tenant_id', 'package_id', 'package_version_id', 'status', 'billing_period', 'current_period_start', 'current_period_end', 'past_due_since', 'pending_package_id', 'pending_period', 'started_at', 'trial_ends_at', 'cancel_at', 'trial_reminded_at'];
 
     protected function casts(): array
     {
-        return ['started_at' => 'datetime', 'trial_ends_at' => 'datetime', 'current_period_start' => 'datetime', 'current_period_end' => 'datetime', 'past_due_since' => 'datetime'];
+        return ['started_at' => 'datetime', 'trial_ends_at' => 'datetime', 'current_period_start' => 'datetime', 'current_period_end' => 'datetime', 'past_due_since' => 'datetime', 'cancel_at' => 'datetime', 'trial_reminded_at' => 'datetime'];
     }
 
     /** @return BelongsTo<PackageVersion, $this> */

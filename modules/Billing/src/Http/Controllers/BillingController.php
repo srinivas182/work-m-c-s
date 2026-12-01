@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Billing\Http\Controllers;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -21,6 +22,7 @@ use Wurk\Billing\Models\Invoice;
 use Wurk\Billing\Models\Mandate;
 use Wurk\Billing\Models\Payment;
 use Wurk\Billing\Support\AutoTopUp;
+use Wurk\Billing\Support\BillingSettings;
 use Wurk\Billing\Support\BillingStatus;
 use Wurk\Billing\Support\CreditTopUpService;
 use Wurk\Billing\Support\Dunning;
@@ -61,6 +63,11 @@ final class BillingController
         return Inertia::render('Billing::Billing', [
             'subscription' => $sub === null ? null : [...$sub, 'period_total_cents' => $withVat($sub['period_cents'])],
             'needsPayment' => $status->needsPayment($tenantId),
+            'reason' => $status->reason($tenantId), // 30: card | trial_ended | unpaid | overdue | closed
+            'trial' => $sub === null || $sub['status'] !== 'trial' ? null : [ // 30.2–30.3
+                'ends_at' => $sub['trial_ends_at'], 'first_charge_cents' => $withVat($sub['period_cents']),
+                'every_feature' => app(BillingSettings::class)->trials()['all_features'],
+            ],
             'vatPercent' => $vatBp / 100,
             'account' => [
                 'billing_email' => $account->billing_email ?? (string) ($user?->getAttribute('email') ?? ''),
@@ -114,6 +121,22 @@ final class BillingController
         BillingAccount::query()->updateOrCreate(['tenant_id' => $this->context->id()], $data);
 
         return back()->with('status', 'Billing details saved.');
+    }
+
+    /** Close at the end of the trial or the paid period (30.4); nothing more is charged. */
+    public function cancel(Request $request): RedirectResponse
+    {
+        $at = $this->catalog->cancel($this->context->id(), (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', $at === null ? 'Nothing to cancel.' : 'Cancelled. Everything keeps working until '.CarbonImmutable::instance($at)->timezone('Africa/Johannesburg')->format('j F Y').', and you won’t be charged again. You can change your mind before then.');
+    }
+
+    /** Changed their mind before the date (30.4). */
+    public function keep(Request $request): RedirectResponse
+    {
+        $this->catalog->keep($this->context->id(), (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', 'Your business carries on as before.');
     }
 
     /** Pay for the subscription (first payment, end of trial, or catching up). */
