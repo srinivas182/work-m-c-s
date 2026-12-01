@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
+use Wurk\Platform\Http\Middleware\AllowSameOriginFraming;
 use Wurk\Website\Http\Controllers\Admin\LaunchTimesController;
 use Wurk\Website\Http\Controllers\Admin\TemplatePhotosController;
 use Wurk\Website\Http\Controllers\Admin\TemplatesController;
@@ -31,7 +32,8 @@ use Wurk\Website\Http\Controllers\WebsiteChatController;
 
 Route::get('/_blocks', BlockBoardController::class)->name('website.block-board');
 
-Route::domain((string) config('wurk.domains.app'))->middleware('throttle:120,1,template-preview')
+// Signup frames it (27.3): framable by WURK's own pages, also when the answer is a rate limit or not-found.
+Route::domain((string) config('wurk.domains.app'))->middleware([AllowSameOriginFraming::class, 'throttle:120,1,template-preview'])
     ->get('/templates/{template}/preview', TemplatePreviewController::class)->name('website.template-preview');
 
 Route::tenant(function (): void {

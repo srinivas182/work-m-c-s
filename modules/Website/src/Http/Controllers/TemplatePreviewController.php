@@ -7,7 +7,6 @@ namespace Wurk\Website\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use Wurk\Platform\Support\Framing;
 use Wurk\Website\Support\Branding;
 use Wurk\Website\Support\Templates;
 
@@ -22,7 +21,6 @@ final class TemplatePreviewController
     public function __invoke(Request $request, string $template, Templates $templates): Response
     {
         $published = $templates->published($template) ?? abort(404);
-        Framing::allowSameOrigin($request);
         $name = trim(mb_substr(preg_replace('/\s+/u', ' ', (string) $request->query('name', '')) ?? '', 0, 80));
         $definition = $published['definition'];
         $pageKey = (string) $request->query('page', '');

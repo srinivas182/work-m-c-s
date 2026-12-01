@@ -279,5 +279,6 @@ it('shows a design live with the business name, framed only by WURK itself (27.3
     expect((string) $response->headers->get('Content-Security-Policy'))->toContain("frame-ancestors 'self'")->not->toContain("frame-ancestors 'none'");
 
     $this->get($this->app('/templates/salon-hair/preview?name='.str_repeat('x', 200)))->assertInertia(fn (Assert $p) => $p->where('businessName', str_repeat('x', 80))->where('embed', false));
+    $this->get($this->app('/templates/no-such-design/preview?embed=1'))->assertNotFound()->assertHeader('X-Frame-Options', 'SAMEORIGIN'); // shown in the frame, not refused
     $this->get($this->app('/signup'))->assertHeader('X-Frame-Options', 'DENY'); // every other page still refuses framing
 });
