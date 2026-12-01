@@ -66,7 +66,7 @@ export async function signUpBusiness(
   const handle = `${prefix}-${testInfo.project.name}-${digits}`;
 
   await page.goto(`/signup?package=${pkg}`);
-  await page.getByLabel(/^Business name/).fill(`E2E Studio ${digits}`); // never a seeded name (e.g. "Glow Salon")
+  // Sprint 27: You → Your business → Your look → Go live.
   await page.getByLabel(/^First name/).fill('Thandi');
   await page.getByLabel(/^Last name/).fill('Mokoena');
   await page.getByLabel(/^Email or mobile number/).fill(`082${digits}`);
@@ -77,25 +77,22 @@ export async function signUpBusiness(
     .getByRole('textbox')
     .first()
     .fill(latestCode(e164));
-  await expect(page.getByRole('heading', { level: 1, name: 'Choose a package' })).toBeVisible();
-  await page.getByRole('button', { name: 'Continue' }).click();
-
-  // Category and design (shown once designs are published — the e2e setup publishes samples).
   await expect(
-    page.getByRole('heading', { level: 1, name: 'What kind of business is it?' }),
+    page.getByRole('heading', { level: 1, name: 'Tell us about your business' }),
   ).toBeVisible();
+  await page.getByLabel(/^Business name/).fill(`E2E Studio ${digits}`); // never a seeded name (e.g. "Glow Salon")
   await page.getByRole('radio', { name: new RegExp(choice.category) }).click();
+  await page.getByLabel(/^Your web address/).fill(handle);
+  await expect(page.getByLabel('Available')).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Choose your website design' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Choose your look' })).toBeVisible();
   await page
     .getByRole('radio', { name: new RegExp(choice.design.replace(/[()]/g, '\\$&')) })
     .click();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByLabel(/^Your web address/).fill(handle);
-  await expect(page.getByLabel('Available')).toBeVisible();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Choose a package and go live' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Create my business' }).click();
   await expect(page).toHaveURL(new RegExp(`/${handle}\\?welcome=1$`));
 

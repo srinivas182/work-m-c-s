@@ -14,11 +14,9 @@ Route::domain((string) config('wurk.domains.app'))
         Route::post('/details', [SignupController::class, 'details'])->middleware('throttle:signup-start')->name('details');
         Route::post('/verify', [SignupController::class, 'verify'])->name('verify');
         Route::post('/resend', [SignupController::class, 'resend'])->name('resend');
-        Route::post('/package', [SignupController::class, 'package'])->name('package');
-        Route::post('/category', [SignupController::class, 'category'])->name('category');
+        Route::post('/business', [SignupController::class, 'business'])->name('business'); // Sprint 27: name, industry, address
         Route::post('/template', [SignupController::class, 'template'])->name('template');
         Route::get('/check-handle', [SignupController::class, 'checkHandle'])->name('check-handle');
-        Route::post('/address', [SignupController::class, 'address'])->name('address');
         Route::post('/back/{step}', [SignupController::class, 'back'])->name('back');
         Route::post('/complete', [SignupController::class, 'complete'])->name('complete');
     });

@@ -47,11 +47,10 @@ it('turns the demo into the prospect’s live business — content kept, owner c
     $this->get($this->claimUrl)->assertRedirect('/signup');
     $this->get(($this->app_)('/signup'))->assertInertia(fn (Assert $p) => $p->where('claim.business', 'Thandi’s Braids')
         ->where('data.business_name', 'Thandi’s Braids')->where('data.handle', 'thandis-braids')->where('steps', fn ($s) => ! in_array('template', (array) $s, true)));
-    $this->post(($this->app_)('/signup/details'), ['business_name' => 'Thandi’s Braids', 'first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@example.com', 'country' => 'ZA'])->assertSessionHasNoErrors();
+    $this->post(($this->app_)('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@example.com', 'country' => 'ZA'])->assertSessionHasNoErrors();
     $this->post(($this->app_)('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@example.com']])->assertSessionHasNoErrors();
-    $this->post(($this->app_)('/signup/package'), ['package_id' => $this->package->id, 'period' => 'monthly'])->assertSessionHasNoErrors();
-    $this->post(($this->app_)('/signup/address'), ['handle' => 'thandis-braids'])->assertSessionHasNoErrors();
-    $this->post(($this->app_)('/signup/complete'))->assertRedirect();
+    $this->post(($this->app_)('/signup/business'), ['business_name' => 'Thandi’s Braids', 'handle' => 'thandis-braids'])->assertSessionHasNoErrors(); // no industry or design: the demo has its site
+    $this->post(($this->app_)('/signup/complete'), ['package_id' => $this->package->id, 'period' => 'monthly'])->assertRedirect();
 
     $t = Tenant::query()->findOrFail($this->demoId); // the same business, not a new one
     expect($t->handle)->toBe('thandis-braids')->and($t->isDemo())->toBeFalse()->and(Tenant::query()->count())->toBe(1)
@@ -68,10 +67,9 @@ it('turns the demo into the prospect’s live business — content kept, owner c
 
 it('lets the prospect keep the demo’s own address, and turns away expired or forged links', function () {
     $this->get($this->claimUrl);
-    $this->post(($this->app_)('/signup/details'), ['business_name' => 'Thandi’s Braids', 'first_name' => 'Thandi', 'last_name' => 'M', 'contact' => 'thandi@example.com', 'country' => 'ZA']);
+    $this->post(($this->app_)('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'M', 'contact' => 'thandi@example.com', 'country' => 'ZA']);
     $this->post(($this->app_)('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@example.com']]);
-    $this->post(($this->app_)('/signup/package'), ['package_id' => $this->package->id, 'period' => 'monthly']);
-    $this->post(($this->app_)('/signup/address'), ['handle' => $this->demo->handle])->assertSessionHasNoErrors(); // its own address is fine
+    $this->post(($this->app_)('/signup/business'), ['business_name' => 'Thandi’s Braids', 'handle' => $this->demo->handle])->assertSessionHasNoErrors(); // its own address is fine
 
     $this->flushSession();
     $this->get($this->claimUrl.'0')->assertRedirect('/signup')->assertSessionHas('status', 'That demo link has expired. You can still sign up below.'); // tampered

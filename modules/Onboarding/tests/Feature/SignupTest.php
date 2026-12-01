@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\FakeOtpChannel;
 use Tests\Support\InteractsWithIdentity;
@@ -39,15 +40,20 @@ beforeEach(function () {
     ], null);
 });
 
-/** Walks the wizard to the finish step. */
+/** Walks the sign-up to Go live (Sprint 27): You (details, code) → Your business. */
 function signUpTo(object $test, string $contact = 'thandi@glow.co.za', string $handle = 'glow-salon'): void
 {
     $app = fn (string $path) => 'http://'.config('wurk.domains.app').$path;
-    $test->post($app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => $contact, 'country' => 'ZA'])->assertSessionHasNoErrors();
+    $test->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => $contact, 'country' => 'ZA'])->assertSessionHasNoErrors();
     $code = FakeOtpChannel::$codes[array_key_last(FakeOtpChannel::$codes)];
     $test->post($app('/signup/verify'), ['code' => $code])->assertSessionHasNoErrors();
-    $test->post($app('/signup/package'), ['package_id' => $test->package->id, 'period' => 'monthly'])->assertSessionHasNoErrors();
-    $test->post($app('/signup/address'), ['handle' => $handle])->assertSessionHasNoErrors();
+    $test->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => $handle])->assertSessionHasNoErrors();
+}
+
+/** Go live: the package and period, then the business is created. */
+function goLive(object $test, string $period = 'monthly'): TestResponse
+{
+    return $test->post('http://'.config('wurk.domains.app').'/signup/complete', ['package_id' => $test->package->id, 'period' => $period]);
 }
 
 it('takes a new owner from signup to a working back office on a free trial', function () {
@@ -55,7 +61,8 @@ it('takes a new owner from signup to a working back office on a free trial', fun
         ->assertInertia(fn (Assert $p) => $p->component('Onboarding::Signup')->where('step', 'details')->where('data.package_id', $this->package->id)->where('data.period', 'yearly'));
 
     signUpTo($this);
-    $this->post($this->app('/signup/complete'))->assertRedirect('/glow-salon?welcome=1');
+    $this->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'plan')->where('steps', Signup::STEPS)->where('data.period', 'yearly'));
+    goLive($this)->assertRedirect('/glow-salon?welcome=1');
 
     $tenant = Tenant::query()->where('handle', 'glow-salon')->firstOrFail();
     $owner = Identity::query()->where('email', 'thandi@glow.co.za')->firstOrFail();
@@ -74,7 +81,7 @@ it('sends the code to a brand-new address, and refuses a wrong code', function (
     expect(FakeOtpChannel::$codes)->toHaveKey('+27821234567');
 
     $this->post($this->app('/signup/verify'), ['code' => '000000'])->assertSessionHasErrors('code');
-    $this->post($this->app('/signup/package'), ['package_id' => $this->package->id, 'period' => 'monthly'])->assertSessionHasErrors('signup');
+    $this->post($this->app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon'])->assertSessionHasErrors('signup');
 });
 
 it('refuses temporary mailboxes and taken or reserved web addresses', function () {
@@ -82,22 +89,22 @@ it('refuses temporary mailboxes and taken or reserved web addresses', function (
     expect(FakeOtpChannel::$sent)->toBe(0);
 
     $this->createTenant('taken-name');
-    $this->post($this->app('/signup/details'), ['business_name' => 'Xola Store', 'first_name' => 'A', 'last_name' => 'B', 'contact' => 'a@b.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'A', 'last_name' => 'B', 'contact' => 'a@b.co.za', 'country' => 'ZA']);
     $this->post($this->app('/signup/verify'), ['code' => FakeOtpChannel::$codes['a@b.co.za']]);
-    $this->post($this->app('/signup/package'), ['package_id' => $this->package->id, 'period' => 'monthly']);
-    $this->post($this->app('/signup/address'), ['handle' => 'taken-name'])->assertSessionHasErrors('handle');
-    $this->post($this->app('/signup/address'), ['handle' => 'admin'])->assertSessionHasErrors('handle');
+    $this->post($this->app('/signup/business'), ['business_name' => 'Xola Store', 'handle' => 'taken-name'])->assertSessionHasErrors('handle');
+    $this->post($this->app('/signup/business'), ['business_name' => 'Xola Store', 'handle' => 'admin'])->assertSessionHasErrors('handle');
+    $this->post($this->app('/signup/business'), ['business_name' => '', 'handle' => 'xola-store'])->assertSessionHasErrors('business_name');
     $this->getJson($this->app('/signup/check-handle?handle=taken-name'))->assertJson(['available' => false]);
 });
 
 it('gives each email or number one free trial; a second business starts unpaid and goes to billing', function () {
     signUpTo($this);
-    $this->post($this->app('/signup/complete'));
+    goLive($this);
     $this->post($this->app('/sign-out'));
     $this->travel(2)->minutes(); // codes to the same address are spaced out
 
     signUpTo($this, handle: 'glow-salon-two');
-    $this->post($this->app('/signup/complete'))->assertRedirect('/glow-salon-two/settings/billing');
+    goLive($this)->assertRedirect('/glow-salon-two/settings/billing');
 
     $second = Tenant::query()->where('handle', 'glow-salon-two')->firstOrFail();
     expect(TenantSubscription::query()->find($second->id)->status)->toBe('pending_payment')
@@ -108,29 +115,29 @@ it('gives each email or number one free trial; a second business starts unpaid a
 it('never creates two businesses when finish is pressed twice', function () {
     signUpTo($this);
     $signup = Signup::query()->firstOrFail();
-    $this->post($this->app('/signup/complete'));
+    goLive($this);
 
-    $this->withSession(['signup.id' => $signup->id])->post($this->app('/signup/complete'))->assertSessionHasErrors('signup');
+    $this->withSession(['signup.id' => $signup->id])->post($this->app('/signup/complete'), ['package_id' => $this->package->id, 'period' => 'monthly'])->assertSessionHasErrors('signup');
     expect(Tenant::query()->where('handle', 'glow-salon')->count())->toBe(1)
         ->and(DB::table('trial_claims')->count())->toBe(1);
 });
 
 it('resumes an unfinished signup on another device after verifying again', function () {
-    $this->post($this->app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
     $this->post($this->app('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@glow.co.za']]);
-    $this->post($this->app('/signup/package'), ['package_id' => $this->package->id, 'period' => 'yearly']);
+    $this->post($this->app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon']);
 
     $this->flushSession();
     $this->travel(2)->minutes();
-    $this->post($this->app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
     $this->post($this->app('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@glow.co.za']]);
 
-    $this->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'address')->where('data.period', 'yearly'));
+    $this->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'plan')->where('data.handle', 'glow-salon')->where('data.business_name', 'Glow Salon'));
     expect(Signup::query()->count())->toBe(1);
 });
 
 it('expires signups after 7 days', function () {
-    $this->post($this->app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'T', 'last_name' => 'M', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'T', 'last_name' => 'M', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
     $code = FakeOtpChannel::$codes['thandi@glow.co.za'];
     $this->travel(8)->days();
     $this->post($this->app('/signup/verify'), ['code' => $code])->assertSessionHasErrors('signup');
@@ -151,7 +158,7 @@ it('limits signups per person, with only a high backstop per shared IP address',
 
 it('explains a rate limit on the same screen instead of showing a raw 429', function () {
     $handler = app(ExceptionHandler::class);
-    $screen = Request::create('/signup/address', 'POST', server: ['HTTP_X_INERTIA' => 'true', 'HTTP_REFERER' => $this->app('/signup')]);
+    $screen = Request::create('/signup/business', 'POST', server: ['HTTP_X_INERTIA' => 'true', 'HTTP_REFERER' => $this->app('/signup')]);
     $screen->setLaravelSession(app('session')->driver());
     app()->instance('request', $screen);
 
@@ -181,22 +188,28 @@ function publishSalonTemplate(): void
     $templates->publish($template->fresh(), null, null);
 }
 
-it('lets a new owner choose a category and design, and builds their website from it', function () {
+it('lets a new owner choose an industry and design, and builds their website from it', function () {
     publishSalonTemplate();
     $app = fn (string $p) => $this->app($p);
-    $this->post($app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
     $this->post($app('/signup/verify'), ['code' => FakeOtpChannel::$codes[array_key_last(FakeOtpChannel::$codes)]]);
-    $this->post($app('/signup/package'), ['package_id' => $this->package->id, 'period' => 'monthly']);
 
-    $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'category')->where('steps', Signup::STEPS_WITH_TEMPLATES)->where('catalogue.0.key', 'salon-beauty'));
-    $this->post($app('/signup/category'), ['category' => 'health'])->assertSessionHasErrors('category'); // not offered: no template yet
-    $this->post($app('/signup/category'), ['category' => 'salon-beauty'])->assertSessionHasNoErrors();
+    $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'business')->where('steps', Signup::STEPS_WITH_TEMPLATES)
+        ->where('catalogue.0.key', 'salon-beauty')->where('catalogue.0.templates.0.colour', '#9D174D')); // 27.3: each design's colour
+    $this->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon'])->assertSessionHasErrors('category'); // designs on offer: the industry is asked
+    $this->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon', 'category' => 'health'])->assertSessionHasErrors('category'); // not offered: no design yet
+    $this->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon', 'category' => 'salon-beauty'])->assertSessionHasNoErrors();
     $this->post($app('/signup/template'), ['template' => 'someone-elses'])->assertSessionHasErrors('template');
     $this->post($app('/signup/template'), ['template' => 'salon-hair', 'style' => 'gaudy'])->assertSessionHasErrors('style');
     $this->post($app('/signup/template'), ['template' => 'salon-hair', 'style' => 'luxury'])->assertSessionHasNoErrors(); // 20.1: one of its three styles
-    $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'address')->where('data.style', 'luxury'));
-    $this->post($app('/signup/address'), ['handle' => 'glow-salon']);
-    $this->post($app('/signup/complete'))->assertRedirect('/glow-salon?welcome=1');
+    $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'plan')->where('data.style', 'luxury'));
+
+    $this->post($app('/signup/back/business'))->assertSessionHasNoErrors(); // back to change the name; the design is kept
+    $this->post($app('/signup/business'), ['business_name' => 'Glow Hair Studio', 'handle' => 'glow-salon', 'category' => 'salon-beauty']);
+    $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'template')->where('data.template', 'salon-hair'));
+    $this->post($app('/signup/template'), ['template' => 'salon-hair', 'style' => 'luxury']);
+    $this->post($app('/signup/complete'), ['package_id' => 'not-a-package', 'period' => 'monthly'])->assertSessionHasErrors('package_id');
+    goLive($this)->assertRedirect('/glow-salon?welcome=1');
 
     $tenant = Tenant::query()->where('handle', 'glow-salon')->firstOrFail();
     app(TenantContext::class)->run($tenant, function () {
@@ -209,15 +222,13 @@ it('lets a new owner choose a category and design, and builds their website from
 it('never blocks signup when the chosen template disappears before finishing', function () {
     publishSalonTemplate();
     $app = fn (string $p) => $this->app($p);
-    $this->post($app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
     $this->post($app('/signup/verify'), ['code' => FakeOtpChannel::$codes[array_key_last(FakeOtpChannel::$codes)]]);
-    $this->post($app('/signup/package'), ['package_id' => $this->package->id, 'period' => 'monthly']);
-    $this->post($app('/signup/category'), ['category' => 'salon-beauty']);
+    $this->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon', 'category' => 'salon-beauty']);
     $this->post($app('/signup/template'), ['template' => 'salon-hair']);
-    $this->post($app('/signup/address'), ['handle' => 'glow-salon']);
 
     app(Templates::class)->retire(SiteTemplate::query()->where('key', 'salon-hair')->firstOrFail(), null);
-    $this->post($app('/signup/complete'))->assertRedirect('/glow-salon?welcome=1'); // the business exists; the starter layout is used
+    goLive($this)->assertRedirect('/glow-salon?welcome=1'); // the business exists; the starter layout is used
 
     expect(Tenant::query()->where('handle', 'glow-salon')->exists())->toBeTrue();
 });
@@ -230,4 +241,43 @@ it('previews published templates publicly, never drafts', function () {
 
     $draft = app(Templates::class)->create(SiteCategory::query()->where('key', 'health')->firstOrFail(), 'dental', 'Dental practice', null, null, null);
     $this->get($this->app('/templates/dental/preview'))->assertNotFound();
+});
+
+it('starts with the industry, design and package the visitor arrived with, and ignores anything else (27.2)', function () {
+    publishSalonTemplate();
+    $this->get($this->app('/signup?industry=salon-beauty&template=salon-hair&package=starter&period=yearly'))
+        ->assertInertia(fn (Assert $p) => $p->where('data.category', 'salon-beauty')->where('data.template', 'salon-hair')->where('data.package_id', $this->package->id)->where('data.period', 'yearly'));
+    $this->get($this->app('/signup')) // remembered for the rest of the sign-up
+        ->assertInertia(fn (Assert $p) => $p->where('data.category', 'salon-beauty')->where('data.template', 'salon-hair'));
+
+    $this->flushSession();
+    $this->get($this->app('/signup?industry=health&template=salon-hair')) // no design for health yet; a design of another industry
+        ->assertInertia(fn (Assert $p) => $p->where('data.category', '')->where('data.template', ''));
+
+    $this->flushSession();
+    $this->withUnencryptedCookie('wurk_industry', 'salon-beauty')->get($this->app('/signup')) // the industry last looked at on the marketing site
+        ->assertInertia(fn (Assert $p) => $p->where('data.category', 'salon-beauty')->where('data.template', ''));
+    $this->flushSession();
+    $this->withUnencryptedCookie('wurk_industry', '<script>')->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('data.category', ''));
+});
+
+it('carries an unfinished sign-up from the old seven steps on at the nearest new step', function () {
+    signUpTo($this);
+    $signup = Signup::query()->firstOrFail();
+    foreach (['package' => 'business', 'category' => 'business', 'address' => 'business', 'finish' => 'plan'] as $old => $new) {
+        $signup->update(['step' => $old]);
+        $this->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', $new));
+    }
+    goLive($this)->assertRedirect('/glow-salon?welcome=1'); // "finish" from before the release goes live as it was
+});
+
+it('shows a design live with the business name, framed only by WURK itself (27.3)', function () {
+    publishSalonTemplate();
+    $response = $this->get($this->app('/templates/salon-hair/preview?embed=1&name='.urlencode('  Glow   Salon  ')));
+    $response->assertOk()->assertInertia(fn (Assert $p) => $p->where('businessName', 'Glow Salon')->where('embed', true))
+        ->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+    expect((string) $response->headers->get('Content-Security-Policy'))->toContain("frame-ancestors 'self'")->not->toContain("frame-ancestors 'none'");
+
+    $this->get($this->app('/templates/salon-hair/preview?name='.str_repeat('x', 200)))->assertInertia(fn (Assert $p) => $p->where('businessName', str_repeat('x', 80))->where('embed', false));
+    $this->get($this->app('/signup'))->assertHeader('X-Frame-Options', 'DENY'); // every other page still refuses framing
 });

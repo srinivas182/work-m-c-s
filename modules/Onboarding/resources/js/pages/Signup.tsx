@@ -2,6 +2,7 @@ import { Head, router, useForm, usePage } from '@inertiajs/react';
 import {
   Check,
   X,
+  Search,
   Scissors,
   Stethoscope,
   Flower2,
@@ -27,7 +28,14 @@ import {
   Scale,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type FormEvent,
+  type SetStateAction,
+} from 'react';
 import { rand } from '@/lib/money';
 import { Button } from '@/design-system/components/button';
 import { Field } from '@/design-system/components/field';
@@ -42,6 +50,12 @@ import {
 } from '@/design-system/components/select';
 import { __ } from '@/i18n';
 
+/**
+ * Signup (Sprint 27): four steps — You (details, then the code) → Your business (name, industry, web address) →
+ * Your look (design and style) → Go live (package, then create). Beside the form, the owner's own website builds up
+ * as they answer: the real design they chose, with their name, at their web address.
+ */
+
 interface Pkg {
   id: string;
   key: string;
@@ -52,16 +66,26 @@ interface Pkg {
   trial_days: number;
 }
 
+interface Design {
+  key: string;
+  name: string;
+  description: string | null;
+  colour: string | null;
+  image: string | null;
+}
+
 interface Category {
   key: string;
   name: string;
   description: string | null;
   icon: string;
-  templates: { key: string; name: string; description: string | null }[];
+  templates: Design[];
 }
 
+type Style = 'luxury' | 'minimal' | 'bold';
+
 interface Props {
-  step: 'details' | 'verify' | 'package' | 'category' | 'template' | 'address' | 'finish';
+  step: 'details' | 'verify' | 'business' | 'template' | 'plan';
   steps: string[];
   data: {
     business_name: string;
@@ -74,7 +98,7 @@ interface Props {
     handle: string;
     category: string;
     template: string;
-    style: 'luxury' | 'minimal' | 'bold';
+    style: Style;
   };
   catalogue: Category[];
   maskedContact: string | null;
@@ -85,15 +109,23 @@ interface Props {
   claim?: { business: string; site: string } | null; // Make it yours (14.8b)
 }
 
-const LABELS: Record<string, string> = {
-  details: 'Your details',
-  verify: 'Verify',
-  package: 'Package',
-  category: 'Category',
-  template: 'Design',
-  address: 'Web address',
-  finish: 'Finish',
-};
+/** What the live preview shows, updated as the owner types and chooses. */
+interface Live {
+  name: string;
+  handle: string;
+  category: string;
+  template: string;
+  style: Style;
+}
+
+/** The four parts of the progress bar; "You" covers the details and the code. */
+const PARTS: { label: string; steps: string[] }[] = [
+  { label: 'You', steps: ['details', 'verify'] },
+  { label: 'Your business', steps: ['business'] },
+  { label: 'Your look', steps: ['template'] },
+  { label: 'Go live', steps: ['plan'] },
+];
+
 const slug = (s: string) =>
   s
     .toLowerCase()
@@ -102,78 +134,85 @@ const slug = (s: string) =>
     .replace(/^-+|-+$/g, '')
     .slice(0, 40);
 
-function Shell({
-  step,
-  steps,
-  children,
-  title,
-}: {
-  step: string;
-  steps: string[];
-  children: ReactNode;
-  title: string;
-}) {
-  const index = steps.indexOf(step);
-  const { errors, flash } = usePage<{
-    errors: Record<string, string>;
-    flash?: { warning?: string | null };
-  }>().props;
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  scissors: Scissors,
+  stethoscope: Stethoscope,
+  flower: Flower2,
+  'shopping-bag': ShoppingBag,
+  dumbbell: Dumbbell,
+  briefcase: Briefcase,
+  wrench: Wrench,
+  utensils: Utensils,
+  hammer: Hammer,
+  'graduation-cap': GraduationCap,
+  camera: Camera,
+  truck: Truck,
+  sparkles: Sparkles,
+  droplets: Droplets,
+  'chef-hat': ChefHat,
+  store: Store,
+  shirt: Shirt,
+  sprout: Sprout,
+  church: Church,
+  school: School,
+  'flower-2': Flower2,
+  'shield-check': ShieldCheck,
+  house: House,
+  scale: Scale,
+};
+
+/** The three styles of every design (Sprint 20.1). */
+const STYLES: [Style, string, string][] = [
+  ['minimal', 'Modern minimal', 'Clean and light'],
+  ['luxury', 'Luxury', 'Refined and deep'],
+  ['bold', 'Bold', 'Big and confident'],
+];
+
+const choice = (selected: boolean) =>
+  selected
+    ? 'border-primary bg-[#EFEAFF] text-[#2E1C8C] ring-2 ring-primary/20'
+    : 'border-[#E6DFD2] bg-white hover:border-[#BFB3E8]';
+
+function Progress({ step, steps }: { step: string; steps: string[] }) {
+  const parts = PARTS.filter((p) => p.steps.some((s) => steps.includes(s)));
+  const current = parts.findIndex((p) => p.steps.includes(step));
   return (
-    // Always light (Sprint 18.5a): the marketing design is light-only, so the form fields use the light theme too —
-    // in someone's dark theme, their labels were light grey on this white card.
-    <div data-theme="light" className="min-h-dvh bg-[#F7F7FB] text-[#1B1640]">
-      <Head title={`Sign up — ${title}`} />
-      <div className="mx-auto max-w-xl px-5 py-8 sm:py-14">
-        <p className="font-display flex items-center gap-2.5 text-lg font-bold">
+    <ol
+      aria-label={__('Signup progress')}
+      className="mt-10 grid gap-2"
+      style={{ gridTemplateColumns: `repeat(${parts.length}, minmax(0, 1fr))` }}
+    >
+      {parts.map((p, i) => (
+        <li
+          key={p.label}
+          aria-current={i === current ? 'step' : undefined}
+          className="grid gap-2 text-[13px]"
+        >
           <span
             aria-hidden
-            className="bg-primary text-primary-fg grid size-8 place-items-center rounded-[9px] text-sm"
+            className={`block h-1.5 rounded-full ${i <= current ? 'bg-primary' : 'bg-[#EFE9DE]'}`}
+          />
+          <span
+            className={
+              i < current
+                ? 'text-primary font-semibold'
+                : i === current
+                  ? 'font-bold text-[#1A1433]'
+                  : 'text-[#1A1433]/60'
+            }
           >
-            {__('W')}
+            {i < current && <Check className="mr-1 inline size-3.5" aria-hidden />}
+            {__(p.label)}
+            <span className="sr-only">{i < current ? ' (done)' : ''}</span>
           </span>
-          {__('WURK')}
-        </p>
-        <ol aria-label={__('Signup progress')} className="mt-8 flex gap-1.5">
-          {steps.map((s, i) => (
-            <li key={s} className="flex-1" aria-current={i === index ? 'step' : undefined}>
-              <span
-                className={`block h-1.5 rounded-full ${i <= index ? 'bg-primary' : 'bg-[#1B1640]/12'}`}
-              />
-              <span className="sr-only">{`Step ${i + 1} of ${steps.length}: ${LABELS[s]}${i < index ? ' (done)' : ''}`}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3 text-sm text-[#1B1640]/65">
-          {__('Step')} {index + 1} {__('of')} {steps.length}
-        </p>
-        <h1 className="font-display mt-1 text-3xl font-extrabold tracking-[-0.02em]">{title}</h1>
-        {errors.signup && (
-          <p
-            role="alert"
-            className="mt-4 rounded-xl bg-[#FDECEC] px-4 py-3 text-[15px] text-[#8A1C1C]"
-          >
-            {errors.signup}
-          </p>
-        )}
-        {flash?.warning && (
-          <p
-            role="alert"
-            className="mt-4 rounded-xl bg-[#FDECEC] px-4 py-3 text-[15px] text-[#8A1C1C]"
-          >
-            {flash?.warning}
-          </p>
-        )}
-        <div className="mt-7 rounded-[22px] bg-white p-6 ring-1 ring-[#1B1640]/10 sm:p-8">
-          {children}
-        </div>
-      </div>
-    </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
 function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
   const form = useForm({
-    business_name: data.business_name,
     first_name: data.first_name,
     last_name: data.last_name,
     contact: data.contact,
@@ -185,21 +224,13 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
   };
   return (
     <form onSubmit={submit} className="grid gap-5" noValidate>
-      <Field label={__('Business name')} error={form.errors.business_name} required>
-        <Input
-          value={form.data.business_name}
-          onChange={(e) => form.setData('business_name', e.target.value)}
-          autoComplete="organization"
-          autoFocus
-          className="h-12 text-base"
-        />
-      </Field>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label={__('First name')} error={form.errors.first_name} required>
           <Input
             value={form.data.first_name}
             onChange={(e) => form.setData('first_name', e.target.value)}
             autoComplete="given-name"
+            autoFocus
             className="h-12 text-base"
           />
         </Field>
@@ -244,18 +275,9 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
           )}
         </Field>
       )}
-      <Button type="submit" size="lg" className="w-full" loading={form.processing}>
+      <Button type="submit" size="lg" className="w-full sm:w-fit" loading={form.processing}>
         {__('Send my code')}
       </Button>
-      <p className="text-center text-sm text-[#1B1640]/65">
-        {__('Already on WURK?')}{' '}
-        <a
-          href="/sign-in"
-          className="text-primary font-semibold underline-offset-4 hover:underline"
-        >
-          {__('Sign in')}
-        </a>
-      </p>
     </form>
   );
 }
@@ -274,9 +296,9 @@ function Verify({ maskedContact, onEdit }: { maskedContact: string | null; onEdi
       }}
       className="grid gap-6"
     >
-      <p className="text-[17px] text-[#1B1640]/75">
+      <p className="text-[17px] text-[#1A1433]/75">
         {__('Enter the 6-digit code we sent to')}{' '}
-        <strong className="font-semibold text-[#1B1640]">{maskedContact}</strong>.
+        <strong className="font-semibold text-[#1A1433]">{maskedContact}</strong>.
       </p>
       <div role="group" aria-label={__('One-time code')}>
         <OtpInput
@@ -296,7 +318,7 @@ function Verify({ maskedContact, onEdit }: { maskedContact: string | null; onEdi
       <Button
         type="submit"
         size="lg"
-        className="w-full"
+        className="w-full sm:w-fit"
         loading={form.processing}
         disabled={form.data.code.length < 6}
       >
@@ -312,7 +334,7 @@ function Verify({ maskedContact, onEdit }: { maskedContact: string | null; onEdi
         </button>
         <button
           type="button"
-          className="min-h-11 text-[#1B1640]/70 underline-offset-4 hover:underline"
+          className="min-h-11 text-[#1A1433]/70 underline-offset-4 hover:underline"
           onClick={onEdit}
         >
           {__('Use a different email or number')}
@@ -322,23 +344,344 @@ function Verify({ maskedContact, onEdit }: { maskedContact: string | null; onEdi
   );
 }
 
-function PackageStep({ data, packages }: Pick<Props, 'data' | 'packages'>) {
+function Business({
+  data,
+  catalogue,
+  rootDomain,
+  setLive,
+}: Pick<Props, 'data' | 'catalogue' | 'rootDomain'> & { setLive: Dispatch<SetStateAction<Live>> }) {
   const form = useForm({
-    package_id: data.package_id || packages[0]?.id || '',
-    period: data.period,
+    business_name: data.business_name,
+    category: data.category,
+    handle: data.handle || slug(data.business_name),
   });
+  // The address follows the name until the owner types one of their own.
+  const [ownHandle, setOwnHandle] = useState(Boolean(data.handle));
+  const [query, setQuery] = useState('');
+  const [check, setCheck] = useState<{
+    handle: string;
+    available: boolean;
+    problem: string | null;
+  } | null>(null);
+
+  useEffect(() => {
+    const handle = form.data.handle;
+    if (!handle) return;
+    const t = setTimeout(async () => {
+      const r = await fetch(`/signup/check-handle?handle=${encodeURIComponent(handle)}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (r.ok) setCheck({ handle, ...(await r.json()) });
+    }, 300);
+    return () => clearTimeout(t);
+  }, [form.data.handle]);
+  const shown = check && check.handle === form.data.handle ? check : null;
+
+  const setName = (name: string) => {
+    form.setData((d) => ({ ...d, business_name: name, handle: ownHandle ? d.handle : slug(name) }));
+    setLive((l) => ({ ...l, name, handle: ownHandle ? l.handle : slug(name) }));
+  };
+  const setCategory = (key: string) => {
+    form.setData('category', key);
+    setLive((l) => {
+      const designs = catalogue.find((c) => c.key === key)?.templates ?? [];
+      const keep = designs.some((d) => d.key === l.template);
+      return { ...l, category: key, template: keep ? l.template : (designs[0]?.key ?? '') };
+    });
+  };
+
+  const q = query.trim().toLowerCase();
+  const shownCategories = q
+    ? catalogue.filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          (c.description ?? '').toLowerCase().includes(q) ||
+          c.templates.some((t) => t.name.toLowerCase().includes(q)),
+      )
+    : catalogue;
+
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        form.post('/signup/package', { preserveScroll: true });
+        form.post('/signup/business', { preserveScroll: true });
       }}
-      className="grid gap-5"
+      className="grid gap-7"
+      noValidate
+    >
+      <Field label={__('Business name')} error={form.errors.business_name} required>
+        <Input
+          value={form.data.business_name}
+          onChange={(e) => setName(e.target.value)}
+          autoComplete="organization"
+          autoFocus
+          className="h-12 text-base"
+        />
+      </Field>
+
+      {catalogue.length > 0 && (
+        <fieldset className="grid gap-3">
+          <legend className="mb-1 text-sm font-medium">
+            {__('What kind of business is it?')}
+            <span className="text-danger-11 ml-0.5" aria-hidden>
+              *
+            </span>
+          </legend>
+          {catalogue.length > 8 && (
+            <div className="relative">
+              <Search
+                className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#1A1433]/55"
+                aria-hidden
+              />
+              <Input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={__('Search, e.g. salon, tuck shop, panel beater')}
+                aria-label={__('Search kinds of business')}
+                className="h-11 pl-10 text-base"
+              />
+            </div>
+          )}
+          <div
+            role="radiogroup"
+            aria-label={__('Kind of business')}
+            aria-describedby={form.errors.category ? 'category-error' : undefined}
+            className="grid max-h-[360px] grid-cols-2 gap-2.5 overflow-y-auto p-0.5 sm:grid-cols-3"
+          >
+            {shownCategories.map((c) => {
+              const Icon = CATEGORY_ICONS[c.icon] ?? Briefcase;
+              const selected = form.data.category === c.key;
+              return (
+                <button
+                  key={c.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setCategory(c.key)}
+                  className={`flex min-h-[92px] flex-col items-start gap-2 rounded-2xl border p-3.5 text-left text-sm font-semibold transition ${choice(selected)}`}
+                >
+                  <span
+                    className={`grid size-9 place-items-center rounded-xl ${selected ? 'bg-primary text-white' : 'bg-[#F5F1EA] text-[#5A39D8]'}`}
+                  >
+                    <Icon className="size-[18px]" aria-hidden />
+                  </span>
+                  {c.name}
+                </button>
+              );
+            })}
+            {shownCategories.length === 0 && (
+              <p className="col-span-full py-4 text-sm text-[#1A1433]/70">
+                {__('Nothing matches. Try another word, or choose the closest one.')}
+              </p>
+            )}
+          </div>
+          {form.errors.category && (
+            <p id="category-error" role="alert" className="text-danger-11 text-sm">
+              {form.errors.category}
+            </p>
+          )}
+        </fieldset>
+      )}
+
+      <Field
+        label={__('Your web address')}
+        hint={__('Letters, numbers and dashes. You can add your own domain any time.')}
+        error={
+          form.errors.handle ??
+          (shown && !shown.available ? (shown.problem ?? undefined) : undefined)
+        }
+        required
+      >
+        {(control) => (
+          <div
+            className={`flex items-center rounded-xl border bg-white ${shown?.available ? 'border-[#1F9D55]' : shown ? 'border-danger-9' : 'border-[#DCD3C4]'}`}
+          >
+            <Input
+              {...control}
+              value={form.data.handle}
+              onChange={(e) => {
+                const handle = e.target.value.toLowerCase();
+                setOwnHandle(true);
+                form.setData('handle', handle);
+                setLive((l) => ({ ...l, handle }));
+              }}
+              className="h-12 min-w-0 flex-1 border-0 text-base shadow-none focus-visible:ring-0"
+              autoCapitalize="none"
+              spellCheck={false}
+            />
+            <span className="shrink-0 pr-3 text-[#1A1433]/60">.{rootDomain}</span>
+            {shown && (
+              <span className="shrink-0 pr-3.5" aria-live="polite">
+                {shown.available ? (
+                  <Check className="size-5 text-[#1F9D55]" aria-label={__('Available')} />
+                ) : (
+                  <X className="text-danger-11 size-5" aria-label={__('Not available')} />
+                )}
+              </span>
+            )}
+          </div>
+        )}
+      </Field>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          type="submit"
+          size="lg"
+          loading={form.processing}
+          disabled={Boolean(shown && !shown.available)}
+        >
+          {__('Continue')}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function Look({
+  data,
+  catalogue,
+  setLive,
+}: Pick<Props, 'data' | 'catalogue'> & { setLive: Dispatch<SetStateAction<Live>> }) {
+  const category = catalogue.find((c) => c.key === data.category);
+  const designs = category?.templates ?? [];
+  const form = useForm({
+    template: data.template || designs[0]?.key || '',
+    style: data.style || 'minimal',
+  });
+  const pick = (template: string) => {
+    form.setData('template', template);
+    setLive((l) => ({ ...l, template }));
+  };
+  const pickStyle = (style: Style) => {
+    form.setData('style', style);
+    setLive((l) => ({ ...l, style }));
+  };
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.post('/signup/template', { preserveScroll: true });
+      }}
+      className="grid gap-7"
+    >
+      <div
+        role="radiogroup"
+        aria-label={__('Website design')}
+        className="grid gap-3 sm:grid-cols-3"
+      >
+        {designs.map((t) => {
+          const selected = form.data.template === t.key;
+          return (
+            <button
+              key={t.key}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => pick(t.key)}
+              className={`overflow-hidden rounded-2xl border text-left transition ${choice(selected)}`}
+            >
+              <span
+                aria-hidden
+                className="block h-28 bg-cover bg-center"
+                style={{
+                  backgroundColor: t.colour ?? '#5A39D8',
+                  backgroundImage: t.image ? `url(${t.image})` : undefined,
+                }}
+              />
+              <span className="block p-3">
+                <span className="block font-semibold text-[#1A1433]">{t.name}</span>
+                {t.description && (
+                  <span className="block text-[13px] font-normal text-[#1A1433]/70">
+                    {t.description}
+                  </span>
+                )}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {form.errors.template && (
+        <p role="alert" className="text-danger-11 text-sm">
+          {form.errors.template}
+        </p>
+      )}
+      <fieldset className="grid gap-3">
+        <legend className="mb-1 text-sm font-medium">{__('Style')}</legend>
+        <div role="radiogroup" aria-label={__('Style')} className="grid gap-2.5 sm:grid-cols-3">
+          {STYLES.map(([key, label, hint]) => (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={form.data.style === key}
+              onClick={() => pickStyle(key)}
+              className={`rounded-2xl border p-3 text-left transition ${choice(form.data.style === key)}`}
+            >
+              <span className="block font-semibold">{__(label)}</span>
+              <span className="text-[13px] text-[#1A1433]/70">{__(hint)}</span>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <p className="text-sm text-[#1A1433]/70">
+        {__('You can switch to another design or style later and keep everything you add.')}
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <Button
+          type="button"
+          variant="secondary"
+          size="lg"
+          onClick={() => router.post('/signup/back/business', {}, { preserveScroll: true })}
+        >
+          {__('Back')}
+        </Button>
+        <Button type="submit" size="lg" loading={form.processing} disabled={!form.data.template}>
+          {__('Continue')}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function GoLive({
+  data,
+  packages,
+  trialAvailable,
+  rootDomain,
+  catalogue,
+  hasLook,
+}: Pick<Props, 'data' | 'packages' | 'trialAvailable' | 'rootDomain' | 'catalogue'> & {
+  hasLook: boolean;
+}) {
+  const form = useForm({
+    package_id: data.package_id || packages[0]?.id || '',
+    period: data.period,
+  });
+  const { errors } = usePage<{ errors: Record<string, string> }>().props;
+  const pkg = packages.find((p) => p.id === form.data.package_id);
+  const trial = trialAvailable && (pkg?.trial_days ?? 0) > 0;
+  const design = catalogue
+    .find((c) => c.key === data.category)
+    ?.templates.find((t) => t.key === data.template);
+  const rows: [string, string][] = [
+    ['Business', data.business_name],
+    ['Web address', `${data.handle}.${rootDomain}`],
+    ...(design ? ([['Design', design.name]] as [string, string][]) : []),
+  ];
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.post('/signup/complete');
+      }}
+      className="grid gap-6"
     >
       <div
         role="radiogroup"
         aria-label={__('Billing period')}
-        className="inline-flex w-fit rounded-full bg-[#F1EFFA] p-1"
+        className="inline-flex w-fit rounded-full bg-[#F3EEE6] p-1"
       >
         {(['monthly', 'yearly'] as const).map((p) => (
           <button
@@ -347,9 +690,9 @@ function PackageStep({ data, packages }: Pick<Props, 'data' | 'packages'>) {
             role="radio"
             aria-checked={form.data.period === p}
             onClick={() => form.setData('period', p)}
-            className={`min-h-11 rounded-full px-5 text-sm font-semibold ${form.data.period === p ? 'bg-[#1B1640] text-white' : 'text-[#1B1640]/75'}`}
+            className={`min-h-11 rounded-full px-5 text-sm font-semibold ${form.data.period === p ? 'bg-[#1A1433] text-white' : 'text-[#1A1433]/75'}`}
           >
-            {p === 'monthly' ? 'Monthly' : 'Yearly'}
+            {p === 'monthly' ? __('Monthly') : __('Yearly')}
           </button>
         ))}
       </div>
@@ -363,26 +706,30 @@ function PackageStep({ data, packages }: Pick<Props, 'data' | 'packages'>) {
               role="radio"
               aria-checked={selected}
               onClick={() => form.setData('package_id', p.id)}
-              className={`flex items-start justify-between gap-4 rounded-2xl p-4 text-left ring-1 transition-colors ${selected ? 'ring-primary bg-[#F1EFFA] ring-2' : 'ring-[#1B1640]/12 hover:ring-[#1B1640]/30'}`}
+              className={`flex items-start justify-between gap-4 rounded-2xl border p-4 text-left transition ${choice(selected)}`}
             >
               <span>
-                <span className="font-display block text-lg font-bold">{p.name}</span>
+                <span className="font-display block text-lg font-bold text-[#1A1433]">
+                  {p.name}
+                </span>
                 {p.description && (
-                  <span className="block text-sm text-[#1B1640]/70">{p.description}</span>
+                  <span className="block text-sm font-normal text-[#1A1433]/70">
+                    {p.description}
+                  </span>
                 )}
-                {p.trial_days > 0 && (
-                  <span className="text-primary mt-1 block text-sm font-medium">
+                {p.trial_days > 0 && trialAvailable && (
+                  <span className="mt-1 block text-sm font-semibold text-[#1F7A47]">
                     {p.trial_days}
-                    {__('-day free trial')}
+                    {__('-day free trial, no card needed')}
                   </span>
                 )}
               </span>
-              <span className="shrink-0 text-right">
+              <span className="shrink-0 text-right text-[#1A1433]">
                 <span className="block font-semibold">
                   {rand(form.data.period === 'monthly' ? p.monthly_cents : p.yearly_cents)}
                 </span>
-                <span className="block text-xs text-[#1B1640]/65">
-                  / {form.data.period === 'monthly' ? 'month' : 'year'} {__('excl. VAT')}
+                <span className="block text-xs font-normal text-[#1A1433]/65">
+                  / {form.data.period === 'monthly' ? __('month') : __('year')} {__('excl. VAT')}
                 </span>
               </span>
             </button>
@@ -394,333 +741,15 @@ function PackageStep({ data, packages }: Pick<Props, 'data' | 'packages'>) {
           {form.errors.package_id}
         </p>
       )}
-      <Button
-        type="submit"
-        size="lg"
-        className="w-full"
-        loading={form.processing}
-        disabled={!form.data.package_id}
-      >
-        {__('Continue')}
-      </Button>
-    </form>
-  );
-}
-
-const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  scissors: Scissors,
-  stethoscope: Stethoscope,
-  flower: Flower2,
-  'shopping-bag': ShoppingBag,
-  dumbbell: Dumbbell,
-  briefcase: Briefcase,
-  wrench: Wrench,
-  utensils: Utensils,
-  hammer: Hammer,
-  'graduation-cap': GraduationCap,
-  camera: Camera,
-  truck: Truck,
-  sparkles: Sparkles,
-  droplets: Droplets,
-  'chef-hat': ChefHat,
-  store: Store,
-  shirt: Shirt,
-  sprout: Sprout,
-  church: Church,
-  school: School,
-  'flower-2': Flower2,
-  'shield-check': ShieldCheck,
-  house: House,
-  scale: Scale,
-};
-
-function CategoryStep({ data, catalogue }: Pick<Props, 'data' | 'catalogue'>) {
-  const form = useForm({ category: data.category || '' });
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        form.post('/signup/category', { preserveScroll: true });
-      }}
-      className="grid gap-5"
-    >
-      <p className="text-[#5b5776]">
-        {__('This chooses designs made for your kind of business. It can’t be changed later.')}
-      </p>
-      <div
-        role="radiogroup"
-        aria-label={__('Business category')}
-        className="grid gap-3 sm:grid-cols-2"
-      >
-        {catalogue.map((c) => {
-          const Icon = CATEGORY_ICONS[c.icon] ?? Briefcase;
-          const selected = form.data.category === c.key;
-          return (
-            <button
-              key={c.key}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              onClick={() => form.setData('category', c.key)}
-              className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${selected ? 'border-[#5b3df5] bg-[#F4F1FF] ring-2 ring-[#5b3df5]/25' : 'border-[#E4E1F0] hover:border-[#B9B2E0]'}`}
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-[#5b3df5] shadow-xs">
-                <Icon className="size-5" aria-hidden />
-              </span>
-              <span>
-                <span className="block font-semibold">{c.name}</span>
-                {c.description && <span className="text-sm text-[#5b5776]">{c.description}</span>}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      {form.errors.category && (
-        <p role="alert" className="text-danger-11 text-sm">
-          {form.errors.category}
-        </p>
-      )}
-      <Button
-        type="submit"
-        size="lg"
-        className="w-full"
-        loading={form.processing}
-        disabled={!form.data.category}
-      >
-        {__('Continue')}
-      </Button>
-    </form>
-  );
-}
-
-/** The three styles of every design (Sprint 20.1). */
-const SIGNUP_STYLES: ['luxury' | 'minimal' | 'bold', string, string][] = [
-  ['minimal', 'Modern minimal', 'Clean and light'],
-  ['luxury', 'Luxury', 'Refined and deep'],
-  ['bold', 'Bold', 'Big and confident'],
-];
-
-function TemplateStep({ data, catalogue }: Pick<Props, 'data' | 'catalogue'>) {
-  const category = catalogue.find((c) => c.key === data.category);
-  const form = useForm({
-    template: data.template || category?.templates[0]?.key || '',
-    style: data.style || 'minimal',
-  });
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        form.post('/signup/template', { preserveScroll: true });
-      }}
-      className="grid gap-5"
-    >
-      <p className="text-[#5b5776]">
-        {__('Designs for')}{' '}
-        <strong className="text-[#1B1640]">{category?.name ?? 'your business'}</strong>
-        {__('. You can switch to the other design later and keep everything you add.')}{' '}
-        <button
-          type="button"
-          className="font-semibold text-[#5b3df5] underline-offset-4 hover:underline"
-          onClick={() => router.post('/signup/back/category', {}, { preserveScroll: true })}
-        >
-          {__('Change category')}
-        </button>
-      </p>
-      <div role="radiogroup" aria-label={__('Website design')} className="grid gap-3">
-        {(category?.templates ?? []).map((t) => {
-          const selected = form.data.template === t.key;
-          return (
-            <div
-              key={t.key}
-              className={`flex items-center justify-between gap-3 rounded-2xl border p-4 transition ${selected ? 'border-[#5b3df5] bg-[#F4F1FF] ring-2 ring-[#5b3df5]/25' : 'border-[#E4E1F0]'}`}
-            >
-              <button
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => form.setData('template', t.key)}
-                className="flex-1 text-left"
-              >
-                <span className="block font-semibold">{t.name}</span>
-                {t.description && <span className="text-sm text-[#5b5776]">{t.description}</span>}
-              </button>
-              <a
-                href={`/templates/${t.key}/preview?style=${form.data.style}`}
-                target="_blank"
-                rel="noopener"
-                className="shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-[#5b3df5] hover:bg-white"
-              >
-                {__('Preview')}
-                <span className="sr-only">
-                  {' '}
-                  {t.name} {__('(opens in a new tab)')}
-                </span>
-              </a>
-            </div>
-          );
-        })}
-      </div>
-      {form.errors.template && (
-        <p role="alert" className="text-danger-11 text-sm">
-          {form.errors.template}
-        </p>
-      )}
-      <fieldset className="grid gap-3">
-        <legend className="mb-2 font-semibold">{__('Style')}</legend>
-        <p className="-mt-1 text-sm text-[#5b5776]">
-          {__(
-            'Every design comes in three styles. Preview it in the one you choose; you can change it any time.',
-          )}
-        </p>
-        <div role="radiogroup" aria-label={__('Style')} className="grid gap-3 sm:grid-cols-3">
-          {SIGNUP_STYLES.map(([key, label, hint]) => {
-            const selected = form.data.style === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="radio"
-                aria-checked={selected}
-                onClick={() => form.setData('style', key)}
-                className={`rounded-2xl border p-3 text-left transition ${selected ? 'border-[#5b3df5] bg-[#F4F1FF] ring-2 ring-[#5b3df5]/25' : 'border-[#E4E1F0]'}`}
-              >
-                <span className="block font-semibold">{label}</span>
-                <span className="text-sm text-[#5b5776]">{hint}</span>
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-      <Button
-        type="submit"
-        size="lg"
-        className="w-full"
-        loading={form.processing}
-        disabled={!form.data.template}
-      >
-        {__('Continue')}
-      </Button>
-    </form>
-  );
-}
-
-function Address({ data, rootDomain }: Pick<Props, 'data' | 'rootDomain'>) {
-  const form = useForm({ handle: data.handle || slug(data.business_name) });
-  const [check, setCheck] = useState<{
-    handle: string;
-    available: boolean;
-    problem: string | null;
-  } | null>(null);
-  useEffect(() => {
-    if (!form.data.handle) return;
-    const handle = form.data.handle;
-    const t = setTimeout(async () => {
-      const r = await fetch(`/signup/check-handle?handle=${encodeURIComponent(handle)}`, {
-        headers: { Accept: 'application/json' },
-      });
-      if (r.ok) setCheck({ handle, ...(await r.json()) });
-    }, 300);
-    return () => clearTimeout(t);
-  }, [form.data.handle]);
-  const shown = check && check.handle === form.data.handle ? check : null;
-
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        form.post('/signup/address', { preserveScroll: true });
-      }}
-      className="grid gap-5"
-      noValidate
-    >
-      <Field
-        label={__('Your web address')}
-        hint={`${form.data.handle || 'your-business'}.${rootDomain}`}
-        error={
-          form.errors.handle ??
-          (shown && !shown.available ? (shown.problem ?? undefined) : undefined)
-        }
-        required
-      >
-        {(control) => (
-          <div className="relative">
-            <Input
-              {...control}
-              value={form.data.handle}
-              onChange={(e) => form.setData('handle', e.target.value.toLowerCase())}
-              className="h-12 pr-11 text-base"
-              autoCapitalize="none"
-              spellCheck={false}
-            />
-            {shown && (
-              <span
-                className="absolute inset-y-0 right-3.5 grid place-items-center"
-                aria-live="polite"
-              >
-                {shown.available ? (
-                  <Check className="text-success-11 size-5" aria-label={__('Available')} />
-                ) : (
-                  <X className="text-danger-11 size-5" aria-label={__('Not available')} />
-                )}
-              </span>
-            )}
-          </div>
-        )}
-      </Field>
-      <p className="text-sm text-[#1B1640]/65">
-        {__(
-          'Letters, numbers and dashes. You can add your own domain later on packages that include it.',
-        )}
-      </p>
-      <div className="flex gap-3">
-        <Button
-          type="button"
-          variant="secondary"
-          size="lg"
-          onClick={() => router.post('/signup/back/package', {}, { preserveScroll: true })}
-        >
-          {__('Back')}
-        </Button>
-        <Button
-          type="submit"
-          size="lg"
-          className="flex-1"
-          loading={form.processing}
-          disabled={Boolean(shown && !shown.available)}
-        >
-          {__('Continue')}
-        </Button>
-      </div>
-    </form>
-  );
-}
-
-function Finish({
-  data,
-  packages,
-  trialAvailable,
-  rootDomain,
-}: Pick<Props, 'data' | 'packages' | 'trialAvailable' | 'rootDomain'>) {
-  const form = useForm({});
-  const { errors } = usePage<{ errors: Record<string, string> }>().props;
-  const pkg = packages.find((p) => p.id === data.package_id);
-  const trial = trialAvailable && (pkg?.trial_days ?? 0) > 0;
-  const rows: [string, string][] = [
-    ['Business', data.business_name],
-    ['Web address', `${data.handle}.${rootDomain}`],
-    ['Package', `${pkg?.name ?? ''}, ${data.period === 'monthly' ? 'monthly' : 'yearly'}`],
-  ];
-  return (
-    <div className="grid gap-6">
-      <dl className="grid gap-3 text-[15px]">
+      <dl className="grid gap-2.5 rounded-2xl bg-[#FBF8F3] p-4 text-[15px]">
         {rows.map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-4 border-b border-[#1B1640]/8 pb-3">
-            <dt className="text-[#1B1640]/65">{k}</dt>
+          <div key={k} className="flex justify-between gap-4">
+            <dt className="text-[#1A1433]/65">{__(k)}</dt>
             <dd className="text-right font-medium">{v}</dd>
           </div>
         ))}
       </dl>
-      <p className="text-[15px] text-[#1B1640]/75">
+      <p className="text-[15px] text-[#1A1433]/75">
         {trial
           ? `Your ${pkg?.trial_days}-day free trial starts now. No card needed — we’ll remind you before it ends.`
           : 'You’ve already had a free trial with this email or number, so you’ll pay for your first period next — by card.'}
@@ -730,25 +759,130 @@ function Finish({
           {errors.finish}
         </p>
       )}
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <Button
           type="button"
           variant="secondary"
           size="lg"
-          onClick={() => router.post('/signup/back/address', {}, { preserveScroll: true })}
+          onClick={() =>
+            router.post(
+              `/signup/back/${hasLook ? 'template' : 'business'}`,
+              {},
+              { preserveScroll: true },
+            )
+          }
         >
           {__('Back')}
         </Button>
-        <Button
-          type="button"
-          size="lg"
-          className="flex-1"
-          loading={form.processing}
-          onClick={() => form.post('/signup/complete')}
-        >
+        <Button type="submit" size="lg" loading={form.processing} disabled={!form.data.package_id}>
           {__('Create my business')}
         </Button>
       </div>
+    </form>
+  );
+}
+
+/** Whether the screen is wide enough for the preview beside the form (Tailwind's lg). */
+function useWide() {
+  const query = '(min-width: 1024px)';
+  const [wide, setWide] = useState(() =>
+    typeof window === 'undefined' ? true : window.matchMedia(query).matches,
+  );
+  useEffect(() => {
+    const m = window.matchMedia(query);
+    const on = () => setWide(m.matches);
+    m.addEventListener('change', on);
+    return () => m.removeEventListener('change', on);
+  }, []);
+  return wide;
+}
+
+/** Scales a page laid out at a laptop's width down to fit its box, so the preview shows the whole width of the design. */
+function useFit(width: number) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.4);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => entry && setScale(entry.contentRect.width / width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [width]);
+  return { ref, scale };
+}
+
+/** The owner's website as they build it: the real design they chose, with their name, at their address. */
+function LivePreview({
+  live,
+  catalogue,
+  rootDomain,
+  claim,
+}: {
+  live: Live;
+  catalogue: Category[];
+  rootDomain: string;
+  claim: Props['claim'];
+}) {
+  const { ref, scale } = useFit(1024); // the design at a laptop's width
+  const design =
+    live.template || catalogue.find((c) => c.key === live.category)?.templates[0]?.key || '';
+  // Wait until typing pauses before reloading the preview.
+  const [name, setName] = useState(live.name);
+  useEffect(() => {
+    const t = setTimeout(() => setName(live.name), 600);
+    return () => clearTimeout(t);
+  }, [live.name]);
+  const src = design
+    ? `/templates/${design}/preview?embed=1&style=${live.style}&name=${encodeURIComponent(name || 'Your business')}`
+    : null;
+  const address = `${live.handle || slug(live.name) || 'your-business'}.${rootDomain}`;
+
+  return (
+    <div className="grid gap-5">
+      <p className="text-sm font-semibold text-[#1A1433]/70">
+        {src ? __('Your website, live as you build it') : __('What you get')}
+      </p>
+      <div className="overflow-hidden rounded-[20px] bg-white shadow-[0_40px_80px_-30px_rgba(26,20,51,0.45)] ring-1 ring-[#1A1433]/8">
+        <div className="flex items-center gap-1.5 bg-[#F4EFE7] px-3.5 py-2.5 text-xs text-[#1A1433]/65">
+          <span aria-hidden className="size-2.5 rounded-full bg-[#DCD3C4]" />
+          <span aria-hidden className="size-2.5 rounded-full bg-[#DCD3C4]" />
+          <span aria-hidden className="size-2.5 rounded-full bg-[#DCD3C4]" />
+          <span className="ml-2 truncate rounded-md bg-white px-3 py-1">{address}</span>
+        </div>
+        {src ? (
+          // A picture of the site, not a second page to use: it can't be clicked or tabbed into.
+          <div ref={ref} inert className="relative h-[520px] overflow-hidden">
+            <iframe
+              key={src}
+              src={src}
+              title={__('Preview of your website')}
+              className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
+              style={{ width: 1024, height: 520 / scale, transform: `scale(${scale})` }}
+            />
+          </div>
+        ) : (
+          <div className="grid gap-3 bg-[#1A1433] px-7 py-10 text-white">
+            <p className="font-display text-2xl font-extrabold">
+              {live.name || claim?.business || __('Your business')}
+            </p>
+            <p className="text-white/80">
+              {__('A website made for your kind of business, ready in minutes.')}
+            </p>
+          </div>
+        )}
+      </div>
+      <ul className="grid gap-2.5 text-[15px] text-[#1A1433]/85">
+        {[
+          'Services, prices and pages filled in for your kind of business',
+          'Bookings, payments and WhatsApp reminders switched on',
+          'Live in minutes. Change anything later',
+        ].map((t) => (
+          <li key={t} className="flex gap-2.5">
+            <Check className="mt-0.5 size-4 shrink-0 text-[#1F9D55]" aria-hidden />
+            {__(t)}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -756,48 +890,156 @@ function Finish({
 export default function Signup(props: Props) {
   const [editing, setEditing] = useState(false);
   const step = editing ? 'details' : props.step;
+  const [live, setLive] = useState<Live>({
+    name: props.data.business_name,
+    handle: props.data.handle,
+    category: props.data.category,
+    template: props.data.template,
+    style: props.data.style,
+  });
+  const { errors, flash } = usePage<{
+    errors: Record<string, string>;
+    flash?: { warning?: string | null };
+  }>().props;
   const titles: Record<string, string> = {
-    details: 'Tell us about your business',
+    details: 'Start your free trial',
     verify: 'Check it’s you',
-    package: 'Choose a package',
-    category: 'What kind of business is it?',
-    template: 'Choose your website design',
-    address: 'Pick your web address',
-    finish: 'Ready to go',
+    business: 'Tell us about your business',
+    template: 'Choose your look',
+    plan: 'Choose a package and go live',
   };
+  const intros: Record<string, string> = {
+    details: 'Set up in minutes. No card needed.',
+    verify: '',
+    business: 'We’ll set up your website and tools to match. You can change anything later.',
+    template: 'Designs made for your kind of business, already filled in.',
+    plan: 'Your free trial starts now. Pick the package that fits; you can change it later.',
+  };
+  const hasLook = props.steps.includes('template');
+  const preview = (
+    <LivePreview
+      live={live}
+      catalogue={props.catalogue}
+      rootDomain={props.rootDomain}
+      claim={props.claim}
+    />
+  );
+  const showPreview = step !== 'details' && step !== 'verify';
+  const wide = useWide();
+  const [previewOpen, setPreviewOpen] = useState(false); // on a phone, loaded only when asked for
 
   return (
-    <Shell step={step} steps={props.steps} title={titles[step] ?? ''}>
-      {props.claim && (
-        <p role="note" className="mb-6 rounded-xl bg-white px-4 py-3 text-[15px] shadow-sm">
-          {__('You’re making')}{' '}
+    // Always light (Sprint 18.5a): the marketing design is light-only.
+    <div data-theme="light" className="flex min-h-dvh flex-wrap bg-[#FFFBF5] text-[#1A1433]">
+      <Head title={`Sign up — ${titles[step] ?? ''}`} />
+      <main className="flex min-w-0 flex-[999_1_560px] flex-col bg-white px-5 pt-7 pb-10 sm:px-12 lg:px-20">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <a
-            className="font-semibold underline"
-            href={props.claim.site}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/"
+            className="font-display flex items-center gap-2.5 text-xl font-extrabold tracking-[-0.02em]"
           >
-            {props.claim.business}
-          </a>{' '}
-          {__('yours — its site stays exactly as it is.')}
+            <span
+              aria-hidden
+              className="bg-primary grid size-8 place-items-center rounded-[10px] text-sm text-white"
+            >
+              W
+            </span>
+            {__('WURK')}
+          </a>
+          <p className="text-sm text-[#1A1433]/70">
+            {__('Already on WURK?')}{' '}
+            <a
+              href="/sign-in"
+              className="text-primary font-semibold underline-offset-4 hover:underline"
+            >
+              {__('Sign in')}
+            </a>
+          </p>
+        </div>
+
+        <div className="w-full max-w-[580px]">
+          <Progress step={step} steps={props.steps} />
+          <h1 className="font-display mt-9 text-[34px] leading-tight font-extrabold tracking-[-0.03em] sm:text-[40px]">
+            {__(titles[step] ?? '')}
+          </h1>
+          {intros[step] && (
+            <p className="mt-2.5 text-[17px] text-[#1A1433]/70">{__(intros[step])}</p>
+          )}
+          {props.claim && (
+            <p role="note" className="mt-5 rounded-xl bg-[#FFF1D6] px-4 py-3 text-[15px]">
+              {__('You’re making')}{' '}
+              <a
+                className="font-semibold underline"
+                href={props.claim.site}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {props.claim.business}
+              </a>{' '}
+              {__('yours — its site stays exactly as it is.')}
+            </p>
+          )}
+          {(errors.signup || flash?.warning) && (
+            <p
+              role="alert"
+              className="mt-5 rounded-xl bg-[#FDECEC] px-4 py-3 text-[15px] text-[#8A1C1C]"
+            >
+              {errors.signup ?? flash?.warning}
+            </p>
+          )}
+          <div className="mt-8">
+            {step === 'details' && <Details data={props.data} countries={props.countries} />}
+            {step === 'verify' && (
+              <Verify maskedContact={props.maskedContact} onEdit={() => setEditing(true)} />
+            )}
+            {step === 'business' && (
+              <Business
+                data={props.data}
+                catalogue={props.catalogue}
+                rootDomain={props.rootDomain}
+                setLive={setLive}
+              />
+            )}
+            {step === 'template' && (
+              <Look data={props.data} catalogue={props.catalogue} setLive={setLive} />
+            )}
+            {step === 'plan' && (
+              <GoLive
+                data={props.data}
+                packages={props.packages}
+                trialAvailable={props.trialAvailable}
+                rootDomain={props.rootDomain}
+                catalogue={props.catalogue}
+                hasLook={hasLook}
+              />
+            )}
+          </div>
+
+          {showPreview && !wide && (
+            <details
+              className="mt-10 rounded-2xl bg-[#FFFBF5] p-4 ring-1 ring-[#1A1433]/8"
+              onToggle={(e) => setPreviewOpen(e.currentTarget.open)}
+            >
+              <summary className="min-h-11 cursor-pointer content-center font-semibold">
+                {__('Preview your website')}
+              </summary>
+              {previewOpen && <div className="mt-4">{preview}</div>}
+            </details>
+          )}
+        </div>
+
+        <p className="mt-auto pt-12 text-[13px] text-[#1A1433]/65">
+          {__('Free trial · No card needed · Your details are protected under POPIA')}
         </p>
+      </main>
+      {wide && (
+        <aside
+          aria-label={__('Your website')}
+          className="flex min-w-0 flex-[1_1_480px] flex-col border-l border-[#ECE5D8] px-10 py-14 xl:px-14"
+        >
+          {preview}
+        </aside>
       )}
-      {step === 'details' && <Details data={props.data} countries={props.countries} />}
-      {step === 'verify' && (
-        <Verify maskedContact={props.maskedContact} onEdit={() => setEditing(true)} />
-      )}
-      {step === 'package' && <PackageStep data={props.data} packages={props.packages} />}
-      {step === 'category' && <CategoryStep data={props.data} catalogue={props.catalogue} />}
-      {step === 'template' && <TemplateStep data={props.data} catalogue={props.catalogue} />}
-      {step === 'address' && <Address data={props.data} rootDomain={props.rootDomain} />}
-      {step === 'finish' && (
-        <Finish
-          data={props.data}
-          packages={props.packages}
-          trialAvailable={props.trialAvailable}
-          rootDomain={props.rootDomain}
-        />
-      )}
-    </Shell>
+    </div>
   );
 }
