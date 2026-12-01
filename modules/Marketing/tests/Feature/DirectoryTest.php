@@ -68,7 +68,7 @@ it('lists every live business with a published website, from what that website s
     $glow = Listing::query()->findOrFail($this->glow->id);
     expect($glow)->name->toBe('Glow Salon')->trade->toBe('salons')->suburb->toBe('Gardens')->city->toBe('Cape Town')
         ->website->toBe('https://glow-salon.'.config('wurk.domains.root').'/')
-        ->and($glow->services)->toBe([['name' => 'Knotless braids', 'price' => 65000, 'from' => true]])
+        ->and($glow->services)->toEqual([['name' => 'Knotless braids', 'price' => 65000, 'from' => true]]) // JSON: MySQL keeps keys in its own order
         ->and(Listing::query()->findOrFail($this->draft->id)->visible)->toBeFalse(); // nothing published
 });
 
