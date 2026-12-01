@@ -563,7 +563,14 @@ jobs:
           docker rm -f wurk wurk-ssr
           docker tag wurk:ci wurk:test
           scripts/vps init vps.test
+          # The busy-server settings (2 web workers, small MySQL buffer) and a shared ClamAV container from
+          # "another project" — here a stand-in; WURK's own ClamAV is covered by the backend-clamav job.
+          docker run -d --name other-clamav busybox:1.37 sleep 3600
+          sed -i -e 's/^OCTANE_WORKERS=.*/OCTANE_WORKERS=2/' -e 's/^MYSQL_BUFFER_POOL=.*/MYSQL_BUFFER_POOL=256M/' \
+            -e 's/^CLAMAV_SHARED_CONTAINER=.*/CLAMAV_SHARED_CONTAINER=other-clamav/' docker/vps/.env
           WURK_SKIP_BUILD=1 scripts/vps up
+          docker inspect -f '{{json .NetworkSettings.Networks}}' other-clamav | grep -q '"wurk-test_wurk".*"clamav"'
+          [ -z "$(docker ps -q --filter name=wurk-test-clamav)" ]   # WURK's own ClamAV not started
           check() { code=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" "http://127.0.0.1:8100$2"); echo "$1$2 -> $code"; [ "$code" = "$3" ]; }
           check vps.test / 200
           check app.vps.test /health/ready 200

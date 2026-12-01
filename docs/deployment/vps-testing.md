@@ -13,7 +13,7 @@ It runs the **same production image** as AWS. The pieces AWS would manage run ne
 | `mysql` | Central database plus two shards (`wurk_shard_1`, `wurk_shard_2`) | RDS |
 | `redis` | Sessions, cache, queues | ElastiCache (Valkey) |
 | `meilisearch` | Search | Meilisearch |
-| `clamav` | Scans files visitors attach to forms | ECS service `clamav` |
+| `clamav` | Scans files visitors attach to forms (or share another project's, see *On a busy server*) | ECS service `clamav` |
 | `mailpit` | **Catches every email** (sign-in codes too), so testers never email real people | SES / SMTP |
 | `tunnel` | The only way in from the internet (Cloudflare Tunnel) | Load balancer + Cloudflare |
 
@@ -97,6 +97,22 @@ The other settings worth knowing about:
 - `WATCHTOWER_EMAIL`: who is emailed about problems.
 - `MAIL_*`: an SMTP provider, if testers should receive real emails instead of reading them in Mailpit.
 - `WURK_HTTP_PORT` and `MAILPIT_HTTP_PORT`: change these if the ports are taken.
+
+### On a busy server
+
+If `free -h` shows less than about 4 GB **available**, set these in `docker/vps/.env`. WURK then needs about 1.5 GB instead of 5 GB:
+
+```ini
+OCTANE_WORKERS=2                       # two web processes are plenty for a test team
+MYSQL_BUFFER_POOL=256M                 # MySQL's data memory
+CLAMAV_SHARED_CONTAINER=t2t-clamav-1   # use the ClamAV another project already runs (saves ~1.5 GB)
+# or, with no working ClamAV on the server:  CLAMAV_HOST=off
+WURK_HTTP_PORT=8110                    # if 8100 is taken
+```
+
+**No ClamAV to share?** Leave `CLAMAV_SHARED_CONTAINER` empty and set `CLAMAV_HOST=off` instead. WURK then runs no virus scanner, and files attached to forms are released **unscanned**. Each one is logged as a warning. This is for test servers only, with test files only: in production, `off` is just a scanner that can't be reached, and every file stays held.
+
+With `CLAMAV_SHARED_CONTAINER` set, WURK doesn't start its own ClamAV. Instead, `scripts/vps up` joins that container to WURK's network under the name `clamav`. Nothing changes for the other project. If the other project recreates that container (on its own deploy), run `scripts/vps restart` to join it again. Until you do, files attached to forms wait as "being checked".
 
 ## 5. Start it
 
