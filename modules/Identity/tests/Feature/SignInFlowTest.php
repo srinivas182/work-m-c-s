@@ -8,6 +8,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\FakeOtpChannel;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
+use Wurk\Identity\Auth\SignInFlow;
 use Wurk\Identity\Mfa\RecoveryCodes;
 use Wurk\Identity\Mfa\Totp;
 use Wurk\Identity\Models\IdentityMfa;
@@ -120,6 +121,26 @@ it('makes WURK staff set up an authenticator before they are signed in', functio
     $this->assertAuthenticated();
     $this->get($this->admin('/dashboard'))->assertOk();
     expect(Auth::guard('web')->viaRemember())->toBeFalse();
+});
+
+it('lets staff into Admin without MFA on a test server that switched it off', function () {
+    config(['wurk.staff_mfa' => false]);
+    $this->staff();
+    $this->post($this->admin('/sign-in/code'), ['identifier' => 'ops@wurk.co.za']);
+    $this->post($this->admin('/sign-in/code/verify'), ['code' => FakeOtpChannel::$codes['ops@wurk.co.za']])
+        ->assertRedirect(route('admin.home'));
+    $this->assertAuthenticated();
+    $this->get($this->admin('/dashboard'))->assertOk();
+});
+
+it('always requires staff MFA in production, whatever the switch says', function () {
+    config(['wurk.staff_mfa' => false]);
+    app()->detectEnvironment(fn () => 'production');
+    try {
+        expect(SignInFlow::staffMfaRequired())->toBeTrue();
+    } finally {
+        app()->detectEnvironment(fn () => 'testing');
+    }
 });
 
 it('asks for the authenticator code when MFA is on, and accepts a recovery code once', function () {

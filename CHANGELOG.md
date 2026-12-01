@@ -14,6 +14,7 @@ All notable changes to WURK are documented here. Format: [Keep a Changelog](http
 - `CLAMAV_HOST=off` (test servers only): files attached to forms are released unscanned, with a warning in the log. Production ignores it and holds every file.
 
 ### Fixed
+- `WURK_STAFF_MFA=false` (test servers only): staff sign in to Admin without an authenticator app. Production always requires MFA. The VPS template sets it.
 - The bare `admin.` and `app.` addresses open the staff dashboard and your businesses (via sign-in) instead of the old placeholder page.
 - **Release steps with their own options now run.** Before this fix, `credits:rollup-usage --since=…` stopped the first deploy with "command does not exist". A test now checks that every step in `config/release.php` names a real command with options it accepts.
 - Symfony security updates (http-kernel, routing, mailer 7.4.24+): forwarded-header URL and STARTTLS advisories.

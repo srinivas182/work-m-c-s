@@ -27,6 +27,10 @@ return [
     | {handle}.{root} or a custom domain: public business websites
     */
 
+    // Staff must use MFA to reach Admin. A test server may switch it off (WURK_STAFF_MFA=false) so the team can sign in
+    // quickly; production always requires it, whatever this says (SignInFlow::staffMfaRequired).
+    'staff_mfa' => (bool) env('WURK_STAFF_MFA', true),
+
     // Malware scanning of files visitors upload (ClamAV's clamd, in its own container).
     'clamav' => [
         'host' => env('CLAMAV_HOST', 'clamav'),

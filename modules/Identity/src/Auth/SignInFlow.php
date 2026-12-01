@@ -46,7 +46,7 @@ final readonly class SignInFlow
             return redirect()->route('identity.mfa');
         }
 
-        if ($surface === Surface::ADMIN) {
+        if ($surface === Surface::ADMIN && self::staffMfaRequired()) {
             return redirect()->route('identity.mfa.setup'); // staff must enrol before first access
         }
 
@@ -98,6 +98,12 @@ final readonly class SignInFlow
         $this->events->dispatch(new SignedIn($identity, $surface, $pending['method']));
 
         return redirect()->intended(self::home($surface));
+    }
+
+    /** Staff need MFA for Admin — always in production; a test server may switch it off (wurk.staff_mfa). */
+    public static function staffMfaRequired(): bool
+    {
+        return app()->environment('production') || (bool) config('wurk.staff_mfa', true);
     }
 
     public static function home(string $surface): string
