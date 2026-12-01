@@ -90,6 +90,15 @@ All prices include VAT. Yearly = 10 × monthly. 14-day trial. **Unlimited staff 
 | **31** | **Google Business Profile:** create the listing, start verification, sync hours, phone, services and photos, show reviews in WURK, and send AI-drafted replies the owner approves. Needs Google's API approval first. |
 | **32** | **AI content:** daily industry pages and blog posts for wurkafrica.com, and unique blog posts and pages for each business (`content` module). |
 | **33** | **Social media calendar:** ideas and tone → a monthly calendar → posts, images and reels → published to Facebook and Instagram (then TikTok, LinkedIn and Google). Uses the `social` module. |
+| **34** | **WURK Directory:** consumers find, book and buy from WURK businesses (search by service and area, real prices, availability, reviews). Free listing for every business. |
+| **35** | **AI receptionist:** a missed call gets a WhatsApp reply that books them in; AI answers WhatsApp 24/7 in local languages. AI voice answering of phone calls through a telecom partner. |
+| **36** | **Regular income:** memberships, packages of sessions, DebiCheck debit orders (provider to be chosen), and gift vouchers. |
+| **37** | **Paperwork done for them:** snap a receipt and AI files the expense; SARS-ready summaries (VAT, turnover tax, provisional tax); payslips, UIF and leave; CIPC, B-BBEE and POPIA reminders. |
+| **38** | **Stock and load-shedding:** barcode scanning with the phone camera, low-stock alerts, reordering from suppliers on WhatsApp; the app works offline and syncs. |
+| **39** | **Grow:** funding from WURK records (owner's consent, partner lenders, referral fee to WURK); a weekly AI business coach on WhatsApp; price comparison with nearby businesses. |
+| **40** | **Get paid on the spot:** tap-to-pay on an Android phone (partner: Yoco, Adumo or iKhokha), and SnapScan and Zapper QR codes. WURK still takes nothing from sales. |
+
+**Go live:** recommended after Sprint 30, on AWS Cape Town. Sprints 31–40 then reach businesses as updates.
 
 ## Verification
 
