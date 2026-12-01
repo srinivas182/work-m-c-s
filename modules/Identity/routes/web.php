@@ -60,3 +60,8 @@ Route::tenant(function (): void {
     Route::get('/', WorkspaceController::class)->middleware(EnsureTenantMember::class)->name('tenant.home');
     Route::get('/today', TodayController::class)->middleware(EnsureTenantMember::class)->name('tenant.today'); // 26.2
 });
+
+// The bare staff and app addresses open where people work (signed out: the sign-in, which returns them here), instead
+// of falling through to the placeholder page.
+Route::domain((string) config('wurk.domains.admin'))->get('/', fn () => redirect()->route('admin.home'))->name('identity.admin-root');
+Route::domain((string) config('wurk.domains.app'))->get('/', fn () => redirect()->route('identity.businesses'))->name('identity.app-root');
