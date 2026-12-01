@@ -23,8 +23,25 @@ need_env() { [ -f "${ENV_FILE}" ] || die "no docker/vps/.env yet — run: script
 setting() { grep -E "^$1=" "${ENV_FILE}" | tail -n1 | cut -d= -f2-; }
 secret() { openssl rand -hex "${1:-24}"; }
 
-# Start the tunnel too when a token is set.
-profiles() { [ -n "$(setting CLOUDFLARE_TUNNEL_TOKEN)" ] && echo "--profile tunnel" || true; }
+# Start the tunnel when a token is set, and WURK's own ClamAV unless another one on this server is shared.
+profiles() {
+  local p=""
+  [ -n "$(setting CLOUDFLARE_TUNNEL_TOKEN)" ] && p="--profile tunnel"
+  [ -z "$(setting CLAMAV_SHARED_CONTAINER)" ] && p="${p} --profile clamav"
+  echo "${p}"
+}
+ALL_PROFILES=(--profile tunnel --profile clamav)
+
+# CLAMAV_SHARED_CONTAINER: join that container to WURK's network as "clamav" (again after it is recreated).
+share_clamav() {
+  local c network="wurk-test_wurk"
+  c="$(setting CLAMAV_SHARED_CONTAINER)"
+  [ -n "${c}" ] || return 0
+  docker inspect "${c}" >/dev/null 2>&1 || die "CLAMAV_SHARED_CONTAINER=${c}, but there is no such container"
+  if docker inspect -f '{{json .NetworkSettings.Networks}}' "${c}" | grep -q "\"${network}\""; then return 0; fi
+  docker network connect --alias clamav "${network}" "${c}"
+  echo "Sharing ClamAV: ${c} joined WURK's network as \"clamav\""
+}
 
 artisan() { # run an artisan command in a one-off container (works before the web container is up)
   compose run --rm --no-deps -T web php artisan "$@"
@@ -74,7 +91,8 @@ cmd_up() {
   fi
 
   compose up -d --wait mysql redis
-  compose up -d meilisearch clamav mailpit ssr
+  compose up -d meilisearch mailpit ssr
+  share_clamav
   echo "Migrating the central database…"
   artisan migrate --force --no-interaction
   local db_password
@@ -140,7 +158,7 @@ cmd_destroy() {
   echo "This deletes the test server's databases, uploaded files and backups for $(setting WURK_ROOT_DOMAIN)."
   read -r -p "Type the domain to confirm: " answer
   [ "${answer}" = "$(setting WURK_ROOT_DOMAIN)" ] || die "not confirmed — nothing deleted"
-  compose --profile tunnel down --volumes --remove-orphans
+  compose "${ALL_PROFILES[@]}" down --volumes --remove-orphans
   rm -rf "${BACKUPS}"
   docker image rm wurk:test 2>/dev/null || true
   echo "Removed. docker/vps/.env is kept (delete it yourself if you won't use this server again)."
@@ -152,12 +170,13 @@ case "${1:-}" in
   update) cmd_update ;;
   admin) shift; cmd_admin "$@" ;;
   backup) cmd_backup ;;
-  status) need_env; compose --profile tunnel ps ;;
-  logs) need_env; shift; compose --profile tunnel logs --tail=200 -f "$@" ;;
+  status) need_env; compose "${ALL_PROFILES[@]}" ps ;;
+  logs) need_env; shift; compose "${ALL_PROFILES[@]}" logs --tail=200 -f "$@" ;;
   artisan) need_env; shift; if [ -t 0 ]; then compose exec web php artisan "$@"; else compose exec -T web php artisan "$@"; fi ;;
-  restart) need_env; # shellcheck disable=SC2046
+  restart) need_env; share_clamav
+    # shellcheck disable=SC2046 # profiles() is empty or a few words, on purpose
     compose $(profiles) up -d --force-recreate; wait_healthy ;;
-  down) need_env; compose --profile tunnel stop ;;
+  down) need_env; compose "${ALL_PROFILES[@]}" stop ;;
   destroy) cmd_destroy ;;
   *) sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
