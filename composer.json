@@ -74,7 +74,8 @@
             "Wurk\\Trust\\": "modules/Trust/src/",
             "Wurk\\Push\\": "modules/Push/src/",
             "Wurk\\Shifts\\": "modules/Shifts/src/",
-            "Wurk\\Loyalty\\": "modules/Loyalty/src/"
+            "Wurk\\Loyalty\\": "modules/Loyalty/src/",
+            "Wurk\\Social\\": "modules/Social/src/"
         }
     },
     "autoload-dev": {

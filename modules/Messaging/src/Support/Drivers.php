@@ -75,6 +75,11 @@ final class Drivers
             'meetings.google' => ['google' => ['name' => 'Google (Meet)', 'fields' => ['client_id' => ['label' => 'OAuth client ID', 'secret' => false], 'client_secret' => ['label' => 'OAuth client secret', 'secret' => true]], 'settings' => []]],
             // Google Business Profile (Sprint 31): owners connect their own listing through WURK's Google app (needs Google's API approval).
             'google.business' => ['google' => ['name' => 'Google Business Profile', 'fields' => ['client_id' => ['label' => 'OAuth client ID', 'secret' => false], 'client_secret' => ['label' => 'OAuth client secret', 'secret' => true]], 'settings' => []]],
+            // Social media calendar (Sprint 33): businesses connect their own Facebook Page and Instagram through WURK's Meta app
+            // (Facebook Login for Business; needs Meta's app review for pages_manage_posts and instagram_content_publish).
+            'social.meta' => ['meta' => ['name' => 'Meta (Facebook and Instagram posting)', 'fields' => ['app_id' => ['label' => 'App ID', 'secret' => false], 'app_secret' => ['label' => 'App secret', 'secret' => true]], 'settings' => [
+                'config_id' => 'Facebook Login for Business configuration ID (optional)', 'api_version' => 'Graph API version (default v23.0)',
+            ]]],
             'meetings.zoom' => ['zoom' => ['name' => 'Zoom', 'fields' => ['client_id' => ['label' => 'OAuth client ID', 'secret' => false], 'client_secret' => ['label' => 'OAuth client secret', 'secret' => true]], 'settings' => []]],
             'ai.anthropic' => ['anthropic' => ['name' => 'Anthropic (Claude)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],
             'ai.google' => ['google' => ['name' => 'Google (Gemini)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],

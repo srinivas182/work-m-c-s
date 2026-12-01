@@ -32,6 +32,7 @@ use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\RecentlyDeleted;
+use Wurk\Platform\Contracts\SitePhotos;
 use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Events\BadgeChanged;
 use Wurk\Platform\Events\ReviewsChanged;
@@ -72,6 +73,7 @@ use Wurk\Website\Support\DomainNotices;
 use Wurk\Website\Support\EloquentSiteTemplates;
 use Wurk\Website\Support\LaunchChecklist;
 use Wurk\Website\Support\LaunchSignal;
+use Wurk\Website\Support\MediaPhotos;
 use Wurk\Website\Support\NoProductCatalog;
 use Wurk\Website\Support\PageRenderer;
 use Wurk\Website\Support\Pages;
@@ -93,6 +95,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(BusinessFacts::class, SiteFacts::class); // 31: compared with the Google listing
+        $this->app->bind(SitePhotos::class, MediaPhotos::class); // 33: photos for social posts
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages
         // CLAMAV_HOST=off: a test server without ClamAV releases files unscanned — never in production (VPS test server).
         $this->app->bind(VirusScanner::class, fn ($app) => config('wurk.clamav.host') === 'off' && ! $app->environment('production')
