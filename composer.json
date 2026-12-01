@@ -76,7 +76,8 @@
             "Wurk\\Shifts\\": "modules/Shifts/src/",
             "Wurk\\Loyalty\\": "modules/Loyalty/src/",
             "Wurk\\Social\\": "modules/Social/src/",
-            "Wurk\\Calls\\": "modules/Calls/src/"
+            "Wurk\\Calls\\": "modules/Calls/src/",
+            "Wurk\\Regulars\\": "modules/Regulars/src/"
         }
     },
     "autoload-dev": {
