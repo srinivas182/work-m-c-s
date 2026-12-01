@@ -81,7 +81,7 @@ final class MoneyBookController
     public function addExpense(Request $request): RedirectResponse
     {
         $data = $request->validate(['amount' => ['required', 'numeric', 'min:0.01', 'max:1000000'], 'category' => ['required', 'string', 'max:20'],
-            'spent_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'], 'note' => ['nullable', 'string', 'max:200'], 'slip_id' => ['nullable', 'string', 'size:26']]);
+            'spent_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'], 'note' => ['nullable', 'string', 'max:200'], 'vat' => ['nullable', 'numeric', 'min:0', 'max:150000'], 'slip_id' => ['nullable', 'string', 'size:26']]);
         $e = $this->book->addExpense($data, (string) $request->user()?->getAuthIdentifier(), $data['slip_id'] ?? null);
 
         return back()->with('status', MoneyBook::rand($e->amount_cents).' added to '.strtolower(MoneyBook::CATEGORIES[$e->category]).'.');

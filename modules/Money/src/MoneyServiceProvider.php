@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Messaging\Events\WurkWhatsAppReceived;
+use Wurk\Money\Console\DeadlineRemindersCommand;
 use Wurk\Money\Console\RemindInvoicesCommand;
 use Wurk\Money\Console\WeeklySummariesCommand;
 use Wurk\Money\Models\Invoice;
@@ -84,10 +85,11 @@ final class MoneyServiceProvider extends ModuleServiceProvider
         }));
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
             $s->command('money:remind-invoices')->dailyAt('09:00')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
+            $s->command('money:deadlines')->dailyAt('07:40')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 37
             $s->command('money:weekly-summaries')->weeklyOn(1, '08:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([RemindInvoicesCommand::class, WeeklySummariesCommand::class]);
+            $this->commands([RemindInvoicesCommand::class, WeeklySummariesCommand::class, DeadlineRemindersCommand::class]);
         }
     }
 
@@ -96,6 +98,7 @@ final class MoneyServiceProvider extends ModuleServiceProvider
         return [
             ['label' => 'Who owes me', 'route' => 'tenant.money.owed', 'icon' => 'hand-coins', 'section' => 'Money', 'permission' => 'money.manage', 'entitlement' => 'money', 'order' => 650],
             ['label' => 'Cash-up', 'route' => 'tenant.money.cash-up', 'icon' => 'wallet', 'section' => 'Money', 'permission' => 'money.cashup', 'entitlement' => 'money', 'order' => 651],
+            ['label' => 'Tax and deadlines', 'route' => 'tenant.money.paperwork', 'icon' => 'calendar', 'section' => 'Money', 'permission' => 'money.manage', 'entitlement' => 'money', 'order' => 653], // 37
             ['label' => 'Expenses and profit', 'route' => 'tenant.money.expenses', 'icon' => 'receipt', 'section' => 'Money', 'permission' => 'money.manage', 'entitlement' => 'money', 'order' => 652],
         ];
     }

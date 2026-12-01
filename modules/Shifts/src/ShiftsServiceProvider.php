@@ -57,6 +57,7 @@ final class ShiftsServiceProvider extends ModuleServiceProvider
         return [
             ['label' => 'Shifts', 'route' => 'tenant.shifts.roster', 'icon' => 'calendar', 'section' => 'Settings', 'permission' => 'shifts.manage', 'entitlement' => 'shifts', 'order' => 801],
             ['label' => 'Team earnings', 'route' => 'tenant.shifts.earnings', 'icon' => 'hand-coins', 'section' => 'Settings', 'permission' => 'shifts.manage', 'entitlement' => 'shifts', 'order' => 802],
+            ['label' => 'Payslips', 'route' => 'tenant.shifts.payslips', 'icon' => 'receipt', 'section' => 'Settings', 'permission' => 'shifts.manage', 'entitlement' => 'shifts', 'order' => 803], // 37
             ['label' => 'My shifts', 'route' => 'tenant.shifts.mine', 'icon' => 'clock', 'section' => 'Overview', 'entitlement' => 'shifts', 'order' => 2],
         ];
     }

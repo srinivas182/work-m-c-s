@@ -109,6 +109,7 @@ final readonly class MoneyBook
         $category = array_key_exists($data['category'], self::CATEGORIES) ? $data['category'] : 'other';
         $slip = $slipId === null ? null : DB::connection($this->context->connectionName())->table('money_slips')->where('tenant_id', $this->context->id())->where('id', $slipId)->first();
         $expense = Expense::query()->create(['spent_on' => $data['spent_on'], 'amount_cents' => (int) round((float) $data['amount'] * 100), 'category' => $category,
+            'vat_cents' => isset($data['vat']) && is_numeric($data['vat']) && (float) $data['vat'] > 0 ? min((int) round((float) $data['vat'] * 100), intdiv((int) round((float) $data['amount'] * 100) * 15, 115) + 1) : null, // 37.1
             'note' => ($data['note'] ?? '') === '' ? null : mb_substr((string) $data['note'], 0, 200), 'slip_path' => $slip?->path, 'from_slip' => $slip !== null, 'created_by' => $by]);
         if ($slip !== null) {
             DB::connection($this->context->connectionName())->table('money_slips')->where('tenant_id', $this->context->id())->where('id', $slipId)->delete();
@@ -145,7 +146,8 @@ final readonly class MoneyBook
         $today = CarbonImmutable::now($this->context->current()->timezone())->toDateString();
         $read = $this->actions->perform('read_slip', $id, function () use ($bytes, $mime): array {
             $raw = $this->ai->see('slip', 'You read till slips and receipts for a small business. Reply with JSON only: {"amount": total paid in rand as a number, "date": "YYYY-MM-DD" or "", '
-                .'"category": one of '.implode(', ', array_keys(self::CATEGORIES)).', "note": the shop and what was bought, under 80 characters}. Use the slip only; never guess an amount.',
+                .'"vat": the VAT amount printed on the slip as a number, or null if none is shown, '
+                .'"category": one of '.implode(', ', array_keys(self::CATEGORIES)).', "note": the shop and what was bought, under 80 characters}. Use the slip only; never guess an amount or the VAT.',
                 'Read this slip.', $bytes, $mime, 400, $this->context->id());
 
             return (array) json_decode((string) preg_replace('/^[^{]*|[^}]*$/s', '', $raw), true);
@@ -155,10 +157,12 @@ final readonly class MoneyBook
         $date = is_string($read['date'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $read['date']) === 1 && $read['date'] <= $today ? $read['date'] : $today;
         $category = is_string($read['category'] ?? null) && array_key_exists($read['category'], self::CATEGORIES) ? $read['category'] : 'other';
         $note = mb_substr(trim(strip_tags((string) ($read['note'] ?? ''))), 0, 80);
+        // VAT only as printed, and never more than the 15/115 of the total a VAT invoice can carry (37.1).
+        $vat = $amount !== null && is_numeric($read['vat'] ?? null) && (float) $read['vat'] > 0 && (float) $read['vat'] <= round($amount * 15 / 115, 2) + 0.01 ? round((float) $read['vat'], 2) : null;
         DB::connection($this->context->connectionName())->table('money_slips')->insert(['id' => $id, 'tenant_id' => $this->context->id(), 'path' => $path,
-            'read' => json_encode(['amount' => $amount, 'spent_on' => $date, 'category' => $category, 'note' => $note]), 'created_by' => $by, 'created_at' => now(), 'updated_at' => now()]);
+            'read' => json_encode(['amount' => $amount, 'vat' => $vat, 'spent_on' => $date, 'category' => $category, 'note' => $note]), 'created_by' => $by, 'created_at' => now(), 'updated_at' => now()]);
 
-        return ['id' => $id, 'amount' => $amount === null ? '' : number_format($amount, 2, '.', ''), 'spent_on' => $date, 'category' => $category, 'note' => $note];
+        return ['id' => $id, 'amount' => $amount === null ? '' : number_format($amount, 2, '.', ''), 'vat' => $vat === null ? '' : number_format($vat, 2, '.', ''), 'spent_on' => $date, 'category' => $category, 'note' => $note];
     }
 
     /**
