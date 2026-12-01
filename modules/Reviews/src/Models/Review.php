@@ -14,6 +14,9 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  *
  * @property string $id
  * @property string|null $request_id
+ * @property string $source wurk | google (Sprint 31)
+ * @property string|null $external_id Google's review name
+ * @property string|null $reply_draft an AI draft waiting for the owner
  * @property string $name
  * @property string $title
  * @property int $rating

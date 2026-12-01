@@ -11,6 +11,8 @@ use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
+use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Mail\ChatHandoffMail;
 use Wurk\Website\Models\ChatAnswer;
@@ -67,13 +69,25 @@ beforeEach(function () {
         $site->update(['settings' => array_replace_recursive((array) $site->settings, ['chat' => ['enabled' => true]], $extra)]);
         app(ChatBot::class)->ensureReady();
     });
+    $this->turnOff = fn () => $this->ctx->run($this->glow, function () {
+        $site = Site::query()->firstOrFail();
+        $site->update(['settings' => array_replace_recursive((array) $site->settings, ['chat' => ['enabled' => false]])]);
+    });
     $this->config = fn () => $this->getJson($this->base.'/chat')->assertOk()->json();
 });
 
-it('is off until switched on, then answers from what the business published', function () {
+it('is on for every website (28.5) until the owner or the package switches it off, and answers from what the business published', function () {
     ($this->launch)();
+    $this->getJson($this->base.'/chat')->assertOk();
+    ($this->turnOff)();
     $this->getJson($this->base.'/chat')->assertNotFound();
     ($this->turnOn)();
+    // A package without the chatbot (28.2): off, whatever the owner's switch says.
+    DB::table('entitlement_overrides')->where('tenant_id', $this->glow->id)->where('module_key', 'chatbot')->update(['granted' => false]);
+    app(Entitlements::class)->flush();
+    $this->getJson($this->base.'/chat')->assertNotFound();
+    DB::table('entitlement_overrides')->where('tenant_id', $this->glow->id)->where('module_key', 'chatbot')->update(['granted' => true]);
+    app(Entitlements::class)->flush();
     $c = ($this->config)();
     $labels = array_column($c['buttons'], 'label');
     expect($labels)->toContain('Prices', 'Call us')->not->toContain('Opening hours') // hours aren't confirmed
@@ -121,8 +135,21 @@ it('hands a chat to a person: stored with consent, a contact and lead, and the o
     ($this->launch)();
     $chat = ['name' => 'Sipho', 'phone' => '082 555 0101', 'message' => 'Can I book a wedding party of 6?', 'consent' => '1',
         'transcript' => [['from' => 'bot', 'text' => 'Hi! How can we help?'], ['from' => 'visitor', 'text' => 'wedding group booking']]];
+    ($this->turnOff)();
     $this->postJson($this->base.'/chat/handoff', $chat)->assertNotFound(); // off
     ($this->turnOn)(['enquiry_email' => 'owner@glow.co.za']);
+    // 28.5: the phones of the people who answer chats buzz too.
+    $push = new class implements PushNotifications
+    {
+        /** @var list<array{string, string, string}> */
+        public array $sent = [];
+
+        public function notify(string $kind, string $title, string $body, string $url, ?string $permission = null, array $also = [], ?string $except = null, ?string $branchId = null): void
+        {
+            $this->sent[] = [$kind, $title, $body];
+        }
+    };
+    app()->instance(PushNotifications::class, $push);
 
     $this->postJson($this->base.'/chat/handoff', [...$chat, 'consent' => null])->assertStatus(422)->assertJsonValidationErrors('consent');
     $this->postJson($this->base.'/chat/handoff', [...$chat, 'phone' => null])->assertStatus(422)->assertJsonValidationErrors('phone');
@@ -137,6 +164,7 @@ it('hands a chat to a person: stored with consent, a contact and lead, and the o
             ->and($db->table('contact_links')->where('source_type', 'chat')->count())->toBe(1)
             ->and($db->table('leads')->value('title'))->toBe('Chat: Sipho')->and($db->table('leads')->value('source'))->toBe('chat');
     });
+    expect($push->sent)->toBe([['chat', 'New message from your website', 'Sipho · Website chat']]);
     Mail::assertSent(ChatHandoffMail::class, fn ($m) => $m->hasTo('owner@glow.co.za')
         && str_contains($m->render(), 'Them: wedding group booking') && str_contains($m->render(), 'Can I book a wedding party of 6?'));
 });
@@ -159,13 +187,13 @@ it('lets the owner design the chat: settings, answers (rewritten only when chang
         'key' => 'starter', 'name' => 'Starter', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 29900, 'yearly_price_cents' => 299000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 3,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     app(Catalog::class)->subscribe($this->glow->id, $package->id, 'monthly', allowTrial: true);
     $this->ctx->run($this->glow, fn () => app(Team::class)->add($owner->id, 'Owner', 'owner'));
     $base = $this->app('/glow-salon/website/chat');
 
-    $page = $this->actingAs($owner)->get($base)->assertInertia(fn ($p) => $p->component('Website::Chat')->where('settings.enabled', false));
+    $page = $this->actingAs($owner)->get($base)->assertInertia(fn ($p) => $p->component('Website::Chat')->where('settings.enabled', true));
     $answers = $page->viewData('page')['props']['answers'];
     expect(array_column($answers, 'label'))->toContain('Prices', 'Call us');
 
@@ -191,6 +219,7 @@ it('lets the owner design the chat: settings, answers (rewritten only when chang
 
 it('puts the chat on published pages when on (not where hidden), and switching it changes the page’s ETag', function () {
     ($this->launch)();
+    ($this->turnOff)();
     $home = $this->get($this->base.'/')->assertOk();
     $etagOff = $home->headers->get('ETag');
     expect($home->getContent())->not->toContain('data-chat-open');

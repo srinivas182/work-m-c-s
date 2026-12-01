@@ -43,7 +43,7 @@ export default function Faq(props: SiteProps) {
         <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
           Questions
         </h1>
-        <div className="mt-10 divide-y divide-[#1B1640]/10 border-y border-[#1B1640]/10">
+        <div className="mt-10 divide-y divide-[#1A1433]/10 border-y border-[#1A1433]/10">
           {QUESTIONS.map(([q, a]) => (
             <details key={q} className="group py-5">
               <summary className="font-display flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold">
@@ -55,13 +55,13 @@ export default function Faq(props: SiteProps) {
                   +
                 </span>
               </summary>
-              <p className="mt-3 max-w-[40rem] text-[17px] leading-relaxed text-[#1B1640]/75">
+              <p className="mt-3 max-w-[40rem] text-[17px] leading-relaxed text-[#1A1433]/75">
                 {a}
               </p>
             </details>
           ))}
         </div>
-        <p className="mt-10 text-[17px] text-[#1B1640]/75">
+        <p className="mt-10 text-[17px] text-[#1A1433]/75">
           Something else?{' '}
           <Link
             href="/contact"

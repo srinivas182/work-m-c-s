@@ -17,7 +17,7 @@ final class ReportsServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
-            ['label' => 'Overview', 'route' => 'tenant.reports', 'icon' => 'bar-chart', 'section' => 'Reports', 'permission' => 'reports.view', 'order' => 700],
+            ['label' => 'Overview', 'route' => 'tenant.reports', 'icon' => 'bar-chart', 'section' => 'Reports', 'permission' => 'reports.view', 'entitlement' => 'reports', 'order' => 700],
             ['label' => 'VAT registration', 'route' => 'tenant.vat', 'icon' => 'receipt', 'section' => 'Settings', 'permission' => 'billing.manage', 'order' => 845],
         ];
     }

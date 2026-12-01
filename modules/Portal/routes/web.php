@@ -28,7 +28,7 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->middleware('web')->prefi
 
 // The business: Customers → Data requests (POPIA).
 Route::tenant(function (): void {
-    Route::middleware('permission:contacts.manage')->prefix('settings/customer-accounts')->name('tenant.customer-accounts')->group(function (): void {
+    Route::middleware(['entitled:customer-portal', 'permission:contacts.manage'])->prefix('settings/customer-accounts')->name('tenant.customer-accounts')->group(function (): void {
         Route::get('/', [CustomerAccountsController::class, 'show']);
         Route::put('/', [CustomerAccountsController::class, 'update'])->name('.update');
         Route::post('/send', [CustomerAccountsController::class, 'send'])->middleware('throttle:20,1,portal-send')->name('.send');

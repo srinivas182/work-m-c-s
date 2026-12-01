@@ -170,8 +170,12 @@ final readonly class Invoices
 
         return match ($payment->purpose) {
             'credits' => 'WURK Credits: '.($d['credits'] ?? '').' credits ('.($d['pack'] ?? 'pack').')',
+            'addon' => 'Add-on: '.ucfirst(str_replace('-', ' ', (string) ($d['module'] ?? ''))).' (for the rest of the period)',
             'upgrade' => 'Package upgrade to '.($d['package_name'] ?? $d['package'] ?? '').' (prorated for the rest of the period)',
-            default => 'WURK subscription: '.ucfirst((string) ($d['package'] ?? '')).', '.(($d['period'] ?? 'monthly') === 'yearly' ? 'one year' : 'one month'),
+            default => (($d['kind'] ?? '') === 'pause'
+                ? 'WURK paused: '.ucfirst((string) ($d['package'] ?? '')).', one month'
+                : 'WURK subscription: '.ucfirst((string) ($d['package'] ?? '')).', '.(($d['period'] ?? 'monthly') === 'yearly' ? 'one year' : 'one month')
+                    .(is_array($d['addons'] ?? null) && $d['addons'] !== [] ? ', with '.implode(', ', array_map(fn ($m) => ucfirst(str_replace('-', ' ', (string) $m)), $d['addons'])) : '')),
         };
     }
 }

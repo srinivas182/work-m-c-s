@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Mail;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\LeadBook;
 use Wurk\Messaging\Contracts\MessageTemplates;
+use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Money\Money;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Mail\ChatHandoffMail;
@@ -55,12 +57,18 @@ final readonly class ChatBot
         $c = (array) (Site::query()->first()?->settings['chat'] ?? []);
 
         return [
-            'enabled' => (bool) ($c['enabled'] ?? false), // off until the owner switches it on
+            'enabled' => (bool) ($c['enabled'] ?? true), // on for every website until the owner switches it off (Sprint 28.5)
             'greeting' => (string) ($c['greeting'] ?? 'Hi! How can we help? Tap a question or type your own.'),
             'fallback' => (string) ($c['fallback'] ?? 'I’m not sure about that one — would you like someone to get back to you?'),
             'hidden' => array_values(array_map('strval', (array) ($c['hidden'] ?? []))),
             'leads' => (bool) ($c['leads'] ?? true),
         ];
+    }
+
+    /** Whether visitors see the chat: switched on by the owner and included in the business's package (Sprint 28.2). */
+    public function live(): bool
+    {
+        return $this->settings()['enabled'] && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'chatbot');
     }
 
     /** Create the ready-made answers the first time (only for facts the business has). */
@@ -193,6 +201,9 @@ final readonly class ChatBot
         $chat->update(['contact_id' => $contact, 'lead_id' => $lead]);
         $business = app(TenantContext::class)->current()->displayName();
         $this->autoReply($data['email'] ?? null, $data['name'], $business); // optional
+        // 28.5: the phones of the people who answer chats buzz too (free; the evening WhatsApp summary also lists it).
+        app(PushNotifications::class)->notify('chat', 'New message from your website', trim($data['name'].' · Website chat'),
+            route('tenant.website.chats'), 'website.edit');
         $notify = Site::query()->first()?->settings['enquiry_email'] ?? null;
         if (is_string($notify) && $notify !== '') {
             Mail::to($notify)->send(new ChatHandoffMail($business, [

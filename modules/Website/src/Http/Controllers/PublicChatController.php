@@ -30,7 +30,7 @@ final class PublicChatController
 
         return $context->run($tenant, function (): JsonResponse {
             $bot = app(ChatBot::class);
-            abort_unless($bot->settings()['enabled'], 404);
+            abort_unless($bot->live(), 404);
 
             $ai = app(Receptionist::class)->settings();
 
@@ -56,7 +56,7 @@ final class PublicChatController
         RateLimiter::hit($capKey, 86400);
 
         return new JsonResponse($context->run($tenant, function () use ($data): array {
-            abort_unless(app(ChatBot::class)->settings()['enabled'], 404);
+            abort_unless(app(ChatBot::class)->live(), 404);
 
             return app(Receptionist::class)->reply($data['visitor'], $data['message'], $data['conversation'] ?? null);
         }));
@@ -90,7 +90,7 @@ final class PublicChatController
         RateLimiter::hit($capKey, 86400);
 
         $reply = $context->run($tenant, function () use ($data, $request): string {
-            abort_unless(app(ChatBot::class)->settings()['enabled'], 404);
+            abort_unless(app(ChatBot::class)->live(), 404);
 
             return app(ChatBot::class)->handOff($data, array_values($data['transcript'] ?? []), hash_hmac('sha256', (string) $request->ip(), (string) config('app.key')), $request->boolean('news'));
         });

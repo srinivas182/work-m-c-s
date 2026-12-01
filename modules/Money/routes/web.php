@@ -8,7 +8,7 @@ use Wurk\Money\Http\Controllers\OwedController;
 use Wurk\Money\Http\Controllers\PublicInvoiceController;
 
 Route::tenant(function (): void {
-    Route::middleware(['permission:money.manage'])->prefix('money')->name('tenant.money.')->group(function (): void {
+    Route::middleware(['entitled:money', 'permission:money.manage'])->prefix('money')->name('tenant.money.')->group(function (): void {
         // Who owes me (23.5a).
         Route::get('/owed', [OwedController::class, 'index'])->name('owed');
         Route::post('/invoices', [OwedController::class, 'store'])->middleware('throttle:30,1,money-invoices')->name('invoices.store');
@@ -28,7 +28,7 @@ Route::tenant(function (): void {
         Route::post('/cash-up/{cashUp}/reopen', [MoneyBookController::class, 'reopen'])->name('cash-up.reopen');
     });
     // The end-of-day cash-up (23.5b): cashiers can count the till; only owners reopen a locked day.
-    Route::middleware(['permission:money.cashup'])->prefix('money')->name('tenant.money.')->group(function (): void {
+    Route::middleware(['entitled:money', 'permission:money.cashup'])->prefix('money')->name('tenant.money.')->group(function (): void {
         Route::get('/cash-up', [MoneyBookController::class, 'cashUp'])->name('cash-up');
         Route::post('/cash-up', [MoneyBookController::class, 'count'])->middleware('throttle:30,1,money-cashup')->name('cash-up.store');
     });

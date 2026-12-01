@@ -12,6 +12,7 @@ use Throwable;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\LoyaltyCards;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -38,7 +39,8 @@ final readonly class Loyalty implements LoyaltyCards
     {
         $r = $this->db()->table('loyalty_settings')->where('tenant_id', $this->context->id())->first();
 
-        return ['on' => (bool) ($r->on ?? false), 'reward' => (string) ($r->reward ?? __('your next visit free')), 'kind' => (string) ($r->kind ?? 'percent'),
+        // Off when the business's package doesn't include loyalty cards (Sprint 28.2), whatever the saved switch says.
+        return ['on' => (bool) ($r->on ?? false) && app(Entitlements::class)->entitled($this->context->id(), 'loyalty'), 'reward' => (string) ($r->reward ?? __('your next visit free')), 'kind' => (string) ($r->kind ?? 'percent'),
             'value' => (int) ($r->value ?? 10000), 'max_cents' => isset($r->max_cents) ? (int) $r->max_cents : null, 'stamps' => (int) ($r->stamps ?? 8),
             'min_spend_cents' => (int) ($r->min_spend_cents ?? 0), 'counts' => array_values((array) json_decode((string) ($r->counts ?? '["booking","order","sale"]'), true))];
     }

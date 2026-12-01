@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Wurk\Platform\Contracts;
+
+/**
+ * What the current business's published website says about it (Sprint 31: compared with its Google listing). Only
+ * what the owner has published; hours only once confirmed (Mon–Sun, empty times when closed).
+ */
+interface BusinessFacts
+{
+    /**
+     * @return array{name: string, description: string, image: string|null, contact: array{address: string, phone: string, whatsapp: string, email: string},
+     *   hours: list<array{opens: string, closes: string}>|null, services: list<array{name: string, description: string, price: int, from: bool}>,
+     *   pages: list<array{title: string, path: string, description: string|null, lastmod: string|null}>}
+     */
+    public function collect(): array;
+}

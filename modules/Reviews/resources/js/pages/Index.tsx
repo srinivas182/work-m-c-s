@@ -21,6 +21,9 @@ interface Review {
   reply: string | null;
   hidden_reason: string | null;
   date: string;
+  /** wurk | google (Sprint 31). */
+  source: string;
+  reply_draft: string | null;
 }
 
 interface Props {
@@ -30,6 +33,7 @@ interface Props {
   asked: { month: number; answered: number };
   settings: { requests_on: boolean; google_url: string | null };
   hideReasons: Record<string, string>;
+  google: { title: string | null; synced_at: string | null } | null;
 }
 
 const tenantBase = () => '/' + window.location.pathname.split('/')[1];
@@ -42,9 +46,10 @@ function ReviewCard({
   review: Review;
   hideReasons: Props['hideReasons'];
 }) {
-  const [replying, setReplying] = useState(false);
+  const google = review.source === 'google';
+  const [replying, setReplying] = useState(review.reply_draft !== null);
   const [reason, setReason] = useState('');
-  const form = useForm({ reply: review.reply ?? '' });
+  const form = useForm({ reply: review.reply_draft ?? review.reply ?? '' });
   const url = `${tenantBase()}/reviews/${review.id}`;
   return (
     <li className="border-border grid gap-2 rounded-lg border p-4">
@@ -56,6 +61,7 @@ function ReviewCard({
           {stars(review.rating)}
         </span>
         <strong>{review.name}</strong>
+        {google && <Badge tone="brand">{__('Google')}</Badge>}
         <span className="text-fg-muted text-sm">
           {review.title} · {review.date}
         </span>
@@ -89,15 +95,24 @@ function ReviewCard({
             form.put(`${url}/reply`, { preserveScroll: true, onSuccess: () => setReplying(false) });
           }}
         >
+          {review.reply_draft !== null && (
+            <p className="text-fg-muted text-sm">
+              {__('Drafted by WURK AI. Check it and change anything before sending.')}
+            </p>
+          )}
           <Textarea
-            aria-label={__('Your reply, shown under the review')}
+            aria-label={
+              google
+                ? __('Your reply, shown under the review on Google')
+                : __('Your reply, shown under the review')
+            }
             maxLength={1000}
             value={form.data.reply}
             onChange={(e) => form.setData('reply', e.target.value)}
           />
           <div className="flex gap-2">
             <Button size="sm" type="submit" loading={form.processing}>
-              {__('Save reply')}
+              {google ? __('Reply on Google') : __('Save reply')}
             </Button>
             <Button size="sm" variant="ghost" type="button" onClick={() => setReplying(false)}>
               {__('Cancel')}
@@ -109,7 +124,16 @@ function ReviewCard({
           <Button size="sm" variant="secondary" onClick={() => setReplying(true)}>
             {review.reply ? __('Change reply') : __('Reply')}
           </Button>
-          {review.hidden_reason ? (
+          {!review.reply && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => router.post(`${url}/draft`, {}, { preserveScroll: true })}
+            >
+              {__('Draft a reply with WURK AI')}
+            </Button>
+          )}
+          {google ? null : review.hidden_reason ? (
             <Button
               size="sm"
               variant="ghost"
@@ -156,6 +180,7 @@ export default function Index({
   asked,
   settings,
   hideReasons,
+  google,
 }: Props) {
   const form = useForm({
     requests_on: settings.requests_on,
@@ -171,6 +196,32 @@ export default function Index({
             'After each visit or order, customers are asked how it was. Everyone who answers is offered your Google review link and a private word with you — never only the happy ones.',
           )}
         />
+        {google ? (
+          <p className="text-fg-muted text-sm">
+            {__(
+              'Google reviews of :title come in every hour; replies you send here show on Google.',
+              {
+                title: google.title ?? __('your listing'),
+              },
+            )}{' '}
+            <button
+              type="button"
+              className="text-link underline"
+              onClick={() =>
+                router.post(`${tenantBase()}/google/sync`, {}, { preserveScroll: true })
+              }
+            >
+              {__('Check now')}
+            </button>
+          </p>
+        ) : (
+          <p className="bg-sunken rounded-lg p-3 text-sm">
+            {__('See and answer your Google reviews here too.')}{' '}
+            <a className="text-link underline" href={`${tenantBase()}/google`}>
+              {__('Connect your Google profile')}
+            </a>
+          </p>
+        )}
         <div className="grid gap-4 sm:grid-cols-3">
           <Card>
             <CardContent className="pt-5">

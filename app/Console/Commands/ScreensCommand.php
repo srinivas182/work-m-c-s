@@ -35,7 +35,8 @@ final class ScreensCommand extends Command
     public const NOT_SCREENS = [
         'agents.link' => 'redirects to signup with the agent', 'referrals.link' => 'redirects to the site with the referrer',
         'campaigns.link' => 'redirects to the campaign link', 'campaigns.open' => 'tracking pixel', 'my.open' => 'redirects to the business',
-        'website.public.robots' => 'text', 'platform.i18n' => 'script: a language’s translations (24.1)', 'website.public.sitemap' => 'XML', 'website.public.llms' => 'text',
+        'website.public.robots' => 'text', 'website.public.indexnow' => 'text: the IndexNow key (28.4)', 'marketing.indexnow' => 'text: the IndexNow key (28.4)',
+        'marketing.robots' => 'text (28.4)', 'marketing.sitemap' => 'XML (28.4)', 'marketing.llms' => 'text (28.4)', 'help.robots' => 'text (28.4)', 'help.sitemap' => 'XML (28.4)', 'platform.i18n' => 'script: a language’s translations (24.1)', 'website.public.sitemap' => 'XML', 'website.public.llms' => 'text',
         'portal.handoff' => 'redirect', 'portal.id-qr' => 'image', 'portal.qr' => 'image', 'portal.my-data' => 'JSON download', 'portal.wallet-pass' => 'wallet file',
         'agent.demo.qr' => 'image', 'agent.qr' => 'image', 'admin.agents.qr' => 'image', 'tenant.referrals.qr' => 'image',
         'admin.agents.payouts.csv' => 'CSV', 'admin.metrics.export' => 'CSV', 'admin.reconciliation.export' => 'CSV', 'admin.health.export' => 'CSV',
@@ -54,7 +55,7 @@ final class ScreensCommand extends Command
         'bookings.public.services' => 'JSON for the booking widget', 'bookings.public.times' => 'JSON for the booking widget', 'bookings.public.tables.times' => 'JSON for the booking widget',
         'bookings.public.classes' => 'JSON for the booking widget', 'tenant.website.chat' => 'JSON for the chat widget',
         'tenant.billing.return' => 'redirect back from the payment provider', 'bookings.public.paid' => 'redirect back from the payment provider',
-        'bookings.video.callback' => 'OAuth callback', 'whatsapp.connected' => 'Meta Embedded Signup callback (21.1)', 'tenant.website.chats.file' => 'a WhatsApp file download (21.2)', 'tenant.bookings.video.connect' => 'redirect to Google/Microsoft/Zoom',
+        'bookings.video.callback' => 'OAuth callback', 'reviews.google.callback' => 'OAuth callback (31)', 'tenant.google.connect' => 'redirect to Google (31)', 'whatsapp.connected' => 'Meta Embedded Signup callback (21.1)', 'tenant.website.chats.file' => 'a WhatsApp file download (21.2)', 'tenant.bookings.video.connect' => 'redirect to Google/Microsoft/Zoom',
         'payments.wurk.pay' => 'hands over to the payment provider (auto-submitting form)', 'payments.public.pay' => 'hands over to the payment provider (auto-submitting form)',
         'webhooks.meta.verify' => 'webhook', 'health.live' => 'health check', 'health.ready' => 'health check', 'health.heartbeat' => 'health check',
         'website.block-board' => 'internal design board', 'platform.design' => 'internal design showcase', 'tenant.website.preview' => 'the business’s own site (covered by the public site)',
@@ -86,7 +87,7 @@ final class ScreensCommand extends Command
         $screens = [];
         $unresolved = [];
         foreach ($router->getRoutes()->getRoutes() as $route) {
-            if (! in_array('GET', $route->methods(), true) || isset(self::NOT_SCREENS[(string) $route->getName()]) || str_starts_with((string) $route->getName(), 'security.txt.')) {
+            if (! in_array('GET', $route->methods(), true) || isset(self::NOT_SCREENS[(string) $route->getName()]) || str_starts_with((string) $route->getName(), 'security.txt.') || str_starts_with((string) $route->getName(), 'marketing.private-robots.')) {
                 continue;
             }
             $area = $this->area($route);
@@ -141,6 +142,7 @@ final class ScreensCommand extends Command
                 $p === 'tenant', $p === 'handle' => $handle,
                 $p === 'fallbackPlaceholder' => $ids['site_page'] ?? throw new \RuntimeException('No published page'),
                 $p === 'page' && $route->getName() === 'marketing.legal' => 'privacy',
+                $p === 'industry' => 'salons', // an industry page (29.1)
                 $p === 'page' && str_starts_with((string) $route->getName(), 'admin.templates') => $ids['template_page'] ?? throw new \RuntimeException('No template page'),
                 $p === 'slug' && $route->getName() === 'help.article' => $ids['help_article_slug'] ?? throw new \RuntimeException('No help article'),
                 $p === 'slug' && $route->getName() === 'help.category' => $ids['help_category_slug'] ?? throw new \RuntimeException('No help category'),

@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Platform\Contracts\SearchPings;
+use Wurk\Tenancy\Contracts\CustomDomains;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Exceptions\DraftConflict;
 use Wurk\Website\Jobs\RenderProductPages;
@@ -173,8 +175,28 @@ final readonly class Pages
             return $version;
         });
         $this->audit->record('website.page_published', 'page', $page->id, ['title' => $page->title, 'version' => $version->number, 'note' => $note]);
+        $this->tellSearchEngines($page);
 
         return $version;
+    }
+
+    /**
+     * IndexNow (28.4): the page's address, on the business's own domain when it has a working one, goes to the search
+     * engines straight away. Not for demos or businesses that aren't live; failures never reach the owner.
+     */
+    private function tellSearchEngines(Page $page): void
+    {
+        $tenant = $this->context->current();
+        if ($tenant->isDemo() || ! $tenant->isActive()) {
+            return;
+        }
+        $host = $tenant->handle().'.'.config('wurk.domains.root');
+        foreach (app(CustomDomains::class)->list() as $d) {
+            if ($d['primary'] && $d['status'] === 'active') {
+                $host = $d['host'];
+            }
+        }
+        app(SearchPings::class)->changed(['https://'.$host.($page->is_home ? '/' : '/'.ltrim($page->slug, '/'))]);
     }
 
     public function unpublish(Page $page): void

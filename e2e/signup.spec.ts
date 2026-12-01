@@ -36,7 +36,7 @@ test('a new owner signs up from the pricing page and lands in their back office'
   await page.goto(`http://wurk.test:${process.env.E2E_PORT ?? 8123}/pricing`);
   // The marketing site links to the app host; in e2e that is this same server on 127.0.0.1.
   const href = await page
-    .getByRole('link', { name: 'Try free for 14 days' })
+    .getByRole('link', { name: 'Try Start free for 14 days' })
     .first()
     .getAttribute('href');
   await page.goto(`/signup${href?.slice(href.indexOf('?')) ?? ''}`);
@@ -92,7 +92,7 @@ test('a new owner signs up from the pricing page and lands in their back office'
     page.getByRole('heading', { level: 1, name: 'Choose a package and go live' }),
   ).toBeVisible();
   await expectAccessible(page);
-  await page.getByRole('radio', { name: /Starter/ }).click();
+  await page.getByRole('radio', { name: /^Start\b/ }).click();
   await expect(page.getByText('14-day free trial starts now')).toBeVisible();
   await page.getByRole('button', { name: 'Create my business' }).click();
 
@@ -112,7 +112,7 @@ test('a new owner signs up from the pricing page and lands in their back office'
   // Billing: their trial, the price incl. VAT, and where to add a card.
   await page.goto(`/${handle}/settings/billing`);
   await expect(page.getByRole('heading', { level: 1, name: 'Billing' })).toBeVisible();
-  await expect(page.getByText('R343.85 a month incl. VAT')).toBeVisible();
+  await expect(page.getByText('R299 a month incl. VAT')).toBeVisible();
   await expect(page.getByText('Free trial')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Debit order' })).toBeVisible();
   await page.getByRole('button', { name: 'Set up a debit order' }).click();

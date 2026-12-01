@@ -21,5 +21,6 @@ return [
         '0.17.0' => ['credits:rollup-usage --since=2026-01-01', 'plans:snapshot-mrr'],
         '0.18.0' => ['success:score'],
         '0.21.0' => ['website:install-templates'],
+        '1.0.0-rc.4' => ['website:install-templates'], // 29.2: photos replaced in 23 designs
     ],
 ];

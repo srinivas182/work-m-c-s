@@ -41,6 +41,10 @@ final class SecurityHeaders
                 $h->set($name, $value);
             }
         }
+        // The signed-in addresses (app., admin., My WURK) are never in search results (28.4); robots.txt says so too.
+        if (! $h->has('X-Robots-Tag') && in_array($request->getHost(), self::privateHosts(), true)) {
+            $h->set('X-Robots-Tag', 'noindex, nofollow');
+        }
         if ($request->isSecure() && (bool) config('wurk.security.hsts', true) && ! $h->has('Strict-Transport-Security')) {
             $ours = str_ends_with($request->getHost(), (string) config('wurk.domains.root'));
             $h->set('Strict-Transport-Security', 'max-age=31536000'.($ours ? '; includeSubDomains' : '')); // a business's own domain: only itself
@@ -51,6 +55,12 @@ final class SecurityHeaders
         }
 
         return $response;
+    }
+
+    /** @return list<string> */
+    public static function privateHosts(): array
+    {
+        return array_values(array_filter([(string) config('wurk.domains.app'), (string) config('wurk.domains.admin'), (string) config('wurk.domains.my')]));
     }
 
     /** enforce | report-only | off */

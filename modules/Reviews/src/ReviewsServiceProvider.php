@@ -10,6 +10,7 @@ use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Reviews\Console\AskForReviewsCommand;
+use Wurk\Reviews\Console\GoogleSyncCommand;
 use Wurk\Reviews\Support\Reviews;
 
 /**
@@ -31,9 +32,10 @@ final class ReviewsServiceProvider extends ModuleServiceProvider
         Event::listen(WhatsAppReceived::class, fn (WhatsAppReceived $e) => strtoupper(trim($e->text)) === 'STOP' ? $this->app->make(Reviews::class)->stop('+'.ltrim($e->from, '+')) : null);
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
             $s->command('reviews:ask')->hourlyAt(20)->onOneServer()->withoutOverlapping();
+            $s->command('reviews:google-sync')->hourlyAt(35)->onOneServer()->withoutOverlapping(); // 31
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([AskForReviewsCommand::class]);
+            $this->commands([AskForReviewsCommand::class, GoogleSyncCommand::class]);
         }
     }
 
@@ -43,10 +45,13 @@ final class ReviewsServiceProvider extends ModuleServiceProvider
     }
 
     /**
-     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, order?: int}>
+     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, entitlement?: string, order?: int}>
      */
     public function menu(): array
     {
-        return [['label' => 'Reviews', 'route' => 'tenant.reviews', 'icon' => 'star', 'section' => 'Customers', 'permission' => 'reviews.manage', 'order' => 430]];
+        return [
+            ['label' => 'Reviews', 'route' => 'tenant.reviews', 'icon' => 'star', 'section' => 'Customers', 'permission' => 'reviews.manage', 'entitlement' => 'reviews', 'order' => 430],
+            ['label' => 'Google profile', 'route' => 'tenant.google', 'icon' => 'map-pin', 'section' => 'Customers', 'permission' => 'reviews.manage', 'entitlement' => 'reviews', 'order' => 435], // 31
+        ];
     }
 }

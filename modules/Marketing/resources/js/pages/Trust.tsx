@@ -58,21 +58,21 @@ export default function Trust(props: SiteProps & { contact: string }) {
         <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em]">
           How we look after your data
         </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-[#1B1640]/75">
+        <p className="mt-4 text-[17px] leading-relaxed text-[#1A1433]/75">
           Your business runs on WURK, so your data — and your customers’ — has to be safe. Here’s
           what we do, in plain words.
         </p>
         {SECTIONS.map((s) => (
           <div key={s.title} className="mt-10">
             <h2 className="font-display text-2xl font-bold">{s.title}</h2>
-            <ul className="mt-4 grid list-disc gap-2 pl-5 text-[17px] leading-relaxed text-[#1B1640]/80">
+            <ul className="mt-4 grid list-disc gap-2 pl-5 text-[17px] leading-relaxed text-[#1A1433]/80">
               {s.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ul>
           </div>
         ))}
-        <p className="mt-10 text-[17px] leading-relaxed text-[#1B1640]/80">
+        <p className="mt-10 text-[17px] leading-relaxed text-[#1A1433]/80">
           Found a security problem? Please tell us — see{' '}
           <Link href="/security" className="underline">
             reporting a security problem

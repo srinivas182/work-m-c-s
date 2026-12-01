@@ -26,9 +26,37 @@
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
         {{-- A title from the first byte; each page's own title replaces it (Inertia <Head>). --}}
         <title inertia>{{ config('app.name', 'WURK') }}</title>
+        @isset($seo)
+            {{-- The marketing site (28.4): canonical address, structured data and search engines' ownership codes. --}}
+            <link rel="canonical" href="{{ $seo['canonical'] }}">
+            @if ($seo['jsonLd'])
+                <script type="application/ld+json" nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">{!! $seo['jsonLd'] !!}</script>
+            @endif
+            @if ($seo['google'])
+                <meta name="google-site-verification" content="{{ $seo['google'] }}">
+            @endif
+            @if ($seo['bing'])
+                <meta name="msvalidate.01" content="{{ $seo['bing'] }}">
+            @endif
+        @endisset
         @inertiaHead
     </head>
     <body class="antialiased">
         @inertia
+        @php($credit = app(\Wurk\Platform\Contracts\PlatformCredit::class)->get())
+        {{-- Not over the full-screen editors (website and template editors): tools, not pages; the credit is on every other one. --}}
+        @if ($credit && ! request()->routeIs('tenant.website.editor', 'admin.templates.pages.edit'))
+            {{-- The developer credit (Sprint 28.3): WURK's staff set it in Admin → Marketing site; businesses can't change it.
+                 Outside the app's root, so every page has it whatever its layout. nofollow on businesses' addresses. --}}
+            @php($own = in_array(request()->getHost(), array_map('strval', [config('wurk.domains.root'), config('wurk.domains.app'), config('wurk.domains.admin'), config('wurk.domains.my'), config('wurk.domains.help')]), true))
+            {{-- On a phone, the back office's bottom bar is fixed over the foot of the page: room for it, so the link is never hidden. --}}
+            <aside aria-label="Credit" data-wurk-credit class="bg-canvas text-fg-muted px-4 pt-3 text-center text-xs {{ request()->getHost() === config('wurk.domains.root') ? 'pb-[max(1rem,env(safe-area-inset-bottom))]' : 'pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-4' }}">
+                @if ($credit['url'] !== '')
+                    <a href="{{ $credit['url'] }}" rel="{{ $own ? 'noopener' : 'nofollow noopener' }}" target="_blank" class="underline underline-offset-2 hover:no-underline">{{ $credit['text'] }}</a>
+                @else
+                    {{ $credit['text'] }}
+                @endif
+            </aside>
+        @endif
     </body>
 </html>

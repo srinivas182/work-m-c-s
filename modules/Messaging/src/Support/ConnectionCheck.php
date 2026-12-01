@@ -18,7 +18,7 @@ use Wurk\Platform\Support\SentryDsn;
 final class ConnectionCheck
 {
     /** Channels with a check here; message channels send a real test instead. */
-    public const CHANNELS = ['ai.anthropic', 'ai.openai', 'ai.google', 'payments.paystack', 'meetings.google', 'meetings.zoom', 'places.google', 'ussd', 'errors.sentry'];
+    public const CHANNELS = ['ai.anthropic', 'ai.openai', 'ai.google', 'payments.paystack', 'meetings.google', 'google.business', 'meetings.zoom', 'places.google', 'ussd', 'errors.sentry'];
 
     public function check(string $channel, ProviderSetting $setting): SendResult
     {
@@ -41,7 +41,7 @@ final class ConnectionCheck
                 'payments.paystack' => $this->keyResult('Paystack', Http::timeout(15)->withToken($c['secret_key'] ?? '')->get('https://api.paystack.co/balance')),
                 // OAuth apps can't be fully tried without someone signing in; a made-up code tells a wrong client
                 // ("invalid_client") from right credentials with a bad code ("invalid_grant").
-                'meetings.google' => $this->oauthResult('Google', Http::timeout(15)->asForm()->post('https://oauth2.googleapis.com/token', [
+                'meetings.google', 'google.business' => $this->oauthResult('Google', Http::timeout(15)->asForm()->post('https://oauth2.googleapis.com/token', [
                     'client_id' => $c['client_id'] ?? '', 'client_secret' => $c['client_secret'] ?? '', 'grant_type' => 'authorization_code',
                     'code' => 'wurk-connection-test', 'redirect_uri' => 'https://'.config('wurk.domains.app').'/oauth/test',
                 ])),

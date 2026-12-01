@@ -37,10 +37,10 @@ final class LoyaltyServiceProvider extends ModuleServiceProvider
     }
 
     /**
-     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, order?: int}>
+     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, entitlement?: string, order?: int}>
      */
     public function menu(): array
     {
-        return [['label' => 'Loyalty card', 'route' => 'tenant.loyalty', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'loyalty.manage', 'order' => 335]];
+        return [['label' => 'Loyalty card', 'route' => 'tenant.loyalty', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'loyalty.manage', 'entitlement' => 'loyalty', 'order' => 335]];
     }
 }

@@ -67,7 +67,7 @@ final class ReceptionistEval
                 'key' => 'eval-'.substr(md5((string) microtime(true)), 0, 6), 'name' => 'Eval', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 99,
                 'monthly_price_cents' => 0, 'yearly_price_cents' => 0, 'trial_days' => 0, 'storage_mb' => 100, 'staff_limit' => 3,
                 'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 0,
-                'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings'],
+                'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
             ], null);
             app(Catalog::class)->subscribe($tenant->tenantId(), $package->id, 'monthly', allowTrial: false);
             app(PackageCatalog::class)->update($package, ['visibility' => 'private'], null); // never on the pricing page

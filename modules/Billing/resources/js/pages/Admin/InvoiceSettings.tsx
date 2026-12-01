@@ -24,9 +24,235 @@ interface Props {
     prepaid_grace_days: number;
   };
   refundDays: number;
+  trials: { card: boolean; all_features: boolean };
+  extras: Extras;
 }
 
-export default function InvoiceSettings({ issuer, placeholder, dunning, refundDays }: Props) {
+interface Extras {
+  pause_on: boolean;
+  pause_rand: number;
+  addons: Record<string, number | null>;
+  yearly_bonus_site: boolean;
+  yearly_bonus_credits: number;
+  keep_days: number;
+  delete: boolean;
+}
+
+const ADDON_NAMES: Record<string, string> = {
+  shop: 'Online shop',
+  loyalty: 'Loyalty cards',
+  marketing: 'Marketing campaigns',
+  referrals: 'Referrals',
+  'multi-branch': 'More branches',
+  shifts: 'Staff shifts',
+};
+
+/** Package extras (Sprint 30b): pause, add-ons, the yearly bonus and closed businesses' data. */
+function ExtrasSettings({ extras }: { extras: Extras }) {
+  const form = useForm(extras);
+  const num = (v: string) => (v === '' ? 0 : Number(v));
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.put('/billing/extras', { preserveScroll: true });
+      }}
+    >
+      <Card>
+        <CardHeader>
+          <CardTitle>{__('Package extras')}</CardTitle>
+          <CardDescription>
+            {__('Prices in rand a month, VAT included. Businesses keep the price they started on.')}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-5">
+          <fieldset className="grid gap-3">
+            <legend className="mb-2 font-medium">{__('Pause instead of closing')}</legend>
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={form.data.pause_on}
+                onChange={(e) => form.setData('pause_on', e.target.checked)}
+              />
+              <span>
+                {__(
+                  'Owners on a monthly package can pause for 1–3 months. Their website and chat stay on; everything else rests.',
+                )}
+              </span>
+            </label>
+            <Field label={__('Pause price a month (R)')} error={form.errors.pause_rand}>
+              <Input
+                type="number"
+                min={0}
+                className="w-32"
+                value={form.data.pause_rand}
+                onChange={(e) => form.setData('pause_rand', num(e.target.value))}
+              />
+            </Field>
+          </fieldset>
+          <fieldset className="grid gap-3">
+            <legend className="mb-2 font-medium">{__('Add-ons')}</legend>
+            <p className="text-fg-muted text-sm">
+              {__(
+                'One feature added to a package that doesn’t include it. Leave a price empty to stop selling it.',
+              )}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {Object.keys(form.data.addons).map((m) => (
+                <Field key={m} label={`${__(ADDON_NAMES[m] ?? m)} (R)`}>
+                  <Input
+                    type="number"
+                    min={1}
+                    className="w-32"
+                    value={form.data.addons[m] ?? ''}
+                    onChange={(e) =>
+                      form.setData('addons', {
+                        ...form.data.addons,
+                        [m]: e.target.value === '' ? null : Number(e.target.value),
+                      })
+                    }
+                  />
+                </Field>
+              ))}
+            </div>
+          </fieldset>
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={form.data.yearly_bonus_site}
+              onChange={(e) => form.setData('yearly_bonus_site', e.target.checked)}
+            />
+            <span>
+              <span className="font-medium">
+                {__('Yearly bonus: a free .co.za domain and a website built by WURK')}
+              </span>
+              <span className="text-fg-muted block">
+                {__('After each yearly payment the owner chooses a name; requests wait in')}{' '}
+                <a className="text-link underline" href="/billing/bonuses">
+                  {__('Yearly bonuses')}
+                </a>
+                .
+              </span>
+            </span>
+          </label>
+          <Field
+            label={__('Bonus AI credits with every yearly payment')}
+            error={form.errors.yearly_bonus_credits}
+          >
+            <Input
+              type="number"
+              min={0}
+              className="w-32"
+              value={form.data.yearly_bonus_credits}
+              onChange={(e) => form.setData('yearly_bonus_credits', num(e.target.value))}
+            />
+          </Field>
+          <fieldset className="grid gap-3">
+            <legend className="mb-2 font-medium">{__('Closed businesses’ data')}</legend>
+            <Field label={__('Keep it for (days)')} error={form.errors.keep_days}>
+              <Input
+                type="number"
+                min={30}
+                className="w-32"
+                value={form.data.keep_days}
+                onChange={(e) => form.setData('keep_days', num(e.target.value))}
+              />
+            </Field>
+            <label className="flex items-start gap-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={form.data.delete}
+                onChange={(e) => form.setData('delete', e.target.checked)}
+              />
+              <span>
+                <span className="font-medium">{__('Remove it for good after that')}</span>
+                <span className="text-fg-muted block">
+                  {__(
+                    'Owners are emailed a week before, with how to download it or start again. Removed data can’t be brought back. Switch off to keep it until someone removes it.',
+                  )}
+                </span>
+              </span>
+            </label>
+          </fieldset>
+          <Button type="submit" variant="secondary" className="w-fit" loading={form.processing}>
+            {__('Save package extras')}
+          </Button>
+        </CardContent>
+      </Card>
+    </form>
+  );
+}
+
+/** Trials (Sprint 30): a card at the start, and every feature while trying. */
+function TrialSettings({ trials }: { trials: Props['trials'] }) {
+  const form = useForm(trials);
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.put('/billing/trials', { preserveScroll: true });
+      }}
+    >
+      <Card>
+        <CardHeader>
+          <CardTitle>{__('Free trials')}</CardTitle>
+          <CardDescription>
+            {__('For new sign-ups. Businesses already on a trial keep what they started with.')}
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-3">
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={form.data.card}
+              onChange={(e) => form.setData('card', e.target.checked)}
+            />
+            <span>
+              <span className="font-medium">{__('Ask for a card when a trial starts')}</span>
+              <span className="text-fg-muted block">
+                {__(
+                  'Owners see the date and amount of the first payment, get a reminder 3 days before, and can cancel any time before it. Only when card payments are set up.',
+                )}
+              </span>
+            </span>
+          </label>
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={form.data.all_features}
+              onChange={(e) => form.setData('all_features', e.target.checked)}
+            />
+            <span>
+              <span className="font-medium">{__('Every feature during the trial')}</span>
+              <span className="text-fg-muted block">
+                {__(
+                  'Trials have everything in the most complete package; from the first payment, the chosen package decides.',
+                )}
+              </span>
+            </span>
+          </label>
+          <Button type="submit" variant="secondary" className="w-fit" loading={form.processing}>
+            {__('Save trial settings')}
+          </Button>
+        </CardContent>
+      </Card>
+    </form>
+  );
+}
+
+export default function InvoiceSettings({
+  issuer,
+  placeholder,
+  dunning,
+  refundDays,
+  trials,
+  extras,
+}: Props) {
   const form = useForm({
     ...issuer,
     retry_days: dunning.retry_days.join(', '),
@@ -176,6 +402,12 @@ export default function InvoiceSettings({ issuer, placeholder, dunning, refundDa
           {__('Save settings')}
         </Button>
       </form>
+      <div className="mt-8 max-w-3xl">
+        <TrialSettings trials={trials} />
+      </div>
+      <div className="mt-8 max-w-3xl">
+        <ExtrasSettings extras={extras} />
+      </div>
     </AppShell>
   );
 }

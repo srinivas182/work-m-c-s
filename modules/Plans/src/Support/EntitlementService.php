@@ -5,11 +5,19 @@ declare(strict_types=1);
 namespace Wurk\Plans\Support;
 
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Plans\Models\EntitlementOverride;
+use Wurk\Plans\Models\Package;
+use Wurk\Plans\Models\PackageVersion;
+use Wurk\Plans\Models\SubscriptionAddon;
 use Wurk\Plans\Models\TenantSubscription;
+use Wurk\Security\Contracts\PlatformSettings;
 
 final class EntitlementService implements Entitlements
 {
+    /** Modules that were on for every business until Sprint 28.2 made them switchable. */
+    public const BEFORE_SWITCHES = ['chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'];
+
     /** @var array<string, array{modules: list<string>, limits: array<string, mixed>|null}> */
     private array $memo = [];
 
@@ -35,6 +43,29 @@ final class EntitlementService implements Entitlements
             ->mapWithKeys(fn (TenantSubscription $s) => [$s->tenant_id => $s->started_at->toIso8601String()])->all();
     }
 
+    /** Admin → Billing settings → trials (Sprint 30): a trial has every feature of the most complete package on sale. */
+    public static function trialHasEverything(): bool
+    {
+        try {
+            return (bool) (((array) app(PlatformSettings::class)->get('trials', []))['all_features'] ?? config('wurk.trials.all_features', true));
+        } catch (\Throwable) {
+            return (bool) config('wurk.trials.all_features', true);
+        }
+    }
+
+    /** @return list<string> the modules of the public package on sale with the most of them */
+    private function everything(): array
+    {
+        $best = [];
+        foreach (PackageVersion::query()->whereIn('id', Package::query()->where('status', 'active')->where('visibility', 'public')->pluck('current_version_id'))->get() as $v) {
+            if (count($v->modules) > count($best)) {
+                $best = $v->modules;
+            }
+        }
+
+        return $best;
+    }
+
     public function flush(): void
     {
         $this->memo = [];
@@ -47,13 +78,31 @@ final class EntitlementService implements Entitlements
             return $this->memo[$tenantId];
         }
 
-        $version = TenantSubscription::query()->with('version')->find($tenantId)?->version;
-        $modules = $version === null ? [] : $version->modules;
+        $subscription = TenantSubscription::query()->with('version')->find($tenantId);
+        $version = $subscription?->version;
+        // A business without a package (made by WURK's staff, or from before packages) keeps the modules every business
+        // had before they could be switched (28.2); a package decides from then on.
+        $modules = $version === null ? self::BEFORE_SWITCHES : $version->modules;
+        if ($subscription?->status === 'trial' && self::trialHasEverything()) {
+            $modules = array_values(array_unique([...$modules, ...$this->everything()])); // 30.3: try every feature
+        }
 
         foreach (EntitlementOverride::query()->where('tenant_id', $tenantId)->get() as $override) {
             $modules = $override->granted
                 ? array_values(array_unique([...$modules, $override->module_key]))
                 : array_values(array_diff($modules, [$override->module_key]));
+        }
+        // 30b: modules added to the package, and a pause keeping only the website and the customers it brings in.
+        foreach (SubscriptionAddon::query()->where('tenant_id', $tenantId)->get() as $addon) {
+            if ($addon->liveAt(now())) {
+                $modules = array_values(array_unique([...$modules, $addon->module_key]));
+            }
+        }
+        if ($subscription?->paused_from !== null && $subscription->paused_until !== null && $subscription->paused_from->isPast() && $subscription->paused_until->isFuture()) {
+            $modules = array_values(array_intersect($modules, PackageExtras::PAUSED_MODULES));
+        }
+        if ($subscription?->status === 'cancelled') {
+            $modules = []; // 30.4: closed; Billing stays open to start again
         }
 
         $limits = $version === null ? null : [

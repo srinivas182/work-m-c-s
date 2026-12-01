@@ -41,7 +41,7 @@ beforeEach(function () {
         'key' => 'kasi', 'name' => 'Kasi Starter', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 9000, 'yearly_price_cents' => 90000, 'trial_days' => 0, 'storage_mb' => 512, 'staff_limit' => 1,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'prepaid' => true, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     app(Catalog::class)->subscribe($this->glow->id, $this->package->id, 'monthly', allowTrial: false);
     app(Catalog::class)->markPaid($this->glow->id, now(), now()); // starts paid up to today

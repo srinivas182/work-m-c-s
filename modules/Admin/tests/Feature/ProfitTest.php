@@ -21,7 +21,7 @@ beforeEach(function () {
         'key' => 'starter', 'name' => 'Starter', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 29900, 'yearly_price_cents' => 299000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 0,
-        'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website'],
+        'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     $sub = function (string $handle, string $status) {
         $t = $this->createTenant($handle, name: ucfirst($handle).' Salon');

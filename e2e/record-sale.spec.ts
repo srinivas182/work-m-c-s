@@ -5,7 +5,7 @@ test('the owner records an in-store sale for a new customer, refunds part of it 
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
-  const handle = await signUpBusiness(page, testInfo, 'sales', undefined, 'growth');
+  const handle = await signUpBusiness(page, testInfo, 'sales', undefined, 'grow');
   await page.goto(`/${handle}/sales`);
   await expect(page.getByRole('heading', { level: 1, name: 'Record sale' })).toBeVisible();
   await expectAccessible(page);

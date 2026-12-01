@@ -13,6 +13,7 @@ use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Credits\Contracts\InsufficientCredits;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Platform\Events\ReviewsChanged;
@@ -68,7 +69,8 @@ final class Reviews implements PublicReviews
     /** Asks the customers whose visit or order has just finished. Returns how many were asked. */
     public function askDue(?CarbonImmutable $now = null): int
     {
-        if (! $this->settings()['requests_on']) {
+        // Not asked when the package doesn't include reviews (Sprint 28.2).
+        if (! $this->settings()['requests_on'] || ! app(Entitlements::class)->entitled($this->context->id(), 'reviews')) {
             return 0;
         }
         $now ??= CarbonImmutable::now();
@@ -153,9 +155,11 @@ final class Reviews implements PublicReviews
      */
     public function summary(int $limit = 12): array
     {
-        $count = Review::query()->count();
-        $average = $count === 0 ? null : round((float) Review::query()->avg('rating'), 1);
-        $shown = Review::query()->whereNull('hidden_at')->orderByDesc('created_at')->limit($limit)->get();
+        // WURK's own reviews only: Google's stay on Google (its terms), and the site links there (31).
+        $own = fn () => Review::query()->where('source', 'wurk');
+        $count = $own()->count();
+        $average = $count === 0 ? null : round((float) $own()->avg('rating'), 1);
+        $shown = $own()->whereNull('hidden_at')->orderByDesc('created_at')->limit($limit)->get();
 
         return ['count' => $count, 'average' => $average, 'reviews' => array_values($shown->map(fn (Review $r) => ['name' => $r->name, 'rating' => $r->rating,
             'comment' => $r->comment, 'reply' => $r->reply, 'date' => $r->created_at->format('Y-m-d')])->all())];

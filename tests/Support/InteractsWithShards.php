@@ -48,9 +48,22 @@ trait InteractsWithShards
         return $shards;
     }
 
+    /**
+     * Modules every package includes since Sprint 28.2 (they were on for every business before they could be
+     * switched). A test business has them without a package, as real businesses do through theirs; a test about
+     * switching one off removes it.
+     */
+    public const EVERY_PACKAGE = ['chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'];
+
     protected function createTenant(string $handle, ?Shard $shard = null, ?string $name = null): Tenant
     {
-        return app(CreateTenant::class)($name ?? ucfirst($handle), $handle, shard: $shard);
+        $tenant = app(CreateTenant::class)($name ?? ucfirst($handle), $handle, shard: $shard);
+        foreach (self::EVERY_PACKAGE as $key) {
+            DB::table('entitlement_overrides')->insert(['tenant_id' => $tenant->id, 'module_key' => $key, 'granted' => true,
+                'reason' => 'Test business: in every package (28.2)', 'created_at' => now(), 'updated_at' => now()]);
+        }
+
+        return $tenant;
     }
 
     /**

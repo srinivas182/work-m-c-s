@@ -25,7 +25,7 @@ function packageData(array $overrides = []): array
         'visibility' => 'public', 'display_order' => 10, 'monthly_price_cents' => 29900, 'yearly_price_cents' => 299000,
         'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 3, 'multi_branch' => false, 'max_branches' => 1,
         'custom_domain' => false, 'monthly_credits' => 100, 'referral_max_levels' => 7, 'referral_max_commission_bp' => 3000,
-        'managed_fee_cents' => null, 'modules' => ['website', 'bookings'], ...$overrides,
+        'managed_fee_cents' => null, 'modules' => ['website', 'bookings', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'], ...$overrides,
     ];
 }
 
@@ -61,7 +61,7 @@ it('never lets a sold version change', function () {
 })->throws(LogicException::class, 'immutable');
 
 it('rejects unknown modules and archived packages', function () {
-    expect(fn () => $this->catalog->create(packageData(['key' => 'odd', 'modules' => ['teleport']]), null))->toThrow(ValidationException::class);
+    expect(fn () => $this->catalog->create(packageData(['key' => 'odd', 'modules' => ['teleport', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports']]), null))->toThrow(ValidationException::class);
 
     $package = $this->catalog->create(packageData(), null);
     $this->catalog->archive($package, true);
@@ -82,12 +82,13 @@ it('combines package modules with per-business exceptions', function () {
     $this->subs->assign($this->glow->id, $this->catalog->create(packageData(), null));
     $entitlements = app(Entitlements::class);
 
-    expect($entitlements->modules($this->glow->id))->toEqualCanonicalizing(['website', 'bookings'])
+    $always = ['chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports']; // in this package and every test business (28.2)
+    expect($entitlements->modules($this->glow->id))->toEqualCanonicalizing(['website', 'bookings', ...$always])
         ->and($entitlements->limits($this->glow->id)['staff_limit'])->toBe(3);
 
     $this->subs->override($this->glow->id, 'shop', true, 'Pilot business', null);
     $this->subs->override($this->glow->id, 'bookings', false, 'Disputed account', null);
-    expect($entitlements->modules($this->glow->id))->toEqualCanonicalizing(['website', 'shop']);
+    expect($entitlements->modules($this->glow->id))->toEqualCanonicalizing(['website', 'shop', ...$always]);
 
     $this->subs->override($this->glow->id, 'bookings', null, '', null);
     expect($entitlements->entitled($this->glow->id, 'bookings'))->toBeTrue()
@@ -120,7 +121,7 @@ it('lets finance see packages but only package managers change them', function (
         'key' => 'growth', 'name' => 'Growth', 'description' => '', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 20,
         'monthly_price' => '599.50', 'yearly_price' => '5995', 'trial_days' => 14, 'storage_mb' => 5120, 'staff_limit' => 10,
         'multi_branch' => true, 'max_branches' => 3, 'custom_domain' => true, 'monthly_credits' => 500,
-        'referral_max_levels' => 7, 'referral_max_commission' => 25.5, 'modules' => ['website', 'shop'],
+        'referral_max_levels' => 7, 'referral_max_commission' => 25.5, 'modules' => ['website', 'shop', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ])->assertRedirect();
 
     $version = Package::query()->where('key', 'growth')->firstOrFail()->currentVersion;

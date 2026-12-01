@@ -5,7 +5,7 @@ test('a new customer signs in to the business’s portal with a code, agrees onc
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
-  const handle = await signUpBusiness(page, testInfo, 'portal', undefined, 'growth');
+  const handle = await signUpBusiness(page, testInfo, 'portal', undefined, 'grow');
   const port = new URL(page.url()).port;
   const portal = `http://${handle}.wurk.test:${port}/account`;
   const digits = String(Date.now()).slice(-7);

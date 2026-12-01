@@ -1,0 +1,101 @@
+[
+  {
+    "file": "hero-salon",
+    "source": "https://www.pexels.com/photo/36587243/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1600,
+      1280
+    ]
+  },
+  {
+    "file": "hero-spaza",
+    "source": "https://www.pexels.com/photo/30020992/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1600,
+      2400
+    ]
+  },
+  {
+    "file": "hero-mechanic",
+    "source": "https://www.pexels.com/photo/young-black-man-repairing-vehicle-in-workshop-4439585/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1280,
+      1600
+    ]
+  },
+  {
+    "file": "hero-clinic",
+    "source": "https://www.pexels.com/photo/16903641/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1600,
+      900
+    ]
+  },
+  {
+    "file": "hero-food",
+    "source": "https://www.pexels.com/photo/14621560/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1600,
+      2400
+    ]
+  },
+  {
+    "file": "hero-cleaning",
+    "source": "https://www.pexels.com/photo/6195198/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1600,
+      1067
+    ]
+  },
+  {
+    "file": "group-beauty",
+    "source": "https://www.pexels.com/photo/36441633/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1600,
+      2264
+    ]
+  },
+  {
+    "file": "group-shops",
+    "source": "https://www.pexels.com/photo/30848031/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1600,
+      2133
+    ]
+  },
+  {
+    "file": "group-schools",
+    "source": "https://www.pexels.com/photo/black-teacher-standing-near-desk-and-pointing-at-pupils-copybook-5905478/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1280,
+      853
+    ]
+  },
+  {
+    "file": "group-professional",
+    "source": "https://www.pexels.com/photo/confident-black-woman-in-formal-clothes-5905895/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1280,
+      1920
+    ]
+  },
+  {
+    "file": "local-market",
+    "source": "https://www.pexels.com/photo/woman-selling-vegetables-on-a-food-market-20432829/",
+    "licence": "Pexels licence (free to use, no attribution required)",
+    "size": [
+      1280,
+      1707
+    ]
+  }
+]

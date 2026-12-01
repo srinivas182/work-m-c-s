@@ -20,7 +20,7 @@ beforeEach(function () {
         'key' => $key, 'name' => ucfirst($key), 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => $monthly, 'yearly_price_cents' => $yearly, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 0,
-        'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website'],
+        'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     $this->starter = $make('starter', 29900, 299000);  // R299/month excl. VAT
     $this->pro = $make('pro', 99900, 999000);          // R9 990/year → R832.50/month

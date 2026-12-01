@@ -27,7 +27,7 @@ beforeEach(function () {
         'key' => $key, 'name' => $name, 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => $order,
         'monthly_price_cents' => $cents, 'yearly_price_cents' => $cents * 10, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 3,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 100, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     $make('starter', 'Starter', 29900, 1);
     $make('growth', 'Growth', 59900, 2);

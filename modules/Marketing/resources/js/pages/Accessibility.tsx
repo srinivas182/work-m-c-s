@@ -49,14 +49,14 @@ export default function Accessibility(props: SiteProps & { contact: string }) {
         <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em]">
           WURK for everyone
         </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-[#1B1640]/75">
+        <p className="mt-4 text-[17px] leading-relaxed text-[#1A1433]/75">
           Your team and your customers should all be able to use WURK, however they use a computer
           or phone. Here’s what we do, and what we know still needs work.
         </p>
         {SECTIONS.map((s) => (
           <div key={s.title} className="mt-10">
             <h2 className="font-display text-2xl font-bold">{s.title}</h2>
-            <ul className="mt-4 grid list-disc gap-2 pl-5 text-[17px] leading-relaxed text-[#1B1640]/80">
+            <ul className="mt-4 grid list-disc gap-2 pl-5 text-[17px] leading-relaxed text-[#1A1433]/80">
               {s.points.map((p) => (
                 <li key={p}>{p}</li>
               ))}
@@ -64,7 +64,7 @@ export default function Accessibility(props: SiteProps & { contact: string }) {
           </div>
         ))}
         <h2 className="font-display mt-10 text-2xl font-bold">Something not working for you?</h2>
-        <p className="mt-4 text-[17px] leading-relaxed text-[#1B1640]/80">
+        <p className="mt-4 text-[17px] leading-relaxed text-[#1A1433]/80">
           Please tell us — what you were trying to do, and what you use (for example a screen
           reader, or a phone’s zoom). Email{' '}
           <a className="underline" href={`mailto:${props.contact}`}>
@@ -73,7 +73,7 @@ export default function Accessibility(props: SiteProps & { contact: string }) {
           or use the contact form. We’ll help you get it done another way in the meantime, and fix
           it.
         </p>
-        <p className="mt-6 text-sm text-[#1B1640]/70">
+        <p className="mt-6 text-sm text-[#1A1433]/70">
           This statement was written in November 2026 and is reviewed with every major release.
         </p>
       </section>

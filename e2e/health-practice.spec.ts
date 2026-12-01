@@ -6,7 +6,7 @@ test('a health practice registers its practitioner and offers video consultation
   page,
 }, testInfo) => {
   test.setTimeout(120_000);
-  const handle = await signUpBusiness(page, testInfo, 'health', undefined, 'growth');
+  const handle = await signUpBusiness(page, testInfo, 'health', undefined, 'grow');
   await page.goto(`/${handle}/bookings/settings`);
 
   // A meeting link, then the practitioner's registration, then health mode.

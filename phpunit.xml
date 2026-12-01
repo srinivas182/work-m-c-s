@@ -36,6 +36,9 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="WATCHTOWER_TIMING_SAMPLE" value="0"/>
         <env name="WURK_TEMPLATE_DEMO_PHOTOS" value="false"/>
+        <!-- Sprint 30: tests that need them switch trial cards and the every-feature trial on. -->
+        <env name="WURK_TRIAL_CARD" value="false"/>
+        <env name="WURK_TRIAL_ALL_FEATURES" value="false"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>

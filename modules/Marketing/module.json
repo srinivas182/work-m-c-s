@@ -2,11 +2,16 @@
     "name": "Marketing",
     "key": "marketing",
     "version": "0.1.0",
-    "description": "The wurk.co.za marketing site (server-rendered): home, pricing from packages, FAQ, contact, legal pages.",
+    "description": "The wurk.co.za marketing site (server-rendered): home, pricing from packages, FAQ, contact, legal pages; the developer credit, founding offer, search engines' ownership codes and IndexNow (Sprint 28).",
     "core": true,
     "entitlement": null,
     "depends_on": [
         "platform",
-        "plans"
+        "plans",
+        "security",
+        "access",
+        "audit",
+        "tenancy",
+        "website"
     ]
 }

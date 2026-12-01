@@ -219,7 +219,7 @@ test('WURK staff sign in with an authenticator and run the admin', async ({ page
   await expect(page.getByRole('heading', { level: 1, name: 'WURK AI' })).toBeVisible();
   await expectAccessible(page);
   await page.goto(`${admin}/packages`);
-  await page.getByRole('link', { name: 'Edit Starter' }).click();
+  await page.getByRole('link', { name: 'Edit Start' }).click();
   await expect(page.getByRole('note', { name: 'Estimated cost of these credits' })).toBeVisible();
   await expectAccessible(page);
 

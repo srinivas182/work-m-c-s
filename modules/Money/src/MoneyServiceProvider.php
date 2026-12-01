@@ -94,9 +94,9 @@ final class MoneyServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
-            ['label' => 'Who owes me', 'route' => 'tenant.money.owed', 'icon' => 'hand-coins', 'section' => 'Money', 'permission' => 'money.manage', 'order' => 650],
-            ['label' => 'Cash-up', 'route' => 'tenant.money.cash-up', 'icon' => 'wallet', 'section' => 'Money', 'permission' => 'money.cashup', 'order' => 651],
-            ['label' => 'Expenses and profit', 'route' => 'tenant.money.expenses', 'icon' => 'receipt', 'section' => 'Money', 'permission' => 'money.manage', 'order' => 652],
+            ['label' => 'Who owes me', 'route' => 'tenant.money.owed', 'icon' => 'hand-coins', 'section' => 'Money', 'permission' => 'money.manage', 'entitlement' => 'money', 'order' => 650],
+            ['label' => 'Cash-up', 'route' => 'tenant.money.cash-up', 'icon' => 'wallet', 'section' => 'Money', 'permission' => 'money.cashup', 'entitlement' => 'money', 'order' => 651],
+            ['label' => 'Expenses and profit', 'route' => 'tenant.money.expenses', 'icon' => 'receipt', 'section' => 'Money', 'permission' => 'money.manage', 'entitlement' => 'money', 'order' => 652],
         ];
     }
 

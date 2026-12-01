@@ -26,7 +26,7 @@ final readonly class PackCreditPricing implements CreditPricing
         $sub = $this->catalog->subscriptionOf($tenantId);
         $date = $sub['current_period_end'] ?? $sub['trial_ends_at'] ?? null;
 
-        return $sub === null || $date === null ? null : ['date' => (string) $date, 'total_cents' => (int) round($this->withVat((float) $sub['period_cents'], $tenantId))];
+        return $sub === null || $date === null ? null : ['date' => (string) $date, 'total_cents' => (int) round($this->withVat((float) $sub['charge_cents'], $tenantId))];
     }
 
     private function withVat(float $cents, string $tenantId): float

@@ -105,6 +105,8 @@ interface Props {
   packages: Pkg[];
   countries: { code: string; name: string; vat: number }[];
   trialAvailable: boolean;
+  /** Sprint 30.1: the trial starts with a card (nothing charged until it ends). */
+  trialCard: boolean;
   rootDomain: string;
   claim?: { business: string; site: string } | null; // Make it yours (14.8b)
 }
@@ -644,14 +646,25 @@ function Look({
   );
 }
 
+/** The day a trial that starts now ends: the first payment's date (Sprint 30.2). */
+function chargeDate(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 function GoLive({
   data,
   packages,
   trialAvailable,
+  trialCard,
   rootDomain,
   catalogue,
   hasLook,
-}: Pick<Props, 'data' | 'packages' | 'trialAvailable' | 'rootDomain' | 'catalogue'> & {
+}: Pick<
+  Props,
+  'data' | 'packages' | 'trialAvailable' | 'trialCard' | 'rootDomain' | 'catalogue'
+> & {
   hasLook: boolean;
 }) {
   const form = useForm({
@@ -720,16 +733,20 @@ function GoLive({
                 {p.trial_days > 0 && trialAvailable && (
                   <span className="mt-1 block text-sm font-semibold text-[#1F7A47]">
                     {p.trial_days}
-                    {__('-day free trial, no card needed')}
+                    {trialCard ? __('-day free trial') : __('-day free trial, no card needed')}
                   </span>
                 )}
               </span>
               <span className="shrink-0 text-right text-[#1A1433]">
                 <span className="block font-semibold">
-                  {rand(form.data.period === 'monthly' ? p.monthly_cents : p.yearly_cents)}
+                  {rand(
+                    Math.round(
+                      (form.data.period === 'monthly' ? p.monthly_cents : p.yearly_cents) * 1.15,
+                    ),
+                  )}
                 </span>
                 <span className="block text-xs font-normal text-[#1A1433]/65">
-                  / {form.data.period === 'monthly' ? __('month') : __('year')} {__('excl. VAT')}
+                  / {form.data.period === 'monthly' ? __('month') : __('year')} {__('incl. VAT')}
                 </span>
               </span>
             </button>
@@ -751,7 +768,9 @@ function GoLive({
       </dl>
       <p className="text-[15px] text-[#1A1433]/75">
         {trial
-          ? `Your ${pkg?.trial_days}-day free trial starts now. No card needed — we’ll remind you before it ends.`
+          ? trialCard
+            ? `Your ${pkg?.trial_days}-day free trial starts now. Next, add a card: nothing is charged until ${chargeDate(pkg?.trial_days ?? 0)}, we’ll remind you 3 days before, and you can cancel any time before then.`
+            : `Your ${pkg?.trial_days}-day free trial starts now. No card needed — we’ll remind you before it ends.`
           : 'You’ve already had a free trial with this email or number, so you’ll pay for your first period next — by card.'}
       </p>
       {errors.finish && (
@@ -1008,6 +1027,7 @@ export default function Signup(props: Props) {
                 data={props.data}
                 packages={props.packages}
                 trialAvailable={props.trialAvailable}
+                trialCard={props.trialCard}
                 rootDomain={props.rootDomain}
                 catalogue={props.catalogue}
                 hasLook={hasLook}

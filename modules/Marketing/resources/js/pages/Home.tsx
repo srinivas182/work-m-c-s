@@ -1,146 +1,648 @@
-// Direct imports keep the public site's JavaScript small (no full design-system bundle).
-import { Button } from '@/design-system/components/button';
+import { Pause, Play } from 'lucide-react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { PriceCards, type SalePackage } from '../components/PriceCards';
 import { Site, type SiteProps } from '../components/Site';
+import { GROUPS, industryPage, rememberIndustry, signupFor } from '../industries';
 
-const STORIES = [
+interface Slide {
+  key: string;
+  /** The sign-up category (Website → SeedCategoriesCommand). */
+  industry: string;
+  word: string;
+  tab: string;
+  where: string;
+  cta: string;
+  /** What the owner gets — the outcome line under the headline. */
+  outcome: string;
+  ticks: string[];
+  photo: string;
+  alt: string;
+  card: ReactNode;
+  message: { from: string; text: string };
+  paid: [string, string];
+}
+
+const line = (label: string, amount: string) => (
+  <span className="flex justify-between gap-4">
+    <span>{label}</span>
+    <b>{amount}</b>
+  </span>
+);
+
+const SLIDES: Slide[] = [
   {
-    who: 'A salon',
-    example: 'Glow Salon, Soweto',
-    title: 'Bookings come in while you sleep',
-    body: 'Clients pick a stylist and a time on your site at any hour, pay a deposit if you ask for one, and get a WhatsApp reminder the day before. Saturday fills up without a single phone call.',
+    key: 'salon',
+    industry: 'salon-beauty',
+    word: 'salon',
+    tab: 'Salons',
+    where: 'Hair salon · Soweto',
+    cta: 'Start free for salons',
+    outcome: 'Fill every chair without answering the phone all day.',
+    ticks: [
+      'Clients book and pay a deposit, even at midnight',
+      'WhatsApp reminders cut no-shows',
+      'Every stylist gets their own diary',
+    ],
+    photo: 'hero-salon',
+    alt: 'A stylist braiding a client’s hair in a salon',
+    card: (
+      <>
+        <p className="text-xs text-[#4D4766]">glow-salon.wurk.co.za</p>
+        <p className="font-display text-[19px] font-extrabold">Knotless braids · R650</p>
+        <p className="mt-1 text-[13px] text-[#4D4766]">Saturday with Lerato</p>
+        <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center text-[13px]">
+          <span className="rounded-lg bg-[#F5F1EA] py-2">08:00</span>
+          <span className="rounded-lg bg-[#6D4AFF] py-2 font-semibold text-white">09:30</span>
+          <span className="rounded-lg bg-[#F5F1EA] py-2">13:00</span>
+        </div>
+        <p className="mt-3 rounded-xl bg-[#1A1433] py-2.5 text-center text-sm font-semibold text-white">
+          Book · pay R100 deposit
+        </p>
+      </>
+    ),
+    message: {
+      from: 'Glow Salon',
+      text: 'You’re booked with Lerato on Saturday at 09:30. Reply 1 to change.',
+    },
+    paid: ['R100 deposit received', 'Card · just now'],
   },
   {
-    who: 'A dental practice',
-    example: 'Bright Smiles, Durban',
-    title: 'Fewer empty chairs',
-    body: 'Patients confirm or move appointments from a WhatsApp message instead of a missed call. Each branch keeps its own diary, and you see all of them in one place.',
+    key: 'spaza',
+    industry: 'spaza-grocery',
+    word: 'spaza shop',
+    tab: 'Spaza & grocery',
+    where: 'Spaza shop · Tembisa',
+    cta: 'Start free for shops',
+    outcome: 'Sell more to the regulars you already have, without the notebook.',
+    ticks: [
+      'Customers order on WhatsApp, you get a clean list',
+      'Know your stock and who owes you',
+      'Specials go out to regulars in one tap',
+    ],
+    photo: 'hero-spaza',
+    alt: 'A shopkeeper behind the counter of a well-stocked spaza shop',
+    card: (
+      <>
+        <p className="text-xs text-[#4D4766]">New WhatsApp order · #214</p>
+        <p className="font-display text-[19px] font-extrabold">Sipho’s Spaza</p>
+        <div className="mt-2.5 grid gap-1.5 text-sm">
+          {line('2 × Albany bread', 'R38')}
+          {line('1 × Milk 2L', 'R34')}
+          {line('Airtime', 'R29')}
+        </div>
+        <p className="mt-3 rounded-xl bg-[#1A1433] py-2.5 text-center text-sm font-semibold text-white">
+          Ready for collection · R101
+        </p>
+      </>
+    ),
+    message: {
+      from: 'Sipho’s Spaza',
+      text: 'Your order is packed and ready. Pay at collection or tap to pay by card.',
+    },
+    paid: ['R101 paid by card', 'Order #214 · just now'],
   },
   {
-    who: 'A gym',
-    example: 'Kasi Fitness, Tembisa',
-    title: 'Membership fees that arrive on time',
-    body: 'Members sign up online and pay monthly by card or debit order. Your shop sells supplements and day passes, and the reports show who is behind on payments.',
+    key: 'mechanic',
+    industry: 'car-mechanics',
+    word: 'workshop',
+    tab: 'Mechanics',
+    where: 'Workshop · Germiston',
+    cta: 'Start free for workshops',
+    outcome: 'Keep every bay busy and get paid before the keys go back.',
+    ticks: [
+      'Customers book a bay online',
+      'Send the quote, get approval on WhatsApp',
+      '“Car ready” message with a pay link',
+    ],
+    photo: 'hero-mechanic',
+    alt: 'A mechanic working on a car engine in a workshop',
+    card: (
+      <>
+        <p className="text-xs text-[#4D4766]">Job card · Bay 2</p>
+        <p className="font-display text-[19px] font-extrabold">Toyota Corolla · Service</p>
+        <div className="mt-2.5 grid gap-1.5 text-sm">
+          {line('Major service', 'R1,650')}
+          {line('Front brake pads', 'R800')}
+        </div>
+        <p className="mt-3 rounded-xl bg-[#17803F] py-2.5 text-center text-sm font-semibold text-white">
+          Quote approved on WhatsApp ✓
+        </p>
+      </>
+    ),
+    message: {
+      from: 'Sizwe Auto',
+      text: 'Your Corolla is ready for collection. Total R2,450. Tap to pay by card.',
+    },
+    paid: ['R2,450 received', 'Card · just now'],
+  },
+  {
+    key: 'clinic',
+    industry: 'health',
+    word: 'practice',
+    tab: 'Health',
+    where: 'Dental practice · Durban',
+    cta: 'Start free for practices',
+    outcome: 'Fewer empty chairs and fewer calls to the front desk.',
+    ticks: [
+      'Patients book online, any time',
+      'WhatsApp reminders cut empty chairs',
+      'Each branch and doctor has a diary',
+    ],
+    photo: 'hero-clinic',
+    alt: 'A dentist treating a patient in a practice',
+    card: (
+      <>
+        <p className="text-xs text-[#4D4766]">Tomorrow · Dr Ndlovu</p>
+        <p className="font-display text-[19px] font-extrabold">Check-up &amp; clean</p>
+        <div className="mt-2.5 grid gap-1.5 text-sm">
+          <span>08:30 · Sipho M.</span>
+          <span>
+            09:15 · Ayesha K. <b className="text-[#17803F]">confirmed</b>
+          </span>
+          <span>10:00 · Open slot</span>
+        </div>
+      </>
+    ),
+    message: {
+      from: 'Bright Smiles',
+      text: 'Reminder: check-up tomorrow at 09:15 with Dr Ndlovu. Reply 1 to confirm.',
+    },
+    paid: ['Ayesha confirmed', 'Reply on WhatsApp · just now'],
+  },
+  {
+    key: 'food',
+    industry: 'hospitality',
+    word: 'restaurant',
+    tab: 'Restaurants',
+    where: 'Restaurant · Johannesburg',
+    cta: 'Start free for restaurants',
+    outcome: 'More orders and full tables, without ten WhatsApp chats open.',
+    ticks: [
+      'Take orders and table bookings online',
+      'Orders arrive in one list, not ten chats',
+      'Specials sent to regulars on WhatsApp',
+    ],
+    photo: 'hero-food',
+    alt: 'A chef plating food in a restaurant kitchen',
+    card: (
+      <>
+        <p className="text-xs text-[#4D4766]">Online order · Collect 18:30</p>
+        <p className="font-display text-[19px] font-extrabold">2 × Kota, 1 × Chips</p>
+        <p className="mt-3 rounded-xl bg-[#1A1433] py-2.5 text-center text-sm font-semibold text-white">
+          Paid · R138
+        </p>
+      </>
+    ),
+    message: { from: 'Kasi Kitchen', text: 'Your order will be ready at 18:30. See you soon!' },
+    paid: ['R138 paid online', 'Order #88 · just now'],
+  },
+  {
+    key: 'cleaning',
+    industry: 'cleaning',
+    word: 'cleaning business',
+    tab: 'Cleaning',
+    where: 'Home cleaning · Pretoria',
+    cta: 'Start free for cleaners',
+    outcome: 'More regular clients, and a team that always knows where to go.',
+    ticks: [
+      'Clients book and pay for a clean online',
+      'Your team sees today’s jobs on their phones',
+      'Repeat clients rebook in one tap',
+    ],
+    photo: 'hero-cleaning',
+    alt: 'A cleaner at work in a bright home',
+    card: (
+      <>
+        <p className="text-xs text-[#4D4766]">Friday · 08:00</p>
+        <p className="font-display text-[19px] font-extrabold">Home clean · 3 bedrooms</p>
+        <p className="mt-1.5 text-sm text-[#4D4766]">Thandi’s team · Waterkloof</p>
+        <p className="mt-3 rounded-xl bg-[#1A1433] py-2.5 text-center text-sm font-semibold text-white">
+          Booked · R650
+        </p>
+      </>
+    ),
+    message: {
+      from: 'Sparkle Clean',
+      text: 'Thandi’s team will arrive on Friday at 08:00. Reply 1 to change.',
+    },
+    paid: ['R650 paid', 'Card · just now'],
   },
 ];
 
-/** The product in use: a salon's booking page and the WhatsApp confirmation that follows. */
-function PhoneDemo() {
+const FEATURES = [
+  {
+    mark: 'B',
+    title: 'Bookings & deposits',
+    text: 'Clients choose a time and pay upfront. No-shows drop.',
+  },
+  {
+    mark: 'S',
+    title: 'Online shop & orders',
+    text: 'Card, EFT or cash on collection. Orders in one list.',
+  },
+  {
+    mark: 'C',
+    title: 'Customers',
+    text: 'Every client, visit and rand spent — and who to win back.',
+  },
+  {
+    mark: 'W',
+    title: 'WhatsApp & campaigns',
+    text: 'Reminders, receipts and offers that bring people back.',
+  },
+  {
+    mark: 'R',
+    title: 'Invoices & reviews',
+    text: 'Get paid on time, and ask every happy client for a Google review.',
+  },
+  {
+    mark: 'L',
+    title: 'Loyalty & referrals',
+    text: 'Stamp cards and rewards for customers who bring friends.',
+  },
+];
+
+const LOCAL = [
+  ['WhatsApp first', 'Orders, reminders and receipts where your customers already are.'],
+  ['Priced in rand', 'Card, EFT or cash. No dollar surprises, VAT included.'],
+  ['Hosted in South Africa', 'Your data stays local, under POPIA.'],
+  ['Light on data', 'Fast on any Android phone, and lite mode for when data is low.'],
+];
+
+const img = (name: string) => ({
+  src: `/images/marketing/${name}-1280.webp`,
+  srcSet: `/images/marketing/${name}-720.webp 720w, /images/marketing/${name}-1280.webp 1280w`,
+});
+
+const reducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** The hero (Sprint 28.1): "Run your [industry] from one app", turning through six industries. */
+function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' }) {
+  const [i, setI] = useState(0);
+  // People who ask for less motion see one industry until they choose another (read once, on first render).
+  const [playing, setPlaying] = useState(() => !reducedMotion());
+  useEffect(() => {
+    if (!playing) return;
+    const t = window.setInterval(() => setI((n) => (n + 1) % SLIDES.length), 6000);
+    return () => window.clearInterval(t);
+  }, [playing]);
+  const s = SLIDES[i] ?? (SLIDES[0] as Slide);
+
   return (
-    <div aria-hidden className="relative mx-auto w-full max-w-[19rem] pb-20 select-none">
-      <div className="rounded-[2.4rem] bg-[#1B1640] p-2.5 shadow-[0_30px_60px_-20px_rgba(27,22,64,0.45)]">
-        <div className="overflow-hidden rounded-[1.9rem] bg-white">
-          <div className="bg-[#2A1E6B] px-5 pt-7 pb-5 text-white">
-            <p className="text-xs text-white/70">glow-salon.wurk.co.za</p>
-            <p className="font-display mt-1 text-xl font-bold">Glow Salon</p>
-            <p className="text-sm text-white/80">Vilakazi Street, Soweto</p>
-          </div>
-          <div className="grid gap-3 px-5 py-5 text-[13px]">
-            <p className="font-semibold">Knotless braids · 4 hrs · R650</p>
-            <p className="text-[#1B1640]/65">With Lerato · Saturday</p>
-            <div className="grid grid-cols-3 gap-2">
-              {['08:00', '09:30', '13:00'].map((t) => (
-                <span
-                  key={t}
-                  className={`rounded-lg py-2 text-center font-medium ${t === '09:30' ? 'bg-primary text-primary-fg' : 'bg-[#F1EFFA] text-[#1B1640]/80'}`}
-                >
-                  {t}
+    <>
+      <section
+        aria-labelledby="hero-title"
+        className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pt-4 pb-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pt-8"
+      >
+        <div>
+          <h1
+            id="hero-title"
+            className="font-display text-[42px] leading-[1.03] font-extrabold tracking-[-0.035em] sm:text-[64px] lg:text-[70px]"
+          >
+            {headline === 'b' ? 'More customers for your ' : 'Run your '}
+            <span className="inline-block border-b-[6px] border-[#FFB020] leading-[.95] text-[#5A39D8]">
+              {s.word}
+            </span>
+            {headline === 'b' ? '.' : ' from one app.'}
+          </h1>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-[#4D4766] sm:text-xl">
+            {s.outcome}
+          </p>
+          <ul className="mt-5 grid gap-2 text-[16px]">
+            {s.ticks.map((t) => (
+              <li key={t} className="flex gap-2.5">
+                <span aria-hidden className="font-extrabold text-[#17803F]">
+                  ✓
                 </span>
-              ))}
-            </div>
-            <span className="mt-1 rounded-xl bg-[#1B1640] py-3 text-center font-semibold text-white">
-              Book and pay R100 deposit
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={signupFor(signupUrl, s.industry)}
+              onClick={() => rememberIndustry(s.industry)}
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#6D4AFF] px-7 text-[17px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(109,74,255,.7)] hover:bg-[#5A39D8]"
+            >
+              {s.cta} →
+            </a>
+            <a
+              href="#features"
+              className="inline-flex min-h-14 items-center justify-center rounded-full border-[1.5px] border-[#D9D0C0] bg-white px-7 text-[17px] font-semibold"
+            >
+              See how it works
+            </a>
+          </div>
+          <p className="mt-3.5 text-sm text-[#4D4766]">
+            14 days free · Cancel any time · Built in South Africa
+          </p>
+        </div>
+        <div className="relative h-[430px] sm:h-[560px]" aria-hidden>
+          <img
+            key={s.photo}
+            {...img(s.photo)}
+            sizes="(min-width: 1024px) 600px, 100vw"
+            alt=""
+            className="absolute inset-[0_0_30px_28px] h-[calc(100%-30px)] w-[calc(100%-28px)] rounded-[28px] object-cover motion-safe:animate-[fade_500ms_ease-out] sm:inset-[0_0_34px_70px] sm:h-[calc(100%-34px)] sm:w-[calc(100%-70px)]"
+            fetchPriority={i === 0 ? 'high' : 'auto'}
+          />
+          <span className="absolute top-4 right-4 rounded-full bg-[#1A1433]/75 px-3 py-1.5 text-[13px] font-semibold text-white">
+            {s.where}
+          </span>
+          <div className="absolute top-8 left-0 w-[240px] rounded-[20px] bg-white p-4 shadow-[0_30px_60px_-24px_rgba(26,20,51,.5)] sm:top-16 sm:w-[300px]">
+            {s.card}
+          </div>
+          <div className="absolute right-0 bottom-28 hidden w-[262px] rounded-[18px_18px_18px_6px] bg-[#DCF8C6] px-4 py-3 text-sm leading-snug text-[#133B16] shadow-[0_20px_40px_-18px_rgba(26,20,51,.45)] sm:-right-3 sm:block">
+            <b>{s.message.from}</b>
+            <br />
+            {s.message.text}
+          </div>
+          <div className="absolute bottom-0 left-2 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm shadow-[0_20px_40px_-18px_rgba(26,20,51,.45)] sm:left-8">
+            <span className="grid size-9 place-items-center rounded-full bg-[#1F9D55] font-extrabold text-white">
+              R
+            </span>
+            <span>
+              <b className="block">{s.paid[0]}</b>
+              <span className="text-[#4D4766]">{s.paid[1]}</span>
             </span>
           </div>
         </div>
+      </section>
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="flex items-center gap-2 overflow-x-auto rounded-[20px] border border-[#ECE5D8] bg-white p-2">
+          <div role="group" aria-label="Show an industry" className="flex flex-1 gap-1.5">
+            {SLIDES.map((x, n) => (
+              <button
+                key={x.key}
+                type="button"
+                aria-pressed={n === i}
+                onClick={() => {
+                  setI(n);
+                  setPlaying(false);
+                }}
+                className={`flex min-h-12 min-w-[120px] flex-1 flex-col justify-center gap-2 rounded-[14px] px-3.5 text-left text-[15px] font-semibold ${n === i ? 'bg-[#EFEAFF] text-[#3B23A6]' : 'text-[#4D4766] hover:bg-[#FBF8F3]'}`}
+              >
+                <i aria-hidden className="relative block h-1 overflow-hidden rounded bg-[#EFE9DE]">
+                  {n === i && (
+                    <i className="absolute inset-y-0 left-0 w-[55%] rounded bg-[#6D4AFF]" />
+                  )}
+                </i>
+                {x.tab}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setPlaying((p) => !p)}
+            aria-label={playing ? 'Pause the industries' : 'Play the industries'}
+            className="grid size-11 shrink-0 place-items-center rounded-full text-[#4D4766] hover:bg-[#FBF8F3]"
+          >
+            {playing ? (
+              <Pause aria-hidden className="size-5" />
+            ) : (
+              <Play aria-hidden className="size-5" />
+            )}
+          </button>
+        </div>
       </div>
-      {/* The one moment of motion: the confirmation arriving. */}
-      <div className="absolute -right-2 bottom-0 w-[15.5rem] rounded-2xl rounded-bl-md bg-[#DCF8C6] px-4 py-3 text-[13px] leading-snug text-[#123B12] shadow-[0_12px_28px_-10px_rgba(27,22,64,0.35)] motion-safe:animate-[arrive_600ms_cubic-bezier(.2,.8,.2,1)_900ms_both] sm:-right-14">
-        <p className="font-semibold">Glow Salon</p>
-        <p>You’re booked with Lerato on Saturday at 09:30. Reply 1 to change your time.</p>
-        <p className="mt-1 text-right text-[11px] text-[#123B12]/70">09:31 ✓✓</p>
-      </div>
-    </div>
+    </>
   );
 }
 
-export default function Home(props: SiteProps & { packages: SalePackage[] }) {
+interface HomeProps extends SiteProps {
+  packages: SalePackage[];
+  headline: 'a' | 'b';
+  foundingLeft: number | null;
+  faq: { q: string; a: string }[];
+}
+
+export default function Home(props: HomeProps) {
   return (
     <Site
       {...props}
-      description="Websites, online bookings, a shop and WhatsApp reminders for South African businesses, priced in rand. Start a free trial today."
+      title="Run your business from one app"
+      description="WURK is one app for South African small businesses: a website that takes bookings and orders, an online shop, customers, invoices and WhatsApp reminders. From R299 a month, 14 days free."
     >
-      <style>
-        {
-          '@keyframes arrive { from { opacity: 0; transform: translateY(16px) scale(.96) } to { opacity: 1; transform: none } }'
-        }
-      </style>
-      <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 pt-10 pb-24 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-16">
-        <div>
-          <h1 className="font-display text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.03em] sm:text-6xl">
-            Your business online and taking bookings by tonight.
-          </h1>
-          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[#1B1640]/75">
-            WURK gives salons, practices, gyms and shops a website, bookings, an online shop and
-            WhatsApp reminders in one place. Priced in rand, hosted in South Africa.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <a href={props.signupUrl}>Start your free trial</a>
-            </Button>
-            <Button asChild size="lg" variant="secondary">
-              <a href="/pricing">See prices</a>
-            </Button>
-          </div>
-          <p className="mt-4 text-sm text-[#1B1640]/65">No card needed for the trial.</p>
+      <style>{'@keyframes fade { from { opacity: .3 } to { opacity: 1 } }'}</style>
+      <Hero signupUrl={props.signupUrl} headline={props.headline} />
+
+      <section aria-labelledby="trades" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+        <p className="text-[13px] font-bold tracking-[.1em] text-[#5A39D8] uppercase">
+          Made for your trade
+        </p>
+        <h2
+          id="trades"
+          className="font-display mt-2.5 max-w-3xl text-[32px] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-5xl"
+        >
+          26 industries. Each one set up the way that business really works.
+        </h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {GROUPS.map((g) => (
+            <div
+              key={g.key}
+              className="overflow-hidden rounded-[22px] border border-[#ECE5D8] bg-white"
+            >
+              <img
+                {...img(g.photo)}
+                sizes="(min-width: 1024px) 400px, 100vw"
+                alt=""
+                loading="lazy"
+                className="h-[190px] w-full object-cover"
+              />
+              <div className="grid gap-3 p-5">
+                <h3 className="font-display text-xl font-bold">{g.name}</h3>
+                <ul className="flex flex-wrap gap-1.5">
+                  {g.industries.map((x) => (
+                    <li key={x.key}>
+                      <a
+                        href={industryPage(x.slug)}
+                        onClick={() => rememberIndustry(x.key)}
+                        className="inline-flex min-h-8 items-center rounded-full bg-[#F7F3EC] px-3 text-[13px] text-[#4D4766] hover:bg-[#EFEAFF] hover:text-[#3B23A6]"
+                      >
+                        {x.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
         </div>
-        <PhoneDemo />
       </section>
 
-      <section aria-labelledby="stories" className="bg-white py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <h2
-            id="stories"
-            className="font-display max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl"
-          >
-            What changes when you’re on WURK
-          </h2>
-          <div className="mt-14 grid gap-14">
-            {STORIES.map((s) => (
-              <article
-                key={s.who}
-                className="grid gap-3 border-t border-[#1B1640]/10 pt-8 md:grid-cols-[14rem_1fr] md:gap-12"
+      <section
+        id="features"
+        aria-labelledby="features-title"
+        className="mx-auto max-w-[1240px] scroll-mt-6 px-5 pt-24 sm:px-8"
+      >
+        <p className="text-[13px] font-bold tracking-[.1em] text-[#5A39D8] uppercase">
+          Everything in one app
+        </p>
+        <h2
+          id="features-title"
+          className="font-display mt-2.5 max-w-3xl text-[32px] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-5xl"
+        >
+          Stop juggling WhatsApp groups, notebooks and five different apps.
+        </h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="grid content-center gap-3 rounded-[22px] bg-[#5A39D8] p-7 text-white md:col-span-2">
+            <p className="font-display max-w-xl text-[26px] leading-tight font-extrabold">
+              Your own website that takes bookings, orders and payments, live tonight
+            </p>
+            <p className="max-w-xl text-white">
+              Pick one of 3 designs made for your industry and change anything yourself. Publish on
+              yourname.wurk.co.za or your own domain.
+            </p>
+          </div>
+          {FEATURES.map((f) => (
+            <div
+              key={f.title}
+              className="grid content-start gap-2.5 rounded-[22px] border border-[#ECE5D8] bg-white p-7"
+            >
+              <span
+                aria-hidden
+                className="grid size-11 place-items-center rounded-[14px] bg-[#EFEAFF] font-extrabold text-[#5A39D8]"
               >
-                <p className="text-[15px] text-[#1B1640]/65">
-                  <span className="block font-semibold text-[#1B1640]">{s.who}</span>
-                  for example {s.example}
-                </p>
-                <div>
-                  <h3 className="font-display text-2xl font-bold tracking-tight">{s.title}</h3>
-                  <p className="mt-3 max-w-[38rem] text-[17px] leading-relaxed text-[#1B1640]/75">
-                    {s.body}
-                  </p>
-                </div>
-              </article>
-            ))}
+                {f.mark}
+              </span>
+              <h3 className="font-display text-[21px] font-bold">{f.title}</h3>
+              <p className="text-[#4D4766]">{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="ai" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+        <div className="grid items-center gap-10 rounded-[32px] bg-[#1A1433] p-7 text-white sm:p-14 md:grid-cols-2">
+          <div>
+            <p className="text-[13px] font-bold tracking-[.1em] text-[#C9B8FF] uppercase">
+              Your 24/7 receptionist
+            </p>
+            <h2
+              id="ai"
+              className="font-display mt-3 text-[30px] leading-[1.1] font-extrabold sm:text-[42px]"
+            >
+              Answers your website chat at 2am and books the client for you.
+            </h2>
+            <p className="mt-4 text-lg text-white/80">
+              WURK AI answers questions about prices and times, takes the booking or order, and
+              hands tricky chats to you. Every chat lands in your customer list.
+            </p>
+          </div>
+          <div className="flex flex-col gap-2.5" aria-label="Example chat" role="img">
+            <p className="max-w-[320px] self-end rounded-[18px_18px_6px_18px] bg-white px-4 py-3 text-sm text-[#1A1433]">
+              Hi, how much for knotless braids and are you open Saturday?
+            </p>
+            <p className="max-w-[340px] rounded-[18px_18px_18px_6px] bg-[#DCF8C6] px-4 py-3 text-sm text-[#133B16]">
+              Hi! Knotless braids are R650 (4 hrs). Lerato has 09:30 or 13:00 on Saturday. Shall I
+              book one for you?
+            </p>
+            <p className="self-end rounded-[18px_18px_6px_18px] bg-white px-4 py-3 text-sm text-[#1A1433]">
+              09:30 please, thanks!
+            </p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="prices" className="mx-auto max-w-6xl px-5 pt-24 sm:px-8">
-        <h2 id="prices" className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+      <section aria-labelledby="local" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+        <h2
+          id="local"
+          className="font-display max-w-3xl text-[32px] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-[46px]"
+        >
+          Built for how business works here.
+        </h2>
+        <div className="mt-9 grid gap-7 md:grid-cols-[1.1fr_1fr]">
+          <img
+            {...img('local-market')}
+            sizes="(min-width: 768px) 640px, 100vw"
+            alt="A trader selling fresh vegetables at a market stall"
+            loading="lazy"
+            className="min-h-[300px] w-full rounded-[28px] object-cover md:max-h-[460px]"
+          />
+          <ul className="grid gap-3.5 sm:grid-cols-2">
+            {LOCAL.map(([t, d]) => (
+              <li key={t} className="rounded-[22px] border border-[#ECE5D8] bg-white p-6">
+                <b className="text-[17px]">{t}</b>
+                <p className="mt-1.5 text-[#4D4766]">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="prices" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+        <h2
+          id="prices"
+          className="font-display text-[32px] font-extrabold tracking-[-0.03em] sm:text-[44px]"
+        >
           Simple prices in rand
         </h2>
-        <p className="mt-3 max-w-xl text-[17px] text-[#1B1640]/75">
-          One monthly fee for the package, and WURK Credits for SMS and WhatsApp messages. Pay by
-          card, debit order or cash at our office.
+        <p className="mt-3 max-w-2xl text-[17px] text-[#4D4766]">
+          Every package includes your website, bookings, WURK AI and your whole team. VAT included.
+          Change or cancel any time.
         </p>
-        <div className="mt-10">
+        <div className="mt-9">
           <PriceCards
             packages={props.packages}
             moduleNames={props.moduleNames}
             signupUrl={props.signupUrl}
+            foundingLeft={props.foundingLeft}
           />
+        </div>
+      </section>
+
+      <section aria-labelledby="faq" className="mx-auto max-w-3xl px-5 pt-24 sm:px-8">
+        <h2
+          id="faq"
+          className="font-display text-[32px] font-extrabold tracking-[-0.03em] sm:text-[40px]"
+        >
+          Questions owners ask
+        </h2>
+        <div className="mt-6 grid gap-3">
+          {props.faq.map((f) => (
+            <details
+              key={f.q}
+              className="group rounded-2xl border border-[#ECE5D8] bg-white px-5 py-4 open:pb-5"
+            >
+              <summary className="cursor-pointer list-none text-[17px] font-semibold marker:hidden">
+                {f.q}
+              </summary>
+              <p className="mt-2 text-[16px] leading-relaxed text-[#4D4766]">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="go"
+        className="mx-auto max-w-[1240px] px-5 pt-24 text-center sm:px-8"
+      >
+        <div className="rounded-[32px] bg-[#FFF1D6] px-6 py-16 sm:py-[72px]">
+          <h2
+            id="go"
+            className="font-display mx-auto max-w-[820px] text-[34px] leading-[1.05] font-extrabold tracking-[-0.03em] sm:text-[54px]"
+          >
+            Your customers are on their phones. Be there tonight.
+          </h2>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <a
+              href={props.signupUrl}
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#6D4AFF] px-7 text-[17px] font-semibold text-white hover:bg-[#5A39D8]"
+            >
+              Start free for 14 days
+            </a>
+            {props.whatsapp && (
+              <a
+                href={`https://wa.me/${props.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hi WURK, I’d like to know more.')}`}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#17803F] px-7 text-[17px] font-semibold text-white"
+              >
+                Chat on WhatsApp
+              </a>
+            )}
+          </div>
         </div>
       </section>
     </Site>

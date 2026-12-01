@@ -61,6 +61,25 @@ final readonly class BillingSettings implements WurkRefundWindow
         $this->settings->set('dunning', $dunning, $by);
     }
 
+    /**
+     * Trials (Sprint 30): ask for a card when a trial starts (where card payments are set up), and let a trial use every
+     * feature of the most complete package. The defaults come from config (wurk.trials).
+     *
+     * @return array{card: bool, all_features: bool}
+     */
+    public function trials(): array
+    {
+        $t = (array) $this->settings->get('trials', []);
+
+        return ['card' => (bool) ($t['card'] ?? config('wurk.trials.card', true)), 'all_features' => (bool) ($t['all_features'] ?? config('wurk.trials.all_features', true))];
+    }
+
+    /** @param array{card: bool, all_features: bool} $trials */
+    public function setTrials(array $trials, ?string $by): void
+    {
+        $this->settings->set('trials', ['card' => $trials['card'], 'all_features' => $trials['all_features']], $by);
+    }
+
     public function refundDays(): int
     {
         return (int) $this->settings->get('refund_days', self::DEFAULT_REFUND_DAYS);

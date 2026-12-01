@@ -51,8 +51,42 @@ interface Props {
     period_total_cents: number;
     trial_ends_at: string | null;
     current_period_end: string | null;
+    cancel_at: string | null;
+    /** What the next payment takes: the package with its add-ons, or the pause price (30b). */
+    charge_total_cents: number;
+    paused: boolean;
   } | null;
+  pause: {
+    available: boolean;
+    monthly_total_cents: number;
+    max_months: number;
+    from: string | null;
+    until: string | null;
+    on: boolean;
+    starts: string | null;
+  };
+  addons: {
+    module: string;
+    monthly_total_cents: number;
+    added: boolean;
+    ends_at: string | null;
+    on: boolean;
+  }[];
+  yearlyBonusCredits: number;
+  yearlyBonusSite: boolean;
+  /** The yearly bonus waiting to be claimed or delivered (30b). */
+  bonus: {
+    id: string;
+    status: 'waiting' | 'requested';
+    domain: string | null;
+    wants_build: boolean;
+  } | null;
+  /** A closed business: its data is kept until… (30b). */
+  closed: { keep_until: string; export_url: string | null } | null;
   needsPayment: boolean;
+  /** Why only Billing is open (Sprint 30). */
+  reason: 'card' | 'trial_ended' | 'unpaid' | 'overdue' | 'closed' | null;
+  trial: { ends_at: string | null; first_charge_cents: number; every_feature: boolean } | null;
   vatPercent: number;
   account: {
     billing_email: string;
@@ -126,6 +160,8 @@ const PURPOSE: Record<string, string> = {
   subscription: 'Subscription',
   credits: 'WURK Credits',
   card_check: 'Card check (refunded)',
+  addon: 'Add-on',
+  upgrade: 'Package upgrade',
 };
 const STATUS_TONE: Record<string, 'success' | 'danger' | 'warning' | 'neutral'> = {
   succeeded: 'success',
@@ -589,9 +625,254 @@ function DebitOrder({ debitOrders }: Pick<Props, 'debitOrders'>) {
   );
 }
 
+const ADDON: Record<string, { name: string; what: string }> = {
+  shop: {
+    name: 'Online shop',
+    what: 'Sell products on your website, with delivery or collection.',
+  },
+  loyalty: { name: 'Loyalty cards', what: 'Stamps and rewards that bring customers back.' },
+  marketing: {
+    name: 'Marketing campaigns',
+    what: 'WhatsApp, SMS and email campaigns to your customers.',
+  },
+  referrals: { name: 'Referrals', what: 'Customers earn rewards for bringing friends.' },
+  'multi-branch': { name: 'More branches', what: 'Run more than one branch from one account.' },
+  shifts: { name: 'Staff shifts', what: 'Rosters, clock-in and hours for your team.' },
+};
+
+/** One feature added to the package, instead of upgrading the whole package (Sprint 30b). */
+function AddOns({ addons, period }: { addons: Props['addons']; period: string }) {
+  const [busy, setBusy] = useState<string | null>(null);
+  if (addons.length === 0) return null;
+  const done = { preserveScroll: true, onFinish: () => setBusy(null) };
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{__('Add one feature')}</CardTitle>
+        <CardDescription>
+          {period === 'yearly'
+            ? __(
+                'Need just one more thing? Add it without changing package. Yearly packages pay 10 months of it a year.',
+              )
+            : __('Need just one more thing? Add it without changing package. Remove it any time.')}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ul className="divide-border grid divide-y">
+          {addons.map((a) => (
+            <li
+              key={a.module}
+              className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div>
+                <p className="font-medium">
+                  {__(ADDON[a.module]?.name ?? a.module)}{' '}
+                  <span className="text-fg-muted font-normal">
+                    {rand(a.monthly_total_cents)} {__('a month')}
+                  </span>
+                </p>
+                <p className="text-fg-muted text-sm">
+                  {a.added && a.ends_at
+                    ? `Removed: on until ${date(a.ends_at)}.`
+                    : __(ADDON[a.module]?.what ?? '')}
+                </p>
+              </div>
+              {a.added && !a.ends_at ? (
+                <Button
+                  variant="secondary"
+                  loading={busy === a.module}
+                  onClick={() => {
+                    setBusy(a.module);
+                    router.delete(`billing/addons/${a.module}`, done);
+                  }}
+                >
+                  {__('Remove')}
+                </Button>
+              ) : (
+                <Button
+                  variant="secondary"
+                  loading={busy === a.module}
+                  aria-label={`Add ${ADDON[a.module]?.name ?? a.module}`}
+                  onClick={() => {
+                    setBusy(a.module);
+                    router.post('billing/addons', { module: a.module }, done);
+                  }}
+                >
+                  {a.added ? __('Add it back') : __('Add')}
+                </Button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
+  );
+}
+
+/** The yearly bonus (30b): a free .co.za domain and a website built by WURK. */
+function YearlyBonus({ bonus }: { bonus: NonNullable<Props['bonus']> }) {
+  const form = useForm({ domain: bonus.domain ?? '', wants_build: bonus.wants_build, notes: '' });
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{__('Your yearly bonus')}</CardTitle>
+        <CardDescription>
+          {bonus.status === 'requested'
+            ? `Thanks — WURK is registering ${bonus.domain ?? 'your domain'}${bonus.wants_build ? ' and building your website' : ''}. We’ll be in touch within 2 working days.`
+            : __(
+                'Thank you for paying yearly. Choose a free .co.za web address for this year, and WURK can build your website for you.',
+              )}
+        </CardDescription>
+      </CardHeader>
+      {bonus.status === 'waiting' && (
+        <CardContent>
+          <form
+            className="grid gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              form.post('billing/bonus', { preserveScroll: true });
+            }}
+          >
+            <Field
+              label={__('Web address you’d like')}
+              hint={__('e.g. glowsalon.co.za')}
+              error={form.errors.domain}
+            >
+              <Input
+                value={form.data.domain}
+                onChange={(e) => form.setData('domain', e.target.value.trim().toLowerCase())}
+              />
+            </Field>
+            <label className="flex items-center gap-2 text-sm">
+              <Checkbox
+                checked={form.data.wants_build}
+                onCheckedChange={(v) => form.setData('wants_build', v === true)}
+              />
+              {__('Build my website for me')}
+            </label>
+            <Field label={__('Anything we should know? (optional)')}>
+              <Input
+                value={form.data.notes}
+                maxLength={1000}
+                onChange={(e) => form.setData('notes', e.target.value)}
+              />
+            </Field>
+            <Button type="submit" className="w-fit" loading={form.processing}>
+              {__('Claim my bonus')}
+            </Button>
+          </form>
+        </CardContent>
+      )}
+    </Card>
+  );
+}
+
+/** Pause for a quiet season instead of closing (Sprint 30b). */
+function Pause({ pause }: { pause: Props['pause'] }) {
+  const [months, setMonths] = useState('1');
+  const [error, setError] = useState<string | null>(null);
+  if (!pause.until && !pause.available) return null;
+  return (
+    <Card id="pause">
+      <CardHeader>
+        <CardTitle>{pause.on ? __('Paused') : __('Pause instead of closing')}</CardTitle>
+        <CardDescription>
+          {pause.until
+            ? pause.on
+              ? `Paused until ${date(pause.until)} for ${rand(pause.monthly_total_cents)} a month. Your website and chat are on, and new enquiries reach your customer list; bookings, the shop and the rest are resting.`
+              : `Pausing from ${date(pause.from)} until ${date(pause.until)}, for ${rand(pause.monthly_total_cents)} a month. Until then everything works as usual.`
+            : `Quiet season, renovating or on leave? Pause for up to ${pause.max_months} months for ${rand(pause.monthly_total_cents)} a month. Your website and chat stay on and every customer, booking and photo is kept. The pause starts ${date(pause.starts)}, when your paid month ends.`}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-end gap-3">
+        {pause.until ? (
+          <Button onClick={() => router.post('billing/resume', {}, { preserveScroll: true })}>
+            {pause.on ? __('Resume now') : __('Don’t pause')}
+          </Button>
+        ) : (
+          <>
+            <Field label={__('How long')} error={error ?? undefined}>
+              <Select value={months} onValueChange={setMonths}>
+                <SelectTrigger className="w-40">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: pause.max_months }, (_, i) => String(i + 1)).map((m) => (
+                    <SelectItem key={m} value={m}>
+                      {m === '1' ? __('1 month') : `${m} months`}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                router.post(
+                  'billing/pause',
+                  { months: Number(months) },
+                  { preserveScroll: true, onError: (e) => setError(e.months ?? null) },
+                )
+              }
+            >
+              {__('Pause my business')}
+            </Button>
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+/** Cancel at the end of the trial or the paid period, or change your mind before then (Sprint 30.4). */
+function CancelOrKeep({ cancelAt, trial }: { cancelAt: string | null; trial: boolean }) {
+  const [sure, setSure] = useState(false);
+  const post = (url: string) => router.post(url, {}, { preserveScroll: true });
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          {cancelAt ? __('Closing') : trial ? __('Cancel your trial') : __('Cancel')}
+        </CardTitle>
+        <CardDescription>
+          {cancelAt
+            ? `Your business closes on ${date(cancelAt)}. Changed your mind? Keep it and nothing changes.`
+            : trial
+              ? __(
+                  'Cancel before your trial ends and you pay nothing. Your business closes when the trial ends.',
+                )
+              : __(
+                  'Your business keeps working until the end of the period you’ve paid for; you won’t be charged again.',
+                )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap gap-3">
+        {cancelAt ? (
+          <Button onClick={() => post('billing/keep')}>{__('Keep my business')}</Button>
+        ) : sure ? (
+          <>
+            <Button variant="danger" onClick={() => post('billing/cancel')}>
+              {__('Yes, cancel')}
+            </Button>
+            <Button variant="secondary" onClick={() => setSure(false)}>
+              {__('No, keep it')}
+            </Button>
+          </>
+        ) : (
+          <Button variant="secondary" onClick={() => setSure(true)}>
+            {trial ? __('Cancel my trial') : __('Cancel my subscription')}
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function Billing({
   subscription,
   needsPayment,
+  reason,
+  trial,
   vatPercent,
   account,
   card,
@@ -610,6 +891,12 @@ export default function Billing({
   packagesOnSale,
   invoices,
   creditNotes,
+  pause,
+  addons,
+  yearlyBonusCredits,
+  yearlyBonusSite,
+  bonus,
+  closed,
 }: Props) {
   const [payWith, setPayWith] = useState<string>(
     gatewayReady ? '' : (payMethods[0]?.provider ?? ''),
@@ -628,22 +915,43 @@ export default function Billing({
           description={`Your package, payments and WURK Credits. Prices include ${vatPercent}% VAT.`}
         />
 
-        {needsPayment && (
+        {reason === 'card' && subscription && trial && (
+          <div role="alert" className="border-brand-6 bg-brand-3 rounded-2xl border p-5">
+            <p className="font-semibold">{__('Add a card to start your free trial.')}</p>
+            <p className="mt-1 text-sm">
+              {`Free until ${date(trial.ends_at)}. Then ${rand(trial.first_charge_cents)} ${subscription.period === 'yearly' ? 'a year' : 'a month'} for ${subscription.package}, VAT included. We’ll remind you 3 days before. Cancel any time before then and you pay nothing.`}
+            </p>
+            <Button className="mt-3" disabled={!canPay} onClick={() => post('billing/card')}>
+              {__('Add a card')}
+            </Button>
+            <p className="text-fg-muted mt-2 text-xs">
+              {__('A R1 check is refunded straight away. Prefer a debit order? Set one up below.')}
+            </p>
+          </div>
+        )}
+        {needsPayment && reason !== 'card' && (
           <div role="alert" className="border-warning-6 bg-warning-3 rounded-2xl border p-5">
             <p className="font-semibold">
               {stage === 'suspended'
                 ? 'Your business is suspended because the subscription hasn’t been paid. Pay now and everything comes back at once — nothing has been deleted.'
                 : stage === 'restricted'
                   ? 'Your last payment didn’t go through, so only Billing is open. Pay now to restore everything.'
-                  : subscription?.status === 'trial'
-                    ? 'Your free trial has ended.'
-                    : 'Your business is ready — pay for your first period to start using it.'}
+                  : reason === 'closed'
+                    ? `Your business is closed. Everything is kept until ${date(closed?.keep_until ?? null)}: pay for a period to open it again as you left it.`
+                    : subscription?.status === 'trial'
+                      ? 'Your free trial has ended.'
+                      : 'Your business is ready — pay for your first period to start using it.'}
             </p>
             <p className="text-fg-muted mt-1 text-sm">
               {account.saved
                 ? 'Pay by card below. Your website and back office open as soon as the payment is confirmed.'
                 : 'Add your billing details below, then pay by card.'}
             </p>
+            {closed?.export_url && (
+              <a className="text-link mt-2 inline-block text-sm underline" href={closed.export_url}>
+                {__('Download all your data')}
+              </a>
+            )}
           </div>
         )}
         {!gatewayReady && payMethods.length === 0 && (
@@ -722,10 +1030,22 @@ export default function Billing({
             </CardHeader>
             <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-fg-muted text-sm">
+                {subscription.cancel_at &&
+                  `Cancelled: everything keeps working until ${date(subscription.cancel_at)}, and nothing more is charged. `}
                 {subscription.status === 'trial' &&
-                  `Trial ends ${date(subscription.trial_ends_at)}.`}
+                  !subscription.cancel_at &&
+                  (trial?.every_feature
+                    ? `Trial with every feature until ${date(subscription.trial_ends_at)}, then ${subscription.package}. `
+                    : `Trial ends ${date(subscription.trial_ends_at)}. `)}
+                {subscription.status === 'trial' &&
+                  !subscription.cancel_at &&
+                  trial &&
+                  (card
+                    ? `First payment: ${rand(trial.first_charge_cents)} on ${date(subscription.trial_ends_at)} to your ${card.brand ?? 'card'} ending ${card.last4}.`
+                    : `First payment: ${rand(trial.first_charge_cents)} on ${date(subscription.trial_ends_at)} — add a card or a debit order so it happens by itself.`)}
                 {subscription.status === 'active' &&
-                  `Renews ${date(subscription.current_period_end)}${card ? ` on your ${card.brand ?? 'card'} ending ${card.last4}` : ''}.`}
+                  !subscription.cancel_at &&
+                  `Renews ${date(subscription.current_period_end)}: ${rand(subscription.charge_total_cents)}${card ? ` on your ${card.brand ?? 'card'} ending ${card.last4}` : ''}.`}
                 {(subscription.status === 'pending_payment' ||
                   subscription.status === 'past_due') &&
                   'Not paid yet.'}
@@ -736,15 +1056,42 @@ export default function Billing({
                 <Button disabled={!canPay} onClick={() => post('billing/pay')}>
                   {subscription.status === 'trial' && !needsPayment
                     ? 'Pay now to continue after the trial'
-                    : `Pay ${rand(subscription.period_total_cents)}`}
+                    : `Pay ${rand(subscription.charge_total_cents)}`}
                 </Button>
               )}
             </CardContent>
           </Card>
         )}
 
-        {subscription && packagesOnSale.length > 0 && (
+        {subscription && packagesOnSale.length > 0 && !subscription.cancel_at && (
           <ChangePackage subscription={subscription} packagesOnSale={packagesOnSale} />
+        )}
+
+        {subscription && <AddOns addons={addons} period={subscription.period} />}
+
+        {subscription &&
+          subscription.period === 'monthly' &&
+          subscription.status === 'active' &&
+          (yearlyBonusSite || yearlyBonusCredits > 0) &&
+          !subscription.cancel_at && (
+            <p className="text-fg-muted text-sm">
+              {[
+                'Pay yearly and get 2 months free',
+                yearlyBonusSite && ', a free .co.za domain and a website built by WURK',
+                yearlyBonusCredits > 0 && `, plus ${yearlyBonusCredits} bonus AI credits`,
+                '. Switch under Change package.',
+              ]
+                .filter(Boolean)
+                .join('')}
+            </p>
+          )}
+
+        {bonus && <YearlyBonus bonus={bonus} />}
+
+        {subscription && <Pause pause={pause} />}
+
+        {subscription && ['trial', 'active', 'past_due'].includes(subscription.status) && (
+          <CancelOrKeep cancelAt={subscription.cancel_at} trial={subscription.status === 'trial'} />
         )}
 
         <Details account={account} />
