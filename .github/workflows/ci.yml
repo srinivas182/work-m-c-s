@@ -95,6 +95,7 @@ jobs:
             docker:
               - *shared
               - 'docker/**'
+              - 'scripts/vps'
               - 'compose.yaml'
               - '.dockerignore'
               - 'composer.lock'
@@ -494,7 +495,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.docker == 'true' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - name: Lint Dockerfile
@@ -552,11 +553,39 @@ jobs:
           done
           echo "$out" | grep -q 'Questions · WURK'
           docker image ls wurk:ci --format 'Image size: {{.Size}}'
+      # The temporary VPS test server (docs/deployment/vps-testing.md): the whole stack from docker/vps, with this
+      # image — MySQL with two shards, Redis, Meilisearch, ClamAV, Mailpit — set up, migrated and health-checked by
+      # scripts/vps exactly as on the server, then an admin is made and a backup taken.
+      - name: VPS test server (scripts/vps)
+        run: |
+          set -e
+          shellcheck scripts/vps
+          docker rm -f wurk wurk-ssr
+          docker tag wurk:ci wurk:test
+          scripts/vps init vps.test
+          WURK_SKIP_BUILD=1 scripts/vps up
+          check() { code=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" "http://127.0.0.1:8100$2"); echo "$1$2 -> $code"; [ "$code" = "$3" ]; }
+          check vps.test / 200
+          check app.vps.test /health/ready 200
+          check vps.test /sign-in 200
+          sql() { docker exec wurk-test-mysql-1 sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -Nse "$1" 2>/dev/null' -- "$1"; }
+          [ "$(sql "select count(*) from wurk.shards where name in ('shard-1','shard-2')")" = "2" ]
+          for db in wurk_shard_1 wurk_shard_2; do
+            n=$(sql "select count(*) from information_schema.tables where table_schema='$db'"); echo "$db: $n tables"; [ "$n" -gt 10 ]
+          done
+          scripts/vps admin ci-admin@vps.test CI Admin
+          scripts/vps backup
+          backup=$(find docker/vps/backups -mindepth 1 -maxdepth 1 -type d | head -n1); ls -l "$backup"
+          for f in wurk.sql.gz wurk_shard_1.sql.gz wurk_shard_2.sql.gz files.tar.gz; do [ -s "$backup/$f" ]; done
+          gunzip -c "$backup/wurk_shard_1.sql.gz" | grep -q 'CREATE TABLE'
+          [ -z "$(git status --porcelain --untracked-files=no)" ]   # nothing it writes is tracked
+          git check-ignore -q docker/vps/.env && git check-ignore -q docker/vps/backups/
       - name: Container logs
         if: failure()
         run: |
           docker logs wurk || true
           docker logs wurk-ssr || true
+          docker compose --project-directory docker/vps -f docker/vps/compose.yaml logs --tail=150 || true
 
   # Sprint 17.1: the cloud is code. Formatting, validation of every environment, TFLint (with AWS's rules) and Checkov
   # on each change to infra/. Nothing is planned or applied here: that needs WURK's AWS accounts (17.2).

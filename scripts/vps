@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+# WURK test server on a single VPS (until the AWS accounts are open) — docs/deployment/vps-testing.md.
+#
+#   scripts/vps init <domain>      once: write docker/vps/.env with the test domain and fresh random secrets
+#   scripts/vps up                 build the image, start everything, migrate, register the shards, check health
+#   scripts/vps update             pull the latest code (branch in WURK_BRANCH, default main), back up, then `up`
+#   scripts/vps admin <email> [first] [last]   make a WURK staff member (super admin) who signs in with a code
+#   scripts/vps backup             dump the databases and files to docker/vps/backups (keeps the last 7 days)
+#   scripts/vps status | logs [service] | artisan <command…> | restart | down
+#   scripts/vps destroy            stop and DELETE every database, file and backup of the test server (asks first)
+#
+# Runs from anywhere inside the repository. Needs Docker with Compose v2, and about 6 GB of free memory.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DIR="${ROOT}/docker/vps"
+ENV_FILE="${DIR}/.env"
+BACKUPS="${DIR}/backups"
+compose() { docker compose --project-directory "${DIR}" -f "${DIR}/compose.yaml" "$@"; }
+
+die() { echo "error: $*" >&2; exit 1; }
+need_env() { [ -f "${ENV_FILE}" ] || die "no docker/vps/.env yet — run: scripts/vps init <domain>"; }
+setting() { grep -E "^$1=" "${ENV_FILE}" | tail -n1 | cut -d= -f2-; }
+secret() { openssl rand -hex "${1:-24}"; }
+
+# Start the tunnel too when a token is set.
+profiles() { [ -n "$(setting CLOUDFLARE_TUNNEL_TOKEN)" ] && echo "--profile tunnel" || true; }
+
+artisan() { # run an artisan command in a one-off container (works before the web container is up)
+  compose run --rm --no-deps -T web php artisan "$@"
+}
+
+wait_healthy() {
+  local port domain code=""
+  port="$(setting WURK_HTTP_PORT)"; port="${port:-8100}"
+  domain="$(setting WURK_ROOT_DOMAIN)"
+  for i in $(seq 1 40); do
+    code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 -H "Host: app.${domain}" "http://127.0.0.1:${port}/health/ready" || true)"
+    [ "${code}" = "200" ] && { echo "WURK is up: https://${domain} (app: https://app.${domain}, admin: https://admin.${domain})"; return 0; }
+    echo "waiting for WURK to be ready (${i}/40, last answer ${code:-none})"; sleep 5
+  done
+  compose logs --tail=80 web >&2 || true
+  die "WURK did not become ready — see the log above"
+}
+
+cmd_init() {
+  local domain="${1:-}"
+  [ -n "${domain}" ] || die "usage: scripts/vps init <domain>   e.g. scripts/vps init wurktest.co.za"
+  [[ "${domain}" =~ ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$ ]] || die "'${domain}' doesn't look like a domain"
+  [ -f "${ENV_FILE}" ] && die "docker/vps/.env already exists — it holds APP_KEY, which must never change. Edit it instead."
+  command -v openssl >/dev/null || die "openssl is needed"
+  sed -e "s#__DOMAIN__#${domain}#g" \
+      -e "s#__APP_KEY__#base64:$(openssl rand -base64 32)#" \
+      -e "s#__DB_PASSWORD__#$(secret)#" \
+      -e "s#__MYSQL_ROOT_PASSWORD__#$(secret)#" \
+      -e "s#__REDIS_PASSWORD__#$(secret)#" \
+      -e "s#__MEILISEARCH_KEY__#$(secret)#" \
+      -e "s#__MAILPIT_PASSWORD__#$(secret 8)#" \
+      "${DIR}/env.example" > "${ENV_FILE}"
+  chmod 600 "${ENV_FILE}"
+  echo "Wrote docker/vps/.env for ${domain} (readable only by you). Keep a copy somewhere safe: APP_KEY must never change."
+  echo "Next: set CLOUDFLARE_TUNNEL_TOKEN in it (docs/deployment/vps-testing.md, step 3), then run: scripts/vps up"
+}
+
+cmd_up() {
+  need_env
+  local commit
+  commit="$(git -C "${ROOT}" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+  if [ "${WURK_SKIP_BUILD:-}" = "1" ]; then # CI: the image was just built and tagged wurk:test
+    docker image inspect wurk:test >/dev/null || die "WURK_SKIP_BUILD=1 but there is no wurk:test image"
+  else
+    echo "Building the WURK image at ${commit} (first build takes 5–10 minutes)…"
+    docker build -f "${ROOT}/docker/production/Dockerfile" --build-arg "WURK_COMMIT=${commit}" -t wurk:test "${ROOT}"
+  fi
+
+  compose up -d --wait mysql redis
+  compose up -d meilisearch clamav mailpit ssr
+  echo "Migrating the central database…"
+  artisan migrate --force --no-interaction
+  local db_password
+  db_password="$(setting DB_PASSWORD)"
+  for n in 1 2; do
+    artisan shards:register "shard-${n}" --host=mysql --database="wurk_shard_${n}" --username=wurk --password="${db_password}" --if-missing --no-interaction
+  done
+  echo "Migrating the shards, then this version's release steps…"
+  artisan shards:migrate --no-interaction
+  artisan release:tasks --no-interaction
+
+  # shellcheck disable=SC2046 # profiles() is empty or two words, on purpose
+  compose $(profiles) up -d --remove-orphans
+  wait_healthy
+}
+
+cmd_update() {
+  need_env
+  local branch="${WURK_BRANCH:-main}"
+  [ -z "$(git -C "${ROOT}" status --porcelain --untracked-files=no)" ] || die "the code on this server has local changes — commit or discard them first"
+  git -C "${ROOT}" fetch --quiet origin "${branch}"
+  git -C "${ROOT}" checkout --quiet "${branch}"
+  git -C "${ROOT}" merge --ff-only --quiet "origin/${branch}"
+  echo "Now at $(git -C "${ROOT}" log --oneline -1)"
+  if compose ps --status running --services 2>/dev/null | grep -qx mysql; then cmd_backup; fi
+  cmd_up
+}
+
+cmd_admin() {
+  need_env
+  local email="${1:-}"
+  [ -n "${email}" ] || die "usage: scripts/vps admin <email> [first name] [last name]"
+  local args=("${email}" --staff --no-interaction)
+  [ -n "${2:-}" ] && args+=("--first=$2")
+  [ -n "${3:-}" ] && args+=("--last=$3")
+  compose exec -T web php artisan identities:create "${args[@]}"
+  echo "Done. ${email} signs in at https://admin.$(setting WURK_ROOT_DOMAIN) with a code sent by email (see Mailpit), then sets up MFA."
+}
+
+cmd_backup() {
+  need_env
+  local stamp target size
+  stamp="$(date +%Y%m%d-%H%M%S)"
+  target="${BACKUPS}/${stamp}"
+  mkdir -p "${target}"; chmod 700 "${BACKUPS}"
+  for db in wurk wurk_shard_1 wurk_shard_2; do
+    # shellcheck disable=SC2016 # expanded inside the MySQL container, on purpose
+    compose exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --routines --triggers --no-tablespaces "$1"' -- "${db}" \
+      | gzip > "${target}/${db}.sql.gz"
+  done
+  compose exec -T web tar -C /app/storage -czf - app > "${target}/files.tar.gz"
+  size="$(du -sb "${target}" | cut -f1)"
+  echo "Backed up to docker/vps/backups/${stamp} ($(du -sh "${target}" | cut -f1))"
+  # Tell Watchtower (Admin → System), so a missed backup is flagged.
+  for t in central shard-1 shard-2 files; do
+    compose exec -T web php artisan system:backup-taken "${t}" --kind=full --size="${size}" --location="vps:backups/${stamp}" --by="scripts/vps backup" --no-interaction >/dev/null || true
+  done
+  find "${BACKUPS}" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rm -rf {} +
+}
+
+cmd_destroy() {
+  need_env
+  echo "This deletes the test server's databases, uploaded files and backups for $(setting WURK_ROOT_DOMAIN)."
+  read -r -p "Type the domain to confirm: " answer
+  [ "${answer}" = "$(setting WURK_ROOT_DOMAIN)" ] || die "not confirmed — nothing deleted"
+  compose --profile tunnel down --volumes --remove-orphans
+  rm -rf "${BACKUPS}"
+  docker image rm wurk:test 2>/dev/null || true
+  echo "Removed. docker/vps/.env is kept (delete it yourself if you won't use this server again)."
+}
+
+case "${1:-}" in
+  init) shift; cmd_init "$@" ;;
+  up) cmd_up ;;
+  update) cmd_update ;;
+  admin) shift; cmd_admin "$@" ;;
+  backup) cmd_backup ;;
+  status) need_env; compose --profile tunnel ps ;;
+  logs) need_env; shift; compose --profile tunnel logs --tail=200 -f "$@" ;;
+  artisan) need_env; shift; if [ -t 0 ]; then compose exec web php artisan "$@"; else compose exec -T web php artisan "$@"; fi ;;
+  restart) need_env; # shellcheck disable=SC2046
+    compose $(profiles) up -d --force-recreate; wait_healthy ;;
+  down) need_env; compose --profile tunnel stop ;;
+  destroy) cmd_destroy ;;
+  *) sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

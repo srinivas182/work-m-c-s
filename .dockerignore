@@ -25,3 +25,4 @@ scripts
 !scripts/bundle-budget.mjs
 compose.yaml
 docker/dev
+docker/vps
