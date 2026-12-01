@@ -6,6 +6,7 @@ namespace Wurk\Website\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Wurk\Platform\Contracts\SearchPings;
 use Wurk\Tenancy\Contracts\CustomDomains;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
@@ -36,6 +37,14 @@ final class PublicSeoController
         $facts = $context->run($tenant, fn () => app(SiteFacts::class)->collect());
 
         return $type === 'sitemap' ? $this->text($seo->sitemap($facts, $base), 'sitemap') : $this->text($seo->llms($facts, $base), 'llms');
+    }
+
+    public function indexNowKey(string $handle, string $key, SearchPings $pings): Response
+    {
+        $ours = $pings->key();
+        abort_unless($ours !== null && hash_equals($ours, $key), 404);
+
+        return new Response($key, 200, ['Content-Type' => 'text/plain; charset=UTF-8', 'X-Content-Type-Options' => 'nosniff']);
     }
 
     private function text(string $body, string $type): Response

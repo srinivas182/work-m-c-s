@@ -5,7 +5,7 @@ test('an owner sets parcel boxes and gives a product its weight and size', async
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
-  const handle = await signUpBusiness(page, testInfo, 'parcels', undefined, 'growth');
+  const handle = await signUpBusiness(page, testInfo, 'parcels', undefined, 'grow');
 
   // Settings → Shipping: the default weight and a box.
   await page.goto(`/${handle}/settings/shipping`);

@@ -34,7 +34,7 @@
 	# Compressing the Mercure stream costs memory per subscriber and enables BREACH-style attacks...
 	@compressible not path /.well-known/mercure
 
-	# Sprint 18.1b: files Caddy serves itself (built assets, robots.txt) get the same basic security headers
+	# Sprint 18.1b: files Caddy serves itself (built assets) get the same basic security headers
 	# as WURK's responses; "?" only fills in what WURK hasn't set. No Server header.
 	header {
 		?X-Content-Type-Options nosniff

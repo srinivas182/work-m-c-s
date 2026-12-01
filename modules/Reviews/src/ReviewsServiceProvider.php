@@ -43,10 +43,10 @@ final class ReviewsServiceProvider extends ModuleServiceProvider
     }
 
     /**
-     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, order?: int}>
+     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, entitlement?: string, order?: int}>
      */
     public function menu(): array
     {
-        return [['label' => 'Reviews', 'route' => 'tenant.reviews', 'icon' => 'star', 'section' => 'Customers', 'permission' => 'reviews.manage', 'order' => 430]];
+        return [['label' => 'Reviews', 'route' => 'tenant.reviews', 'icon' => 'star', 'section' => 'Customers', 'permission' => 'reviews.manage', 'entitlement' => 'reviews', 'order' => 430]];
     }
 }

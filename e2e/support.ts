@@ -50,7 +50,7 @@ export function latestCode(e164: string): string {
   return code;
 }
 
-/** Signs up a new business on the Starter trial and returns its handle, signed in as its owner. */
+/** Signs up a new business on the Start trial and returns its handle, signed in as its owner. */
 export async function signUpBusiness(
   page: Page,
   testInfo: TestInfo,
@@ -59,7 +59,7 @@ export async function signUpBusiness(
     category: 'Salon & beauty',
     design: 'Warm salon (sample)',
   },
-  pkg = 'starter', // the package to sign up on (Growth and Pro include the shop)
+  pkg = 'start', // the package to sign up on (Grow and Pro include the shop)
 ): Promise<string> {
   const digits = String(Date.now()).slice(-7);
   const e164 = `+2782${digits}`;

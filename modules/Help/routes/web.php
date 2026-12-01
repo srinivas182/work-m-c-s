@@ -5,11 +5,14 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Wurk\Help\Http\Controllers\Admin\HelpAdminController;
 use Wurk\Help\Http\Controllers\HelpPanelController;
+use Wurk\Help\Http\Controllers\HelpSeoController;
 use Wurk\Help\Http\Controllers\PublicHelpController;
 
 // help.wurk.co.za — public.
 Route::domain((string) config('wurk.domains.help'))->group(function (): void {
     Route::get('/', [PublicHelpController::class, 'home'])->name('help.home');
+    Route::get('/robots.txt', [HelpSeoController::class, 'robots'])->name('help.robots'); // 28.4
+    Route::get('/sitemap.xml', [HelpSeoController::class, 'sitemap'])->name('help.sitemap');
     Route::get('/search', [PublicHelpController::class, 'search'])->middleware('throttle:60,1,help-search')->name('help.search');
     Route::get('/c/{slug}', [PublicHelpController::class, 'category'])->where('slug', '[a-z0-9-]+')->name('help.category');
     Route::get('/a/{slug}', [PublicHelpController::class, 'article'])->where('slug', '[a-z0-9-]+')->name('help.article');

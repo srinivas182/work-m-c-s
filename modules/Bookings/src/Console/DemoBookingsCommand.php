@@ -39,9 +39,9 @@ final class DemoBookingsCommand extends Command
 
             return self::FAILURE;
         }
-        $starter = collect($catalog->onSale())->firstWhere('key', 'starter');
-        if ($starter === null) {
-            $this->error('No Starter package: run packages:seed-placeholders first.');
+        $start = collect($catalog->onSale())->firstWhere('key', 'start');
+        if ($start === null) {
+            $this->error('No Start package: run packages:seed-placeholders first.');
 
             return self::FAILURE;
         }
@@ -50,7 +50,7 @@ final class DemoBookingsCommand extends Command
             if ($tenant === null || $catalog->subscriptionOf($tenant->tenantId()) !== null) {
                 continue;
             }
-            $catalog->subscribe($tenant->tenantId(), (string) $starter['id'], 'monthly', allowTrial: true);
+            $catalog->subscribe($tenant->tenantId(), (string) $start['id'], 'monthly', allowTrial: true);
             $context->run($tenant, function () use ($context): void {
                 $memberId = app(TeamDirectory::class)->add((string) Str::ulid(), 'Demo stylist', 'staff');
                 $service = BookingService::query()->create(['name' => 'Consultation', 'duration_minutes' => 30, 'price_cents' => 25000, 'location_type' => 'either']);

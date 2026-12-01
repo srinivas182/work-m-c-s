@@ -15,7 +15,7 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'
 
 // Customers → Reviews (25.3).
 Route::tenant(function (): void {
-    Route::middleware(['permission:reviews.manage'])->prefix('reviews')->name('tenant.reviews')->group(function (): void {
+    Route::middleware(['entitled:reviews', 'permission:reviews.manage'])->prefix('reviews')->name('tenant.reviews')->group(function (): void {
         Route::get('/', [ReviewsController::class, 'index']);
         Route::put('/settings', [ReviewsController::class, 'settings'])->name('.settings');
         Route::put('/{review}/reply', [ReviewsController::class, 'reply'])->whereUlid('review')->name('.reply');

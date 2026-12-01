@@ -25,6 +25,7 @@ use Wurk\Crm\Contracts\CustomerIdentity;
 use Wurk\Identity\Contracts\Accounts;
 use Wurk\Identity\Contracts\Verification;
 use Wurk\Payments\Contracts\StoreCredit;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\LoyaltyCards;
 use Wurk\Portal\Support\CustomerSession;
 use Wurk\Portal\Support\DefaultPasswords;
@@ -344,6 +345,8 @@ final class PortalController
     {
         $tenant = $this->tenants->findByHandle($handle);
         abort_if($tenant === null || ! $tenant->isActive(), 404);
+        // Customer accounts can be switched off per package or per business (Sprint 28.2).
+        abort_unless(app(Entitlements::class)->entitled($tenant->tenantId(), 'customer-portal'), 404);
 
         return $this->context->run($tenant, fn () => $fn());
     }

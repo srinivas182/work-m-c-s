@@ -5,7 +5,7 @@ test('an owner sets up the referral programme within the package’s limits', as
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
-  const handle = await signUpBusiness(page, testInfo, 'referrals', undefined, 'growth');
+  const handle = await signUpBusiness(page, testInfo, 'referrals', undefined, 'grow');
   await page.goto(`/${handle}/settings/referrals`);
   await expect(page.getByRole('heading', { level: 1, name: 'Referrals' })).toBeVisible();
   await expectAccessible(page);

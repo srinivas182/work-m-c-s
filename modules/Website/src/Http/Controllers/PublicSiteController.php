@@ -11,6 +11,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
+use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\CustomDomains;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -109,9 +110,11 @@ final class PublicSiteController
         // deploy is never hidden behind a cached copy. Cache-Tag lets the CDN purge a whole site (Sprint 17).
         $assets = app(PublicAssets::class);
         // The chat: on, and not hidden on this page (decision B). Part of the ETag, so switching it reaches visitors at once.
-        $chat = app(ChatBot::class)->settings();
-        $chatHere = $chat['enabled'] && ! in_array($canonical, $chat['hidden'], true);
-        $etag = '"'.sha1($path.'|'.$renderedAt.'|'.$assets->stylesheet().'|'.($chatHere ? 'chat' : '')).'"';
+        $bot = app(ChatBot::class);
+        $chatHere = $bot->live() && ! in_array($canonical, $bot->settings()['hidden'], true);
+        // The developer credit (28.3) is drawn here, outside the owner's content, so it can't be edited away.
+        $credit = app(PlatformCredit::class)->get();
+        $etag = '"'.sha1($path.'|'.$renderedAt.'|'.$assets->stylesheet().'|'.($chatHere ? 'chat' : '').'|'.json_encode($credit)).'"';
         $caching = ['ETag' => $etag, 'Cache-Control' => 'public, max-age=0, must-revalidate', 'Cache-Tag' => 'site-'.$tenant->tenantId()];
         if (request()->header('If-None-Match') === $etag) {
             return new Response('', 304, [...$caching, ...$this->securityHeaders()]);
@@ -132,6 +135,7 @@ final class PublicSiteController
             'chat' => $chatHere, // decided here — never by whether an asset address exists
             'chatScript' => $chatHere ? $assets->chat() : null,
             'body' => $body,
+            'credit' => $credit,
             'canonical' => self::origin().$canonical,
             'image' => ($img = $stored['image'] ?? null) ? self::origin().$img : null,
             'siteName' => $tenant->displayName(),

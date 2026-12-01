@@ -31,7 +31,7 @@ beforeEach(function () {
             'key' => 'p'.Str::lower((string) Str::ulid()), 'name' => 'Package', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
             'monthly_price_cents' => 29900, 'yearly_price_cents' => 299000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
             'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => $levels,
-            'referral_max_commission_bp' => $cap, 'managed_fee_cents' => null, 'modules' => ['website', 'shop', 'referrals'],
+            'referral_max_commission_bp' => $cap, 'managed_fee_cents' => null, 'modules' => ['website', 'shop', 'referrals', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
         ], null);
         $change ? app(Catalog::class)->changePackage($t->id, $p->id, 'monthly') : app(Catalog::class)->subscribe($t->id, $p->id, 'monthly', allowTrial: true);
         app(Entitlements::class)->flush();

@@ -21,11 +21,13 @@ use Wurk\Platform\Contracts\LoyaltyCards;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
+use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\PlatformMetrics;
 use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Contracts\SalesTools;
+use Wurk\Platform\Contracts\SearchPings;
 use Wurk\Platform\Contracts\SupportSessions;
 use Wurk\Platform\Contracts\TeamHours;
 use Wurk\Platform\Contracts\TeamTakings;
@@ -38,6 +40,7 @@ use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Support\AssistantRegistry;
 use Wurk\Platform\Support\AudienceRegistry;
 use Wurk\Platform\Support\BusinessSetupRegistry;
+use Wurk\Platform\Support\ConfiguredPlatformCredit;
 use Wurk\Platform\Support\DeletedRegistry;
 use Wurk\Platform\Support\ExportRegistry;
 use Wurk\Platform\Support\FinishedVisitsRegistry;
@@ -47,6 +50,7 @@ use Wurk\Platform\Support\MoneyOwedRegistry;
 use Wurk\Platform\Support\NeedsYouRegistry;
 use Wurk\Platform\Support\NoLoyaltyCards;
 use Wurk\Platform\Support\NoPushNotifications;
+use Wurk\Platform\Support\NoSearchPings;
 use Wurk\Platform\Support\NoSupportSessions;
 use Wurk\Platform\Support\OwnerDigestRegistry;
 use Wurk\Platform\Support\ReceptionistRegistry;
@@ -89,6 +93,8 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(DataExports::class, ExportRegistry::class);
         $this->app->singleton(RecentlyDeleted::class, DeletedRegistry::class);
         $this->app->bind(SupportSessions::class, NoSupportSessions::class); // the Support module answers for real
+        $this->app->bind(PlatformCredit::class, ConfiguredPlatformCredit::class); // 28.3: the Marketing module's admin setting takes over
+        $this->app->bind(SearchPings::class, NoSearchPings::class); // 28.4: the Marketing module sends IndexNow pings
         $this->app->bind(PushNotifications::class, NoPushNotifications::class); // the Push module sends for real (26.2)
         $this->app->bind(LoyaltyCards::class, NoLoyaltyCards::class); // the Loyalty module for real (26.5)
 

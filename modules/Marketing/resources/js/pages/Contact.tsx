@@ -21,14 +21,14 @@ export default function Contact(props: SiteProps) {
           <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
             Talk to us
           </h1>
-          <p className="mt-4 max-w-md text-lg text-[#1B1640]/75">
+          <p className="mt-4 max-w-md text-lg text-[#1A1433]/75">
             Questions about packages, moving from another system, or setting up several branches? We
             reply within one working day.
           </p>
         </div>
         <form
           onSubmit={submit}
-          className="grid gap-5 rounded-[22px] bg-white p-7 ring-1 ring-[#1B1640]/10"
+          className="grid gap-5 rounded-[22px] bg-white p-7 ring-1 ring-[#1A1433]/10"
           noValidate
         >
           {flash.status && (

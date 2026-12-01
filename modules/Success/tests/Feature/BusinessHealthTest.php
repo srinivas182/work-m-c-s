@@ -27,7 +27,7 @@ function healthPackage(string $key, int $monthlyCents): string
         'key' => $key, 'name' => ucfirst($key), 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => $monthlyCents, 'yearly_price_cents' => $monthlyCents * 10, 'trial_days' => 0, 'storage_mb' => 1024, 'staff_limit' => 5,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null)->id;
 }
 

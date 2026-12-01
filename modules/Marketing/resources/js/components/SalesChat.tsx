@@ -24,7 +24,7 @@ export function SalesChat() {
       aria-haspopup="dialog"
       aria-label="Chat with us"
       title="Chat with us"
-      className="fixed right-4 bottom-4 z-50 grid size-14 cursor-pointer place-items-center rounded-full bg-[#1B1640] text-white shadow-lg"
+      className="fixed right-4 bottom-4 z-50 grid size-14 cursor-pointer place-items-center rounded-full bg-[#1A1433] text-white shadow-lg"
       onClick={() => {
         const opener = button.current;
         if (!opener) return;

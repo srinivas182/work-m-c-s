@@ -73,7 +73,7 @@ return [
         // Business handles that can never be claimed (they collide with platform hosts or routes).
         'reserved_handles' => [
             'admin', 'api', 'app', 'assets', 'auth', 'billing', 'blog', 'cdn', 'dashboard', 'docs',
-            '.well-known', 'help', 'login', 'logout', 'mail', 'my', 'agent', 'partners', 'register', 'signup', 'static',
+            '.well-known', 'robots.txt', 'help', 'login', 'logout', 'mail', 'my', 'agent', 'partners', 'register', 'signup', 'static',
             'status', 'support', 'i18n', 'www', 'wurk', 'sign-in', 'sign-out', 'account', 'businesses',
             'forgot-password', 'mfa', 'health', 'build', 'storage', 'invitations', '_blocks', 'templates', 'forms', 'settings', 'webhooks', 'whatsapp', 'signup', 'oauth',
             'pay',
@@ -145,6 +145,32 @@ return [
         'marketing' => ['name' => 'Campaigns & offers', 'sprint' => 13],
         'reports' => ['name' => 'Reports', 'sprint' => 13],
         'ai-assistant' => ['name' => 'WURK AI', 'sprint' => 6],
+        // Sprint 28.2: built modules that were on for everyone can now be switched per package and per business.
+        'loyalty' => ['name' => 'Loyalty cards', 'sprint' => 26],
+        'reviews' => ['name' => 'Reviews', 'sprint' => 25],
+        'money' => ['name' => 'Invoices, expenses & cash-up', 'sprint' => 23],
+        'shifts' => ['name' => 'Staff shifts & earnings', 'sprint' => 26],
+        'customer-portal' => ['name' => 'Customer accounts', 'sprint' => 13],
+    ],
+
+    // The company behind WURK, for the terms and privacy notice (28). Address and registration number come from
+    // Admin → Billing settings (WURK's invoice details) once they're entered.
+    'company' => [
+        'name' => env('WURK_COMPANY_NAME', 'Wurk Africa (Pty) Ltd'),
+        'privacy_email' => env('WURK_PRIVACY_EMAIL', env('WURK_SUPPORT_EMAIL', 'support@wurk.co.za')),
+    ],
+
+    // The developer credit at the foot of every page and business website (Sprint 28.3). WURK's staff change it in
+    // Admin → Marketing site; businesses can't. Links on business websites are rel="nofollow".
+    'credit' => [
+        'text' => env('WURK_CREDIT_TEXT', 'Developed by Mayura Consultancy Services'),
+        'url' => env('WURK_CREDIT_URL', 'https://www.mayuraconsultancy.com'),
+    ],
+
+    // Being found (Sprint 28.4): IndexNow pings on publish. On in production unless WURK_INDEXNOW=false; test
+    // servers never ping (their pages aren't meant to be found).
+    'seo' => [
+        'indexnow' => (bool) env('WURK_INDEXNOW', env('APP_ENV') === 'production'),
     ],
 
     // Where website enquiries from wurk.co.za/contact are sent.

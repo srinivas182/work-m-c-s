@@ -49,9 +49,9 @@ final class DemoShopCommand extends Command
 
             return self::FAILURE;
         }
-        $growth = collect($catalog->onSale())->firstWhere('key', 'growth');
-        if ($growth === null) {
-            $this->error('No Growth package: run packages:seed-placeholders first.');
+        $grow = collect($catalog->onSale())->firstWhere('key', 'grow');
+        if ($grow === null) {
+            $this->error('No Grow package: run packages:seed-placeholders first.');
 
             return self::FAILURE;
         }
@@ -61,8 +61,8 @@ final class DemoShopCommand extends Command
                 continue;
             }
             $catalog->subscriptionOf($tenant->tenantId()) === null
-                ? $catalog->subscribe($tenant->tenantId(), (string) $growth['id'], 'monthly', allowTrial: true)
-                : $catalog->changePackage($tenant->tenantId(), (string) $growth['id'], 'monthly');
+                ? $catalog->subscribe($tenant->tenantId(), (string) $grow['id'], 'monthly', allowTrial: true)
+                : $catalog->changePackage($tenant->tenantId(), (string) $grow['id'], 'monthly');
             $entitlements->flush();
             $made = $context->run($tenant, function () use ($template, $products, $context): bool {
                 ShopSettings::query()->firstOrCreate(['tenant_id' => $context->id()], [

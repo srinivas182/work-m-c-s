@@ -50,14 +50,14 @@ final class ShiftsServiceProvider extends ModuleServiceProvider
     }
 
     /**
-     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, order?: int}>
+     * @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, entitlement?: string, order?: int}>
      */
     public function menu(): array
     {
         return [
-            ['label' => 'Shifts', 'route' => 'tenant.shifts.roster', 'icon' => 'calendar', 'section' => 'Settings', 'permission' => 'shifts.manage', 'order' => 801],
-            ['label' => 'Team earnings', 'route' => 'tenant.shifts.earnings', 'icon' => 'hand-coins', 'section' => 'Settings', 'permission' => 'shifts.manage', 'order' => 802],
-            ['label' => 'My shifts', 'route' => 'tenant.shifts.mine', 'icon' => 'clock', 'section' => 'Overview', 'order' => 2],
+            ['label' => 'Shifts', 'route' => 'tenant.shifts.roster', 'icon' => 'calendar', 'section' => 'Settings', 'permission' => 'shifts.manage', 'entitlement' => 'shifts', 'order' => 801],
+            ['label' => 'Team earnings', 'route' => 'tenant.shifts.earnings', 'icon' => 'hand-coins', 'section' => 'Settings', 'permission' => 'shifts.manage', 'entitlement' => 'shifts', 'order' => 802],
+            ['label' => 'My shifts', 'route' => 'tenant.shifts.mine', 'icon' => 'clock', 'section' => 'Overview', 'entitlement' => 'shifts', 'order' => 2],
         ];
     }
 }

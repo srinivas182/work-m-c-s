@@ -156,6 +156,8 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'
     Route::get('/robots.txt', PublicSeoController::class)->defaults('type', 'robots')->name('website.public.robots');
     Route::get('/sitemap.xml', PublicSeoController::class)->defaults('type', 'sitemap')->name('website.public.sitemap');
     Route::get('/llms.txt', PublicSeoController::class)->defaults('type', 'llms')->name('website.public.llms');
+    // IndexNow (28.4): the key search engines fetch to check WURK's pings for this site.
+    Route::get('/{key}.txt', [PublicSeoController::class, 'indexNowKey'])->where('key', '[a-f0-9]{32}')->name('website.public.indexnow');
     Route::get('/', PublicSiteController::class)->name('website.public.home');
     // A fallback, so more specific routes on business subdomains always win.
     Route::fallback(PublicSiteController::class)->name('website.public.page');

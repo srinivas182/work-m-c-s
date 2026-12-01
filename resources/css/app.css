@@ -4,6 +4,7 @@
 @import './tokens.css';
 
 @source '../../modules/*/resources/js';
+@source '../views'; /* the developer credit in app.blade.php (28.3) */
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 

@@ -3,7 +3,7 @@ import { expectAccessible, signUpBusiness } from './support';
 
 test('an owner sets up a service, their hours and time off', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
-  const handle = await signUpBusiness(page, testInfo, 'bookings'); // Starter includes bookings
+  const handle = await signUpBusiness(page, testInfo, 'bookings'); // Start includes bookings
 
   await page.goto(`/${handle}/bookings/settings`);
   await expect(page.getByRole('heading', { level: 1, name: 'Booking settings' })).toBeVisible();

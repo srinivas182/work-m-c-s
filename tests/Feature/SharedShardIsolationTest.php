@@ -56,7 +56,7 @@ it('saving parcels in Settings → Shipping replaces only that business’s boxe
         'key' => 'growth', 'name' => 'Growth', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 49900, 'yearly_price_cents' => 499000, 'trial_days' => 14, 'storage_mb' => 2048, 'staff_limit' => 5,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'shop'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'shop', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     $owners = [];
     foreach (['a' => 'glow-salon', 'b' => 'kasi-threads'] as $k => $handle) {

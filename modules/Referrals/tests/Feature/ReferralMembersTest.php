@@ -30,7 +30,7 @@ beforeEach(function () {
             'key' => 'p'.$t->id, 'name' => 'Package', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
             'monthly_price_cents' => 29900, 'yearly_price_cents' => 299000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
             'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 3,
-            'referral_max_commission_bp' => 1500, 'managed_fee_cents' => null, 'modules' => ['website', 'referrals'],
+            'referral_max_commission_bp' => 1500, 'managed_fee_cents' => null, 'modules' => ['website', 'referrals', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
         ], null);
         app(Catalog::class)->subscribe($t->id, $p->id, 'monthly', allowTrial: true);
         ($this->in)($t, fn () => ReferralProgramme::query()->create(['enabled' => true, 'self_bp' => 200, 'level_bp' => [500], 'attribution' => 'first', 'link_days' => 30]));

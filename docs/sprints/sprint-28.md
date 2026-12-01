@@ -13,6 +13,19 @@
 - **The packages are placeholders.** Seven built modules can't be switched on or off by package, and the website chatbot isn't in any package.
 - **Search engines and AI assistants can't find the marketing site properly.** It has no sitemap, and the private areas (Admin, back office, app) aren't marked "noindex".
 
+## What the market leaders do
+
+| Leader | What works | Where it falls short for WURK's owners | What WURK does better |
+|---|---|---|---|
+| **Shopify** (home page) | One promise, one button, a free trial; pricing a click away | Online shops only; prices in US dollars that move with the rand; apps cost extra | One app for the whole business, prices in rand with VAT included, no app store bills |
+| **Wix** | "What kind of site?" up front; templates by industry | Website only; tiered prices that hide the useful features; no bookings-to-WhatsApp loop | Industry first everywhere (menu, hero, sign-up); WhatsApp built in |
+| **Square** | The hero changes with the business type | Not available in most of Africa | Six South African trades in the hero, real local photos |
+| **Booksy, Fresha** | Booking-first, clear per-industry pages | One industry; **Booksy charges R89 a month for each extra staff member** | Unlimited staff on every package; 26 industries |
+| **HubSpot, Zoho** (pricing) | "Most popular" anchor, monthly/yearly switch | Per-seat pricing; prices shown before VAT in rand regions | VAT-inclusive prices, the price per day, a founding offer |
+| **All of them** (findability) | Sitemaps, structured data | Their customers' sites often block AI crawlers, or have no llms.txt; private app pages leak into search | Every business site and the marketing site welcome AI answer engines; private areas say noindex; search engines are told the moment something is published |
+
+Sources: [Booksy South Africa pricing](https://biz.booksy.com/en-za/pricing), [Shopify pricing in South Africa (Folio3)](https://ecommerce.folio3.com/blog/shopify-pricing-south-africa), [Google: spam policies](https://developers.google.com/search/docs/essentials/spam-policies), [IndexNow](https://www.indexnow.org/documentation).
+
 ## Scope
 
 ### 28.1 Home page and navigation
@@ -39,8 +52,10 @@ All prices include VAT. Yearly = 10 × monthly. 14-day trial. **Unlimited staff 
 | Storage | 2 GB | 10 GB | 50 GB |
 
 - **New module switches**, so every built module can be switched per package and per business:
-  - `chatbot`, `loyalty`, `reviews`, `invoices`, `shifts`, `customer-portal`, `team`;
-  - business routes for these modules check `entitled:<key>`.
+  - `chatbot`, `loyalty`, `reviews`, `money` (invoices, expenses and cash-up), `shifts`, `customer-portal`, `reports`;
+  - business routes for these modules check `entitled:<key>`, their menu entries hide, and their background work (loyalty stamps, review requests, the chat on the website) stops.
+  - **Team stays in every package** (an owner always manages their staff), and **reports are in every package** (owners always see their numbers); Admin can still switch reports per business.
+  - POPIA data requests always stay available.
 - **No business loses anything:**
   - a migration grants the new keys to every existing package version;
   - Admin overrides keep working.
@@ -48,9 +63,10 @@ All prices include VAT. Yearly = 10 × monthly. 14-day trial. **Unlimited staff 
   - renamed Start / Grow / Pro, with the prices above;
   - `staff_limit` 0 means unlimited;
   - `custom_domain` on for every package.
-- **Founding price lock:**
-  - the first 1,000 businesses keep their package price for 24 months;
-  - Admin sets the number and the months.
+- **Founding offer:**
+  - the first 1,000 businesses keep their package price while they stay on their package;
+  - already true for every subscriber (package versions are grandfathered), so no billing change; the site shows the places left;
+  - Admin sets the number (0 hides it).
 
 ### 28.3 Footer credit
 - **Where:** the marketing site, Admin, the back office, the app and every business website (including sites on the owner's own domain).
@@ -73,20 +89,28 @@ All prices include VAT. Yearly = 10 × monthly. 14-day trial. **Unlimited staff 
 - **Google Search Console code:** owners can paste theirs; Admin can paste WURK's.
 - **CI check:** every public page must keep its title, description, canonical and JSON-LD.
 - **Go-live checklist:** remove the Cloudflare "noindex" setting on wurkafrica.com when it's no longer a test server.
+- **Fixed while building:** a leftover `public/robots.txt` was served by the web server for **every** address, so business sites' own robots.txt (with their sitemap) never reached search engines. Removed; each address now answers for itself.
+- The help centre gets its own robots.txt and sitemap (published articles).
+
+### 28.6 Default terms and privacy notice (added 1 Dec 2026)
+- `/legal/terms` and `/legal/privacy` replace "being finalised" with version 1.0: trial, packages and prices, cancelling, your data (WURK as operator under POPIA), fair use, WURK AI, responsibility, ECT Act section 43 details; the privacy notice covers roles, what and why, sharing (incl. AI providers outside South Africa, section 72), retention, rights, the Information Regulator, breaches and children.
+- The company's name, address and registration number come from Admin → Billing settings; nothing sample is shown.
+- **To review:** WURK's legal advisers should review both before launch.
 
 ### 28.5 Website chatbot on by default
 - On for every new website; the owner can switch it off.
 - Existing behaviour stays the same:
   - visitors' details go into customer records as a contact and a lead;
   - the owner is emailed.
-- New in this sprint: the owner also gets a WhatsApp alert.
+- New in this sprint: the phones of the people who answer chats get a push notification straight away (free). The owner's evening WhatsApp summary already lists chats waiting; a separate WhatsApp per chat would cost credits and needs a Meta-approved template.
+- Found while building: the website chat's AI receptionist (Sprint 19) already books appointments and takes orders, so Sprint 30's chatbot item is smaller.
 
 ## Later sprints (approved 1 Dec 2026)
 
 | Sprint | Scope |
 |---|---|
 | **29** | **The 26 industry pages** (outcome first, real African photos, FAQs written for AI answers). **Template quality pass** on all 78 designs: photos, wording, sections, phone fit. CI check for broken photo links. |
-| **30** | **Card details at trial start:** the charge date shown, a reminder 3 days before, and an admin switch. **Trial on all Pro features**, then the chosen package. **Add-on modules** priced by Admin. **Pause plan** (R99). **Yearly bonus:** free .co.za domain and a WURK-built website. **Builder usability test** and fixes. **Chatbot** books appointments, sells from the shop and answers with AI (credits), falling back to ready-made answers. |
+| **30** | **Card details at trial start:** the charge date shown, a reminder 3 days before, and an admin switch. **Trial on all Pro features**, then the chosen package. **Add-on modules** priced by Admin. **Pause plan** (R99). **Yearly bonus:** free .co.za domain and a WURK-built website. **Builder usability test** and fixes. **Chatbot** books appointments, sells from the shop and answers with AI (credits), falling back to ready-made answers (largely there since Sprint 19: check and polish). **Closed businesses' data** removed automatically after the 30-day download window, and the terms updated for card-at-trial. |
 | **31** | **Google Business Profile:** create the listing, start verification, sync hours, phone, services and photos, show reviews in WURK, and send AI-drafted replies the owner approves. Needs Google's API approval first. |
 | **32** | **AI content:** daily industry pages and blog posts for wurkafrica.com, and unique blog posts and pages for each business (`content` module). |
 | **33** | **Social media calendar:** ideas and tone → a monthly calendar → posts, images and reels → published to Facebook and Instagram (then TikTok, LinkedIn and Google). Uses the `social` module. |
@@ -114,4 +138,5 @@ All prices include VAT. Yearly = 10 × monthly. 14-day trial. **Unlimited staff 
 | 8 | Private areas send noindex; template previews send noindex | Feature tests | |
 | 9 | IndexNow is pinged on publish (queued, faked in tests) | Feature test | |
 | 10 | Chatbot on by default for new sites; WhatsApp alert | Feature test | |
-| 11 | MySQL, PHPStan, Pint, ESLint, types, i18n, CI green | CI | |
+| 11 | Default terms and privacy notice with the company's details | `BeingFoundTest` | |
+| 12 | MySQL, PHPStan, Pint, ESLint, types, i18n, CI green | CI | |

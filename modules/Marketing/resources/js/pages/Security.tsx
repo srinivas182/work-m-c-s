@@ -14,9 +14,9 @@ export default function Security(props: SiteProps & { contact: string }) {
       title="Reporting a security problem"
       description="How to tell WURK about a security problem, and what we do when you do."
     >
-      <section className="mx-auto grid max-w-3xl gap-8 px-5 pt-10 text-[17px] leading-relaxed text-[#1B1640]/80 sm:px-8">
+      <section className="mx-auto grid max-w-3xl gap-8 px-5 pt-10 text-[17px] leading-relaxed text-[#1A1433]/80 sm:px-8">
         <div>
-          <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-[#1B1640]">
+          <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-[#1A1433]">
             Reporting a security problem
           </h1>
           <p className="mt-4">
@@ -25,7 +25,7 @@ export default function Security(props: SiteProps & { contact: string }) {
           </p>
         </div>
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#1B1640]">What to send</h2>
+          <h2 className="font-display text-2xl font-bold text-[#1A1433]">What to send</h2>
           <ul className="mt-3 grid list-disc gap-2 pl-5">
             <li>What you found and where (the page or address).</li>
             <li>Step-by-step how to see it, and what someone could do with it.</li>
@@ -33,7 +33,7 @@ export default function Security(props: SiteProps & { contact: string }) {
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#1B1640]">What we promise</h2>
+          <h2 className="font-display text-2xl font-bold text-[#1A1433]">What we promise</h2>
           <ul className="mt-3 grid list-disc gap-2 pl-5">
             <li>We’ll reply within 3 working days to say we have it.</li>
             <li>
@@ -49,7 +49,7 @@ export default function Security(props: SiteProps & { contact: string }) {
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#1B1640]">Please</h2>
+          <h2 className="font-display text-2xl font-bold text-[#1A1433]">Please</h2>
           <ul className="mt-3 grid list-disc gap-2 pl-5">
             <li>
               Test with your own WURK business (a free trial is fine). Never look at, change or keep
@@ -60,7 +60,7 @@ export default function Security(props: SiteProps & { contact: string }) {
           </ul>
         </div>
         <div>
-          <h2 className="font-display text-2xl font-bold text-[#1B1640]">Not covered</h2>
+          <h2 className="font-display text-2xl font-bold text-[#1A1433]">Not covered</h2>
           <ul className="mt-3 grid list-disc gap-2 pl-5">
             <li>What a business itself publishes on its website.</li>
             <li>Other companies’ services that WURK connects to (payment providers, WhatsApp).</li>

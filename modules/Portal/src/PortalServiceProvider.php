@@ -42,7 +42,7 @@ final class PortalServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Data requests', 'route' => 'tenant.data-requests', 'icon' => 'shield-check', 'section' => 'Customers', 'permission' => 'contacts.manage', 'order' => 360],
-            ['label' => 'Customer accounts', 'route' => 'tenant.customer-accounts', 'icon' => 'key-round', 'section' => 'Settings', 'permission' => 'contacts.manage', 'order' => 836],
+            ['label' => 'Customer accounts', 'route' => 'tenant.customer-accounts', 'icon' => 'key-round', 'section' => 'Settings', 'permission' => 'contacts.manage', 'entitlement' => 'customer-portal', 'order' => 836],
         ];
     }
 }

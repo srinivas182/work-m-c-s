@@ -20,7 +20,7 @@ function packageTerms(array $extra = []): array
         'key' => 'trial', 'name' => 'Trial', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 0, 'yearly_price_cents' => 0, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 1,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 10, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], ...$extra];
 }
 

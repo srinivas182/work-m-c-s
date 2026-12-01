@@ -25,7 +25,7 @@ beforeEach(function () {
             'key' => 'p'.Str::lower((string) Str::ulid()), 'name' => 'Growth', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
             'monthly_price_cents' => 59900, 'yearly_price_cents' => 599000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
             'multi_branch' => true, 'max_branches' => 3, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 7,
-            'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => $modules,
+            'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => [...$modules, 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
         ], null);
         app(Catalog::class)->subscribe($t->id, $p->id, 'monthly', allowTrial: true);
         app(Entitlements::class)->flush();
@@ -82,7 +82,7 @@ it('limits a branch manager to their branches, refuses staff, and leaves out sec
         'key' => 'basic', 'name' => 'Basic', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 2,
         'monthly_price_cents' => 19900, 'yearly_price_cents' => 199000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
         'multi_branch' => true, 'max_branches' => 3, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 0,
-        'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website'],
+        'referral_max_commission_bp' => 0, 'managed_fee_cents' => null, 'modules' => ['website', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     app(Catalog::class)->changePackage($this->glow->id, $basic->id, 'monthly');
     app(Entitlements::class)->flush();

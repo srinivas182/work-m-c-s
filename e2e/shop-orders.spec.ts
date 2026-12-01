@@ -3,7 +3,7 @@ import { expectAccessible, signUpBusiness } from './support';
 
 test('an owner sees a new order and takes it from paid to done', async ({ page }, testInfo) => {
   test.setTimeout(120_000);
-  const handle = await signUpBusiness(page, testInfo, 'orders', undefined, 'growth');
+  const handle = await signUpBusiness(page, testInfo, 'orders', undefined, 'grow');
   const port = new URL(String(testInfo.project.use.baseURL)).port;
 
   // Through the real screens: a product, and EFT switched on.

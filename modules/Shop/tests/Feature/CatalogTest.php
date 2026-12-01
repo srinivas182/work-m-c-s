@@ -40,7 +40,7 @@ beforeEach(function () {
             'key' => 'k'.count($modules).random_int(1, 99999), 'name' => 'Package', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
             'monthly_price_cents' => 29900, 'yearly_price_cents' => 299000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
             'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 7,
-            'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => $modules,
+            'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => [...$modules, 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
         ], null);
         $catalog = app(Catalog::class);
         $catalog->subscriptionOf($this->shop->id) === null
@@ -174,7 +174,7 @@ it('keeps each business’s cart page apart — two businesses on one shard can 
         'key' => 'growth-both', 'name' => 'Growth', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 2,
         'monthly_price_cents' => 59900, 'yearly_price_cents' => 599000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'shop'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'shop', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'reports'],
     ], null);
     app(Catalog::class)->subscribe($other->id, $growth->id, 'monthly', allowTrial: true); // both businesses sell, on the same shard
     app(Entitlements::class)->flush();

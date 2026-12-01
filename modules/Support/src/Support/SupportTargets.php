@@ -16,7 +16,7 @@ use Wurk\Security\Contracts\PlatformSettings;
 final readonly class SupportTargets
 {
     public const DEFAULTS = [
-        'targets' => ['starter' => 24, 'growth' => 8, 'pro' => 4],
+        'targets' => ['start' => 24, 'grow' => 8, 'pro' => 4, 'starter' => 24, 'growth' => 8], // Start, Grow, Pro (28.2); the earlier example keys too
         'managed' => 2,          // any managed package
         'other' => 24,           // packages not listed, or no package yet
         'business_hours' => ['tz' => 'Africa/Johannesburg', 'start' => 8, 'end' => 17, 'days' => [1, 2, 3, 4, 5]], // ISO weekdays

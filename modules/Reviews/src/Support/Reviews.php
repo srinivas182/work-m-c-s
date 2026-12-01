@@ -13,6 +13,7 @@ use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Credits\Contracts\InsufficientCredits;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Platform\Events\ReviewsChanged;
@@ -68,7 +69,8 @@ final class Reviews implements PublicReviews
     /** Asks the customers whose visit or order has just finished. Returns how many were asked. */
     public function askDue(?CarbonImmutable $now = null): int
     {
-        if (! $this->settings()['requests_on']) {
+        // Not asked when the package doesn't include reviews (Sprint 28.2).
+        if (! $this->settings()['requests_on'] || ! app(Entitlements::class)->entitled($this->context->id(), 'reviews')) {
             return 0;
         }
         $now ??= CarbonImmutable::now();

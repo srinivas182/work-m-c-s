@@ -1,11 +1,11 @@
 import { expect, test } from './fixtures';
 import { expectAccessible, signUpBusiness } from './support';
 
-test('an owner writes their first website with AI for free; more needs WURK AI in the package', async ({
+test('an owner writes their first website with AI for free; more uses the package’s WURK AI credits', async ({
   page,
 }, testInfo) => {
   test.setTimeout(90_000);
-  const handle = await signUpBusiness(page, testInfo, 'ai'); // Starter: WURK AI not included
+  const handle = await signUpBusiness(page, testInfo, 'ai'); // Start: WURK AI included (Sprint 28.2)
   await page.goto(`/${handle}/website/ai`);
   await expect(
     page.getByRole('heading', { level: 1, name: 'Write your website with AI' }),
@@ -22,13 +22,14 @@ test('an owner writes their first website with AI for free; more needs WURK AI i
   await dialog.getByRole('button', { name: 'Go ahead' }).click();
   await expect(page.getByText(/WURK AI wrote \d+ pages?/)).toBeVisible();
 
-  // The free one is used; Starter doesn't include WURK AI, so the next one offers an upgrade.
+  // The free one is used; every package includes WURK AI (28.2), so the next one is paid from credits, not refused.
   await page.goto(`/${handle}/website/ai`);
   await page.getByLabel('What do you do?').fill('Braids and natural hair care.');
   await page.getByRole('button', { name: 'Write my website' }).click();
   const again = page.getByRole('dialog', { name: 'Write my website?' });
-  await expect(again.getByText('WURK AI isn’t included in your package.')).toBeVisible();
-  await expect(again.getByRole('link', { name: 'Upgrade' })).toBeVisible();
+  await expect(again).toBeVisible();
+  await expect(again.getByText('Free — your first one is on us.')).toHaveCount(0);
+  await expect(again.getByText('WURK AI isn’t included in your package.')).toHaveCount(0);
 });
 
 test('an owner asks "Ask WURK" from any back-office page (Sprint 16.2)', async ({

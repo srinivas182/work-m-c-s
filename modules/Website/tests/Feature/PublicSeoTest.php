@@ -3,8 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Process\PendingProcess;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Queue;
 use Tests\Support\InteractsWithShards;
+use Wurk\Marketing\Jobs\PingIndexNow;
+use Wurk\Platform\Contracts\SearchPings;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Support\LaunchChecklist;
@@ -96,4 +100,40 @@ it('includes opening hours once the owner confirms them, leaving out closed days
     $days = collect(($this->jsonLd)()['openingHoursSpecification'])->pluck('dayOfWeek')->map(fn ($d) => basename($d));
     expect($days)->toContain('Monday')->not->toContain('Sunday');
     $this->get($this->base.'/llms.txt')->assertSee('## Opening hours')->assertSee('- Sunday: closed');
+});
+
+it('carries WURK’s credit at the foot of every page, nofollow, outside the owner’s content (28.3)', function () {
+    ($this->launch)();
+    $html = (string) $this->get($this->base.'/')->assertOk()->getContent();
+
+    expect($html)->toContain('data-wurk-credit')
+        ->toContain('<a href="https://www.mayuraconsultancy.com" rel="nofollow noopener" target="_blank"')
+        ->toContain('Developed by Mayura Consultancy Services');
+});
+
+it('serves robots.txt with its sitemap on the business’s address — not a file shared by every site (28.4)', function () {
+    ($this->launch)();
+    expect(is_file(public_path('robots.txt')))->toBeFalse(); // it would answer for every website before WURK could
+    $this->get($this->base.'/robots.txt')->assertOk()->assertSee('Sitemap: '.$this->base.'/sitemap.xml', false);
+});
+
+it('tells search engines straight away when a live business publishes a page, where IndexNow is on (28.4)', function () {
+    Queue::fake();
+    config(['wurk.seo.indexnow' => false]);
+    ($this->launch)();
+    Queue::assertNotPushed(PingIndexNow::class);
+
+    config(['wurk.seo.indexnow' => true]);
+    ($this->launch)();
+    Queue::assertPushed(PingIndexNow::class, fn (PingIndexNow $job) => $job->host === 'glow-salon.'.config('wurk.domains.root')
+        && in_array('https://glow-salon.'.config('wurk.domains.root').'/', $job->urls, true));
+
+    // The job sends WURK's key; search engines fetch it from the business's own address.
+    Http::fake(['api.indexnow.org/*' => Http::response('', 202)]);
+    (new PingIndexNow('glow-salon.'.config('wurk.domains.root'), ['https://glow-salon.'.config('wurk.domains.root').'/']))->handle(app(SearchPings::class));
+    $key = (string) app(SearchPings::class)->key();
+    Http::assertSent(fn ($r) => $r->url() === PingIndexNow::ENDPOINT && $r['key'] === $key
+        && $r['keyLocation'] === 'https://glow-salon.'.config('wurk.domains.root').'/'.$key.'.txt');
+    $this->get($this->base.'/'.$key.'.txt')->assertOk()->assertContent($key);
+    $this->get($this->base.'/'.str_repeat('0', 32).'.txt')->assertNotFound();
 });
