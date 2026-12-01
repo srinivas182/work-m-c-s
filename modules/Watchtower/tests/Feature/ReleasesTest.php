@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia as Assert;
+use Symfony\Component\Console\Input\StringInput;
 use Tests\Support\InteractsWithIdentity;
 use Wurk\Watchtower\Mail\ReleaseMail;
 
@@ -45,6 +46,31 @@ it('stops at the first step that fails, so the deploy stops too, and tries it ag
     $this->artisan('release:tasks')->expectsOutputToContain('Stopped: “test:broken” failed.')->assertFailed();
     expect($this->log->getArrayCopy())->toBe(['test:one', 'test:broken']) // nothing after it
         ->and(DB::table('release_tasks')->pluck('key')->all())->toBe(['0.9.0 test:one']);
+});
+
+it('runs steps that have their own options and arguments', function () {
+    $log = $this->log;
+    Artisan::command('test:options {name} {--since=}', function (string $name) use ($log) {
+        $log[] = "{$name} since {$this->option('since')}";
+    });
+    config(['release.every' => [], 'release.once' => ['0.9.0' => ['test:options shard-1 --since=2026-01-01']]]);
+
+    $this->artisan('release:tasks')->expectsOutputToContain('1 release step done.')->assertSuccessful();
+    expect($this->log->getArrayCopy())->toBe(['shard-1 since 2026-01-01']);
+});
+
+it('lists only release steps that exist, with options those commands accept', function () {
+    $config = require base_path('config/release.php');
+    $commands = Artisan::all();
+    $steps = [...$config['every'], ...collect($config['once'])->flatten()->all()];
+    expect($steps)->not->toBeEmpty();
+    foreach ($steps as $line) {
+        $name = (string) strtok((string) $line, ' ');
+        $input = new StringInput(trim(substr((string) $line, strlen($name))));
+        expect($commands)->toHaveKey($name);
+        $input->bind($commands[$name]->getDefinition()); // throws on an option or argument the command doesn't have
+        $input->validate();
+    }
 });
 
 it('records each deploy, tells HQ, and shows it on Admin → System', function () {

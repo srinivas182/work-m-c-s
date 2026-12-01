@@ -56,7 +56,9 @@ final readonly class Releases
             $say($step['command']);
             $started = hrtime(true);
             try {
-                $code = Artisan::call($step['command'], ['--no-interaction' => true]);
+                // One string, so a step's own options ("credits:rollup-usage --since=…") are parsed — with an array of
+                // parameters Laravel would take the whole line as the command's name.
+                $code = Artisan::call($step['command'].' --no-interaction');
             } catch (Throwable $e) {
                 report($e);
                 $code = 1;

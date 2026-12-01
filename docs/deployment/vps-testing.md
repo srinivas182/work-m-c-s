@@ -1,0 +1,189 @@
+# WURK test server on a VPS (until AWS is open)
+
+WURK's AWS accounts are waiting on AWS's identity check. Until then, the team tests on a VPS that already runs Docker for another project. This is a **temporary** server: it is removed once staging on AWS is live (step 9).
+
+It runs the **same production image** as AWS. The pieces AWS would manage run next to it as containers:
+
+| Container | Does | In AWS this is |
+|---|---|---|
+| `web` | WURK itself (Octane on FrankenPHP) | ECS service `serve` |
+| `worker` | Queued jobs: emails, exports, payments, campaigns | ECS service `worker` |
+| `scheduler` | The timed jobs (about 25) | ECS service `scheduler` |
+| `ssr` | Renders WURK's marketing pages on the server | ECS service `ssr` |
+| `mysql` | Central database plus two shards (`wurk_shard_1`, `wurk_shard_2`) | RDS |
+| `redis` | Sessions, cache, queues | ElastiCache (Valkey) |
+| `meilisearch` | Search | Meilisearch |
+| `clamav` | Scans files visitors attach to forms | ECS service `clamav` |
+| `mailpit` | **Catches every email** (sign-in codes too), so testers never email real people | SES / SMTP |
+| `tunnel` | The only way in from the internet (Cloudflare Tunnel) | Load balancer + Cloudflare |
+
+### It stays apart from the other project on the server
+
+- **Its own Compose project**, `wurk-test`, with its own network and volumes. It never touches the other project's containers.
+- **No ports open to the internet.** Visitors come in through the Cloudflare Tunnel, which connects out from the server. Port 8100 (WURK) and port 8125 (Mailpit) listen on `127.0.0.1` only.
+- **Memory limits on every container.** WURK uses about 5 GB, and at most 7.5 GB.
+- Nothing changes in WHM/cPanel or the server's web server.
+
+## 0. Check the server (5 minutes)
+
+On the VPS, as the user that runs Docker:
+
+```bash
+free -h                    # "available" should be 6 GB or more
+nproc                      # 2 CPUs minimum, 4 recommended
+df -h /var/lib/docker      # 30 GB free or more
+docker compose version     # Compose v2
+ss -ltn | grep -E ':8100|:8125' || echo "ports free"
+```
+
+If ports 8100 or 8125 are taken, pick others in step 4 (`WURK_HTTP_PORT`, `MAILPIT_HTTP_PORT`). If memory is short, say so before going further: ClamAV alone needs about 1.5 GB.
+
+## 1. Buy the test domain and put it on Cloudflare
+
+1. **Buy a separate domain** for testing, for example `wurktest.co.za`. Don't use a sub-domain such as `test.wurk.co.za`. Businesses get `<handle>.<domain>`, and Cloudflare's free certificate only covers one level under the domain (`*.wurktest.co.za`).
+2. In Cloudflare: **Add a domain**, choose the **Free** plan, and change the domain's nameservers at the registrar to the two Cloudflare gives you. Wait until Cloudflare says the domain is **Active**, usually within an hour.
+3. **SSL/TLS → Edge Certificates:** switch on **Always Use HTTPS**, and set **Minimum TLS Version** to 1.2.
+4. **Keep it out of search engines.** Go to **Rules → Transform Rules → Modify Response Header**, create a rule for *All incoming requests*, and **Set static** header `X-Robots-Tag` = `noindex, nofollow`.
+
+## 2. Give the server read access to the code
+
+The repository is private. Give the server its own **read-only deploy key**:
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/wurk_deploy -N "" -C "wurk test server"
+cat ~/.ssh/wurk_deploy.pub
+```
+
+In GitHub, open the repository → **Settings → Deploy keys → Add deploy key**. Paste the public key and leave **Allow write access off**. Then:
+
+```bash
+cat >> ~/.ssh/config <<'EOF'
+Host github-wurk
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/wurk_deploy
+  IdentitiesOnly yes
+EOF
+sudo mkdir -p /opt/wurk-test && sudo chown "$USER" /opt/wurk-test
+git clone github-wurk:srinivas182/work-m-c-s.git /opt/wurk-test
+cd /opt/wurk-test
+```
+
+## 3. Create the Cloudflare Tunnel
+
+1. Cloudflare → **Zero Trust** (free; it may ask you to pick a team name and the Free plan) → **Networks → Tunnels → Create a tunnel** → **Cloudflared**. Name it `wurk-test`.
+2. On "Install and run a connector", choose **Docker**. **Copy only the token**, the long text after `--token`. Don't run the command it shows: WURK's `tunnel` container runs the connector. Keep the token private, because it lets anyone run your tunnel.
+3. **Public hostnames.** Add three, in this order:
+
+   | Subdomain | Domain | Service |
+   |---|---|---|
+   | `mail` | your test domain | `HTTP` → `mailpit:8025` |
+   | *(empty)* | your test domain | `HTTP` → `web:8000` |
+   | `*` | your test domain | `HTTP` → `web:8000` |
+
+4. Check **DNS → Records**. If Cloudflare didn't add the wildcard record itself, add a **CNAME** with name `*`, target `<tunnel-id>.cfargotunnel.com` (the tunnel's ID is on its page) and **Proxied** switched on.
+
+## 4. Configure
+
+```bash
+scripts/vps init wurktest.co.za      # your domain
+nano docker/vps/.env                 # paste the token into CLOUDFLARE_TUNNEL_TOKEN=
+```
+
+`init` writes `docker/vps/.env` with fresh random passwords and a new `APP_KEY`. Only your user can read it. **Copy it somewhere safe, such as a password manager.** `APP_KEY` must never change, because encrypted data and signed links depend on it.
+
+The other settings worth knowing about:
+
+- `WATCHTOWER_EMAIL`: who is emailed about problems.
+- `MAIL_*`: an SMTP provider, if testers should receive real emails instead of reading them in Mailpit.
+- `WURK_HTTP_PORT` and `MAILPIT_HTTP_PORT`: change these if the ports are taken.
+
+## 5. Start it
+
+```bash
+scripts/vps up
+```
+
+This step:
+
+1. builds the image from the code on the server (5–10 minutes the first time);
+2. starts MySQL and Redis;
+3. migrates the central database and registers and migrates both shards;
+4. runs the release steps (industry templates, permissions…);
+5. starts everything else and waits until WURK answers its health check.
+
+When it prints **"WURK is up"**, open `https://<domain>`. ClamAV takes another 1–2 minutes to load its virus list. Until then, files attached to forms show "being checked".
+
+## 6. The first admin
+
+```bash
+scripts/vps admin someone@example.com First Last
+```
+
+That person signs in at `https://admin.<domain>`. The sign-in code arrives in **Mailpit**: open `https://mail.<domain>`, user `wurk`, password from `MAILPIT_UI_AUTH` in `.env`. They then set up MFA. Invite other staff from **Admin → Staff**.
+
+**Set up for testing in Admin:**
+
+- **Providers:** test-mode keys only (Paystack test keys, sandbox SMS).
+- **WURK AI:** real AI keys, if you want to test the receptionist. Until then, AI answers are simulated.
+- **Watchtower:** the people to tell about problems.
+
+SMS and WhatsApp messages with no provider are **written to the log** instead of sent: `scripts/vps logs worker`.
+
+## 7. Everyday use
+
+| Task | Command |
+|---|---|
+| Deploy the latest `main` (backs up first) | `scripts/vps update` (another branch: `WURK_BRANCH=develop scripts/vps update`) |
+| Is everything running? | `scripts/vps status` |
+| Logs | `scripts/vps logs` or `scripts/vps logs web worker` |
+| An artisan command | `scripts/vps artisan about` |
+| Back up now | `scripts/vps backup`. Dumps the three databases and the files to `docker/vps/backups/` and keeps 7 days |
+| Restart everything | `scripts/vps restart` |
+| Stop (data is kept) | `scripts/vps down` |
+
+**Nightly backup:** add it to the Docker user's crontab (`crontab -e`):
+
+```cron
+30 1 * * * cd /opt/wurk-test && scripts/vps backup >> /opt/wurk-test/docker/vps/backups.log 2>&1
+```
+
+Each backup is reported to Watchtower, so **Admin → System** flags a missed night.
+
+**Restore a backup:**
+
+```bash
+gunzip -c docker/vps/backups/<stamp>/wurk.sql.gz | docker exec -i wurk-test-mysql-1 sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" wurk'
+```
+
+Do the same for `wurk_shard_1` and `wurk_shard_2`. For uploaded files:
+
+```bash
+docker exec -i wurk-test-web-1 tar -C /app/storage -xzf - < docker/vps/backups/<stamp>/files.tar.gz
+```
+
+## 8. What can't be tested here
+
+These need AWS and are tested on AWS staging (`go-live.md`):
+
+- **Businesses' own domains** (Cloudflare for SaaS). The test domain's sub-domains work.
+- **AWS backups** to the separate account, CloudWatch alarms, and the release pipeline with automatic rollback.
+- **The load test at target scale.** One VPS isn't the cloud, so measure speed on AWS.
+
+Everything people use day to day can be tested here: sign-up, websites, shop, bookings, CRM, campaigns, agents, billing in test mode, the portal, Admin and support.
+
+## 9. Removing it when AWS staging is live
+
+```bash
+cd /opt/wurk-test && scripts/vps destroy   # asks for the domain, then deletes the containers, data and backups
+sudo rm -rf /opt/wurk-test
+```
+
+Then:
+
+- delete the tunnel in Cloudflare Zero Trust;
+- delete the deploy key in GitHub;
+- delete the nightly backup line from crontab;
+- keep or let go of the test domain. AWS staging uses its own (`go-live.md`).
+
+**Test data is not moved to AWS.** Production starts clean.
