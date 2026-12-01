@@ -14,12 +14,14 @@ use Wurk\Plans\Console\SeedPlaceholderPackagesCommand;
 use Wurk\Plans\Console\SnapshotMrrCommand;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Plans\Contracts\SubscriptionHistory;
 use Wurk\Plans\Contracts\UsageMeter;
 use Wurk\Plans\Http\Middleware\EnsureEntitled;
 use Wurk\Plans\Metrics\MovementSection;
 use Wurk\Plans\Metrics\SubscriptionsSection;
 use Wurk\Plans\Models\Package;
+use Wurk\Plans\Support\ConfiguredPackageExtras;
 use Wurk\Plans\Support\EloquentCatalog;
 use Wurk\Plans\Support\EntitlementService;
 use Wurk\Plans\Support\MrrSnapshots;
@@ -41,6 +43,7 @@ final class PlansServiceProvider extends ModuleServiceProvider
         $this->app->singleton(SeatPolicy::class, PackageSeatPolicy::class); // replaces Access's default (no limit)
         $this->app->singleton(Entitlements::class, EntitlementService::class);
         $this->app->singleton(Catalog::class, EloquentCatalog::class);
+        $this->app->bind(PackageExtras::class, ConfiguredPackageExtras::class); // 30b
     }
 
     /**

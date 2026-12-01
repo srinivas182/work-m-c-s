@@ -13,6 +13,7 @@ import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { buildConfig, fromPuck, toPuck } from '../editor/adapter';
 import { AddSection, noDragOverrides } from '../editor/no-drag';
+import { pageChecks } from '../editor/checks';
 import { firstError, request } from '../editor/http';
 import { siteTheme } from '../site/theme';
 import type { Branding, ContentDocument, MenuItem } from '../site/types';
@@ -123,6 +124,38 @@ const TIPS = [
 const TIPS_KEY = 'wurk.editor.tips-dismissed';
 
 /** Short tips for the moments owners get stuck; dismissed once, stays dismissed on this device. */
+/** "Before you publish" (30b): advice from the page as it is now; publishing is never blocked. */
+function PublishChecks({ data }: { data: Data }) {
+  const checks = pageChecks(fromPuck(data).blocks);
+  if (checks.length === 0)
+    return (
+      <p role="status" className="bg-success-3 text-success-11 rounded-lg p-3 text-sm">
+        {__('Looks ready: your own words, contact details and photo descriptions are all there.')}
+      </p>
+    );
+  return (
+    <section aria-labelledby="before-publish" className="grid gap-2">
+      <h3 id="before-publish" className="text-sm font-semibold">
+        {__('Before you publish')}
+      </h3>
+      <ul className="grid gap-2 text-sm">
+        {checks.map((c) => (
+          <li
+            key={c.kind}
+            className={`rounded-lg p-3 ${c.level === 'fix' ? 'bg-warning-3' : 'bg-sunken'}`}
+          >
+            <span className="font-medium">
+              {c.level === 'fix' ? __('Worth fixing: ') : __('Idea: ')}
+            </span>
+            {__(c.message)}
+            <span className="text-fg-muted block text-xs">{`In: ${c.where.join(', ')}`}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function EditorTips() {
   const [index, setIndex] = useState(() => {
     try {
@@ -209,6 +242,8 @@ export default function Editor({
   const [message, setMessage] = useState<string | null>(null);
   const [isPublished, setPublished] = useState(published);
   const [publishing, setPublishing] = useState(false);
+  // The page as it was when Publish was pressed, for "Before you publish" (30b).
+  const [publishData, setPublishData] = useState<Data | null>(null);
   const [versions, setVersions] = useState<Version[] | null>(null);
   const [note, setNote] = useState('');
 
@@ -381,6 +416,11 @@ export default function Editor({
     }
   };
 
+  const openPublish = () => {
+    setPublishData(latest.current);
+    setPublishing(true);
+  };
+
   const openVersions = async () => {
     const { data } = await request<Version[]>('GET', urls.versions);
     setVersions(Array.isArray(data) ? data : []);
@@ -455,7 +495,7 @@ export default function Editor({
                 size="sm"
                 className="hidden md:inline-flex"
                 disabled={status === 'conflict'}
-                onClick={() => setPublishing(true)}
+                onClick={openPublish}
               >
                 <Rocket /> {isPublished ? 'Publish changes' : 'Publish'}
               </Button>
@@ -484,7 +524,7 @@ export default function Editor({
           <History />
         </Button>
         {canPublish && (
-          <Button size="sm" disabled={status === 'conflict'} onClick={() => setPublishing(true)}>
+          <Button size="sm" disabled={status === 'conflict'} onClick={openPublish}>
             {isPublished ? 'Publish changes' : 'Publish'}
           </Button>
         )}
@@ -521,6 +561,7 @@ export default function Editor({
                 void publish();
               }}
             >
+              <PublishChecks data={publishData ?? initialData} />
               <Field
                 label={__('What changed? (optional)')}
                 hint={__('Helps you find this version later')}

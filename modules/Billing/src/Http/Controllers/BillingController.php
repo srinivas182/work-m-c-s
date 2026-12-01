@@ -7,6 +7,7 @@ namespace Wurk\Billing\Http\Controllers;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -33,6 +34,7 @@ use Wurk\Messaging\Contracts\ProviderCredentials;
 use Wurk\Payments\Contracts\PlatformPayments;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Regions\Contracts\Countries;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -61,12 +63,17 @@ final class BillingController
         $user = $request->user();
 
         return Inertia::render('Billing::Billing', [
-            'subscription' => $sub === null ? null : [...$sub, 'period_total_cents' => $withVat($sub['period_cents'])],
+            'subscription' => $sub === null ? null : [...$sub, 'period_total_cents' => $withVat($sub['period_cents']), 'charge_total_cents' => $withVat($sub['charge_cents'])],
             'needsPayment' => $status->needsPayment($tenantId),
             'reason' => $status->reason($tenantId), // 30: card | trial_ended | unpaid | overdue | closed
             'trial' => $sub === null || $sub['status'] !== 'trial' ? null : [ // 30.2–30.3
-                'ends_at' => $sub['trial_ends_at'], 'first_charge_cents' => $withVat($sub['period_cents']),
+                'ends_at' => $sub['trial_ends_at'], 'first_charge_cents' => $withVat($sub['charge_cents']),
                 'every_feature' => app(BillingSettings::class)->trials()['all_features'],
+            ],
+            ...PackageExtrasController::props($sub, $withVat), // 30b: pause, add-ons, yearly bonus
+            'closed' => $sub === null || $sub['status'] !== 'cancelled' ? null : [ // 30b: data kept until…, download it
+                'keep_until' => CarbonImmutable::parse($sub['cancel_at'] ?? 'now')->addDays(app(PackageExtras::class)->all()['closed']['keep_days'])->toIso8601String(),
+                'export_url' => Route::has('tenant.data') ? route('tenant.data') : null,
             ],
             'vatPercent' => $vatBp / 100,
             'account' => [
@@ -144,7 +151,7 @@ final class BillingController
     {
         $sub = $this->catalog->subscriptionOf($this->context->id()) ?? abort(404);
 
-        return $this->toCheckout('subscription', $sub['period_cents'], ['package' => $sub['package_key'], 'period' => $sub['period']]);
+        return $this->toCheckout('subscription', $sub['charge_cents'], ['package' => $sub['package_key'], 'period' => $sub['period'], 'kind' => $sub['charge_kind']]);
     }
 
     public function buyCredits(Request $request): HttpResponse

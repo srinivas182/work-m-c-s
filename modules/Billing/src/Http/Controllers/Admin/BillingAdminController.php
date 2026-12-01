@@ -22,6 +22,7 @@ use Wurk\Billing\Support\Invoices;
 use Wurk\Billing\Support\Mandates;
 use Wurk\Billing\Support\Payments;
 use Wurk\Plans\Contracts\Catalog;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 
 /** WURK staff: invoice settings, a business's invoices and payments, and the failed-payment queue. */
@@ -33,7 +34,7 @@ final class BillingAdminController
     {
         Gate::authorize('invoices.manage');
 
-        return Inertia::render('Billing::Admin/InvoiceSettings', ['issuer' => $this->settings->issuer(), 'placeholder' => $this->settings->issuerIsPlaceholder(), 'refundDays' => $this->settings->refundDays(), 'dunning' => $this->settings->dunning(), 'trials' => $this->settings->trials()]);
+        return Inertia::render('Billing::Admin/InvoiceSettings', ['issuer' => $this->settings->issuer(), 'placeholder' => $this->settings->issuerIsPlaceholder(), 'refundDays' => $this->settings->refundDays(), 'dunning' => $this->settings->dunning(), 'trials' => $this->settings->trials(), 'extras' => self::extrasForm()]);
     }
 
     public function saveSettings(Request $request): RedirectResponse
@@ -75,6 +76,63 @@ final class BillingAdminController
         $audit->record('billing.trial_settings', 'platform', 'trials', $trials);
 
         return back()->with('status', 'Trial settings saved. They apply to new sign-ups.');
+    }
+
+    /**
+     * Package extras (Sprint 30b) as staff edit them: prices in rand including VAT (blank = an add-on isn't sold).
+     *
+     * @return array<string, mixed>
+     */
+    private static function extrasForm(): array
+    {
+        $e = app(PackageExtras::class)->all();
+        $rand = fn (int $excl) => round($excl * 1.15 / 100);
+        $addons = [];
+        foreach (array_unique([...array_keys(PackageExtras::ADDONS), ...array_keys($e['addons'])]) as $module) {
+            $addons[$module] = isset($e['addons'][$module]) ? $rand($e['addons'][$module]) : null;
+        }
+
+        return ['pause_on' => $e['pause']['on'], 'pause_rand' => $rand($e['pause']['monthly_cents']), 'addons' => $addons,
+            'yearly_bonus_credits' => $e['yearly_bonus_credits'], 'keep_days' => $e['closed']['keep_days'], 'delete' => $e['closed']['delete']];
+    }
+
+    /** Package extras (Sprint 30b): pause, add-ons, the yearly bonus, and closed businesses' data. */
+    public function saveExtras(Request $request, PackageExtras $extras, AuditLog $audit): RedirectResponse
+    {
+        Gate::authorize('invoices.manage');
+        $d = $request->validate([
+            'pause_on' => ['required', 'boolean'], 'pause_rand' => ['required', 'integer', 'min:0', 'max:5000'],
+            'addons' => ['array'], 'addons.*' => ['nullable', 'integer', 'min:1', 'max:20000'],
+            'yearly_bonus_credits' => ['required', 'integer', 'min:0', 'max:100000'],
+            'keep_days' => ['required', 'integer', 'min:30', 'max:3650'], 'delete' => ['required', 'boolean'],
+        ]);
+        // Prices are whole rand including VAT; each must come to exactly that once VAT is added (R79 can't; R78 and R80 can).
+        $unreachable = [];
+        $excl = function (int|string $rand, string $field) use (&$unreachable): int {
+            $cents = app(PackageExtras::class)->exclFor((int) $rand * 100);
+            if ($cents === null) {
+                $near = fn (int $step) => collect(range(1, 20))->map(fn ($i) => (int) $rand + $i * $step)->first(fn ($r) => $r > 0 && app(PackageExtras::class)->exclFor($r * 100) !== null);
+                $unreachable[$field] = "R{$rand} can’t be charged exactly once VAT is added. Try R".$near(-1).' or R'.$near(1).'.';
+            }
+
+            return (int) $cents;
+        };
+        $addons = [];
+        foreach ((array) ($d['addons'] ?? []) as $module => $rand) {
+            if (is_string($module) && preg_match('/^[a-z-]{2,60}$/', $module) === 1 && $rand !== null) {
+                $addons[$module] = $excl($rand, 'addons.'.$module);
+            }
+        }
+        $pauseCents = (int) $d['pause_rand'] === 0 ? 0 : $excl($d['pause_rand'], 'pause_rand');
+        if ($unreachable !== []) {
+            throw ValidationException::withMessages($unreachable);
+        }
+        $saved = ['pause' => ['on' => (bool) $d['pause_on'], 'monthly_cents' => $pauseCents], 'addons' => $addons,
+            'yearly_bonus_credits' => (int) $d['yearly_bonus_credits'], 'closed' => ['keep_days' => (int) $d['keep_days'], 'delete' => (bool) $d['delete']]];
+        $extras->save($saved, (string) $request->user()?->getAuthIdentifier());
+        $audit->record('billing.package_extras', 'platform', 'package_extras', $saved);
+
+        return back()->with('status', 'Package extras saved. Add-ons already bought keep their price.');
     }
 
     public function business(string $tenant): Response

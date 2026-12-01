@@ -12,6 +12,7 @@ use Wurk\Billing\Http\Controllers\BillingController;
 use Wurk\Billing\Http\Controllers\DebitOrderController;
 use Wurk\Billing\Http\Controllers\InvoiceDownloadController;
 use Wurk\Billing\Http\Controllers\PackageChangeController;
+use Wurk\Billing\Http\Controllers\PackageExtrasController;
 use Wurk\Billing\Http\Controllers\PaystackWebhookController;
 
 Route::tenant(function (): void {
@@ -24,6 +25,10 @@ Route::tenant(function (): void {
         Route::post('/card', [BillingController::class, 'updateCard'])->middleware('throttle:10,1,.card')->name('.card');
         Route::post('/cancel', [BillingController::class, 'cancel'])->middleware('throttle:10,1,.cancel')->name('.cancel'); // 30.4
         Route::post('/keep', [BillingController::class, 'keep'])->name('.keep');
+        Route::post('/pause', [PackageExtrasController::class, 'pause'])->middleware('throttle:10,1,.pause')->name('.pause'); // 30b
+        Route::post('/resume', [PackageExtrasController::class, 'resume'])->name('.resume');
+        Route::post('/addons', [PackageExtrasController::class, 'add'])->middleware('throttle:10,1,.addons')->name('.addons');
+        Route::delete('/addons/{module}', [PackageExtrasController::class, 'remove'])->where('module', '[a-z-]+')->name('.addons.remove');
         Route::get('/return', [BillingController::class, 'returned'])->name('.return');
         Route::post('/debit-order', [DebitOrderController::class, 'store'])->middleware('throttle:5,10,.debit-order')->name('.debit-order');
         Route::post('/debit-order/use-card', [DebitOrderController::class, 'useCard'])->name('.use-card');
@@ -50,6 +55,7 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::get('/billing/settings', [BillingAdminController::class, 'settings'])->name('admin.billing.settings');
     Route::put('/billing/settings', [BillingAdminController::class, 'saveSettings'])->name('admin.billing.settings.save');
     Route::put('/billing/trials', [BillingAdminController::class, 'saveTrials'])->name('admin.billing.trials'); // 30
+    Route::put('/billing/extras', [BillingAdminController::class, 'saveExtras'])->name('admin.billing.extras'); // 30b
     Route::post('/billing/payments/{payment}/chargeback', [BillingAdminController::class, 'chargeback'])->name('admin.billing.chargeback');
     Route::get('/billing/failed', [BillingAdminController::class, 'queue'])->name('admin.billing.failed');
     Route::get('/businesses/{tenant}/billing', [BillingAdminController::class, 'business'])->name('admin.businesses.billing');

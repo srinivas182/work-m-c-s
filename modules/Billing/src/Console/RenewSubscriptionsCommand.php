@@ -43,12 +43,13 @@ final class RenewSubscriptionsCommand extends Command
                 continue;
             }
 
-            $details = ['package' => $sub['package_key'], 'period' => $sub['period'], 'renewal_of' => $sub['current_period_end']];
+            $details = ['package' => $sub['package_key'], 'period' => $sub['period'], 'renewal_of' => $sub['current_period_end'], 'kind' => $sub['charge_kind'],
+                'addons' => $sub['charge_kind'] === 'pause' ? [] : TrialsCommand::addonKeys($sub, $sub['current_period_end'])];
             $mandate = $mandates->active($tenantId);
             // Debit orders settle days later: a pending collection is "submitted", not failed.
             $payment = $mandate !== null
-                ? $mandates->collect($mandate, $tenantId, $sub['period_cents'], $details)
-                : $payments->chargeSaved($tenantId, 'subscription', $sub['period_cents'], $details);
+                ? $mandates->collect($mandate, $tenantId, $sub['charge_cents'], $details)
+                : $payments->chargeSaved($tenantId, 'subscription', $sub['charge_cents'], $details);
 
             if (in_array($payment->status, ['succeeded', 'pending'], true)) {
                 $renewed++;

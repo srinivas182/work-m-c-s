@@ -25,8 +25,10 @@ interface Catalog
 
     /**
      * A business's subscription (package type: self_managed | managed) with the price of one billing period (cents, excl. VAT).
+     * `charge_cents` is what the next payment takes (excl. VAT): the package plus its add-ons, or the pause price for a
+     * month that's paused (`charge_kind` package | pause, Sprint 30b).
      *
-     * @return array{package_id: string, package: string, package_key: string, package_type: string, version: int, status: string, period: string, period_cents: int, monthly_credits: int, prepaid: bool, monthly_cents: int, trial_ends_at: string|null, current_period_start: string|null, current_period_end: string|null, past_due_since: string|null, pending: array{package: string, period: string}|null, cancel_at: string|null}|null
+     * @return array{package_id: string, package: string, package_key: string, package_type: string, version: int, status: string, period: string, period_cents: int, monthly_credits: int, prepaid: bool, monthly_cents: int, trial_ends_at: string|null, current_period_start: string|null, current_period_end: string|null, past_due_since: string|null, pending: array{package: string, period: string}|null, cancel_at: string|null, paused_from: string|null, paused_until: string|null, paused: bool, addons: list<array{module: string, monthly_cents: int, ends_at: string|null}>, package_modules: list<string>, charge_cents: int, charge_kind: string}|null
      */
     public function subscriptionOf(string $tenantId): ?array;
 
@@ -94,4 +96,35 @@ interface Catalog
      * @return list<string>
      */
     public function prepaidSubscribers(): array;
+
+    /**
+     * Pauses a monthly package from the end of the paid period for 1–3 months at the pause price (Sprint 30b).
+     *
+     * @return array{from: \DateTimeInterface, until: \DateTimeInterface}
+     *
+     * @throws \DomainException when the business can't pause (trial, yearly, unpaid, closing, already paused)
+     */
+    public function pause(string $tenantId, int $months, ?string $by): array;
+
+    /** Ends or calls off a pause. A pause that's started ends now and the package is charged again straight away. */
+    public function resume(string $tenantId, ?string $by): void;
+
+    /**
+     * Adds a module to the business's package at today's add-on price (Sprint 30b). Charging for it is Billing's job.
+     *
+     * @throws \DomainException when the module isn't sold as an add-on or the package already has it
+     */
+    public function addAddon(string $tenantId, string $moduleKey, ?string $by): void;
+
+    /** Removes an add-on at the end of the period it's paid for (now during a trial). Returns when it goes. */
+    public function removeAddon(string $tenantId, string $moduleKey, ?string $by): ?\DateTimeInterface;
+
+    /**
+     * Closed businesses (Sprint 30b: data kept for a while, then removed).
+     *
+     * @return list<array{tenant_id: string, closed_at: string, warned: bool}>
+     */
+    public function closedBusinesses(): array;
+
+    public function markClosureWarned(string $tenantId): void;
 }

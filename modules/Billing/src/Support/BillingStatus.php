@@ -45,6 +45,14 @@ final readonly class BillingStatus
         };
     }
 
+    /** When a pause that's on now ends (30b), or null. */
+    public function pausedUntil(string $tenantId): ?Carbon
+    {
+        $sub = $this->catalog->subscriptionOf($tenantId);
+
+        return $sub !== null && $sub['paused'] && $sub['paused_until'] !== null ? Carbon::parse($sub['paused_until']) : null;
+    }
+
     /** The trial waits for a card (or a debit order) when WURK asks for one and card payments are set up. */
     public function cardFirst(string $tenantId): bool
     {

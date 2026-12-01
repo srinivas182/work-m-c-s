@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Wurk\Plans\Support;
 
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Plans\Models\EntitlementOverride;
 use Wurk\Plans\Models\Package;
 use Wurk\Plans\Models\PackageVersion;
+use Wurk\Plans\Models\SubscriptionAddon;
 use Wurk\Plans\Models\TenantSubscription;
 use Wurk\Security\Contracts\PlatformSettings;
 
@@ -89,6 +91,15 @@ final class EntitlementService implements Entitlements
             $modules = $override->granted
                 ? array_values(array_unique([...$modules, $override->module_key]))
                 : array_values(array_diff($modules, [$override->module_key]));
+        }
+        // 30b: modules added to the package, and a pause keeping only the website and the customers it brings in.
+        foreach (SubscriptionAddon::query()->where('tenant_id', $tenantId)->get() as $addon) {
+            if ($addon->liveAt(now())) {
+                $modules = array_values(array_unique([...$modules, $addon->module_key]));
+            }
+        }
+        if ($subscription?->paused_from !== null && $subscription->paused_until !== null && $subscription->paused_from->isPast() && $subscription->paused_until->isFuture()) {
+            $modules = array_values(array_intersect($modules, PackageExtras::PAUSED_MODULES));
         }
         if ($subscription?->status === 'cancelled') {
             $modules = []; // 30.4: closed; Billing stays open to start again

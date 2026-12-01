@@ -1,8 +1,56 @@
 import { PriceCards, type SalePackage } from '../components/PriceCards';
 import { Site, type SiteProps } from '../components/Site';
 
+interface Extras {
+  pause_cents: number | null;
+  addon_from_cents: number | null;
+  yearly_bonus_credits: number;
+}
+
+const rands = (cents: number) => `R${Math.round(cents / 100).toLocaleString('en-ZA')}`;
+
+/** What makes the packages bend with the business (30b): no lock-in, pause, add one thing, pay yearly. */
+function Flexible({ extras }: { extras: Extras }) {
+  const tiles = [
+    {
+      title: 'No contract',
+      text: 'Pay monthly and cancel any time on your Billing page. Cancel a trial before it ends and you pay nothing.',
+    },
+    extras.pause_cents !== null && {
+      title: `Pause for ${rands(extras.pause_cents)} a month`,
+      text: 'Quiet season, renovating or on leave? Pause for up to 3 months. Your website and chat stay on, and every customer and booking is kept.',
+    },
+    extras.addon_from_cents !== null && {
+      title: `Add one feature from ${rands(extras.addon_from_cents)}`,
+      text: 'Need just the shop or loyalty cards? Add one feature to your package instead of upgrading the whole thing.',
+    },
+    {
+      title: 'Pay yearly: 2 months free',
+      text:
+        extras.yearly_bonus_credits > 0
+          ? `And ${extras.yearly_bonus_credits.toLocaleString('en-ZA')} bonus AI credits every year.`
+          : 'Twelve months for the price of ten.',
+    },
+  ].filter((t): t is { title: string; text: string } => Boolean(t));
+  return (
+    <section aria-labelledby="flexible" className="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
+      <h2 id="flexible" className="font-display text-3xl font-extrabold tracking-[-0.02em]">
+        Bends with your business
+      </h2>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((t) => (
+          <li key={t.title} className="rounded-2xl bg-white p-6 ring-1 ring-[#E7E3F5]">
+            <h3 className="font-semibold">{t.title}</h3>
+            <p className="mt-2 text-sm text-[#4D4766]">{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function Pricing(
-  props: SiteProps & { packages: SalePackage[]; foundingLeft?: number | null },
+  props: SiteProps & { packages: SalePackage[]; foundingLeft?: number | null; extras?: Extras },
 ) {
   return (
     <Site
@@ -29,6 +77,7 @@ export default function Pricing(
           />
         </div>
       </section>
+      {props.extras && <Flexible extras={props.extras} />}
     </Site>
   );
 }

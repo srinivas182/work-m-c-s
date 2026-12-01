@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace Wurk\Plans\Support;
 
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Plans\Events\SubscriptionChanged;
 use Wurk\Plans\Models\Package;
+use Wurk\Plans\Models\SubscriptionAddon;
 use Wurk\Plans\Models\TenantSubscription;
 
 final readonly class EloquentCatalog implements Catalog
 {
-    public function __construct(private Entitlements $entitlements, private AuditLog $audit) {}
+    public function __construct(private Entitlements $entitlements, private AuditLog $audit, private PackageExtras $extras) {}
 
     public function onSale(): array
     {
@@ -42,6 +46,7 @@ final readonly class EloquentCatalog implements Catalog
             return null;
         }
 
+        $addons = SubscriptionAddon::query()->where('tenant_id', $tenantId)->orderBy('module_key')->get();
         $pending = $s->pending_package_id === null && $s->pending_period === null ? null : [
             'package' => (string) (Package::query()->whereKey((string) ($s->pending_package_id ?? $s->package_id))->value('name') ?? ''),
             'period' => $s->pending_period ?? $s->billing_period,
@@ -65,7 +70,40 @@ final readonly class EloquentCatalog implements Catalog
             'past_due_since' => $s->past_due_since?->toIso8601String(),
             'pending' => $pending,
             'cancel_at' => $s->cancel_at?->toIso8601String(),
+            'paused_from' => $s->paused_from?->toIso8601String(),
+            'paused_until' => $s->paused_until?->toIso8601String(),
+            'paused' => self::pausedAt($s, now()),
+            'addons' => array_values($addons->map(fn (SubscriptionAddon $a) => ['module' => $a->module_key, 'monthly_cents' => $a->monthly_cents, 'ends_at' => $a->ends_at?->toIso8601String()])->all()),
+            'package_modules' => array_values($s->version->modules), // what the package itself includes (add-ons aside)
+            ...$this->nextCharge($s, $addons),
         ];
+    }
+
+    /** @return bool the subscription is paused at $at (30b) */
+    private static function pausedAt(TenantSubscription $s, \DateTimeInterface $at): bool
+    {
+        return $s->paused_from !== null && $s->paused_until !== null && $s->paused_from->lessThanOrEqualTo($at) && $s->paused_until->greaterThan($at);
+    }
+
+    /**
+     * What the next payment takes: the pause price for a paused month, otherwise the package and the add-ons still on
+     * at that moment (a yearly period pays 10 months of each add-on, like the package).
+     *
+     * @param  Collection<int, SubscriptionAddon>  $addons
+     * @return array{charge_cents: int, charge_kind: string}
+     */
+    private function nextCharge(TenantSubscription $s, Collection $addons): array
+    {
+        $version = $s->version;
+        $yearly = $s->billing_period === 'yearly';
+        $at = ($s->status === 'trial' ? $s->trial_ends_at : $s->current_period_end) ?? now();
+        if (self::pausedAt($s, $at)) {
+            return ['charge_cents' => $this->extras->all()['pause']['monthly_cents'], 'charge_kind' => 'pause'];
+        }
+        $base = $version === null ? 0 : ($yearly ? $version->yearly_price_cents : $version->monthly_price_cents);
+        $extra = $addons->filter(fn (SubscriptionAddon $a) => $a->liveAt($at))->sum(fn (SubscriptionAddon $a) => $a->monthly_cents * ($yearly ? 10 : 1));
+
+        return ['charge_cents' => $base + (int) $extra, 'charge_kind' => 'package'];
     }
 
     public function suspendForNonPayment(string $tenantId): void
@@ -125,7 +163,7 @@ final readonly class EloquentCatalog implements Catalog
     {
         TenantSubscription::query()->whereKey($tenantId)->update([
             'status' => 'active', 'current_period_start' => $periodStart, 'current_period_end' => $periodEnd, 'past_due_since' => null,
-            'cancel_at' => null, // paying again after cancelling (or closing) carries on (30.4)
+            'cancel_at' => null, 'closure_warned_at' => null, // paying again after cancelling (or closing) carries on (30.4)
         ]);
         $this->entitlements->flush();
         $this->audit->record('subscription.paid', 'tenant', $tenantId, ['until' => $periodEnd->format(DATE_ATOM)], ['platform' => true]);
@@ -233,5 +271,87 @@ final readonly class EloquentCatalog implements Catalog
         $this->audit->record('subscription.started', 'tenant', $tenantId, ['package' => $package->key, 'version' => $version->version, 'period' => $period, 'status' => $subscription->status], ['platform' => true]);
 
         return ['status' => $subscription->status, 'trial_ends_at' => $subscription->trial_ends_at?->toIso8601String()];
+    }
+
+    public function pause(string $tenantId, int $months, ?string $by): array
+    {
+        $s = TenantSubscription::query()->with('version')->find($tenantId);
+        $why = match (true) {
+            ! $this->extras->all()['pause']['on'] => 'Pausing isn’t available at the moment.',
+            $s === null || $s->status !== 'active' || $s->current_period_end === null => 'Only a paid package can be paused. During a trial, cancel instead — you pay nothing.',
+            $s->billing_period !== 'monthly' || (bool) $s->version?->prepaid => 'A yearly or pay-as-you-go package can’t be paused.',
+            $s->cancel_at !== null => 'Your business is closing; keep it first if you want to pause.',
+            $s->paused_until !== null && $s->paused_until->isFuture() => 'Your business is already paused.',
+            $months < 1 || $months > PackageExtras::MAX_PAUSE_MONTHS => 'Pause for 1 to '.PackageExtras::MAX_PAUSE_MONTHS.' months.',
+            default => null,
+        };
+        if ($why !== null || $s === null || $s->current_period_end === null) {
+            throw new \DomainException((string) $why);
+        }
+        $from = $s->current_period_end->toImmutable();
+        $until = $from->addMonthsNoOverflow($months);
+        $s->update(['paused_from' => $from, 'paused_until' => $until, 'pending_package_id' => null, 'pending_period' => null]);
+        $this->audit->record('subscription.paused', 'tenant', $tenantId, ['from' => $from->toIso8601String(), 'until' => $until->toIso8601String(), 'by' => $by], ['platform' => true]);
+
+        return ['from' => $from, 'until' => $until];
+    }
+
+    public function resume(string $tenantId, ?string $by): void
+    {
+        $s = TenantSubscription::query()->find($tenantId);
+        if ($s === null || $s->paused_until === null || $s->paused_until->isPast()) {
+            return;
+        }
+        if ($s->paused_from !== null && $s->paused_from->isFuture()) {
+            $s->update(['paused_from' => null, 'paused_until' => null]); // called off before it started
+        } else {
+            // Back now: the pause ends and the package is charged at the next renewal run (within the hour).
+            $s->update(['paused_until' => now(), 'current_period_end' => now()]);
+        }
+        $this->entitlements->flush();
+        $this->audit->record('subscription.resumed', 'tenant', $tenantId, ['by' => $by], ['platform' => true]);
+    }
+
+    public function addAddon(string $tenantId, string $moduleKey, ?string $by): void
+    {
+        $price = $this->extras->addonPrice($moduleKey);
+        $s = TenantSubscription::query()->with('version')->find($tenantId);
+        if ($price === null || $s === null || in_array($s->status, ['cancelled'], true)) {
+            throw new \DomainException('This feature can’t be added to your package.');
+        }
+        if (in_array($moduleKey, $s->version->modules ?? [], true)) {
+            throw new \DomainException('Your package already includes this.');
+        }
+        SubscriptionAddon::query()->updateOrCreate(['tenant_id' => $tenantId, 'module_key' => $moduleKey], ['monthly_cents' => $price, 'added_at' => now(), 'ends_at' => null, 'added_by' => $by]);
+        $this->entitlements->flush();
+        $this->audit->record('subscription.addon_added', 'tenant', $tenantId, ['module' => $moduleKey, 'monthly' => $price / 100, 'by' => $by], ['platform' => true]);
+    }
+
+    public function removeAddon(string $tenantId, string $moduleKey, ?string $by): ?\DateTimeInterface
+    {
+        $a = SubscriptionAddon::query()->where('tenant_id', $tenantId)->where('module_key', $moduleKey)->first();
+        $s = TenantSubscription::query()->find($tenantId);
+        if ($a === null || $s === null) {
+            return null;
+        }
+        $at = $s->status !== 'trial' && $s->current_period_end !== null && $s->current_period_end->isFuture() ? $s->current_period_end : now();
+        SubscriptionAddon::query()->where('tenant_id', $tenantId)->where('module_key', $moduleKey)->update(['ends_at' => $at]);
+        $this->entitlements->flush();
+        $this->audit->record('subscription.addon_removed', 'tenant', $tenantId, ['module' => $moduleKey, 'at' => $at->toIso8601String(), 'by' => $by], ['platform' => true]);
+
+        return $at;
+    }
+
+    public function closedBusinesses(): array
+    {
+        return array_values(TenantSubscription::query()->where('status', 'cancelled')
+            ->whereIn('tenant_id', DB::table('tenants')->where('status', '!=', 'deleted')->select('id'))->get() // removed already: done
+            ->map(fn (TenantSubscription $s) => ['tenant_id' => $s->tenant_id, 'closed_at' => ($s->cancel_at ?? $s->updated_at ?? now())->toIso8601String(), 'warned' => $s->closure_warned_at !== null])
+            ->all());
+    }
+
+    public function markClosureWarned(string $tenantId): void
+    {
+        TenantSubscription::query()->whereKey($tenantId)->update(['closure_warned_at' => now()]);
     }
 }

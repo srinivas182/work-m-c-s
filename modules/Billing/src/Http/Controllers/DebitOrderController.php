@@ -38,7 +38,7 @@ final class DebitOrderController
 
         $sub = $catalog->subscriptionOf($this->context->id()) ?? abort(404);
         // DebiCheck mandates carry a maximum; allow 50% headroom for VAT and price changes.
-        $max = (int) ($sub['period_cents'] * 1.5);
+        $max = (int) ($sub['charge_cents'] * 1.5);
         $this->mandates->create($this->context->id(), [
             'holder_name' => (string) $data['holder_name'], 'id_number' => preg_replace('/\D/', '', (string) $data['id_number']) ?? '',
             'bank' => (string) $data['bank'], 'branch_code' => (string) $data['branch_code'], 'account_number' => (string) $data['account_number'],

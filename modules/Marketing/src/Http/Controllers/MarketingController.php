@@ -13,6 +13,7 @@ use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndustryPages;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Plans\Contracts\Catalog;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Security\Contracts\PlatformSettings;
 use Wurk\Website\Contracts\SiteTemplates;
 
@@ -45,7 +46,11 @@ final class MarketingController
     {
         $packages = $this->catalog->onSale();
 
-        return $this->page('Marketing::Pricing', ['packages' => $packages, 'foundingLeft' => $site->foundingPlacesLeft()], jsonLd: [$this->software($packages)]);
+        $e = app(PackageExtras::class)->all(); // 30b
+        $extras = ['pause_cents' => $e['pause']['on'] ? (int) round($e['pause']['monthly_cents'] * 1.15) : null,
+            'addon_from_cents' => $e['addons'] === [] ? null : (int) round(min($e['addons']) * 1.15), 'yearly_bonus_credits' => $e['yearly_bonus_credits']];
+
+        return $this->page('Marketing::Pricing', ['packages' => $packages, 'foundingLeft' => $site->foundingPlacesLeft(), 'extras' => $extras], jsonLd: [$this->software($packages)]);
     }
 
     /** An industry's page (29.1): what WURK does for that trade, its three designs, the price and its questions. */
@@ -101,7 +106,7 @@ final class MarketingController
             'page' => $page,
             'company' => ['name' => (string) ($issuer['name'] ?? config('wurk.company.name')), 'address' => $issuer['address'] ?? null, 'registration' => $issuer['registration'] ?? null],
             'contact' => ['support' => (string) config('wurk.support_email'), 'privacy' => (string) config('wurk.company.privacy_email'), 'security' => (string) config('wurk.security.contact')],
-            'updated' => '1 December 2026',
+            'updated' => '2 December 2026',
         ]);
     }
 

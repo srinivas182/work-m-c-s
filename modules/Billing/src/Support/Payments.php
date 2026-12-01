@@ -18,6 +18,7 @@ use Wurk\Billing\Models\PaymentMethod;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Payments\Contracts\PlatformPayments;
 use Wurk\Plans\Contracts\Catalog;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Regions\Contracts\Countries;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
@@ -37,6 +38,7 @@ final readonly class Payments
         private TenantContext $context,
         private CreditWallet $wallet,
         private AuditLog $audit,
+        private PackageExtras $extras,
     ) {}
 
     /**
@@ -157,12 +159,25 @@ final readonly class Payments
                     }
                 }
             }
-            $end = ($sub['period'] ?? 'monthly') === 'yearly' ? $start->addYear() : $start->addMonth();
+            $paused = ($payment->details['kind'] ?? null) === 'pause'; // 30b: a paused month
+            $end = ! $paused && ($sub['period'] ?? 'monthly') === 'yearly' ? $start->addYear() : $start->addMonth();
             $this->catalog->markPaid($payment->tenant_id, $start, $end);
 
-            $credits = (int) ($sub['monthly_credits'] ?? 0);
+            $credits = $paused ? 0 : (int) ($sub['monthly_credits'] ?? 0);
             if ($credits > 0) {
                 $this->context->run($tenant, fn () => $this->wallet->grant('allowance', $credits * 1000, 'allowance:'.$start->format('Y-m'), "Monthly allowance ({$credits} credits)"));
+            }
+            $bonus = $this->extras->all()['yearly_bonus_credits'];
+            if (! $paused && ($sub['period'] ?? '') === 'yearly' && $bonus > 0) { // 30b: a thank-you for paying yearly
+                $this->context->run($tenant, fn () => $this->wallet->grant('purchase', $bonus * 1000, 'yearly-bonus:'.$start->format('Y-m-d'), "Yearly bonus ({$bonus} credits)"));
+            }
+        }
+
+        if ($payment->purpose === 'addon') {
+            try {
+                $this->catalog->addAddon($payment->tenant_id, (string) ($payment->details['module'] ?? ''), isset($payment->details['by']) ? (string) $payment->details['by'] : null);
+            } catch (\DomainException) {
+                // already in the package by now (an upgrade while paying): nothing to add
             }
         }
 

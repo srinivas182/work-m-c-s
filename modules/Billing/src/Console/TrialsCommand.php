@@ -42,7 +42,7 @@ final class TrialsCommand extends Command
             if ($account !== null && $account->billing_email !== '') {
                 $method = $payments->defaultMethod($tenantId);
                 $card = $method !== null ? trim(($method->brand ?? 'card').' ending '.$method->last4) : ($mandates->active($tenantId) !== null ? 'debit order' : null);
-                $amount = 'R'.number_format((int) round($sub['period_cents'] * 1.15) / 100, 2, '.', ',');
+                $amount = 'R'.number_format((int) round($sub['charge_cents'] * 1.15) / 100, 2, '.', ',');
                 Mail::to($account->billing_email)->send(new TrialEndingMail($tenant->displayName(), $sub['package'], Carbon::parse($sub['trial_ends_at'])->timezone('Africa/Johannesburg')->format('j F Y'),
                     str_ends_with($amount, '.00') ? substr($amount, 0, -3) : $amount, $card, 'https://'.config('wurk.domains.app').'/'.$tenant->handle().'/settings/billing'));
             }
@@ -55,7 +55,7 @@ final class TrialsCommand extends Command
             if ($sub === null || $sub['trial_ends_at'] === null || $sub['prepaid']) {
                 continue;
             }
-            $details = ['package' => $sub['package_key'], 'period' => $sub['period'], 'trial_end' => $sub['trial_ends_at']];
+            $details = ['package' => $sub['package_key'], 'period' => $sub['period'], 'trial_end' => $sub['trial_ends_at'], 'addons' => self::addonKeys($sub)];
             $already = Payment::query()->where('tenant_id', $tenantId)->where('purpose', 'subscription')->whereIn('status', ['pending', 'succeeded'])
                 ->where('details->trial_end', $sub['trial_ends_at'])->exists();
             if ($already) {
@@ -67,8 +67,8 @@ final class TrialsCommand extends Command
             }
             try {
                 $payment = $mandate !== null
-                    ? $mandates->collect($mandate, $tenantId, $sub['period_cents'], $details)
-                    : $payments->chargeSaved($tenantId, 'subscription', $sub['period_cents'], $details);
+                    ? $mandates->collect($mandate, $tenantId, $sub['charge_cents'], $details)
+                    : $payments->chargeSaved($tenantId, 'subscription', $sub['charge_cents'], $details);
                 in_array($payment->status, ['succeeded', 'pending'], true) ? $charged++ : $declined++;
             } catch (Throwable $e) {
                 report($e);
@@ -80,5 +80,18 @@ final class TrialsCommand extends Command
         $this->components->info("Reminded {$reminded}, charged {$charged}, declined {$declined}, closed {$closed}.");
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The add-ons a charge covers (for the invoice line).
+     *
+     * @param  array{addons: list<array{module: string, monthly_cents: int, ends_at: string|null}>, trial_ends_at: string|null}  $sub
+     * @return list<string>
+     */
+    public static function addonKeys(array $sub, ?string $at = null): array
+    {
+        $at = Carbon::parse($at ?? $sub['trial_ends_at'] ?? 'now');
+
+        return array_values(array_map(fn ($a) => $a['module'], array_filter($sub['addons'], fn ($a) => $a['ends_at'] === null || Carbon::parse($a['ends_at'])->greaterThan($at))));
     }
 }
