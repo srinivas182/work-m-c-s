@@ -3,7 +3,7 @@
   "key": "barbershop-classic",
   "name": "Classic barbershop",
   "position": 1,
-  "description": "Timeless and warm: a proper chair, a hot towel and a sharp line-up.",
+  "description": "Traditional and trusted: cuts, hot towel shaves and beards, the barbers, and walk-ins or booking.",
   "definition": {
     "branding": {
       "primary": "#7C2D12",
@@ -19,17 +19,47 @@
           "page": "prices"
         },
         {
+          "label": "Shaves & beards",
+          "type": "page",
+          "page": "shaves"
+        },
+        {
+          "label": "Kids",
+          "type": "page",
+          "page": "kids"
+        },
+        {
           "label": "The barbers",
           "type": "page",
-          "page": "team"
+          "page": "barbers"
+        },
+        {
+          "label": "Gallery",
+          "type": "page",
+          "page": "gallery"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Book",
           "type": "page",
-          "page": "book"
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Prices",
+          "type": "page",
+          "page": "prices"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Classic barbershop — fades, shaves and beard work",
-        "seo_description": null,
+        "seo_title": "Traditional barbershop — {{business}}",
+        "seo_description": "Classic cuts, fades, beard trims and hot towel shaves. Walk-ins welcome, open from 07:30.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,7 +94,7 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/book",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
@@ -74,69 +104,106 @@
               "version": 2,
               "props": {
                 "layout": "split",
-                "heading": "Sharp cuts. Proper shaves. No rush.",
-                "text": "Fades, line-ups, beard work and hot-towel shaves — done properly, by barbers who know your style.",
+                "heading": "Proper haircuts. Proper shaves.",
+                "text": "A traditional barbershop where you’re greeted by name, cut with care and out the door on time.",
                 "primaryLabel": "Book a cut",
-                "primaryHref": "/book",
-                "secondaryLabel": "Prices",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
                 "secondaryHref": "/prices",
                 "facts": [
                   {
                     "text": "Walk-ins welcome"
                   },
                   {
-                    "text": "Open Saturdays"
+                    "text": "Open from 07:30"
+                  },
+                  {
+                    "text": "Pensioners R90 on Tuesdays"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/barbershop-classic/hero-1600.webp",
-                    "alt": "A barber giving a client a clean fade"
+                    "alt": "A barber giving a classic cut"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "The menu",
-                "intro": "Prices on the board in the shop. Ask about student days.",
+                "heading": "",
                 "note": "",
                 "items": [
                   {
-                    "name": "Fade",
-                    "description": "Skin, low, mid or high — finished with a line-up",
-                    "duration": "45 min",
-                    "price": 0,
-                    "from": false
+                    "value": "22 years",
+                    "label": "in Hatfield"
                   },
                   {
-                    "name": "Chiskop",
-                    "description": "Clean shave with a razor finish",
-                    "duration": "30 min",
-                    "price": 0,
-                    "from": false
+                    "value": "4",
+                    "label": "barbers"
                   },
                   {
-                    "name": "Beard trim & shape",
-                    "description": "Shaped, lined and oiled",
-                    "duration": "20 min",
-                    "price": 0,
-                    "from": false
+                    "value": "4.9★",
+                    "label": "600+ reviews"
                   },
                   {
-                    "name": "Hot-towel shave",
-                    "description": "Lather, straight razor and a cold towel to finish",
+                    "value": "7:30",
+                    "label": "opening time"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "The cuts",
+                "intro": "",
+                "note": "Pensioners: R90 cuts every Tuesday.",
+                "items": [
+                  {
+                    "name": "Classic cut",
+                    "description": "Scissor or clipper, wash and style.",
                     "duration": "40 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Kids’ cut",
-                    "description": "Under 12s, patient barbers",
+                    "name": "Skin fade",
+                    "description": "With line-up.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cut & beard",
+                    "description": "Cut plus beard shape and line-up.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Hot towel shave",
+                    "description": "Straight razor, hot towels, balm.",
+                    "duration": "40 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Beard trim & shape",
+                    "description": "Clippers, scissors and razor line.",
+                    "duration": "25 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Boys’ cut (under 12)",
+                    "description": "",
                     "duration": "30 min",
                     "price": 0,
                     "from": false
@@ -145,38 +212,91 @@
               }
             },
             {
-              "id": "story",
-              "type": "ImageText",
+              "id": "why",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "A barbershop, the way it should be",
-                "text": "Tell people when you opened, who taught you, and why your regulars keep coming back. Mention the music, the conversation and the coffee.",
-                "image": "/images/templates/barbershop-classic/chair-1600.webp",
-                "imageAlt": "The barber’s chair and mirror",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Why gentlemen keep coming back",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "On time",
+                    "text": "Book a slot and you’re in the chair when you arrive."
+                  },
+                  {
+                    "icon": "scissors",
+                    "title": "Craft, not speed",
+                    "text": "Scissor work, razor lines and a finish that grows out well."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Spotless tools",
+                    "text": "Clippers disinfected and a fresh towel for every client."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Three generations",
+                    "text": "Fathers, sons and grandsons — some since 2003."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "WhatsApp booking",
+                    "text": "Book, move or cancel your slot by message."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Fair prices",
+                    "text": "No upselling — just the cut you asked for."
+                  }
+                ]
               }
             },
             {
-              "id": "cuts",
+              "id": "shave",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "The hot towel shave",
+                "text": "Hot towels, pre-shave oil, a straight razor and a cold towel to finish. Twenty quiet minutes that might be the best part of your week.",
+                "image": "/images/templates/barbershop-classic/shave-1600.webp",
+                "imageAlt": "A hot towel shave",
+                "imageSide": "right",
+                "buttonLabel": "Book a shave",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "work",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Fresh from the chair",
+                "heading": "From our chairs",
                 "intro": "",
                 "images": [
                   {
                     "src": "/images/templates/barbershop-classic/cut-1-1600.webp",
-                    "alt": "A skin fade with a crisp line-up"
+                    "alt": "A sharp side part"
                   },
                   {
                     "src": "/images/templates/barbershop-classic/cut-2-1600.webp",
-                    "alt": "A beard trimmed and shaped"
+                    "alt": "A clean fade"
                   },
                   {
                     "src": "/images/templates/barbershop-classic/cut-3-1600.webp",
-                    "alt": "Twists on short natural hair"
+                    "alt": "A neat beard shape"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/shave-1600.webp",
+                    "alt": "A hot towel shave"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/kid-1600.webp",
+                    "alt": "A boy getting a haircut"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/chair-1600.webp",
+                    "alt": "Barber chairs and mirrors"
                   }
                 ]
               }
@@ -186,19 +306,78 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What the regulars say",
-                "items": []
+                "heading": "What our clients say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
-              "id": "cta",
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Walk in or book",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book online or walk in",
+                    "text": "Booking guarantees your time; walk-ins are served in order."
+                  },
+                  {
+                    "title": "Choose your barber",
+                    "text": "Or the first available."
+                  },
+                  {
+                    "title": "Sit back",
+                    "text": "Cut, shave, hot towel — and a coffee if you like."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you take walk-ins?",
+                    "answer": "Yes, every day. Booking online skips the queue — Saturday mornings get busy."
+                  },
+                  {
+                    "question": "How long does a fade take?",
+                    "answer": "About 45 minutes, including the line-up."
+                  },
+                  {
+                    "question": "Do you cut kids’ hair?",
+                    "answer": "Yes, from age 2. Weekday afternoons are quietest for little ones."
+                  },
+                  {
+                    "question": "How do you keep things clean?",
+                    "answer": "Clippers are disinfected between every client, with a fresh neck strip and towel every time."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Your chair is waiting",
-                "text": "Book a time, or walk in — we’ll fit you in.",
+                "heading": "Due for a cut?",
+                "text": "Book your barber and time in under a minute.",
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/book"
+                "buttonHref": "/booking"
               }
             },
             {
@@ -215,8 +394,8 @@
         "title": "Prices",
         "slug": "prices",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Barbershop prices — cuts, shaves and beards",
+        "seo_description": "Classic cut R160, skin fade R170, cut & beard R230, hot towel shave R180.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -226,71 +405,81 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/book",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Prices",
+                "text": "Clear prices, no surprises. All cuts include a wash and style.",
+                "primaryLabel": "Book a cut",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "cuts",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Cuts and shaves",
+                "heading": "Haircuts",
                 "intro": "",
-                "note": "Pensioners and students: ask about weekday specials.",
+                "note": "",
                 "items": [
                   {
-                    "name": "Fade",
-                    "description": "Any fade, with a line-up",
+                    "name": "Classic cut",
+                    "description": "Scissor or clipper.",
+                    "duration": "40 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Skin fade",
+                    "description": "",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Taper",
-                    "description": "Natural finish at the neck",
+                    "description": "",
                     "duration": "40 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Chiskop",
-                    "description": "Razor finish",
-                    "duration": "30 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Line-up only",
-                    "description": "Edges and beard line",
-                    "duration": "15 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Beard trim & shape",
-                    "description": "Shaped, lined and oiled",
+                    "name": "Buzz cut",
+                    "description": "One guard all over.",
                     "duration": "20 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Hot-towel shave",
-                    "description": "Straight razor",
-                    "duration": "40 min",
+                    "name": "Long hair cut & style",
+                    "description": "",
+                    "duration": "50 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Dye",
-                    "description": "Black or colour, cut not included",
+                    "name": "Boys’ cut (under 12)",
+                    "description": "",
                     "duration": "30 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Kids’ cut",
-                    "description": "Under 12s",
+                    "name": "Pensioners (Tuesdays)",
+                    "description": "",
                     "duration": "30 min",
                     "price": 0,
                     "from": false
@@ -299,34 +488,94 @@
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "beards",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Regulars",
+                "heading": "Shaves & beards",
                 "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "name": "Fresh every fortnight",
+                    "name": "Hot towel shave",
+                    "description": "",
+                    "duration": "40 min",
                     "price": 0,
-                    "from": false,
-                    "inclusions": "Two cuts a month, booked ahead, beard trim included",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/book"
+                    "from": false
                   },
                   {
-                    "name": "Groom & groomsmen",
+                    "name": "Beard trim & shape",
+                    "description": "",
+                    "duration": "25 min",
                     "price": 0,
-                    "from": false,
-                    "inclusions": "Cuts and shaves for the wedding party, at the shop or the venue",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/book"
+                    "from": false
+                  },
+                  {
+                    "name": "Beard line-up",
+                    "description": "",
+                    "duration": "15 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cut & beard",
+                    "description": "",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cut & hot towel shave",
+                    "description": "",
+                    "duration": "1.25 hrs",
+                    "price": 0,
+                    "from": false
                   }
                 ]
+              }
+            },
+            {
+              "id": "extras",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Extras",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Eyebrow tidy",
+                    "description": "",
+                    "duration": "5 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Hot towel face treat",
+                    "description": "",
+                    "duration": "10 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Grey blending",
+                    "description": "",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Ready?",
+                "text": "Choose your barber and time.",
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking"
               }
             },
             {
@@ -339,9 +588,9 @@
         }
       },
       {
-        "key": "team",
-        "title": "The barbers",
-        "slug": "team",
+        "key": "shaves",
+        "title": "Shaves & beards",
+        "slug": "shaves",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -354,8 +603,182 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/book",
+                "buttonHref": "/booking",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Shaves & beards",
+                "text": "Straight razors, hot towels and beard shapes that suit your face.",
+                "primaryLabel": "Book a shave",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/shave-1600.webp",
+                    "alt": "A hot towel shave"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "ritual",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "The shave ritual",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Hot towel",
+                    "text": "Softens the beard and opens the pores."
+                  },
+                  {
+                    "title": "Oil & lather",
+                    "text": "Pre-shave oil, then a rich lather brushed in."
+                  },
+                  {
+                    "title": "Straight razor",
+                    "text": "Two careful passes, with the grain then across."
+                  },
+                  {
+                    "title": "Cold towel & balm",
+                    "text": "Closes the pores and calms the skin."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "beard",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Beard shaping",
+                "text": "We shape to your jaw and cheekbones, line up with a razor and finish with oil. Growing it out? We’ll keep it tidy through the awkward stage.",
+                "image": "/images/templates/barbershop-classic/cut-3-1600.webp",
+                "imageAlt": "A neat beard shape",
+                "imageSide": "left",
+                "buttonLabel": "Book a beard trim",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Shave questions",
+                "items": [
+                  {
+                    "question": "I have sensitive skin — can I have a razor shave?",
+                    "answer": "Yes. Tell us, and we use a sensitive-skin lather and a single pass."
+                  },
+                  {
+                    "question": "How often should I trim my beard?",
+                    "answer": "Every two to three weeks keeps the shape."
+                  },
+                  {
+                    "question": "What beard oil should I use?",
+                    "answer": "A light oil with jojoba or argan, a few drops daily after washing. Our barbers will show you how much."
+                  },
+                  {
+                    "question": "Can I shave myself between visits?",
+                    "answer": "Yes — shave with the grain after a warm shower, and use a fresh blade."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "oil",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Beard care between visits",
+                "text": "Wash your beard two or three times a week, then work in a few drops of oil while it’s damp. Brush it into shape and trim only the stray hairs — leave the outline to us.",
+                "image": "/images/templates/barbershop-classic/oil-1600.webp",
+                "imageAlt": "Beard oil being applied",
+                "imageSide": "right",
+                "buttonLabel": "Book a beard trim",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "tips",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Shaving at home, the barber’s way",
+                "text": "Shave after a warm shower when the hair is soft. Use a proper shaving cream rather than soap, lather with a brush to lift the hairs, and always shave with the grain first. Rinse with cold water and finish with an alcohol-free balm.\n\nIf you get razor bumps — common with curly beard hair — try a single-blade razor, never stretch the skin, and leave a little length rather than shaving to the skin. Book a hot towel shave every few weeks to reset your skin."
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Treat yourself",
+                "text": "A hot towel shave is 40 minutes well spent.",
+                "buttonLabel": "Book a shave",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "barbers",
+        "title": "The barbers",
+        "slug": "barbers",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Meet the barbers",
+                "text": "Four barbers, 60 years of experience between them.",
+                "primaryLabel": "Book with your barber",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/barber-1600.webp",
+                    "alt": "A barber at his chair"
+                  }
+                ],
+                "autoplay": false
               }
             },
             {
@@ -363,18 +786,34 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "The barbers",
-                "intro": "Each barber, their speciality and the days they work.",
+                "heading": "The team",
+                "intro": "Choose your barber when you book.",
                 "people": []
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
+              "id": "shop",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Late nights on Fridays. Closed on public holidays unless we say so."
+                "heading": "Our shop",
+                "text": "Leather chairs, a proper wash basin, coffee on the go and the rugby on Saturdays. It’s been the same corner shop since 2003 — just with online booking now.",
+                "image": "/images/templates/barbershop-classic/chair-1600.webp",
+                "imageAlt": "Barber chairs and mirrors",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book your barber",
+                "text": "Online, in under a minute.",
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking"
               }
             },
             {
@@ -387,9 +826,9 @@
         }
       },
       {
-        "key": "book",
-        "title": "Book",
-        "slug": "book",
+        "key": "kids",
+        "title": "Kids & school cuts",
+        "slug": "kids",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -402,7 +841,291 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/book",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Kids’ cuts without the tears",
+                "text": "Patient barbers, a booster seat and a lollipop at the end.",
+                "primaryLabel": "Book a kids’ cut",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/kid-1600.webp",
+                    "alt": "A boy getting a haircut"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Kids’ prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "First haircut",
+                    "description": "With a certificate and a lock of hair.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Boys’ cut (under 12)",
+                    "description": "",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "School cut",
+                    "description": "Neat and within school rules.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Teen fade (12–17)",
+                    "description": "",
+                    "duration": "40 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tips",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Tips for a happy first cut",
+                "text": "Come after a nap and a snack, bring a favourite toy, and book a weekday afternoon when it’s quiet. We go at your child’s pace — and we’ll stop and try again next time if they’re not ready."
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Back-to-school cuts",
+                "text": "Book early in January — slots fill fast.",
+                "buttonLabel": "Book a kids’ cut",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "gallery",
+        "title": "Gallery",
+        "slug": "gallery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Our work",
+                "text": "Cuts, fades, beards and shaves from our chairs.",
+                "primaryLabel": "Book a cut",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "all",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent cuts",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/cut-1-1600.webp",
+                    "alt": "A sharp side part"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/cut-2-1600.webp",
+                    "alt": "A clean fade"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/cut-3-1600.webp",
+                    "alt": "A neat beard shape"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/shave-1600.webp",
+                    "alt": "A hot towel shave"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/kid-1600.webp",
+                    "alt": "A boy getting a haircut"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/tools-1600.webp",
+                    "alt": "Combs, clippers and razors"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/chair-1600.webp",
+                    "alt": "Barber chairs and mirrors"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/hero-1600.webp",
+                    "alt": "A barber giving a classic cut"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Questions",
+                "text": "Walk-ins, booking, kids and payment.",
+                "primaryLabel": "Book a cut",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "items": [
+                  {
+                    "question": "Do you take walk-ins?",
+                    "answer": "Yes, every day. Booking online skips the queue — Saturday mornings get busy."
+                  },
+                  {
+                    "question": "How long does a fade take?",
+                    "answer": "About 45 minutes, including the line-up."
+                  },
+                  {
+                    "question": "Do you cut kids’ hair?",
+                    "answer": "Yes, from age 2. Weekday afternoons are quietest for little ones."
+                  },
+                  {
+                    "question": "How do you keep things clean?",
+                    "answer": "Clippers are disinfected between every client, with a fresh neck strip and towel every time."
+                  },
+                  {
+                    "question": "How can I pay?",
+                    "answer": "Card, cash, SnapScan or EFT."
+                  },
+                  {
+                    "question": "Can I book my favourite barber?",
+                    "answer": "Yes — choose your barber when you book online."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Street parking in front of the shop and in the centre behind us."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
@@ -412,8 +1135,8 @@
               "version": 1,
               "props": {
                 "mode": "appointments",
-                "heading": "Book online",
-                "intro": "Choose a service and a time that suits you.",
+                "heading": "Book your cut",
+                "intro": "Choose your barber and time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -424,8 +1147,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Visit the shop",
-                "intro": "Walk in, or book a chair so you don’t wait.",
+                "heading": "Walk in or call",
+                "intro": "Corner of Burnett and Hilda Street, Hatfield.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -433,13 +1156,22 @@
               }
             },
             {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
               "id": "directions",
               "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Find the shop",
+                "heading": "Find us",
                 "address": "",
-                "landmark": "Tell people what the shop is next to.",
+                "landmark": "Next to the bookshop, opposite the Gautrain station",
                 "showMap": true
               }
             },
@@ -452,6 +1184,328 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "The Gentlemen’s Chair",
+      "place": "Hatfield, Pretoria",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Classic cut",
+              "description": "Scissor or clipper, wash and style.",
+              "duration": "40 min",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Skin fade",
+              "description": "With line-up.",
+              "duration": "45 min",
+              "price": 17000,
+              "from": false
+            },
+            {
+              "name": "Cut & beard",
+              "description": "Cut plus beard shape and line-up.",
+              "duration": "1 hr",
+              "price": 23000,
+              "from": false
+            },
+            {
+              "name": "Hot towel shave",
+              "description": "Straight razor, hot towels, balm.",
+              "duration": "40 min",
+              "price": 18000,
+              "from": false
+            },
+            {
+              "name": "Beard trim & shape",
+              "description": "Clippers, scissors and razor line.",
+              "duration": "25 min",
+              "price": 10000,
+              "from": false
+            },
+            {
+              "name": "Boys’ cut (under 12)",
+              "description": "",
+              "duration": "30 min",
+              "price": 11000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Been coming since varsity. Twenty years later, still the best cut in Pretoria.",
+              "name": "Johan P.",
+              "detail": "Classic cut",
+              "rating": 5
+            },
+            {
+              "quote": "The hot towel shave is a proper treat. Booked online, no waiting.",
+              "name": "Thabo M.",
+              "detail": "Hot towel shave",
+              "rating": 5
+            },
+            {
+              "quote": "Patient with my little boy’s first haircut. We’ll be back every month.",
+              "name": "Lindiwe K.",
+              "detail": "Boys’ cut",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "prices:cuts": {
+          "items": [
+            {
+              "name": "Classic cut",
+              "description": "Scissor or clipper.",
+              "duration": "40 min",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Skin fade",
+              "description": "",
+              "duration": "45 min",
+              "price": 17000,
+              "from": false
+            },
+            {
+              "name": "Taper",
+              "description": "",
+              "duration": "40 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Buzz cut",
+              "description": "One guard all over.",
+              "duration": "20 min",
+              "price": 10000,
+              "from": false
+            },
+            {
+              "name": "Long hair cut & style",
+              "description": "",
+              "duration": "50 min",
+              "price": 20000,
+              "from": false
+            },
+            {
+              "name": "Boys’ cut (under 12)",
+              "description": "",
+              "duration": "30 min",
+              "price": 11000,
+              "from": false
+            },
+            {
+              "name": "Pensioners (Tuesdays)",
+              "description": "",
+              "duration": "30 min",
+              "price": 9000,
+              "from": false
+            }
+          ]
+        },
+        "prices:beards": {
+          "items": [
+            {
+              "name": "Hot towel shave",
+              "description": "",
+              "duration": "40 min",
+              "price": 18000,
+              "from": false
+            },
+            {
+              "name": "Beard trim & shape",
+              "description": "",
+              "duration": "25 min",
+              "price": 10000,
+              "from": false
+            },
+            {
+              "name": "Beard line-up",
+              "description": "",
+              "duration": "15 min",
+              "price": 7000,
+              "from": false
+            },
+            {
+              "name": "Cut & beard",
+              "description": "",
+              "duration": "1 hr",
+              "price": 23000,
+              "from": false
+            },
+            {
+              "name": "Cut & hot towel shave",
+              "description": "",
+              "duration": "1.25 hrs",
+              "price": 30000,
+              "from": false
+            }
+          ]
+        },
+        "prices:extras": {
+          "items": [
+            {
+              "name": "Eyebrow tidy",
+              "description": "",
+              "duration": "5 min",
+              "price": 3000,
+              "from": false
+            },
+            {
+              "name": "Hot towel face treat",
+              "description": "",
+              "duration": "10 min",
+              "price": 6000,
+              "from": false
+            },
+            {
+              "name": "Grey blending",
+              "description": "",
+              "duration": "20 min",
+              "price": 15000,
+              "from": false
+            }
+          ]
+        },
+        "barbers:team": {
+          "people": [
+            {
+              "name": "Oom Piet",
+              "role": "Founder",
+              "bio": "Classic scissor cuts since 1998.",
+              "photo": ""
+            },
+            {
+              "name": "Sello",
+              "role": "Senior barber",
+              "bio": "Fades, tapers and razor lines.",
+              "photo": ""
+            },
+            {
+              "name": "Mandla",
+              "role": "Barber",
+              "bio": "Beards and hot towel shaves.",
+              "photo": ""
+            },
+            {
+              "name": "Ruan",
+              "role": "Barber",
+              "bio": "Long hair, styling and kids.",
+              "photo": ""
+            }
+          ]
+        },
+        "kids:prices": {
+          "items": [
+            {
+              "name": "First haircut",
+              "description": "With a certificate and a lock of hair.",
+              "duration": "30 min",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Boys’ cut (under 12)",
+              "description": "",
+              "duration": "30 min",
+              "price": 11000,
+              "from": false
+            },
+            {
+              "name": "School cut",
+              "description": "Neat and within school rules.",
+              "duration": "30 min",
+              "price": 11000,
+              "from": false
+            },
+            {
+              "name": "Teen fade (12–17)",
+              "description": "",
+              "duration": "40 min",
+              "price": 14000,
+              "from": false
+            }
+          ]
+        },
+        "booking:contact": {
+          "address": "Shop 3, Hatfield Square, Pretoria",
+          "phone": "071 000 0004",
+          "whatsapp": "071 000 0004",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        }
+      }
+    }
   }
 }

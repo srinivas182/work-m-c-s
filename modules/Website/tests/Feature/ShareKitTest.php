@@ -72,7 +72,7 @@ it('offers only what’s published, each link tagged by where it’s shared', fu
     $site = 'http://glow-salon.'.config('wurk.domains.root');
     $this->actingAs($this->owner)->get(($this->url)(''))->assertInertia(fn (Assert $p) => $p
         ->where('items', fn ($items) => collect($items)->pluck('key')->all() === ['site', 'special-1', 'book']
-            && collect($items)->firstWhere('key', 'book')['links']['poster'] === $site.'/contact?utm_source=poster#book'
+            && collect($items)->firstWhere('key', 'book')['links']['poster'] === $site.'/booking?utm_source=poster#book'
             && collect($items)->firstWhere('key', 'special-1')['detail'] === 'Knotless braids R400 this week'
             && collect($items)->firstWhere('key', 'site')['links']['status'] === $site.'/?utm_source=status')
         ->where('posters', [['kind' => 'book', 'label' => 'Scan to book'], ['kind' => 'site', 'label' => 'Scan to visit us']]));
@@ -97,6 +97,6 @@ it('makes a 9:16 WhatsApp Status image and posters and table cards as PDFs', fun
 it('counts a visit from a poster’s QR code as “Poster” in Reports', function () {
     ($this->in)(fn () => Page::query()->get()->each(fn (Page $page) => app(Pages::class)->publish($page, null, null)));
     $this->withHeader('User-Agent', 'Mozilla/5.0 (Linux; Android 14) Mobile Safari/537.36')
-        ->get('http://glow-salon.'.config('wurk.domains.root').'/contact?utm_source=poster')->assertOk();
+        ->get('http://glow-salon.'.config('wurk.domains.root').'/booking?utm_source=poster')->assertOk();
     expect(($this->in)(fn () => DB::connection(app(TenantContext::class)->connectionName())->table('site_visitors')->value('source')))->toBe('Poster');
 });

@@ -36,7 +36,7 @@ it('renders a page once at publish, with the same blocks, and serves the stored 
         && json_decode((string) $p->input, true)['site']['formAction'] === '/forms/quote');
 
     $this->get($this->site)->assertOk()->assertHeader('Content-Type', 'text/html; charset=UTF-8')
-        ->assertSee('<h1>Braids that last</h1>', false)->assertSee('<title>Glow Salon</title>', false);
+        ->assertSee('<h1>Braids that last</h1>', false)->assertSee('<title>Braids, natural hair and colour — Glow Salon</title>', false);
 });
 
 it('keeps the live site on its last version when a new render fails', function () {
@@ -84,7 +84,7 @@ it('re-renders pages with dated content (a promotion with an end date) each nigh
         $pages = app(Pages::class);
         $home = Page::query()->where('is_home', true)->firstOrFail();
         $doc = json_decode((string) $home->draft, true);
-        array_unshift($doc['blocks'], ['id' => 'promo', 'type' => 'PromotionBanner', 'version' => 1, 'props' => [
+        array_unshift($doc['blocks'], ['id' => 'winter-promo', 'type' => 'PromotionBanner', 'version' => 1, 'props' => [
             'text' => 'Winter special', 'linkLabel' => '', 'linkHref' => '', 'tone' => 'brand', 'starts' => '', 'ends' => '2027-06-30',
         ]]);
         $pages->saveDraft($home, $doc, $home->draft_revision, null);
@@ -149,7 +149,7 @@ it('shows a WhatsApp chat button on every page once a WhatsApp number is publish
 
     $this->ctx->run($this->glow, function () {
         $pages = app(Pages::class);
-        $contact = Page::query()->where('slug', 'contact')->firstOrFail();
+        $contact = Page::query()->where('slug', 'booking')->firstOrFail();
         $doc = json_decode((string) $contact->draft, true);
         foreach ($doc['blocks'] as &$b) {
             if ($b['type'] === 'Contact') {

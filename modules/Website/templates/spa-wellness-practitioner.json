@@ -3,7 +3,7 @@
   "key": "spa-wellness-practitioner",
   "name": "Wellness practitioner",
   "position": 2,
-  "description": "Warm and personal, for therapists, coaches and practitioners.",
+  "description": "Warm and reassuring: sessions, what you help with, first visits, packages and booking.",
   "definition": {
     "branding": {
       "primary": "#C2410C",
@@ -19,17 +19,52 @@
           "page": "sessions"
         },
         {
+          "label": "What I help with",
+          "type": "page",
+          "page": "help"
+        },
+        {
+          "label": "First visit",
+          "type": "page",
+          "page": "first-visit"
+        },
+        {
+          "label": "Packages",
+          "type": "page",
+          "page": "packages"
+        },
+        {
           "label": "About",
           "type": "page",
           "page": "about"
         },
         {
-          "label": "Contact",
+          "label": "FAQs",
           "type": "page",
-          "page": "contact"
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Sessions",
+          "type": "page",
+          "page": "sessions"
+        },
+        {
+          "label": "Self-care at home",
+          "type": "page",
+          "page": "self-care"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +88,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Reflexology, aromatherapy and breathwork — {{business}}",
+        "seo_description": "Registered reflexologist helping with stress, sleep, tension and burnout. Medical aid claims accepted.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,7 +99,7 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
@@ -74,44 +109,69 @@
               "version": 2,
               "props": {
                 "layout": "split",
-                "heading": "Support that fits your life",
-                "text": "One-to-one sessions in person or online, at a pace that suits you.",
+                "heading": "Feel more like yourself again",
+                "text": "Reflexology, aromatherapy and breathwork to ease stress, sleep better and feel calmer in your body.",
                 "primaryLabel": "Book a session",
-                "primaryHref": "/contact",
-                "secondaryLabel": "How I work",
-                "secondaryHref": "/about",
-                "facts": [],
+                "primaryHref": "/booking",
+                "secondaryLabel": "What I help with",
+                "secondaryHref": "/help",
+                "facts": [
+                  {
+                    "text": "Registered reflexologist"
+                  },
+                  {
+                    "text": "Medical aid claims for reflexology"
+                  },
+                  {
+                    "text": "Online breathwork sessions"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/spa-wellness-practitioner/portrait-1600.webp",
-                    "alt": "The practitioner in her practice room"
+                    "alt": "The practitioner in her practice"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "how",
+              "id": "help",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "How I can help",
+                "heading": "What I help with",
                 "intro": "",
                 "items": [
                   {
                     "icon": "heart",
-                    "title": "A safe space",
-                    "text": "Somewhere to talk openly, without judgement."
+                    "title": "Stress & anxiety",
+                    "text": "Calm your nervous system with touch and breath."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Sleep",
+                    "text": "Fall asleep more easily and wake rested."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Tension & headaches",
+                    "text": "Release the shoulders, neck and jaw."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Hormonal balance",
+                    "text": "Support through PMS, pregnancy and menopause."
+                  },
+                  {
+                    "icon": "hand",
+                    "title": "Recovery",
+                    "text": "Gentle support after illness or a hard season."
                   },
                   {
                     "icon": "users",
-                    "title": "Tailored to you",
-                    "text": "Sessions shaped around what you need."
-                  },
-                  {
-                    "icon": "calendar",
-                    "title": "Flexible times",
-                    "text": "Daytime, evening and online sessions."
+                    "title": "Burnout",
+                    "text": "A steady path back to energy."
                   }
                 ]
               }
@@ -123,33 +183,78 @@
               "props": {
                 "heading": "Sessions",
                 "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "name": "First session",
-                    "description": "Getting to know you and what you need",
+                    "name": "Reflexology — 60 min",
+                    "description": "Pressure points on the feet.",
                     "duration": "60 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Follow-up session",
-                    "description": "",
-                    "duration": "50 min",
+                    "name": "Aromatherapy massage — 60 min",
+                    "description": "Oils blended for you.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Breathwork — 45 min",
+                    "description": "In person or online.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "First visit — 90 min",
+                    "description": "Consultation and treatment.",
+                    "duration": "90 min",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "first",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Session packages",
+                "heading": "Your first visit",
+                "text": "We start with a relaxed conversation about your health, sleep, stress and what you’d like to change. Then a treatment chosen for you — and simple things to try at home.",
+                "image": "/images/templates/spa-wellness-practitioner/consult-1600.webp",
+                "imageAlt": "A consultation conversation",
+                "imageSide": "right",
+                "buttonLabel": "What to expect",
+                "buttonHref": "/first-visit"
+              }
+            },
+            {
+              "id": "journey",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How we work together",
                 "intro": "",
-                "items": []
+                "items": [
+                  {
+                    "title": "Talk",
+                    "text": "A full consultation at your first visit."
+                  },
+                  {
+                    "title": "Treat",
+                    "text": "Sessions chosen for what you need."
+                  },
+                  {
+                    "title": "Practise",
+                    "text": "Breathing and self-care between sessions."
+                  },
+                  {
+                    "title": "Review",
+                    "text": "We check in every few sessions."
+                  }
+                ]
               }
             },
             {
@@ -157,19 +262,78 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Kind words",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
-              "id": "cta",
+              "id": "space",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The practice",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/space-1600.webp",
+                    "alt": "A calm practice room"
+                  },
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/reflex-1600.webp",
+                    "alt": "A reflexology session"
+                  },
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/aroma-1600.webp",
+                    "alt": "Essential oils"
+                  },
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/breath-1600.webp",
+                    "alt": "A guided breathing session"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Can I claim from medical aid?",
+                    "answer": "Many medical aids cover reflexology — I give you an invoice with my practice number."
+                  },
+                  {
+                    "question": "Is it safe in pregnancy?",
+                    "answer": "Yes, from the second trimester, with adapted techniques."
+                  },
+                  {
+                    "question": "How many sessions will I need?",
+                    "answer": "Most people feel a difference after three to four sessions."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Ready to start?",
-                "text": "Get in touch to book your first session.",
+                "heading": "Take the first step",
+                "text": "Book a first visit, or ask me a question first.",
                 "buttonLabel": "Book a session",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking"
               }
             },
             {
@@ -197,61 +361,415 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
             {
-              "id": "sessions",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Sessions",
+                "text": "Gentle, evidence-informed treatments.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/reflex-1600.webp",
+                    "alt": "A reflexology session"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Sessions",
+                "heading": "Sessions & prices",
                 "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "name": "First session",
-                    "description": "Getting to know you and what you need",
+                    "name": "First visit — 90 min",
+                    "description": "Consultation and treatment.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Reflexology — 60 min",
+                    "description": "",
                     "duration": "60 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Follow-up session",
-                    "description": "",
-                    "duration": "50 min",
+                    "name": "Reflexology — 30 min",
+                    "description": "Hands or feet.",
+                    "duration": "30 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Online session",
-                    "description": "From anywhere",
-                    "duration": "50 min",
+                    "name": "Aromatherapy massage — 60 min",
+                    "description": "",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Breathwork — 45 min",
+                    "description": "In person or online.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Pregnancy reflexology — 60 min",
+                    "description": "",
+                    "duration": "60 min",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "packages",
+              "id": "aroma",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Aromatherapy",
+                "text": "Oils are blended for how you feel on the day — calming lavender and chamomile, uplifting citrus, or grounding vetiver.",
+                "image": "/images/templates/spa-wellness-practitioner/aroma-1600.webp",
+                "imageAlt": "Essential oils",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "breath",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Breathwork",
+                "text": "Simple techniques to calm your nervous system, practised together and taken home. Available online.",
+                "image": "/images/templates/spa-wellness-practitioner/breath-1600.webp",
+                "imageAlt": "A guided breathing session",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "help",
+        "title": "What I help with",
+        "slug": "help",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a session",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "What I help with",
+                "text": "Complementary support alongside your doctor’s care.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "areas",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Common reasons people come",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Stress & anxiety",
+                    "text": "Calming touch and breathwork."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Poor sleep",
+                    "text": "Relaxation before bed."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Headaches",
+                    "text": "Neck and shoulder release."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Pregnancy",
+                    "text": "Comfort and calm."
+                  },
+                  {
+                    "icon": "hand",
+                    "title": "Menopause",
+                    "text": "Support for sleep and mood."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Burnout",
+                    "text": "A gentle reset."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "note",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "A note on care",
+                "text": "My work supports — never replaces — medical care. If you have a medical condition, keep seeing your doctor, and tell me about any medication at your first visit."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "first-visit",
+        "title": "First visit",
+        "slug": "first-visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a session",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Your first visit",
+                "text": "What to expect, step by step.",
+                "primaryLabel": "Book your first visit",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/space-1600.webp",
+                    "alt": "A calm practice room"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Arrive 5 minutes early",
+                    "text": "Tea and a short form."
+                  },
+                  {
+                    "title": "Consultation (30 min)",
+                    "text": "Your health, stress, sleep and goals."
+                  },
+                  {
+                    "title": "Treatment (60 min)",
+                    "text": "Fully clothed for reflexology."
+                  },
+                  {
+                    "title": "Home plan",
+                    "text": "Two or three simple things to try."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "after",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "After your session",
+                "text": "I write up short notes after every session — what we worked on and what you noticed — and send you a simple home plan on WhatsApp. At your next visit we look at what’s changed and adjust.",
+                "image": "/images/templates/spa-wellness-practitioner/notes-1600.webp",
+                "imageAlt": "Notes after a session",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "First-visit questions",
+                "items": [
+                  {
+                    "question": "What should I wear?",
+                    "answer": "Comfortable clothes."
+                  },
+                  {
+                    "question": "Can I bring someone?",
+                    "answer": "Yes, they’re welcome in the waiting area."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "packages",
+        "title": "Packages",
+        "slug": "packages",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a session",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Packages",
+                "text": "Save when you commit to your wellbeing.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "packs",
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Session packages",
+                "heading": "Packages",
                 "intro": "",
-                "items": []
-              }
-            },
-            {
-              "id": "accred",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Qualifications and registrations",
-                "intro": "Add your qualifications and professional registrations.",
-                "items": []
+                "items": [
+                  {
+                    "name": "Calm 4",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "4 reflexology sessions",
+                      "Use within 3 months"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Sleep reset",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "First visit",
+                      "3 reflexology sessions",
+                      "Breathwork plan"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Monthly care",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "1 session a month",
+                      "Priority booking"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Join",
+                    "buttonHref": "/booking"
+                  }
+                ]
               }
             },
             {
@@ -279,20 +797,82 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Hi, I’m Anja",
+                "text": "Registered reflexologist and aromatherapist, practising since 2012.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/portrait-1600.webp",
+                    "alt": "The practitioner in her practice"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
               "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "My story",
+                "text": "I trained in reflexology after it helped me through a difficult year. Since then I’ve worked with hundreds of clients through stress, pregnancy, burnout and recovery — always alongside their doctors."
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registrations",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Registered with the AHPCSA",
+                    "logo": "",
+                    "detail": "Practice number on invoices"
+                  },
+                  {
+                    "name": "Reflexology diploma",
+                    "logo": "",
+                    "detail": "Two-year course"
+                  },
+                  {
+                    "name": "Aromatherapy certificate",
+                    "logo": "",
+                    "detail": ""
+                  },
+                  {
+                    "name": "First aid",
+                    "logo": "",
+                    "detail": "Renewed every two years"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "yoga",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "About me",
-                "text": "Tell visitors about your background, your training and how you work with people.",
-                "image": "/images/templates/spa-wellness-practitioner/space-1600.webp",
-                "imageAlt": "The practice room",
-                "imageSide": "right",
+                "heading": "Outside the practice",
+                "text": "I lead a monthly restorative stretch and breath class in the Stellenbosch botanical garden — everyone welcome.",
+                "image": "/images/templates/spa-wellness-practitioner/yoga-1600.webp",
+                "imageAlt": "A gentle stretch session",
+                "imageSide": "left",
                 "buttonLabel": "",
                 "buttonHref": ""
               }
@@ -307,9 +887,106 @@
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "self-care",
+        "title": "Self-care at home",
+        "slug": "self-care",
+        "is_home": false,
+        "seo_title": "Self-care at home — sleep, breathing and hand reflexology",
+        "seo_description": "A wind-down routine, the 4-7-8 breath and simple hand reflexology to try at home.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a session",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Self-care between sessions",
+                "text": "Small, practical things that make your sessions work better.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spa-wellness-practitioner/tea-1600.webp",
+                    "alt": "A cup of herbal tea"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "sleep",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "A wind-down routine for better sleep",
+                "text": "Most of my clients come to me because they’re not sleeping well. The single most helpful habit is a predictable wind-down: the same time each night, lights dimmed, screens away for 30 minutes, and something calming — a warm shower, a cup of rooibos or chamomile, or five minutes of slow breathing.\n\nTry the 4-7-8 breath: breathe in through your nose for four counts, hold for seven, and breathe out slowly through your mouth for eight. Repeat four times. It feels strange at first, but within a week many clients tell me they fall asleep faster."
+              }
+            },
+            {
+              "id": "reflex",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Simple hand reflexology",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "The solar plexus point",
+                    "text": "Press gently into the centre of your palm for 30 seconds when you feel anxious."
+                  },
+                  {
+                    "title": "The head and neck",
+                    "text": "Squeeze along each fingertip and thumb, working slowly."
+                  },
+                  {
+                    "title": "Breathe as you press",
+                    "text": "Slow breaths make the calming effect stronger."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "journal",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Notice what helps",
+                "text": "Keep a short note of how you sleep and feel after each session. Over a few weeks, patterns appear — and we use them to plan your next treatments.",
+                "image": "/images/templates/spa-wellness-practitioner/journal-1600.webp",
+                "imageAlt": "Writing in a journal",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -322,7 +999,87 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Answers to common questions.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Can I claim from medical aid?",
+                    "answer": "Many medical aids cover reflexology — ask yours."
+                  },
+                  {
+                    "question": "Is it safe in pregnancy?",
+                    "answer": "Yes, from the second trimester."
+                  },
+                  {
+                    "question": "Do you work online?",
+                    "answer": "Breathwork sessions, yes."
+                  },
+                  {
+                    "question": "What’s your cancellation policy?",
+                    "answer": "Free up to 24 hours before."
+                  },
+                  {
+                    "question": "Will it hurt?",
+                    "answer": "Reflexology is firm but comfortable; tell me if anything’s tender."
+                  },
+                  {
+                    "question": "How many sessions?",
+                    "answer": "Usually 3–6 for lasting change."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a session",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
@@ -331,8 +1088,9 @@
               "type": "BookOnline",
               "version": 1,
               "props": {
-                "heading": "Book online",
-                "intro": "Choose a service and a time that suits you.",
+                "mode": "appointments",
+                "heading": "Book a session",
+                "intro": "Choose a session and time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -343,8 +1101,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Get in touch",
-                "intro": "Send me a message to book or ask a question. Please keep personal details for our session.",
+                "heading": "Ask a question first",
+                "intro": "I reply within a day.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -357,7 +1115,7 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
               }
             },
             {
@@ -369,6 +1127,227 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mindful Body Wellness",
+      "place": "Stellenbosch",
+      "blocks": {
+        "home:sessions": {
+          "items": [
+            {
+              "name": "Reflexology — 60 min",
+              "description": "Pressure points on the feet.",
+              "duration": "60 min",
+              "price": 52000,
+              "from": false
+            },
+            {
+              "name": "Aromatherapy massage — 60 min",
+              "description": "Oils blended for you.",
+              "duration": "60 min",
+              "price": 58000,
+              "from": false
+            },
+            {
+              "name": "Breathwork — 45 min",
+              "description": "In person or online.",
+              "duration": "45 min",
+              "price": 40000,
+              "from": false
+            },
+            {
+              "name": "First visit — 90 min",
+              "description": "Consultation and treatment.",
+              "duration": "90 min",
+              "price": 65000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I sleep through the night for the first time in years.",
+              "name": "Elize B.",
+              "detail": "Reflexology",
+              "rating": 5
+            },
+            {
+              "quote": "Calm, kind and so knowledgeable. I leave every session lighter.",
+              "name": "Ntombi K.",
+              "detail": "Aromatherapy",
+              "rating": 5
+            },
+            {
+              "quote": "The breathwork has changed how I handle work stress.",
+              "name": "David R.",
+              "detail": "Breathwork",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "13:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "sessions:prices": {
+          "items": [
+            {
+              "name": "First visit — 90 min",
+              "description": "Consultation and treatment.",
+              "duration": "90 min",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Reflexology — 60 min",
+              "description": "",
+              "duration": "60 min",
+              "price": 52000,
+              "from": false
+            },
+            {
+              "name": "Reflexology — 30 min",
+              "description": "Hands or feet.",
+              "duration": "30 min",
+              "price": 30000,
+              "from": false
+            },
+            {
+              "name": "Aromatherapy massage — 60 min",
+              "description": "",
+              "duration": "60 min",
+              "price": 58000,
+              "from": false
+            },
+            {
+              "name": "Breathwork — 45 min",
+              "description": "In person or online.",
+              "duration": "45 min",
+              "price": 40000,
+              "from": false
+            },
+            {
+              "name": "Pregnancy reflexology — 60 min",
+              "description": "",
+              "duration": "60 min",
+              "price": 52000,
+              "from": false
+            }
+          ]
+        },
+        "packages:packs": {
+          "items": [
+            {
+              "name": "Calm 4",
+              "price": 188000,
+              "from": false,
+              "inclusions": [
+                "4 reflexology sessions",
+                "Use within 3 months"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Buy",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Sleep reset",
+              "price": 199000,
+              "from": false,
+              "inclusions": [
+                "First visit",
+                "3 reflexology sessions",
+                "Breathwork plan"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Monthly care",
+              "price": 48000,
+              "from": false,
+              "inclusions": [
+                "1 session a month",
+                "Priority booking"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Join",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "booking:contact": {
+          "address": "Practice room, 12 Dorp Street, Stellenbosch",
+          "phone": "071 000 0009",
+          "whatsapp": "071 000 0009",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:30",
+              "closes": "13:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        }
+      }
+    }
   }
 }

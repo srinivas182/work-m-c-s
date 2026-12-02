@@ -14,7 +14,11 @@ use Illuminate\Validation\ValidationException;
  *   { "pages": [ { "key": "home", "title": "Home", "slug": "home", "is_home": true,
  *                  "seo_title": null, "seo_description": null, "content": { schema, blocks } } ],
  *     "menus": { "header": [ { "label": "Prices", "type": "page", "page": "prices" } ], "footer": [] },
- *     "branding": { "primary": "#…", "secondary": null, "font_pairing": "…", "corners": "…" } }
+ *     "branding": { "primary": "#…", "secondary": null, "font_pairing": "…", "corners": "…" },
+ *     "sample": { "business": "Glow Braids Studio", "place": "Soweto", "blocks": { "home:prices": { "items": [ … ] } } } }
+ *
+ * `sample` (Sprint 41) is a believable example business shown only in previews: its name, and props that replace a
+ * block's on a page (prices, sample reviews, a team, contact details). It is never copied into an owner's site.
  */
 final class TemplateDefinition
 {
@@ -31,7 +35,7 @@ final class TemplateDefinition
     }
 
     /**
-     * @return array{pages: list<array<string, mixed>>, menus: array{header: list<array<string, mixed>>, footer: list<array<string, mixed>>}, branding: array<string, mixed>}
+     * @return array{pages: list<array<string, mixed>>, menus: array{header: list<array<string, mixed>>, footer: list<array<string, mixed>>}, branding: array<string, mixed>, sample?: array{business: string, place: string, blocks: array<string, array<string, mixed>>}}
      *
      * @throws ValidationException
      */
@@ -87,12 +91,71 @@ final class TemplateDefinition
         }
 
         $branding = (array) ($definition['branding'] ?? []);
-
-        return [
+        $out = [
             'pages' => $pages,
             'menus' => $menus,
             'branding' => (new Branding)->validateColoursAndType([...self::blank()['branding'], ...$branding]),
         ];
+        if (isset($definition['sample'])) {
+            $out['sample'] = self::sample($definition['sample'], $pages);
+        }
+
+        return $out;
+    }
+
+    /**
+     * The preview's example business: a name, a place, and block props by "page:block" that must still make valid pages.
+     *
+     * @param  list<array<string, mixed>>  $pages
+     * @return array{business: string, place: string, blocks: array<string, array<string, mixed>>}
+     */
+    private static function sample(mixed $sample, array $pages): array
+    {
+        $fail = fn (string $m) => throw ValidationException::withMessages(['definition' => $m]);
+        if (! is_array($sample)) {
+            $fail('The sample business is not valid.');
+        }
+        $business = trim((string) ($sample['business'] ?? ''));
+        if ($business === '' || mb_strlen($business) > 80) {
+            $fail('The sample business needs a name of up to 80 characters.');
+        }
+        $blocks = (array) ($sample['blocks'] ?? []);
+        foreach ($blocks as $where => $props) {
+            if (! is_string($where) || ! is_array($props) || array_is_list($props) && $props !== []) {
+                $fail('The sample business\'s sections are not valid.');
+            }
+        }
+        $known = [];
+        foreach ($pages as $page) {
+            self::withSample($page, $blocks); // the example must still be a valid page
+            foreach ((array) ($page['content']['blocks'] ?? []) as $block) {
+                $known[$page['key'].':'.($block['id'] ?? '')] = true;
+            }
+        }
+        if (($unknown = array_diff_key($blocks, $known)) !== []) {
+            $fail('The sample business changes a section that isn\'t in this template: '.implode(', ', array_keys($unknown)).'.');
+        }
+
+        return ['business' => $business, 'place' => mb_substr(trim((string) ($sample['place'] ?? '')), 0, 80), 'blocks' => $blocks];
+    }
+
+    /**
+     * A page with the sample business's props in place of its blocks' (previews only).
+     *
+     * @param  array<string, mixed>  $page
+     * @param  array<string, array<string, mixed>>  $blocks
+     * @return array<string, mixed> the page's content
+     */
+    public static function withSample(array $page, array $blocks): array
+    {
+        $content = (array) $page['content'];
+        $content['blocks'] = array_map(function (array $block) use ($page, $blocks): array {
+            $extra = $blocks[$page['key'].':'.$block['id']] ?? null;
+
+            return $extra === null ? $block : [...$block, 'props' => [...(array) $block['props'], ...$extra]];
+        }, (array) $content['blocks']);
+
+        return ContentDocument::validate($content);
     }
 
     /**

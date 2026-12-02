@@ -3,7 +3,7 @@
   "key": "beauty-salon-wholesale",
   "name": "Salon wholesale",
   "position": 3,
-  "description": "Trade-first: products and equipment for salons, barbers and nail techs, with trade accounts.",
+  "description": "Professional and efficient: product ranges, equipment, brands, trade accounts and delivery for salons.",
   "definition": {
     "branding": {
       "primary": "#0F172A",
@@ -19,12 +19,57 @@
           "page": "ranges"
         },
         {
+          "label": "Equipment",
+          "type": "page",
+          "page": "equipment"
+        },
+        {
+          "label": "Brands",
+          "type": "page",
+          "page": "brands"
+        },
+        {
+          "label": "Delivery",
+          "type": "page",
+          "page": "delivery"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Contact",
+          "type": "page",
+          "page": "contact"
+        },
+        {
           "label": "Trade account",
           "type": "page",
           "page": "trade"
         }
       ],
       "footer": [
+        {
+          "label": "Ranges",
+          "type": "page",
+          "page": "ranges"
+        },
+        {
+          "label": "Opening a salon",
+          "type": "page",
+          "page": "salon-setup"
+        },
+        {
+          "label": "Trade account",
+          "type": "page",
+          "page": "trade"
+        },
+        {
+          "label": "Contact",
+          "type": "page",
+          "page": "contact"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +93,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Salon wholesale — hair, nail and barber supplies",
-        "seo_description": null,
+        "seo_title": "Salon wholesale — hair, nails, beauty and equipment | {{business}}",
+        "seo_description": "Professional salon products and equipment at trade prices. Next-day delivery, 30-day accounts.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -69,76 +114,147 @@
               "version": 2,
               "props": {
                 "layout": "split",
-                "heading": "Everything your salon runs on",
-                "text": "Professional hair, nail and barber products and equipment — trade prices, delivered to your salon.",
+                "heading": "Everything your salon needs, delivered",
+                "text": "Professional hair, nail and beauty products, equipment and furniture at trade prices — delivered across KZN.",
                 "primaryLabel": "Open a trade account",
                 "primaryHref": "/trade",
-                "secondaryLabel": "Ranges",
+                "secondaryLabel": "Our ranges",
                 "secondaryHref": "/ranges",
                 "facts": [
                   {
-                    "text": "Trade prices for salons"
+                    "text": "Next-day delivery in Durban"
                   },
                   {
-                    "text": "Delivery nationwide"
+                    "text": "30-day accounts"
+                  },
+                  {
+                    "text": "2,000+ products"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/beauty-salon-wholesale/hero-1600.webp",
-                    "alt": "Salon products in bulk on shelves"
+                    "alt": "A warehouse of salon products"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "ranges",
-              "type": "ServicesPrices",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Ranges",
-                "intro": "",
+                "heading": "",
                 "note": "",
                 "items": [
                   {
-                    "name": "Hair care & colour",
-                    "description": "Professional sizes",
+                    "value": "1,200+",
+                    "label": "salons supplied"
+                  },
+                  {
+                    "value": "2,000+",
+                    "label": "products"
+                  },
+                  {
+                    "value": "40",
+                    "label": "brands"
+                  },
+                  {
+                    "value": "Next day",
+                    "label": "Durban delivery"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ranges",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our ranges",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "palette",
+                    "title": "Hair colour & care",
+                    "text": "Professional colour, developers, treatments."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Nails",
+                    "text": "Gel, acrylic, tools and lamps."
+                  },
+                  {
+                    "icon": "eye",
+                    "title": "Lashes & brows",
+                    "text": "Extensions, glue, tints and lamination."
+                  },
+                  {
+                    "icon": "flower",
+                    "title": "Skin & spa",
+                    "text": "Wax, facials and massage oils."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Furniture & equipment",
+                    "text": "Chairs, basins, trolleys, dryers."
+                  },
+                  {
+                    "icon": "scissors",
+                    "title": "Tools",
+                    "text": "Scissors, clippers and brushes."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "deals",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "This month’s trade deals",
+                "intro": "",
+                "note": "Trade prices excl. VAT, for account holders.",
+                "items": [
+                  {
+                    "name": "Professional colour — 100 ml tube",
+                    "description": "All shades, box of 12.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Braiding hair & extensions",
-                    "description": "By the box",
+                    "name": "Developer 1 litre",
+                    "description": "20, 30 or 40 vol.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Nails",
-                    "description": "Gels, acrylics, tools",
+                    "name": "Gel polish — 15 ml",
+                    "description": "Box of 10 assorted.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Barber",
-                    "description": "Clippers, blades, aftershave",
+                    "name": "Lash extensions — tray",
+                    "description": "Classic or volume.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Equipment",
-                    "description": "Chairs, dryers, basins",
+                    "name": "Hydraulic salon chair",
+                    "description": "Black or white.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Hygiene",
-                    "description": "Capes, towels, disinfectant",
+                    "name": "Backwash basin unit",
+                    "description": "Ceramic bowl.",
                     "duration": "",
                     "price": 0,
                     "from": false
@@ -147,14 +263,30 @@
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "fitouts",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Trade specials",
+                "heading": "Recent salon fit-outs",
                 "intro": "",
-                "category": "",
-                "limit": "up-to-6"
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/station-1600.webp",
+                    "alt": "A finished salon interior"
+                  },
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/basin-1600.webp",
+                    "alt": "A row of salon wash basins"
+                  },
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/retail-1600.webp",
+                    "alt": "A salon retail shelf"
+                  },
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/training-1600.webp",
+                    "alt": "A product training session"
+                  }
+                ]
               }
             },
             {
@@ -162,22 +294,97 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Setting up a salon?",
-                "text": "We help new salons choose equipment and stock for their first month — ask for a starter quote.",
+                "heading": "Fit out your salon",
+                "text": "Chairs, basins, trolleys and stations — delivered, assembled and backed by a 12-month warranty. Ask for a full fit-out quote.",
                 "image": "/images/templates/beauty-salon-wholesale/equipment-1600.webp",
-                "imageAlt": "A salon chair and hood dryer",
-                "imageSide": "left",
-                "buttonLabel": "Ask for a quote",
-                "buttonHref": "/trade"
+                "imageAlt": "Salon chairs and equipment",
+                "imageSide": "right",
+                "buttonLabel": "Equipment",
+                "buttonHref": "/equipment"
               }
             },
             {
-              "id": "brands",
-              "type": "Logos",
+              "id": "how",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Brands we distribute",
-                "items": []
+                "heading": "How trade accounts work",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Apply online",
+                    "text": "Send your salon details."
+                  },
+                  {
+                    "title": "Get approved",
+                    "text": "Within one working day."
+                  },
+                  {
+                    "title": "Order",
+                    "text": "Online, on WhatsApp or with your rep."
+                  },
+                  {
+                    "title": "Delivered",
+                    "text": "Next day in Durban, 2–4 days in KZN."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "training",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Free product training",
+                "text": "Monthly colour, nail and lash classes for account holders and their staff — at our Durban training room.",
+                "image": "/images/templates/beauty-salon-wholesale/training-1600.webp",
+                "imageAlt": "A product training session",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Salons say",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Trade questions",
+                "items": [
+                  {
+                    "question": "Who can open an account?",
+                    "answer": "Registered salons, spas, nail bars and freelance professionals."
+                  },
+                  {
+                    "question": "Is there a minimum order?",
+                    "answer": "R750 for free delivery in Durban."
+                  },
+                  {
+                    "question": "Do you deliver outside KZN?",
+                    "answer": "Yes, by courier countrywide."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "trade",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Open your trade account",
+                "text": "Approved in one working day.",
+                "buttonLabel": "Apply now",
+                "buttonHref": "/trade"
               }
             },
             {
@@ -210,23 +417,326 @@
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Ranges",
-                "text": "Trade prices for registered salons, barbers and nail techs."
+                "layout": "split",
+                "heading": "Product ranges",
+                "text": "Over 2,000 professional products from 40 brands.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/trade",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/colour-1600.webp",
+                    "alt": "Professional hair colour tubes"
+                  }
+                ],
+                "autoplay": false
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "hair",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "All products",
+                "heading": "Hair",
                 "intro": "",
-                "category": "",
-                "limit": "up-to-12"
+                "note": "",
+                "items": [
+                  {
+                    "name": "Colour — 100 ml",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Developer — 1 l",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bond treatment — 500 ml",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Keratin kit",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nails",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Nails",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Gel polish — 15 ml",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Acrylic powder — 100 g",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "UV/LED lamp 48 W",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "advice",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Not sure what to order?",
+                "text": "Tell us what services you offer and how many clients you see each week, and your rep will build an opening order and a monthly restock list. Most salons save 10–15% by buying colour and developer by the box, and by keeping a small, well-chosen retail shelf — clients who buy aftercare come back sooner.\n\nNew brands are added every month; ask about samples before you commit to a full range."
+              }
+            },
+            {
+              "id": "retail",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Retail that sells",
+                "text": "Shelf-ready aftercare ranges with testers and displays, so clients take your results home.",
+                "image": "/images/templates/beauty-salon-wholesale/retail-1600.webp",
+                "imageAlt": "A salon retail shelf",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "nails-lashes",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Nails & lashes",
+                "text": "Gel, acrylic, tips, files and lamps — plus lash trays, glue and tint.",
+                "image": "/images/templates/beauty-salon-wholesale/nails-1600.webp",
+                "imageAlt": "Nail salon products",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "equipment",
+        "title": "Equipment",
+        "slug": "equipment",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/trade",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Furniture & equipment",
+                "text": "Delivered and assembled, with a 12-month warranty.",
+                "primaryLabel": "Ask for a fit-out quote",
+                "primaryHref": "/trade",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/equipment-1600.webp",
+                    "alt": "Salon chairs and equipment"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "items",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Popular equipment",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Hydraulic styling chair",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Backwash unit",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Hood dryer",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Salon trolley",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Massage bed",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Nail station",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "brands",
+        "title": "Brands",
+        "slug": "brands",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/trade",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Brands we stock",
+                "text": "Professional brands, bought from authorised distributors.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/trade",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why buy from us",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Genuine stock",
+                    "text": "No grey imports."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Training",
+                    "text": "Product classes for your team."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Reliable delivery",
+                    "text": "Next day in Durban."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "rep",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Your own rep",
+                "text": "Every account has a rep who visits monthly, tracks what you use and tells you about deals first.",
+                "image": "/images/templates/beauty-salon-wholesale/rep-1600.webp",
+                "imageAlt": "A sales rep visiting a salon",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -259,50 +769,373 @@
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Open a trade account",
+                "text": "Trade prices, 30-day accounts and next-day delivery.",
+                "primaryLabel": "Apply below",
+                "primaryHref": "/trade",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/rep-1600.webp",
+                    "alt": "A sales rep visiting a salon"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
               "id": "quote",
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Open a trade account",
-                "intro": "For salons, barbers and nail techs.",
+                "heading": "Apply for a trade account",
+                "intro": "We’ll reply within one working day.",
                 "services": [
                   {
-                    "name": "Hair salon"
+                    "name": "Trade account"
                   },
                   {
-                    "name": "Barbershop"
-                  },
-                  {
-                    "name": "Nail bar"
-                  },
-                  {
-                    "name": "Training academy"
+                    "name": "Salon fit-out quote"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Apply",
+                "submitLabel": "Send my request",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
                     "label": "Business name",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
+                    "type": "text",
+                    "choices": [],
+                    "required": true
                   },
                   {
-                    "label": "Registration or ID number",
-                    "type": "short",
-                    "choices": "",
-                    "required": "no"
+                    "label": "Type of business",
+                    "type": "select",
+                    "choices": [
+                      "Hair salon",
+                      "Nail bar",
+                      "Spa",
+                      "Barbershop",
+                      "Freelance"
+                    ],
+                    "required": true
                   },
                   {
-                    "label": "What do you buy most?",
-                    "type": "long",
-                    "choices": "",
-                    "required": "no"
+                    "label": "Town",
+                    "type": "text",
+                    "choices": [],
+                    "required": true
                   }
                 ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "delivery",
+        "title": "Delivery",
+        "slug": "delivery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/trade",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Delivery",
+                "text": "Next day in Durban, 2–4 days in KZN, countrywide by courier.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/trade",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/delivery-1600.webp",
+                    "alt": "A delivery van being loaded"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "rates",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Delivery rates",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Durban — orders over R750",
+                    "description": "",
+                    "duration": "Next day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Durban — under R750",
+                    "description": "",
+                    "duration": "Next day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "KZN",
+                    "description": "",
+                    "duration": "2–4 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Countrywide courier",
+                    "description": "",
+                    "duration": "3–5 days",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "salon-setup",
+        "title": "Opening a salon",
+        "slug": "salon-setup",
+        "is_home": false,
+        "seo_title": "Opening a salon — fit-out costs and checklist",
+        "seo_description": "What it costs to fit out a small salon, and a checklist from our fit-out team.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/trade",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Opening a salon? Start here",
+                "text": "A practical checklist from the team that has fitted out more than 150 salons.",
+                "primaryLabel": "Ask for a fit-out quote",
+                "primaryHref": "/trade",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-salon-wholesale/station-1600.webp",
+                    "alt": "A finished salon interior"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "budget",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What it costs to fit out a small salon",
+                "text": "A four-chair hair salon typically needs four styling chairs, two backwash units, a hood dryer, two trolleys, a reception desk and an opening stock of colour, developer, treatments and retail products. Expect to spend R60,000 to R120,000 on furniture and equipment, and R15,000 to R30,000 on opening stock.\n\nPlumbing for basins is the item most often forgotten: budget for a plumber, a hot-water supply and drainage before your equipment arrives. Our fit-out team will visit your space, measure up and give you a full quote with delivery and assembly."
+              }
+            },
+            {
+              "id": "checklist",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your opening checklist",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Space & plumbing",
+                    "text": "Hot water and drains where the basins go."
+                  },
+                  {
+                    "title": "Furniture & equipment",
+                    "text": "Chairs, basins, dryers, trolleys and reception."
+                  },
+                  {
+                    "title": "Opening stock",
+                    "text": "Colour, developer, care and retail."
+                  },
+                  {
+                    "title": "Trade account",
+                    "text": "Monthly deliveries and 30-day terms once trading."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "basins",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Backwash units that last",
+                "text": "Ceramic bowls, adjustable necks and comfortable seats — installed and backed by a 12-month warranty.",
+                "image": "/images/templates/beauty-salon-wholesale/basin-1600.webp",
+                "imageAlt": "A row of salon wash basins",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/trade",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Accounts, delivery and returns.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/trade",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Who can open an account?",
+                    "answer": "Registered salons and freelance professionals."
+                  },
+                  {
+                    "question": "How do 30-day accounts work?",
+                    "answer": "After three months of trading with us."
+                  },
+                  {
+                    "question": "Can I return products?",
+                    "answer": "Unopened, within 14 days."
+                  },
+                  {
+                    "question": "Do you sell to the public?",
+                    "answer": "Our trade prices are for professionals only."
+                  },
+                  {
+                    "question": "Do you do salon fit-outs?",
+                    "answer": "Yes — ask for a quote."
+                  },
+                  {
+                    "question": "Where are you?",
+                    "answer": "Springfield Park, Durban — collection welcome."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/trade",
+                "sticky": true
               }
             },
             {
@@ -310,12 +1143,32 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact sales",
-                "intro": "Call or WhatsApp our sales team.",
+                "heading": "Contact us",
+                "intro": "Orders, accounts and fit-outs.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
                 "email": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Off the N2, next to the tyre centre",
+                "showMap": true
               }
             },
             {
@@ -327,6 +1180,254 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "ProSalon Wholesale",
+      "place": "Durban",
+      "blocks": {
+        "home:deals": {
+          "items": [
+            {
+              "name": "Professional colour — 100 ml tube",
+              "description": "All shades, box of 12.",
+              "duration": "",
+              "price": 78000,
+              "from": false
+            },
+            {
+              "name": "Developer 1 litre",
+              "description": "20, 30 or 40 vol.",
+              "duration": "",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Gel polish — 15 ml",
+              "description": "Box of 10 assorted.",
+              "duration": "",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Lash extensions — tray",
+              "description": "Classic or volume.",
+              "duration": "",
+              "price": 14000,
+              "from": false
+            },
+            {
+              "name": "Hydraulic salon chair",
+              "description": "Black or white.",
+              "duration": "",
+              "price": 295000,
+              "from": false
+            },
+            {
+              "name": "Backwash basin unit",
+              "description": "Ceramic bowl.",
+              "duration": "",
+              "price": 690000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Next-day delivery has changed how we run the salon. No more running out of developer.",
+              "name": "Shanaaz, Glamour Studio",
+              "detail": "Account since 2020",
+              "rating": 5
+            },
+            {
+              "quote": "Our rep knows exactly what we use and when we need it.",
+              "name": "Thembi, Thembi’s Nails",
+              "detail": "Nail bar",
+              "rating": 5
+            },
+            {
+              "quote": "Fitted out our whole second branch — on time, on budget.",
+              "name": "Ravi, Cut & Colour",
+              "detail": "Salon fit-out",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "ranges:hair": {
+          "items": [
+            {
+              "name": "Colour — 100 ml",
+              "description": "",
+              "duration": "",
+              "price": 7200,
+              "from": false
+            },
+            {
+              "name": "Developer — 1 l",
+              "description": "",
+              "duration": "",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Bond treatment — 500 ml",
+              "description": "",
+              "duration": "",
+              "price": 42000,
+              "from": false
+            },
+            {
+              "name": "Keratin kit",
+              "description": "",
+              "duration": "",
+              "price": 89000,
+              "from": false
+            }
+          ]
+        },
+        "ranges:nails": {
+          "items": [
+            {
+              "name": "Gel polish — 15 ml",
+              "description": "",
+              "duration": "",
+              "price": 6800,
+              "from": false
+            },
+            {
+              "name": "Acrylic powder — 100 g",
+              "description": "",
+              "duration": "",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "UV/LED lamp 48 W",
+              "description": "",
+              "duration": "",
+              "price": 45000,
+              "from": false
+            }
+          ]
+        },
+        "equipment:items": {
+          "items": [
+            {
+              "name": "Hydraulic styling chair",
+              "description": "",
+              "duration": "",
+              "price": 295000,
+              "from": false
+            },
+            {
+              "name": "Backwash unit",
+              "description": "",
+              "duration": "",
+              "price": 690000,
+              "from": false
+            },
+            {
+              "name": "Hood dryer",
+              "description": "",
+              "duration": "",
+              "price": 340000,
+              "from": false
+            },
+            {
+              "name": "Salon trolley",
+              "description": "",
+              "duration": "",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Massage bed",
+              "description": "",
+              "duration": "",
+              "price": 390000,
+              "from": false
+            },
+            {
+              "name": "Nail station",
+              "description": "",
+              "duration": "",
+              "price": 420000,
+              "from": false
+            }
+          ]
+        },
+        "delivery:rates": {
+          "items": [
+            {
+              "name": "Durban — orders over R750",
+              "description": "",
+              "duration": "Next day",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Durban — under R750",
+              "description": "",
+              "duration": "Next day",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "KZN",
+              "description": "",
+              "duration": "2–4 days",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Countrywide courier",
+              "description": "",
+              "duration": "3–5 days",
+              "price": 22000,
+              "from": false
+            }
+          ]
+        },
+        "contact:contact": {
+          "address": "Unit 4, Springfield Park, Durban",
+          "phone": "071 000 0012",
+          "whatsapp": "071 000 0012",
+          "email": ""
+        },
+        "contact:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "12:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        }
+      }
+    }
   }
 }

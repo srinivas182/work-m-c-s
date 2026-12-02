@@ -61,10 +61,6 @@ export function SiteRenderer({
   /** Fill the screen with the site's background (whole-page views), not just its content. */
   fill?: boolean;
 }) {
-  const head = document.blocks
-    .filter((b) => HEAD.has(b.type))
-    .sort((a, b) => Number(b.type === 'PromotionBanner') - Number(a.type === 'PromotionBanner'));
-  const foot = document.blocks.filter((b) => FOOT.has(b.type));
   // On the live site, a section with nothing in it yet is not shown (the editor shows a prompt instead).
   const shown = (b: StoredBlock) => {
     if (site.editing) return true;
@@ -72,6 +68,10 @@ export function SiteRenderer({
     const def = BLOCKS[b.type] as { isEmpty?: (p: Record<string, unknown>) => boolean } | undefined;
     return props === null || !def?.isEmpty?.(props);
   };
+  const head = document.blocks
+    .filter((b) => HEAD.has(b.type) && shown(b)) // an offer not written yet stays off the site
+    .sort((a, b) => Number(b.type === 'PromotionBanner') - Number(a.type === 'PromotionBanner'));
+  const foot = document.blocks.filter((b) => FOOT.has(b.type));
   const body = document.blocks.filter((b) => !HEAD.has(b.type) && !FOOT.has(b.type) && shown(b));
   // Exactly one main heading: the Hero's, or else the first section's (a banner doesn't count).
   const mainHeadingAt = body.some((b) => b.type === 'Hero')

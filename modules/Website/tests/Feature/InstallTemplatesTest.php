@@ -23,7 +23,7 @@ it('installs WURK’s templates once, with legal pages, and republishes only whe
     expect($hair->status)->toBe('published')
         ->and(SiteTemplateVersion::query()->where('template_id', $hair->id)->count())->toBe(1);
     $pages = array_column(json_decode(SiteTemplateVersion::query()->where('template_id', $hair->id)->value('definition'), true)['pages'], 'key');
-    expect($pages)->toContain('home', 'services', 'contact', 'privacy', 'terms', 'cookies');
+    expect($pages)->toContain('home', 'services', 'booking', 'privacy', 'terms', 'cookies');
 
     $hair->update(['source_hash' => 'changed-file']); // as if the repository file had changed
     $this->artisan('website:install-templates')->expectsOutputToContain('0 templates created, 1 updated');

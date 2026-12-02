@@ -81,6 +81,8 @@ export const PromotionBanner: BlockDefinition<PromotionBannerProps> = {
     starts: { kind: 'text', label: 'Show from (YYYY-MM-DD, optional)', max: 10 },
     ends: { kind: 'text', label: 'Show until (YYYY-MM-DD, optional)', max: 10 },
   },
+  // A design's example special is shown only in previews; until the owner writes one, the banner stays off the site.
+  isEmpty: (p) => p.text.trim() === '',
   defaults: {
     text: 'December special: 15% off all treatments',
     linkLabel: 'Book now',

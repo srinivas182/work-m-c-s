@@ -77,7 +77,7 @@ it('describes the business from what the owner published — no prices for “as
 
     $home = (string) $this->get($this->base.'/')->getContent();
     expect($home)->toContain('<link rel="canonical" href="'.$this->base.'/">')
-        ->toContain('<meta property="og:title" content="Glow Salon">')
+        ->toContain('<meta property="og:title" content="Braids, natural hair and colour — Glow Salon">')
         ->toContain('<meta property="og:image" content="'.$this->base.'/images/templates/salon-hair-braids/')
         ->not->toContain('</script><script>alert(1)'); // owner text can't break out of the data block
 

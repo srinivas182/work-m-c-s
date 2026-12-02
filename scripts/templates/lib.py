@@ -19,12 +19,27 @@ class T:
         self.pages = []
         self.header = []
         self.button = ('Contact us', '/contact')
+        self.alts = {}
+        self.sample_doc = None  # Sprint 41: the example business shown only in previews
         SLOTS[key] = {}
+
+    def sample(self, business, place):
+        self.sample_doc = {'business': business, 'place': place, 'blocks': {}}
+
+    def sb(self, page, block_id, **props):
+        """Props the example business shows in place of a block's (previews only)."""
+        self.sample_doc['blocks'].setdefault(f'{page}:{block_id}', {}).update(props)
 
     def img(self, slot, alt, shows, search, icon, decorative=False):
         """A photo place: the stand-in's address, and what HQ's photo should show."""
         SLOTS[self.key][slot] = {'shows': shows, 'search': search, 'icon': icon, **({'decorative': True} if decorative else {})}
+        self.alts[slot] = alt
         return {'src': f'/images/templates/{self.key}/{slot}-1600.webp', 'alt': alt}
+
+    def photo(self, slot):
+        """A photo place already declared, used again (a gallery, a second page)."""
+        assert slot in SLOTS[self.key], slot
+        return {'src': f'/images/templates/{self.key}/{slot}-1600.webp', 'alt': self.alts[slot]}
 
     def page(self, key, title, blocks, seo_title=None, seo_description=None, menu=True):
         header = blk('header', 'Header', buttonLabel=self.button[0], buttonHref=self.button[1], sticky=True)
@@ -32,13 +47,33 @@ class T:
         self.pages.append({'key': key, 'title': title, 'slug': key, 'is_home': key == 'home',
                            'seo_title': seo_title, 'seo_description': seo_description,
                            'content': {'schema': 1, 'blocks': [header, *blocks, footer]}})
-        if menu and key != 'home':
+        if menu and key != 'home' and not getattr(self, 'custom_menu', False):
             self.header.append({'label': title, 'type': 'page', 'page': key})
 
     def write(self):
         legal = [{'label': l, 'type': 'page', 'page': p} for l, p in (('Privacy policy', 'privacy'), ('Terms of use', 'terms'), ('Cookies', 'cookies'))]
+        legal = [*getattr(self, 'footer_extra', []), *legal]
+        if self.sample_doc:  # an example special is the example business's offer, not one an owner made: previews only
+            for page in self.pages:
+                for block in page['content']['blocks']:
+                    if block['type'] == 'PromotionBanner' and block['props'].get('text'):
+                        self.sample_doc['blocks'].setdefault(f"{page['key']}:{block['id']}", {})['text'] = block['props']['text']
+                        block['props']['text'] = ''
+        if self.sample_doc:  # the example's name becomes the owner's own when a site is built (and in previews, the example's)
+            name = self.sample_doc['business']
+            self.pages = json.loads(json.dumps(self.pages, ensure_ascii=False).replace(json.dumps(name, ensure_ascii=False)[1:-1], '{{business}}'))
+            place = self.sample_doc.get('place') or ''
+            for page in self.pages:  # search titles carry the owner's name, never the example's town
+                for field in ('seo_title', 'seo_description'):
+                    text = page.get(field) or ''
+                    if place and place in text:
+                        text = re.sub(r'\s+(in|near|around)\s+' + re.escape(place), '', text).replace(place, '').strip(' ,—-')
+                        if field == 'seo_title' and '{{business}}' not in text:
+                            text = f"{text}{' | ' if ' — ' in text else ' — '}{{{{business}}}}"
+                        page[field] = text
         doc = {'category': self.category, 'key': self.key, 'name': self.name, 'position': self.position, 'description': self.description,
-               'definition': {'branding': self.branding, 'menus': {'header': self.header, 'footer': legal}, 'pages': self.pages}}
+               'definition': {'branding': self.branding, 'menus': {'header': self.header, 'footer': legal}, 'pages': self.pages,
+                              **({'sample': self.sample_doc} if self.sample_doc else {})}}
         with open(f'{REPO}/modules/Website/templates/{self.key}.json', 'w') as f:
             json.dump(doc, f, indent=2, ensure_ascii=False)
             f.write('\n')
@@ -62,8 +97,18 @@ def services(id, heading, items, intro='', note=''):
                items=[{'name': n, 'description': d, 'duration': t, 'price': 0, 'from': False} for n, d, t in items])
 
 
+FEATURE_ICONS = {'sparkles', 'heart', 'shield', 'clock', 'calendar', 'star', 'users', 'pin', 'check', 'scissors', 'gem', 'camera', 'gift',
+                 'message', 'wallet', 'droplets', 'leaf', 'flower', 'hand', 'eye', 'palette', 'smile', 'award', 'home', 'car', 'truck', 'phone'}
+ICON_ALIASES = {'shield-check': 'shield', 'map-pin': 'pin', 'message-circle': 'message', 'sprout': 'leaf', 'baby': 'smile', 'footprints': 'hand',
+                'graduation-cap': 'award', 'wind': 'sparkles', 'badge-check': 'check', 'calendar-check': 'calendar', 'store': 'home'}
+
+
 def features(id, heading, items, intro=''):
-    return blk(id, 'FeatureGrid', heading=heading, intro=intro, items=[{'icon': i, 'title': t, 'text': x} for i, t, x in items])
+    def ic(i):
+        i = ICON_ALIASES.get(i, i)
+        assert i in FEATURE_ICONS, f'feature icon {i} is not one the site can show'
+        return i
+    return blk(id, 'FeatureGrid', heading=heading, intro=intro, items=[{'icon': ic(i), 'title': t, 'text': x} for i, t, x in items])
 
 
 def steps(id, heading, items, intro=''):
@@ -212,3 +257,87 @@ def standins(icons):
                 img = Image.open(f'{tmp}/a.png').convert('RGB')
                 img.save(f'{out}/{slot}-1600.webp', 'WEBP', quality=80, method=6)
                 img.resize((640, 400), Image.LANCZOS).save(f'{out}/{slot}-640.webp', 'WEBP', quality=80, method=6)
+
+
+# ── Sprint 41: richer designs with an example business (previews only) ──
+def menu_items(t, items):
+    """The header menu: ('Label', 'page') or ('Label', [('Sub', 'page'), …]). Call after adding the pages."""
+    t.custom_menu = True
+    out = []
+    for label, target in items:
+        if isinstance(target, list):
+            first = target[0][1]
+            out.append({'label': label, 'type': 'page', 'page': first,
+                        'children': [{'label': l, 'type': 'page', 'page': p} for l, p in target]})
+        else:
+            out.append({'label': label, 'type': 'page', 'page': target})
+    t.header = out
+
+
+def footer_links(t, pages):
+    t.footer_extra = [{'label': l, 'type': 'page', 'page': p} for l, p in pages]
+
+
+def priced(t, page, id, heading, rows, intro='', note=''):
+    """A price list: (name, description, duration, rand, from?). Owners start at "Ask us"; the example shows prices."""
+    b = services(id, heading, [(n, d, du) for n, d, du, *_ in rows], intro=intro, note=note)
+    t.sb(page, id, items=[{'name': n, 'description': d, 'duration': du, 'price': int(r * 100), 'from': bool(f[0]) if f else False}
+                          for n, d, du, r, *f in rows])
+    return b
+
+
+def offers(t, page, id, heading, rows, intro=''):
+    """Packages: (name, [inclusions], rand, highlight, button, href)."""
+    b = packages(id, heading, [(n, inc, hi, bl, bh) for n, inc, r, hi, bl, bh in rows], intro=intro)
+    t.sb(page, id, items=[{'name': n, 'price': int(r * 100), 'from': False, 'inclusions': inc, 'validUntil': '', 'highlight': hi,
+                           'buttonLabel': bl, 'buttonHref': bh} for n, inc, r, hi, bl, bh in rows])
+    return b
+
+
+def said(t, page, heading, rows, id='reviews'):
+    """Reviews: empty for owners (never invented); the example shows (quote, name, detail, stars)."""
+    b = blk(id, 'Testimonials', heading=heading, items=[], real='not-yet')
+    t.sb(page, id, items=[{'quote': q, 'name': n, 'detail': d, 'rating': r} for q, n, d, r in rows], real='yes')
+    return b
+
+
+def crew(t, page, heading, intro, rows):
+    """The team: empty for owners; the example shows (name, role, bio, photo slot or '')."""
+    b = blk('team', 'Team', heading=heading, intro=intro, people=[])
+    t.sb(page, 'team', people=[{'name': n, 'role': r, 'bio': x, 'photo': (t.photo(s)['src'] if s else '')} for n, r, x, s in rows])
+    return b
+
+
+def reach(t, page, heading, intro, address, phone, whatsapp='', email=''):
+    b = contact(heading, intro)
+    t.sb(page, 'contact', address=address, phone=phone, whatsapp=whatsapp or phone, email=email)
+    return b
+
+
+def open_hours(t, page, rows, note='Public holidays: please check with us.'):
+    """Seven (opens, closes) pairs, Monday first; ('', '') = closed."""
+    b = hours(note)
+    t.sb(page, 'hours', hours=[{'opens': o, 'closes': c} for o, c in rows])
+    return b
+
+
+def where(t, page, heading, intro, names, note=''):
+    b = areas(heading, intro, note)
+    t.sb(page, 'areas', areas=[{'name': n} for n in names])
+    return b
+
+
+def shop(t, page, id, heading, rows, intro='', limit='up-to-6'):
+    """Products from the shop; the example shows (name, rand, was rand or None, photo slot)."""
+    b = blk(id, 'ProductGrid', heading=heading, intro=intro, category='', limit=limit)
+    t.sb(page, id, samples=[{'name': n, 'price_cents': int(r * 100), 'compare_at_cents': (int(w * 100) if w else None), 'photo': t.photo(s)['src']}
+                            for n, r, w, s in rows])
+    return b
+
+
+def promo(id, text, label, href):
+    return blk(id, 'PromotionBanner', text=text, linkLabel=label, linkHref=href, starts='', ends='')
+
+
+def facts_bar(id, heading, rows, note=''):
+    return stats(id, heading, rows, note)
