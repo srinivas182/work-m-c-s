@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Platform\Contracts\PlatformCredit;
+use Wurk\Platform\Support\FileOrigins;
 use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\CustomDomains;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -176,7 +177,9 @@ final class PublicSiteController
         ];
         // frame-src: the "Map and directions" section's map, loaded only when a visitor taps "Show the map" (20.2).
         if (! Vite::isRunningHot()) { // the development server lives on another origin
-            $headers['Content-Security-Policy'] = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
+            // Photos and videos come from WURK's file address (or its CDN), not the business's own domain.
+            $files = implode('', array_map(fn (string $o) => ' '.$o, FileOrigins::all()));
+            $headers['Content-Security-Policy'] = "default-src 'self'; img-src 'self' data:{$files}; media-src 'self'{$files}; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
         }
 
         return $headers;

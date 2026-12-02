@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
+use Wurk\Platform\Support\FileOrigins;
 use Wurk\Platform\Support\Framing;
 
 /**
@@ -78,7 +79,8 @@ final class SecurityHeaders
     public static function policy(string $nonce, bool $secure, bool $frameableBySelf = false): string
     {
         $assets = self::hosts([(string) config('app.asset_url')]);
-        $storage = self::hosts(self::storageUrls());
+        // WURK's own file address counts too: the back office runs on app./admin./my., not on APP_URL's host (Sprint 43 fix).
+        $storage = FileOrigins::all();
         $src = fn (array $extra) => implode(' ', array_unique(["'self'", ...$extra]));
 
         return implode('; ', array_filter([
@@ -96,27 +98,6 @@ final class SecurityHeaders
             "object-src 'none'",
             $secure ? 'upgrade-insecure-requests' : null,
         ]));
-    }
-
-    /** @return list<string> where uploaded files are served or sent from (other than WURK's own address) */
-    private static function storageUrls(): array
-    {
-        $urls = [];
-        foreach ((array) config('filesystems.disks', []) as $disk) {
-            if (! is_array($disk)) {
-                continue;
-            }
-            foreach (['url', 'endpoint'] as $key) {
-                if (is_string($disk[$key] ?? null)) {
-                    $urls[] = $disk[$key];
-                }
-            }
-            if (($disk['driver'] ?? null) === 's3' && is_string($disk['bucket'] ?? null) && $disk['bucket'] !== '' && empty($disk['endpoint'])) {
-                $urls[] = 'https://'.$disk['bucket'].'.s3.'.($disk['region'] ?? 'af-south-1').'.amazonaws.com'; // direct uploads to S3
-            }
-        }
-
-        return $urls;
     }
 
     /**
