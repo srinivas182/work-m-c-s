@@ -293,12 +293,12 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
     <>
       <section
         aria-labelledby="hero-title"
-        className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pt-4 pb-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pt-8"
+        className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pt-4 pb-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:pt-2"
       >
         <div>
           <h1
             id="hero-title"
-            className="font-display text-[42px] leading-[1.03] font-extrabold tracking-[-0.035em] sm:text-[64px] lg:text-[70px]"
+            className="font-display text-[42px] leading-[1.03] font-extrabold tracking-[-0.035em] sm:text-[64px] lg:text-[clamp(44px,7.4dvh,70px)]"
           >
             {headline === 'b' ? 'More customers for your ' : 'Run your '}
             <span className="inline-block border-b-[6px] border-[#FFB020] leading-[.95] text-[#5A39D8]">
@@ -306,10 +306,10 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
             </span>
             {headline === 'b' ? '.' : ' from one app.'}
           </h1>
-          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-[#4D4766] sm:text-xl">
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-[#4D4766] sm:text-xl lg:mt-[min(1.25rem,2dvh)] lg:text-[clamp(17px,2.4dvh,20px)]">
             {s.outcome}
           </p>
-          <ul className="mt-5 grid gap-2 text-[16px]">
+          <ul className="mt-5 grid gap-2 text-[16px] lg:mt-[min(1.25rem,2dvh)] lg:gap-1.5">
             {s.ticks.map((t) => (
               <li key={t} className="flex gap-2.5">
                 <span aria-hidden className="font-extrabold text-[#17803F]">
@@ -319,17 +319,17 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:mt-[min(2rem,3dvh)]">
             <a
               href={signupFor(signupUrl, s.industry)}
               onClick={() => rememberIndustry(s.industry)}
-              className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#6D4AFF] px-7 text-[17px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(109,74,255,.7)] hover:bg-[#5A39D8]"
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#6D4AFF] px-7 text-[17px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(109,74,255,.7)] hover:bg-[#5A39D8] lg:min-h-[clamp(48px,7dvh,56px)]"
             >
               {s.cta} →
             </a>
             <a
               href="#features"
-              className="inline-flex min-h-14 items-center justify-center rounded-full border-[1.5px] border-[#D9D0C0] bg-white px-7 text-[17px] font-semibold"
+              className="inline-flex min-h-14 items-center justify-center rounded-full border-[1.5px] border-[#D9D0C0] bg-white px-7 text-[17px] font-semibold lg:min-h-[clamp(48px,7dvh,56px)]"
             >
               See how it works
             </a>
@@ -338,7 +338,10 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
             14 days free · Cancel any time · Built in South Africa
           </p>
         </div>
-        <div className="relative h-[430px] sm:h-[560px]" aria-hidden>
+        <div
+          className="relative h-[430px] sm:h-[560px] lg:h-[clamp(400px,calc(100dvh-7.5rem),560px)]"
+          aria-hidden
+        >
           <img
             key={s.photo}
             {...img(s.photo)}
