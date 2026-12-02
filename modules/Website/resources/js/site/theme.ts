@@ -210,10 +210,13 @@ export function siteTheme(branding: Branding): CSSProperties {
     '--s-surface-2': n[2],
     '--s-border': n[5],
     '--s-fg': n[11],
-    '--s-fg-muted': n[10],
+    // Secondary text sits a step deeper than the neutral scale's, so it keeps 4.5:1 on every tinted ground (Sprint 43:
+    // a bright accent tints the sand more than a cocoa does).
+    '--s-fg-muted': `color-mix(in oklab, ${n[11]} 40%, ${n[10]})`,
     '--s-brand': b[8],
     '--s-on-brand': brand.onSolid,
-    '--s-brand-text': b[10],
+    // Brand-coloured text a touch deeper too, for the same reason (pale or grey brand colours on a tinted ground).
+    '--s-brand-text': `color-mix(in oklab, ${b[10]} 78%, ${n[11]})`,
     '--s-brand-soft': b[2],
     '--s-brand-softer': b[1],
     '--s-accent': accent.scale[8],
