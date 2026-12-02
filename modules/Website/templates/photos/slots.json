@@ -260,43 +260,131 @@
     }
   },
   "hospitality-hotel": {
-    "garden": {
-      "shows": "The garden, pool or view guests enjoy",
-      "search": "lodge garden pool Africa"
-    },
     "hero": {
-      "shows": "The guesthouse or lodge from outside, in good light",
-      "search": "guesthouse exterior Africa"
+      "shows": "The lodge, its pool and the view (landscape)",
+      "search": "safari lodge pool thatch"
     },
-    "lounge": {
-      "shows": "A comfortable lounge or breakfast area",
-      "search": "hotel lounge interior"
+    "lodge": {
+      "shows": "The lodge from the garden (landscape)",
+      "search": "safari lodge deck loungers"
     },
-    "room-1": {
-      "shows": "A made-up bedroom, bright and inviting",
-      "search": "hotel bedroom"
+    "deck": {
+      "shows": "The deck in the morning (portrait)",
+      "search": "lodge deck chairs view"
     },
-    "room-2": {
-      "shows": "A second room type or bathroom detail",
-      "search": "hotel room bathroom"
+    "room-river": {
+      "shows": "The best room, with its view (landscape)",
+      "search": "hotel bedroom view windows"
+    },
+    "room-garden": {
+      "shows": "A warm, simple room (landscape)",
+      "search": "lodge bedroom south africa"
+    },
+    "room-bath": {
+      "shows": "The bath with a view (landscape)",
+      "search": "bath with a view"
+    },
+    "detail": {
+      "shows": "A small welcome detail (portrait)",
+      "search": "hotel bed robe"
+    },
+    "elephants": {
+      "shows": "Elephants at the water (landscape)",
+      "search": "elephants waterhole family"
+    },
+    "sunset": {
+      "shows": "Sunset over the river (landscape)",
+      "search": "elephants sunset silhouette"
+    },
+    "waterhole": {
+      "shows": "An elephant up close (landscape)",
+      "search": "elephant river water"
+    },
+    "drive": {
+      "shows": "A game drive (landscape)",
+      "search": "safari vehicle dusk south africa"
+    },
+    "rhino": {
+      "shows": "Rhinos on a game drive (landscape)",
+      "search": "rhino safari vehicle"
+    },
+    "herd": {
+      "shows": "Elephants on the move (landscape)",
+      "search": "elephant herd kruger"
+    },
+    "calf": {
+      "shows": "A mother and calf (landscape)",
+      "search": "elephant mother calf bush"
+    },
+    "savanna": {
+      "shows": "The savanna (landscape)",
+      "search": "elephants savanna south africa"
+    },
+    "ranger": {
+      "shows": "A guide in the bush (portrait)",
+      "search": "african ranger elephant"
     }
   },
   "hospitality-restaurant": {
-    "dish-1": {
-      "shows": "A signature dish, plated, close up",
-      "search": "African food plate"
-    },
-    "dish-2": {
-      "shows": "A second dish or a spread of food on the table",
-      "search": "African dishes table spread"
-    },
-    "kitchen": {
-      "shows": "A cook at work in the kitchen",
-      "search": "Black chef cooking kitchen"
+    "hero": {
+      "shows": "The room full of happy guests (landscape)",
+      "search": "couple dinner upscale restaurant"
     },
     "room": {
-      "shows": "The dining room with guests or set tables",
-      "search": "restaurant interior diners"
+      "shows": "The dining room, empty and ready (portrait)",
+      "search": "restaurant interior african art"
+    },
+    "bar": {
+      "shows": "The bar (portrait)",
+      "search": "cozy bar warm lighting"
+    },
+    "table": {
+      "shows": "A table ready for the evening (portrait)",
+      "search": "restaurant table wine candle"
+    },
+    "candle": {
+      "shows": "A table for two (portrait)",
+      "search": "romantic dinner candles"
+    },
+    "chef": {
+      "shows": "The chef (portrait)",
+      "search": "black female chef portrait"
+    },
+    "plating": {
+      "shows": "Plating at the pass (landscape)",
+      "search": "chef seasoning plate"
+    },
+    "garnish": {
+      "shows": "Finishing a plate (portrait)",
+      "search": "chef finishing dish"
+    },
+    "dessert": {
+      "shows": "A dessert being finished (portrait)",
+      "search": "chef plating dessert"
+    },
+    "chicken": {
+      "shows": "A main course (landscape)",
+      "search": "grilled chicken jollof plate"
+    },
+    "fish": {
+      "shows": "A fish main (landscape)",
+      "search": "grilled fish plate rice"
+    },
+    "prawns": {
+      "shows": "A seafood dish (landscape)",
+      "search": "grilled prawns spiced rice"
+    },
+    "curry": {
+      "shows": "A curry (portrait)",
+      "search": "prawn curry bowl"
+    },
+    "guests": {
+      "shows": "Guests enjoying dinner (landscape)",
+      "search": "couple sharing dinner restaurant"
+    },
+    "share": {
+      "shows": "Sharing a plate (landscape)",
+      "search": "couple sharing food restaurant"
     }
   },
   "mechanics-panel-auto-electrical": {
@@ -1839,16 +1927,72 @@
   },
   "hospitality-cafe-bakery": {
     "hero": {
-      "shows": "Coffee and fresh pastries on a café table",
-      "search": "coffee pastries cafe"
+      "shows": "Fresh pastries up close (landscape)",
+      "search": "croissants danish pastries close"
+    },
+    "coffee": {
+      "shows": "A cup of coffee (landscape)",
+      "search": "cappuccino latte art"
+    },
+    "baker": {
+      "shows": "The baker with a cake (portrait)",
+      "search": "black woman baker cake"
     },
     "cakes": {
-      "shows": "A celebration cake from the bakery",
-      "search": "celebration cake bakery"
+      "shows": "A celebration cake being shown (portrait)",
+      "search": "baker decorated cake proud"
+    },
+    "dough": {
+      "shows": "A baker with a tray (portrait)",
+      "search": "african baker tray dough"
+    },
+    "bread": {
+      "shows": "Bread being sliced (portrait)",
+      "search": "woman slicing bread kitchen"
+    },
+    "barista": {
+      "shows": "The barista at work (portrait)",
+      "search": "barista brewing coffee"
+    },
+    "display": {
+      "shows": "The pastry cabinet (portrait)",
+      "search": "croissants bakery display"
+    },
+    "muffins": {
+      "shows": "The morning counter (portrait)",
+      "search": "muffins croissants counter"
+    },
+    "natas": {
+      "shows": "Pastries on a plate (landscape)",
+      "search": "croissant pastel de nata"
+    },
+    "cream": {
+      "shows": "Filled croissants (portrait)",
+      "search": "cream filled croissants"
+    },
+    "berry": {
+      "shows": "Fruit pastries (portrait)",
+      "search": "berry almond pastries"
+    },
+    "basket": {
+      "shows": "A bakers’ basket (landscape)",
+      "search": "basket of pastries"
+    },
+    "tray": {
+      "shows": "Breakfast for two (portrait)",
+      "search": "pastries coffee wooden tray"
+    },
+    "flaky": {
+      "shows": "Puff pastry (landscape)",
+      "search": "golden flaky pastries"
     },
     "inside": {
-      "shows": "Inside the café, warm and busy",
-      "search": "cosy cafe interior Africa"
+      "shows": "Inside the café (portrait)",
+      "search": "cafe interior pendant lamps"
+    },
+    "friends": {
+      "shows": "Customers enjoying coffee (landscape)",
+      "search": "two people coffee cafe"
     }
   },
   "trades-builder-renovations": {

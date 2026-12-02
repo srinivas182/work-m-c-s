@@ -26,6 +26,7 @@ const UPGRADED_DESIGNS = [
     'beauty-supply-store', 'beauty-skincare-brand', 'beauty-salon-wholesale',
     'fitness-gym-studio', 'fitness-personal-trainer', 'fitness-yoga-dance',
     'health-dental', 'health-doctor', 'health-physio',
+    'hospitality-hotel', 'hospitality-restaurant', 'hospitality-cafe-bakery',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

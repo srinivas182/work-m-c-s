@@ -196,33 +196,7 @@ t.page('quote', 'Tyre quote', [
     contact('Contact us', 'Fleet and taxi accounts: ask us.')])
 t.write()
 
-# Hospitality — café and bakery
-t = T('hospitality', 'hospitality-cafe-bakery', 'Café & bakery', 3,
-      'Cosy and appetising: menu, fresh bakes, cake orders and opening hours.', '#78350F', '#DB2777', 'friendly', 'round')
-t.button = ('Order a cake', '/cakes')
-h = t.img('hero', 'Coffee and pastries on a café table', 'Coffee and fresh pastries on a café table', 'coffee pastries cafe', 'coffee')
-c = t.img('cakes', 'A celebration cake', 'A celebration cake from the bakery', 'celebration cake bakery', 'cake')
-i = t.img('inside', 'Inside the café', 'Inside the café, warm and busy', 'cosy cafe interior Africa', 'coffee')
-t.page('home', 'Home', [
-    hero('split', 'Fresh bakes, good coffee, every morning', 'Breakfast, light lunches, coffee and cakes baked here daily.',
-         ('See the menu', '/menu'), ('Order a cake', '/cakes'), [h], ['Open from 07:00', 'Free Wi-Fi']),
-    menu('menu', 'Favourites', [('Breakfast', [('Full breakfast', ''), ('Vetkoek & mince', ''), ('Granola bowl', '')]),
-                                ('Bakery', [('Croissants', 'Baked every morning'), ('Scones', 'With jam and cream'), ('Carrot cake', 'Per slice')])]),
-    image_text('cakes', 'Cakes for every celebration', 'Birthdays, weddings and baby showers — order three days ahead.', c, 'right', ('Order a cake', '/cakes')),
-    gallery('inside', 'The café', [i, h, c]),
-    hours('Open every day; kitchen closes 30 minutes before.'),
-    directions('Find us'),
-], seo_title='Café and bakery — breakfast, coffee and cakes')
-t.page('menu', 'Menu', [menu('menu', 'Menu', [
-    ('Breakfast', [('Full breakfast', ''), ('Vetkoek & mince', ''), ('Granola bowl', '')]),
-    ('Lunch', [('Chicken wrap', ''), ('Toasted sandwiches', ''), ('Soup of the day', '')]),
-    ('Coffee & drinks', [('Cappuccino', ''), ('Rooibos latte', ''), ('Fresh juice', '')]),
-    ('Bakery', [('Croissants', ''), ('Scones', ''), ('Cake of the day', 'Per slice')])], note='Ask us about allergies.')])
-t.page('cakes', 'Cakes', [
-    quote('Order a cake', 'Tell us about the celebration.', ['Birthday', 'Wedding', 'Baby shower', 'Cupcakes'],
-          [('Date needed', 'date', '', 'yes'), ('Number of people', 'short', '', 'yes'), ('Photo of a cake you like', 'file', '', 'no')], submit='Order'),
-    contact('Contact us', 'Call or WhatsApp the café.')])
-t.write()
+# Hospitality — café and bakery: scripts/templates/hospitality.py (Sprint 46, Signature).
 
 # Trades & home — builder and renovations
 t = T('trades-home', 'trades-builder-renovations', 'Builder & renovations', 3,

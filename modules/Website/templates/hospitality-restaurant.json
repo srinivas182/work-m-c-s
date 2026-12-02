@@ -3,13 +3,14 @@
   "key": "hospitality-restaurant",
   "name": "Restaurant",
   "position": 2,
-  "description": "Rich and atmospheric, for restaurants, cafés and bistros.",
+  "description": "Signature table: a restaurant by candlelight — the room across the whole screen with a reservation strip, the menu set like a printed card, the chef’s table, private dining, live music and table booking.",
   "definition": {
     "branding": {
-      "primary": "#7F1D1D",
-      "secondary": "#CA8A04",
-      "font_pairing": "editorial",
-      "corners": "soft"
+      "primary": "#7B1E2B",
+      "secondary": "#D6A85C",
+      "font_pairing": "brasserie",
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
@@ -19,17 +20,47 @@
           "page": "menu"
         },
         {
+          "label": "Chef’s table",
+          "type": "page",
+          "page": "tasting"
+        },
+        {
+          "label": "Private dining",
+          "type": "page",
+          "page": "private"
+        },
+        {
+          "label": "Live music",
+          "type": "page",
+          "page": "music"
+        },
+        {
           "label": "About",
           "type": "page",
           "page": "about"
         },
         {
-          "label": "Book a table",
+          "label": "Book",
           "type": "page",
-          "page": "contact"
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "Gift vouchers",
+          "type": "page",
+          "page": "vouchers"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Pan-African restaurant, Johannesburg — dinner, tasting menu and live jazz | {{business}}",
+        "seo_description": "Pan-African cooking by candlelight: suya, Karoo lamb, peri-peri prawns and a six-course chef’s table. Book a table online.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,8 +95,10 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -73,29 +106,71 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Good food, made with care",
-                "text": "Seasonal dishes, a warm room and a table waiting for you.",
+                "layout": "table",
+                "heading": "Pan-African cooking, by candlelight.",
+                "text": "From the fire, the sea and our grandmothers’ kitchens — a menu that changes with the season, a room that feels like a long dinner with friends.",
                 "primaryLabel": "Book a table",
-                "primaryHref": "/contact",
+                "primaryHref": "/booking",
                 "secondaryLabel": "See the menu",
                 "secondaryHref": "/menu",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-1-1600.webp",
-                    "alt": "A plated main course"
+                    "text": "Tonight 17:30 – 22:30"
                   },
                   {
-                    "src": "/images/templates/hospitality-restaurant/room-1600.webp",
-                    "alt": "The dining room"
+                    "text": "Tasting menu R650"
                   },
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-2-1600.webp",
-                    "alt": "A dessert"
+                    "text": "Live jazz on Fridays"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/hero-1600.webp",
+                    "alt": "Guests laughing over dinner in the warm dining room"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Maboneng · Johannesburg"
+              }
+            },
+            {
+              "id": "dishes",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Suya"
+                  },
+                  {
+                    "text": "Peri-peri prawns"
+                  },
+                  {
+                    "text": "Jollof"
+                  },
+                  {
+                    "text": "Karoo lamb"
+                  },
+                  {
+                    "text": "Cape Malay curry"
+                  },
+                  {
+                    "text": "Malva pudding"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "The kitchen",
+                "text": "We cook the food we grew up on — West African grills, Cape Malay spice, Karoo lamb — with the care of a fine-dining kitchen and the generosity of a family table.",
+                "signature": "",
+                "linkLabel": "Meet the chef",
+                "linkHref": "/about"
               }
             },
             {
@@ -103,47 +178,175 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Menu",
-                "intro": "",
+                "heading": "Tonight’s menu",
+                "intro": "Our à la carte menu — the tasting menu is six courses from the same kitchen.",
+                "note": "Please tell us about allergies when you book. A 10% service charge applies to tables of eight or more.",
                 "sections": [
                   {
-                    "name": "Starters",
+                    "name": "To start",
                     "dishes": [
                       {
-                        "name": "Soup of the day",
-                        "description": "Ask your waiter",
+                        "name": "Suya beef skewers",
+                        "description": "Peanut spice, pickled onion, chilli oil.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Rooibos-smoked trout",
+                        "description": "Buttermilk, cucumber, dill and seed crackers.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chakalaka arancini",
+                        "description": "With amasi and smoked paprika.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "From the fire",
+                    "dishes": [
+                      {
+                        "name": "Flame-grilled chicken",
+                        "description": "Jollof rice, roast peppers, yaji butter.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Halaal"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Karoo lamb rump",
+                        "description": "Samp and beans, umngqusho jus, greens.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Grilled kingklip",
+                        "description": "Coconut and lemongrass broth, charred onion.",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   },
                   {
-                    "name": "Mains",
+                    "name": "From the sea",
                     "dishes": [
                       {
-                        "name": "Chef’s special",
-                        "description": "Ask your waiter",
+                        "name": "Peri-peri prawns",
+                        "description": "Twelve prawns, spiced rice, lemon.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Cape Malay prawn curry",
+                        "description": "Rice, sambals and roti.",
                         "price": 0,
                         "tags": []
                       }
                     ]
+                  },
+                  {
+                    "name": "To finish",
+                    "dishes": [
+                      {
+                        "name": "Malva pudding",
+                        "description": "Amarula custard.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Dark chocolate & baobab",
+                        "description": "Berry coulis, toasted coconut.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Koeksister ice cream",
+                        "description": "Spiced syrup, crumble.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ],
-                "note": "Please tell us about any allergies."
+                "layout": "card",
+                "kicker": "À la carte",
+                "linkLabel": "Wine & cocktails",
+                "linkHref": "/menu"
               }
             },
             {
-              "id": "story",
+              "id": "chef",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Our kitchen",
-                "text": "Tell guests about your food, where your ingredients come from and the people who cook it.",
-                "image": "/images/templates/hospitality-restaurant/kitchen-1600.webp",
-                "imageAlt": "Chefs at work in the kitchen",
-                "imageSide": "right",
-                "buttonLabel": "About us",
-                "buttonHref": "/about"
+                "heading": "Chef Ayanda Zulu",
+                "text": "Ayanda trained in Cape Town and cooked in Lagos and Accra before opening Kwela in 2019. Her menu follows the seasons and the markets — and always finishes at the fire.",
+                "image": "/images/templates/hospitality-restaurant/chef-1600.webp",
+                "imageAlt": "Chef Ayanda in her whites in the kitchen",
+                "imageSide": "left",
+                "buttonLabel": "Book the chef’s table",
+                "buttonHref": "/tasting",
+                "layout": "overlap",
+                "kicker": "The chef",
+                "image2": "/images/templates/hospitality-restaurant/plating-1600.webp",
+                "image2Alt": "Seasoning a plate at the pass"
+              }
+            },
+            {
+              "id": "ways",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Ways to dine",
+                "heading": "More than dinner",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "The chef’s table",
+                    "text": "Six courses at the pass, cooked and served by the chef.",
+                    "image": "/images/templates/hospitality-restaurant/garnish-1600.webp",
+                    "imageAlt": "The final pinch of salt before a plate goes out",
+                    "price": 0,
+                    "linkHref": "/tasting"
+                  },
+                  {
+                    "title": "Private dining",
+                    "text": "The back room for up to 24 — birthdays, launches, weddings.",
+                    "image": "/images/templates/hospitality-restaurant/table-1600.webp",
+                    "imageAlt": "A table laid with wine glasses by candlelight",
+                    "price": 0,
+                    "linkHref": "/private"
+                  },
+                  {
+                    "title": "Friday jazz",
+                    "text": "A live trio from 19:30, and a late kitchen.",
+                    "image": "/images/templates/hospitality-restaurant/bar-1600.webp",
+                    "imageAlt": "The bar glowing under woven lampshades",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  }
+                ]
               }
             },
             {
@@ -151,26 +354,90 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What guests say",
-                "items": []
+                "heading": "Guests say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "room",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The room",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/fish-1600.webp",
+                    "alt": "Grilled fish with peppers, onions and rice"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/prawns-1600.webp",
+                    "alt": "Peri-peri prawns on spiced rice"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/curry-1600.webp",
+                    "alt": "Prawn curry with rice and raita"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/dessert-1600.webp",
+                    "alt": "A dessert finished with a spoonful of berry coulis"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/guests-1600.webp",
+                    "alt": "Friends sharing dinner and laughing"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/chicken-1600.webp",
+                    "alt": "Flame-grilled chicken with jollof rice and peppers"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Gallery",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "On Fox Street, in the heart of Maboneng",
+                "note": "Kitchen closes 30 minutes before. Closed Mondays.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/hospitality-restaurant/room-1600.webp",
+                "imageAlt": "The dining room with carved masks on the wall",
+                "linkLabel": "Get directions",
+                "linkHref": "/booking"
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Join us",
-                "text": "Book a table for lunch or dinner.",
+                "heading": "Reserve your table.",
+                "text": "Book online in under a minute — or WhatsApp us for groups.",
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/hospitality-restaurant/candle-1600.webp",
+                "imageAlt": "Candlelight on glasses at a table for two"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
             }
           ]
         }
@@ -191,8 +458,43 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "table",
+                "heading": "The menu",
+                "text": "À la carte, Tuesday to Saturday from 17:30 — and Sunday lunch.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Tonight 17:30 – 22:30"
+                  },
+                  {
+                    "text": "Tasting menu R650"
+                  },
+                  {
+                    "text": "Live jazz on Fridays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/chicken-1600.webp",
+                    "alt": "Flame-grilled chicken with jollof rice and peppers"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -200,40 +502,484 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Menu",
+                "heading": "À la carte",
                 "intro": "",
+                "note": "Please tell us about allergies when you book.",
                 "sections": [
                   {
-                    "name": "Starters",
+                    "name": "To start",
                     "dishes": [
                       {
-                        "name": "Soup of the day",
-                        "description": "Ask your waiter",
+                        "name": "Suya beef skewers",
+                        "description": "Peanut spice, pickled onion, chilli oil.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Rooibos-smoked trout",
+                        "description": "Buttermilk, cucumber, dill and seed crackers.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chakalaka arancini",
+                        "description": "With amasi and smoked paprika.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "From the fire",
+                    "dishes": [
+                      {
+                        "name": "Flame-grilled chicken",
+                        "description": "Jollof rice, roast peppers, yaji butter.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Halaal"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Karoo lamb rump",
+                        "description": "Samp and beans, umngqusho jus, greens.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Grilled kingklip",
+                        "description": "Coconut and lemongrass broth, charred onion.",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   },
                   {
-                    "name": "Mains",
+                    "name": "From the sea",
                     "dishes": [
                       {
-                        "name": "Chef’s special",
-                        "description": "Ask your waiter",
+                        "name": "Peri-peri prawns",
+                        "description": "Twelve prawns, spiced rice, lemon.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Cape Malay prawn curry",
+                        "description": "Rice, sambals and roti.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "To finish",
+                    "dishes": [
+                      {
+                        "name": "Malva pudding",
+                        "description": "Amarula custard.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Dark chocolate & baobab",
+                        "description": "Berry coulis, toasted coconut.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Koeksister ice cream",
+                        "description": "Spiced syrup, crumble.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "layout": "card",
+                "kicker": "Dinner",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "drinks",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Wine & cocktails",
+                "intro": "",
+                "note": "Corkage R80 per bottle; one bottle per table of four.",
+                "sections": [
+                  {
+                    "name": "Cocktails",
+                    "dishes": [
+                      {
+                        "name": "Rooibos old fashioned",
+                        "description": "Bourbon, rooibos syrup, orange.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Hibiscus spritz",
+                        "description": "Zobo, sparkling wine, lime.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Amarula espresso martini",
+                        "description": "Vodka, Amarula, espresso.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "By the glass",
+                    "dishes": [
+                      {
+                        "name": "Swartland chenin blanc",
+                        "description": "Bright and textured.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Stellenbosch cabernet",
+                        "description": "Dark fruit, firm.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Méthode Cap Classique",
+                        "description": "Brut, Franschhoek.",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   }
                 ],
-                "note": "Please tell us about any allergies."
+                "layout": "card",
+                "kicker": "Drinks",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "tasting",
+        "title": "Chef’s table",
+        "slug": "tasting",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "table",
+                "heading": "The chef’s table",
+                "text": "Six courses at the pass, cooked and served by Chef Ayanda. Thursday to Saturday, eight seats.",
+                "primaryLabel": "Book the chef’s table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Tonight 17:30 – 22:30"
+                  },
+                  {
+                    "text": "Tasting menu R650"
+                  },
+                  {
+                    "text": "Live jazz on Fridays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/garnish-1600.webp",
+                    "alt": "The final pinch of salt before a plate goes out"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "courses",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "The evening",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "19:00 — welcome",
+                    "text": "A cocktail and the first bite at the pass."
+                  },
+                  {
+                    "title": "Six courses",
+                    "text": "From the fire, the sea and the garden."
+                  },
+                  {
+                    "title": "The story",
+                    "text": "Each dish explained by the cook who made it."
+                  },
+                  {
+                    "title": "To finish",
+                    "text": "Coffee, petits fours and the recipe card."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Choose your evening",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Six courses",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Welcome cocktail\nSix courses\nCoffee & petits fours",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "With wine pairing",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Everything in six courses\nA paired glass with each course",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Non-alcoholic pairing",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Everything in six courses\nHouse-made pairings",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "dessert",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Dietary needs",
+                "text": "Vegetarian, halaal and pescatarian menus are available with 48 hours’ notice. Tell us about any allergy when you book and the kitchen will plan around it.",
+                "image": "/images/templates/hospitality-restaurant/dessert-1600.webp",
+                "imageAlt": "A dessert finished with a spoonful of berry coulis",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "private",
+        "title": "Private dining",
+        "slug": "private",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "table",
+                "heading": "Private dining & events",
+                "text": "The back room for up to 24, or the whole restaurant for up to 80.",
+                "primaryLabel": "Enquire about a date",
+                "primaryHref": "/private",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Tonight 17:30 – 22:30"
+                  },
+                  {
+                    "text": "Tasting menu R650"
+                  },
+                  {
+                    "text": "Live jazz on Fridays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/table-1600.webp",
+                    "alt": "A table laid with wine glasses by candlelight"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "includes",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What’s included",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "users",
+                    "title": "Your own room",
+                    "text": "Up to 24 seated, 40 standing."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "A set menu",
+                    "text": "Planned with the chef."
+                  },
+                  {
+                    "icon": "gift",
+                    "title": "Your cake",
+                    "text": "Bring one — no cake fee."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "A host",
+                    "text": "One person looks after you all night."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Enquire about private dining",
+                "intro": "Tell us about the occasion — we reply within a day with menus and a quote.",
+                "services": [
+                  {
+                    "name": "Birthday"
+                  },
+                  {
+                    "name": "Corporate dinner"
+                  },
+                  {
+                    "name": "Launch"
+                  },
+                  {
+                    "name": "Wedding or engagement"
+                  },
+                  {
+                    "name": "Other"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my enquiry",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Number of guests",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
             }
           ]
         }
@@ -254,53 +1000,80 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "table",
+                "heading": "About Kwela",
+                "text": "A dining room in Maboneng since 2019.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Tonight 17:30 – 22:30"
+                  },
+                  {
+                    "text": "Tasting menu R650"
+                  },
+                  {
+                    "text": "Live jazz on Fridays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/room-1600.webp",
+                    "alt": "The dining room with carved masks on the wall"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
               "id": "story",
-              "type": "ImageText",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "About us",
-                "text": "Share your story — how the restaurant started and what makes it special.",
-                "image": "/images/templates/hospitality-restaurant/room-1600.webp",
-                "imageAlt": "The dining room",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "kicker": "Our story",
+                "text": "Kwela is named for the penny-whistle music that filled Johannesburg’s streets in the fifties — joyful, home-grown and made to share. That’s how we want dinner to feel.",
+                "signature": "Ayanda Zulu",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
-              "id": "team",
-              "type": "Team",
-              "version": 1,
-              "props": {
-                "heading": "The team",
-                "intro": "",
-                "people": []
-              }
-            },
-            {
-              "id": "gallery",
+              "id": "room",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "From our kitchen",
+                "heading": "The room and the kitchen",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-1-1600.webp",
-                    "alt": "A plated main course"
+                    "src": "/images/templates/hospitality-restaurant/bar-1600.webp",
+                    "alt": "The bar glowing under woven lampshades"
                   },
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-2-1600.webp",
-                    "alt": "A dessert"
+                    "src": "/images/templates/hospitality-restaurant/room-1600.webp",
+                    "alt": "The dining room with carved masks on the wall"
                   },
                   {
-                    "src": "/images/templates/hospitality-restaurant/kitchen-1600.webp",
-                    "alt": "Chefs at work in the kitchen"
+                    "src": "/images/templates/hospitality-restaurant/plating-1600.webp",
+                    "alt": "Seasoning a plate at the pass"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/share-1600.webp",
+                    "alt": "Two hands reaching for the same plate"
                   }
                 ]
               }
@@ -309,15 +1082,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Book a table",
-        "slug": "contact",
+        "key": "music",
+        "title": "Live music",
+        "slug": "music",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -330,19 +1106,269 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
-              "id": "book-table",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "table",
+                "heading": "Live jazz on Fridays",
+                "text": "A trio from 19:30, the late kitchen until 23:00, and the best seat in the house by the bar.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Tonight 17:30 – 22:30"
+                  },
+                  {
+                    "text": "Tasting menu R650"
+                  },
+                  {
+                    "text": "Live jazz on Fridays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/bar-1600.webp",
+                    "alt": "The bar glowing under woven lampshades"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "friday",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "A Friday at Kwela",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "17:30 — doors",
+                    "text": "Cocktails at the bar."
+                  },
+                  {
+                    "title": "19:30 — first set",
+                    "text": "Standards and South African jazz."
+                  },
+                  {
+                    "title": "21:00 — second set",
+                    "text": "Requests welcome."
+                  },
+                  {
+                    "title": "23:00 — last orders",
+                    "text": "Dessert and a nightcap."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "acts",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Who plays",
+                "text": "Our resident trio plays most Fridays; once a month we invite a guest — from Soweto’s young players to the old hands of Johannesburg jazz. There’s no cover charge: just book a table, and tell us if you’d like to sit near the band."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "vouchers",
+        "title": "Gift vouchers",
+        "slug": "vouchers",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "table",
+                "heading": "Gift vouchers",
+                "text": "Dinner for two, the chef’s table, or an amount of your choice.",
+                "primaryLabel": "Buy a voucher",
+                "primaryHref": "/vouchers",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Tonight 17:30 – 22:30"
+                  },
+                  {
+                    "text": "Tasting menu R650"
+                  },
+                  {
+                    "text": "Live jazz on Fridays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/candle-1600.webp",
+                    "alt": "Candlelight on glasses at a table for two"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "vouchers",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Choose a voucher",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Dinner for two",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three courses each\nA bottle of house wine",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/vouchers"
+                  },
+                  {
+                    "name": "Chef’s table for two",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Six courses each\nWine pairing",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/vouchers"
+                  },
+                  {
+                    "name": "Your amount",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "From R250\nValid for a year",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/vouchers"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Buy a voucher",
+                "intro": "We’ll send a payment link and email the voucher to you or the lucky person.",
+                "services": [
+                  {
+                    "name": "Dinner for two"
+                  },
+                  {
+                    "name": "Chef’s table for two"
+                  },
+                  {
+                    "name": "Your amount"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Request my voucher",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Who is it for?",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "A message for them",
+                    "type": "long",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "book-online",
               "type": "BookOnline",
               "version": 1,
               "props": {
                 "mode": "tables",
                 "heading": "Book a table",
-                "intro": "Choose how many guests and a time that suits you.",
-                "fallbackText": "Call or message us to book a table.",
+                "intro": "Choose a date, a time and how many of you. For eight or more, please WhatsApp us.",
+                "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
               }
@@ -352,8 +1378,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Book a table",
-                "intro": "Call or WhatsApp us to book. For groups, let us know numbers and any dietary needs.",
+                "heading": "Contact the restaurant",
+                "intro": "Groups, allergies and special occasions.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -366,18 +1392,557 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Secure parking at the Fox Street garage, opposite",
+                "showMap": true
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Pan-African cooking in Maboneng — dinner Tuesday to Saturday, Sunday lunch, and live jazz on Fridays."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Kwela Dining Room",
+      "place": "Maboneng",
+      "blocks": {
+        "home:menu": {
+          "sections": [
+            {
+              "name": "To start",
+              "dishes": [
+                {
+                  "name": "Suya beef skewers",
+                  "description": "Peanut spice, pickled onion, chilli oil.",
+                  "price": 11500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Rooibos-smoked trout",
+                  "description": "Buttermilk, cucumber, dill and seed crackers.",
+                  "price": 12500,
+                  "tags": []
+                },
+                {
+                  "name": "Chakalaka arancini",
+                  "description": "With amasi and smoked paprika.",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "From the fire",
+              "dishes": [
+                {
+                  "name": "Flame-grilled chicken",
+                  "description": "Jollof rice, roast peppers, yaji butter.",
+                  "price": 22500,
+                  "tags": [
+                    {
+                      "tag": "Halaal"
+                    }
+                  ]
+                },
+                {
+                  "name": "Karoo lamb rump",
+                  "description": "Samp and beans, umngqusho jus, greens.",
+                  "price": 29500,
+                  "tags": []
+                },
+                {
+                  "name": "Grilled kingklip",
+                  "description": "Coconut and lemongrass broth, charred onion.",
+                  "price": 26500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "From the sea",
+              "dishes": [
+                {
+                  "name": "Peri-peri prawns",
+                  "description": "Twelve prawns, spiced rice, lemon.",
+                  "price": 28500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Cape Malay prawn curry",
+                  "description": "Rice, sambals and roti.",
+                  "price": 25500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "To finish",
+              "dishes": [
+                {
+                  "name": "Malva pudding",
+                  "description": "Amarula custard.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Dark chocolate & baobab",
+                  "description": "Berry coulis, toasted coconut.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Koeksister ice cream",
+                  "description": "Spiced syrup, crumble.",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "home:ways": {
+          "items": [
+            {
+              "title": "The chef’s table",
+              "text": "Six courses at the pass, cooked and served by the chef.",
+              "image": "/images/templates/hospitality-restaurant/garnish-1600.webp",
+              "imageAlt": "The final pinch of salt before a plate goes out",
+              "price": 65000,
+              "linkHref": "/tasting"
+            },
+            {
+              "title": "Private dining",
+              "text": "The back room for up to 24 — birthdays, launches, weddings.",
+              "image": "/images/templates/hospitality-restaurant/table-1600.webp",
+              "imageAlt": "A table laid with wine glasses by candlelight",
+              "price": 45000,
+              "linkHref": "/private"
+            },
+            {
+              "title": "Friday jazz",
+              "text": "A live trio from 19:30, and a late kitchen.",
+              "image": "/images/templates/hospitality-restaurant/bar-1600.webp",
+              "imageAlt": "The bar glowing under woven lampshades",
+              "price": 0,
+              "linkHref": "/booking"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The suya and the lamb were the best things I’ve eaten this year. The room is pure warmth.",
+              "name": "Lerato N.",
+              "detail": "Dinner for two",
+              "rating": 5
+            },
+            {
+              "quote": "We booked the chef’s table for my mother’s 60th — every course had a story.",
+              "name": "Femi A.",
+              "detail": "Chef’s table",
+              "rating": 5
+            },
+            {
+              "quote": "Friday jazz, a bottle of Swartland chenin and those prawns. Perfect.",
+              "name": "Michelle & Dean",
+              "detail": "Friday night",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "17:30",
+              "closes": "22:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "22:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "22:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "23:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "23:30"
+            },
+            {
+              "opens": "12:00",
+              "closes": "16:00"
+            }
+          ],
+          "address": "272 Fox Street\nMaboneng, Johannesburg"
+        },
+        "home:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        },
+        "home:promise": {
+          "signature": "Ayanda Zulu, chef & owner"
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "To start",
+              "dishes": [
+                {
+                  "name": "Suya beef skewers",
+                  "description": "Peanut spice, pickled onion, chilli oil.",
+                  "price": 11500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Rooibos-smoked trout",
+                  "description": "Buttermilk, cucumber, dill and seed crackers.",
+                  "price": 12500,
+                  "tags": []
+                },
+                {
+                  "name": "Chakalaka arancini",
+                  "description": "With amasi and smoked paprika.",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "From the fire",
+              "dishes": [
+                {
+                  "name": "Flame-grilled chicken",
+                  "description": "Jollof rice, roast peppers, yaji butter.",
+                  "price": 22500,
+                  "tags": [
+                    {
+                      "tag": "Halaal"
+                    }
+                  ]
+                },
+                {
+                  "name": "Karoo lamb rump",
+                  "description": "Samp and beans, umngqusho jus, greens.",
+                  "price": 29500,
+                  "tags": []
+                },
+                {
+                  "name": "Grilled kingklip",
+                  "description": "Coconut and lemongrass broth, charred onion.",
+                  "price": 26500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "From the sea",
+              "dishes": [
+                {
+                  "name": "Peri-peri prawns",
+                  "description": "Twelve prawns, spiced rice, lemon.",
+                  "price": 28500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Cape Malay prawn curry",
+                  "description": "Rice, sambals and roti.",
+                  "price": 25500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "To finish",
+              "dishes": [
+                {
+                  "name": "Malva pudding",
+                  "description": "Amarula custard.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Dark chocolate & baobab",
+                  "description": "Berry coulis, toasted coconut.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Koeksister ice cream",
+                  "description": "Spiced syrup, crumble.",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "menu:drinks": {
+          "sections": [
+            {
+              "name": "Cocktails",
+              "dishes": [
+                {
+                  "name": "Rooibos old fashioned",
+                  "description": "Bourbon, rooibos syrup, orange.",
+                  "price": 10500,
+                  "tags": []
+                },
+                {
+                  "name": "Hibiscus spritz",
+                  "description": "Zobo, sparkling wine, lime.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Amarula espresso martini",
+                  "description": "Vodka, Amarula, espresso.",
+                  "price": 11000,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "By the glass",
+              "dishes": [
+                {
+                  "name": "Swartland chenin blanc",
+                  "description": "Bright and textured.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Stellenbosch cabernet",
+                  "description": "Dark fruit, firm.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Méthode Cap Classique",
+                  "description": "Brut, Franschhoek.",
+                  "price": 11000,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "menu:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        },
+        "tasting:packages": {
+          "items": [
+            {
+              "name": "Six courses",
+              "price": 65000,
+              "from": false,
+              "inclusions": "Welcome cocktail\nSix courses\nCoffee & petits fours",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "With wine pairing",
+              "price": 105000,
+              "from": false,
+              "inclusions": "Everything in six courses\nA paired glass with each course",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Non-alcoholic pairing",
+              "price": 85000,
+              "from": false,
+              "inclusions": "Everything in six courses\nHouse-made pairings",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "tasting:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        },
+        "private:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        },
+        "about:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        },
+        "music:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        },
+        "vouchers:vouchers": {
+          "items": [
+            {
+              "name": "Dinner for two",
+              "price": 120000,
+              "from": false,
+              "inclusions": "Three courses each\nA bottle of house wine",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/vouchers"
+            },
+            {
+              "name": "Chef’s table for two",
+              "price": 210000,
+              "from": false,
+              "inclusions": "Six courses each\nWine pairing",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Buy",
+              "buttonHref": "/vouchers"
+            },
+            {
+              "name": "Your amount",
+              "price": 25000,
+              "from": false,
+              "inclusions": "From R250\nValid for a year",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/vouchers"
+            }
+          ]
+        },
+        "vouchers:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        },
+        "booking:contact": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "071 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "17:30",
+              "closes": "22:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "22:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "22:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "23:30"
+            },
+            {
+              "opens": "17:30",
+              "closes": "23:30"
+            },
+            {
+              "opens": "12:00",
+              "closes": "16:00"
+            }
+          ]
+        },
+        "booking:footer": {
+          "address": "272 Fox Street, Maboneng, Johannesburg",
+          "phone": "011 000 0020",
+          "whatsapp": "071 000 0020",
+          "email": "table@kweladining.co.za",
+          "hours": "Tue–Sat 17:30–22:30\nSun 12:00–16:00"
+        }
+      }
+    }
   }
 }

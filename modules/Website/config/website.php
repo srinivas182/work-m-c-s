@@ -21,6 +21,10 @@ return [
         'market' => ['label' => 'Market — Bricolage Grotesque & Figtree', 'display' => 'Bricolage Grotesque', 'body' => 'Figtree'],
         // Sprint 44: a condensed athletic display face for gyms and sport, with a neutral sans.
         'athletic' => ['label' => 'Athletic — Big Shoulders & Inter', 'display' => 'Big Shoulders', 'body' => 'Inter'],
+        // Sprint 46 (hospitality): a fine modern serif for restaurants, a friendly bakery serif, and a heritage book face for lodges.
+        'brasserie' => ['label' => 'Brasserie — Instrument Serif & Outfit', 'display' => 'Instrument Serif', 'body' => 'Outfit'],
+        'bakehouse' => ['label' => 'Bakehouse — Young Serif & Karla', 'display' => 'Young Serif', 'body' => 'Karla'],
+        'lodge' => ['label' => 'Lodge — EB Garamond & Mulish', 'display' => 'EB Garamond', 'body' => 'Mulish'],
     ],
 
     'corner_styles' => ['square', 'soft', 'round'],

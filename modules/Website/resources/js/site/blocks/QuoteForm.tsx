@@ -133,6 +133,7 @@ export function QuoteFormView({
         encType="multipart/form-data"
         action={live ? action : undefined}
         className="mt-8 grid gap-5"
+        data-island={live ? 'prefill' : undefined}
         onSubmit={live ? undefined : (e) => e.preventDefault()}
       >
         <div className="grid gap-5 sm:grid-cols-2">

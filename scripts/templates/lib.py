@@ -51,7 +51,7 @@ class T:
             header['props']['mobileBar'] = True
             if getattr(self, 'footer_contact', None):  # the example's address and numbers: previews only
                 self.sb(key, 'footer', **self.footer_contact)
-            if first and first['type'] == 'Hero' and first['props'].get('layout') == 'editorial':
+            if first and first['type'] == 'Hero' and first['props'].get('layout') in ('editorial', 'table'):
                 header['props']['layout'] = 'overlay'
         self.pages.append({'key': key, 'title': title, 'slug': key, 'is_home': key == 'home',
                            'seo_title': seo_title, 'seo_description': seo_description,
@@ -389,4 +389,35 @@ def cards(t, page, id, kicker, heading, rows, intro=''):
             items=[{'title': ti, 'text': tx, 'image': ph['src'], 'imageAlt': ph['alt'], 'price': 0, 'linkHref': h} for ti, tx, ph, r, h in rows])
     t.sb(page, id, items=[{'title': ti, 'text': tx, 'image': ph['src'], 'imageAlt': ph['alt'], 'price': int(r * 100), 'linkHref': h}
                           for ti, tx, ph, r, h in rows])
+    return b
+
+
+# ── Sprint 46: hospitality ──────────────────────────────────────────────────────────────────────────────────────────
+
+def carte(t, page, id, heading, sections, intro='', note='', layout='card', kicker='', link=('', '')):
+    """A food menu: sections of (name, [(dish, description, rand, [tags])], photo or None). The dishes are a starting
+    point for the owner (prices "ask us" = 0); the example shows the prices (previews only)."""
+    def secs(priced):
+        out = []
+        for name, dishes, *ph in sections:
+            sec = {'name': name, 'dishes': [{'name': d, 'description': x, 'price': int(r * 100) if priced else 0,
+                                             'tags': [{'tag': g if isinstance(g, str) else g[0]} for g in (tg[0] if tg else [])]} for d, x, r, *tg in dishes]}
+            if ph and ph[0]:
+                sec.update(photo=ph[0]['src'], photoAlt=ph[0]['alt'])
+            out.append(sec)
+        return out
+    b = blk(id, 'FoodMenu', heading=heading, intro=intro, note=note, sections=secs(False), layout=layout, kicker=kicker,
+            linkLabel=link[0], linkHref=link[1])
+    t.sb(page, id, sections=secs(True))
+    return b
+
+
+def rooms(t, page, id, heading, rows, intro='', note='', button=('Enquire about this room', '/book'), layout='suites', kicker=''):
+    """Rooms: (name, photo, sleeps, rand per night, description, [features]). Rates are the example's only."""
+    def rs(priced):
+        return [{'name': n, 'photo': ph['src'], 'photoAlt': ph['alt'], 'sleeps': sl, 'price': int(r * 100) if priced else 0,
+                 'description': d, 'features': '\n'.join(f)} for n, ph, sl, r, d, f in rows]
+    b = blk(id, 'RoomsRates', heading=heading, intro=intro, note=note, rooms=rs(False), buttonLabel=button[0], buttonHref=button[1],
+            layout=layout, kicker=kicker)
+    t.sb(page, id, rooms=rs(True))
     return b
