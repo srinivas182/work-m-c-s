@@ -181,30 +181,7 @@ t.write()
 
 # Hospitality — café and bakery: scripts/templates/hospitality.py (Sprint 46, Signature).
 
-# Trades & home — builder and renovations
-t = T('trades-home', 'trades-builder-renovations', 'Builder & renovations', 3,
-      'Solid and proven: projects, process, NHBRC registration and a site-visit quote.', '#7C2D12', '#0EA5E9', 'technical', 'square')
-t.button = ('Book a site visit', '/quote')
-h = t.img('hero', 'Builders working on a house extension', 'Builders at work on an extension or new house', 'construction workers building house Africa', 'hard-hat')
-p1 = t.img('project-1', 'A finished home extension', 'A finished extension or new room', 'house extension finished', 'house')
-p2 = t.img('project-2', 'A renovated bathroom', 'A renovated bathroom or kitchen', 'renovated bathroom tiles', 'bath')
-t.page('home', 'Home', [
-    hero('photo', 'Built properly. Finished on time.', 'Extensions, new homes, renovations, tiling and paving — with clear quotes and a builder who answers the phone.',
-         ('Book a site visit', '/quote'), ('Our projects', '/projects'), [h], ['NHBRC registered', 'Written quotes']),
-    steps('process', 'How we work', [('Site visit', 'We measure and listen.'), ('Quote and plans', 'A written quote; plans if you need them.'),
-                                    ('Build', 'Weekly updates and photos.'), ('Handover', 'A walk-through and a clean site.')]),
-    blk('projects', 'Portfolio', heading='Recent projects', intro='', projects=[
-        {'title': 'Two-room extension', 'photo': p1['src'], 'photoAlt': p1['alt'], 'category': 'Extension', 'story': 'Describe the job.', 'outcome': 'What the client got.'},
-        {'title': 'Bathroom renovation', 'photo': p2['src'], 'photoAlt': p2['alt'], 'category': 'Renovation', 'story': 'Describe the job.', 'outcome': 'What the client got.'}]),
-    accreditations('Registered', [('NHBRC', 'Add your registration number'), ('CIDB', 'Add your grading, if any')]),
-    reviews(),
-], seo_title='Builder — extensions, renovations and new homes')
-t.page('projects', 'Projects', [before_after('Before & after', 'Real projects.'), gallery('gallery', 'Gallery', [p1, p2, h])])
-t.page('quote', 'Site visit', [
-    quote('Book a site visit', 'Tell us about the project.', ['Extension', 'New house', 'Renovation', 'Tiling', 'Paving', 'Roofing'],
-          [('Area', 'short', '', 'yes'), ('Do you have plans?', 'yesno', '', 'no'), ('Budget (rough)', 'short', '', 'no')], submit='Book my visit'),
-    areas('Areas we build in'), contact('Contact us', 'Call or WhatsApp.')])
-t.write()
+# Trades & home — builder and renovations: scripts/templates/trades.py (Sprint 51, Signature).
 
 # Education — driving school
 t = T('education-training', 'education-driving-school', 'Driving school', 3,

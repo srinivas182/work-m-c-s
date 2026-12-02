@@ -31,6 +31,7 @@ const UPGRADED_DESIGNS = [
     'tailor-made-to-measure', 'fashion-label', 'alterations-repairs',
     'retail-boutique', 'retail-general-store', 'retail-gifts-homeware',
     'spaza-corner-shop', 'grocery-fresh-market', 'grocery-wholesale',
+    'trades-builder-renovations', 'trades-home-services', 'trades-solar-electrical',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

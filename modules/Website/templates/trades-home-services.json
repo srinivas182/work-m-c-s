@@ -3,33 +3,59 @@
   "key": "trades-home-services",
   "name": "Home services",
   "position": 2,
-  "description": "Friendly and reliable, for plumbers, builders, painters, cleaners and handymen.",
+  "description": "Signature care: a call-out team — the rating, arrival time and certificates resting on the opening photo, plumbing, electrical and handyman services with call-out fees, emergencies 24/7 and a booking form.",
   "definition": {
     "branding": {
       "primary": "#0369A1",
       "secondary": "#F97316",
-      "font_pairing": "friendly",
-      "corners": "round"
+      "font_pairing": "bold",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Services",
+          "label": "Plumbing",
           "type": "page",
-          "page": "services"
+          "page": "plumbing"
         },
         {
-          "label": "Our work",
+          "label": "Electrical",
           "type": "page",
-          "page": "work"
+          "page": "electrical"
         },
         {
-          "label": "Contact",
+          "label": "Handyman",
           "type": "page",
-          "page": "contact"
+          "page": "handyman"
+        },
+        {
+          "label": "Emergencies",
+          "type": "page",
+          "page": "emergency"
+        },
+        {
+          "label": "Prices",
+          "type": "page",
+          "page": "prices"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Plumber, electrician and handyman — 24/7 call-outs | {{business}}",
+        "seo_description": "Plumbers, electricians and handymen across Johannesburg North. Upfront prices, COCs, a 90-day guarantee and 24/7 emergencies.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +89,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Call now",
+                "linkHref": "/emergency",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -73,103 +112,169 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Jobs done right, the first time",
-                "text": "Repairs, maintenance and improvements for your home — friendly people, tidy work.",
-                "primaryLabel": "Get a quote",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Our services",
-                "secondaryHref": "/services",
-                "facts": [],
+                "layout": "care",
+                "heading": "Fixed today. Done properly.",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — with the price before we start and a 90-day guarantee on every job.",
+                "primaryLabel": "Book a call-out",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Our prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/trades-home-services/hero-1600.webp",
-                    "alt": "A tradesperson working in a kitchen"
+                    "alt": "Our technician smiling in her hard hat and vest"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Home services · Randburg"
               }
             },
             {
               "id": "services",
-              "type": "ServicesPrices",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "What we do",
-                "intro": "",
+                "kicker": "Services",
+                "heading": "One call for the whole house",
+                "intro": "Call-out fees include the first 30 minutes on site.",
                 "items": [
                   {
-                    "name": "Plumbing",
-                    "description": "Leaks, geysers and fittings",
-                    "duration": "",
+                    "title": "Plumbing",
+                    "text": "Geysers, leaks, blocked drains and taps.",
+                    "image": "/images/templates/trades-home-services/plumber-1600.webp",
+                    "imageAlt": "A plumber holding her wrench, ready for work",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/plumbing"
                   },
                   {
-                    "name": "Painting",
-                    "description": "Interior and exterior",
-                    "duration": "",
+                    "title": "Electrical",
+                    "text": "Faults, plugs, lights and compliance certificates.",
+                    "image": "/images/templates/trades-home-services/worker-1600.webp",
+                    "imageAlt": "Our electrician in his hard hat",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/electrical"
                   },
                   {
-                    "name": "Repairs and maintenance",
-                    "description": "The jobs on your list",
-                    "duration": "",
+                    "title": "Handyman",
+                    "text": "Doors, shelves, curtains, small repairs.",
+                    "image": "/images/templates/trades-home-services/tools-1600.webp",
+                    "imageAlt": "A technician holding a drill and hammer",
                     "price": 0,
-                    "from": false
-                  }
-                ],
-                "note": ""
-              }
-            },
-            {
-              "id": "why",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Why homeowners call us",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "check",
-                    "title": "Clear quotes",
-                    "text": "You know the cost before we start."
-                  },
-                  {
-                    "icon": "clock",
-                    "title": "We show up",
-                    "text": "On the day and time we agree."
-                  },
-                  {
-                    "icon": "heart",
-                    "title": "Respect for your home",
-                    "text": "We clean up before we leave."
+                    "linkHref": "/handyman"
                   }
                 ]
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "prices",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Before & after",
-                "intro": "",
-                "layout": "slider",
-                "items": []
+                "heading": "Upfront prices",
+                "intro": "Prices include VAT. You approve the price before we start.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Call-out, weekdays",
+                    "description": "Includes the first 30 minutes.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Burst geyser, replace",
+                    "description": "150 L, with COC, from.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Blocked drain",
+                    "description": "Machine clearing, from.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Electrical COC",
+                    "description": "Up to 3 bedrooms.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Plug or light point",
+                    "description": "New, from.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "After-hours call-out",
+                    "description": "Nights, weekends, holidays.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
+              "id": "how",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Areas we cover",
+                "heading": "How it works",
                 "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
+                "items": [
+                  {
+                    "title": "Book",
+                    "text": "Online, WhatsApp or phone."
+                  },
+                  {
+                    "title": "Live tracking",
+                    "text": "A WhatsApp when we’re on the way."
+                  },
+                  {
+                    "title": "Price first",
+                    "text": "You approve before we start."
+                  },
+                  {
+                    "title": "Guaranteed",
+                    "text": "90 days on every job."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "emergency",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Emergencies, day or night",
+                "text": "Burst pipes, no power, a flooded geyser cupboard — our standby team is on the road around the clock. Turn off the water at the main and call us; we’ll talk you through what to do while we drive.",
+                "image": "/images/templates/trades-home-services/smile-1600.webp",
+                "imageAlt": "A technician with a drill, smiling",
+                "imageSide": "left",
+                "buttonLabel": "Emergency help",
+                "buttonHref": "/emergency",
+                "layout": "overlap",
+                "kicker": "24/7",
+                "image2": "/images/templates/trades-home-services/toolbox-1600.webp",
+                "image2Alt": "An open toolbox with a spare light bulb"
               }
             },
             {
@@ -177,34 +282,83 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What people say",
-                "items": []
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Your technicians",
+                "intro": "Qualified, vetted and in uniform.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you give a price before you start?",
+                    "answer": "Always — you approve it on WhatsApp first."
+                  },
+                  {
+                    "question": "Are you registered?",
+                    "answer": "Our plumbers are PIRB registered; our electricians hold wireman’s licences."
+                  },
+                  {
+                    "question": "Do you guarantee the work?",
+                    "answer": "90 days on labour; parts carry the maker’s warranty."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Prices, registration and guarantees.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Got a job that needs doing?",
-                "text": "Send us a few details and we’ll quote.",
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/contact"
+                "heading": "Book a technician today.",
+                "text": "Most call-outs within two hours.",
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/trades-home-services/vest-1600.webp",
+                "imageAlt": "A technician in a reflective vest, ready to go"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
             }
           ]
         }
       },
       {
-        "key": "services",
-        "title": "Services",
-        "slug": "services",
+        "key": "plumbing",
+        "title": "Plumbing",
+        "slug": "plumbing",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -216,81 +370,117 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Plumbing",
+                "text": "Geysers, leaks, drains, taps and toilets — by PIRB-registered plumbers.",
+                "primaryLabel": "Book a call-out",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-home-services/plumber-1600.webp",
+                    "alt": "A plumber holding her wrench, ready for work"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
+                "heading": "Plumbing prices",
                 "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "name": "Plumbing",
-                    "description": "Leaks, geysers and fittings",
+                    "name": "Call-out",
+                    "description": "First 30 minutes.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Painting",
-                    "description": "Interior and exterior",
+                    "name": "Replace a geyser",
+                    "description": "150 L, from.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Tiling",
+                    "name": "Unblock a drain",
+                    "description": "From.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Fix a leaking tap",
                     "description": "",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Carpentry",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Repairs and maintenance",
-                    "description": "",
+                    "name": "Toilet repair",
+                    "description": "From.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "geyser",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Specials",
-                "intro": "",
-                "items": []
+                "heading": "Geyser insurance claims",
+                "text": "We handle burst-geyser claims with most insurers: we send the report, photos and certificate directly, so your claim isn’t delayed."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
             }
           ]
         }
       },
       {
-        "key": "work",
-        "title": "Our work",
-        "slug": "work",
+        "key": "electrical",
+        "title": "Electrical",
+        "slug": "electrical",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -302,33 +492,210 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "intro",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Electrical",
+                "text": "Faults, plugs, lights, DB boards and compliance certificates.",
+                "primaryLabel": "Book a call-out",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-home-services/worker-1600.webp",
+                    "alt": "Our electrician in his hard hat"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Electrical prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Call-out",
+                    "description": "First 30 minutes.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Electrical COC",
+                    "description": "Up to 3 bedrooms.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "New plug point",
+                    "description": "From.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "DB board upgrade",
+                    "description": "From.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Fault finding",
+                    "description": "Per hour.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "coc",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Our work",
-                "text": "Some of the jobs we’ve finished for happy homeowners."
+                "heading": "Selling your house?",
+                "text": "You need an electrical certificate of compliance before transfer. We inspect, fix what’s needed at quoted prices, and issue the COC — usually within three days."
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "footer",
+              "type": "Footer",
               "version": 1,
               "props": {
-                "heading": "Before & after",
-                "intro": "",
-                "layout": "side-by-side",
-                "items": []
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "handyman",
+        "title": "Handyman",
+        "slug": "handyman",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "gallery",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Handyman",
+                "text": "Doors, shelves, curtain rails, TV mounts and the snag list you’ve been putting off.",
+                "primaryLabel": "Book a call-out",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-home-services/tools-1600.webp",
+                    "alt": "A technician holding a drill and hammer"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Handyman visits",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "One hour",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Small jobs\nTools & fixings",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Half day",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Four hours\nA whole snag list",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Full day",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Eight hours\nTwo technicians",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "jobs",
               "type": "Gallery",
               "version": 1,
               "props": {
@@ -336,12 +703,20 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/trades-home-services/work-1600.webp",
-                    "alt": "A freshly painted room"
+                    "src": "/images/templates/trades-home-services/floor-1600.webp",
+                    "alt": "Drilling a wooden floor panel"
                   },
                   {
-                    "src": "/images/templates/trades-home-services/hero-1600.webp",
-                    "alt": "A tradesperson working in a kitchen"
+                    "src": "/images/templates/trades-home-services/drill-1600.webp",
+                    "alt": "Fitting a socket with a cordless drill"
+                  },
+                  {
+                    "src": "/images/templates/trades-home-services/toolbox-1600.webp",
+                    "alt": "An open toolbox with a spare light bulb"
+                  },
+                  {
+                    "src": "/images/templates/trades-home-services/wrench-1600.webp",
+                    "alt": "An adjustable wrench in a gloved hand"
                   }
                 ]
               }
@@ -350,15 +725,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "emergency",
+        "title": "Emergencies",
+        "slug": "emergency",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -370,9 +748,424 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Emergencies, 24/7",
+                "text": "Burst pipes, no power, flooding — call us now.",
+                "primaryLabel": "Call or WhatsApp us",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-home-services/smile-1600.webp",
+                    "alt": "A technician with a drill, smiling"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "now",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "While you wait",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Water: turn off the main",
+                    "text": "Usually by the meter at the gate."
+                  },
+                  {
+                    "title": "Electrical: switch off at the DB",
+                    "text": "And don’t touch wet plugs."
+                  },
+                  {
+                    "title": "Geyser: switch off its breaker",
+                    "text": "And open a hot tap to relieve pressure."
+                  },
+                  {
+                    "title": "Call us",
+                    "text": "We’ll talk you through it."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fees",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "After-hours fees",
+                "text": "After-hours call-outs cost R750, including the first 30 minutes on site. You approve the repair price before we start."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "prices",
+        "title": "Prices",
+        "slug": "prices",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Our prices",
+                "text": "Upfront, all-inclusive, approved by you before we start.",
+                "primaryLabel": "Book a call-out",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-home-services/senior-1600.webp",
+                    "alt": "Our senior technician with his tools"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "callouts",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Call-outs",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Weekdays, 07:00–18:00",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Evenings & Saturdays",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Nights, Sundays & holidays",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Our price promise",
+                "text": "If the job costs more than we quoted because of something we should have seen, we pay the difference."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "About us",
+                "text": "A team of twelve technicians in Johannesburg North since 2014.",
+                "primaryLabel": "Book a call-out",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-home-services/seated-1600.webp",
+                    "alt": "A technician in a hard hat between jobs"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I was a plumber who got tired of hearing customers’ horror stories. So we started a company where the price comes first, the van is clean and the technician says hello.",
+                "signature": "Michael Sithole, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "PIRB",
+                    "logo": "",
+                    "detail": "Licensed plumbers"
+                  },
+                  {
+                    "name": "Department of Labour",
+                    "logo": "",
+                    "detail": "Registered electricians"
+                  },
+                  {
+                    "name": "Insured",
+                    "logo": "",
+                    "detail": "R5 million public liability"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "FAQs",
+                "text": "Prices, guarantees, areas and certificates.",
+                "primaryLabel": "Book a call-out",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 1,200 Google reviews"
+                  },
+                  {
+                    "text": "Most call-outs within 2 hours"
+                  },
+                  {
+                    "text": "COCs and plumbing certificates issued"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-home-services/vest-1600.webp",
+                    "alt": "A technician in a reflective vest, ready to go"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Which areas do you cover?",
+                    "answer": "Randburg, Sandton, Fourways, Northcliff and surrounds."
+                  },
+                  {
+                    "question": "Do you work on weekends?",
+                    "answer": "Yes — and 24/7 for emergencies."
+                  },
+                  {
+                    "question": "Do you give a price first?",
+                    "answer": "Always."
+                  },
+                  {
+                    "question": "Do you issue COCs?",
+                    "answer": "Yes, electrical and plumbing."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Card, EFT or SnapScan on completion."
+                  },
+                  {
+                    "question": "What’s your guarantee?",
+                    "answer": "90 days on labour."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a call-out",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -380,50 +1173,407 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Get a quote",
-                "intro": "Tell us what needs doing — photos help.",
+                "heading": "Book a call-out",
+                "intro": "Tell us what’s wrong — we confirm a time within 15 minutes.",
                 "services": [
                   {
                     "name": "Plumbing"
                   },
                   {
-                    "name": "Painting"
+                    "name": "Electrical"
                   },
                   {
-                    "name": "Tiling"
+                    "name": "Handyman"
                   },
                   {
-                    "name": "Carpentry"
-                  },
-                  {
-                    "name": "Something else"
+                    "name": "Emergency"
                   }
                 ],
-                "detailsLabel": "What needs doing, and where",
-                "submitLabel": "Send request"
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Book",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Suburb",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Photo of the problem",
+                    "type": "file",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "When suits you?",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
+              "id": "contact",
+              "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Areas we cover",
-                "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
+                "heading": "Call or WhatsApp",
+                "intro": "24/7 for emergencies.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "FixRight Home Services",
+      "place": "Randburg",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Plumbing",
+              "text": "Geysers, leaks, blocked drains and taps.",
+              "image": "/images/templates/trades-home-services/plumber-1600.webp",
+              "imageAlt": "A plumber holding her wrench, ready for work",
+              "price": 45000,
+              "linkHref": "/plumbing"
+            },
+            {
+              "title": "Electrical",
+              "text": "Faults, plugs, lights and compliance certificates.",
+              "image": "/images/templates/trades-home-services/worker-1600.webp",
+              "imageAlt": "Our electrician in his hard hat",
+              "price": 45000,
+              "linkHref": "/electrical"
+            },
+            {
+              "title": "Handyman",
+              "text": "Doors, shelves, curtains, small repairs.",
+              "image": "/images/templates/trades-home-services/tools-1600.webp",
+              "imageAlt": "A technician holding a drill and hammer",
+              "price": 38000,
+              "linkHref": "/handyman"
+            }
+          ]
+        },
+        "home:prices": {
+          "items": [
+            {
+              "name": "Call-out, weekdays",
+              "description": "Includes the first 30 minutes.",
+              "duration": "",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Burst geyser, replace",
+              "description": "150 L, with COC, from.",
+              "duration": "",
+              "price": 980000,
+              "from": true
+            },
+            {
+              "name": "Blocked drain",
+              "description": "Machine clearing, from.",
+              "duration": "",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Electrical COC",
+              "description": "Up to 3 bedrooms.",
+              "duration": "",
+              "price": 195000,
+              "from": false
+            },
+            {
+              "name": "Plug or light point",
+              "description": "New, from.",
+              "duration": "",
+              "price": 65000,
+              "from": true
+            },
+            {
+              "name": "After-hours call-out",
+              "description": "Nights, weekends, holidays.",
+              "duration": "",
+              "price": 75000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Geyser burst at 23:00 — they were here by midnight and it was fixed by 2.",
+              "name": "Thabo M.",
+              "detail": "Emergency, Ferndale",
+              "rating": 5
+            },
+            {
+              "quote": "The price they quoted was the price I paid. Refreshing.",
+              "name": "Annelie K.",
+              "detail": "Blocked drain",
+              "rating": 5
+            },
+            {
+              "quote": "Nomsa sorted our whole snag list in one visit.",
+              "name": "Kagiso P.",
+              "detail": "Handyman",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Nomsa Dlamini",
+              "role": "Plumber",
+              "bio": "PIRB registered, geysers and leaks.",
+              "photo": "/images/templates/trades-home-services/plumber-1600.webp"
+            },
+            {
+              "name": "Bongani Zwane",
+              "role": "Electrician",
+              "bio": "Wireman’s licence, COCs and faults.",
+              "photo": "/images/templates/trades-home-services/worker-1600.webp"
+            },
+            {
+              "name": "Lerato Mokoena",
+              "role": "Handywoman",
+              "bio": "Carpentry, fixing and fitting.",
+              "photo": "/images/templates/trades-home-services/hammer-1600.webp"
+            }
+          ]
+        },
+        "home:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "plumbing:prices": {
+          "items": [
+            {
+              "name": "Call-out",
+              "description": "First 30 minutes.",
+              "duration": "",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Replace a geyser",
+              "description": "150 L, from.",
+              "duration": "",
+              "price": 980000,
+              "from": true
+            },
+            {
+              "name": "Unblock a drain",
+              "description": "From.",
+              "duration": "",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Fix a leaking tap",
+              "description": "",
+              "duration": "",
+              "price": 55000,
+              "from": false
+            },
+            {
+              "name": "Toilet repair",
+              "description": "From.",
+              "duration": "",
+              "price": 65000,
+              "from": true
+            }
+          ]
+        },
+        "plumbing:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "electrical:prices": {
+          "items": [
+            {
+              "name": "Call-out",
+              "description": "First 30 minutes.",
+              "duration": "",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Electrical COC",
+              "description": "Up to 3 bedrooms.",
+              "duration": "",
+              "price": 195000,
+              "from": false
+            },
+            {
+              "name": "New plug point",
+              "description": "From.",
+              "duration": "",
+              "price": 65000,
+              "from": true
+            },
+            {
+              "name": "DB board upgrade",
+              "description": "From.",
+              "duration": "",
+              "price": 480000,
+              "from": true
+            },
+            {
+              "name": "Fault finding",
+              "description": "Per hour.",
+              "duration": "",
+              "price": 55000,
+              "from": false
+            }
+          ]
+        },
+        "electrical:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "handyman:packs": {
+          "items": [
+            {
+              "name": "One hour",
+              "price": 38000,
+              "from": false,
+              "inclusions": "Small jobs\nTools & fixings",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Half day",
+              "price": 135000,
+              "from": false,
+              "inclusions": "Four hours\nA whole snag list",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Full day",
+              "price": 240000,
+              "from": false,
+              "inclusions": "Eight hours\nTwo technicians",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "handyman:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "emergency:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "prices:callouts": {
+          "items": [
+            {
+              "name": "Weekdays, 07:00–18:00",
+              "description": "",
+              "duration": "",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Evenings & Saturdays",
+              "description": "",
+              "duration": "",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Nights, Sundays & holidays",
+              "description": "",
+              "duration": "",
+              "price": 75000,
+              "from": false
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "about:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "faqs:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "booking:contact": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "071 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "5 Bram Fischer Drive, Randburg",
+          "phone": "011 000 0035",
+          "whatsapp": "071 000 0035",
+          "email": "jobs@fixright.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nEmergencies 24/7"
+        },
+        "home:promo": {
+          "text": "Geyser burst? We’re on the road 24/7 — call-out from R450 after hours."
+        }
+      }
+    }
   }
 }

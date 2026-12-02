@@ -348,6 +348,14 @@
     var(--s-brand);
 }
 
+/* Sprint 51: drafting paper behind the builder's opening — a fine grid in the brand's softest tint. */
+.wurk-site .s-grid-paper {
+  background-image:
+    linear-gradient(var(--s-brand-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--s-brand-soft) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 /*
  * Short laptop screens (1366×768, 1440×900): the first screen must hold the heading, the buttons and a photo — the
  * owner's first impression (Sprint 44, found side by side with the leading themes). The display sizes step down.

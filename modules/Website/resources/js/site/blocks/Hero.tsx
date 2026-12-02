@@ -31,7 +31,8 @@ export type HeroLayout =
   | 'ticket'
   | 'polaroid'
   | 'runway'
-  | 'measure';
+  | 'measure'
+  | 'blueprint';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -83,6 +84,7 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   polaroid: 3,
   runway: 3,
   measure: 1,
+  blueprint: 1,
 };
 
 function AddPhotos({
@@ -1505,6 +1507,57 @@ function Measure({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: 
   );
 }
 
+/**
+ * Signature — blueprint (Sprint 51): the builder's and installer's opening — the words on a drafting grid, the facts set
+ * as a spec sheet (ruled rows, a reference number in the margin), and the photo of the finished job beside them.
+ */
+function Blueprint({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-blueprint s-grid-paper overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+          {p.facts.length > 0 && (
+            <dl className="mt-10 border-t-2 border-[var(--s-fg)] bg-[var(--s-bg)]">
+              {p.facts.map((f, i) => (
+                <div
+                  key={i}
+                  className="grid grid-cols-[3.5rem_1fr] items-baseline border-b border-[var(--s-border)] py-3"
+                >
+                  <dt className="font-mono text-xs text-[var(--s-fg-muted)]">
+                    {String(i + 1).padStart(2, '0')}
+                  </dt>
+                  <dd className="font-semibold">{f.text}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+        <div className="relative">
+          {heroImg(
+            photo,
+            'aspect-[4/5] w-full rounded-[var(--s-radius)] object-cover lg:aspect-[5/6]',
+            '(min-width: 1024px) 46vw, 92vw',
+          )}
+          <span
+            aria-hidden
+            className="absolute -top-3 -left-3 hidden size-16 border-t-2 border-l-2 border-[var(--s-brand)] sm:block"
+          />
+          <span
+            aria-hidden
+            className="absolute -right-3 -bottom-3 hidden size-16 border-r-2 border-b-2 border-[var(--s-brand)] sm:block"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -1561,6 +1614,7 @@ export const Hero: BlockDefinition<HeroProps> = {
           value: 'measure',
           label: 'Signature — a tall photo, with your steps along a tape measure',
         },
+        { value: 'blueprint', label: 'Signature — words on a drafting grid with a spec sheet' },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -1660,6 +1714,7 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'polaroid') return <Polaroid p={p} site={site} photos={photos} />;
     if (p.layout === 'runway') return <Runway p={p} site={site} photos={photos} />;
     if (p.layout === 'measure') return <Measure p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'blueprint') return <Blueprint p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (
