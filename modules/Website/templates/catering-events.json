@@ -3,28 +3,64 @@
   "key": "catering-events",
   "name": "Event catering",
   "position": 1,
-  "description": "Generous and celebratory: weddings, funerals, parties and traditional ceremonies.",
+  "description": "Signature feast: an event caterer — a table spread across the opening, “Planning a …” occasions that open the quote form, weddings, traditional ceremonies, corporate functions, per-head packages and a planning call.",
   "definition": {
     "branding": {
-      "primary": "#9A3412",
-      "secondary": "#16A34A",
-      "font_pairing": "elegant",
-      "corners": "soft"
+      "primary": "#0B5D3B",
+      "secondary": "#F2A541",
+      "font_pairing": "banquet",
+      "corners": "soft",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "Sample menus",
+          "label": "Weddings",
+          "type": "page",
+          "page": "weddings"
+        },
+        {
+          "label": "Traditional",
+          "type": "page",
+          "page": "traditional"
+        },
+        {
+          "label": "Corporate",
+          "type": "page",
+          "page": "corporate"
+        },
+        {
+          "label": "Menus",
           "type": "page",
           "page": "menus"
+        },
+        {
+          "label": "Gallery",
+          "type": "page",
+          "page": "gallery"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Menus",
+          "type": "page",
+          "page": "menus"
+        },
+        {
+          "label": "Gallery",
+          "type": "page",
+          "page": "gallery"
         },
         {
           "label": "Get a quote",
           "type": "page",
           "page": "quote"
-        }
-      ],
-      "footer": [
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +84,320 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Event catering — weddings, funerals and celebrations",
+        "seo_title": "Event caterer — weddings, traditional ceremonies and corporate functions | {{business}}",
+        "seo_description": "Wedding, umembeso, lobola and corporate catering for 50 to 1,500 guests. Tastings every Saturday. Get a quote.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book a tasting",
+                "linkHref": "/quote",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Food your guests will talk about.",
+                "text": "Weddings, umembeso and lobola celebrations, year-end functions and memorials — from 50 to 1,500 guests, cooked by our own chefs and served by our own team.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Our menus",
+                "secondaryHref": "/menus",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Traditional ceremony"
+                  },
+                  {
+                    "text": "Corporate function"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/hero-1600.webp",
+                    "alt": "A long buffet table set under the trees at an evening function"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/serve-1600.webp",
+                    "alt": "Our chef serving guests at the buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/couple-1600.webp",
+                    "alt": "A bride and groom at their wedding reception"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Event catering · Pretoria"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "One planner from your first call to the last plate. A tasting before you sign. And a team that arrives early, serves with a smile and leaves the venue cleaner than they found it.",
+                "signature": "",
+                "linkLabel": "How we work",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "occasions",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Occasions",
+                "heading": "Every kind of celebration",
+                "intro": "Prices are a guide per guest; your quote is built around your menu, numbers and venue.",
+                "items": [
+                  {
+                    "title": "Weddings",
+                    "text": "Plated, buffet or family-style — with a cake table and a late-night snack.",
+                    "image": "/images/templates/catering-events/ceremony-1600.webp",
+                    "imageAlt": "A couple and their families at a wedding ceremony",
+                    "price": 0,
+                    "linkHref": "/weddings"
+                  },
+                  {
+                    "title": "Traditional ceremonies",
+                    "text": "Umembeso, lobola, umemulo and imbeleko — cooked the way your family does it.",
+                    "image": "/images/templates/catering-events/traditional-1600.webp",
+                    "imageAlt": "Guests in traditional dress celebrating",
+                    "price": 0,
+                    "linkHref": "/traditional"
+                  },
+                  {
+                    "title": "Corporate functions",
+                    "text": "Year-end parties, launches and conferences, invoiced to your company.",
+                    "image": "/images/templates/catering-events/canapes-1600.webp",
+                    "imageAlt": "A tray of canapés carried through the room",
+                    "price": 0,
+                    "linkHref": "/corporate"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tasting",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Taste it before you book",
+                "text": "Every wedding and large function starts with a tasting at our kitchen: four starters, four mains and two desserts, with your planner taking notes. Bring your partner, your mother and your aunt — we know how it works.",
+                "image": "/images/templates/catering-events/spread-1600.webp",
+                "imageAlt": "Chafing dishes of rice, chicken and vegetables",
+                "imageSide": "left",
+                "buttonLabel": "Book a tasting",
+                "buttonHref": "/quote",
+                "layout": "overlap",
+                "kicker": "Tastings",
+                "image2": "/images/templates/catering-events/bites-1600.webp",
+                "image2Alt": "Rows of small bites on a serving board"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Call or WhatsApp",
+                    "text": "Date, venue, guest numbers and the feel you want."
+                  },
+                  {
+                    "title": "Your proposal",
+                    "text": "Menus, staff, equipment and a clear price per guest."
+                  },
+                  {
+                    "title": "Tasting",
+                    "text": "Saturday mornings at our kitchen."
+                  },
+                  {
+                    "title": "The day",
+                    "text": "We set up, cook, serve and clear away."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Packages per guest",
+                "intro": "Minimum 50 guests. Travel within 50 km of Pretoria is included.",
+                "items": [
+                  {
+                    "name": "Celebration buffet",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Two starters, three mains, four sides\nDessert table\nChafing dishes & serving staff",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Wedding classic",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Canapés on arrival\nBuffet or plated main\nDessert & coffee station\nWaiters, linen & crockery",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Corporate function",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Canapés and bowl food\nSoft drinks bar\nInvoice on account",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "events",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent events",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/crowd-1600.webp",
+                    "alt": "Guests helping themselves at a lively buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/setting-1600.webp",
+                    "alt": "A table set with champagne and glasses"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/buffet-1600.webp",
+                    "alt": "Staff serving a buffet of Nigerian dishes"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/chafing-1600.webp",
+                    "alt": "Golden chafing dishes ready for service"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/meats-1600.webp",
+                    "alt": "Platters of roast meats for a celebration"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/salads-1600.webp",
+                    "alt": "A colourful outdoor spread of salads and dishes"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery",
+                "linkLabel": "See more events",
+                "linkHref": "/gallery"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How far ahead should we book?",
+                    "answer": "Six to nine months for December weddings; a month for most functions."
+                  },
+                  {
+                    "question": "Do you bring equipment?",
+                    "answer": "Chafing dishes, crockery, cutlery, linen and staff — tables and tents on request."
+                  },
+                  {
+                    "question": "Is there a minimum?",
+                    "answer": "50 guests for full catering; smaller events by arrangement."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Booking, equipment and numbers.",
+                "linkLabel": "All questions",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Tell us about your day.",
+                "text": "A proposal and a price per guest within 48 hours.",
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "layout": "photo",
+                "kicker": "Quote",
+                "image": "/images/templates/catering-events/caterer-1600.webp",
+                "imageAlt": "A smiling caterer setting up the buffet"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "weddings",
+        "title": "Weddings",
+        "slug": "weddings",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -60,7 +409,8 @@
               "props": {
                 "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,33 +418,375 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "slideshow",
-                "heading": "Food your guests will talk about",
-                "text": "Weddings, memorials, birthdays and traditional ceremonies — cooked with love, served on time.",
+                "layout": "feast",
+                "heading": "Wedding catering",
+                "text": "From the canapés to the late-night snack — plated, buffet or family-style.",
                 "primaryLabel": "Get a quote",
                 "primaryHref": "/quote",
-                "secondaryLabel": "Sample menus",
-                "secondaryHref": "/menus",
-                "facts": [],
-                "images": [
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "src": "/images/templates/catering-events/spread-1600.webp",
-                    "alt": "A buffet table with many dishes"
+                    "text": "Wedding"
                   },
                   {
-                    "src": "/images/templates/catering-events/plated-1600.webp",
-                    "alt": "A plated main course"
+                    "text": "Traditional ceremony"
                   },
                   {
-                    "src": "/images/templates/catering-events/team-1600.webp",
-                    "alt": "Chefs serving guests at a function"
-                  },
-                  {
-                    "src": "/images/templates/catering-events/dessert-1600.webp",
-                    "alt": "A dessert table"
+                    "text": "Corporate function"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/ceremony-1600.webp",
+                    "alt": "A couple and their families at a wedding ceremony"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/setting-1600.webp",
+                    "alt": "A table set with champagne and glasses"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/couple-1600.webp",
+                    "alt": "A bride and groom at their wedding reception"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "styles",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Choose your style",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Buffet",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three mains, four sides\nDessert table\nServing staff",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Plated",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three courses\nOne waiter per 12 guests\nLinen & crockery",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Family-style",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Platters on every table\nSharing desserts\nRelaxed and generous",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "On the day",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Morning",
+                    "text": "Our team arrives and sets up the kitchen."
+                  },
+                  {
+                    "title": "Arrival",
+                    "text": "Canapés and drinks for your guests."
+                  },
+                  {
+                    "title": "Reception",
+                    "text": "Service timed with your MC."
+                  },
+                  {
+                    "title": "Late",
+                    "text": "A snack table, then we clear away."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "cake",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Cakes and dessert tables",
+                "text": "We work with your baker, or build a dessert table for you: malva pudding, milk tart, cheesecake cups and fresh fruit. Your cake is cut and served by our team at no extra charge."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "traditional",
+        "title": "Traditional ceremonies",
+        "slug": "traditional",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Traditional ceremonies",
+                "text": "Umembeso, lobola, umemulo and imbeleko — cooked the way your family does it.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Traditional ceremony"
+                  },
+                  {
+                    "text": "Corporate function"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/traditional-1600.webp",
+                    "alt": "Guests in traditional dress celebrating"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/spread-1600.webp",
+                    "alt": "Chafing dishes of rice, chicken and vegetables"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/ceremony-1600.webp",
+                    "alt": "A couple and their families at a wedding ceremony"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "ceremonies",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Ceremonies we cater",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Umembeso & lobola",
+                    "text": "For both families, often outdoors."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Umemulo",
+                    "text": "A coming-of-age celebration."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Imbeleko",
+                    "text": "Welcoming a new baby."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Memorials & funerals",
+                    "text": "Quiet, respectful service."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "A traditional menu",
+                "intro": "Cooked to your family’s taste — tell us how gogo makes it.",
+                "note": "",
+                "sections": [
+                  {
+                    "name": "Mains",
+                    "dishes": [
+                      {
+                        "name": "Beef stew",
+                        "description": "Slow-cooked, on the bone.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Roast chicken",
+                        "description": "With our spice rub.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Tripe (mogodu)",
+                        "description": "On request.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Sides",
+                    "dishes": [
+                      {
+                        "name": "Pap & samp",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chakalaka",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Beetroot & coleslaw",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "layout": "card",
+                "kicker": "Menu",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "family",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Working with your family",
+                "text": "Many families slaughter their own beast for a ceremony. We’re happy to cook the meat you provide, alongside our sides, salads and desserts — and to work with the aunts in the kitchen rather than around them."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "corporate",
+        "title": "Corporate functions",
+        "slug": "corporate",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Corporate functions",
+                "text": "Year-end parties, launches, conferences and AGMs — invoiced to your company.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Traditional ceremony"
+                  },
+                  {
+                    "text": "Corporate function"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/canapes-1600.webp",
+                    "alt": "A tray of canapés carried through the room"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/bites-1600.webp",
+                    "alt": "Rows of small bites on a serving board"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/chafing-1600.webp",
+                    "alt": "Golden chafing dishes ready for service"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -102,127 +794,88 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why families choose us",
+                "heading": "Why companies use us",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "heart",
-                    "title": "Cooked like at home",
-                    "text": "Traditional and modern dishes, made fresh on the day."
+                    "icon": "wallet",
+                    "title": "Invoice on account",
+                    "text": "30 days for registered companies."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Food safety",
+                    "text": "Certificate of acceptability for our kitchen."
                   },
                   {
                     "icon": "users",
-                    "title": "Staff included",
-                    "text": "Servers, chafing dishes and clean-up on request."
+                    "title": "Staff that fit in",
+                    "text": "Uniformed, trained and on time."
                   },
                   {
-                    "icon": "calendar",
-                    "title": "Big or small",
-                    "text": "From 30 to 1 000 guests."
+                    "icon": "clock",
+                    "title": "Tight timings",
+                    "text": "Breaks and lunches to the minute."
                   }
                 ]
               }
             },
             {
-              "id": "packages",
+              "id": "options",
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Menus per guest",
+                "heading": "Popular options",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Traditional",
+                    "name": "Conference day",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Pap, samp, rice, chakalaka, salads, two meats, dessert",
+                    "inclusions": "Coffee & muffins\nBuffet lunch\nAfternoon tea",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Cocktail function",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Eight canapés per guest\nBowl food\nSoft drinks bar",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Get a quote",
                     "buttonHref": "/quote"
                   },
                   {
-                    "name": "Celebration buffet",
+                    "name": "Year-end party",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Three mains, sides, salads and desserts",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
-                  },
-                  {
-                    "name": "Plated dinner",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Starter, main and dessert, served at the table",
+                    "inclusions": "Braai or buffet\nDessert table\nDJ & décor partners",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Get a quote",
                     "buttonHref": "/quote"
                   }
                 ]
-              }
-            },
-            {
-              "id": "gallery",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "From recent events",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/catering-events/spread-1600.webp",
-                    "alt": "A buffet table with many dishes"
-                  },
-                  {
-                    "src": "/images/templates/catering-events/plated-1600.webp",
-                    "alt": "A plated main course"
-                  },
-                  {
-                    "src": "/images/templates/catering-events/team-1600.webp",
-                    "alt": "Chefs serving guests at a function"
-                  },
-                  {
-                    "src": "/images/templates/catering-events/dessert-1600.webp",
-                    "alt": "A dessert table"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "reviews",
-              "type": "Testimonials",
-              "version": 1,
-              "props": {
-                "heading": "What hosts say",
-                "items": []
-              }
-            },
-            {
-              "id": "cta",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Planning an event?",
-                "text": "Tell us the date and guests — we’ll send a menu and price.",
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
             }
           ]
         }
       },
       {
         "key": "menus",
-        "title": "Sample menus",
+        "title": "Menus",
         "slug": "menus",
         "is_home": false,
         "seo_title": null,
@@ -237,7 +890,49 @@
               "props": {
                 "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Our menus",
+                "text": "A starting point — every menu is built around your guests.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Traditional ceremony"
+                  },
+                  {
+                    "text": "Corporate function"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/salads-1600.webp",
+                    "alt": "A colourful outdoor spread of salads and dishes"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/meats-1600.webp",
+                    "alt": "Platters of roast meats for a celebration"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/spread-1600.webp",
+                    "alt": "Chafing dishes of rice, chicken and vegetables"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -246,29 +941,64 @@
               "version": 1,
               "props": {
                 "heading": "Sample menu",
-                "intro": "Every menu is made to order — tell us what you love.",
-                "note": "Halaal, vegetarian and other needs on request.",
+                "intro": "Halaal, vegetarian and vegan menus on request.",
+                "note": "",
                 "sections": [
+                  {
+                    "name": "Canapés",
+                    "dishes": [
+                      {
+                        "name": "Boerewors bites",
+                        "description": "With chakalaka relish.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Peppadew & feta tartlets",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Chicken sosaties",
+                        "description": "Apricot glaze.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
                   {
                     "name": "Mains",
                     "dishes": [
                       {
-                        "name": "Beef stew",
-                        "description": "Slow-cooked",
+                        "name": "Beef short rib",
+                        "description": "Red wine and thyme.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Roast chicken",
-                        "description": "Herb and lemon",
+                        "name": "Peri-peri chicken",
+                        "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
                       },
                       {
-                        "name": "Lamb curry",
-                        "description": "Mild or hot",
+                        "name": "Jollof rice",
+                        "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -276,45 +1006,30 @@
                     "name": "Sides",
                     "dishes": [
                       {
-                        "name": "Pap & chakalaka",
+                        "name": "Roast vegetables",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Creamy samp",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Samp & beans",
+                        "name": "Garden salad",
                         "description": "",
                         "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Yellow rice",
-                        "description": "With raisins",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Salads",
-                    "dishes": [
-                      {
-                        "name": "Beetroot salad",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Coleslaw",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Potato salad",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -323,12 +1038,12 @@
                     "dishes": [
                       {
                         "name": "Malva pudding",
-                        "description": "With custard",
+                        "description": "Custard.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Trifle",
+                        "name": "Milk tart",
                         "description": "",
                         "price": 0,
                         "tags": []
@@ -337,9 +1052,134 @@
                         "name": "Fruit platter",
                         "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
                       }
                     ]
+                  }
+                ],
+                "layout": "card",
+                "kicker": "Menu",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "gallery",
+        "title": "Gallery",
+        "slug": "gallery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Recent events",
+                "text": "Weddings, ceremonies and functions we’ve catered this year.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Traditional ceremony"
+                  },
+                  {
+                    "text": "Corporate function"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/crowd-1600.webp",
+                    "alt": "Guests helping themselves at a lively buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/caterer-1600.webp",
+                    "alt": "A smiling caterer setting up the buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/setting-1600.webp",
+                    "alt": "A table set with champagne and glasses"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "events",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Events",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/crowd-1600.webp",
+                    "alt": "Guests helping themselves at a lively buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/setting-1600.webp",
+                    "alt": "A table set with champagne and glasses"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/buffet-1600.webp",
+                    "alt": "Staff serving a buffet of Nigerian dishes"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/chafing-1600.webp",
+                    "alt": "Golden chafing dishes ready for service"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/meats-1600.webp",
+                    "alt": "Platters of roast meats for a celebration"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/canapes-1600.webp",
+                    "alt": "A tray of canapés carried through the room"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/salads-1600.webp",
+                    "alt": "A colourful outdoor spread of salads and dishes"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/spread-1600.webp",
+                    "alt": "Chafing dishes of rice, chicken and vegetables"
                   }
                 ]
               }
@@ -348,7 +1188,156 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "About us",
+                "text": "A family business, feeding Gauteng’s celebrations since 2012.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Traditional ceremony"
+                  },
+                  {
+                    "text": "Corporate function"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/caterer-1600.webp",
+                    "alt": "A smiling caterer setting up the buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/serve-1600.webp",
+                    "alt": "Our chef serving guests at the buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/bites-1600.webp",
+                    "alt": "Rows of small bites on a serving board"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I started cooking for weddings in my mother’s backyard in Mamelodi. Today we have a kitchen in Lynnwood, forty staff and a fleet of vans — but every event still has one planner who answers the phone.",
+                "signature": "Zanele Khumalo, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How far ahead should we book?",
+                    "answer": "Six to nine months for December weddings."
+                  },
+                  {
+                    "question": "Do you bring equipment?",
+                    "answer": "Yes — crockery, cutlery, linen, chafing dishes and staff."
+                  },
+                  {
+                    "question": "Is there a minimum?",
+                    "answer": "50 guests."
+                  },
+                  {
+                    "question": "Do you cater halaal?",
+                    "answer": "Yes, from a certified halaal supplier."
+                  },
+                  {
+                    "question": "Do you travel?",
+                    "answer": "Across Gauteng; further on request."
+                  },
+                  {
+                    "question": "What deposit do you need?",
+                    "answer": "50% to confirm your date."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Certificate of acceptability",
+                    "logo": "",
+                    "detail": "City of Tshwane"
+                  },
+                  {
+                    "name": "Public liability",
+                    "logo": "",
+                    "detail": "R10 million cover"
+                  },
+                  {
+                    "name": "B-BBEE",
+                    "logo": "",
+                    "detail": "Level 1 contributor"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
             }
           ]
         }
@@ -370,7 +1359,8 @@
               "props": {
                 "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -379,26 +1369,29 @@
               "version": 1,
               "props": {
                 "heading": "Get a quote",
-                "intro": "Tell us about your event.",
+                "intro": "Tell us about your event — a proposal and a price per guest within 48 hours.",
                 "services": [
                   {
                     "name": "Wedding"
                   },
                   {
-                    "name": "Memorial / funeral"
-                  },
-                  {
-                    "name": "Birthday"
-                  },
-                  {
                     "name": "Traditional ceremony"
                   },
                   {
-                    "name": "Corporate event"
+                    "name": "Corporate function"
+                  },
+                  {
+                    "name": "Birthday or anniversary"
+                  },
+                  {
+                    "name": "Memorial or funeral"
+                  },
+                  {
+                    "name": "Other"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Get my quote",
+                "detailsLabel": "Anything else? (Menu ideas, dietary needs)",
+                "submitLabel": "Send my enquiry",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
@@ -415,15 +1408,15 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Venue / area",
+                    "label": "Venue or area",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Staff and equipment?",
-                    "type": "choice",
-                    "choices": "Food only, Food and servers, Full service",
+                    "label": "Would you like a tasting?",
+                    "type": "yesno",
+                    "choices": "",
                     "required": "no"
                   }
                 ]
@@ -434,8 +1427,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Call or WhatsApp to talk about your menu.",
+                "heading": "Talk to a planner",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -446,11 +1439,419 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Weddings, traditional ceremonies and corporate functions across Gauteng — cooked, served and cleared away by our own team."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Isiphiwo Events & Catering",
+      "place": "Pretoria",
+      "blocks": {
+        "home:occasions": {
+          "items": [
+            {
+              "title": "Weddings",
+              "text": "Plated, buffet or family-style — with a cake table and a late-night snack.",
+              "image": "/images/templates/catering-events/ceremony-1600.webp",
+              "imageAlt": "A couple and their families at a wedding ceremony",
+              "price": 32000,
+              "linkHref": "/weddings"
+            },
+            {
+              "title": "Traditional ceremonies",
+              "text": "Umembeso, lobola, umemulo and imbeleko — cooked the way your family does it.",
+              "image": "/images/templates/catering-events/traditional-1600.webp",
+              "imageAlt": "Guests in traditional dress celebrating",
+              "price": 22000,
+              "linkHref": "/traditional"
+            },
+            {
+              "title": "Corporate functions",
+              "text": "Year-end parties, launches and conferences, invoiced to your company.",
+              "image": "/images/templates/catering-events/canapes-1600.webp",
+              "imageAlt": "A tray of canapés carried through the room",
+              "price": 28000,
+              "linkHref": "/corporate"
+            }
+          ]
+        },
+        "home:packages": {
+          "items": [
+            {
+              "name": "Celebration buffet",
+              "price": 22000,
+              "from": false,
+              "inclusions": "Two starters, three mains, four sides\nDessert table\nChafing dishes & serving staff",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Wedding classic",
+              "price": 32000,
+              "from": false,
+              "inclusions": "Canapés on arrival\nBuffet or plated main\nDessert & coffee station\nWaiters, linen & crockery",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Corporate function",
+              "price": 28000,
+              "from": false,
+              "inclusions": "Canapés and bowl food\nSoft drinks bar\nInvoice on account",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Three hundred guests at our umembeso and every plate came back empty. My gogo asked for the recipe.",
+              "name": "Nomvula & Sizwe",
+              "detail": "Umembeso, Mamelodi",
+              "rating": 5
+            },
+            {
+              "quote": "Our year-end for 600 ran like clockwork — the canapés were the talk of the office.",
+              "name": "Priya N.",
+              "detail": "HR manager, Centurion",
+              "rating": 5
+            },
+            {
+              "quote": "They looked after us gently at my father’s memorial. I didn’t have to think about anything.",
+              "name": "Thabo M.",
+              "detail": "Memorial service",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "home:promise": {
+          "signature": "Zanele Khumalo, founder"
+        },
+        "weddings:styles": {
+          "items": [
+            {
+              "name": "Buffet",
+              "price": 26000,
+              "from": false,
+              "inclusions": "Three mains, four sides\nDessert table\nServing staff",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Plated",
+              "price": 38000,
+              "from": false,
+              "inclusions": "Three courses\nOne waiter per 12 guests\nLinen & crockery",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Family-style",
+              "price": 34000,
+              "from": false,
+              "inclusions": "Platters on every table\nSharing desserts\nRelaxed and generous",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "weddings:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "traditional:menu": {
+          "sections": [
+            {
+              "name": "Mains",
+              "dishes": [
+                {
+                  "name": "Beef stew",
+                  "description": "Slow-cooked, on the bone.",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Roast chicken",
+                  "description": "With our spice rub.",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Tripe (mogodu)",
+                  "description": "On request.",
+                  "price": 0,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Sides",
+              "dishes": [
+                {
+                  "name": "Pap & samp",
+                  "description": "",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Chakalaka",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beetroot & coleslaw",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "traditional:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "corporate:options": {
+          "items": [
+            {
+              "name": "Conference day",
+              "price": 28500,
+              "from": false,
+              "inclusions": "Coffee & muffins\nBuffet lunch\nAfternoon tea",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Cocktail function",
+              "price": 28000,
+              "from": false,
+              "inclusions": "Eight canapés per guest\nBowl food\nSoft drinks bar",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Year-end party",
+              "price": 34000,
+              "from": false,
+              "inclusions": "Braai or buffet\nDessert table\nDJ & décor partners",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "corporate:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "menus:menu": {
+          "sections": [
+            {
+              "name": "Canapés",
+              "dishes": [
+                {
+                  "name": "Boerewors bites",
+                  "description": "With chakalaka relish.",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Peppadew & feta tartlets",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Chicken sosaties",
+                  "description": "Apricot glaze.",
+                  "price": 0,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Mains",
+              "dishes": [
+                {
+                  "name": "Beef short rib",
+                  "description": "Red wine and thyme.",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Peri-peri chicken",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Jollof rice",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Sides",
+              "dishes": [
+                {
+                  "name": "Roast vegetables",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Creamy samp",
+                  "description": "",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Garden salad",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Desserts",
+              "dishes": [
+                {
+                  "name": "Malva pudding",
+                  "description": "Custard.",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Milk tart",
+                  "description": "",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Fruit platter",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "menus:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "gallery:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "about:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "quote:contact": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "071 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": ""
+        },
+        "quote:footer": {
+          "address": "Unit 4, 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0022",
+          "whatsapp": "071 000 0022",
+          "email": "events@isiphiwocatering.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00 (tastings)"
+        },
+        "home:promo": {
+          "text": "Booking for the December wedding season now — tastings every Saturday morning."
+        }
+      }
+    }
   }
 }

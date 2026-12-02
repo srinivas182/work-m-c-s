@@ -11,7 +11,7 @@
 import { writeFileSync } from 'node:fs';
 import { entireMetricsCollection } from '@capsizecss/metrics/entireMetricsCollection';
 
-const SERIF = ['Playfair Display', 'Cormorant Garamond', 'Fraunces', 'Bodoni Moda', 'Newsreader', 'Instrument Serif', 'Young Serif', 'EB Garamond'];
+const SERIF = ['Playfair Display', 'Cormorant Garamond', 'Fraunces', 'Bodoni Moda', 'Newsreader', 'Instrument Serif', 'Young Serif', 'EB Garamond', 'Marcellus'];
 const FONTS = [
     'Plus Jakarta Sans',
     'Inter',
@@ -41,6 +41,12 @@ const FONTS = [
     'Karla',
     'EB Garamond',
     'Mulish',
+    'Marcellus',
+    'Lexend',
+    'Sora',
+    'Public Sans',
+    'Fredoka',
+    'Rubik',
 ];
 const byName = Object.fromEntries(
     Object.values(entireMetricsCollection).map((m) => [m.familyName, m]),

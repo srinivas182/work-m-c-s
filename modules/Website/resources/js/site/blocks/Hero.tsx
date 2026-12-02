@@ -26,7 +26,10 @@ export type HeroLayout =
   | 'chooser'
   | 'table'
   | 'bakery'
-  | 'stay';
+  | 'stay'
+  | 'feast'
+  | 'ticket'
+  | 'polaroid';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -71,6 +74,9 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   table: 1,
   bakery: 2,
   stay: 1,
+  feast: 3,
+  ticket: 1,
+  polaroid: 3,
 };
 
 function AddPhotos({
@@ -1228,6 +1234,186 @@ function Stay({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Pho
   );
 }
 
+/** A link to the enquiry form with the occasion chosen, e.g. /quote?service=Wedding (the form's prefill reads it). */
+const withService = (href: string, service: string) =>
+  `${href}${href.includes('?') ? '&' : '?'}service=${encodeURIComponent(service)}`;
+
+/**
+ * Signature — feast (Sprint 47): the event caterer's opening — a table spread across the whole screen, two smaller
+ * photos floating at its edges, the heading in large capitals, and “Planning a …” occasions (the facts) that open the
+ * quote form with the occasion already chosen.
+ */
+function Feast({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [a, b, c] = photos;
+  const float = (ph: Photo | undefined, cls: string) =>
+    ph && (
+      <img
+        src={ph.src}
+        srcSet={photoSrcSet(ph.src)}
+        sizes="280px"
+        alt={ph.alt}
+        className={`absolute hidden rounded-[var(--s-radius)] object-cover shadow-2xl shadow-black/40 lg:block ${cls}`}
+      />
+    );
+  return (
+    <section className="s-hero-feast relative isolate overflow-hidden text-white">
+      {heroImg(a, 'absolute inset-0 -z-20 size-full object-cover', '100vw', 3)}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-black/60" />
+      {float(b, 'bottom-24 left-[4%] aspect-[4/5] w-[17%] -rotate-3')}
+      {float(c, 'top-24 right-[4%] aspect-[4/5] w-[16%] rotate-2')}
+      <div className="mx-auto flex min-h-[600px] max-w-5xl flex-col items-center justify-center px-5 py-24 text-center sm:min-h-[min(calc(100svh-9rem),860px)] sm:px-8">
+        <Kicker className="justify-center text-white/85">{p.kicker}</Kicker>
+        <h1 className="s-display s-display-xl mt-6 text-balance uppercase">{p.heading}</h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-white/85">
+          {p.text}
+        </p>
+        <div className="flex justify-center">
+          <SignatureActions p={p} site={site} onPhoto />
+        </div>
+        {p.facts.length > 0 && (
+          <nav className="mt-12" aria-label="Planning an occasion?">
+            <p className="s-kicker text-white/75">Planning a…</p>
+            <ul className="mt-4 flex flex-wrap justify-center gap-2">
+              {p.facts.map((f, i) => (
+                <li key={i}>
+                  <a
+                    href={site.editing ? undefined : withService(p.primaryHref, f.text)}
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/40 bg-white/10 px-5 font-semibold backdrop-blur transition hover:bg-white hover:text-neutral-950"
+                  >
+                    {f.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — ticket (Sprint 47): the office caterer's opening — the words on the left; on the right a photo with an
+ * order ticket resting on it (the facts as its lines, the button at its foot), as clear as an office manager needs.
+ */
+function Ticket({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-ticket overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          {p.secondaryLabel && (
+            <a
+              href={site.editing ? undefined : p.secondaryHref}
+              className="s-link-arrow s-btn mt-8 inline-flex min-h-12 items-center gap-3 font-semibold text-[var(--s-fg)]"
+            >
+              {p.secondaryLabel}
+              <span aria-hidden className="s-arrow">
+                →
+              </span>
+            </a>
+          )}
+        </div>
+        <div className="relative pb-10 sm:pr-10 lg:pb-0">
+          {heroImg(
+            photo,
+            'aspect-[5/4] w-full rounded-[var(--s-radius)] object-cover',
+            '(min-width: 1024px) 50vw, 92vw',
+          )}
+          <div className="s-ticket relative mx-4 -mt-24 bg-[var(--s-bg)] p-6 shadow-2xl shadow-black/20 sm:absolute sm:right-0 sm:-bottom-6 sm:mx-0 sm:mt-0 sm:w-80">
+            <p aria-hidden className="s-kicker flex justify-between text-[var(--s-fg-muted)]">
+              <span>Order</span>
+              <span>No. 0001</span>
+            </p>
+            {p.facts.length > 0 && (
+              <ul
+                className="mt-4 divide-y divide-dashed divide-[var(--s-border)]"
+                aria-label="Quick facts"
+              >
+                {p.facts.map((f, i) => (
+                  <li key={i} className="flex items-start gap-3 py-3 font-semibold">
+                    <span aria-hidden className="mt-0.5 text-[var(--s-brand-text)]">
+                      ✓
+                    </span>
+                    {f.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {p.primaryLabel && (
+              <a
+                href={site.editing ? undefined : p.primaryHref}
+                className="s-btn mt-4 flex min-h-12 items-center justify-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110"
+              >
+                {p.primaryLabel}
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — polaroid (Sprint 47): the home cook's opening — this week's dishes as three photos pinned at angles, a
+ * note with the week's facts (when to order, delivery days), and the words beside them. Warm, personal, unpolished
+ * on purpose.
+ */
+function Polaroid({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [a, b, c] = photos;
+  const card = (ph: Photo | undefined, cls: string) => (
+    <figure className={`s-polaroid absolute bg-white p-2.5 pb-3 shadow-xl shadow-black/20 ${cls}`}>
+      {ph ? (
+        <img
+          src={ph.src}
+          srcSet={photoSrcSet(ph.src)}
+          sizes="(min-width: 1024px) 22vw, 45vw"
+          alt={ph.alt}
+          className="aspect-square w-full object-cover"
+        />
+      ) : (
+        <AddPhotos count={3} className="aspect-square w-full rounded-none" />
+      )}
+    </figure>
+  );
+  return (
+    <section className="s-hero-polaroid overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+        </div>
+        <div className="relative mx-auto aspect-[1/0.95] w-full max-w-[560px]">
+          {card(a, 'top-[4%] left-[2%] w-[52%] -rotate-6')}
+          {card(b, 'top-0 right-[2%] w-[46%] rotate-3')}
+          {card(c, 'bottom-[2%] left-[24%] w-[48%] rotate-[-1deg]')}
+          {p.facts.length > 0 && (
+            <ul
+              className="s-note absolute right-0 bottom-[6%] w-44 rotate-3 p-4 text-sm font-semibold sm:w-52"
+              aria-label="Quick facts"
+            >
+              {p.facts.map((f, i) => (
+                <li key={i} className="py-1">
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -1273,6 +1459,12 @@ export const Hero: BlockDefinition<HeroProps> = {
         { value: 'table', label: 'Signature — the room by night, with a reservation strip' },
         { value: 'bakery', label: 'Signature — round photos and a turning stamp' },
         { value: 'stay', label: 'Signature — a wide photo with a booking bar (dates and guests)' },
+        { value: 'feast', label: 'Signature — a table spread, with “Planning a …” occasions' },
+        { value: 'ticket', label: 'Signature — words beside a photo with an order ticket' },
+        {
+          value: 'polaroid',
+          label: 'Signature — this week’s dishes as pinned photos, with a note',
+        },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -1366,6 +1558,9 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'table') return <Table p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'bakery') return <Bakery p={p} site={site} photos={photos} />;
     if (p.layout === 'stay') return <Stay p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'feast') return <Feast p={p} site={site} photos={photos} />;
+    if (p.layout === 'ticket') return <Ticket p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'polaroid') return <Polaroid p={p} site={site} photos={photos} />;
 
     if (p.layout === 'video' && video) {
       return (

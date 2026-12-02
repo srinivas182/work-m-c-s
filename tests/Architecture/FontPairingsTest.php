@@ -14,5 +14,5 @@ it('implements every font pairing the server offers', function () {
     preg_match_all('/^\s+([a-z]+):/m', $m[1] ?? '', $keys);
 
     expect(array_values(array_diff($offered, $keys[1])))->toBe([])
-        ->and(count($offered))->toBe(16); // + couture and atelier (Sprint 43); apothecary, market and athletic (Sprint 44); brasserie, bakehouse and lodge (Sprint 46)
+        ->and(count($offered))->toBe(19); // banquet, office and homely (Sprint 47); + couture and atelier (Sprint 43); apothecary, market and athletic (Sprint 44); brasserie, bakehouse and lodge (Sprint 46)
 });

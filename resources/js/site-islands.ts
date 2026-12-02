@@ -1740,6 +1740,12 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
   const arrive = q.get('arrive') ?? '';
   const leave = q.get('leave') ?? '';
   const guests = q.get('guests') ?? '';
+  // Sprint 47: the event caterer's “Planning a …” links choose the occasion (?service=Wedding).
+  const service = q.get('service') ?? '';
+  const select = root.querySelector<HTMLSelectElement>('select[name="service"]');
+  const match =
+    select && [...select.options].find((o) => o.value.toLowerCase() === service.toLowerCase());
+  if (select && match) select.value = match.value;
   if (!arrive && !leave && !guests) return;
   const iso = /^\d{4}-\d{2}-\d{2}$/;
   const dates = [...root.querySelectorAll<HTMLInputElement>('input[type="date"]')];

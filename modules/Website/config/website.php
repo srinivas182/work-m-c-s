@@ -25,6 +25,10 @@ return [
         'brasserie' => ['label' => 'Brasserie — Instrument Serif & Outfit', 'display' => 'Instrument Serif', 'body' => 'Outfit'],
         'bakehouse' => ['label' => 'Bakehouse — Young Serif & Karla', 'display' => 'Young Serif', 'body' => 'Karla'],
         'lodge' => ['label' => 'Lodge — EB Garamond & Mulish', 'display' => 'EB Garamond', 'body' => 'Mulish'],
+        // Sprint 47 (catering): flared capitals for celebrations, a crisp grotesque for offices, and a round, homely face.
+        'banquet' => ['label' => 'Banquet — Marcellus & Lexend', 'display' => 'Marcellus', 'body' => 'Lexend'],
+        'office' => ['label' => 'Office — Sora & Public Sans', 'display' => 'Sora', 'body' => 'Public Sans'],
+        'homely' => ['label' => 'Homely — Fredoka & Rubik', 'display' => 'Fredoka', 'body' => 'Rubik'],
     ],
 
     'corner_styles' => ['square', 'soft', 'round'],

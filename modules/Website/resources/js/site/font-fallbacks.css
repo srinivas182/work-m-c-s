@@ -575,3 +575,120 @@
   descent-override: 23.9668%;
   line-gap-override: 0%;
 }
+
+@font-face {
+  font-family: 'Marcellus Fallback';
+  src: local('Georgia');
+  size-adjust: 102.5192%;
+  ascent-override: 95.0184%;
+  descent-override: 27.291%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Marcellus Fallback Android';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 95.0169%;
+  ascent-override: 102.5208%;
+  descent-override: 29.4458%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Marcellus Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 112.5%;
+  ascent-override: 86.5885%;
+  descent-override: 24.8698%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Lexend Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 109.9146%;
+  ascent-override: 90.9798%;
+  descent-override: 22.7449%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Lexend Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 110.1559%;
+  ascent-override: 90.7805%;
+  descent-override: 22.6951%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sora Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 113.7279%;
+  ascent-override: 85.2913%;
+  descent-override: 25.4995%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sora Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 113.9776%;
+  ascent-override: 85.1044%;
+  descent-override: 25.4436%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 104.8675%;
+  ascent-override: 90.5905%;
+  descent-override: 21.4557%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Public Sans Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 105.0977%;
+  ascent-override: 90.3921%;
+  descent-override: 21.4087%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fredoka Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 101.8392%;
+  ascent-override: 95.641%;
+  descent-override: 23.1738%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Fredoka Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 102.0628%;
+  ascent-override: 95.4315%;
+  descent-override: 23.123%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Rubik Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 104.9796%;
+  ascent-override: 89.0649%;
+  descent-override: 23.8141%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Rubik Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 105.2101%;
+  ascent-override: 88.8698%;
+  descent-override: 23.762%;
+  line-gap-override: 0%;
+}
