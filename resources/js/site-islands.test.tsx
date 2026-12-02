@@ -6,7 +6,7 @@ import { SiteRenderer } from '@modules/Website/resources/js/site/SiteRenderer';
 import type { Branding, ContentDocument } from '@modules/Website/resources/js/site/types';
 
 (window as { __noAutoIslands?: boolean }).__noAutoIslands = true;
-const { addFromLink, startIslands } = await import('./site-islands');
+const { addFromLink, prefill, startIslands } = await import('./site-islands');
 
 const branding: Branding = {
   primary: '#9D174D',
@@ -920,5 +920,27 @@ describe('videos (Sprint 20.2)', () => {
     expect(video.muted).toBe(false);
     expect(video.getAttribute('aria-label')).toBe('A walk through the salon');
     expect(document.activeElement).toBe(video);
+  });
+});
+
+describe('prefill (Sprint 46: the guesthouse booking bar)', () => {
+  it('fills the date questions in order and writes the stay into an empty message', () => {
+    document.body.innerHTML = `<form><input type="date"><input type="date"><textarea name="message"></textarea></form>`;
+    const form = document.querySelector('form') as HTMLElement;
+    prefill(form, '?arrive=2026-12-20&leave=2026-12-23&guests=2');
+    const [a, b] = [...form.querySelectorAll('input')];
+    expect(a?.value).toBe('2026-12-20');
+    expect(b?.value).toBe('2026-12-23');
+    expect(form.querySelector('textarea')?.value).toBe(
+      'We’d like to stay: arriving 2026-12-20, leaving 2026-12-23, 2 guests.',
+    );
+  });
+
+  it('ignores anything that is not a date or a guest count, and never overwrites what the guest typed', () => {
+    document.body.innerHTML = `<form><input type="date"><textarea name="message">Hello</textarea></form>`;
+    const form = document.querySelector('form') as HTMLElement;
+    prefill(form, '?arrive=<script>&guests=lots');
+    expect(form.querySelector('input')?.value).toBe('');
+    expect(form.querySelector('textarea')?.value).toBe('Hello');
   });
 });

@@ -290,6 +290,25 @@
   color: var(--s-brand);
 }
 
+/* Sprint 46: the bakery's turning stamp — still for anyone who prefers less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .wurk-site .s-stamp {
+    animation: s-spin 24s linear infinite;
+  }
+}
+
+@keyframes s-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Sprint 46: the printed menu card — a double rule inside the card, like a menu on good stock. */
+.wurk-site .s-menu-card {
+  outline: 1px solid var(--s-border);
+  outline-offset: -10px;
+}
+
 /*
  * Short laptop screens (1366×768, 1440×900): the first screen must hold the heading, the buttons and a photo — the
  * owner's first impression (Sprint 44, found side by side with the leading themes). The display sizes step down.
@@ -309,6 +328,18 @@
   }
   .wurk-site :is(.s-hero-poster, .s-hero-ledger, .s-hero-halo, .s-hero-arch, .s-hero-portrait) {
     padding-top: 2.5rem;
+  }
+  .wurk-site :is(.s-hero-table, .s-hero-stay) .s-display-xl {
+    font-size: clamp(3rem, 1rem + 3.6vw, 4.75rem);
+  }
+  .wurk-site .s-hero-stay > div:first-child {
+    min-height: 460px;
+  }
+  .wurk-site .s-hero-stay > div:first-child > div {
+    padding-top: 6rem;
+  }
+  .wurk-site .s-hero-bakery .s-display-xl {
+    font-size: clamp(3rem, 1rem + 3.4vw, 4.5rem);
   }
 }
 

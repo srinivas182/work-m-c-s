@@ -1,6 +1,6 @@
 import { Kicker, photoSrcSet } from './shared';
 import { ImagePlus } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { BlockDefinition, SiteContext, VideoValue } from '../types';
 import { HeroSlideshow, type Photo } from './HeroSlideshow';
 
@@ -23,7 +23,10 @@ export type HeroLayout =
   | 'halo'
   | 'care'
   | 'practice'
-  | 'chooser';
+  | 'chooser'
+  | 'table'
+  | 'bakery'
+  | 'stay';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -65,6 +68,9 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   care: 1,
   practice: 1,
   chooser: 1,
+  table: 1,
+  bakery: 2,
+  stay: 1,
 };
 
 function AddPhotos({
@@ -999,6 +1005,229 @@ function Chooser({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: 
   );
 }
 
+/**
+ * Signature — table (Sprint 46): the restaurant's opening — the room by night across the whole screen, the name of the
+ * evening set large and centred in a fine serif, and a reservation strip beneath it: tonight's facts and the button in
+ * one line, the way the best fine-dining themes open (and simpler to read on a phone, where it stacks).
+ */
+function Table({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-table relative isolate flex min-h-[620px] flex-col justify-end overflow-hidden text-white sm:min-h-[min(calc(100svh-5rem),920px)]">
+      {heroImg(photo, 's-kenburns absolute inset-0 -z-20 size-full object-cover', '100vw')}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(0_0_0/0.35),rgb(0_0_0/0.75))]"
+      />
+      <div className="px-5 pt-40 pb-8 text-center sm:px-8 sm:pb-12">
+        <Kicker className="justify-center text-white/85">{p.kicker}</Kicker>
+        <h1 className="s-display s-display-xl mx-auto mt-6 max-w-5xl text-balance">{p.heading}</h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-white/85">
+          {p.text}
+        </p>
+        {p.secondaryLabel && (
+          <a
+            href={site.editing ? undefined : p.secondaryHref}
+            className="s-link-arrow s-btn mt-8 inline-flex items-center gap-3 font-semibold text-white"
+          >
+            {p.secondaryLabel}
+            <span aria-hidden className="s-arrow">
+              →
+            </span>
+          </a>
+        )}
+        <div className="mx-auto mt-12 flex max-w-5xl flex-col overflow-hidden rounded-[var(--s-radius)] border border-white/25 bg-black/40 text-left backdrop-blur-md sm:flex-row sm:items-stretch">
+          {p.facts.length > 0 && (
+            <ul
+              className="grid flex-1 divide-y divide-white/20 sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0"
+              aria-label="Quick facts"
+            >
+              {p.facts.map((f, i) => (
+                <li key={i} className="px-6 py-4 font-semibold sm:py-5">
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+          {p.primaryLabel && (
+            <a
+              href={site.editing ? undefined : p.primaryHref}
+              className="s-btn flex min-h-14 items-center justify-center bg-[var(--s-brand)] px-10 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110"
+            >
+              {p.primaryLabel}
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — bakery (Sprint 46): the café's opening — a large round photo (the cake on its plate) running off the
+ * edge, a smaller one tucked beside it, a turning stamp (the first fact), and the words on the warm ground, like the
+ * leading pastry-shop themes but with the practical facts a morning customer wants.
+ */
+function Bakery({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [a, b] = photos;
+  const [stamp, ...rest] = p.facts.map((f) => f.text);
+  const ring = `s-ring-${useId().replace(/:/g, '')}`;
+  return (
+    <section className="s-hero-bakery overflow-hidden px-5 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+        <div className="relative isolate mx-auto w-full max-w-[560px] lg:order-2">
+          {heroImg(
+            a,
+            'aspect-square w-full rounded-full object-cover shadow-2xl shadow-black/15',
+            '(min-width: 1024px) 44vw, 90vw',
+            2,
+          )}
+          {b && (
+            <img
+              src={b.src}
+              srcSet={photoSrcSet(b.src)}
+              sizes="200px"
+              alt={b.alt}
+              className="absolute -bottom-2 -left-2 aspect-square w-[34%] rounded-full border-[6px] border-[var(--s-bg)] object-cover sm:-left-6"
+            />
+          )}
+          {stamp && (
+            <svg
+              viewBox="0 0 200 200"
+              role="img"
+              aria-label={stamp}
+              className="s-stamp absolute -top-2 right-0 size-28 sm:right-2 sm:size-36"
+            >
+              <circle cx="100" cy="100" r="96" className="fill-[var(--s-brand)]" />
+              <path
+                id={ring}
+                d="M100,100 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0"
+                fill="none"
+              />
+              <text className="fill-[var(--s-on-brand)] text-[16px] font-semibold uppercase">
+                <textPath href={`#${ring}`} textLength={420} lengthAdjust="spacing">
+                  {`${stamp} · ${stamp} · `}
+                </textPath>
+              </text>
+              <text
+                x="100"
+                y="112"
+                textAnchor="middle"
+                aria-hidden
+                className="fill-[var(--s-on-brand)] text-[34px]"
+              >
+                ✦
+              </text>
+            </svg>
+          )}
+        </div>
+        <div className="lg:order-1">
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+          {rest.length > 0 && (
+            <ul className="mt-10 flex flex-wrap gap-2" aria-label="Quick facts">
+              {rest.map((f, i) => (
+                <li
+                  key={i}
+                  className="rounded-full border border-[var(--s-border)] bg-[var(--s-surface)] px-4 py-2 text-sm font-semibold"
+                >
+                  {f}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — stay (Sprint 46): the guesthouse's opening — a wide, calm photo with the words in its lower corner and,
+ * resting on its edge, a booking bar (arrival, departure, guests, “Check availability”). The bar is a plain form that
+ * opens the enquiry page with the dates filled in — no third-party booking widget, nothing loaded from elsewhere.
+ */
+function Stay({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  const field =
+    'min-h-12 w-full rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] bg-[var(--s-bg)] px-3 text-[var(--s-fg)]';
+  const label =
+    'grid gap-1.5 text-xs font-semibold tracking-wide text-[var(--s-fg-muted)] uppercase';
+  return (
+    <section className="s-hero-stay px-3 pt-3 pb-12 sm:px-5 sm:pt-5 sm:pb-20">
+      <div className="relative isolate flex min-h-[540px] flex-col justify-end overflow-hidden rounded-[var(--s-radius)] text-white sm:min-h-[min(calc(100svh-12rem),760px)]">
+        {heroImg(photo, 's-kenburns absolute inset-0 -z-20 size-full object-cover', '100vw')}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-black/10"
+        />
+        <div className="mx-auto w-full max-w-6xl px-5 pt-32 pb-24 sm:px-8 sm:pb-28">
+          <Kicker className="text-white/85">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-5 max-w-4xl text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-white/85">
+            {p.text}
+          </p>
+          {p.facts.length > 0 && (
+            <ul
+              className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold"
+              aria-label="Quick facts"
+            >
+              {p.facts.map((f, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span aria-hidden className="size-1.5 rounded-full bg-white" />
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <form
+        method="get"
+        action={site.editing ? undefined : p.primaryHref}
+        aria-label="Check availability"
+        className="relative z-10 mx-auto -mt-16 grid max-w-5xl gap-3 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] p-4 shadow-2xl shadow-black/15 sm:mx-6 sm:grid-cols-2 sm:p-5 lg:mx-auto lg:grid-cols-[1fr_1fr_0.8fr_auto] lg:items-end"
+      >
+        <label className={label}>
+          Arrive
+          <input type="date" name="arrive" className={field} disabled={site.editing} />
+        </label>
+        <label className={label}>
+          Leave
+          <input type="date" name="leave" className={field} disabled={site.editing} />
+        </label>
+        <label className={label}>
+          Guests
+          <select name="guests" className={field} defaultValue="2" disabled={site.editing}>
+            {['1', '2', '3', '4', '5', '6+'].map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="submit"
+          disabled={site.editing}
+          className="s-btn min-h-12 rounded-[calc(var(--s-radius)*0.6)] bg-[var(--s-brand)] px-7 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110"
+        >
+          {p.primaryLabel || 'Check availability'}
+        </button>
+        {p.secondaryLabel && (
+          <a
+            href={site.editing ? undefined : p.secondaryHref}
+            className="text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline sm:col-span-2 lg:col-span-4"
+          >
+            {p.secondaryLabel} →
+          </a>
+        )}
+      </form>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -1041,6 +1270,9 @@ export const Hero: BlockDefinition<HeroProps> = {
           value: 'chooser',
           label: 'Signature — a photo to the edge, with “where does it hurt?” links',
         },
+        { value: 'table', label: 'Signature — the room by night, with a reservation strip' },
+        { value: 'bakery', label: 'Signature — round photos and a turning stamp' },
+        { value: 'stay', label: 'Signature — a wide photo with a booking bar (dates and guests)' },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -1131,6 +1363,9 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'care') return <Care p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'practice') return <Practice p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'chooser') return <Chooser p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'table') return <Table p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'bakery') return <Bakery p={p} site={site} photos={photos} />;
+    if (p.layout === 'stay') return <Stay p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

@@ -1731,7 +1731,34 @@ export function lightbox(root: HTMLElement): void {
   );
 }
 
+/**
+ * Sprint 46: the guesthouse's booking bar opens the enquiry page as ?arrive=…&leave=…&guests=…. Fill the form's date
+ * questions in order and, if the message is still empty, write the stay into it — the guest only adds their name.
+ */
+export function prefill(root: HTMLElement, search: string = location.search): void {
+  const q = new URLSearchParams(search);
+  const arrive = q.get('arrive') ?? '';
+  const leave = q.get('leave') ?? '';
+  const guests = q.get('guests') ?? '';
+  if (!arrive && !leave && !guests) return;
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
+  const dates = [...root.querySelectorAll<HTMLInputElement>('input[type="date"]')];
+  [arrive, leave].forEach((d, i) => {
+    if (iso.test(d) && dates[i] && !dates[i].value) dates[i].value = d;
+  });
+  const message = root.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+  if (message && !message.value) {
+    const parts = [
+      iso.test(arrive) ? `arriving ${arrive}` : '',
+      iso.test(leave) ? `leaving ${leave}` : '',
+      /^\d\+?$/.test(guests) ? `${guests} ${guests === '1' ? 'guest' : 'guests'}` : '',
+    ].filter(Boolean);
+    if (parts.length) message.value = `We’d like to stay: ${parts.join(', ')}.`;
+  }
+}
+
 const ISLANDS: Record<string, (root: HTMLElement) => void> = {
+  prefill: (root) => prefill(root),
   lightbox,
   'before-after': beforeAfter,
   map,

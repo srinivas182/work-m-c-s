@@ -3,13 +3,14 @@
   "key": "hospitality-cafe-bakery",
   "name": "Café & bakery",
   "position": 3,
-  "description": "Cosy and appetising: menu, fresh bakes, cake orders and opening hours.",
+  "description": "Signature bakery: a bakehouse and café — round photos and a turning “baked fresh daily” stamp, today’s bakes to order ahead, a counter-board menu, celebration cakes and the bakers.",
   "definition": {
     "branding": {
-      "primary": "#78350F",
-      "secondary": "#DB2777",
-      "font_pairing": "friendly",
-      "corners": "round"
+      "primary": "#4A2C1D",
+      "secondary": "#E8A93A",
+      "font_pairing": "bakehouse",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -19,12 +20,47 @@
           "page": "menu"
         },
         {
+          "label": "Order ahead",
+          "type": "page",
+          "page": "order"
+        },
+        {
           "label": "Cakes",
           "type": "page",
           "page": "cakes"
+        },
+        {
+          "label": "Office & events",
+          "type": "page",
+          "page": "catering"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Cakes",
+          "type": "page",
+          "page": "cakes"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Café and bakery — breakfast, coffee and cakes",
-        "seo_description": null,
+        "seo_title": "Bakery and café — croissants, sourdough and celebration cakes | {{business}}",
+        "seo_description": "Croissants, sourdough and celebration cakes baked daily, with good coffee. Order a cake or a box of bakes online.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -60,7 +96,20 @@
               "props": {
                 "buttonLabel": "Order a cake",
                 "buttonHref": "/cakes",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Order ahead",
+                "linkHref": "/order",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -68,16 +117,19 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Fresh bakes, good coffee, every morning",
-                "text": "Breakfast, light lunches, coffee and cakes baked here daily.",
-                "primaryLabel": "See the menu",
-                "primaryHref": "/menu",
-                "secondaryLabel": "Order a cake",
-                "secondaryHref": "/cakes",
+                "layout": "bakery",
+                "heading": "Baked at dawn. Gone by lunch.",
+                "text": "Sourdough, croissants and celebration cakes baked here from 04:00 — with good coffee, a sunny corner and a seat for your laptop.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/cakes",
+                "secondaryLabel": "See the menu",
+                "secondaryHref": "/menu",
                 "facts": [
                   {
-                    "text": "Open from 07:00"
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
                   },
                   {
                     "text": "Free Wi-Fi"
@@ -86,10 +138,30 @@
                 "images": [
                   {
                     "src": "/images/templates/hospitality-cafe-bakery/hero-1600.webp",
-                    "alt": "Coffee and pastries on a café table"
+                    "alt": "Flaky croissants and a nut-filled danish, fresh from the oven"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/coffee-1600.webp",
+                    "alt": "A cappuccino with a leaf of latte art"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Bakehouse & café · Parkhurst"
+              }
+            },
+            {
+              "id": "bakes",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Today’s bakes, boxed for you",
+                "intro": "Order by 18:00 and collect from 07:00 the next morning.",
+                "category": "",
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Order ahead",
+                "linkLabel": "Everything to order",
+                "linkHref": "/order"
               }
             },
             {
@@ -97,57 +169,106 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Favourites",
-                "intro": "",
+                "heading": "At the counter",
+                "intro": "Breakfast until 11:30, bakes until they’re gone.",
                 "note": "",
                 "sections": [
                   {
                     "name": "Breakfast",
                     "dishes": [
                       {
-                        "name": "Full breakfast",
-                        "description": "",
+                        "name": "Croissant & coffee",
+                        "description": "Any coffee and a butter croissant.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Vetkoek & mince",
-                        "description": "",
+                        "name": "Eggs on sourdough",
+                        "description": "Scrambled or poached, with tomato.",
                         "price": 0,
                         "tags": []
                       },
                       {
                         "name": "Granola bowl",
-                        "description": "",
+                        "description": "Yoghurt, honey and fruit.",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/hospitality-cafe-bakery/tray-1600.webp",
+                    "photoAlt": "Pastries and two coffees on a wooden board"
                   },
                   {
                     "name": "Bakery",
                     "dishes": [
                       {
-                        "name": "Croissants",
-                        "description": "Baked every morning",
+                        "name": "Butter croissant",
+                        "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Scones",
-                        "description": "With jam and cream",
+                        "name": "Pastel de nata",
+                        "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
                         "name": "Carrot cake",
-                        "description": "Per slice",
+                        "description": "Per slice.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Milk tart",
+                        "description": "Per slice.",
                         "price": 0,
                         "tags": []
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/hospitality-cafe-bakery/flaky-1600.webp",
+                    "photoAlt": "Golden, flaky puff pastries"
+                  },
+                  {
+                    "name": "Coffee & tea",
+                    "dishes": [
+                      {
+                        "name": "Flat white",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Rooibos latte",
+                        "description": "With honey.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Pour-over",
+                        "description": "Single origin, ask us.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Iced honey latte",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ],
+                    "photo": "/images/templates/hospitality-cafe-bakery/coffee-1600.webp",
+                    "photoAlt": "A cappuccino with a leaf of latte art"
                   }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Menu",
+                "linkLabel": "The full menu",
+                "linkHref": "/menu"
               }
             },
             {
@@ -156,16 +277,71 @@
               "version": 1,
               "props": {
                 "heading": "Cakes for every celebration",
-                "text": "Birthdays, weddings and baby showers — order three days ahead.",
+                "text": "Birthdays, weddings, baby showers and Friday afternoons. Tell us the date, how many people and what they love — Lindiwe will sketch your cake and send a quote the same day.",
                 "image": "/images/templates/hospitality-cafe-bakery/cakes-1600.webp",
-                "imageAlt": "A celebration cake",
-                "imageSide": "right",
+                "imageAlt": "A pastry student proudly showing her decorated cake",
+                "imageSide": "left",
                 "buttonLabel": "Order a cake",
-                "buttonHref": "/cakes"
+                "buttonHref": "/cakes",
+                "layout": "overlap",
+                "kicker": "Celebration cakes",
+                "image2": "/images/templates/hospitality-cafe-bakery/berry-1600.webp",
+                "image2Alt": "Danishes topped with berries and almonds"
               }
             },
             {
-              "id": "inside",
+              "id": "order",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How cake orders work",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us",
+                    "text": "Date, size and flavours."
+                  },
+                  {
+                    "title": "Your sketch",
+                    "text": "A drawing and a quote the same day."
+                  },
+                  {
+                    "title": "Pay a deposit",
+                    "text": "Half to confirm, by card or EFT."
+                  },
+                  {
+                    "title": "Collect",
+                    "text": "Boxed and ready, or delivered nearby."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Regulars say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The bakers",
+                "intro": "Up at 04:00 so you don’t have to be.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
+              }
+            },
+            {
+              "id": "cafe",
               "type": "Gallery",
               "version": 1,
               "props": {
@@ -173,18 +349,24 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/hospitality-cafe-bakery/inside-1600.webp",
-                    "alt": "Inside the café"
+                    "src": "/images/templates/hospitality-cafe-bakery/friends-1600.webp",
+                    "alt": "Two friends talking over coffee"
                   },
                   {
-                    "src": "/images/templates/hospitality-cafe-bakery/hero-1600.webp",
-                    "alt": "Coffee and pastries on a café table"
+                    "src": "/images/templates/hospitality-cafe-bakery/bread-1600.webp",
+                    "alt": "Slicing a fresh loaf in the kitchen"
                   },
                   {
-                    "src": "/images/templates/hospitality-cafe-bakery/cakes-1600.webp",
-                    "alt": "A celebration cake"
+                    "src": "/images/templates/hospitality-cafe-bakery/tray-1600.webp",
+                    "alt": "Pastries and two coffees on a wooden board"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/flaky-1600.webp",
+                    "alt": "Golden, flaky puff pastries"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery"
               }
             },
             {
@@ -192,26 +374,24 @@
               "type": "OpeningHours",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Open every day; kitchen closes 30 minutes before."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find us",
-                "address": "",
-                "landmark": "",
-                "showMap": true
+                "heading": "On 4th Avenue, under the jacarandas",
+                "note": "Open every day except Christmas Day.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/hospitality-cafe-bakery/inside-1600.webp",
+                "imageAlt": "The café under its woven pendant lamps",
+                "linkLabel": "Get directions",
+                "linkHref": "/visit"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
             }
           ]
         }
@@ -233,7 +413,45 @@
               "props": {
                 "buttonLabel": "Order a cake",
                 "buttonHref": "/cakes",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "The menu",
+                "text": "Breakfast until 11:30, lunch until 14:30, bakes until they’re gone.",
+                "primaryLabel": "Order ahead",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
+                  },
+                  {
+                    "text": "Free Wi-Fi"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/tray-1600.webp",
+                    "alt": "Pastries and two coffees on a wooden board"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/coffee-1600.webp",
+                    "alt": "A cappuccino with a leaf of latte art"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -243,57 +461,112 @@
               "props": {
                 "heading": "Menu",
                 "intro": "",
-                "note": "Ask us about allergies.",
+                "note": "Ask us about allergies. Gluten-free bakes on Saturdays.",
                 "sections": [
                   {
                     "name": "Breakfast",
                     "dishes": [
                       {
-                        "name": "Full breakfast",
-                        "description": "",
+                        "name": "Croissant & coffee",
+                        "description": "Any coffee and a butter croissant.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Eggs on sourdough",
+                        "description": "Scrambled or poached.",
                         "price": 0,
                         "tags": []
                       },
                       {
                         "name": "Vetkoek & mince",
-                        "description": "",
+                        "description": "The weekend favourite.",
                         "price": 0,
                         "tags": []
                       },
                       {
                         "name": "Granola bowl",
-                        "description": "",
+                        "description": "Yoghurt, honey and fruit.",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/hospitality-cafe-bakery/tray-1600.webp",
+                    "photoAlt": "Pastries and two coffees on a wooden board"
                   },
                   {
                     "name": "Lunch",
                     "dishes": [
                       {
-                        "name": "Chicken wrap",
-                        "description": "",
+                        "name": "Chicken mayo croissant",
+                        "description": "With rocket.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Toasted sandwiches",
-                        "description": "",
+                        "name": "Roast veg sourdough toastie",
+                        "description": "Pesto and mozzarella.",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       },
                       {
                         "name": "Soup of the day",
-                        "description": "",
+                        "description": "With bread from the oven.",
                         "price": 0,
                         "tags": []
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/hospitality-cafe-bakery/bread-1600.webp",
+                    "photoAlt": "Slicing a fresh loaf in the kitchen"
                   },
                   {
-                    "name": "Coffee & drinks",
+                    "name": "Bakery",
                     "dishes": [
+                      {
+                        "name": "Butter croissant",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Pain au chocolat",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Pastel de nata",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Carrot cake",
+                        "description": "Per slice.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ],
+                    "photo": "/images/templates/hospitality-cafe-bakery/flaky-1600.webp",
+                    "photoAlt": "Golden, flaky puff pastries"
+                  },
+                  {
+                    "name": "Coffee & tea",
+                    "dishes": [
+                      {
+                        "name": "Flat white",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
                       {
                         "name": "Cappuccino",
                         "description": "",
@@ -307,51 +580,152 @@
                         "tags": []
                       },
                       {
-                        "name": "Fresh juice",
+                        "name": "Pour-over",
                         "description": "",
                         "price": 0,
                         "tags": []
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/hospitality-cafe-bakery/coffee-1600.webp",
+                    "photoAlt": "A cappuccino with a leaf of latte art"
                   },
                   {
-                    "name": "Bakery",
+                    "name": "Cold drinks",
                     "dishes": [
                       {
-                        "name": "Croissants",
+                        "name": "Iced honey latte",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Scones",
+                        "name": "Fresh orange juice",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Cake of the day",
-                        "description": "Per slice",
+                        "name": "Homemade ginger beer",
+                        "description": "",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Menu",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "order",
+        "title": "Order ahead",
+        "slug": "order",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/cakes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Order ahead",
+                "text": "Boxes of today’s bakes — order by 18:00, collect from 07:00.",
+                "primaryLabel": "See the menu",
+                "primaryHref": "/menu",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
+                  },
+                  {
+                    "text": "Free Wi-Fi"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/display-1600.webp",
+                    "alt": "Croissants and pains au chocolat in the cabinet"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/natas-1600.webp",
+                    "alt": "A croissant and a pastel de nata on a plate"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "bakes",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Boxes to order",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12",
+                "layout": "shelf",
+                "kicker": "Order ahead"
+              }
+            },
+            {
+              "id": "office",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Office orders",
+                "text": "Breakfast for a meeting? We make platters of mini croissants, muffins and fruit for 10 to 60 people, delivered in Parkhurst, Parktown North and Rosebank. Order by 14:00 the day before."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
             }
           ]
         }
       },
       {
         "key": "cakes",
-        "title": "Cakes",
+        "title": "Celebration cakes",
         "slug": "cakes",
         "is_home": false,
         "seo_title": null,
@@ -366,7 +740,86 @@
               "props": {
                 "buttonLabel": "Order a cake",
                 "buttonHref": "/cakes",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Celebration cakes",
+                "text": "Sketched for you, baked the day before, boxed and ready.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/cakes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
+                  },
+                  {
+                    "text": "Free Wi-Fi"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/baker-1600.webp",
+                    "alt": "Lindiwe with a flower-topped celebration cake"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/cakes-1600.webp",
+                    "alt": "A pastry student proudly showing her decorated cake"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "sizes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Sizes & prices",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "20 cm — serves 12",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Two layers\nOne flavour\nSimple decoration",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/cakes"
+                  },
+                  {
+                    "name": "25 cm — serves 20",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three layers\nTwo flavours\nFlowers or a theme",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/cakes"
+                  },
+                  {
+                    "name": "Tiered — serves 50+",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Two or three tiers\nA tasting first\nDelivery included",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/cakes"
+                  }
+                ]
               }
             },
             {
@@ -375,7 +828,7 @@
               "version": 1,
               "props": {
                 "heading": "Order a cake",
-                "intro": "Tell us about the celebration.",
+                "intro": "Tell us about the celebration — we’ll send a sketch and a quote the same day.",
                 "services": [
                   {
                     "name": "Birthday"
@@ -388,10 +841,13 @@
                   },
                   {
                     "name": "Cupcakes"
+                  },
+                  {
+                    "name": "Other"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Order",
+                "submitLabel": "Ask for my sketch",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
@@ -408,7 +864,13 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Photo of a cake you like",
+                    "label": "Flavours",
+                    "type": "choice",
+                    "choices": "Vanilla, Chocolate, Red velvet, Carrot, Lemon",
+                    "required": "no"
+                  },
+                  {
+                    "label": "A photo of a cake you like",
                     "type": "file",
                     "choices": "",
                     "required": "no"
@@ -417,12 +879,460 @@
               }
             },
             {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/cakes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "About the bakehouse",
+                "text": "A small bakery on 4th Avenue since 2017.",
+                "primaryLabel": "See the menu",
+                "primaryHref": "/menu",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
+                  },
+                  {
+                    "text": "Free Wi-Fi"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/dough-1600.webp",
+                    "alt": "A tray of rolls proved and ready for the oven"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/bread-1600.webp",
+                    "alt": "Slicing a fresh loaf in the kitchen"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I started baking for my neighbours from my kitchen in Soweto. Now there are six of us, two ovens and a queue on Saturday mornings — but every croissant is still rolled by hand.",
+                "signature": "Lindiwe Ndlovu, owner",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The bakers",
+                "intro": "",
+                "people": []
+              }
+            },
+            {
+              "id": "kitchen",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the kitchen",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/dough-1600.webp",
+                    "alt": "A tray of rolls proved and ready for the oven"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/bread-1600.webp",
+                    "alt": "Slicing a fresh loaf in the kitchen"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/flaky-1600.webp",
+                    "alt": "Golden, flaky puff pastries"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/cream-1600.webp",
+                    "alt": "Cream-filled croissants on a tray"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "catering",
+        "title": "Office & events",
+        "slug": "catering",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/cakes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Office & event platters",
+                "text": "Mini croissants, muffins and fruit for 10 to 60 — delivered.",
+                "primaryLabel": "Order platters",
+                "primaryHref": "/catering",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
+                  },
+                  {
+                    "text": "Free Wi-Fi"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/basket-1600.webp",
+                    "alt": "A woven basket of glazed pastries"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/muffins-1600.webp",
+                    "alt": "Muffins and croissants on the counter"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "platters",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Platters",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Morning meeting — serves 10",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "20 mini croissants & muffins\nFruit platter\nNapkins & plates",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/catering"
+                  },
+                  {
+                    "name": "Team breakfast — serves 25",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Mini pastries & muffins\nYoghurt & granola cups\nFruit platter",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/catering"
+                  },
+                  {
+                    "name": "Celebration — serves 40",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "A 25 cm cake\nMini pastries\nDelivery & set-up",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/catering"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Order platters",
+                "intro": "Order by 14:00 the day before — we deliver in Parkhurst, Parktown North and Rosebank.",
+                "services": [
+                  {
+                    "name": "Morning meeting"
+                  },
+                  {
+                    "name": "Team breakfast"
+                  },
+                  {
+                    "name": "Celebration"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Order my platters",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Delivery time",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Number of people",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/cakes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "FAQs",
+                "text": "Cakes, orders, allergies and parking.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/cakes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
+                  },
+                  {
+                    "text": "Free Wi-Fi"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/natas-1600.webp",
+                    "alt": "A croissant and a pastel de nata on a plate"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/coffee-1600.webp",
+                    "alt": "A cappuccino with a leaf of latte art"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How far ahead should I order a cake?",
+                    "answer": "Three days for most cakes; two weeks for tiered wedding cakes."
+                  },
+                  {
+                    "question": "Do you make gluten-free or vegan bakes?",
+                    "answer": "Gluten-free bakes on Saturdays; vegan cakes to order."
+                  },
+                  {
+                    "question": "Can I order bakes for tomorrow morning?",
+                    "answer": "Yes — order by 18:00 and collect from 07:00."
+                  },
+                  {
+                    "question": "Do you deliver?",
+                    "answer": "Cakes and platters, within 5 km."
+                  },
+                  {
+                    "question": "Is there Wi-Fi?",
+                    "answer": "Yes, free — and plenty of plugs."
+                  },
+                  {
+                    "question": "Where do I park?",
+                    "answer": "On 4th Avenue or 5th Street; it’s safe and free."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/cakes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Visit the bakehouse",
+                "text": "On 4th Avenue, under the jacarandas.",
+                "primaryLabel": "See the menu",
+                "primaryHref": "/menu",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Baked fresh daily"
+                  },
+                  {
+                    "text": "Open from 06:30"
+                  },
+                  {
+                    "text": "Free Wi-Fi"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/inside-1600.webp",
+                    "alt": "The café under its woven pendant lamps"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/friends-1600.webp",
+                    "alt": "Two friends talking over coffee"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
               "id": "contact",
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Call or WhatsApp the café.",
+                "heading": "Contact the bakehouse",
+                "intro": "WhatsApp for cakes and orders.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -430,14 +1340,636 @@
               }
             },
             {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Next to the bookshop, parking on the street",
+                "showMap": true
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Sourdough, croissants, celebration cakes and good coffee in Parkhurst — baked here, from dawn, every day."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Honeycomb Bakehouse",
+      "place": "Parkhurst",
+      "blocks": {
+        "home:bakes": {
+          "samples": [
+            {
+              "name": "Butter croissants, box of 6",
+              "price_cents": 12000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/display-1600.webp"
+            },
+            {
+              "name": "Pastéis de nata, box of 4",
+              "price_cents": 9600,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/natas-1600.webp"
+            },
+            {
+              "name": "Cream croissants, box of 4",
+              "price_cents": 14000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/cream-1600.webp"
+            },
+            {
+              "name": "Berry & almond danish, box of 4",
+              "price_cents": 13000,
+              "compare_at_cents": 15000,
+              "photo": "/images/templates/hospitality-cafe-bakery/berry-1600.webp"
+            },
+            {
+              "name": "Morning muffins, box of 6",
+              "price_cents": 11000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/muffins-1600.webp"
+            },
+            {
+              "name": "The bakers’ basket",
+              "price_cents": 26000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/basket-1600.webp"
+            }
+          ]
+        },
+        "home:menu": {
+          "sections": [
+            {
+              "name": "Breakfast",
+              "dishes": [
+                {
+                  "name": "Croissant & coffee",
+                  "description": "Any coffee and a butter croissant.",
+                  "price": 5500,
+                  "tags": []
+                },
+                {
+                  "name": "Eggs on sourdough",
+                  "description": "Scrambled or poached, with tomato.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Granola bowl",
+                  "description": "Yoghurt, honey and fruit.",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/hospitality-cafe-bakery/tray-1600.webp",
+              "photoAlt": "Pastries and two coffees on a wooden board"
+            },
+            {
+              "name": "Bakery",
+              "dishes": [
+                {
+                  "name": "Butter croissant",
+                  "description": "",
+                  "price": 2600,
+                  "tags": []
+                },
+                {
+                  "name": "Pastel de nata",
+                  "description": "",
+                  "price": 2400,
+                  "tags": []
+                },
+                {
+                  "name": "Carrot cake",
+                  "description": "Per slice.",
+                  "price": 4800,
+                  "tags": []
+                },
+                {
+                  "name": "Milk tart",
+                  "description": "Per slice.",
+                  "price": 3800,
+                  "tags": []
+                }
+              ],
+              "photo": "/images/templates/hospitality-cafe-bakery/flaky-1600.webp",
+              "photoAlt": "Golden, flaky puff pastries"
+            },
+            {
+              "name": "Coffee & tea",
+              "dishes": [
+                {
+                  "name": "Flat white",
+                  "description": "",
+                  "price": 3600,
+                  "tags": []
+                },
+                {
+                  "name": "Rooibos latte",
+                  "description": "With honey.",
+                  "price": 3800,
+                  "tags": []
+                },
+                {
+                  "name": "Pour-over",
+                  "description": "Single origin, ask us.",
+                  "price": 4500,
+                  "tags": []
+                },
+                {
+                  "name": "Iced honey latte",
+                  "description": "",
+                  "price": 4600,
+                  "tags": []
+                }
+              ],
+              "photo": "/images/templates/hospitality-cafe-bakery/coffee-1600.webp",
+              "photoAlt": "A cappuccino with a leaf of latte art"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The best croissant in Johannesburg — I’d know, I’ve tried them all.",
+              "name": "Busi K.",
+              "detail": "Every Saturday",
+              "rating": 5
+            },
+            {
+              "quote": "Lindiwe made my daughter’s unicorn cake and she still talks about it.",
+              "name": "Pieter J.",
+              "detail": "Birthday cake",
+              "rating": 5
+            },
+            {
+              "quote": "My office for two hours every morning. Great coffee, kind people.",
+              "name": "Tumi R.",
+              "detail": "Regular",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Lindiwe Ndlovu",
+              "role": "Owner & cake maker",
+              "bio": "Trained in pastry in Johannesburg and Paris.",
+              "photo": "/images/templates/hospitality-cafe-bakery/baker-1600.webp"
+            },
+            {
+              "name": "Grace Mensah",
+              "role": "Head baker",
+              "bio": "Sourdough, croissants and the 04:00 shift.",
+              "photo": "/images/templates/hospitality-cafe-bakery/dough-1600.webp"
+            },
+            {
+              "name": "Kabelo Sithole",
+              "role": "Barista",
+              "bio": "Pour-overs and the perfect flat white.",
+              "photo": "/images/templates/hospitality-cafe-bakery/barista-1600.webp"
+            }
+          ]
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            }
+          ],
+          "address": "4th Avenue\nParkhurst, Johannesburg"
+        },
+        "home:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "Breakfast",
+              "dishes": [
+                {
+                  "name": "Croissant & coffee",
+                  "description": "Any coffee and a butter croissant.",
+                  "price": 5500,
+                  "tags": []
+                },
+                {
+                  "name": "Eggs on sourdough",
+                  "description": "Scrambled or poached.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Vetkoek & mince",
+                  "description": "The weekend favourite.",
+                  "price": 7800,
+                  "tags": []
+                },
+                {
+                  "name": "Granola bowl",
+                  "description": "Yoghurt, honey and fruit.",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/hospitality-cafe-bakery/tray-1600.webp",
+              "photoAlt": "Pastries and two coffees on a wooden board"
+            },
+            {
+              "name": "Lunch",
+              "dishes": [
+                {
+                  "name": "Chicken mayo croissant",
+                  "description": "With rocket.",
+                  "price": 8200,
+                  "tags": []
+                },
+                {
+                  "name": "Roast veg sourdough toastie",
+                  "description": "Pesto and mozzarella.",
+                  "price": 7900,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Soup of the day",
+                  "description": "With bread from the oven.",
+                  "price": 6500,
+                  "tags": []
+                }
+              ],
+              "photo": "/images/templates/hospitality-cafe-bakery/bread-1600.webp",
+              "photoAlt": "Slicing a fresh loaf in the kitchen"
+            },
+            {
+              "name": "Bakery",
+              "dishes": [
+                {
+                  "name": "Butter croissant",
+                  "description": "",
+                  "price": 2600,
+                  "tags": []
+                },
+                {
+                  "name": "Pain au chocolat",
+                  "description": "",
+                  "price": 3000,
+                  "tags": []
+                },
+                {
+                  "name": "Pastel de nata",
+                  "description": "",
+                  "price": 2400,
+                  "tags": []
+                },
+                {
+                  "name": "Carrot cake",
+                  "description": "Per slice.",
+                  "price": 4800,
+                  "tags": []
+                }
+              ],
+              "photo": "/images/templates/hospitality-cafe-bakery/flaky-1600.webp",
+              "photoAlt": "Golden, flaky puff pastries"
+            },
+            {
+              "name": "Coffee & tea",
+              "dishes": [
+                {
+                  "name": "Flat white",
+                  "description": "",
+                  "price": 3600,
+                  "tags": []
+                },
+                {
+                  "name": "Cappuccino",
+                  "description": "",
+                  "price": 3400,
+                  "tags": []
+                },
+                {
+                  "name": "Rooibos latte",
+                  "description": "",
+                  "price": 3800,
+                  "tags": []
+                },
+                {
+                  "name": "Pour-over",
+                  "description": "",
+                  "price": 4500,
+                  "tags": []
+                }
+              ],
+              "photo": "/images/templates/hospitality-cafe-bakery/coffee-1600.webp",
+              "photoAlt": "A cappuccino with a leaf of latte art"
+            },
+            {
+              "name": "Cold drinks",
+              "dishes": [
+                {
+                  "name": "Iced honey latte",
+                  "description": "",
+                  "price": 4600,
+                  "tags": []
+                },
+                {
+                  "name": "Fresh orange juice",
+                  "description": "",
+                  "price": 4200,
+                  "tags": []
+                },
+                {
+                  "name": "Homemade ginger beer",
+                  "description": "",
+                  "price": 3800,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "menu:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "order:bakes": {
+          "samples": [
+            {
+              "name": "Butter croissants, box of 6",
+              "price_cents": 12000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/display-1600.webp"
+            },
+            {
+              "name": "Pastéis de nata, box of 4",
+              "price_cents": 9600,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/natas-1600.webp"
+            },
+            {
+              "name": "Cream croissants, box of 4",
+              "price_cents": 14000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/cream-1600.webp"
+            },
+            {
+              "name": "Berry & almond danish, box of 4",
+              "price_cents": 13000,
+              "compare_at_cents": 15000,
+              "photo": "/images/templates/hospitality-cafe-bakery/berry-1600.webp"
+            },
+            {
+              "name": "Morning muffins, box of 6",
+              "price_cents": 11000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/muffins-1600.webp"
+            },
+            {
+              "name": "The bakers’ basket",
+              "price_cents": 26000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-cafe-bakery/basket-1600.webp"
+            }
+          ]
+        },
+        "order:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "cakes:sizes": {
+          "items": [
+            {
+              "name": "20 cm — serves 12",
+              "price": 65000,
+              "from": false,
+              "inclusions": "Two layers\nOne flavour\nSimple decoration",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/cakes"
+            },
+            {
+              "name": "25 cm — serves 20",
+              "price": 98000,
+              "from": false,
+              "inclusions": "Three layers\nTwo flavours\nFlowers or a theme",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/cakes"
+            },
+            {
+              "name": "Tiered — serves 50+",
+              "price": 280000,
+              "from": false,
+              "inclusions": "Two or three tiers\nA tasting first\nDelivery included",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/cakes"
+            }
+          ]
+        },
+        "cakes:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Lindiwe Ndlovu",
+              "role": "Owner & cake maker",
+              "bio": "Pastry-trained, cake-obsessed.",
+              "photo": "/images/templates/hospitality-cafe-bakery/baker-1600.webp"
+            },
+            {
+              "name": "Grace Mensah",
+              "role": "Head baker",
+              "bio": "Sourdough and croissants.",
+              "photo": "/images/templates/hospitality-cafe-bakery/dough-1600.webp"
+            },
+            {
+              "name": "Kabelo Sithole",
+              "role": "Barista",
+              "bio": "The perfect flat white.",
+              "photo": "/images/templates/hospitality-cafe-bakery/barista-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "catering:platters": {
+          "items": [
+            {
+              "name": "Morning meeting — serves 10",
+              "price": 69000,
+              "from": false,
+              "inclusions": "20 mini croissants & muffins\nFruit platter\nNapkins & plates",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/catering"
+            },
+            {
+              "name": "Team breakfast — serves 25",
+              "price": 165000,
+              "from": false,
+              "inclusions": "Mini pastries & muffins\nYoghurt & granola cups\nFruit platter",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/catering"
+            },
+            {
+              "name": "Celebration — serves 40",
+              "price": 290000,
+              "from": false,
+              "inclusions": "A 25 cm cake\nMini pastries\nDelivery & set-up",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/catering"
+            }
+          ]
+        },
+        "catering:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "faqs:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "visit:contact": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "071 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": ""
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            }
+          ]
+        },
+        "visit:footer": {
+          "address": "4th Avenue, Parkhurst, Johannesburg",
+          "phone": "011 000 0021",
+          "whatsapp": "071 000 0021",
+          "email": "hello@honeycombbakehouse.co.za",
+          "hours": "Mon–Fri 06:30–16:00\nSat–Sun 07:00–15:00"
+        },
+        "home:promo": {
+          "text": "Croissants out of the oven at 07:00 and 10:00 — order a box by 18:00 for tomorrow."
+        }
+      }
+    }
   }
 }

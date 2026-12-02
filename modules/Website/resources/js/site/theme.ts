@@ -74,6 +74,22 @@ export const FONT_PAIRINGS: Record<string, FontPairing> = {
       "'Space Grotesk Variable', 'Space Grotesk', 'Space Grotesk Fallback', 'Space Grotesk Fallback Android', system-ui, sans-serif",
     body: "'IBM Plex Sans Variable', 'IBM Plex Sans', 'IBM Plex Sans Fallback', 'IBM Plex Sans Fallback Android', system-ui, sans-serif",
   },
+  // Sprint 46 (hospitality): a fine modern serif with a round sans, a warm bakery serif, and a heritage lodge face.
+  brasserie: {
+    display:
+      "'Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Android', 'Instrument Serif Fallback Times', Georgia, serif",
+    body: "'Outfit Variable', 'Outfit', 'Outfit Fallback', 'Outfit Fallback Android', system-ui, sans-serif",
+  },
+  bakehouse: {
+    display:
+      "'Young Serif', 'Young Serif Fallback', 'Young Serif Fallback Android', 'Young Serif Fallback Times', Georgia, serif",
+    body: "'Karla Variable', 'Karla', 'Karla Fallback', 'Karla Fallback Android', system-ui, sans-serif",
+  },
+  lodge: {
+    display:
+      "'EB Garamond Variable', 'EB Garamond', 'EB Garamond Fallback', 'EB Garamond Fallback Android', 'EB Garamond Fallback Times', Georgia, serif",
+    body: "'Mulish Variable', 'Mulish', 'Mulish Fallback', 'Mulish Fallback Android', system-ui, sans-serif",
+  },
 };
 
 const RADIUS = { square: '2px', soft: '14px', round: '28px' } as const;

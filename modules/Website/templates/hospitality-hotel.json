@@ -1,15 +1,16 @@
 {
   "category": "hospitality",
   "key": "hospitality-hotel",
-  "name": "Hotel / guesthouse",
+  "name": "Guesthouse & lodge",
   "position": 1,
-  "description": "Warm and inviting, for guesthouses, B&Bs and small hotels.",
+  "description": "Signature stay: a guesthouse or lodge — a wide opening photo with a booking bar (dates and guests), rooms with large photos, experiences, breakfast on the deck, and an enquiry form that arrives with the dates filled in.",
   "definition": {
     "branding": {
-      "primary": "#78350F",
-      "secondary": "#15803D",
-      "font_pairing": "elegant",
-      "corners": "round"
+      "primary": "#8C4A2F",
+      "secondary": "#9DB08A",
+      "font_pairing": "lodge",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -19,17 +20,47 @@
           "page": "rooms"
         },
         {
-          "label": "Gallery",
+          "label": "Safaris",
           "type": "page",
-          "page": "gallery"
+          "page": "safaris"
         },
         {
-          "label": "Contact",
+          "label": "Dining",
           "type": "page",
-          "page": "contact"
+          "page": "dining"
+        },
+        {
+          "label": "Our story",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Rooms",
+          "type": "page",
+          "page": "rooms"
+        },
+        {
+          "label": "Getting here",
+          "type": "page",
+          "page": "getting-here"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Guesthouse near Kruger — rooms on the Sabie River | {{business}}",
+        "seo_description": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate. Breakfast included, safaris arranged.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,8 +95,21 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Check availability",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Check dates",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -73,21 +117,44 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "A warm welcome and a good night’s rest",
-                "text": "Comfortable rooms, a quiet setting and hosts who care.",
+                "layout": "stay",
+                "heading": "Wake up to elephants at the river.",
+                "text": "A small guesthouse on the Sabie River, ten minutes from Kruger — eight rooms, breakfast on the deck, and safaris arranged for you.",
                 "primaryLabel": "Check availability",
-                "primaryHref": "/contact",
+                "primaryHref": "/booking",
                 "secondaryLabel": "See the rooms",
                 "secondaryHref": "/rooms",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "10 min from Kruger’s Phabeni Gate"
+                  },
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free Wi-Fi & secure parking"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/hospitality-hotel/hero-1600.webp",
-                    "alt": "The guesthouse at dusk"
+                    "alt": "The lodge’s thatched roofs and pool beside the water"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Guesthouse · Hazyview"
+              }
+            },
+            {
+              "id": "welcome",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Welcome",
+                "text": "Eight rooms, one river, and a team who know the park by heart. We’ll book your game drives, pack your breakfast for the gate, and have a fire going when you get back.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/about"
               }
             },
             {
@@ -95,80 +162,139 @@
               "type": "RoomsRates",
               "version": 1,
               "props": {
-                "heading": "Rooms",
-                "intro": "",
+                "heading": "Rooms & suites",
+                "intro": "Every room has its own entrance, a good bed and breakfast on the deck.",
+                "note": "Rates are per room per night, breakfast included. Children under 4 stay free.",
                 "rooms": [
                   {
-                    "name": "Standard room",
-                    "photo": "/images/templates/hospitality-hotel/room-1-1600.webp",
-                    "photoAlt": "A double bedroom",
+                    "name": "River Suite",
+                    "photo": "/images/templates/hospitality-hotel/room-river-1600.webp",
+                    "photoAlt": "The River Suite, a king bed and the view",
                     "sleeps": "2 adults",
                     "price": 0,
-                    "description": "",
-                    "features": ""
+                    "description": "Our largest room, with a private stoep over the Sabie River — elephants often come down to drink at dusk.",
+                    "features": "King bed\nRiver view\nPrivate stoep\nAir-conditioning"
                   },
                   {
-                    "name": "Family room",
-                    "photo": "/images/templates/hospitality-hotel/room-2-1600.webp",
-                    "photoAlt": "A family room with two beds",
-                    "sleeps": "2 adults, 2 children",
+                    "name": "Bush Bath Suite",
+                    "photo": "/images/templates/hospitality-hotel/room-bath-1600.webp",
+                    "photoAlt": "A freestanding bath beside a window with a view",
+                    "sleeps": "2 adults",
                     "price": 0,
-                    "description": "",
-                    "features": ""
+                    "description": "A freestanding bath by a wall of glass, for a long soak after an early game drive.",
+                    "features": "King bed\nBath with a view\nRain shower\nCoffee station"
+                  },
+                  {
+                    "name": "Garden Room",
+                    "photo": "/images/templates/hospitality-hotel/room-garden-1600.webp",
+                    "photoAlt": "The Garden Room in warm afternoon light",
+                    "sleeps": "2 adults + 1 child",
+                    "price": 0,
+                    "description": "A warm, quiet room opening onto the garden, a few steps from the pool.",
+                    "features": "Queen bed\nGarden patio\nFan & heater\nWalk-in shower"
                   }
                 ],
-                "buttonLabel": "Check availability",
-                "buttonHref": "/contact",
-                "note": ""
+                "buttonLabel": "Enquire about this room",
+                "buttonHref": "/book",
+                "layout": "suites",
+                "kicker": "Stay"
               }
             },
             {
-              "id": "why",
+              "id": "experiences",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Experiences",
+                "heading": "Days you’ll talk about for years",
+                "intro": "Arranged at reception — tell us when you book and we’ll plan your days.",
+                "items": [
+                  {
+                    "title": "Kruger day safari",
+                    "text": "An open vehicle, a guide who grew up here, and a picnic breakfast in the park.",
+                    "image": "/images/templates/hospitality-hotel/drive-1600.webp",
+                    "imageAlt": "A game-drive vehicle in the grassland at dusk",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  },
+                  {
+                    "title": "Sunset on the river",
+                    "text": "A short guided walk to the water as the elephants come down to drink.",
+                    "image": "/images/templates/hospitality-hotel/sunset-1600.webp",
+                    "imageAlt": "Elephants on the riverbank at sunset",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  },
+                  {
+                    "title": "Rhino & big-five drive",
+                    "text": "An early start for the best chance of rhino, lion and leopard.",
+                    "image": "/images/templates/hospitality-hotel/rhino-1600.webp",
+                    "imageAlt": "Rhinos close to a safari vehicle",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "breakfast",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Breakfast on the deck",
+                "text": "Every morning from 06:30: filter coffee, fresh fruit, eggs the way you like them and a view of the river. Leaving for the park at dawn? We’ll pack breakfast for you to eat at the gate.",
+                "image": "/images/templates/hospitality-hotel/deck-1600.webp",
+                "imageAlt": "Breakfast chairs on the deck above the bush",
+                "imageSide": "left",
+                "buttonLabel": "Plan your stay",
+                "buttonHref": "/booking",
+                "layout": "overlap",
+                "kicker": "Mornings",
+                "image2": "/images/templates/hospitality-hotel/lodge-1600.webp",
+                "image2Alt": "The lodge deck with loungers under the trees"
+              }
+            },
+            {
+              "id": "included",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why guests stay with us",
+                "heading": "Every stay includes",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "heart",
-                    "title": "Personal welcome",
-                    "text": "Hosts who know their guests by name."
+                    "icon": "clock",
+                    "title": "Breakfast",
+                    "text": "On the deck, or packed for the park."
                   },
                   {
-                    "icon": "star",
-                    "title": "Thoughtful touches",
-                    "text": "Comfortable beds and the little extras that matter."
+                    "icon": "shield",
+                    "title": "Secure parking",
+                    "text": "Behind the gate, under shade."
                   },
                   {
-                    "icon": "pin",
-                    "title": "A great base",
-                    "text": "Easy reach of the area’s best places."
+                    "icon": "message",
+                    "title": "Free Wi-Fi",
+                    "text": "Fast enough for a video call."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Pool",
+                    "text": "Salt-water, beside the river."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Braai & boma",
+                    "text": "Firewood on the house."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Safaris arranged",
+                    "text": "Gate times, guides and permits."
                   }
-                ]
-              }
-            },
-            {
-              "id": "gallery",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Around the house",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/hospitality-hotel/lounge-1600.webp",
-                    "alt": "The guest lounge"
-                  },
-                  {
-                    "src": "/images/templates/hospitality-hotel/garden-1600.webp",
-                    "alt": "The garden"
-                  },
-                  {
-                    "src": "/images/templates/hospitality-hotel/room-1-1600.webp",
-                    "alt": "A double bedroom"
-                  }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Included"
               }
             },
             {
@@ -176,26 +302,102 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Guest reviews",
-                "items": []
+                "heading": "Guests say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "lodge",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "At the lodge",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-hotel/elephants-1600.webp",
+                    "alt": "A family of elephants drinking at a waterhole"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/detail-1600.webp",
+                    "alt": "A soft robe laid out on a freshly made bed"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/waterhole-1600.webp",
+                    "alt": "An elephant cooling off in the river"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/herd-1600.webp",
+                    "alt": "A herd of elephants crossing the open bush"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/calf-1600.webp",
+                    "alt": "A mother elephant and her calf in the bush"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/savanna-1600.webp",
+                    "alt": "Elephants gathered on the open savanna"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Gallery",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How far are you from Kruger?",
+                    "answer": "Ten minutes to Phabeni Gate and twenty to Paul Kruger Gate."
+                  },
+                  {
+                    "question": "Is breakfast included?",
+                    "answer": "Yes — on the deck, or packed for the park if you leave early."
+                  },
+                  {
+                    "question": "Can you book game drives for us?",
+                    "answer": "Yes. Tell us your dates and we’ll arrange guides and gate times."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Kruger, breakfast and safaris.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Planning a stay?",
-                "text": "Ask about dates and we’ll confirm availability.",
+                "heading": "Your room by the river is waiting.",
+                "text": "Choose your dates — we reply within the hour.",
                 "buttonLabel": "Check availability",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/hospitality-hotel/ranger-1600.webp",
+                "imageAlt": "A ranger standing calmly beside an elephant"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
             }
           ]
         }
@@ -216,8 +418,42 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Check availability",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "stay",
+                "heading": "Rooms & suites",
+                "text": "Eight rooms, each with its own entrance — three with views of the river.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "10 min from Kruger’s Phabeni Gate"
+                  },
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free Wi-Fi & secure parking"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-hotel/room-river-1600.webp",
+                    "alt": "The River Suite, a king bed and the view"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -225,31 +461,400 @@
               "type": "RoomsRates",
               "version": 1,
               "props": {
-                "heading": "Rooms",
+                "heading": "Choose your room",
                 "intro": "",
+                "note": "Check-in from 14:00, check-out by 10:00. Rates per room per night, breakfast included.",
                 "rooms": [
                   {
-                    "name": "Standard room",
-                    "photo": "/images/templates/hospitality-hotel/room-1-1600.webp",
-                    "photoAlt": "A double bedroom",
+                    "name": "River Suite",
+                    "photo": "/images/templates/hospitality-hotel/room-river-1600.webp",
+                    "photoAlt": "The River Suite, a king bed and the view",
                     "sleeps": "2 adults",
                     "price": 0,
-                    "description": "",
-                    "features": ""
+                    "description": "Our largest room, with a private stoep over the Sabie River — elephants often come down to drink at dusk.",
+                    "features": "King bed\nRiver view\nPrivate stoep\nAir-conditioning"
                   },
                   {
-                    "name": "Family room",
-                    "photo": "/images/templates/hospitality-hotel/room-2-1600.webp",
-                    "photoAlt": "A family room with two beds",
-                    "sleeps": "2 adults, 2 children",
+                    "name": "Bush Bath Suite",
+                    "photo": "/images/templates/hospitality-hotel/room-bath-1600.webp",
+                    "photoAlt": "A freestanding bath beside a window with a view",
+                    "sleeps": "2 adults",
                     "price": 0,
-                    "description": "",
-                    "features": ""
+                    "description": "A freestanding bath by a wall of glass, for a long soak after an early game drive.",
+                    "features": "King bed\nBath with a view\nRain shower\nCoffee station"
+                  },
+                  {
+                    "name": "Garden Room",
+                    "photo": "/images/templates/hospitality-hotel/room-garden-1600.webp",
+                    "photoAlt": "The Garden Room in warm afternoon light",
+                    "sleeps": "2 adults + 1 child",
+                    "price": 0,
+                    "description": "A warm, quiet room opening onto the garden, a few steps from the pool.",
+                    "features": "Queen bed\nGarden patio\nFan & heater\nWalk-in shower"
+                  },
+                  {
+                    "name": "Family Cottage",
+                    "photo": "/images/templates/hospitality-hotel/detail-1600.webp",
+                    "photoAlt": "A soft robe laid out on a freshly made bed",
+                    "sleeps": "2 adults + 2 children",
+                    "price": 0,
+                    "description": "Two bedrooms, a lounge and a kitchenette in the garden — room for everyone.",
+                    "features": "Two bedrooms\nKitchenette\nPrivate garden\nBraai"
                   }
                 ],
+                "buttonLabel": "Enquire about this room",
+                "buttonHref": "/book",
+                "layout": "suites",
+                "kicker": "Rooms"
+              }
+            },
+            {
+              "id": "policies",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Good to know before you book",
+                "text": "A 30% deposit secures your booking; the balance is due on arrival. Cancel up to 14 days before for a full refund of the deposit.\n\nChildren of all ages are welcome. We’re sorry, but we can’t accept pets."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "safaris",
+        "title": "Safaris",
+        "slug": "safaris",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
                 "buttonLabel": "Check availability",
-                "buttonHref": "/contact",
-                "note": ""
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "stay",
+                "heading": "Safaris & experiences",
+                "text": "Game drives in Kruger, sunset walks and the Panorama Route — planned for you.",
+                "primaryLabel": "Plan my safari",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "10 min from Kruger’s Phabeni Gate"
+                  },
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free Wi-Fi & secure parking"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-hotel/drive-1600.webp",
+                    "alt": "A game-drive vehicle in the grassland at dusk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "experiences",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Experiences",
+                "heading": "Choose your days",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Kruger day safari",
+                    "text": "Gate at opening, a picnic breakfast, back for a swim.",
+                    "image": "/images/templates/hospitality-hotel/drive-1600.webp",
+                    "imageAlt": "A game-drive vehicle in the grassland at dusk",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "Rhino & big-five drive",
+                    "text": "The best chance of the big five, with a specialist guide.",
+                    "image": "/images/templates/hospitality-hotel/rhino-1600.webp",
+                    "imageAlt": "Rhinos close to a safari vehicle",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "Sunset on the river",
+                    "text": "A guided walk to the water at golden hour.",
+                    "image": "/images/templates/hospitality-hotel/sunset-1600.webp",
+                    "imageAlt": "Elephants on the riverbank at sunset",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "A day in Kruger",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "05:15 — coffee",
+                    "text": "Rusks and coffee on the deck."
+                  },
+                  {
+                    "title": "05:30 — the gate",
+                    "text": "First in line at Phabeni."
+                  },
+                  {
+                    "title": "08:30 — breakfast",
+                    "text": "A picnic stop inside the park."
+                  },
+                  {
+                    "title": "13:00 — home",
+                    "text": "Lunch, a swim and a rest."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "guides",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Guides who grew up here",
+                "text": "Our guides were born in the villages around the park. They know where the lions slept last night — and the story of every tree on the way.",
+                "image": "/images/templates/hospitality-hotel/ranger-1600.webp",
+                "imageAlt": "A ranger standing calmly beside an elephant",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "Our story",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "stay",
+                "heading": "Our story",
+                "text": "A family home on the river, opened to guests in 2014.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "10 min from Kruger’s Phabeni Gate"
+                  },
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free Wi-Fi & secure parking"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-hotel/lodge-1600.webp",
+                    "alt": "The lodge deck with loungers under the trees"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We built the first two rooms ourselves, on land Thabo’s grandfather farmed. Ten years later there are eight, the same family runs them, and the elephants still come down to the river every evening.",
+                "signature": "Thabo & Naledi Mokoena",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "lodge",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The lodge",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-hotel/hero-1600.webp",
+                    "alt": "The lodge’s thatched roofs and pool beside the water"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/deck-1600.webp",
+                    "alt": "Breakfast chairs on the deck above the bush"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/detail-1600.webp",
+                    "alt": "A soft robe laid out on a freshly made bed"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-hotel/lodge-1600.webp",
+                    "alt": "The lodge deck with loungers under the trees"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Recognised",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Graded",
+                    "logo": "",
+                    "detail": "Tourism Grading Council of South Africa"
+                  },
+                  {
+                    "name": "Member",
+                    "logo": "",
+                    "detail": "Hazyview Tourism Association"
+                  },
+                  {
+                    "name": "Sustainable",
+                    "logo": "",
+                    "detail": "Solar power and rainwater harvesting"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "stay",
+                "heading": "FAQs",
+                "text": "Getting here, rooms, children and safaris.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "10 min from Kruger’s Phabeni Gate"
+                  },
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free Wi-Fi & secure parking"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-hotel/waterhole-1600.webp",
+                    "alt": "An elephant cooling off in the river"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -257,15 +862,31 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Good to know",
+                "heading": "Questions",
                 "items": [
                   {
-                    "question": "What time is check-in and check-out?",
-                    "answer": "Let guests know your check-in and check-out times here."
+                    "question": "How far are you from Kruger?",
+                    "answer": "Ten minutes to Phabeni Gate."
                   },
                   {
-                    "question": "Is breakfast included?",
-                    "answer": "Tell guests what’s included in the rate."
+                    "question": "What are check-in and check-out times?",
+                    "answer": "Check-in from 14:00; check-out by 10:00."
+                  },
+                  {
+                    "question": "Do you take children?",
+                    "answer": "Yes — under 4s stay free."
+                  },
+                  {
+                    "question": "Is there secure parking?",
+                    "answer": "Yes, behind the gate."
+                  },
+                  {
+                    "question": "Can we have dinner at the lodge?",
+                    "answer": "Yes, a set menu or a braai at the boma — book by noon."
+                  },
+                  {
+                    "question": "What’s your cancellation policy?",
+                    "answer": "Full refund of the deposit up to 14 days before."
                   }
                 ]
               }
@@ -274,15 +895,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
             }
           ]
         }
       },
       {
-        "key": "gallery",
-        "title": "Gallery",
-        "slug": "gallery",
+        "key": "dining",
+        "title": "Dining",
+        "slug": "dining",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -295,50 +919,227 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Check availability",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "gallery",
-              "type": "Gallery",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "stay",
+                "heading": "Dinner at the lodge",
+                "text": "A set menu on the deck, or a braai under the stars at the boma.",
+                "primaryLabel": "Book dinner with your stay",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "10 min from Kruger’s Phabeni Gate"
+                  },
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free Wi-Fi & secure parking"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-hotel/deck-1600.webp",
+                    "alt": "Breakfast chairs on the deck above the bush"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "dinner",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Gallery",
+                "heading": "Evenings at the lodge",
                 "intro": "",
+                "items": [
+                  {
+                    "icon": "star",
+                    "title": "Set menu",
+                    "text": "Three courses, changing daily — local and seasonal."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Boma braai",
+                    "text": "Wednesdays and Saturdays around the fire."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Dietary needs",
+                    "text": "Vegetarian, halaal and children’s plates."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Book by noon",
+                    "text": "So the kitchen can plan."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "deck",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Breakfast, packed or plated",
+                "text": "Breakfast is served on the deck from 06:30. Leaving for the park before then? Order a packed breakfast the night before — coffee in a flask, muffins, fruit and boiled eggs for the gate.",
+                "image": "/images/templates/hospitality-hotel/lodge-1600.webp",
+                "imageAlt": "The lodge deck with loungers under the trees",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "wine",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Wine and drinks",
+                "text": "Our small bar stocks South African wines, local craft beer and soft drinks; you’re welcome to bring your own wine for a corkage of R50 a bottle."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "getting-here",
+        "title": "Getting here",
+        "slug": "getting-here",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "stay",
+                "heading": "Getting here",
+                "text": "Four hours from Johannesburg, forty minutes from Kruger Mpumalanga airport.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "10 min from Kruger’s Phabeni Gate"
+                  },
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free Wi-Fi & secure parking"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/hospitality-hotel/hero-1600.webp",
-                    "alt": "The guesthouse at dusk"
+                    "alt": "The lodge’s thatched roofs and pool beside the water"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "drive",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "By road from Johannesburg",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "N4 to Mbombela",
+                    "text": "About three and a half hours on a good toll road."
                   },
                   {
-                    "src": "/images/templates/hospitality-hotel/lounge-1600.webp",
-                    "alt": "The guest lounge"
+                    "title": "R40 to Hazyview",
+                    "text": "Through White River, 45 minutes."
                   },
                   {
-                    "src": "/images/templates/hospitality-hotel/garden-1600.webp",
-                    "alt": "The garden"
+                    "title": "R536 towards Kruger",
+                    "text": "We’re 8 km along, on the left."
                   },
                   {
-                    "src": "/images/templates/hospitality-hotel/room-2-1600.webp",
-                    "alt": "A family room"
+                    "title": "Through our gate",
+                    "text": "Ring the bell — we’ll meet you at the car."
                   }
                 ]
+              }
+            },
+            {
+              "id": "fly",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Flying in",
+                "text": "Kruger Mpumalanga International Airport (MQP) is 40 minutes away, with daily flights from Johannesburg and Cape Town. We can arrange a transfer, or hire a car at the airport — the roads are good and well signposted."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "On the R536, 8 km from Hazyview towards Paul Kruger Gate",
+                "showMap": true
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -351,8 +1152,62 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Check availability",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Check availability",
+                "intro": "Tell us your dates — we reply within the hour, with a quote and a link to pay the deposit.",
+                "services": [
+                  {
+                    "name": "River Suite"
+                  },
+                  {
+                    "name": "Bush Bath Suite"
+                  },
+                  {
+                    "name": "Garden Room"
+                  },
+                  {
+                    "name": "Family Cottage"
+                  }
+                ],
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "Check availability",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Arriving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Leaving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Guests",
+                    "type": "choice",
+                    "choices": "1, 2, 3, 4, 5, 6 or more",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Would you like us to book safaris?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -360,8 +1215,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Send us your dates and how many guests — we’ll confirm availability.",
+                "heading": "Contact the lodge",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -369,14 +1224,252 @@
               }
             },
             {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "On the R536, 8 km from Hazyview towards Paul Kruger Gate",
+                "showMap": true
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ndlovu River Lodge",
+      "place": "Hazyview",
+      "blocks": {
+        "home:rooms": {
+          "rooms": [
+            {
+              "name": "River Suite",
+              "photo": "/images/templates/hospitality-hotel/room-river-1600.webp",
+              "photoAlt": "The River Suite, a king bed and the view",
+              "sleeps": "2 adults",
+              "price": 245000,
+              "description": "Our largest room, with a private stoep over the Sabie River — elephants often come down to drink at dusk.",
+              "features": "King bed\nRiver view\nPrivate stoep\nAir-conditioning"
+            },
+            {
+              "name": "Bush Bath Suite",
+              "photo": "/images/templates/hospitality-hotel/room-bath-1600.webp",
+              "photoAlt": "A freestanding bath beside a window with a view",
+              "sleeps": "2 adults",
+              "price": 265000,
+              "description": "A freestanding bath by a wall of glass, for a long soak after an early game drive.",
+              "features": "King bed\nBath with a view\nRain shower\nCoffee station"
+            },
+            {
+              "name": "Garden Room",
+              "photo": "/images/templates/hospitality-hotel/room-garden-1600.webp",
+              "photoAlt": "The Garden Room in warm afternoon light",
+              "sleeps": "2 adults + 1 child",
+              "price": 165000,
+              "description": "A warm, quiet room opening onto the garden, a few steps from the pool.",
+              "features": "Queen bed\nGarden patio\nFan & heater\nWalk-in shower"
+            }
+          ]
+        },
+        "home:experiences": {
+          "items": [
+            {
+              "title": "Kruger day safari",
+              "text": "An open vehicle, a guide who grew up here, and a picnic breakfast in the park.",
+              "image": "/images/templates/hospitality-hotel/drive-1600.webp",
+              "imageAlt": "A game-drive vehicle in the grassland at dusk",
+              "price": 145000,
+              "linkHref": "/safaris"
+            },
+            {
+              "title": "Sunset on the river",
+              "text": "A short guided walk to the water as the elephants come down to drink.",
+              "image": "/images/templates/hospitality-hotel/sunset-1600.webp",
+              "imageAlt": "Elephants on the riverbank at sunset",
+              "price": 38000,
+              "linkHref": "/safaris"
+            },
+            {
+              "title": "Rhino & big-five drive",
+              "text": "An early start for the best chance of rhino, lion and leopard.",
+              "image": "/images/templates/hospitality-hotel/rhino-1600.webp",
+              "imageAlt": "Rhinos close to a safari vehicle",
+              "price": 165000,
+              "linkHref": "/safaris"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "We watched elephants from our stoep with a coffee. Then Sipho found us a leopard in the park.",
+              "name": "Anna & Mark",
+              "detail": "River Suite, March",
+              "rating": 5
+            },
+            {
+              "quote": "Warm, unfussy and spotless. The packed breakfast at the gate was genius.",
+              "name": "Kagiso M.",
+              "detail": "Garden Room",
+              "rating": 5
+            },
+            {
+              "quote": "The best base for Kruger — close to the gate but completely peaceful.",
+              "name": "The Pillays",
+              "detail": "Family stay",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "home:welcome": {
+          "signature": "Thabo & Naledi Mokoena, your hosts"
+        },
+        "rooms:rooms": {
+          "rooms": [
+            {
+              "name": "River Suite",
+              "photo": "/images/templates/hospitality-hotel/room-river-1600.webp",
+              "photoAlt": "The River Suite, a king bed and the view",
+              "sleeps": "2 adults",
+              "price": 245000,
+              "description": "Our largest room, with a private stoep over the Sabie River — elephants often come down to drink at dusk.",
+              "features": "King bed\nRiver view\nPrivate stoep\nAir-conditioning"
+            },
+            {
+              "name": "Bush Bath Suite",
+              "photo": "/images/templates/hospitality-hotel/room-bath-1600.webp",
+              "photoAlt": "A freestanding bath beside a window with a view",
+              "sleeps": "2 adults",
+              "price": 265000,
+              "description": "A freestanding bath by a wall of glass, for a long soak after an early game drive.",
+              "features": "King bed\nBath with a view\nRain shower\nCoffee station"
+            },
+            {
+              "name": "Garden Room",
+              "photo": "/images/templates/hospitality-hotel/room-garden-1600.webp",
+              "photoAlt": "The Garden Room in warm afternoon light",
+              "sleeps": "2 adults + 1 child",
+              "price": 165000,
+              "description": "A warm, quiet room opening onto the garden, a few steps from the pool.",
+              "features": "Queen bed\nGarden patio\nFan & heater\nWalk-in shower"
+            },
+            {
+              "name": "Family Cottage",
+              "photo": "/images/templates/hospitality-hotel/detail-1600.webp",
+              "photoAlt": "A soft robe laid out on a freshly made bed",
+              "sleeps": "2 adults + 2 children",
+              "price": 295000,
+              "description": "Two bedrooms, a lounge and a kitchenette in the garden — room for everyone.",
+              "features": "Two bedrooms\nKitchenette\nPrivate garden\nBraai"
+            }
+          ]
+        },
+        "rooms:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "safaris:experiences": {
+          "items": [
+            {
+              "title": "Kruger day safari",
+              "text": "Gate at opening, a picnic breakfast, back for a swim.",
+              "image": "/images/templates/hospitality-hotel/drive-1600.webp",
+              "imageAlt": "A game-drive vehicle in the grassland at dusk",
+              "price": 145000,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "Rhino & big-five drive",
+              "text": "The best chance of the big five, with a specialist guide.",
+              "image": "/images/templates/hospitality-hotel/rhino-1600.webp",
+              "imageAlt": "Rhinos close to a safari vehicle",
+              "price": 165000,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "Sunset on the river",
+              "text": "A guided walk to the water at golden hour.",
+              "image": "/images/templates/hospitality-hotel/sunset-1600.webp",
+              "imageAlt": "Elephants on the riverbank at sunset",
+              "price": 38000,
+              "linkHref": "/booking"
+            }
+          ]
+        },
+        "safaris:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "about:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "faqs:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "dining:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "getting-here:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "booking:contact": {
+          "address": "R536, Sabie River, Hazyview",
+          "phone": "071 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "R536, Sabie River, Hazyview, Mpumalanga",
+          "phone": "013 000 0019",
+          "whatsapp": "071 000 0019",
+          "email": "stay@ndlovuriverlodge.co.za",
+          "hours": "Reception 07:00–21:00\nCheck-in from 14:00"
+        },
+        "home:promo": {
+          "text": "Stay three nights, pay for two — Sunday to Thursday until 31 January."
+        }
+      }
+    }
   }
 }

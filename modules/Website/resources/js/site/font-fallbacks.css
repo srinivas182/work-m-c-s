@@ -440,3 +440,138 @@
   descent-override: 28.3551%;
   line-gap-override: 0%;
 }
+
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 76.4916%;
+  ascent-override: 129.426%;
+  descent-override: 40.5273%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Serif Fallback Android';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 70.894%;
+  ascent-override: 139.6452%;
+  descent-override: 43.7273%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Serif Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 83.9385%;
+  ascent-override: 117.9435%;
+  descent-override: 36.9318%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 99.8204%;
+  ascent-override: 100.18%;
+  descent-override: 26.0468%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 100.0395%;
+  ascent-override: 99.9605%;
+  descent-override: 25.9897%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Young Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 114.6252%;
+  ascent-override: 91.2539%;
+  descent-override: 31.9302%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Young Serif Fallback Android';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 106.237%;
+  ascent-override: 98.4591%;
+  descent-override: 34.4513%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Young Serif Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 125.7846%;
+  ascent-override: 83.158%;
+  descent-override: 29.0974%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Karla Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 102.4%;
+  ascent-override: 89.5508%;
+  descent-override: 24.6094%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Karla Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 102.6248%;
+  ascent-override: 89.3546%;
+  descent-override: 24.5555%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'EB Garamond Fallback';
+  src: local('Georgia');
+  size-adjust: 86.3614%;
+  ascent-override: 116.603%;
+  descent-override: 34.5061%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'EB Garamond Fallback Android';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 80.0416%;
+  ascent-override: 125.8096%;
+  descent-override: 37.2306%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'EB Garamond Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 94.7692%;
+  ascent-override: 106.2581%;
+  descent-override: 31.4448%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Mulish Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 104.0824%;
+  ascent-override: 96.5581%;
+  descent-override: 24.0194%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Mulish Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 104.3109%;
+  ascent-override: 96.3466%;
+  descent-override: 23.9668%;
+  line-gap-override: 0%;
+}
