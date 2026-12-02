@@ -35,5 +35,6 @@ return [
         '1.0.0-rc.21' => ['website:install-templates'], // Sprint 51: trades & home (builder, home services, solar) rebuilt in the Signature look
         '1.0.0-rc.22' => ['website:install-templates'], // Sprint 52: professional services (advisory, agency, coach) rebuilt in the Signature look
         '1.0.0-rc.23' => ['website:install-templates'], // Sprint 53: legal & accounting (law firm, accountants, registrations) rebuilt in the Signature look
+        '1.0.0-rc.24' => ['website:install-templates'], // Sprint 54: car mechanics and car wash (workshop, panel & electrical, tyres; drive-in, detailing, mobile) rebuilt in the Signature look
     ],
 ];

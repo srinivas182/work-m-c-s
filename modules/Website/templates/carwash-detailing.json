@@ -3,13 +3,14 @@
   "key": "carwash-detailing",
   "name": "Detailing studio",
   "position": 2,
-  "description": "Premium and precise: paint correction, ceramic coating and interior detailing.",
+  "description": "Signature editorial: a detailing studio — quiet, dark and precise, paint correction, ceramic coating, PPF and interior detailing, packages, the process, aftercare and a booking calendar.",
   "definition": {
     "branding": {
-      "primary": "#0F172A",
-      "secondary": "#E11D48",
-      "font_pairing": "technical",
-      "corners": "square"
+      "primary": "#0C0A09",
+      "secondary": "#C0A062",
+      "font_pairing": "couture",
+      "corners": "square",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -19,12 +20,42 @@
           "page": "packages"
         },
         {
-          "label": "Book",
+          "label": "Ceramic & PPF",
           "type": "page",
-          "page": "book"
+          "page": "ceramic"
+        },
+        {
+          "label": "Interior",
+          "type": "page",
+          "page": "interior"
+        },
+        {
+          "label": "The process",
+          "type": "page",
+          "page": "process"
+        },
+        {
+          "label": "Gallery",
+          "type": "page",
+          "page": "gallery"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Car detailing — paint correction, ceramic coating, interiors",
-        "seo_description": null,
+        "seo_title": "Ceramic coating and paint correction — Obsidian Detailing | {{business}}",
+        "seo_description": "Detailing studio: paint correction, ceramic coatings, paint protection film and interior detailing. By appointment, one car at a time.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +89,11 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a detail",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -68,32 +101,44 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Better than the day you bought it",
-                "text": "Paint correction, ceramic coating and interior detailing — by appointment, with care for every panel.",
-                "primaryLabel": "Book a detail",
-                "primaryHref": "/book",
+                "layout": "editorial",
+                "heading": "Better than the day you bought it.",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing — by appointment, one car at a time, in a studio lit to show every swirl.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
                 "secondaryLabel": "Packages",
                 "secondaryHref": "/packages",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Ceramic coatings from R6,500"
+                  },
+                  {
+                    "text": "Up to 5 years’ protection"
+                  },
+                  {
+                    "text": "One car at a time"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/carwash-detailing/hero-1600.webp",
-                    "alt": "A glossy car bonnet reflecting studio lights"
+                    "alt": "A detailer working foam into the paint by hand"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Detailing studio · Umhlanga"
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "intro",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "Before & after",
-                "intro": "Swirls, scratches and stains — gone.",
-                "layout": "slider",
-                "items": []
+                "kicker": "The studio",
+                "text": "Most car washes put swirls into paint. We take them out. Every car is inspected under studio light, measured with a paint-depth gauge and corrected by hand before it’s protected.",
+                "signature": "Siyabonga Ngcobo, master detailer",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -101,100 +146,165 @@
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Detailing packages",
+                "heading": "Packages",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Showroom wash",
+                    "name": "Enhancement",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Snow-foam wash, decontamination, sealant",
+                    "inclusions": "Decontamination wash\nSingle-stage polish\n6-month sealant",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
-                    "buttonHref": "/book"
+                    "buttonHref": "/booking"
                   },
                   {
-                    "name": "Paint correction",
+                    "name": "Correction & ceramic",
                     "price": 0,
                     "from": false,
-                    "inclusions": "One- or two-stage machine polish",
+                    "inclusions": "Two-stage paint correction\n3-year ceramic coating\nWheels and glass coated",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Book",
-                    "buttonHref": "/book"
-                  },
-                  {
-                    "name": "Ceramic coating",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Long-lasting protection and gloss",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/book"
+                    "buttonHref": "/booking"
                   },
                   {
                     "name": "Interior detail",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Deep clean, leather care, odour removal",
+                    "inclusions": "Steam-cleaned seats and carpets\nLeather cleaned and conditioned\nOdour treatment",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
-                    "buttonHref": "/book"
+                    "buttonHref": "/booking"
                   }
-                ]
+                ],
+                "kicker": "Packages"
               }
             },
             {
               "id": "process",
-              "type": "Steps",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Our process",
+                "heading": "Corrected by hand, protected for years",
+                "text": "We decontaminate the paint, measure it, then machine-polish in stages until the swirls and scratches are gone. A ceramic coating then bonds to the clear coat: deeper gloss, water that beads straight off, and dirt that washes away with a hose.",
+                "image": "/images/templates/carwash-detailing/polish-1600.webp",
+                "imageAlt": "Kneeling to polish the lower door",
+                "imageSide": "left",
+                "buttonLabel": "The process",
+                "buttonHref": "/process",
+                "layout": "overlap",
+                "kicker": "The process",
+                "image2": "/images/templates/carwash-detailing/wheel-1600.webp",
+                "image2Alt": "A soft brush working into a wheel"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "The Obsidian standard",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Inspection",
-                    "text": "We check the paint and agree what’s possible."
+                    "icon": "eye",
+                    "title": "Inspected under light",
+                    "text": "Every panel, before and after."
                   },
                   {
-                    "title": "Decontamination",
-                    "text": "Wash, clay and iron removal."
+                    "icon": "award",
+                    "title": "Certified coatings",
+                    "text": "Applied by accredited installers."
                   },
                   {
-                    "title": "Correction & protection",
-                    "text": "Polish, then coat or seal."
+                    "icon": "shield",
+                    "title": "Warranty registered",
+                    "text": "Coatings registered against your VIN."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Standards"
+              }
+            },
+            {
+              "id": "work",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent work",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/foam-1600.webp",
+                    "alt": "Hand-washing a foamed car with a mitt"
                   },
                   {
-                    "title": "Handover",
-                    "text": "A walk-around and care tips."
+                    "src": "/images/templates/carwash-detailing/cabin-1600.webp",
+                    "alt": "Cleaning the steering wheel and dashboard"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/lamp-1600.webp",
+                    "alt": "A rear light glowing under the studio lights"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/seats-1600.webp",
+                    "alt": "Detailing the seats and centre console"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/bay-1600.webp",
+                    "alt": "A finished car under the studio lights"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/glass-1600.webp",
+                    "alt": "Water beading on coated glass"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "The work",
+                "linkLabel": "Gallery",
+                "linkHref": "/gallery"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "The studio",
+                "note": "",
+                "items": [
+                  {
+                    "value": "1,200+",
+                    "label": "cars detailed"
+                  },
+                  {
+                    "value": "1",
+                    "label": "car at a time"
+                  },
+                  {
+                    "value": "5 yrs",
+                    "label": "longest coating warranty"
+                  },
+                  {
+                    "value": "5.0",
+                    "label": "average Google rating"
                   }
                 ]
               }
             },
             {
-              "id": "gallery",
-              "type": "Gallery",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "In the studio",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/carwash-detailing/detail-1-1600.webp",
-                    "alt": "A machine polisher on car paint"
-                  },
-                  {
-                    "src": "/images/templates/carwash-detailing/detail-2-1600.webp",
-                    "alt": "A clean leather car interior"
-                  },
-                  {
-                    "src": "/images/templates/carwash-detailing/detail-3-1600.webp",
-                    "alt": "Water beading on a coated car"
-                  }
-                ]
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
@@ -206,20 +316,47 @@
                 "items": [
                   {
                     "question": "How long does a ceramic coating last?",
-                    "answer": "Depending on the product and care, from one to several years — we explain the options."
+                    "answer": "Two to five years depending on the coating, with a yearly inspection."
                   },
                   {
-                    "question": "How long do you need the car?",
-                    "answer": "From half a day for an interior detail to two or three days for correction and coating."
+                    "question": "How long do you keep the car?",
+                    "answer": "One day for an enhancement, two to three for correction and ceramic."
+                  },
+                  {
+                    "question": "Can I wash it myself afterwards?",
+                    "answer": "Yes — we show you how, and give you a pH-neutral shampoo."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Coatings, timing and aftercare.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Bring your car for a paint inspection.",
+                "text": "Twenty minutes under studio light, free of charge.",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Consultation",
+                "image": "/images/templates/carwash-detailing/bay-1600.webp",
+                "imageAlt": "A finished car under the studio lights"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
             }
           ]
         }
@@ -239,108 +376,117 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a detail",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
+                "layout": "editorial",
                 "heading": "Packages",
-                "intro": "Prices depend on the size and condition of the car.",
-                "items": [
+                "text": "From a one-day enhancement to a full correction and coating.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
                   {
-                    "name": "Showroom wash",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Wash, decontamination, sealant",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/book"
-                  },
-                  {
-                    "name": "Paint correction",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Machine polish",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/book"
-                  },
-                  {
-                    "name": "Ceramic coating",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Coating with aftercare",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/book"
-                  },
-                  {
-                    "name": "Interior detail",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Deep clean and leather care",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/book"
+                    "src": "/images/templates/carwash-detailing/foam-1600.webp",
+                    "alt": "Hand-washing a foamed car with a mitt"
                   }
-                ]
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "extras",
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Extras",
-                "intro": "",
+                "heading": "Detailing menu",
+                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
                 "note": "",
                 "items": [
                   {
-                    "name": "Headlight restoration",
-                    "description": "Clear, bright lenses",
-                    "duration": "1 hr",
+                    "name": "Enhancement detail",
+                    "description": "Decontamination, single-stage polish, sealant.",
+                    "duration": "1 day",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Engine bay detail",
-                    "description": "Clean and dress",
-                    "duration": "1 hr",
+                    "name": "Paint correction",
+                    "description": "Two-stage machine polish.",
+                    "duration": "2 days",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Wheel coating",
-                    "description": "Easier cleaning",
-                    "duration": "2 hrs",
+                    "name": "Ceramic coating",
+                    "description": "3-year coating, with an enhancement.",
+                    "duration": "2 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Correction & ceramic",
+                    "description": "Two-stage correction, 5-year coating.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "PPF — front end",
+                    "description": "Bonnet, bumper, mirrors and lights.",
+                    "duration": "2 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Interior detail",
+                    "description": "Steam, extraction and leather care.",
+                    "duration": "1 day",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "menu",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "choose",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Which package?",
+                "text": "If your paint has swirls you can see in sunlight, start with a correction. If it’s new or already corrected, a coating locks in the gloss. Driving the N2 every day? Paint protection film on the front stops stone chips before they happen."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
             }
           ]
         }
       },
       {
-        "key": "book",
-        "title": "Book",
-        "slug": "book",
+        "key": "ceramic",
+        "title": "Ceramic & PPF",
+        "slug": "ceramic",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -352,9 +498,593 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a detail",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "Ceramic coating & PPF",
+                "text": "Gloss you can see, protection you can’t.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/glass-1600.webp",
+                    "alt": "Water beading on coated glass"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "compare",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Coating or film?",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "droplets",
+                    "title": "Ceramic coating",
+                    "text": "Gloss, water-beading and easy washing; 2–5 years."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Paint protection film",
+                    "text": "A clear, self-healing film that stops stone chips."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Both together",
+                    "text": "Film on the front, coating everywhere."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Protection"
+              }
+            },
+            {
+              "id": "glass",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Glass, wheels and trim too",
+                "text": "Coated glass sheds rain at speed; coated wheels lose brake dust with a rinse; coated trim stays black instead of fading grey.",
+                "image": "/images/templates/carwash-detailing/lamp-1600.webp",
+                "imageAlt": "A rear light glowing under the studio lights",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "Everything coated",
+                "image2": "/images/templates/carwash-detailing/kit-1600.webp",
+                "image2Alt": "Polishing pads and products laid out"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "interior",
+        "title": "Interior",
+        "slug": "interior",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "Interior detailing",
+                "text": "Seats, carpets, leather and headlining — cleaned, not just covered up.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/cabin-1600.webp",
+                    "alt": "Cleaning the steering wheel and dashboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "inside",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Inside the car",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/cabin-1600.webp",
+                    "alt": "Cleaning the steering wheel and dashboard"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/seats-1600.webp",
+                    "alt": "Detailing the seats and centre console"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/wipe-1600.webp",
+                    "alt": "Wiping down the door cards"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/floor-1600.webp",
+                    "alt": "Cleaning the footwell by hand"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/door-1600.webp",
+                    "alt": "Cleaning around the door seals"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/bottle-1600.webp",
+                    "alt": "A foam sprayer ready in the bay"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How we do it",
+                "text": "We steam and extract fabric, clean leather with a pH-balanced cleaner and condition it, detail every vent and seam by brush, and treat odours at the source rather than masking them."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "process",
+        "title": "The process",
+        "slug": "process",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "The process",
+                "text": "Inspect, decontaminate, correct, protect.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/polish-1600.webp",
+                    "alt": "Kneeling to polish the lower door"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Inspect",
+                    "text": "Under studio light, with a paint-depth gauge."
+                  },
+                  {
+                    "title": "Decontaminate",
+                    "text": "Foam, hand wash, iron and tar removal, clay."
+                  },
+                  {
+                    "title": "Correct",
+                    "text": "Machine polishing in stages."
+                  },
+                  {
+                    "title": "Protect",
+                    "text": "Coating or film, then cured overnight."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "aftercare",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Aftercare",
+                "text": "Wait a week before the first wash. Then use two buckets, a pH-neutral shampoo and a clean mitt — we’ll give you all three. Come back once a year for a free inspection and top-up to keep your warranty valid."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "gallery",
+        "title": "Gallery",
+        "slug": "gallery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "Gallery",
+                "text": "Recent cars from the studio.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/bay-1600.webp",
+                    "alt": "A finished car under the studio lights"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "work",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent work",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/foam-1600.webp",
+                    "alt": "Hand-washing a foamed car with a mitt"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/lamp-1600.webp",
+                    "alt": "A rear light glowing under the studio lights"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/bay-1600.webp",
+                    "alt": "A finished car under the studio lights"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/glass-1600.webp",
+                    "alt": "Water beading on coated glass"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/wheel-1600.webp",
+                    "alt": "A soft brush working into a wheel"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/cabin-1600.webp",
+                    "alt": "Cleaning the steering wheel and dashboard"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/polish-1600.webp",
+                    "alt": "Kneeling to polish the lower door"
+                  },
+                  {
+                    "src": "/images/templates/carwash-detailing/buff-1600.webp",
+                    "alt": "Buffing the paint with a microfibre cloth"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "About the studio",
+                "text": "One detailer’s obsession, now a studio of four.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/buff-1600.webp",
+                    "alt": "Buffing the paint with a microfibre cloth"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I learnt to polish on my uncle’s taxi. Twelve years and every certification later, the idea is the same: take your time, measure everything, and hand back a car the owner falls in love with again.",
+                "signature": "Siyabonga Ngcobo, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Certified",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Certified installer",
+                    "logo": "",
+                    "detail": "Ceramic coatings"
+                  },
+                  {
+                    "name": "PPF installer",
+                    "logo": "",
+                    "detail": "Paint protection film"
+                  },
+                  {
+                    "name": "IDA",
+                    "logo": "",
+                    "detail": "International Detailing Association member"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "FAQs",
+                "text": "Coatings, film, timing and aftercare.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-detailing/kit-1600.webp",
+                    "alt": "Polishing pads and products laid out"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long does a coating last?",
+                    "answer": "Two to five years."
+                  },
+                  {
+                    "question": "How long do you keep my car?",
+                    "answer": "One to three days."
+                  },
+                  {
+                    "question": "Do you collect?",
+                    "answer": "Yes, within Umhlanga and Ballito."
+                  },
+                  {
+                    "question": "Can a coating fix scratches?",
+                    "answer": "No — correction first, then coating."
+                  },
+                  {
+                    "question": "Is there a warranty?",
+                    "answer": "Yes, registered against your VIN."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "A deposit to book, the rest on collection."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -363,8 +1093,8 @@
               "version": 1,
               "props": {
                 "mode": "appointments",
-                "heading": "Book a detail",
-                "intro": "Choose a package and a drop-off time.",
+                "heading": "Book a consultation",
+                "intro": "A free twenty-minute paint inspection — choose a time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -375,8 +1105,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the studio",
-                "intro": "Send photos of your car for advice.",
+                "heading": "The studio",
+                "intro": "By appointment only.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -384,25 +1114,195 @@
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the studio",
-                "address": "",
-                "landmark": "",
-                "showMap": true
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Paint correction, ceramic coating, paint protection film and interior detailing in Umhlanga — by appointment, one car at a time."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Obsidian Detailing Studio",
+      "place": "Umhlanga",
+      "blocks": {
+        "home:packages": {
+          "items": [
+            {
+              "name": "Enhancement",
+              "price": 280000,
+              "from": false,
+              "inclusions": "Decontamination wash\nSingle-stage polish\n6-month sealant",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Correction & ceramic",
+              "price": 950000,
+              "from": false,
+              "inclusions": "Two-stage paint correction\n3-year ceramic coating\nWheels and glass coated",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Interior detail",
+              "price": 190000,
+              "from": false,
+              "inclusions": "Steam-cleaned seats and carpets\nLeather cleaned and conditioned\nOdour treatment",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Eight years old and the paint looks deeper than when it left the showroom.",
+              "name": "Dr Naidoo",
+              "detail": "Correction & ceramic, Mercedes",
+              "rating": 5
+            },
+            {
+              "quote": "They found and fixed things I didn’t know were there — and explained every step.",
+              "name": "Lindiwe Z.",
+              "detail": "Enhancement, Range Rover",
+              "rating": 5
+            },
+            {
+              "quote": "The interior smells new again. Worth every rand.",
+              "name": "Craig M.",
+              "detail": "Interior detail, Fortuner",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "packages:prices": {
+          "items": [
+            {
+              "name": "Enhancement detail",
+              "description": "Decontamination, single-stage polish, sealant.",
+              "duration": "1 day",
+              "price": 280000,
+              "from": true
+            },
+            {
+              "name": "Paint correction",
+              "description": "Two-stage machine polish.",
+              "duration": "2 days",
+              "price": 550000,
+              "from": true
+            },
+            {
+              "name": "Ceramic coating",
+              "description": "3-year coating, with an enhancement.",
+              "duration": "2 days",
+              "price": 650000,
+              "from": true
+            },
+            {
+              "name": "Correction & ceramic",
+              "description": "Two-stage correction, 5-year coating.",
+              "duration": "3 days",
+              "price": 1250000,
+              "from": true
+            },
+            {
+              "name": "PPF — front end",
+              "description": "Bonnet, bumper, mirrors and lights.",
+              "duration": "2 days",
+              "price": 1450000,
+              "from": true
+            },
+            {
+              "name": "Interior detail",
+              "description": "Steam, extraction and leather care.",
+              "duration": "1 day",
+              "price": 190000,
+              "from": true
+            }
+          ]
+        },
+        "packages:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "ceramic:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "interior:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "process:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "gallery:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "about:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "faqs:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        },
+        "booking:contact": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "076 000 0054",
+          "whatsapp": "076 000 0054",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Unit 3, 12 Palm Boulevard, Umhlanga Ridge",
+          "phone": "031 000 0254",
+          "whatsapp": "076 000 0054",
+          "email": "studio@obsidiandetailing.co.za",
+          "hours": "Tue–Sat 08:00–17:00\nBy appointment"
+        }
+      }
+    }
   }
 }
