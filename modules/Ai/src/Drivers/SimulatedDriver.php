@@ -50,7 +50,8 @@ final class SimulatedDriver implements AiDriver, ChatDriver, VisionDriver
             throw new ProviderFailed('Simulated failure');
         }
         self::$systems = [...array_slice(self::$systems, -19), $system];
-        $text = self::$nextAnswer ?? array_shift(self::$answers) ?? $this->fillSlots($prompt) ?? (str_contains($system.$prompt, 'JSON') ? (string) json_encode(['note' => 'simulated']) : 'Simulated answer.');
+        $text = self::$nextAnswer ?? array_shift(self::$answers) ?? $this->fillSlots($prompt) ?? self::list($system)
+            ?? (str_contains($system.$prompt, 'JSON') ? (string) json_encode(['note' => 'simulated']) : 'Simulated answer.');
         self::$nextAnswer = null;
 
         return ['text' => $text, 'input_tokens' => (int) ceil(strlen($system.$prompt) / 4), 'output_tokens' => (int) ceil(strlen($text) / 4)];
@@ -63,6 +64,16 @@ final class SimulatedDriver implements AiDriver, ChatDriver, VisionDriver
     }
 
     /** For "write my website": fill every listed slot with clearly simulated copy. */
+    /** "Reply with a JSON array of 3 strings" (the weekly coach, 39): that many simulated lines, so it can be tried without AI keys. */
+    private static function list(string $system): ?string
+    {
+        if (preg_match('/JSON array of (\d+) strings/', $system, $m) !== 1) {
+            return null;
+        }
+
+        return (string) json_encode(array_map(fn (int $i) => "Simulated suggestion {$i}: real advice appears once WURK AI has a provider key.", range(1, min(10, (int) $m[1]))));
+    }
+
     private function fillSlots(string $prompt): ?string
     {
         if (preg_match('/SLOTS[^:]*: (\{.*\})\s*$/s', $prompt, $m) !== 1) {
