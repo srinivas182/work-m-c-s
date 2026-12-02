@@ -58,8 +58,15 @@ it('allows uploaded files from where they are stored, and assets from a CDN', fu
     config(['app.asset_url' => 'https://cdn.wurk.co.za', 'filesystems.disks.media' => ['driver' => 's3', 'bucket' => 'wurk-media', 'region' => 'af-south-1', 'url' => 'https://media.wurk.co.za']]);
     $csp = (string) $this->get($this->signIn)->headers->get('Content-Security-Policy');
     expect($csp)->toContain("script-src 'self' https://cdn.wurk.co.za 'nonce-")
-        ->toContain('img-src \'self\' data: blob: https://cdn.wurk.co.za https://media.wurk.co.za https://wurk-media.s3.af-south-1.amazonaws.com')
-        ->toContain("connect-src 'self' https://media.wurk.co.za https://wurk-media.s3.af-south-1.amazonaws.com");
+        ->toMatch('#img-src \'self\' data: blob: https://cdn\.wurk\.co\.za [^;]*https://media\.wurk\.co\.za https://wurk-media\.s3\.af-south-1\.amazonaws\.com#')
+        ->toMatch("#connect-src 'self' [^;]*https://media\\.wurk\\.co\\.za https://wurk-media\\.s3\\.af-south-1\\.amazonaws\\.com#");
+});
+
+it('allows photos from WURK’s own file address on the back office’s other subdomains (Sprint 43 fix)', function () {
+    // Files on the "public" disk are served from APP_URL (wurkafrica.com), but previews run on app.wurkafrica.com.
+    config(['app.url' => 'https://wurkafrica.com', 'filesystems.disks.public.url' => 'https://wurkafrica.com/storage']);
+    $csp = (string) $this->get($this->signIn)->headers->get('Content-Security-Policy');
+    expect($csp)->toMatch('#img-src [^;]*https://wurkafrica\.com#');
 });
 
 it('no longer serves private files at /storage/{path}', function () {
