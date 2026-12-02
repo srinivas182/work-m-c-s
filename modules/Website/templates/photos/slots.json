@@ -1,26 +1,114 @@
 {
   "education-early-learning": {
+    "draw": {
+      "shows": "Drawing (portrait)",
+      "search": "african girl drawing smiling school"
+    },
+    "grin": {
+      "shows": "Smiles (portrait)",
+      "search": "african boy smiling window"
+    },
+    "write": {
+      "shows": "Writing (portrait)",
+      "search": "african girl writing desk"
+    },
+    "window": {
+      "shows": "Friends (landscape)",
+      "search": "african children smiling window"
+    },
+    "class": {
+      "shows": "The classroom (landscape)",
+      "search": "african children classroom desks"
+    },
+    "read": {
+      "shows": "Story time (portrait)",
+      "search": "teacher reading child african"
+    },
+    "blue": {
+      "shows": "Our learners (portrait)",
+      "search": "african girl blue uniform"
+    },
+    "tap": {
+      "shows": "Hand washing (portrait)",
+      "search": "african boy tap water"
+    },
+    "arms": {
+      "shows": "Joy (landscape)",
+      "search": "african girl arms wide doorway"
+    },
+    "step": {
+      "shows": "Outside (landscape)",
+      "search": "african boy sitting step school"
+    },
+    "door": {
+      "shows": "Play (portrait)",
+      "search": "african girl doorway uniform"
+    },
+    "teacher": {
+      "shows": "Our teachers (portrait)",
+      "search": "teacher helping children africa"
+    },
     "garden": {
-      "shows": "Young children playing outside in a safe, green garden or play area",
-      "search": "children playing outdoors Africa"
-    },
-    "play": {
-      "shows": "A teacher and small children doing a hands-on activity (blocks, painting)",
-      "search": "preschool teacher children Africa"
-    },
-    "room": {
-      "shows": "A bright, tidy classroom with small tables and children’s work on the walls",
-      "search": "preschool classroom"
+      "shows": "Outdoor play (portrait)",
+      "search": "african boys playing outside"
     }
   },
   "education-tutor": {
-    "portrait": {
-      "shows": "A friendly tutor, head and shoulders, looking at the camera",
-      "search": "Black teacher portrait"
+    "hero": {
+      "shows": "The tutor teaching (landscape)",
+      "search": "black teacher whiteboard maths"
     },
-    "study": {
-      "shows": "A tutor helping a learner at a desk with books or a laptop",
-      "search": "student studying with tutor Africa"
+    "smile": {
+      "shows": "The tutor (portrait)",
+      "search": "black teacher smiling books"
+    },
+    "board": {
+      "shows": "At the board (portrait)",
+      "search": "teacher writing whiteboard"
+    },
+    "help": {
+      "shows": "One-on-one (landscape)",
+      "search": "teacher helping students table"
+    },
+    "group": {
+      "shows": "Small groups (landscape)",
+      "search": "students worksheet table"
+    },
+    "focus": {
+      "shows": "Concentrating (landscape)",
+      "search": "boy studying notebook"
+    },
+    "friends": {
+      "shows": "After class (landscape)",
+      "search": "students backpacks chatting"
+    },
+    "pair": {
+      "shows": "Working together (landscape)",
+      "search": "students working together"
+    },
+    "check": {
+      "shows": "Checking work (landscape)",
+      "search": "teacher checking student work"
+    },
+    "five": {
+      "shows": "A win (landscape)",
+      "search": "teacher high five student"
+    },
+    "science": {
+      "shows": "Science (landscape)",
+      "search": "students biology diagram whiteboard"
+    },
+    "class": {
+      "shows": "Science class (landscape)",
+      "search": "teacher students science whiteboard"
+    },
+    "online": {
+      "shows": "Matric revision (landscape)",
+      "search": "tutor helping young woman study"
+    },
+    "notes": {
+      "shows": "Revision (portrait)",
+      "search": "student revision notes"
     }
   },
   "events-photographer": {
@@ -3352,8 +3440,56 @@
   },
   "education-driving-school": {
     "hero": {
-      "shows": "An instructor with a learner driver in a dual-control car",
-      "search": "driving instructor learner driver"
+      "shows": "A lesson (landscape)",
+      "search": "learner driver instructor car"
+    },
+    "wheel": {
+      "shows": "At the wheel (landscape)",
+      "search": "learner driver steering wheel"
+    },
+    "side": {
+      "shows": "Through the window (portrait)",
+      "search": "learner driver car window"
+    },
+    "lean": {
+      "shows": "A tip from the instructor (portrait)",
+      "search": "instructor leaning car window"
+    },
+    "laugh": {
+      "shows": "A good lesson (landscape)",
+      "search": "driver instructor laughing car"
+    },
+    "explain": {
+      "shows": "Learning the controls (portrait)",
+      "search": "instructor explaining car controls"
+    },
+    "mirror": {
+      "shows": "Mirror check (portrait)",
+      "search": "side mirror learner driver"
+    },
+    "hands": {
+      "shows": "Hands on the wheel (portrait)",
+      "search": "hands steering wheel"
+    },
+    "pair": {
+      "shows": "Side by side (landscape)",
+      "search": "instructor learner driver side by side"
+    },
+    "out": {
+      "shows": "On the road (landscape)",
+      "search": "car on road learner"
+    },
+    "gear": {
+      "shows": "Changing gear (portrait)",
+      "search": "hand gear lever car"
+    },
+    "focus": {
+      "shows": "Concentration (landscape)",
+      "search": "teen driver concentrating car"
+    },
+    "proud": {
+      "shows": "Confidence (portrait)",
+      "search": "young driver proud car"
     }
   },
   "events-dj-sound": {

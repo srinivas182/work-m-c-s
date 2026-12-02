@@ -135,25 +135,7 @@ t.write()
 
 # Trades & home — builder and renovations: scripts/templates/trades.py (Sprint 51, Signature).
 
-# Education — driving school
-t = T('education-training', 'education-driving-school', 'Driving school', 3,
-      'Encouraging and practical: lessons, packages, licence codes and booking.', '#B91C1C', '#0EA5E9', 'bold', 'round')
-t.button = ('Book a lesson', '/book')
-h = t.img('hero', 'An instructor with a learner driver', 'An instructor with a learner driver in a dual-control car', 'driving instructor learner driver', 'car')
-t.page('home', 'Home', [
-    hero('split', 'Pass your licence with confidence', 'Patient instructors, dual-control cars and lessons around your schedule — Code 8, 10 and 14.',
-         ('Book a lesson', '/book'), ('Packages', '/packages'), [h], ['Pick-up from home or work', 'Test-day car hire']),
-    steps('road', 'From learner’s to licence', [('Learner’s licence', 'We help you prepare for the test.'), ('Lessons', 'In the car, at your pace.'),
-                                               ('Mock test', 'Practise the yard and the road.'), ('Test day', 'We take you in our car.')]),
-    packages('packages', 'Packages', [('Code 8 — 10 lessons', 'For beginners', True, 'Book', '/book'), ('Code 10', 'Light trucks', False, 'Book', '/book'),
-                                      ('Refresher', 'Licensed but nervous? 3 lessons', False, 'Book', '/book')]),
-    faq('faq', 'Questions', [('How many lessons will I need?', 'Most beginners need 10–20.'), ('Do you help book the test?', 'Yes — we explain how to book at the testing centre.')]),
-    reviews('What learners say'),
-], seo_title='Driving school — Code 8, 10 and 14 lessons')
-t.page('packages', 'Packages', [services('lessons', 'Lessons and prices', [('Single lesson', 'Code 8', '1 hr'), ('10 lessons', 'Code 8', ''),
-                                                                          ('Code 10 lessons', '', '1 hr'), ('Test-day car hire', 'Includes a warm-up lesson', '')])])
-t.page('book', 'Book', [book('Book a lesson'), contact('Contact us', 'WhatsApp to book.'), areas('Areas we pick up from')])
-t.write()
+# Education — driving school: scripts/templates/education.py (Sprint 57, Signature).
 
 # Events & creative — DJ, sound and entertainment
 t = T('events-creative', 'events-dj-sound', 'DJ, sound & entertainment', 3,
