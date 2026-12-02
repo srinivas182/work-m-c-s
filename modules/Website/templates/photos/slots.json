@@ -2224,29 +2224,140 @@
   },
   "law-firm": {
     "hero": {
-      "shows": "An attorney meeting a client across a desk",
-      "search": "Black lawyer client meeting office"
+      "shows": "An attorney at work (landscape)",
+      "search": "black lawyer desk scales of justice"
     },
-    "office": {
-      "shows": "The firm’s office or boardroom",
-      "search": "law office boardroom"
+    "desk": {
+      "shows": "An attorney (portrait)",
+      "search": "woman lawyer documents office desk"
+    },
+    "documents": {
+      "shows": "Documents (portrait)",
+      "search": "businessman documents tablet desk"
+    },
+    "court": {
+      "shows": "In court (landscape)",
+      "search": "female lawyers courtroom"
+    },
+    "robe": {
+      "shows": "Court dress (portrait)",
+      "search": "woman lawyer court dress portrait"
+    },
+    "partners": {
+      "shows": "The partners (portrait)",
+      "search": "black woman colleague law firm justice scale"
+    },
+    "phone": {
+      "shows": "On a call (portrait)",
+      "search": "lawyer formal suit gavel netbook"
+    },
+    "flag": {
+      "shows": "In the office (portrait)",
+      "search": "attorney blue suit documents"
+    },
+    "deal": {
+      "shows": "A matter settled (portrait)",
+      "search": "business professionals celebrate deal office"
+    },
+    "scales": {
+      "shows": "The scales (landscape)",
+      "search": "scales of justice desk"
+    },
+    "statue": {
+      "shows": "Lady Justice (portrait)",
+      "search": "lady justice statue desk"
+    },
+    "pipe": {
+      "shows": "On the desk (landscape)",
+      "search": "justice scales lawyer desk"
     }
   },
   "accounting-practice": {
     "hero": {
-      "shows": "An accountant reviewing figures with a small-business owner",
-      "search": "Black accountant business owner meeting"
+      "shows": "An accountant at work (landscape)",
+      "search": "businessman calculator documents office"
     },
-    "desk": {
-      "shows": "A tidy desk with a laptop showing financial reports",
-      "search": "accounting desk laptop reports",
-      "decorative": true
+    "calc": {
+      "shows": "Checking the numbers (portrait)",
+      "search": "businessman suit calculator desk"
+    },
+    "review": {
+      "shows": "A file review (landscape)",
+      "search": "two professionals financial documents"
+    },
+    "home": {
+      "shows": "Personal tax (landscape)",
+      "search": "man calculates expenses laptop"
+    },
+    "budget": {
+      "shows": "Budgeting (landscape)",
+      "search": "african american woman calculator budgeting"
+    },
+    "woman": {
+      "shows": "A tax practitioner (portrait)",
+      "search": "african american woman calculations desk"
+    },
+    "phone": {
+      "shows": "On a call (portrait)",
+      "search": "black accountant documents phone"
+    },
+    "suit": {
+      "shows": "A senior accountant (portrait)",
+      "search": "man suit laptop calculator"
+    },
+    "magnify": {
+      "shows": "Attention to detail (portrait)",
+      "search": "man paperwork magnifying glass"
+    },
+    "plaid": {
+      "shows": "Bookkeeping (portrait)",
+      "search": "businesswoman calculations desk plaid blazer"
     }
   },
   "business-services": {
     "hero": {
-      "shows": "A young entrepreneur at a desk completing documents",
-      "search": "young African entrepreneur paperwork"
+      "shows": "A new business owner (landscape)",
+      "search": "professional woman financial documents desk"
+    },
+    "tablet": {
+      "shows": "Documents on a tablet (portrait)",
+      "search": "businessman tablet documents office"
+    },
+    "young": {
+      "shows": "Paperwork (portrait)",
+      "search": "young woman calculator paperwork"
+    },
+    "calc": {
+      "shows": "Tender pricing (portrait)",
+      "search": "young woman office calculator"
+    },
+    "caller": {
+      "shows": "On the phone (landscape)",
+      "search": "businessman phone stylish office tablet"
+    },
+    "laptop": {
+      "shows": "Online application (landscape)",
+      "search": "businessman suit documents laptop"
+    },
+    "dakar": {
+      "shows": "On the move (portrait)",
+      "search": "businessman formal attire phone outdoors"
+    },
+    "street": {
+      "shows": "Partners (landscape)",
+      "search": "two businessmen suits mobile phone street"
+    },
+    "outdoors": {
+      "shows": "Co-founders (landscape)",
+      "search": "two professionals smartphones outdoors"
+    },
+    "cafe": {
+      "shows": "Working from anywhere (landscape)",
+      "search": "entrepreneur phone coffee laptop cafe"
+    },
+    "lagos": {
+      "shows": "Founders at work (landscape)",
+      "search": "african businesswomen smiling laptops"
     }
   },
   "beauty-makeup-bridal": {

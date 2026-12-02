@@ -593,3 +593,12 @@
 .wurk-site:has(.s-sig) .s-band > section > .mx-auto > .max-w-3xl:only-child {
   margin-inline: auto;
 }
+
+/* The phone's floating booking button (Header's s-dock) is fixed over the foot of the screen: the developer credit,
+   drawn after the page with only a little room below it, gets enough room to scroll clear of the button, so the link
+   is never hidden behind it (WCAG 2.4.11, focus not obscured). The credit's style is inline, so this needs !important. */
+@media (width < 48rem) {
+  body:has(.s-dock) [data-wurk-credit] {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
+  }
+}
