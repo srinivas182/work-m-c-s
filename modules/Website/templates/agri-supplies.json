@@ -3,28 +3,54 @@
   "key": "agri-supplies",
   "name": "Agri supplies & feed",
   "position": 2,
-  "description": "Dependable and practical: seed, feed, fertiliser and advice for farmers.",
+  "description": "Signature chooser: an agri-supplies store — “what do you need?” beside a photo of a farmer, seed, feed, fertiliser and animal health with prices per bag, advice for small-scale farmers, delivery and accounts.",
   "definition": {
     "branding": {
-      "primary": "#166534",
-      "secondary": "#CA8A04",
-      "font_pairing": "technical",
-      "corners": "square"
+      "primary": "#991B1B",
+      "secondary": "#F5D08A",
+      "font_pairing": "market",
+      "corners": "square",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "Ranges",
+          "label": "Seed & fertiliser",
           "type": "page",
-          "page": "ranges"
+          "page": "crops"
         },
         {
-          "label": "Quote",
+          "label": "Feed",
           "type": "page",
-          "page": "quote"
+          "page": "animal-feed"
+        },
+        {
+          "label": "Animal health",
+          "type": "page",
+          "page": "animal-health"
+        },
+        {
+          "label": "Price list",
+          "type": "page",
+          "page": "prices"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Agricultural supplies — seed, feed and fertiliser",
-        "seo_description": null,
+        "seo_title": "Seed, feed and fertiliser — {{business}}",
+        "seo_description": "Agri supplies: seed, animal feed, fertiliser, animal health and tools, with prices per bag, free farming advice and delivery within 60 km.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Ask for a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,73 +95,182 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "What your farm needs, when it needs it",
-                "text": "Seed, feed, fertiliser, animal health and tools — with advice from people who farm.",
-                "primaryLabel": "Ask for a quote",
-                "primaryHref": "/quote",
-                "secondaryLabel": "Ranges",
-                "secondaryHref": "/ranges",
+                "layout": "chooser",
+                "heading": "Everything your farm needs.",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — with prices per bag, advice from people who farm, and delivery to your gate.",
+                "primaryLabel": "Order or ask us",
+                "primaryHref": "/order",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
                 "facts": [
                   {
-                    "text": "Delivery to farms"
+                    "text": "Seed"
                   },
                   {
-                    "text": "Advice at the counter"
+                    "text": "Animal feed"
+                  },
+                  {
+                    "text": "Fertiliser"
+                  },
+                  {
+                    "text": "Animal health"
+                  },
+                  {
+                    "text": "Irrigation"
+                  },
+                  {
+                    "text": "Tools & fencing"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/agri-supplies/hero-1600.webp",
-                    "alt": "Bags of feed and fertiliser in a store"
+                    "src": "/images/templates/agri-supplies/farmer-1600.webp",
+                    "alt": "A farmer smiling in his maize field"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Agri supplies · Thohoyandou",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "brands",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Maize seed"
+                  },
+                  {
+                    "text": "Vegetable seed"
+                  },
+                  {
+                    "text": "Layer mash"
+                  },
+                  {
+                    "text": "Broiler feed"
+                  },
+                  {
+                    "text": "Dairy meal"
+                  },
+                  {
+                    "text": "LAN"
+                  },
+                  {
+                    "text": "2:3:4"
+                  },
+                  {
+                    "text": "Dip"
+                  },
+                  {
+                    "text": "Drip kits"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Popular this month",
+                "intro": "Prices include VAT; delivery quoted by distance.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Layer mash",
+                    "description": "50 kg bag.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Broiler starter",
+                    "description": "50 kg bag.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "LAN fertiliser",
+                    "description": "50 kg bag.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Maize seed",
+                    "description": "25 kg, drought-tolerant.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why Vhembe Agri",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "message",
+                    "title": "Free advice",
+                    "text": "Ask about planting, feeding or a sick animal — on WhatsApp or in store."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Delivered",
+                    "text": "To your farm, within 60 km, on Tuesdays and Fridays."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Fair prices",
+                    "text": "Bulk discounts from 10 bags; co-op accounts."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
               }
             },
             {
               "id": "ranges",
-              "type": "ServicesPrices",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Ranges",
+                "kicker": "Departments",
+                "heading": "For crops and animals",
                 "intro": "",
-                "note": "",
                 "items": [
                   {
-                    "name": "Seed",
-                    "description": "Maize, vegetables, pasture",
-                    "duration": "",
+                    "title": "Seed & fertiliser",
+                    "text": "Maize, vegetables and the right fertiliser.",
+                    "image": "/images/templates/agri-supplies/check-1600.webp",
+                    "imageAlt": "Checking young plants in sandy soil",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/crops"
                   },
                   {
-                    "name": "Animal feed",
-                    "description": "Poultry, pigs, cattle",
-                    "duration": "",
+                    "title": "Feed",
+                    "text": "Poultry, pigs, cattle and goats.",
+                    "image": "/images/templates/agri-supplies/sacks-1600.webp",
+                    "imageAlt": "Bags of feed stacked high",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/animal-feed"
                   },
                   {
-                    "name": "Fertiliser",
-                    "description": "Bags and bulk",
-                    "duration": "",
+                    "title": "Animal health",
+                    "text": "Vaccines, dips and dewormers.",
+                    "image": "/images/templates/agri-supplies/house-1600.webp",
+                    "imageAlt": "Inside a poultry house",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Animal health",
-                    "description": "Dips, vaccines, dosing",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Tools & irrigation",
-                    "description": "Pipes, drip, sprayers",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "linkHref": "/animal-health"
                   }
                 ]
               }
@@ -144,24 +280,17 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Advice that helps you grow",
-                "text": "Explain who gives advice, what they know, and the days your adviser visits farms.",
-                "image": "/images/templates/agri-supplies/advice-1600.webp",
-                "imageAlt": "A farmer talking with an adviser",
+                "heading": "Advice from people who farm",
+                "text": "Our staff farm too. Bring us a sick plant, a photo of a chicken that won’t eat, or a soil sample — we’ll tell you what we see, and what to buy (and not buy) to fix it.",
+                "image": "/images/templates/agri-supplies/sit-1600.webp",
+                "imageAlt": "A farmer resting in his field",
                 "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
-              "props": {
-                "heading": "Specials",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-6"
+                "buttonLabel": "Get advice",
+                "buttonHref": "/order",
+                "layout": "overlap",
+                "kicker": "Advice",
+                "image2": "/images/templates/agri-supplies/look-1600.webp",
+                "image2Alt": "A farmer looking out over his crop"
               }
             },
             {
@@ -169,80 +298,75 @@
               "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Farmers we serve",
-                "note": "Change these to your own.",
+                "heading": "Since 2004",
+                "note": "",
                 "items": [
                   {
-                    "value": "6 days",
-                    "label": "a week, open early"
+                    "value": "3,800",
+                    "label": "farmers served"
                   },
                   {
-                    "value": "Farm",
-                    "label": "delivery"
+                    "value": "60 km",
+                    "label": "delivery radius"
                   },
                   {
-                    "value": "Free",
-                    "label": "advice at the counter"
+                    "value": "20+",
+                    "label": "co-ops on account"
+                  },
+                  {
+                    "value": "4.8",
+                    "label": "average Google rating"
                   }
                 ]
               }
             },
             {
-              "id": "brands",
-              "type": "Logos",
+              "id": "farmers",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Brands we stock",
-                "items": []
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "ranges",
-        "title": "Ranges",
-        "slug": "ranges",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Ask for a quote",
-                "buttonHref": "/quote",
-                "sticky": true
-              }
-            },
-            {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Ranges",
-                "text": "Seed, feed, fertiliser, animal health and tools — ask us if you don’t see it."
-              }
-            },
-            {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
-              "props": {
-                "heading": "Products",
+                "heading": "Our farmers",
                 "intro": "",
-                "category": "",
-                "limit": "up-to-12"
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/harvest-1600.webp",
+                    "alt": "Farmers showing their rice harvest"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/field-1600.webp",
+                    "alt": "Farmers working in a rice field"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/cut-1600.webp",
+                    "alt": "Cutting the crop by hand"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/feed-1600.webp",
+                    "alt": "Feeding chickens in the poultry house"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/gold-1600.webp",
+                    "alt": "A field of ripe grain"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/rows-1600.webp",
+                    "alt": "Rows of young crops to the horizon"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Customers"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Farmers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
@@ -253,29 +377,56 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do you deliver to farms?",
-                    "answer": "Say where you deliver and the minimum order."
+                    "question": "Do you deliver?",
+                    "answer": "Yes, within 60 km on Tuesdays and Fridays; free over R5,000."
                   },
                   {
-                    "question": "Do you offer accounts?",
-                    "answer": "Explain trade accounts for farmers and co-ops."
+                    "question": "Can a co-op open an account?",
+                    "answer": "Yes — with a constitution, bank letter and two signatories."
+                  },
+                  {
+                    "question": "Do you sell in small quantities?",
+                    "answer": "Yes — seed by the packet and feed by the 5 kg bag."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Delivery, accounts and small quantities.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Order on WhatsApp, collect or get it delivered.",
+                "text": "Send your list — we’ll reply with a total.",
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "layout": "photo",
+                "kicker": "Order",
+                "image": "/images/templates/agri-supplies/rows-1600.webp",
+                "imageAlt": "Rows of young crops to the horizon"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
             }
           ]
         }
       },
       {
-        "key": "quote",
-        "title": "Quote",
-        "slug": "quote",
+        "key": "crops",
+        "title": "Seed & fertiliser",
+        "slug": "crops",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -287,9 +438,707 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Ask for a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Seed & fertiliser",
+                "text": "The right seed and the right fertiliser for Vhembe soils.",
+                "primaryLabel": "Order or ask us",
+                "primaryHref": "/order",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Seed"
+                  },
+                  {
+                    "text": "Animal feed"
+                  },
+                  {
+                    "text": "Fertiliser"
+                  },
+                  {
+                    "text": "Animal health"
+                  },
+                  {
+                    "text": "Irrigation"
+                  },
+                  {
+                    "text": "Tools & fencing"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/check-1600.webp",
+                    "alt": "Checking young plants in sandy soil"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "crop",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "For your crops",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "Seed",
+                    "text": "Maize, beans, vegetables and fodder."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Fertiliser",
+                    "text": "LAN, 2:3:4, compost and lime."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Irrigation",
+                    "text": "Drip kits and pipe for small plots."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Crops"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "animal-feed",
+        "title": "Feed",
+        "slug": "animal-feed",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Animal feed",
+                "text": "Poultry, pig, cattle and goat feed — by the bag or the tonne.",
+                "primaryLabel": "Order or ask us",
+                "primaryHref": "/order",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Seed"
+                  },
+                  {
+                    "text": "Animal feed"
+                  },
+                  {
+                    "text": "Fertiliser"
+                  },
+                  {
+                    "text": "Animal health"
+                  },
+                  {
+                    "text": "Irrigation"
+                  },
+                  {
+                    "text": "Tools & fencing"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/sacks-1600.webp",
+                    "alt": "Bags of feed stacked high"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Feed prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Layer mash",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Broiler starter",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Broiler finisher",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Pig grower",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Dairy meal",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Goat & sheep pellets",
+                    "description": "40 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Feed"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "animal-health",
+        "title": "Animal health",
+        "slug": "animal-health",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Animal health",
+                "text": "Vaccines, dips and dewormers — and advice on using them.",
+                "primaryLabel": "Order or ask us",
+                "primaryHref": "/order",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Seed"
+                  },
+                  {
+                    "text": "Animal feed"
+                  },
+                  {
+                    "text": "Fertiliser"
+                  },
+                  {
+                    "text": "Animal health"
+                  },
+                  {
+                    "text": "Irrigation"
+                  },
+                  {
+                    "text": "Tools & fencing"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/house-1600.webp",
+                    "alt": "Inside a poultry house"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "health",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Animal health",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Vaccines",
+                    "text": "Newcastle, Gumboro and more, kept cold."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Dips & sprays",
+                    "text": "For ticks and lice."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Dewormers",
+                    "text": "For cattle, goats and pigs."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Health"
+              }
+            },
+            {
+              "id": "poultry",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Poultry",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/house-1600.webp",
+                    "alt": "Inside a poultry house"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/feed-1600.webp",
+                    "alt": "Feeding chickens in the poultry house"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/cage-1600.webp",
+                    "alt": "A rooster in the poultry house"
+                  },
+                  {
+                    "src": "/images/templates/agri-supplies/sacks-1600.webp",
+                    "alt": "Bags of feed stacked high"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "prices",
+        "title": "Price list",
+        "slug": "prices",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Price list",
+                "text": "Our most-asked-for products.",
+                "primaryLabel": "Order or ask us",
+                "primaryHref": "/order",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Seed"
+                  },
+                  {
+                    "text": "Animal feed"
+                  },
+                  {
+                    "text": "Fertiliser"
+                  },
+                  {
+                    "text": "Animal health"
+                  },
+                  {
+                    "text": "Irrigation"
+                  },
+                  {
+                    "text": "Tools & fencing"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/gold-1600.webp",
+                    "alt": "A field of ripe grain"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "LAN fertiliser",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "2:3:4 fertiliser",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Maize seed",
+                    "description": "25 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Layer mash",
+                    "description": "50 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Drip kit",
+                    "description": "100 m² plot.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Tick dip",
+                    "description": "1 litre.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "About us",
+                "text": "A farmers’ store in Thohoyandou since 2004.",
+                "primaryLabel": "Order or ask us",
+                "primaryHref": "/order",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Seed"
+                  },
+                  {
+                    "text": "Animal feed"
+                  },
+                  {
+                    "text": "Fertiliser"
+                  },
+                  {
+                    "text": "Animal health"
+                  },
+                  {
+                    "text": "Irrigation"
+                  },
+                  {
+                    "text": "Tools & fencing"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/harvest-1600.webp",
+                    "alt": "Farmers showing their rice harvest"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "My father farmed maize and chickens in Tshakhuma. He was tired of driving to town for feed and getting no advice, so he opened this store. We still give the advice for free.",
+                "signature": "Rudzani Ramaano, owner",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "FAQs",
+                "text": "Delivery, accounts, small quantities and advice.",
+                "primaryLabel": "Order or ask us",
+                "primaryHref": "/order",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Seed"
+                  },
+                  {
+                    "text": "Animal feed"
+                  },
+                  {
+                    "text": "Fertiliser"
+                  },
+                  {
+                    "text": "Animal health"
+                  },
+                  {
+                    "text": "Irrigation"
+                  },
+                  {
+                    "text": "Tools & fencing"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-supplies/field-1600.webp",
+                    "alt": "Farmers working in a rice field"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Delivery?",
+                    "answer": "Within 60 km, Tuesdays and Fridays."
+                  },
+                  {
+                    "question": "Accounts?",
+                    "answer": "For co-ops and farms."
+                  },
+                  {
+                    "question": "Small quantities?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "Advice?",
+                    "answer": "Free, in store or on WhatsApp."
+                  },
+                  {
+                    "question": "Payment?",
+                    "answer": "Cash, card, EFT or account."
+                  },
+                  {
+                    "question": "Bulk discount?",
+                    "answer": "From 10 bags."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "order",
+        "title": "Order",
+        "slug": "order",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order or ask us",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -297,8 +1146,8 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Ask for a quote",
-                "intro": "Tell us what you need and where the farm is.",
+                "heading": "Order or ask us",
+                "intro": "Send your list or your question — we’ll reply with a total or an answer.",
                 "services": [
                   {
                     "name": "Seed"
@@ -313,47 +1162,33 @@
                     "name": "Animal health"
                   },
                   {
-                    "name": "Tools & irrigation"
+                    "name": "Advice"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Get my quote",
+                "submitLabel": "Send",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Farm / area",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
+                    "label": "Delivery or collect?",
+                    "type": "choice",
+                    "choices": "Delivery, Collect",
+                    "required": "no"
                   },
                   {
-                    "label": "Quantities",
-                    "type": "long",
+                    "label": "Farm or village",
+                    "type": "short",
                     "choices": "",
-                    "required": "yes"
+                    "required": "no"
+                  },
+                  {
+                    "label": "Photo (sick plant or animal)",
+                    "type": "file",
+                    "choices": "",
+                    "required": "no"
                   }
                 ]
-              }
-            },
-            {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the store",
-                "address": "",
-                "landmark": "",
-                "showMap": true
               }
             },
             {
@@ -361,8 +1196,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Call the counter.",
+                "heading": "Visit the store",
+                "intro": "Mon–Sat.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -373,11 +1208,257 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Seed, feed, fertiliser, animal health and tools for farmers in Vhembe — honest advice, prices per bag, and delivery to your farm."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Vhembe Agri Supplies",
+      "place": "Thohoyandou",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Layer mash",
+              "description": "50 kg bag.",
+              "duration": "",
+              "price": 46500,
+              "from": false
+            },
+            {
+              "name": "Broiler starter",
+              "description": "50 kg bag.",
+              "duration": "",
+              "price": 52000,
+              "from": false
+            },
+            {
+              "name": "LAN fertiliser",
+              "description": "50 kg bag.",
+              "duration": "",
+              "price": 61000,
+              "from": false
+            },
+            {
+              "name": "Maize seed",
+              "description": "25 kg, drought-tolerant.",
+              "duration": "",
+              "price": 165000,
+              "from": false
+            }
+          ]
+        },
+        "home:ranges": {
+          "items": [
+            {
+              "title": "Seed & fertiliser",
+              "text": "Maize, vegetables and the right fertiliser.",
+              "image": "/images/templates/agri-supplies/check-1600.webp",
+              "imageAlt": "Checking young plants in sandy soil",
+              "price": 0,
+              "linkHref": "/crops"
+            },
+            {
+              "title": "Feed",
+              "text": "Poultry, pigs, cattle and goats.",
+              "image": "/images/templates/agri-supplies/sacks-1600.webp",
+              "imageAlt": "Bags of feed stacked high",
+              "price": 0,
+              "linkHref": "/animal-feed"
+            },
+            {
+              "title": "Animal health",
+              "text": "Vaccines, dips and dewormers.",
+              "image": "/images/templates/agri-supplies/house-1600.webp",
+              "imageAlt": "Inside a poultry house",
+              "price": 0,
+              "linkHref": "/animal-health"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "They told me my chickens needed a different feed — egg production doubled in a month.",
+              "name": "Mrs Mudau",
+              "detail": "Layer farmer, Sibasa",
+              "rating": 5
+            },
+            {
+              "quote": "Delivery to my plot every Friday saves me a whole day.",
+              "name": "Mr Netshitenzhe",
+              "detail": "Vegetable farmer",
+              "rating": 5
+            },
+            {
+              "quote": "Our co-op buys everything here on one monthly account.",
+              "name": "Tshilidzi N.",
+              "detail": "Co-op treasurer",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        },
+        "crops:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        },
+        "animal-feed:prices": {
+          "items": [
+            {
+              "name": "Layer mash",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 46500,
+              "from": false
+            },
+            {
+              "name": "Broiler starter",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 52000,
+              "from": false
+            },
+            {
+              "name": "Broiler finisher",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 49500,
+              "from": false
+            },
+            {
+              "name": "Pig grower",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 43000,
+              "from": false
+            },
+            {
+              "name": "Dairy meal",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 39500,
+              "from": false
+            },
+            {
+              "name": "Goat & sheep pellets",
+              "description": "40 kg.",
+              "duration": "",
+              "price": 36000,
+              "from": false
+            }
+          ]
+        },
+        "animal-feed:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        },
+        "animal-health:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        },
+        "prices:prices": {
+          "items": [
+            {
+              "name": "LAN fertiliser",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 61000,
+              "from": false
+            },
+            {
+              "name": "2:3:4 fertiliser",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 64000,
+              "from": false
+            },
+            {
+              "name": "Maize seed",
+              "description": "25 kg.",
+              "duration": "",
+              "price": 165000,
+              "from": false
+            },
+            {
+              "name": "Layer mash",
+              "description": "50 kg.",
+              "duration": "",
+              "price": 46500,
+              "from": false
+            },
+            {
+              "name": "Drip kit",
+              "description": "100 m² plot.",
+              "duration": "",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "Tick dip",
+              "description": "1 litre.",
+              "duration": "",
+              "price": 28500,
+              "from": false
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        },
+        "about:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        },
+        "faqs:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        },
+        "order:contact": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "079 100 0064",
+          "whatsapp": "079 100 0064",
+          "email": ""
+        },
+        "order:footer": {
+          "address": "Stand 112, Industrial Area, Thohoyandou",
+          "phone": "015 000 0164",
+          "whatsapp": "079 100 0064",
+          "email": "orders@vhembeagri.co.za",
+          "hours": "Mon–Fri 07:00–17:00\nSat 07:00–13:00"
+        }
+      }
+    }
   }
 }

@@ -126,62 +126,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "farm-produce",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/33786606/pexels-photo-33786606.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/sunny-cornfield-with-rows-of-growing-crops-33786606/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "farm-produce",
-    "slot": "farmer",
-    "link": "https://images.pexels.com/photos/33993456/pexels-photo-33993456.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/smiling-african-farmer-in-nigerian-field-33993456/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "farm-produce",
-    "slot": "produce",
-    "link": "https://images.pexels.com/photos/4975353/pexels-photo-4975353.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/farmer-holding-basket-with-fresh-harvest-of-fruits-and-vegetables-4975353/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "agri-supplies",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/2827121/pexels-photo-2827121.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/pile-of-white-sacks-2827121/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "agri-supplies",
-    "slot": "advice",
-    "link": "https://images.pexels.com/photos/34411687/pexels-photo-34411687.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/african-farmer-inspecting-crops-in-field-34411687/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "agri-cooperative",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/14314165/pexels-photo-14314165.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/people-farming-on-the-field-14314165/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "agri-cooperative",
-    "slot": "packhouse",
-    "link": "https://images.pexels.com/photos/8877378/pexels-photo-8877378.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/people-sorting-cherry-tomatoes-on-a-conveyor-belt-8877378/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "agri-cooperative",
-    "slot": "training",
-    "link": "https://images.pexels.com/photos/27471164/pexels-photo-27471164.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/27471164/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "spa-mobile-massage",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/6628649/pexels-photo-6628649.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -7214,6 +7158,286 @@
     "slot": "wide",
     "link": "https://images.pexels.com/photos/28264504/pexels-photo-28264504.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/28264504/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "box",
+    "link": "https://images.pexels.com/photos/5529588/pexels-photo-5529588.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529588/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "smile",
+    "link": "https://images.pexels.com/photos/5529590/pexels-photo-5529590.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529590/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "pick",
+    "link": "https://images.pexels.com/photos/5529592/pexels-photo-5529592.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529592/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "water",
+    "link": "https://images.pexels.com/photos/5529589/pexels-photo-5529589.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529589/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "mum",
+    "link": "https://images.pexels.com/photos/5529594/pexels-photo-5529594.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529594/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "crate",
+    "link": "https://images.pexels.com/photos/5529595/pexels-photo-5529595.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529595/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "talk",
+    "link": "https://images.pexels.com/photos/5529584/pexels-photo-5529584.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529584/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "hands",
+    "link": "https://images.pexels.com/photos/5529591/pexels-photo-5529591.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529591/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "taste",
+    "link": "https://images.pexels.com/photos/5529593/pexels-photo-5529593.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529593/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "can",
+    "link": "https://images.pexels.com/photos/5529581/pexels-photo-5529581.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529581/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "hen",
+    "link": "https://images.pexels.com/photos/2134246/pexels-photo-2134246.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2134246/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "rooster",
+    "link": "https://images.pexels.com/photos/4911690/pexels-photo-4911690.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4911690/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "farm-produce",
+    "slot": "stall",
+    "link": "https://images.pexels.com/photos/3213283/pexels-photo-3213283.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3213283/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "farmer",
+    "link": "https://images.pexels.com/photos/33993456/pexels-photo-33993456.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33993456/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "sit",
+    "link": "https://images.pexels.com/photos/33993458/pexels-photo-33993458.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33993458/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "look",
+    "link": "https://images.pexels.com/photos/33993457/pexels-photo-33993457.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33993457/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "check",
+    "link": "https://images.pexels.com/photos/34411687/pexels-photo-34411687.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34411687/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "sacks",
+    "link": "https://images.pexels.com/photos/2827121/pexels-photo-2827121.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2827121/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "harvest",
+    "link": "https://images.pexels.com/photos/14314173/pexels-photo-14314173.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14314173/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "field",
+    "link": "https://images.pexels.com/photos/14314165/pexels-photo-14314165.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14314165/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "cut",
+    "link": "https://images.pexels.com/photos/14314167/pexels-photo-14314167.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14314167/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "gold",
+    "link": "https://images.pexels.com/photos/14314169/pexels-photo-14314169.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14314169/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "cut2",
+    "link": "https://images.pexels.com/photos/14314168/pexels-photo-14314168.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14314168/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "house",
+    "link": "https://images.pexels.com/photos/4911685/pexels-photo-4911685.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4911685/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "feed",
+    "link": "https://images.pexels.com/photos/4911686/pexels-photo-4911686.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4911686/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "cage",
+    "link": "https://images.pexels.com/photos/4911687/pexels-photo-4911687.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4911687/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-supplies",
+    "slot": "rows",
+    "link": "https://images.pexels.com/photos/33786599/pexels-photo-33786599.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33786599/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "members",
+    "link": "https://images.pexels.com/photos/27471156/pexels-photo-27471156.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471156/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "group",
+    "link": "https://images.pexels.com/photos/27471155/pexels-photo-27471155.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471155/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "meet",
+    "link": "https://images.pexels.com/photos/27471164/pexels-photo-27471164.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471164/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "sit",
+    "link": "https://images.pexels.com/photos/27471162/pexels-photo-27471162.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471162/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "child",
+    "link": "https://images.pexels.com/photos/27471163/pexels-photo-27471163.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471163/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "elder",
+    "link": "https://images.pexels.com/photos/27471175/pexels-photo-27471175.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471175/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "farmer",
+    "link": "https://images.pexels.com/photos/27471173/pexels-photo-27471173.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471173/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "yard",
+    "link": "https://images.pexels.com/photos/27471174/pexels-photo-27471174.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27471174/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "sort",
+    "link": "https://images.pexels.com/photos/8877378/pexels-photo-8877378.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8877378/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "line",
+    "link": "https://images.pexels.com/photos/8877381/pexels-photo-8877381.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8877381/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "shed",
+    "link": "https://images.pexels.com/photos/8877370/pexels-photo-8877370.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8877370/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "fields",
+    "link": "https://images.pexels.com/photos/33786603/pexels-photo-33786603.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33786603/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "agri-cooperative",
+    "slot": "rows",
+    "link": "https://images.pexels.com/photos/8877376/pexels-photo-8877376.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8877376/",
     "licence": "Pexels licence"
   }
 ]

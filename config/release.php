@@ -45,5 +45,6 @@ return [
         '1.0.0-rc.31' => ['website:install-templates'], // Sprint 61: funeral services (funeral home, funeral cover, tombstones) rebuilt in the Signature look
         '1.0.0-rc.32' => ['website:install-templates'], // Sprint 62: security (armed response, guarding, installations) rebuilt in the Signature look
         '1.0.0-rc.33' => ['website:install-templates'], // Sprint 63: transport & logistics (shuttles & tours, couriers & removals, freight) rebuilt in the Signature look
+        '1.0.0-rc.34' => ['website:install-templates'], // Sprint 64: agriculture (family farm, agri supplies, co-operative) rebuilt in the Signature look — every category is now Signature
     ],
 ];

@@ -2585,41 +2585,169 @@
     }
   },
   "farm-produce": {
-    "hero": {
-      "shows": "Farmland at golden hour: rows of crops",
-      "search": "African farm field sunrise"
+    "box": {
+      "shows": "The harvest (landscape)",
+      "search": "crate aubergines harvest"
     },
-    "farmer": {
-      "shows": "The farmer (or family) in the field",
-      "search": "African farmer field"
+    "smile": {
+      "shows": "The family (portrait)",
+      "search": "young woman holding vegetable crate"
     },
-    "produce": {
-      "shows": "Fresh eggs, vegetables or a harvest basket",
-      "search": "fresh eggs vegetables basket"
+    "pick": {
+      "shows": "Picking (landscape)",
+      "search": "women picking vegetables field"
+    },
+    "water": {
+      "shows": "Watering (portrait)",
+      "search": "woman watering plants can"
+    },
+    "mum": {
+      "shows": "Fresh (landscape)",
+      "search": "woman smelling vegetables crate"
+    },
+    "crate": {
+      "shows": "Crates (landscape)",
+      "search": "woman holding crate field"
+    },
+    "talk": {
+      "shows": "Family (landscape)",
+      "search": "mother daughter garden"
+    },
+    "hands": {
+      "shows": "Hand to hand (portrait)",
+      "search": "hands vegetable box"
+    },
+    "taste": {
+      "shows": "Taste (portrait)",
+      "search": "woman tasting vegetable field"
+    },
+    "can": {
+      "shows": "Daily work (landscape)",
+      "search": "watering can farm"
+    },
+    "hen": {
+      "shows": "Free range (landscape)",
+      "search": "hen chicks"
+    },
+    "rooster": {
+      "shows": "Our hens (portrait)",
+      "search": "white hen close"
+    },
+    "stall": {
+      "shows": "The stall (landscape)",
+      "search": "african woman tomatoes market stall"
     }
   },
   "agri-supplies": {
-    "hero": {
-      "shows": "Bags of animal feed, seed and fertiliser stacked in a store",
-      "search": "agricultural supply store feed bags"
+    "farmer": {
+      "shows": "Our customers (portrait)",
+      "search": "african farmer smiling field"
     },
-    "advice": {
-      "shows": "A farmer talking with an adviser in a field or at the counter",
-      "search": "farmer advisor talking"
+    "sit": {
+      "shows": "In the field (portrait)",
+      "search": "african farmer sitting field"
+    },
+    "look": {
+      "shows": "The crop (portrait)",
+      "search": "african farmer field looking"
+    },
+    "check": {
+      "shows": "Advice (landscape)",
+      "search": "farmer checking seedlings soil"
+    },
+    "sacks": {
+      "shows": "Feed (portrait)",
+      "search": "stacked feed sacks"
+    },
+    "harvest": {
+      "shows": "Harvest (landscape)",
+      "search": "african farmers harvest"
+    },
+    "field": {
+      "shows": "Fieldwork (landscape)",
+      "search": "african farmers field work"
+    },
+    "cut": {
+      "shows": "Harvest (landscape)",
+      "search": "african farmers cutting crop"
+    },
+    "gold": {
+      "shows": "Crops (landscape)",
+      "search": "ripe grain field"
+    },
+    "cut2": {
+      "shows": "Drying (landscape)",
+      "search": "cut grain field"
+    },
+    "house": {
+      "shows": "Poultry (landscape)",
+      "search": "poultry house cages"
+    },
+    "feed": {
+      "shows": "Feeding (landscape)",
+      "search": "feeding chickens poultry house"
+    },
+    "cage": {
+      "shows": "Layers (landscape)",
+      "search": "rooster cage poultry"
+    },
+    "rows": {
+      "shows": "Planting (landscape)",
+      "search": "crop rows field"
     }
   },
   "agri-cooperative": {
-    "hero": {
-      "shows": "Co-op members working together in a field or packhouse",
-      "search": "farming cooperative women Africa"
+    "members": {
+      "shows": "Members (landscape)",
+      "search": "african women group rural"
     },
-    "packhouse": {
-      "shows": "Produce being sorted and packed for buyers",
-      "search": "packhouse sorting vegetables"
+    "group": {
+      "shows": "The co-op (landscape)",
+      "search": "african women group standing"
     },
-    "training": {
-      "shows": "Members in a training session outdoors",
-      "search": "farmers training group Africa"
+    "meet": {
+      "shows": "Meetings (landscape)",
+      "search": "african community meeting outdoors"
+    },
+    "sit": {
+      "shows": "Members (landscape)",
+      "search": "african women sitting together"
+    },
+    "child": {
+      "shows": "Homesteads (landscape)",
+      "search": "african homestead children"
+    },
+    "elder": {
+      "shows": "Founders (portrait)",
+      "search": "african elderly woman hut"
+    },
+    "farmer": {
+      "shows": "Founders (portrait)",
+      "search": "african elderly man hut"
+    },
+    "yard": {
+      "shows": "Community (landscape)",
+      "search": "african homestead people"
+    },
+    "sort": {
+      "shows": "The packhouse (landscape)",
+      "search": "sorting tomatoes conveyor"
+    },
+    "line": {
+      "shows": "Packing (landscape)",
+      "search": "packing tomatoes line"
+    },
+    "shed": {
+      "shows": "The packhouse (landscape)",
+      "search": "farm sheds fields"
+    },
+    "fields": {
+      "shows": "The fields (landscape)",
+      "search": "farm fields aerial"
+    },
+    "rows": {
+      "shows": "Crops (landscape)",
+      "search": "vegetable rows hills"
     }
   },
   "church-community": {
