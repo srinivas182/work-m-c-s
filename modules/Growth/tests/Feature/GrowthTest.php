@@ -224,3 +224,9 @@ describe('prices near you', function () {
             ->and(NearbyPrices::MIN_OTHERS)->toBe(3);
     });
 });
+
+it('gives testable coaching with the simulated provider (test servers without AI keys)', function () {
+    $this->travelTo(CarbonImmutable::parse('2027-05-12 09:00', 'Africa/Johannesburg')); // a Wednesday
+    $this->actingAs($this->owner)->post($this->app('/glow-salon/coach/now'))->assertSessionHas('status', 'Here are this week’s three things.');
+    expect(($this->in)(fn () => CoachNote::query()->sole()->tips))->toHaveCount(3)->each->toStartWith('Simulated suggestion');
+});
