@@ -90,6 +90,22 @@ export const FONT_PAIRINGS: Record<string, FontPairing> = {
       "'EB Garamond Variable', 'EB Garamond', 'EB Garamond Fallback', 'EB Garamond Fallback Android', 'EB Garamond Fallback Times', Georgia, serif",
     body: "'Mulish Variable', 'Mulish', 'Mulish Fallback', 'Mulish Fallback Android', system-ui, sans-serif",
   },
+  // Sprint 47 (catering): flared capitals for celebrations, a crisp office grotesque, and a round homely face.
+  banquet: {
+    display:
+      "'Marcellus', 'Marcellus Fallback', 'Marcellus Fallback Android', 'Marcellus Fallback Times', Georgia, serif",
+    body: "'Lexend Variable', 'Lexend', 'Lexend Fallback', 'Lexend Fallback Android', system-ui, sans-serif",
+  },
+  office: {
+    display:
+      "'Sora Variable', 'Sora', 'Sora Fallback', 'Sora Fallback Android', system-ui, sans-serif",
+    body: "'Public Sans Variable', 'Public Sans', 'Public Sans Fallback', 'Public Sans Fallback Android', system-ui, sans-serif",
+  },
+  homely: {
+    display:
+      "'Fredoka Variable', 'Fredoka', 'Fredoka Fallback', 'Fredoka Fallback Android', system-ui, sans-serif",
+    body: "'Rubik Variable', 'Rubik', 'Rubik Fallback', 'Rubik Fallback Android', system-ui, sans-serif",
+  },
 };
 
 const RADIUS = { square: '2px', soft: '14px', round: '28px' } as const;

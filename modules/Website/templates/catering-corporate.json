@@ -3,28 +3,64 @@
   "key": "catering-corporate",
   "name": "Corporate & office catering",
   "position": 2,
-  "description": "Crisp and dependable: daily lunches, meeting platters and year-end functions.",
+  "description": "Signature ticket: an office caterer — an order ticket on the opening photo, lunch boxes and meeting platters with prices per head, this week’s menu, company accounts and a simple order form.",
   "definition": {
     "branding": {
-      "primary": "#0F766E",
-      "secondary": "#F97316",
-      "font_pairing": "clean",
-      "corners": "soft"
+      "primary": "#C2410C",
+      "secondary": "#334155",
+      "font_pairing": "office",
+      "corners": "soft",
+      "style": "minimal"
     },
     "menus": {
       "header": [
+        {
+          "label": "Lunch boxes",
+          "type": "page",
+          "page": "lunch"
+        },
+        {
+          "label": "Platters",
+          "type": "page",
+          "page": "platters"
+        },
+        {
+          "label": "Functions",
+          "type": "page",
+          "page": "functions"
+        },
         {
           "label": "Menu",
           "type": "page",
           "page": "menu"
         },
         {
-          "label": "Order",
+          "label": "Accounts",
           "type": "page",
-          "page": "order"
+          "page": "accounts"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "This week’s menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "Company accounts",
+          "type": "page",
+          "page": "accounts"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +84,372 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Office catering — platters, lunch boxes and functions",
+        "seo_title": "Office catering — lunch boxes, meeting platters and functions | {{business}}",
+        "seo_description": "Fresh lunch boxes from R95 a head, meeting platters and function catering, delivered on time and invoiced monthly.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order for your team",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Lunch for the whole office, sorted by 15:00.",
+                "text": "Fresh lunch boxes, meeting platters and function catering for offices in Sandton, Rosebank and Midrand — delivered on time and invoiced monthly.",
+                "primaryLabel": "Order for your team",
+                "primaryHref": "/order",
+                "secondaryLabel": "See this week’s menu",
+                "secondaryHref": "/menu",
+                "facts": [
+                  {
+                    "text": "Lunch boxes from R95 a head"
+                  },
+                  {
+                    "text": "Order by 15:00 for tomorrow"
+                  },
+                  {
+                    "text": "30-day accounts for companies"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/hero-1600.webp",
+                    "alt": "A team meeting in a bright office"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Office catering · Sandton"
+              }
+            },
+            {
+              "id": "how",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Ordering is simple",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "calendar",
+                    "title": "Order by 15:00",
+                    "text": "Online or on WhatsApp — everyone picks their own, or let us choose."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Delivered by 12:00",
+                    "text": "Labelled with each name, to your reception."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "One invoice",
+                    "text": "Monthly, on a 30-day account."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "How it works"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Prices per head",
+                "intro": "Prices exclude VAT. Free delivery for 10 or more.",
+                "note": "Weekly and monthly orders get 10% off.",
+                "items": [
+                  {
+                    "name": "Lunch box",
+                    "description": "A main, a side and a fruit.",
+                    "duration": "per person",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Lunch box & drink",
+                    "description": "Add a juice or water.",
+                    "duration": "per person",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Breakfast pack",
+                    "description": "Muffin, yoghurt cup and fruit.",
+                    "duration": "per person",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Meeting platter",
+                    "description": "Sandwiches, wraps and fruit.",
+                    "duration": "serves 10",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Coffee & tea service",
+                    "description": "Urn, cups and biscuits.",
+                    "duration": "serves 20",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Working lunch buffet",
+                    "description": "Two mains, salads, dessert.",
+                    "duration": "per person",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "What we deliver",
+                "heading": "For every kind of working day",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Daily lunch boxes",
+                    "text": "Named, labelled and still warm at 12:00.",
+                    "image": "/images/templates/catering-corporate/boxes-1600.webp",
+                    "imageAlt": "Rows of packed lunch boxes with rice and vegetables",
+                    "price": 0,
+                    "linkHref": "/lunch"
+                  },
+                  {
+                    "title": "Meeting platters",
+                    "text": "Sandwiches, wraps, fruit and sweet treats.",
+                    "image": "/images/templates/catering-corporate/sandwiches-1600.webp",
+                    "imageAlt": "A platter of finger sandwiches with olives",
+                    "price": 0,
+                    "linkHref": "/platters"
+                  },
+                  {
+                    "title": "Functions & year-ends",
+                    "text": "Canapés, buffets and braais for the whole company.",
+                    "image": "/images/templates/catering-corporate/lunch-1600.webp",
+                    "imageAlt": "Professionals helping themselves at a buffet lunch",
+                    "price": 0,
+                    "linkHref": "/functions"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "This week’s lunch boxes",
+                "intro": "A new menu every Monday. Halaal and vegetarian options every day.",
+                "note": "",
+                "sections": [
+                  {
+                    "name": "Monday & Tuesday",
+                    "dishes": [
+                      {
+                        "name": "Butter chicken & rice",
+                        "description": "With sambals.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Beef lasagne",
+                        "description": "Side salad.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Falafel bowl",
+                        "description": "Hummus, couscous.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ],
+                    "photo": "/images/templates/catering-corporate/rice-1600.webp",
+                    "photoAlt": "A lunch box of rice, vegetables and chicken"
+                  },
+                  {
+                    "name": "Wednesday & Thursday",
+                    "dishes": [
+                      {
+                        "name": "Peri-peri chicken",
+                        "description": "Savoury rice.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Beef stew & pap",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Veg curry & roti",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ],
+                    "photo": "/images/templates/catering-corporate/grilled-1600.webp",
+                    "photoAlt": "Grilled chicken lunches neatly packed"
+                  },
+                  {
+                    "name": "Friday",
+                    "dishes": [
+                      {
+                        "name": "Fish & chips",
+                        "description": "Tartare sauce.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chicken wraps",
+                        "description": "Two per box.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Greek salad bowl",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ],
+                    "photo": "/images/templates/catering-corporate/greens-1600.webp",
+                    "photoAlt": "Fresh lunch bowls with broccoli and beans"
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Menu",
+                "linkLabel": "The full menu",
+                "linkHref": "/menu"
+              }
+            },
+            {
+              "id": "kitchen",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Cooked this morning, never yesterday",
+                "text": "Our kitchen starts at 05:00. Every lunch is cooked, packed and labelled the same morning, and leaves in cooled vans by 10:30 — so it arrives fresh, not reheated.",
+                "image": "/images/templates/catering-corporate/packing-1600.webp",
+                "imageAlt": "Packing named lunch bags in the kitchen",
+                "imageSide": "left",
+                "buttonLabel": "Open a company account",
+                "buttonHref": "/accounts",
+                "layout": "overlap",
+                "kicker": "Fresh daily",
+                "image2": "/images/templates/catering-corporate/scoop-1600.webp",
+                "image2Alt": "Filling a lunch box at the kitchen counter"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Offices say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What’s the minimum order?",
+                    "answer": "Five lunch boxes, or one platter."
+                  },
+                  {
+                    "question": "Can people choose their own?",
+                    "answer": "Yes — share our order link and we collect everyone’s choice."
+                  },
+                  {
+                    "question": "Do you cater for dietary needs?",
+                    "answer": "Halaal, vegetarian, vegan and gluten-free every day."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Minimums, choices and diets.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Tomorrow’s lunch, ordered in a minute.",
+                "text": "Order by 15:00 for delivery tomorrow.",
+                "buttonLabel": "Order for your team",
+                "buttonHref": "/order",
+                "layout": "photo",
+                "kicker": "Order",
+                "image": "/images/templates/catering-corporate/meeting-1600.webp",
+                "imageAlt": "Colleagues around a boardroom table"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "lunch",
+        "title": "Lunch boxes",
+        "slug": "lunch",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -58,9 +459,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order for the office",
+                "buttonLabel": "Order for your team",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,125 +470,340 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Lunch, sorted",
-                "text": "Meeting platters, daily lunches and year-end functions — delivered on time, every time.",
-                "primaryLabel": "Order for the office",
+                "layout": "ticket",
+                "heading": "Daily lunch boxes",
+                "text": "Named, labelled and delivered by 12:00 — from R95 a head.",
+                "primaryLabel": "Order for your team",
                 "primaryHref": "/order",
-                "secondaryLabel": "Menu",
-                "secondaryHref": "/menu",
+                "secondaryLabel": "",
+                "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Order by 10:00 for lunch"
+                    "text": "Lunch boxes from R95 a head"
                   },
                   {
-                    "text": "Invoices for your accounts team"
+                    "text": "Order by 15:00 for tomorrow"
+                  },
+                  {
+                    "text": "30-day accounts for companies"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/catering-corporate/platter-1600.webp",
-                    "alt": "A platter of wraps and sandwiches"
+                    "src": "/images/templates/catering-corporate/boxes-1600.webp",
+                    "alt": "Rows of packed lunch boxes with rice and vegetables"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "offer",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "For busy teams",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "clock",
-                    "title": "On time",
-                    "text": "Delivered before your meeting starts."
-                  },
-                  {
-                    "icon": "check",
-                    "title": "Easy invoicing",
-                    "text": "Monthly accounts and purchase orders."
-                  },
-                  {
-                    "icon": "heart",
-                    "title": "Something for everyone",
-                    "text": "Vegetarian, halaal and low-carb options, for 5 people or 500."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "how",
+              "id": "daily",
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "How ordering works",
+                "heading": "A day of lunch boxes",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Choose",
-                    "text": "Pick platters or lunch boxes from the menu."
+                    "title": "15:00 the day before",
+                    "text": "Orders close."
                   },
                   {
-                    "title": "Order by 10:00",
-                    "text": "For lunch the same day; earlier for big orders."
+                    "title": "05:00",
+                    "text": "The kitchen starts cooking."
                   },
                   {
-                    "title": "We deliver",
-                    "text": "Set up in your boardroom, collected later."
+                    "title": "10:30",
+                    "text": "Packed, labelled, into cooled vans."
+                  },
+                  {
+                    "title": "Before 12:00",
+                    "text": "At your reception."
                   }
                 ]
               }
             },
             {
-              "id": "boxes",
-              "type": "ImageText",
+              "id": "choice",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Daily lunch boxes",
-                "text": "A different menu every day, delivered to your office for the whole team.",
-                "image": "/images/templates/catering-corporate/lunchbox-1600.webp",
-                "imageAlt": "Lunch boxes ready for delivery",
-                "imageSide": "left",
-                "buttonLabel": "See the menu",
-                "buttonHref": "/menu"
-              }
-            },
-            {
-              "id": "clients",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "Companies we feed",
-                "items": []
-              }
-            },
-            {
-              "id": "cta",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Feeding a meeting tomorrow?",
-                "text": "Order now, or ask about a monthly account.",
-                "buttonLabel": "Order",
-                "buttonHref": "/order"
+                "heading": "Let everyone choose",
+                "text": "Share your company’s order link with your team. Each person chooses from the day’s menu by 15:00; we deliver every box with a name on it, and send you one invoice at the end of the month."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "platters",
+        "title": "Meeting platters",
+        "slug": "platters",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order for your team",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Meeting platters",
+                "text": "Sandwiches, wraps, fruit and sweet treats — for 10 to 100.",
+                "primaryLabel": "Order for your team",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Lunch boxes from R95 a head"
+                  },
+                  {
+                    "text": "Order by 15:00 for tomorrow"
+                  },
+                  {
+                    "text": "30-day accounts for companies"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/sandwiches-1600.webp",
+                    "alt": "A platter of finger sandwiches with olives"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "platters",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Platters",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Sandwich platter — serves 10",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "30 finger sandwiches\nThree fillings",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Working lunch — serves 10",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Wraps & sandwiches\nFruit platter\nSweet treats",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Breakfast meeting — serves 10",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Mini muffins & croissants\nYoghurt cups\nFruit",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "board",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "For the boardroom",
+                "text": "Platters arrive on real boards with napkins, plates and a printed list of what’s on them — including what’s vegetarian, halaal or contains nuts.",
+                "image": "/images/templates/catering-corporate/platter-1600.webp",
+                "imageAlt": "A long board of finger food",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "functions",
+        "title": "Functions",
+        "slug": "functions",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order for your team",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Functions & year-end parties",
+                "text": "Canapés, buffets and braais — for 20 to 600.",
+                "primaryLabel": "Ask for a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Lunch boxes from R95 a head"
+                  },
+                  {
+                    "text": "Order by 15:00 for tomorrow"
+                  },
+                  {
+                    "text": "30-day accounts for companies"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/lunch-1600.webp",
+                    "alt": "Professionals helping themselves at a buffet lunch"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "functions",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Popular functions",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Cocktail function",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Eight canapés per guest\nWaiters",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask for a quote",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Year-end braai",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Wors, chicken & steak\nSalads & pap\nDessert",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask for a quote",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Conference day",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Breakfast, lunch & tea",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask for a quote",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "recent",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent functions",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/lunch-1600.webp",
+                    "alt": "Professionals helping themselves at a buffet lunch"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/casual-1600.webp",
+                    "alt": "A relaxed conversation in the office"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/team-1600.webp",
+                    "alt": "A team gathered around laptops"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/platter-1600.webp",
+                    "alt": "A long board of finger food"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
             }
           ]
         }
       },
       {
         "key": "menu",
-        "title": "Menu",
+        "title": "This week’s menu",
         "slug": "menu",
         "is_home": false,
         "seo_title": null,
@@ -199,9 +816,43 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order for the office",
+                "buttonLabel": "Order for your team",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "This week’s menu",
+                "text": "A new menu every Monday — halaal and vegetarian every day.",
+                "primaryLabel": "Order for your team",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Lunch boxes from R95 a head"
+                  },
+                  {
+                    "text": "Order by 15:00 for tomorrow"
+                  },
+                  {
+                    "text": "30-day accounts for companies"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/rice-1600.webp",
+                    "alt": "A lunch box of rice, vegetables and chicken"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -209,41 +860,51 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Menu",
+                "heading": "Lunch boxes",
                 "intro": "",
-                "note": "Ask about allergies and dietary needs.",
+                "note": "Allergies? Tell us when you order — every box is labelled.",
                 "sections": [
                   {
-                    "name": "Platters (serves 10)",
+                    "name": "Monday & Tuesday",
                     "dishes": [
                       {
-                        "name": "Wrap platter",
-                        "description": "Chicken, beef and veg",
+                        "name": "Butter chicken & rice",
+                        "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Sandwich platter",
-                        "description": "Assorted",
+                        "name": "Beef lasagne",
+                        "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Fruit platter",
-                        "description": "Seasonal",
+                        "name": "Falafel bowl",
+                        "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/catering-corporate/rice-1600.webp",
+                    "photoAlt": "A lunch box of rice, vegetables and chicken"
                   },
                   {
-                    "name": "Lunch boxes",
+                    "name": "Wednesday & Thursday",
                     "dishes": [
                       {
-                        "name": "Chicken & rice",
-                        "description": "With salad",
+                        "name": "Peri-peri chicken",
+                        "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
                       },
                       {
                         "name": "Beef stew & pap",
@@ -252,60 +913,220 @@
                         "tags": []
                       },
                       {
-                        "name": "Vegetarian bowl",
-                        "description": "Grains and roast veg",
+                        "name": "Veg curry & roti",
+                        "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/catering-corporate/grilled-1600.webp",
+                    "photoAlt": "Grilled chicken lunches neatly packed"
                   },
                   {
-                    "name": "Breakfast",
+                    "name": "Friday",
                     "dishes": [
                       {
-                        "name": "Muffins & pastries",
+                        "name": "Fish & chips",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Yoghurt & granola cups",
+                        "name": "Chicken wraps",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Greek salad bowl",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ],
+                    "photo": "/images/templates/catering-corporate/greens-1600.webp",
+                    "photoAlt": "Fresh lunch bowls with broccoli and beans"
+                  },
+                  {
+                    "name": "Every day",
+                    "dishes": [
+                      {
+                        "name": "Fruit cup",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Juice",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Still or sparkling water",
                         "description": "",
                         "price": 0,
                         "tags": []
                       }
-                    ]
+                    ],
+                    "photo": "/images/templates/catering-corporate/bowls-1600.webp",
+                    "photoAlt": "Lunch bowls with pasta, chicken and greens"
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Menu",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "accounts",
+        "title": "Company accounts",
+        "slug": "accounts",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order for your team",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Company accounts",
+                "text": "One invoice a month, 30-day terms, and an order link for your team.",
+                "primaryLabel": "Open an account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Lunch boxes from R95 a head"
+                  },
+                  {
+                    "text": "Order by 15:00 for tomorrow"
+                  },
+                  {
+                    "text": "30-day accounts for companies"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/team-1600.webp",
+                    "alt": "A team gathered around laptops"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "open",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Opening an account",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Apply",
+                    "text": "Company details and a contact in finance."
+                  },
+                  {
+                    "title": "Approved",
+                    "text": "Usually within a day."
+                  },
+                  {
+                    "title": "Your order link",
+                    "text": "Share it with your team."
+                  },
+                  {
+                    "title": "One invoice",
+                    "text": "At the end of each month."
                   }
                 ]
               }
             },
             {
-              "id": "functions",
-              "type": "Packages",
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Functions",
-                "intro": "",
-                "items": [
+                "heading": "Open a company account",
+                "intro": "We’ll set you up within one working day.",
+                "services": [
                   {
-                    "name": "Year-end function",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Buffet or plated, staff included",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/order"
+                    "name": "Lunch boxes"
                   },
                   {
-                    "name": "Product launch",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Canapés and drinks service",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/order"
+                    "name": "Platters"
+                  },
+                  {
+                    "name": "Functions"
+                  },
+                  {
+                    "name": "All of these"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Open my account",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Company name",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Registration or VAT number",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Number of staff",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   }
                 ]
               }
@@ -314,7 +1135,110 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order for your team",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "FAQs",
+                "text": "Orders, deliveries, accounts and dietary needs.",
+                "primaryLabel": "Order for your team",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Lunch boxes from R95 a head"
+                  },
+                  {
+                    "text": "Order by 15:00 for tomorrow"
+                  },
+                  {
+                    "text": "30-day accounts for companies"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/casual-1600.webp",
+                    "alt": "A relaxed conversation in the office"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What’s the minimum order?",
+                    "answer": "Five lunch boxes, or one platter."
+                  },
+                  {
+                    "question": "When do orders close?",
+                    "answer": "15:00 the working day before."
+                  },
+                  {
+                    "question": "Where do you deliver?",
+                    "answer": "Sandton, Rosebank, Parktown, Midrand and Fourways."
+                  },
+                  {
+                    "question": "Is delivery free?",
+                    "answer": "For 10 or more boxes."
+                  },
+                  {
+                    "question": "Do you do halaal?",
+                    "answer": "Yes — every day, from certified suppliers."
+                  },
+                  {
+                    "question": "Can we pay by card?",
+                    "answer": "Yes, or on a 30-day company account."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
             }
           ]
         }
@@ -334,9 +1258,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order for the office",
+                "buttonLabel": "Order for your team",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -344,33 +1269,27 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Order for the office",
-                "intro": "Tell us what you need and when.",
+                "heading": "Order for your team",
+                "intro": "Tell us what you need — we confirm by WhatsApp within the hour.",
                 "services": [
-                  {
-                    "name": "Platters"
-                  },
                   {
                     "name": "Lunch boxes"
                   },
                   {
-                    "name": "Breakfast"
+                    "name": "Meeting platter"
+                  },
+                  {
+                    "name": "Breakfast pack"
                   },
                   {
                     "name": "Function"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Send my order",
+                "detailsLabel": "Choices and dietary needs",
+                "submitLabel": "Place my order",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
-                  {
-                    "label": "Company",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
                   {
                     "label": "Delivery date",
                     "type": "date",
@@ -378,13 +1297,19 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Number of people",
+                    "label": "Delivery time",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Delivery time",
+                    "label": "How many people?",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Company name",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
@@ -397,8 +1322,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Accounts and big orders: call us.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp for same-day questions.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -409,11 +1334,466 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Lunch boxes, meeting platters and functions for offices in Sandton, Rosebank and Midrand — on time, every time, on account."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Desk & Dish",
+      "place": "Sandton",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Lunch box",
+              "description": "A main, a side and a fruit.",
+              "duration": "per person",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Lunch box & drink",
+              "description": "Add a juice or water.",
+              "duration": "per person",
+              "price": 11500,
+              "from": false
+            },
+            {
+              "name": "Breakfast pack",
+              "description": "Muffin, yoghurt cup and fruit.",
+              "duration": "per person",
+              "price": 6500,
+              "from": false
+            },
+            {
+              "name": "Meeting platter",
+              "description": "Sandwiches, wraps and fruit.",
+              "duration": "serves 10",
+              "price": 89000,
+              "from": false
+            },
+            {
+              "name": "Coffee & tea service",
+              "description": "Urn, cups and biscuits.",
+              "duration": "serves 20",
+              "price": 42000,
+              "from": false
+            },
+            {
+              "name": "Working lunch buffet",
+              "description": "Two mains, salads, dessert.",
+              "duration": "per person",
+              "price": 16500,
+              "from": true
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "Daily lunch boxes",
+              "text": "Named, labelled and still warm at 12:00.",
+              "image": "/images/templates/catering-corporate/boxes-1600.webp",
+              "imageAlt": "Rows of packed lunch boxes with rice and vegetables",
+              "price": 9500,
+              "linkHref": "/lunch"
+            },
+            {
+              "title": "Meeting platters",
+              "text": "Sandwiches, wraps, fruit and sweet treats.",
+              "image": "/images/templates/catering-corporate/sandwiches-1600.webp",
+              "imageAlt": "A platter of finger sandwiches with olives",
+              "price": 89000,
+              "linkHref": "/platters"
+            },
+            {
+              "title": "Functions & year-ends",
+              "text": "Canapés, buffets and braais for the whole company.",
+              "image": "/images/templates/catering-corporate/lunch-1600.webp",
+              "imageAlt": "Professionals helping themselves at a buffet lunch",
+              "price": 28000,
+              "linkHref": "/functions"
+            }
+          ]
+        },
+        "home:menu": {
+          "sections": [
+            {
+              "name": "Monday & Tuesday",
+              "dishes": [
+                {
+                  "name": "Butter chicken & rice",
+                  "description": "With sambals.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Beef lasagne",
+                  "description": "Side salad.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Falafel bowl",
+                  "description": "Hummus, couscous.",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/catering-corporate/rice-1600.webp",
+              "photoAlt": "A lunch box of rice, vegetables and chicken"
+            },
+            {
+              "name": "Wednesday & Thursday",
+              "dishes": [
+                {
+                  "name": "Peri-peri chicken",
+                  "description": "Savoury rice.",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beef stew & pap",
+                  "description": "",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Veg curry & roti",
+                  "description": "",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/catering-corporate/grilled-1600.webp",
+              "photoAlt": "Grilled chicken lunches neatly packed"
+            },
+            {
+              "name": "Friday",
+              "dishes": [
+                {
+                  "name": "Fish & chips",
+                  "description": "Tartare sauce.",
+                  "price": 10500,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken wraps",
+                  "description": "Two per box.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Greek salad bowl",
+                  "description": "",
+                  "price": 9000,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/catering-corporate/greens-1600.webp",
+              "photoAlt": "Fresh lunch bowls with broccoli and beans"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Forty lunches, every name right, every day at 12:00. I don’t think about lunch any more.",
+              "name": "Kerry-Ann B.",
+              "detail": "Office manager, Sandton",
+              "rating": 5
+            },
+            {
+              "quote": "Our board meetings finally have food people actually eat.",
+              "name": "Mpho D.",
+              "detail": "Company secretary",
+              "rating": 5
+            },
+            {
+              "quote": "The monthly invoice makes finance happy too.",
+              "name": "Rajesh P.",
+              "detail": "Finance, Rosebank",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        },
+        "lunch:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        },
+        "platters:platters": {
+          "items": [
+            {
+              "name": "Sandwich platter — serves 10",
+              "price": 89000,
+              "from": false,
+              "inclusions": "30 finger sandwiches\nThree fillings",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Working lunch — serves 10",
+              "price": 129000,
+              "from": false,
+              "inclusions": "Wraps & sandwiches\nFruit platter\nSweet treats",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Breakfast meeting — serves 10",
+              "price": 75000,
+              "from": false,
+              "inclusions": "Mini muffins & croissants\nYoghurt cups\nFruit",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "platters:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        },
+        "functions:functions": {
+          "items": [
+            {
+              "name": "Cocktail function",
+              "price": 28000,
+              "from": false,
+              "inclusions": "Eight canapés per guest\nWaiters",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask for a quote",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Year-end braai",
+              "price": 32000,
+              "from": false,
+              "inclusions": "Wors, chicken & steak\nSalads & pap\nDessert",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask for a quote",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Conference day",
+              "price": 28500,
+              "from": false,
+              "inclusions": "Breakfast, lunch & tea",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask for a quote",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "functions:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "Monday & Tuesday",
+              "dishes": [
+                {
+                  "name": "Butter chicken & rice",
+                  "description": "",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Beef lasagne",
+                  "description": "",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Falafel bowl",
+                  "description": "",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/catering-corporate/rice-1600.webp",
+              "photoAlt": "A lunch box of rice, vegetables and chicken"
+            },
+            {
+              "name": "Wednesday & Thursday",
+              "dishes": [
+                {
+                  "name": "Peri-peri chicken",
+                  "description": "",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beef stew & pap",
+                  "description": "",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Veg curry & roti",
+                  "description": "",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/catering-corporate/grilled-1600.webp",
+              "photoAlt": "Grilled chicken lunches neatly packed"
+            },
+            {
+              "name": "Friday",
+              "dishes": [
+                {
+                  "name": "Fish & chips",
+                  "description": "",
+                  "price": 10500,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken wraps",
+                  "description": "",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Greek salad bowl",
+                  "description": "",
+                  "price": 9000,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ],
+              "photo": "/images/templates/catering-corporate/greens-1600.webp",
+              "photoAlt": "Fresh lunch bowls with broccoli and beans"
+            },
+            {
+              "name": "Every day",
+              "dishes": [
+                {
+                  "name": "Fruit cup",
+                  "description": "",
+                  "price": 2500,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                },
+                {
+                  "name": "Juice",
+                  "description": "",
+                  "price": 2000,
+                  "tags": []
+                },
+                {
+                  "name": "Still or sparkling water",
+                  "description": "",
+                  "price": 1500,
+                  "tags": []
+                }
+              ],
+              "photo": "/images/templates/catering-corporate/bowls-1600.webp",
+              "photoAlt": "Lunch bowls with pasta, chicken and greens"
+            }
+          ]
+        },
+        "menu:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        },
+        "accounts:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        },
+        "faqs:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        },
+        "order:contact": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "071 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": ""
+        },
+        "order:footer": {
+          "address": "Kitchen 2, 9 Wierda Road West, Sandton",
+          "phone": "011 000 0023",
+          "whatsapp": "071 000 0023",
+          "email": "orders@deskanddish.co.za",
+          "hours": "Orders Mon–Fri 07:00–16:00\nDeliveries from 07:30"
+        }
+      }
+    }
   }
 }

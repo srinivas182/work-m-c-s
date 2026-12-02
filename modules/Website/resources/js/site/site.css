@@ -309,6 +309,30 @@
   outline-offset: -10px;
 }
 
+/* Sprint 47: the office order ticket (a torn, perforated foot) and the home cook's pinned photos and note. */
+.wurk-site .s-ticket {
+  border-radius: calc(var(--s-radius) * 0.5) calc(var(--s-radius) * 0.5) 0 0;
+  -webkit-mask: radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 0 0 / 22px 100% repeat-x;
+  mask: radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 0 0 / 22px 100% repeat-x;
+  padding-bottom: 2rem;
+}
+
+.wurk-site .s-note {
+  background: color-mix(in oklab, var(--s-brand-soft) 60%, #fff3b0);
+  color: #1f1a14;
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.35);
+  font-family: var(--s-font-display);
+}
+
+.wurk-site .s-polaroid {
+  transition: transform 0.4s ease;
+}
+
+.wurk-site .s-polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 2;
+}
+
 /*
  * Short laptop screens (1366×768, 1440×900): the first screen must hold the heading, the buttons and a photo — the
  * owner's first impression (Sprint 44, found side by side with the leading themes). The display sizes step down.
@@ -337,6 +361,9 @@
   }
   .wurk-site .s-hero-stay > div:first-child > div {
     padding-top: 6rem;
+  }
+  .wurk-site :is(.s-hero-feast, .s-hero-polaroid) .s-display-xl {
+    font-size: clamp(3rem, 1rem + 3.6vw, 4.75rem);
   }
   .wurk-site .s-hero-bakery .s-display-xl {
     font-size: clamp(3rem, 1rem + 3.4vw, 4.5rem);

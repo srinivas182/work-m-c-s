@@ -469,69 +469,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "catering-events",
-    "slot": "spread",
-    "link": "https://images.pexels.com/photos/28736731/pexels-photo-28736731.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/banquet-buffet-in-enugu-nigeria-28736731/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-events",
-    "slot": "plated",
-    "link": "https://images.pexels.com/photos/17952745/pexels-photo-17952745.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/meal-with-rice-and-fried-cubes-of-aubergine-17952745/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-events",
-    "slot": "team",
-    "link": "https://images.pexels.com/photos/32805961/pexels-photo-32805961.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/indoor-event-catering-with-food-service-32805961/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-events",
-    "slot": "dessert",
-    "link": "https://images.pexels.com/photos/37803992/pexels-photo-37803992.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-wedding-cake-and-decoration-setup-37803992/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-corporate",
-    "slot": "platter",
-    "link": "https://images.pexels.com/photos/31970816/pexels-photo-31970816.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/appetizing-finger-food-platter-with-mini-sandwiches-31970816/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-corporate",
-    "slot": "lunchbox",
-    "link": "https://images.pexels.com/photos/5852333/pexels-photo-5852333.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/food-in-lunch-boxes-5852333/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-home-kitchen",
-    "slot": "meals",
-    "link": "https://images.pexels.com/photos/5852326/pexels-photo-5852326.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/packed-food-in-colorful-containers-5852326/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-home-kitchen",
-    "slot": "cake",
-    "link": "https://images.pexels.com/photos/18131293/pexels-photo-18131293.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/chocolate-birthday-cake-18131293/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "catering-home-kitchen",
-    "slot": "cook",
-    "link": "https://images.pexels.com/photos/6579075/pexels-photo-6579075.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/delighted-black-woman-with-whisk-covered-with-batter-6579075/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "spaza-corner-shop",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/30020992/pexels-photo-30020992.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -3273,6 +3210,307 @@
     "slot": "savanna",
     "link": "https://images.pexels.com/photos/6551958/pexels-photo-6551958.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/6551958/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/34079357/pexels-photo-34079357.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34079357/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "serve",
+    "link": "https://images.pexels.com/photos/28736727/pexels-photo-28736727.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28736727/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "couple",
+    "link": "https://images.pexels.com/photos/35532959/pexels-photo-35532959.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35532959/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "ceremony",
+    "link": "https://images.pexels.com/photos/35532988/pexels-photo-35532988.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35532988/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "traditional",
+    "link": "https://images.pexels.com/photos/37008377/pexels-photo-37008377.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37008377/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "setting",
+    "link": "https://images.pexels.com/photos/29810065/pexels-photo-29810065.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29810065/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "buffet",
+    "link": "https://images.pexels.com/photos/28736731/pexels-photo-28736731.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28736731/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "crowd",
+    "link": "https://images.pexels.com/photos/18541972/pexels-photo-18541972.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18541972/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "chafing",
+    "link": "https://images.pexels.com/photos/39621982/pexels-photo-39621982.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39621982/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "canapes",
+    "link": "https://images.pexels.com/photos/34321369/pexels-photo-34321369.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34321369/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "bites",
+    "link": "https://images.pexels.com/photos/38376795/pexels-photo-38376795.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38376795/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "spread",
+    "link": "https://images.pexels.com/photos/12253094/pexels-photo-12253094.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12253094/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "meats",
+    "link": "https://images.pexels.com/photos/24863059/pexels-photo-24863059.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/24863059/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "caterer",
+    "link": "https://images.pexels.com/photos/12253092/pexels-photo-12253092.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12253092/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-events",
+    "slot": "salads",
+    "link": "https://images.pexels.com/photos/33419113/pexels-photo-33419113.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33419113/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/3869649/pexels-photo-3869649.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3869649/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "meeting",
+    "link": "https://images.pexels.com/photos/9301316/pexels-photo-9301316.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301316/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/30688596/pexels-photo-30688596.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30688596/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "casual",
+    "link": "https://images.pexels.com/photos/30688593/pexels-photo-30688593.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30688593/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "lunch",
+    "link": "https://images.pexels.com/photos/18749086/pexels-photo-18749086.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18749086/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "boxes",
+    "link": "https://images.pexels.com/photos/30635720/pexels-photo-30635720.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30635720/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "bowls",
+    "link": "https://images.pexels.com/photos/36115189/pexels-photo-36115189.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36115189/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "rice",
+    "link": "https://images.pexels.com/photos/32287751/pexels-photo-32287751.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32287751/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "greens",
+    "link": "https://images.pexels.com/photos/6995300/pexels-photo-6995300.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6995300/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "grilled",
+    "link": "https://images.pexels.com/photos/30635703/pexels-photo-30635703.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30635703/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "sandwiches",
+    "link": "https://images.pexels.com/photos/16436244/pexels-photo-16436244.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16436244/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "platter",
+    "link": "https://images.pexels.com/photos/31970816/pexels-photo-31970816.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31970816/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "packing",
+    "link": "https://images.pexels.com/photos/9885085/pexels-photo-9885085.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9885085/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-corporate",
+    "slot": "scoop",
+    "link": "https://images.pexels.com/photos/6613053/pexels-photo-6613053.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6613053/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6210433/pexels-photo-6210433.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6210433/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "jollof",
+    "link": "https://images.pexels.com/photos/17952745/pexels-photo-17952745.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/17952745/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "chicken",
+    "link": "https://images.pexels.com/photos/6210449/pexels-photo-6210449.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6210449/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "cook",
+    "link": "https://images.pexels.com/photos/6579075/pexels-photo-6579075.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6579075/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "son",
+    "link": "https://images.pexels.com/photos/6947140/pexels-photo-6947140.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6947140/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "chef",
+    "link": "https://images.pexels.com/photos/31995481/pexels-photo-31995481.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31995481/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "helper",
+    "link": "https://images.pexels.com/photos/8770457/pexels-photo-8770457.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8770457/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "prep",
+    "link": "https://images.pexels.com/photos/12050951/pexels-photo-12050951.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12050951/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "falafel",
+    "link": "https://images.pexels.com/photos/1640771/pexels-photo-1640771.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1640771/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "plate",
+    "link": "https://images.pexels.com/photos/30635719/pexels-photo-30635719.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30635719/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "curry",
+    "link": "https://images.pexels.com/photos/1640769/pexels-photo-1640769.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1640769/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "containers",
+    "link": "https://images.pexels.com/photos/6414288/pexels-photo-6414288.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6414288/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "chopping",
+    "link": "https://images.pexels.com/photos/9050064/pexels-photo-9050064.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9050064/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "catering-home-kitchen",
+    "slot": "pots",
+    "link": "https://images.pexels.com/photos/37860993/pexels-photo-37860993.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37860993/",
     "licence": "Pexels licence"
   }
 ]

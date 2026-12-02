@@ -1045,45 +1045,181 @@
     }
   },
   "catering-events": {
+    "hero": {
+      "shows": "The buffet at an evening event (landscape)",
+      "search": "outdoor buffet night event"
+    },
+    "serve": {
+      "shows": "A chef serving at the buffet (portrait)",
+      "search": "african chef serving buffet"
+    },
+    "couple": {
+      "shows": "A wedding couple (portrait)",
+      "search": "african wedding couple reception"
+    },
+    "ceremony": {
+      "shows": "A wedding ceremony (landscape)",
+      "search": "african wedding ceremony family"
+    },
+    "traditional": {
+      "shows": "A traditional celebration (portrait)",
+      "search": "african traditional wedding women"
+    },
+    "setting": {
+      "shows": "A table setting (portrait)",
+      "search": "wedding table champagne"
+    },
+    "buffet": {
+      "shows": "Buffet service (landscape)",
+      "search": "catering buffet service nigeria"
+    },
+    "crowd": {
+      "shows": "Guests at the buffet (landscape)",
+      "search": "guests buffet party"
+    },
+    "chafing": {
+      "shows": "The buffet set up (portrait)",
+      "search": "gold chafing dishes buffet"
+    },
+    "canapes": {
+      "shows": "Canapés being served (landscape)",
+      "search": "canapes tray event"
+    },
+    "bites": {
+      "shows": "Finger food (landscape)",
+      "search": "appetizers catering board"
+    },
     "spread": {
-      "shows": "A generous buffet spread at an event",
-      "search": "African buffet catering"
+      "shows": "Dishes at the buffet (portrait)",
+      "search": "buffet dishes chafing africa"
     },
-    "plated": {
-      "shows": "A beautifully plated main course",
-      "search": "plated food catering"
+    "meats": {
+      "shows": "Roast meats (portrait)",
+      "search": "buffet roast meats"
     },
-    "team": {
-      "shows": "Catering staff serving guests at a wedding or function",
-      "search": "catering staff serving"
+    "caterer": {
+      "shows": "A member of the team (landscape)",
+      "search": "caterer smiling buffet"
     },
-    "dessert": {
-      "shows": "A dessert table or wedding cake",
-      "search": "dessert table wedding"
+    "salads": {
+      "shows": "An outdoor spread (landscape)",
+      "search": "outdoor buffet colorful dishes"
     }
   },
   "catering-corporate": {
-    "platter": {
-      "shows": "A meeting platter: wraps, sandwiches and fruit",
-      "search": "catering platter sandwiches"
+    "hero": {
+      "shows": "An office team at work (landscape)",
+      "search": "african women office meeting"
     },
-    "lunchbox": {
-      "shows": "Neatly packed lunch boxes ready to deliver",
-      "search": "lunch boxes delivery"
+    "meeting": {
+      "shows": "A meeting (landscape)",
+      "search": "black business meeting office"
+    },
+    "team": {
+      "shows": "A team at work (portrait)",
+      "search": "business meeting lagos office"
+    },
+    "casual": {
+      "shows": "Colleagues talking (landscape)",
+      "search": "casual office meeting africa"
+    },
+    "lunch": {
+      "shows": "An office lunch (landscape)",
+      "search": "business buffet lunch"
+    },
+    "boxes": {
+      "shows": "Lunch boxes ready to go (landscape)",
+      "search": "meal prep containers rice"
+    },
+    "bowls": {
+      "shows": "Lunch bowls (landscape)",
+      "search": "meal prep trays pasta chicken"
+    },
+    "rice": {
+      "shows": "A single lunch box (landscape)",
+      "search": "lunch box rice vegetables"
+    },
+    "greens": {
+      "shows": "Healthy bowls (landscape)",
+      "search": "healthy meal prep broccoli"
+    },
+    "grilled": {
+      "shows": "Grilled chicken lunches (portrait)",
+      "search": "meal prep grilled chicken rice"
+    },
+    "sandwiches": {
+      "shows": "A meeting platter (landscape)",
+      "search": "mini sandwiches platter"
+    },
+    "platter": {
+      "shows": "Finger food on a board (portrait)",
+      "search": "finger food platter board"
+    },
+    "packing": {
+      "shows": "Orders being packed (portrait)",
+      "search": "packing food paper bags takeout"
+    },
+    "scoop": {
+      "shows": "A lunch being packed (portrait)",
+      "search": "scooping food takeout box"
     }
   },
   "catering-home-kitchen": {
-    "meals": {
-      "shows": "Weekly meal-prep containers, neatly packed",
-      "search": "meal prep containers"
+    "hero": {
+      "shows": "This week’s main dish (square)",
+      "search": "african roasted meat bowl"
     },
-    "cake": {
-      "shows": "A home-baked celebration cake",
-      "search": "homemade birthday cake"
+    "jollof": {
+      "shows": "A favourite dish (square)",
+      "search": "jollof rice plantain plate"
+    },
+    "chicken": {
+      "shows": "A family meal (square)",
+      "search": "african meal chicken plantain corn"
     },
     "cook": {
-      "shows": "The cook in a home kitchen, smiling",
-      "search": "African woman cooking kitchen"
+      "shows": "The cook at home (portrait)",
+      "search": "black woman cooking whisk happy"
+    },
+    "son": {
+      "shows": "Family helping in the kitchen (landscape)",
+      "search": "black man mixing bowl kitchen"
+    },
+    "chef": {
+      "shows": "A smiling cook (portrait)",
+      "search": "smiling african chef apron"
+    },
+    "helper": {
+      "shows": "Getting ready in the kitchen (portrait)",
+      "search": "man apron kitchen vegetables"
+    },
+    "prep": {
+      "shows": "Meal-prep boxes (landscape)",
+      "search": "meal prep boxes colorful"
+    },
+    "falafel": {
+      "shows": "Vegetarian meal boxes (landscape)",
+      "search": "meal prep falafel boxes"
+    },
+    "plate": {
+      "shows": "A balanced meal (portrait)",
+      "search": "meal prep rice beans chicken"
+    },
+    "curry": {
+      "shows": "Plant-based boxes (portrait)",
+      "search": "vegan lunch boxes curry"
+    },
+    "containers": {
+      "shows": "Food being packed (landscape)",
+      "search": "food containers kitchen table"
+    },
+    "chopping": {
+      "shows": "Fresh ingredients (landscape)",
+      "search": "hands slicing vegetables board"
+    },
+    "pots": {
+      "shows": "Cooking for a crowd (landscape)",
+      "search": "african woman cooking pots outdoors"
     }
   },
   "spaza-corner-shop": {

@@ -16,9 +16,10 @@ const HEAVY = {
     'Website/resources/js/pages/Editor.tsx': 210,
     'Website/resources/js/pages/Branding.tsx': 80,
     'Platform/resources/js/pages/DesignSystem.tsx': 80,
-    'Website/resources/js/pages/Preview.tsx': 44,
-    'Website/resources/js/pages/TemplatePreview.tsx': 44,
+    'Website/resources/js/pages/Preview.tsx': 48,
+    'Website/resources/js/pages/TemplatePreview.tsx': 48,
 };
+// Sprint 46–47: +4 KB for six more hero layouts, the menu card and board, and room suites.
 // Sprint 44–45: +10 KB / +4 KB for the Signature design library (14 hero layouts, product shelves, the class programme) that every preview renders.
 
 const manifest = JSON.parse(readFileSync('public/build/manifest.json', 'utf8'));

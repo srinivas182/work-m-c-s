@@ -944,3 +944,14 @@ describe('prefill (Sprint 46: the guesthouse booking bar)', () => {
     expect(form.querySelector('textarea')?.value).toBe('Hello');
   });
 });
+
+describe('prefill (Sprint 47: the event caterer’s occasions)', () => {
+  it('chooses the occasion in the service list, ignoring case, and leaves it alone when nothing matches', () => {
+    document.body.innerHTML = `<form><select name="service"><option>Corporate</option><option>Wedding</option></select></form>`;
+    const form = document.querySelector('form') as HTMLElement;
+    prefill(form, '?service=wedding');
+    expect(form.querySelector('select')?.value).toBe('Wedding');
+    prefill(form, '?service=Funeral');
+    expect(form.querySelector('select')?.value).toBe('Wedding');
+  });
+});

@@ -3,13 +3,14 @@
   "key": "catering-home-kitchen",
   "name": "Home kitchen & meal prep",
   "position": 3,
-  "description": "Homely and personal: weekly meals, braai packs, cakes and orders to collect.",
+  "description": "Signature polaroid: a home cook — this week’s dishes pinned beside a note with when to order, the weekly menu, meal plans, family trays, small parties and a simple order form.",
   "definition": {
     "branding": {
-      "primary": "#B45309",
-      "secondary": "#65A30D",
-      "font_pairing": "friendly",
-      "corners": "round"
+      "primary": "#3F7D20",
+      "secondary": "#E4572E",
+      "font_pairing": "homely",
+      "corners": "round",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -19,12 +20,47 @@
           "page": "menu"
         },
         {
-          "label": "Order",
+          "label": "Meal plans",
           "type": "page",
-          "page": "order"
+          "page": "plans"
+        },
+        {
+          "label": "Family trays",
+          "type": "page",
+          "page": "family"
+        },
+        {
+          "label": "Parties",
+          "type": "page",
+          "page": "parties"
+        },
+        {
+          "label": "My story",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "This week’s menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Home-cooked meals, cakes and meal prep",
-        "seo_description": null,
+        "seo_title": "Home-cooked meals delivered — weekly meal prep and family trays | {{business}}",
+        "seo_description": "Weekly home-cooked meals, meal plans and family trays from a certified home kitchen. Order by Thursday, delivered Sunday.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +94,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order",
+                "buttonLabel": "Order this week",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Order now",
+                "linkHref": "/order",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -68,29 +117,52 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Home cooking, ready when you are",
-                "text": "Weekly meals, family trays, braai packs and cakes — made in my kitchen, ready to collect or delivered nearby.",
-                "primaryLabel": "Order",
+                "layout": "polaroid",
+                "heading": "Home cooking, delivered on Sunday.",
+                "text": "Proper home-cooked meals for your week — stews, curries, jollof and veggie bowls, cooked in my kitchen in Soweto and frozen or chilled for you.",
+                "primaryLabel": "Order this week",
                 "primaryHref": "/order",
                 "secondaryLabel": "This week’s menu",
                 "secondaryHref": "/menu",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/catering-home-kitchen/meals-1600.webp",
-                    "alt": "Weekly meals in containers"
+                    "text": "Order by Thursday 18:00"
                   },
                   {
-                    "src": "/images/templates/catering-home-kitchen/cake-1600.webp",
-                    "alt": "A home-baked celebration cake"
+                    "text": "Delivered Sunday afternoon"
                   },
                   {
-                    "src": "/images/templates/catering-home-kitchen/cook-1600.webp",
-                    "alt": "The cook in her kitchen"
+                    "text": "Soweto & Joburg South"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/hero-1600.webp",
+                    "alt": "A bowl of slow-roasted beef with herbs"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/jollof-1600.webp",
+                    "alt": "Jollof rice with fried plantain"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/chicken-1600.webp",
+                    "alt": "Chicken, corn and plantain on the table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Home kitchen · Soweto"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "From my kitchen",
+                "text": "I cook the way my mother taught me — slowly, with real stock and no shortcuts. If you wouldn’t serve it to your family, I won’t serve it to yours.",
+                "signature": "",
+                "linkLabel": "My story",
+                "linkHref": "/about"
               }
             },
             {
@@ -98,18 +170,28 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "This week",
-                "intro": "The menu changes every week. Order by Wednesday for Friday collection.",
+                "heading": "This week’s menu",
+                "intro": "Single portions, frozen or chilled. Reheat in 5 minutes.",
                 "note": "",
                 "sections": [
                   {
-                    "name": "Meals",
+                    "name": "Mains",
                     "dishes": [
                       {
-                        "name": "Chicken curry & rice",
-                        "description": "Serves 1 or a family tray",
+                        "name": "Oxtail & samp",
+                        "description": "Slow-cooked for six hours.",
                         "price": 0,
                         "tags": []
+                      },
+                      {
+                        "name": "Chicken curry & rice",
+                        "description": "Durban-style, medium.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
                       },
                       {
                         "name": "Beef stew & dumplings",
@@ -118,7 +200,7 @@
                         "tags": []
                       },
                       {
-                        "name": "Veg lasagne",
+                        "name": "Jollof rice & chicken",
                         "description": "",
                         "price": 0,
                         "tags": []
@@ -126,63 +208,158 @@
                     ]
                   },
                   {
-                    "name": "Bakes",
+                    "name": "Veggie & light",
                     "dishes": [
                       {
-                        "name": "Scones",
-                        "description": "Per dozen",
+                        "name": "Lentil bobotie",
+                        "description": "With yellow rice.",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       },
                       {
-                        "name": "Vetkoek",
-                        "description": "Per dozen",
+                        "name": "Chickpea curry",
+                        "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
                       },
                       {
-                        "name": "Celebration cake",
-                        "description": "Order 3 days ahead",
+                        "name": "Roast veg & feta bowl",
+                        "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
                     ]
+                  }
+                ],
+                "layout": "card",
+                "kicker": "Menu",
+                "linkLabel": "Order this week",
+                "linkHref": "/order"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Meal plans",
+                "intro": "Subscribe weekly and get every fifth week free.",
+                "items": [
+                  {
+                    "name": "Five lunches",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Five single portions\nMix and match",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Family week",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three family trays (serve 4)\nFree delivery",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Ten-meal freezer pack",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Ten single portions\nLabelled & dated",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
                   }
                 ]
               }
             },
             {
-              "id": "story",
+              "id": "trays",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Family trays",
+                "intro": "Order by Thursday 18:00 for Sunday.",
+                "category": "",
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Order ahead",
+                "linkLabel": "All trays",
+                "linkHref": "/family"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose",
+                    "text": "From this week’s menu, by Thursday 18:00."
+                  },
+                  {
+                    "title": "Pay",
+                    "text": "Card, EFT or SnapScan."
+                  },
+                  {
+                    "title": "Delivered",
+                    "text": "Sunday afternoon, chilled or frozen."
+                  },
+                  {
+                    "title": "Enjoy",
+                    "text": "Reheat in five minutes."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "kitchen",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "From my kitchen to your table",
-                "text": "Tell people who you are, how you learnt to cook, and what makes your food special.",
-                "image": "/images/templates/catering-home-kitchen/cook-1600.webp",
-                "imageAlt": "The cook in her kitchen",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "A real kitchen, inspected and certified",
+                "text": "I cook in a registered home kitchen with a certificate of acceptability from the City of Johannesburg. Everything is cooled quickly, packed in BPA-free containers and labelled with the date and what’s in it.",
+                "image": "/images/templates/catering-home-kitchen/son-1600.webp",
+                "imageAlt": "Sipho mixing in the kitchen",
+                "imageSide": "left",
+                "buttonLabel": "My story",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Safe & clean",
+                "image2": "/images/templates/catering-home-kitchen/containers-1600.webp",
+                "image2Alt": "Dishes cooling in containers before packing"
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Collection: Fridays 14:00–18:00 and Saturdays 09:00–12:00."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Collection point",
-                "address": "",
-                "landmark": "Tell people where to collect — a street, a complex or a landmark.",
-                "showMap": true
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
@@ -190,35 +367,58 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Good to know",
+                "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do you deliver?",
-                    "answer": "Nearby, for a small fee. Collection is free."
+                    "question": "Where do you deliver?",
+                    "answer": "Soweto, Joburg South and the CBD — collection in Orlando West too."
                   },
                   {
-                    "question": "How do I pay?",
-                    "answer": "Pay when you order to confirm it."
+                    "question": "How long do meals keep?",
+                    "answer": "Four days chilled, three months frozen."
                   },
                   {
-                    "question": "Can you cook for my party?",
-                    "answer": "Yes — order family trays a week ahead."
+                    "question": "Can you cater for allergies?",
+                    "answer": "Tell me when you order — every meal is labelled."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Delivery, storage and allergies.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Your week, sorted by Sunday.",
+                "text": "Order by Thursday 18:00.",
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "layout": "photo",
+                "kicker": "Order",
+                "image": "/images/templates/catering-home-kitchen/chef-1600.webp",
+                "imageAlt": "A cheerful cook in her apron"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
             }
           ]
         }
       },
       {
         "key": "menu",
-        "title": "Menu",
+        "title": "This week’s menu",
         "slug": "menu",
         "is_home": false,
         "seo_title": null,
@@ -231,49 +431,51 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order",
+                "buttonLabel": "Order this week",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "trays",
-              "type": "ServicesPrices",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Family trays & packs",
-                "intro": "",
-                "note": "",
-                "items": [
+                "layout": "polaroid",
+                "heading": "This week’s menu",
+                "text": "A new menu every Monday — order by Thursday 18:00.",
+                "primaryLabel": "Order this week",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "name": "Family tray",
-                    "description": "Serves 4–6",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Order by Thursday 18:00"
                   },
                   {
-                    "name": "Braai pack",
-                    "description": "Wors, chops, chicken — for 4",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Delivered Sunday afternoon"
                   },
                   {
-                    "name": "Salads",
-                    "description": "Potato, coleslaw or beetroot",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Celebration cake",
-                    "description": "20 cm, choice of flavour",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Soweto & Joburg South"
                   }
-                ]
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/jollof-1600.webp",
+                    "alt": "Jollof rice with fried plantain"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/plate-1600.webp",
+                    "alt": "A balanced box of rice, beans, chicken and vegetables"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/chopping-1600.webp",
+                    "alt": "Chopping vegetables on a wooden board"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -281,18 +483,28 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Weekly meals",
+                "heading": "Menu",
                 "intro": "",
-                "note": "Tell me about allergies when you order.",
+                "note": "Single portions unless stated. Allergies? Tell me when you order.",
                 "sections": [
                   {
-                    "name": "This week",
+                    "name": "Mains",
                     "dishes": [
+                      {
+                        "name": "Oxtail & samp",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
                       {
                         "name": "Chicken curry & rice",
                         "description": "",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
                       },
                       {
                         "name": "Beef stew & dumplings",
@@ -301,12 +513,574 @@
                         "tags": []
                       },
                       {
-                        "name": "Veg lasagne",
+                        "name": "Jollof rice & chicken",
                         "description": "",
                         "price": 0,
                         "tags": []
                       }
                     ]
+                  },
+                  {
+                    "name": "Veggie & light",
+                    "dishes": [
+                      {
+                        "name": "Lentil bobotie",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Chickpea curry",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Roast veg & feta bowl",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Sides",
+                    "dishes": [
+                      {
+                        "name": "Chakalaka",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Creamy spinach",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Pap",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Sweet",
+                    "dishes": [
+                      {
+                        "name": "Malva pudding",
+                        "description": "Two portions.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Koeksisters",
+                        "description": "Six.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  }
+                ],
+                "layout": "card",
+                "kicker": "Menu",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "plans",
+        "title": "Meal plans",
+        "slug": "plans",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Meal plans",
+                "text": "Lunches for the week, freezer packs, or a weekly family plan.",
+                "primaryLabel": "Order this week",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Order by Thursday 18:00"
+                  },
+                  {
+                    "text": "Delivered Sunday afternoon"
+                  },
+                  {
+                    "text": "Soweto & Joburg South"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/prep-1600.webp",
+                    "alt": "Colourful meal-prep boxes with grains and vegetables"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/plate-1600.webp",
+                    "alt": "A balanced box of rice, beans, chicken and vegetables"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/falafel-1600.webp",
+                    "alt": "Four meal boxes with falafel, rice and salad"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Choose a plan",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Five lunches",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Five single portions\nMix and match",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Family week",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three family trays (serve 4)\nFree delivery",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Ten-meal freezer pack",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Ten single portions\nLabelled & dated",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "subscribe",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Subscribe and save",
+                "text": "Weekly subscribers get every fifth week free and first pick of the specials. Skip a week whenever you like — just WhatsApp me by Wednesday."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "family",
+        "title": "Family trays",
+        "slug": "family",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Family trays",
+                "text": "Big trays for Sunday lunch, busy weeks and visitors.",
+                "primaryLabel": "Order this week",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Order by Thursday 18:00"
+                  },
+                  {
+                    "text": "Delivered Sunday afternoon"
+                  },
+                  {
+                    "text": "Soweto & Joburg South"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/chicken-1600.webp",
+                    "alt": "Chicken, corn and plantain on the table"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/jollof-1600.webp",
+                    "alt": "Jollof rice with fried plantain"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/hero-1600.webp",
+                    "alt": "A bowl of slow-roasted beef with herbs"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "trays",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Trays to order",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12",
+                "layout": "shelf",
+                "kicker": "Order ahead"
+              }
+            },
+            {
+              "id": "sunday",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Sunday lunch",
+                "text": "Order a Sunday lunch tray — roast chicken, rice, chakalaka, beetroot and creamy spinach for six — and spend Sunday with your family instead of in the kitchen."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "parties",
+        "title": "Small parties",
+        "slug": "parties",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Small parties",
+                "text": "Birthdays, baby showers and stokvel days — food for 10 to 50.",
+                "primaryLabel": "Ask about your party",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Order by Thursday 18:00"
+                  },
+                  {
+                    "text": "Delivered Sunday afternoon"
+                  },
+                  {
+                    "text": "Soweto & Joburg South"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/pots-1600.webp",
+                    "alt": "Three-legged pots cooking over a fire"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/chicken-1600.webp",
+                    "alt": "Chicken, corn and plantain on the table"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/prep-1600.webp",
+                    "alt": "Colourful meal-prep boxes with grains and vegetables"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "parties",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Party food",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Party for 10",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Two mains, three sides\nDessert",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Party for 25",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three mains, four sides\nDessert & salads",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Stokvel day for 50",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Pots of stew, pap & sides\nServing dishes",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pots",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Cooked in the big pots",
+                "text": "For bigger days I cook outdoors in three-legged pots, the way it’s always been done at home — and deliver the pots hot to your door.",
+                "image": "/images/templates/catering-home-kitchen/pots-1600.webp",
+                "imageAlt": "Three-legged pots cooking over a fire",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "My story",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "My story",
+                "text": "Cooking for neighbours since 2018.",
+                "primaryLabel": "This week’s menu",
+                "primaryHref": "/menu",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Order by Thursday 18:00"
+                  },
+                  {
+                    "text": "Delivered Sunday afternoon"
+                  },
+                  {
+                    "text": "Soweto & Joburg South"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/cook-1600.webp",
+                    "alt": "Thandi laughing with a whisk in her kitchen"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/son-1600.webp",
+                    "alt": "Sipho mixing in the kitchen"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/chef-1600.webp",
+                    "alt": "A cheerful cook in her apron"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "My story",
+                "text": "When I lost my office job in 2018, I started cooking lunches for the neighbours. Now my son Sipho delivers on Sundays, my sister helps on Saturdays, and three hundred families eat from my kitchen every week.",
+                "signature": "Thandi Mokoena",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The family",
+                "intro": "",
+                "people": []
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Certified",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Certificate of acceptability",
+                    "logo": "",
+                    "detail": "City of Johannesburg"
+                  },
+                  {
+                    "name": "Food handlers’ course",
+                    "logo": "",
+                    "detail": "Completed 2023"
+                  },
+                  {
+                    "name": "Insured",
+                    "logo": "",
+                    "detail": "Product liability cover"
                   }
                 ]
               }
@@ -315,7 +1089,118 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "FAQs",
+                "text": "Delivery, storage, allergies and payment.",
+                "primaryLabel": "Order this week",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Order by Thursday 18:00"
+                  },
+                  {
+                    "text": "Delivered Sunday afternoon"
+                  },
+                  {
+                    "text": "Soweto & Joburg South"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/containers-1600.webp",
+                    "alt": "Dishes cooling in containers before packing"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/plate-1600.webp",
+                    "alt": "A balanced box of rice, beans, chicken and vegetables"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/curry-1600.webp",
+                    "alt": "Vegan lunch boxes with chickpea curry and rice"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Where do you deliver?",
+                    "answer": "Soweto, Joburg South and the CBD."
+                  },
+                  {
+                    "question": "When do orders close?",
+                    "answer": "Thursday 18:00."
+                  },
+                  {
+                    "question": "How long do meals keep?",
+                    "answer": "Four days chilled, three months frozen."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Card, EFT or SnapScan."
+                  },
+                  {
+                    "question": "Can I collect?",
+                    "answer": "Yes, in Orlando West on Sunday afternoon."
+                  },
+                  {
+                    "question": "Do you cook halaal?",
+                    "answer": "Not at the moment, sorry."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
             }
           ]
         }
@@ -335,9 +1220,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order",
+                "buttonLabel": "Order this week",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -345,38 +1231,41 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Place an order",
-                "intro": "Choose what you’d like and when you’ll collect.",
+                "heading": "Order this week",
+                "intro": "Tell me what you’d like — I’ll confirm on WhatsApp with the total and a payment link.",
                 "services": [
                   {
-                    "name": "Weekly meals"
+                    "name": "Single meals"
+                  },
+                  {
+                    "name": "Meal plan"
                   },
                   {
                     "name": "Family tray"
                   },
                   {
-                    "name": "Braai pack"
-                  },
-                  {
-                    "name": "Cake"
-                  },
-                  {
-                    "name": "Bakes"
+                    "name": "Small party"
                   }
                 ],
-                "detailsLabel": "Tell us more",
+                "detailsLabel": "Allergies or anything else?",
                 "submitLabel": "Send my order",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Collection or delivery date",
-                    "type": "date",
+                    "label": "Delivery or collection",
+                    "type": "choice",
+                    "choices": "Delivery, Collection",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Your area",
+                    "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Quantity and details",
+                    "label": "Your order",
                     "type": "long",
                     "choices": "",
                     "required": "yes"
@@ -389,8 +1278,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact me",
-                "intro": "WhatsApp is quickest.",
+                "heading": "WhatsApp me",
+                "intro": "Quickest for questions.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -401,11 +1290,499 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Home-cooked weekly meals, family trays and party food from my kitchen in Soweto — ordered by Thursday, delivered on Sunday."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mama Thandi’s Kitchen",
+      "place": "Soweto",
+      "blocks": {
+        "home:menu": {
+          "sections": [
+            {
+              "name": "Mains",
+              "dishes": [
+                {
+                  "name": "Oxtail & samp",
+                  "description": "Slow-cooked for six hours.",
+                  "price": 12000,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken curry & rice",
+                  "description": "Durban-style, medium.",
+                  "price": 8500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beef stew & dumplings",
+                  "description": "",
+                  "price": 9000,
+                  "tags": []
+                },
+                {
+                  "name": "Jollof rice & chicken",
+                  "description": "",
+                  "price": 8500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Veggie & light",
+              "dishes": [
+                {
+                  "name": "Lentil bobotie",
+                  "description": "With yellow rice.",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Chickpea curry",
+                  "description": "",
+                  "price": 7000,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                },
+                {
+                  "name": "Roast veg & feta bowl",
+                  "description": "",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "home:plans": {
+          "items": [
+            {
+              "name": "Five lunches",
+              "price": 38000,
+              "from": false,
+              "inclusions": "Five single portions\nMix and match",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Family week",
+              "price": 69000,
+              "from": false,
+              "inclusions": "Three family trays (serve 4)\nFree delivery",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Ten-meal freezer pack",
+              "price": 72000,
+              "from": false,
+              "inclusions": "Ten single portions\nLabelled & dated",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "home:trays": {
+          "samples": [
+            {
+              "name": "Chicken curry tray, serves 4",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/plate-1600.webp"
+            },
+            {
+              "name": "Jollof & chicken tray, serves 4",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/jollof-1600.webp"
+            },
+            {
+              "name": "Veggie bowls, box of 4",
+              "price_cents": 26000,
+              "compare_at_cents": 29000,
+              "photo": "/images/templates/catering-home-kitchen/falafel-1600.webp"
+            },
+            {
+              "name": "Chickpea curry, box of 4",
+              "price_cents": 25000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/curry-1600.webp"
+            },
+            {
+              "name": "Meal-prep five pack",
+              "price_cents": 38000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/prep-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Like having my mother cook for me again. The oxtail is unreal.",
+              "name": "Lindiwe S.",
+              "detail": "Weekly customer",
+              "rating": 5
+            },
+            {
+              "quote": "Five lunches on Sunday and I don’t think about food all week.",
+              "name": "Kabelo T.",
+              "detail": "Five-lunch plan",
+              "rating": 5
+            },
+            {
+              "quote": "Her jollof is the best this side of Lagos — and I would know.",
+              "name": "Funmi A.",
+              "detail": "Family trays",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "home:promise": {
+          "signature": "Thandi Mokoena"
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "Mains",
+              "dishes": [
+                {
+                  "name": "Oxtail & samp",
+                  "description": "",
+                  "price": 12000,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken curry & rice",
+                  "description": "",
+                  "price": 8500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beef stew & dumplings",
+                  "description": "",
+                  "price": 9000,
+                  "tags": []
+                },
+                {
+                  "name": "Jollof rice & chicken",
+                  "description": "",
+                  "price": 8500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Veggie & light",
+              "dishes": [
+                {
+                  "name": "Lentil bobotie",
+                  "description": "",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Chickpea curry",
+                  "description": "",
+                  "price": 7000,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                },
+                {
+                  "name": "Roast veg & feta bowl",
+                  "description": "",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Sides",
+              "dishes": [
+                {
+                  "name": "Chakalaka",
+                  "description": "",
+                  "price": 3000,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                },
+                {
+                  "name": "Creamy spinach",
+                  "description": "",
+                  "price": 3000,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Pap",
+                  "description": "",
+                  "price": 2000,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Sweet",
+              "dishes": [
+                {
+                  "name": "Malva pudding",
+                  "description": "Two portions.",
+                  "price": 5500,
+                  "tags": []
+                },
+                {
+                  "name": "Koeksisters",
+                  "description": "Six.",
+                  "price": 4500,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "menu:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "plans:plans": {
+          "items": [
+            {
+              "name": "Five lunches",
+              "price": 38000,
+              "from": false,
+              "inclusions": "Five single portions\nMix and match",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Family week",
+              "price": 69000,
+              "from": false,
+              "inclusions": "Three family trays (serve 4)\nFree delivery",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Ten-meal freezer pack",
+              "price": 72000,
+              "from": false,
+              "inclusions": "Ten single portions\nLabelled & dated",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "plans:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "family:trays": {
+          "samples": [
+            {
+              "name": "Chicken curry tray, serves 4",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/plate-1600.webp"
+            },
+            {
+              "name": "Jollof & chicken tray, serves 4",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/jollof-1600.webp"
+            },
+            {
+              "name": "Veggie bowls, box of 4",
+              "price_cents": 26000,
+              "compare_at_cents": 29000,
+              "photo": "/images/templates/catering-home-kitchen/falafel-1600.webp"
+            },
+            {
+              "name": "Chickpea curry, box of 4",
+              "price_cents": 25000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/curry-1600.webp"
+            },
+            {
+              "name": "Meal-prep five pack",
+              "price_cents": 38000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/catering-home-kitchen/prep-1600.webp"
+            }
+          ]
+        },
+        "family:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "parties:parties": {
+          "items": [
+            {
+              "name": "Party for 10",
+              "price": 145000,
+              "from": false,
+              "inclusions": "Two mains, three sides\nDessert",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Party for 25",
+              "price": 340000,
+              "from": false,
+              "inclusions": "Three mains, four sides\nDessert & salads",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Stokvel day for 50",
+              "price": 620000,
+              "from": false,
+              "inclusions": "Pots of stew, pap & sides\nServing dishes",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "parties:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Thandi Mokoena",
+              "role": "Cook & owner",
+              "bio": "Recipes from my mother’s kitchen.",
+              "photo": "/images/templates/catering-home-kitchen/cook-1600.webp"
+            },
+            {
+              "name": "Sipho Mokoena",
+              "role": "Deliveries & orders",
+              "bio": "On the road every Sunday.",
+              "photo": "/images/templates/catering-home-kitchen/son-1600.webp"
+            },
+            {
+              "name": "Lerato Dube",
+              "role": "Kitchen helper",
+              "bio": "Saturdays and big parties.",
+              "photo": "/images/templates/catering-home-kitchen/helper-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "faqs:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "order:contact": {
+          "address": "Orlando West, Soweto",
+          "phone": "071 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": ""
+        },
+        "order:footer": {
+          "address": "Orlando West, Soweto (collection by arrangement)",
+          "phone": "011 000 0024",
+          "whatsapp": "071 000 0024",
+          "email": "orders@mamathandiskitchen.co.za",
+          "hours": "Orders until Thursday 18:00\nDeliveries Sunday 14:00–18:00"
+        },
+        "home:promo": {
+          "text": "New this week: oxtail with samp — limited to 30 portions."
+        }
+      }
+    }
   }
 }
