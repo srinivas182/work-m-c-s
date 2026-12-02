@@ -3,13 +3,14 @@
   "key": "funeral-home",
   "name": "Funeral home",
   "position": 1,
-  "description": "Calm and dignified: a 24-hour line, what to do first, services and plans.",
+  "description": "Signature editorial: a funeral home — calm and dignified, the 24-hour line first, what to do when someone dies, funerals and repatriation, packages with prices, the chapel and a callback form.",
   "definition": {
     "branding": {
-      "primary": "#1F2937",
-      "secondary": "#A16207",
-      "font_pairing": "elegant",
-      "corners": "soft"
+      "primary": "#1E293B",
+      "secondary": "#C8A96A",
+      "font_pairing": "classic",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -19,17 +20,37 @@
           "page": "first-steps"
         },
         {
-          "label": "Funeral plans",
+          "label": "Services",
           "type": "page",
-          "page": "plans"
+          "page": "services"
+        },
+        {
+          "label": "Repatriation",
+          "type": "page",
+          "page": "repatriation"
+        },
+        {
+          "label": "Packages",
+          "type": "page",
+          "page": "packages"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Contact",
           "type": "page",
           "page": "contact"
-        }
-      ],
-      "footer": [
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Funeral home — 24-hour service, arrangements and funeral plans",
-        "seo_description": null,
+        "seo_title": "Funeral home — {{business}}",
+        "seo_description": "A family funeral home: collection 24 hours a day, funerals in every tradition, repatriation across Southern Africa and help with funeral policy claims.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,22 +84,11 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Call us, day or night",
+                "buttonLabel": "Call us, 24 hours",
                 "buttonHref": "/contact",
-                "sticky": true
-              }
-            },
-            {
-              "id": "promo",
-              "type": "PromotionBanner",
-              "version": 1,
-              "props": {
-                "text": "We answer 24 hours a day, every day",
-                "linkLabel": "Contact us",
-                "linkHref": "/contact",
-                "tone": "dark",
-                "starts": "",
-                "ends": ""
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -86,21 +96,44 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "With care, dignity and respect",
-                "text": "We look after your loved one and your family — from the first call to the graveside.",
-                "primaryLabel": "Call us, day or night",
+                "layout": "editorial",
+                "heading": "We’ll take care of everything.",
+                "text": "When someone you love dies, call us at any hour. We’ll come to you, explain each step gently, and arrange a funeral that honours them — in your language and your tradition.",
+                "primaryLabel": "Call us, 24 hours",
                 "primaryHref": "/contact",
                 "secondaryLabel": "What to do first",
                 "secondaryHref": "/first-steps",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/funeral-home/hero-1600.webp",
-                    "alt": "White lilies in soft light"
+                    "text": "24 hours a day, every day"
+                  },
+                  {
+                    "text": "Repatriation across Southern Africa"
+                  },
+                  {
+                    "text": "Funeral cover accepted"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/room-1600.webp",
+                    "alt": "The chapel set with flowers and candles"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Funeral home · Mthatha"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "We have cared for families in the Eastern Cape for three generations. Whatever you need — a church service, a traditional burial at home, a cremation — we will be with you from the first call to the last prayer.",
+                "signature": "The Ngcobo family",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -108,66 +141,131 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "When someone has died",
+                "heading": "When someone dies",
                 "intro": "",
                 "items": [
                   {
                     "title": "Call us",
-                    "text": "Any time, day or night. We come to the home or hospital."
+                    "text": "Day or night — we come to the home, hospital or hospice."
                   },
                   {
-                    "title": "Paperwork",
+                    "title": "Papers",
                     "text": "We help with the death certificate and Home Affairs."
                   },
                   {
-                    "title": "Plan the service",
-                    "text": "Church, home or graveside — your traditions, your way."
+                    "title": "Plan",
+                    "text": "Meet at your home or ours to plan the service."
                   },
                   {
-                    "title": "The day",
-                    "text": "Transport, tent, chairs and catering if you need them."
+                    "title": "Farewell",
+                    "text": "The service, the burial or cremation, and after-tears."
                   }
                 ]
               }
             },
             {
               "id": "services",
-              "type": "ServicesPrices",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "How we help",
-                "intro": "We explain every cost before you decide.",
-                "note": "",
+                "kicker": "Our services",
+                "heading": "Every farewell, with dignity",
+                "intro": "",
                 "items": [
                   {
-                    "name": "Funeral arrangements",
-                    "description": "Collection, care and preparation",
-                    "duration": "",
+                    "title": "Funerals & burials",
+                    "text": "Church, home or graveside services.",
+                    "image": "/images/templates/funeral-home/flowers-1600.webp",
+                    "imageAlt": "White flowers and dried grasses beside the casket",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/services"
                   },
                   {
-                    "name": "Repatriation",
-                    "description": "Bringing loved ones home, across provinces and borders",
-                    "duration": "",
+                    "title": "Repatriation",
+                    "text": "Home to the village, across borders.",
+                    "image": "/images/templates/funeral-home/side-1600.webp",
+                    "imageAlt": "The chapel from the side, light from the windows",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/repatriation"
                   },
                   {
-                    "name": "Cremation",
-                    "description": "With a memorial service if you wish",
-                    "duration": "",
+                    "title": "Cremations",
+                    "text": "With a memorial service if you wish.",
+                    "image": "/images/templates/funeral-home/candles-1600.webp",
+                    "imageAlt": "Candles lit at the foot of the casket",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Tent, chairs and catering",
-                    "description": "For the service and gathering",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "linkHref": "/services"
                   }
                 ]
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Funeral packages",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Simple",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Collection and care\nA wooden coffin\nHearse and one family car",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Talk to us",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Family",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "A polished casket\nTent, chairs and catering for 150\nProgrammes and flowers",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Talk to us",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Heritage",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "A premium casket\nTwo family cars and a bus\nTent, catering for 300, livestream",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Talk to us",
+                    "buttonHref": "/contact"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "care",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How we care",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Gentle guidance",
+                    "text": "One funeral director with you throughout."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Your language",
+                    "text": "isiXhosa, Sesotho and English."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Cover accepted",
+                    "text": "We claim from your funeral policy for you."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Care"
               }
             },
             {
@@ -175,31 +273,108 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Our chapel",
-                "text": "Describe your chapel, mortuary facilities and fleet, so families know their loved one is cared for.",
-                "image": "/images/templates/funeral-home/chapel-1600.webp",
-                "imageAlt": "The chapel set for a service",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Our chapel and family room",
+                "text": "A quiet chapel for viewings and services, and a family room where you can sit, pray and make arrangements in private — with tea, and as much time as you need.",
+                "image": "/images/templates/funeral-home/chair-1600.webp",
+                "imageAlt": "A quiet seat by the window",
+                "imageSide": "left",
+                "buttonLabel": "About us",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "The chapel",
+                "image2": "/images/templates/funeral-home/wreath-1600.webp",
+                "image2Alt": "A wreath on an easel by the window"
               }
             },
             {
-              "id": "plans",
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 1964",
+                "note": "",
+                "items": [
+                  {
+                    "value": "60",
+                    "label": "years"
+                  },
+                  {
+                    "value": "3",
+                    "label": "generations of one family"
+                  },
+                  {
+                    "value": "24/7",
+                    "label": "collection"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Families say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Families"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What do I do when someone dies at home?",
+                    "answer": "Call us and your doctor or the police; we’ll guide you through the rest."
+                  },
+                  {
+                    "question": "Can you claim from our funeral policy?",
+                    "answer": "Yes — bring the policy number and we’ll handle the claim with your insurer."
+                  },
+                  {
+                    "question": "How soon can the funeral be?",
+                    "answer": "Usually within a week; sooner for faiths that require it."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "First steps, policies and timing.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "call",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Plan ahead",
-                "text": "A funeral plan protects your family from unexpected costs.",
-                "buttonLabel": "See funeral plans",
-                "buttonHref": "/plans"
+                "heading": "We’re here, any hour.",
+                "text": "Call or WhatsApp — a funeral director will answer.",
+                "buttonLabel": "Call us, 24 hours",
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "24 hours",
+                "image": "/images/templates/funeral-home/lilies-1600.webp",
+                "imageAlt": "Lilies laid on a dark table"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
             }
           ]
         }
@@ -219,55 +394,98 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Call us, day or night",
+                "buttonLabel": "Call us, 24 hours",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
-              "id": "first",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "What to do first",
+                "text": "A gentle guide for the first hours and days.",
+                "primaryLabel": "Call us, 24 hours",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "24 hours a day, every day"
+                  },
+                  {
+                    "text": "Repatriation across Southern Africa"
+                  },
+                  {
+                    "text": "Funeral cover accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/candles-1600.webp",
+                    "alt": "Candles lit at the foot of the casket"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "The first days",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Call us",
+                    "text": "We collect your loved one, day or night."
+                  },
+                  {
+                    "title": "Doctor or police",
+                    "text": "For the notice of death (a doctor at home, police if unexpected)."
+                  },
+                  {
+                    "title": "Home Affairs",
+                    "text": "We register the death and get the certificate."
+                  },
+                  {
+                    "title": "Policy",
+                    "text": "Find any funeral policy; we’ll claim for you."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bring",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "What to do first",
-                "text": "Write a calm, simple guide: who to call, documents needed (ID, death notification), and how you help with each step."
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Questions families ask",
-                "items": [
-                  {
-                    "question": "How quickly can you collect?",
-                    "answer": "Usually within a few hours; tell families your response times."
-                  },
-                  {
-                    "question": "What documents are needed?",
-                    "answer": "The deceased’s ID, the informant’s ID and the medical death notification (DHA-1663)."
-                  },
-                  {
-                    "question": "Can you arrange repatriation?",
-                    "answer": "Yes — between provinces and to neighbouring countries."
-                  }
-                ]
+                "heading": "What to bring",
+                "text": "The ID of the person who died, your own ID, and any funeral policy or burial-society papers. If you can’t find them, call us anyway — we’ll help you look."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
             }
           ]
         }
       },
       {
-        "key": "plans",
-        "title": "Funeral plans",
-        "slug": "plans",
+        "key": "services",
+        "title": "Services",
+        "slug": "services",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -279,64 +497,97 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Call us, day or night",
+                "buttonLabel": "Call us, 24 hours",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
-              "id": "plans",
-              "type": "Packages",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Funeral plans",
-                "intro": "Tell people who underwrites your plans and the waiting periods.",
-                "items": [
+                "layout": "editorial",
+                "heading": "Our services",
+                "text": "Funerals, burials, cremations and memorials.",
+                "primaryLabel": "Call us, 24 hours",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "name": "Single",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Cover for one person",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/contact"
+                    "text": "24 hours a day, every day"
                   },
                   {
-                    "name": "Family",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "You, your spouse and children",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/contact"
+                    "text": "Repatriation across Southern Africa"
                   },
                   {
-                    "name": "Extended family",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Parents and extended family",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/contact"
+                    "text": "Funeral cover accepted"
                   }
-                ]
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/flowers-1600.webp",
+                    "alt": "White flowers and dried grasses beside the casket"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "accreditations",
-              "type": "Accreditations",
+              "id": "serv",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Regulated",
+                "heading": "Services",
                 "intro": "",
                 "items": [
                   {
-                    "name": "FSP number",
-                    "logo": "",
-                    "detail": "Add your licence or your underwriter’s"
+                    "icon": "heart",
+                    "title": "Church & chapel services",
+                    "text": "In your church or our chapel."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Home & village burials",
+                    "text": "Tents, chairs, catering and transport."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Cremations",
+                    "text": "With a memorial service if you wish."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
+              }
+            },
+            {
+              "id": "details",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Caskets and flowers",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/casket-1600.webp",
+                    "alt": "A polished wooden casket with brass handles"
+                  },
+                  {
+                    "src": "/images/templates/funeral-home/wood-1600.webp",
+                    "alt": "The grain of a wooden casket lid"
+                  },
+                  {
+                    "src": "/images/templates/funeral-home/grass-1600.webp",
+                    "alt": "Dried grasses and white roses"
+                  },
+                  {
+                    "src": "/images/templates/funeral-home/tulips-1600.webp",
+                    "alt": "Tulips laid on a chair"
                   }
                 ]
               }
@@ -345,7 +596,442 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "repatriation",
+        "title": "Repatriation",
+        "slug": "repatriation",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Call us, 24 hours",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "Repatriation",
+                "text": "Bringing loved ones home — across South Africa and borders.",
+                "primaryLabel": "Call us, 24 hours",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "24 hours a day, every day"
+                  },
+                  {
+                    "text": "Repatriation across Southern Africa"
+                  },
+                  {
+                    "text": "Funeral cover accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/side-1600.webp",
+                    "alt": "The chapel from the side, light from the windows"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "home",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How repatriation works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Call us",
+                    "text": "From wherever they died."
+                  },
+                  {
+                    "title": "Papers",
+                    "text": "Permits and certificates for travel."
+                  },
+                  {
+                    "title": "Transport",
+                    "text": "By hearse or by air."
+                  },
+                  {
+                    "title": "Home",
+                    "text": "Received by your family and church."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "where",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Where we travel",
+                "text": "Every province of South Africa, and to Lesotho, Eswatini, Zimbabwe, Malawi and Mozambique. We work with funeral homes at the other end so the family is never alone."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "packages",
+        "title": "Packages",
+        "slug": "packages",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Call us, 24 hours",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "Packages & prices",
+                "text": "Clear prices, and help to claim from your policy.",
+                "primaryLabel": "Call us, 24 hours",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "24 hours a day, every day"
+                  },
+                  {
+                    "text": "Repatriation across Southern Africa"
+                  },
+                  {
+                    "text": "Funeral cover accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/casket-1600.webp",
+                    "alt": "A polished wooden casket with brass handles"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Simple funeral",
+                    "description": "Collection, coffin, hearse and one car.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Family funeral",
+                    "description": "Casket, tent, catering for 150.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Heritage funeral",
+                    "description": "Premium casket, catering for 300.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cremation",
+                    "description": "With a chapel service.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Repatriation",
+                    "description": "Per kilometre, by hearse.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Livestream",
+                    "description": "For family far away.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Call us, 24 hours",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "About us",
+                "text": "Three generations caring for families in Mthatha.",
+                "primaryLabel": "Call us, 24 hours",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "24 hours a day, every day"
+                  },
+                  {
+                    "text": "Repatriation across Southern Africa"
+                  },
+                  {
+                    "text": "Funeral cover accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/tree-1600.webp",
+                    "alt": "A carved tree of life"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "“Siyakhumbula” means “we remember”. My grandfather began this work in 1964 with one hearse. We still answer the phone ourselves, day and night.",
+                "signature": "Sipho Ngcobo, funeral director",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "NFDA",
+                    "logo": "",
+                    "detail": "National Funeral Directors Association"
+                  },
+                  {
+                    "name": "Health",
+                    "logo": "",
+                    "detail": "Certificate of competence"
+                  },
+                  {
+                    "name": "FSCA",
+                    "logo": "",
+                    "detail": "Policy partners are authorised"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Call us, 24 hours",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "editorial",
+                "heading": "FAQs",
+                "text": "Papers, policies, timing and traditions.",
+                "primaryLabel": "Call us, 24 hours",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "24 hours a day, every day"
+                  },
+                  {
+                    "text": "Repatriation across Southern Africa"
+                  },
+                  {
+                    "text": "Funeral cover accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/funeral-home/stones-1600.webp",
+                    "alt": "A small cairn of stones"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What papers do we need?",
+                    "answer": "IDs and any policy papers — we do the rest."
+                  },
+                  {
+                    "question": "Can you claim our policy?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "How soon?",
+                    "answer": "Usually within a week."
+                  },
+                  {
+                    "question": "Do you do traditional burials?",
+                    "answer": "Yes, at home or in the village."
+                  },
+                  {
+                    "question": "Can family view?",
+                    "answer": "Yes, in our chapel."
+                  },
+                  {
+                    "question": "Do you work at night?",
+                    "answer": "Collections 24 hours."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
             }
           ]
         }
@@ -365,9 +1051,45 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Call us, day or night",
+                "buttonLabel": "Call us, 24 hours",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Ask us to call you",
+                "intro": "Leave your number — a funeral director will call you back within minutes, any hour.",
+                "services": [
+                  {
+                    "name": "A death has happened"
+                  },
+                  {
+                    "name": "Planning ahead"
+                  },
+                  {
+                    "name": "Repatriation"
+                  },
+                  {
+                    "name": "A question"
+                  }
+                ],
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "Please call me",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Where is your loved one now?",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -375,8 +1097,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us — 24 hours",
-                "intro": "Call or WhatsApp us any time.",
+                "heading": "Call us, 24 hours",
+                "intro": "A funeral director will answer.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -384,34 +1106,216 @@
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Visit our offices",
-                "address": "",
-                "landmark": "",
-                "showMap": true
-              }
-            },
-            {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": "Our phone line is answered 24 hours a day."
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family funeral home in Mthatha, caring for families across the Eastern Cape — collection 24 hours a day, funerals in every tradition, and repatriation to home villages."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Siyakhumbula Funeral Home",
+      "place": "Mthatha",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Funerals & burials",
+              "text": "Church, home or graveside services.",
+              "image": "/images/templates/funeral-home/flowers-1600.webp",
+              "imageAlt": "White flowers and dried grasses beside the casket",
+              "price": 0,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Repatriation",
+              "text": "Home to the village, across borders.",
+              "image": "/images/templates/funeral-home/side-1600.webp",
+              "imageAlt": "The chapel from the side, light from the windows",
+              "price": 0,
+              "linkHref": "/repatriation"
+            },
+            {
+              "title": "Cremations",
+              "text": "With a memorial service if you wish.",
+              "image": "/images/templates/funeral-home/candles-1600.webp",
+              "imageAlt": "Candles lit at the foot of the casket",
+              "price": 0,
+              "linkHref": "/services"
+            }
+          ]
+        },
+        "home:packages": {
+          "items": [
+            {
+              "name": "Simple",
+              "price": 1250000,
+              "from": false,
+              "inclusions": "Collection and care\nA wooden coffin\nHearse and one family car",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Talk to us",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Family",
+              "price": 2850000,
+              "from": false,
+              "inclusions": "A polished casket\nTent, chairs and catering for 150\nProgrammes and flowers",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Talk to us",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Heritage",
+              "price": 4800000,
+              "from": false,
+              "inclusions": "A premium casket\nTwo family cars and a bus\nTent, catering for 300, livestream",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Talk to us",
+              "buttonHref": "/contact"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "They brought my father home from Johannesburg to his village and made everything easy.",
+              "name": "Mrs Nomsa Dlamini",
+              "detail": "Repatriation",
+              "rating": 5
+            },
+            {
+              "quote": "Kind, patient, and they handled the policy claim for us.",
+              "name": "The Mbeki family",
+              "detail": "Family package",
+              "rating": 5
+            },
+            {
+              "quote": "Mr Ngcobo sat with my mother and explained every step. We will never forget it.",
+              "name": "Thandi K.",
+              "detail": "Funeral, Mthatha",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        },
+        "first-steps:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        },
+        "services:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        },
+        "repatriation:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        },
+        "packages:prices": {
+          "items": [
+            {
+              "name": "Simple funeral",
+              "description": "Collection, coffin, hearse and one car.",
+              "duration": "",
+              "price": 1250000,
+              "from": true
+            },
+            {
+              "name": "Family funeral",
+              "description": "Casket, tent, catering for 150.",
+              "duration": "",
+              "price": 2850000,
+              "from": true
+            },
+            {
+              "name": "Heritage funeral",
+              "description": "Premium casket, catering for 300.",
+              "duration": "",
+              "price": 4800000,
+              "from": true
+            },
+            {
+              "name": "Cremation",
+              "description": "With a chapel service.",
+              "duration": "",
+              "price": 1450000,
+              "from": true
+            },
+            {
+              "name": "Repatriation",
+              "description": "Per kilometre, by hearse.",
+              "duration": "",
+              "price": 1200,
+              "from": false
+            },
+            {
+              "name": "Livestream",
+              "description": "For family far away.",
+              "duration": "",
+              "price": 150000,
+              "from": false
+            }
+          ]
+        },
+        "packages:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        },
+        "about:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        },
+        "faqs:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        },
+        "contact:contact": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "072 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": ""
+        },
+        "contact:footer": {
+          "address": "31 Leeds Road, Mthatha",
+          "phone": "047 000 0061",
+          "whatsapp": "072 000 0061",
+          "email": "care@siyakhumbula.co.za",
+          "hours": "24 hours a day, every day"
+        }
+      }
+    }
   }
 }

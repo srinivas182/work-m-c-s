@@ -210,55 +210,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "funeral-home",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/7317671/pexels-photo-7317671.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/flowers-on-the-floor-7317671/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "funeral-home",
-    "slot": "chapel",
-    "link": "https://images.pexels.com/photos/7317718/pexels-photo-7317718.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7317718/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "funeral-cover-society",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/7114419/pexels-photo-7114419.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/joyful-black-family-sitting-together-on-couch-in-room-7114419/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "memorials-tombstones",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/8964077/pexels-photo-8964077.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/laying-flowers-over-a-tombstone-8964077/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "memorials-tombstones",
-    "slot": "design-1",
-    "link": "https://images.pexels.com/photos/6841683/pexels-photo-6841683.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/close-up-shot-of-a-red-rose-flower-on-tombstone-6841683/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "memorials-tombstones",
-    "slot": "design-2",
-    "link": "https://images.pexels.com/photos/34351065/pexels-photo-34351065.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-cemetery-gravestone-with-autumn-leaves-34351065/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "memorials-tombstones",
-    "slot": "workshop",
-    "link": "https://images.pexels.com/photos/6242546/pexels-photo-6242546.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/man-carving-in-stone-6242546/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "security-armed-response",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/18530600/pexels-photo-18530600.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -6549,6 +6500,272 @@
     "slot": "event",
     "link": "https://images.pexels.com/photos/26390622/pexels-photo-26390622.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/26390622/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/7317671/pexels-photo-7317671.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317671/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "flowers",
+    "link": "https://images.pexels.com/photos/7317669/pexels-photo-7317669.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317669/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "candles",
+    "link": "https://images.pexels.com/photos/7317672/pexels-photo-7317672.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317672/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "casket",
+    "link": "https://images.pexels.com/photos/7317677/pexels-photo-7317677.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317677/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "wood",
+    "link": "https://images.pexels.com/photos/7317683/pexels-photo-7317683.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317683/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "wreath",
+    "link": "https://images.pexels.com/photos/7317676/pexels-photo-7317676.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317676/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "lilies",
+    "link": "https://images.pexels.com/photos/7317664/pexels-photo-7317664.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317664/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "tulips",
+    "link": "https://images.pexels.com/photos/7317667/pexels-photo-7317667.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317667/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "chair",
+    "link": "https://images.pexels.com/photos/7317675/pexels-photo-7317675.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317675/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "grass",
+    "link": "https://images.pexels.com/photos/7317673/pexels-photo-7317673.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317673/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/7317682/pexels-photo-7317682.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317682/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "tree",
+    "link": "https://images.pexels.com/photos/7317660/pexels-photo-7317660.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317660/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-home",
+    "slot": "stones",
+    "link": "https://images.pexels.com/photos/7317661/pexels-photo-7317661.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317661/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "couch",
+    "link": "https://images.pexels.com/photos/7114417/pexels-photo-7114417.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7114417/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "kids",
+    "link": "https://images.pexels.com/photos/7114421/pexels-photo-7114421.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7114421/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "row",
+    "link": "https://images.pexels.com/photos/7114419/pexels-photo-7114419.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7114419/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "hug",
+    "link": "https://images.pexels.com/photos/7114420/pexels-photo-7114420.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7114420/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "dad",
+    "link": "https://images.pexels.com/photos/7114418/pexels-photo-7114418.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7114418/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/7114412/pexels-photo-7114412.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7114412/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "big",
+    "link": "https://images.pexels.com/photos/33900350/pexels-photo-33900350.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900350/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "parents",
+    "link": "https://images.pexels.com/photos/33900357/pexels-photo-33900357.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900357/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "mum",
+    "link": "https://images.pexels.com/photos/33900365/pexels-photo-33900365.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900365/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "couple",
+    "link": "https://images.pexels.com/photos/33900358/pexels-photo-33900358.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900358/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "girl",
+    "link": "https://images.pexels.com/photos/33900370/pexels-photo-33900370.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900370/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "funeral-cover-society",
+    "slot": "father",
+    "link": "https://images.pexels.com/photos/33900369/pexels-photo-33900369.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900369/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "lilies",
+    "link": "https://images.pexels.com/photos/8964077/pexels-photo-8964077.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8964077/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "rose",
+    "link": "https://images.pexels.com/photos/6841683/pexels-photo-6841683.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6841683/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "lay",
+    "link": "https://images.pexels.com/photos/8964076/pexels-photo-8964076.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8964076/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "wide",
+    "link": "https://images.pexels.com/photos/8964078/pexels-photo-8964078.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8964078/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "cross",
+    "link": "https://images.pexels.com/photos/6841692/pexels-photo-6841692.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6841692/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "rough",
+    "link": "https://images.pexels.com/photos/6841689/pexels-photo-6841689.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6841689/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "carve",
+    "link": "https://images.pexels.com/photos/6242546/pexels-photo-6242546.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6242546/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "candles",
+    "link": "https://images.pexels.com/photos/34351065/pexels-photo-34351065.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34351065/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "flowers",
+    "link": "https://images.pexels.com/photos/34351061/pexels-photo-34351061.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34351061/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "wood",
+    "link": "https://images.pexels.com/photos/34351057/pexels-photo-34351057.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34351057/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "angel",
+    "link": "https://images.pexels.com/photos/34351055/pexels-photo-34351055.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34351055/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "tree",
+    "link": "https://images.pexels.com/photos/7317663/pexels-photo-7317663.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317663/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "memorials-tombstones",
+    "slot": "stones",
+    "link": "https://images.pexels.com/photos/7317662/pexels-photo-7317662.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7317662/",
     "licence": "Pexels licence"
   }
 ]

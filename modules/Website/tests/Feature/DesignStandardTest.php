@@ -42,6 +42,7 @@ const UPGRADED_DESIGNS = [
     'school-primary', 'school-high', 'skills-academy',
     'church-community', 'ngo-impact', 'ministry-outreach',
     'events-photographer', 'events-venue-planner', 'events-dj-sound',
+    'funeral-home', 'funeral-cover-society', 'memorials-tombstones',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

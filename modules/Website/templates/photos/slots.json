@@ -2879,38 +2879,174 @@
     }
   },
   "funeral-home": {
-    "hero": {
-      "shows": "Calm, respectful imagery: flowers, candles or the chapel in soft light",
-      "search": "white lilies soft light",
+    "room": {
+      "shows": "The chapel (landscape)",
+      "search": "funeral chapel flowers candles",
       "decorative": true
     },
-    "chapel": {
-      "shows": "The chapel or memorial room set for a service",
-      "search": "funeral chapel interior"
+    "flowers": {
+      "shows": "Flowers (landscape)",
+      "search": "funeral flowers casket",
+      "decorative": true
+    },
+    "candles": {
+      "shows": "Candles (portrait)",
+      "search": "funeral candles",
+      "decorative": true
+    },
+    "casket": {
+      "shows": "Caskets (landscape)",
+      "search": "wooden casket brass",
+      "decorative": true
+    },
+    "wood": {
+      "shows": "Craftsmanship (portrait)",
+      "search": "wooden casket lid detail",
+      "decorative": true
+    },
+    "wreath": {
+      "shows": "Wreaths (landscape)",
+      "search": "funeral wreath easel window",
+      "decorative": true
+    },
+    "lilies": {
+      "shows": "Lilies (landscape)",
+      "search": "lilies dark table",
+      "decorative": true
+    },
+    "tulips": {
+      "shows": "Tulips (landscape)",
+      "search": "tulips on chair",
+      "decorative": true
+    },
+    "chair": {
+      "shows": "The family room (landscape)",
+      "search": "empty chair window chapel",
+      "decorative": true
+    },
+    "grass": {
+      "shows": "Details (portrait)",
+      "search": "dried grass white roses",
+      "decorative": true
+    },
+    "side": {
+      "shows": "Light (landscape)",
+      "search": "chapel window light flowers",
+      "decorative": true
+    },
+    "tree": {
+      "shows": "Remembrance (portrait)",
+      "search": "carved tree of life",
+      "decorative": true
+    },
+    "stones": {
+      "shows": "Remembrance (portrait)",
+      "search": "stacked stones cairn",
+      "decorative": true
     }
   },
   "funeral-cover-society": {
-    "hero": {
-      "shows": "A family together at home, warm and calm",
-      "search": "African family home together"
+    "couch": {
+      "shows": "Family (landscape)",
+      "search": "black family couch laughing"
+    },
+    "kids": {
+      "shows": "Together (portrait)",
+      "search": "black family children couch"
+    },
+    "row": {
+      "shows": "The family (portrait)",
+      "search": "black family sitting couch row"
+    },
+    "hug": {
+      "shows": "Love (landscape)",
+      "search": "black family hug couch"
+    },
+    "dad": {
+      "shows": "Fathers (portrait)",
+      "search": "black father children smiling"
+    },
+    "room": {
+      "shows": "Home (landscape)",
+      "search": "family living room home"
+    },
+    "big": {
+      "shows": "Extended family (landscape)",
+      "search": "african extended family portrait"
+    },
+    "parents": {
+      "shows": "New parents (landscape)",
+      "search": "african parents newborn toddler"
+    },
+    "mum": {
+      "shows": "Mothers (portrait)",
+      "search": "african mother baby"
+    },
+    "couple": {
+      "shows": "Couples (portrait)",
+      "search": "african couple baby"
+    },
+    "girl": {
+      "shows": "Children (portrait)",
+      "search": "african girl baby sibling"
+    },
+    "father": {
+      "shows": "Fathers (portrait)",
+      "search": "african father holding baby"
     }
   },
   "memorials-tombstones": {
-    "hero": {
-      "shows": "A finished granite headstone in a peaceful setting",
-      "search": "granite headstone memorial"
+    "lilies": {
+      "shows": "Headstones (portrait)",
+      "search": "lilies granite headstone"
     },
-    "design-1": {
-      "shows": "A black granite headstone with gold lettering",
-      "search": "black granite headstone"
+    "rose": {
+      "shows": "Remembrance (portrait)",
+      "search": "rose granite headstone"
     },
-    "design-2": {
-      "shows": "A double headstone",
-      "search": "double headstone granite"
+    "lay": {
+      "shows": "Unveilings (landscape)",
+      "search": "laying lilies tombstone"
     },
-    "workshop": {
-      "shows": "Lettering being engraved in the workshop",
-      "search": "stone engraving workshop"
+    "wide": {
+      "shows": "In the garden (landscape)",
+      "search": "headstone lilies grass"
+    },
+    "cross": {
+      "shows": "Crosses (landscape)",
+      "search": "carved cross white stone"
+    },
+    "rough": {
+      "shows": "Hand-cut (portrait)",
+      "search": "cross cut granite"
+    },
+    "carve": {
+      "shows": "The workshop (landscape)",
+      "search": "stone carving chisel marble"
+    },
+    "candles": {
+      "shows": "Candles (landscape)",
+      "search": "candles granite memorial"
+    },
+    "flowers": {
+      "shows": "Flowers (landscape)",
+      "search": "flowers granite memorial"
+    },
+    "wood": {
+      "shows": "Crosses (portrait)",
+      "search": "wooden cross flowers"
+    },
+    "angel": {
+      "shows": "Statues (portrait)",
+      "search": "stone statue garden"
+    },
+    "tree": {
+      "shows": "Carvings (portrait)",
+      "search": "carved tree of life"
+    },
+    "stones": {
+      "shows": "Remembrance (portrait)",
+      "search": "stacked stones cairn"
     }
   },
   "security-armed-response": {
