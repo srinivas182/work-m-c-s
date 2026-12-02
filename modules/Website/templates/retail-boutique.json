@@ -3,20 +3,36 @@
   "key": "retail-boutique",
   "name": "Boutique",
   "position": 1,
-  "description": "Editorial and stylish, for fashion and lifestyle boutiques.",
+  "description": "Signature diptych: a clothing and accessories boutique — two photos side by side, new arrivals with prices, accessories, personal styling appointments, trunk shows and a visit page.",
   "definition": {
     "branding": {
-      "primary": "#111827",
-      "secondary": "#BE185D",
-      "font_pairing": "editorial",
-      "corners": "square"
+      "primary": "#8E3B46",
+      "secondary": "#D4B483",
+      "font_pairing": "brasserie",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Collections",
+          "label": "New in",
           "type": "page",
-          "page": "collections"
+          "page": "new-in"
+        },
+        {
+          "label": "Accessories",
+          "type": "page",
+          "page": "accessories"
+        },
+        {
+          "label": "Personal styling",
+          "type": "page",
+          "page": "styling"
+        },
+        {
+          "label": "Trunk shows",
+          "type": "page",
+          "page": "events"
         },
         {
           "label": "About",
@@ -24,12 +40,22 @@
           "page": "about"
         },
         {
-          "label": "Visit us",
+          "label": "Visit",
           "type": "page",
-          "page": "contact"
+          "page": "visit"
         }
       ],
       "footer": [
+        {
+          "label": "Gift cards",
+          "type": "page",
+          "page": "gift-cards"
+        },
+        {
+          "label": "Visit & contact",
+          "type": "page",
+          "page": "visit"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Women’s clothing boutique — dresses, workwear and accessories | {{business}}",
+        "seo_description": "Dresses, workwear, shoes and handmade jewellery in sizes 6 to 22, with free personal styling. Shop online or visit us at  Maine.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +89,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Shop dresses",
+                "linkHref": "/new-in",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -73,77 +112,135 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "New season, new favourites",
-                "text": "Clothing and accessories picked with care, for every day and every occasion.",
-                "primaryLabel": "See the collections",
-                "primaryHref": "/collections",
-                "secondaryLabel": "Visit the store",
-                "secondaryHref": "/contact",
+                "layout": "diptych",
+                "heading": "Dressed for every day you want to remember.",
+                "text": "Dresses, workwear, shoes and jewellery — chosen piece by piece, in sizes 6 to 22, with someone in the shop who’ll tell you honestly what suits you.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
+                "secondaryLabel": "Book a styling session",
+                "secondaryHref": "/styling",
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
-                    "alt": "A model in a linen summer dress"
+                    "src": "/images/templates/retail-boutique/hero-a-1600.webp",
+                    "alt": "Two friends choosing clothes in the boutique"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
-                    "alt": "Accessories on a display table"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/look-3-1600.webp",
-                    "alt": "Rails of new-season clothing"
+                    "src": "/images/templates/retail-boutique/hero-b-1600.webp",
+                    "alt": "A customer leaving with shopping bags, smiling"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Boutique · Menlyn Maine"
               }
             },
             {
-              "id": "products",
+              "id": "new",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "New in",
-                "intro": "",
+                "heading": "New this week",
+                "intro": "New pieces every Thursday — small sizes runs, so don’t wait.",
                 "category": "",
-                "limit": "up-to-6"
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "New in",
+                "linkLabel": "Shop all new in",
+                "linkHref": "/new-in"
               }
             },
             {
-              "id": "gallery",
-              "type": "Gallery",
+              "id": "collections",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "This season",
+                "kicker": "Shop by",
+                "heading": "Find your next favourite",
                 "intro": "",
-                "images": [
+                "items": [
                   {
-                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
-                    "alt": "A model in a linen summer dress"
+                    "title": "Dresses",
+                    "text": "Day, work and occasion.",
+                    "image": "/images/templates/retail-boutique/rails-1600.webp",
+                    "imageAlt": "Browsing a rail of bright dresses",
+                    "price": 0,
+                    "linkHref": "/new-in"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
-                    "alt": "Accessories on a display table"
+                    "title": "Accessories",
+                    "text": "Bags, scarves and handmade jewellery.",
+                    "image": "/images/templates/retail-boutique/scarves-1600.webp",
+                    "imageAlt": "Headscarves styled on display busts",
+                    "price": 0,
+                    "linkHref": "/accessories"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-3-1600.webp",
-                    "alt": "Rails of new-season clothing"
+                    "title": "Workwear",
+                    "text": "Trousers, blouses and blazers.",
+                    "image": "/images/templates/retail-boutique/choose-1600.webp",
+                    "imageAlt": "A customer choosing a pastel top",
+                    "price": 0,
+                    "linkHref": "/new-in"
                   }
                 ]
               }
             },
             {
-              "id": "store",
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "How we shop for you",
+                "text": "We buy small runs from South African designers and a few favourites from Lagos and Nairobi — so you won’t meet your dress at the next wedding.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "styling",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Come and see us",
-                "text": "Describe your store and what makes shopping with you special.",
-                "image": "/images/templates/retail-boutique/store-1600.webp",
-                "imageAlt": "Inside the boutique",
+                "heading": "An hour with a stylist, on us",
+                "text": "Book a styling session and we’ll pull pieces in your size before you arrive — for a wedding, a new job or a wardrobe that works. There’s no charge, and no pressure to buy.",
+                "image": "/images/templates/retail-boutique/sunny-1600.webp",
+                "imageAlt": "Smiling with shopping bags on a sunny day",
                 "imageSide": "left",
-                "buttonLabel": "Find us",
-                "buttonHref": "/contact"
+                "buttonLabel": "Book a styling session",
+                "buttonHref": "/styling",
+                "layout": "overlap",
+                "kicker": "Personal styling",
+                "image2": "/images/templates/retail-boutique/scarves-1600.webp",
+                "image2Alt": "Headscarves styled on display busts"
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Shopping with us",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "truck",
+                    "title": "Free delivery",
+                    "text": "On orders over R800 in South Africa."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Easy exchanges",
+                    "text": "30 days, in store or by courier."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "WhatsApp shopping",
+                    "text": "Send a photo, we’ll find it in your size."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Good to know"
               }
             },
             {
@@ -151,34 +248,83 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "From our customers",
-                "items": []
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
-              "type": "CallToAction",
+              "id": "instore",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Something caught your eye?",
-                "text": "Message us to check sizes and stock.",
-                "buttonLabel": "Ask about an item",
-                "buttonHref": "/contact"
+                "heading": "In store",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/jewellery-1600.webp",
+                    "alt": "Handmade jewellery on a market table"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/street-1600.webp",
+                    "alt": "Walking out in a white top and wide trousers"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
+                    "alt": "Handcrafted earrings on a stand"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/hero-b-1600.webp",
+                    "alt": "A customer leaving with shopping bags, smiling"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/bracelets-1600.webp",
+                    "alt": "Beaded bracelets in every colour"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/rails-1600.webp",
+                    "alt": "Browsing a rail of bright dresses"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Instagram",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "On Central Square, Menlyn Maine",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/retail-boutique/choose-1600.webp",
+                "imageAlt": "A customer choosing a pastel top",
+                "linkLabel": "Get directions",
+                "linkHref": "/visit"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
             }
           ]
         }
       },
       {
-        "key": "collections",
-        "title": "Collections",
-        "slug": "collections",
+        "key": "new-in",
+        "title": "New in",
+        "slug": "new-in",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -190,62 +336,338 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Collections",
-                "text": "Show what you stock — add photos of your favourite pieces and tell customers what’s new."
-              }
-            },
-            {
-              "id": "gallery",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
+                "layout": "diptych",
                 "heading": "New in",
-                "intro": "",
+                "text": "Fresh every Thursday — dresses, workwear and weekend pieces.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
-                    "alt": "A model in a linen summer dress"
+                    "src": "/images/templates/retail-boutique/rails-1600.webp",
+                    "alt": "Browsing a rail of bright dresses"
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
-                    "alt": "Accessories on a display table"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/look-3-1600.webp",
-                    "alt": "Rails of new-season clothing"
-                  },
-                  {
-                    "src": "/images/templates/retail-boutique/store-1600.webp",
-                    "alt": "Inside the boutique"
+                    "src": "/images/templates/retail-boutique/choose-1600.webp",
+                    "alt": "A customer choosing a pastel top"
                   }
-                ]
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "all",
+              "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "Specials",
+                "heading": "This week’s arrivals",
                 "intro": "",
-                "items": []
+                "category": "",
+                "limit": "up-to-12",
+                "layout": "feature",
+                "kicker": "Shop"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "accessories",
+        "title": "Accessories",
+        "slug": "accessories",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Accessories",
+                "text": "Bags, scarves and handmade jewellery from African makers.",
+                "primaryLabel": "Shop accessories",
+                "primaryHref": "/accessories",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/scarves-1600.webp",
+                    "alt": "Headscarves styled on display busts"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/jewellery-1600.webp",
+                    "alt": "Handmade jewellery on a market table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "acc",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Accessories",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12",
+                "layout": "shelf",
+                "kicker": "Shop"
+              }
+            },
+            {
+              "id": "makers",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Made by hand",
+                "text": "Our jewellery and bags are made by small workshops in Pretoria, Lagos and Abuja. We pay upfront, and we tell you who made each piece."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "styling",
+        "title": "Personal styling",
+        "slug": "styling",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Personal styling",
+                "text": "An hour with a stylist, free — for weddings, new jobs and wardrobe refreshes.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/sunny-1600.webp",
+                    "alt": "Smiling with shopping bags on a sunny day"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/hero-a-1600.webp",
+                    "alt": "Two friends choosing clothes in the boutique"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book",
+                    "text": "Choose a time and tell us the occasion."
+                  },
+                  {
+                    "title": "We pull pieces",
+                    "text": "In your size, before you arrive."
+                  },
+                  {
+                    "title": "Try on",
+                    "text": "With honest advice and coffee."
+                  },
+                  {
+                    "title": "Alterations",
+                    "text": "Hems and take-ins done in two days."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "book-online",
+              "type": "BookOnline",
+              "version": 1,
+              "props": {
+                "mode": "appointments",
+                "heading": "Book a styling session",
+                "intro": "Choose a time — sessions last an hour.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "events",
+        "title": "Trunk shows",
+        "slug": "events",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Trunk shows & pop-ups",
+                "text": "Meet the designers, see the new season first, and shop with a glass of something.",
+                "primaryLabel": "Join the list",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/jewellery-1600.webp",
+                    "alt": "Handmade jewellery on a market table"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
+                    "alt": "Handcrafted earrings on a stand"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "next",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How trunk shows work",
+                "text": "Four times a year we invite a designer to the shop for an evening. You’ll see their new collection before anyone else, order made-to-measure pieces and meet the person who made them. Join our WhatsApp list to be invited."
+              }
+            },
+            {
+              "id": "events",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Past evenings",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/jewellery-1600.webp",
+                    "alt": "Handmade jewellery on a market table"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/bracelets-1600.webp",
+                    "alt": "Beaded bracelets in every colour"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
+                    "alt": "Handcrafted earrings on a stand"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/scarves-1600.webp",
+                    "alt": "Headscarves styled on display busts"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
             }
           ]
         }
@@ -265,43 +687,94 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Our story",
+                "text": "A small boutique on Central Square since 2017.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/new-in",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/hero-b-1600.webp",
+                    "alt": "A customer leaving with shopping bags, smiling"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/street-1600.webp",
+                    "alt": "Walking out in a white top and wide trousers"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
               "id": "story",
-              "type": "Text",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "Our story",
-                "text": "Tell customers how your boutique started and what you love about what you sell."
+                "kicker": "Our story",
+                "text": "I opened Nala with forty dresses and a lot of nerve. Seven years later we have two hundred pieces, three stylists and customers who drive in from Polokwane — but we still buy every piece as if we were buying it for a friend.",
+                "signature": "Nala Dube, owner",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "shop",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "The team",
+                "heading": "The shop",
                 "intro": "",
-                "people": []
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/rails-1600.webp",
+                    "alt": "Browsing a rail of bright dresses"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/choose-1600.webp",
+                    "alt": "A customer choosing a pastel top"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/scarves-1600.webp",
+                    "alt": "Headscarves styled on display busts"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/bag-1600.webp",
+                    "alt": "A woven bag with an African motif"
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Visit us",
-        "slug": "contact",
+        "key": "gift-cards",
+        "title": "Gift cards",
+        "slug": "gift-cards",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -313,9 +786,120 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Gift cards",
+                "text": "Let her choose — from R250, valid for a year, in store and online.",
+                "primaryLabel": "Buy a gift card",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/bracelets-1600.webp",
+                    "alt": "Beaded bracelets in every colour"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/earrings-1600.webp",
+                    "alt": "Handcrafted earrings on a stand"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "cards",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Gift cards",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "R250",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Valid for 12 months\nIn store and online",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/visit"
+                  },
+                  {
+                    "name": "R500",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Valid for 12 months\nFree gift wrap",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/visit"
+                  },
+                  {
+                    "name": "Styling & R1,000",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "A styling session\nR1,000 to spend",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/visit"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How gift cards work",
+                "text": "Buy in store or on WhatsApp and we’ll send a beautiful card by courier or a digital card by email. The card can be used in part, and the balance stays on it for a year."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit & contact",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/new-in",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -323,8 +907,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Visit the store",
-                "intro": "Message us to check stock or reserve an item.",
+                "heading": "Visit or WhatsApp",
+                "intro": "Send a photo of what you’re looking for — we’ll check your size.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -337,18 +921,396 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Opposite the fountain, first floor",
+                "showMap": true
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you deliver?",
+                    "answer": "Yes — free over R800 in South Africa."
+                  },
+                  {
+                    "question": "Can I exchange?",
+                    "answer": "Within 30 days with your slip."
+                  },
+                  {
+                    "question": "Do you do alterations?",
+                    "answer": "Hems and take-ins in two days, from R80."
+                  },
+                  {
+                    "question": "Which sizes do you stock?",
+                    "answer": "Sizes 6 to 22."
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Dresses, workwear, shoes and jewellery chosen for women who like to stand out a little — at Menlyn Maine, Pretoria."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Nala Boutique",
+      "place": "Menlyn",
+      "blocks": {
+        "home:new": {
+          "samples": [
+            {
+              "name": "Linen wrap dress",
+              "price_cents": 89900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/rails-1600.webp"
+            },
+            {
+              "name": "Pastel knit top",
+              "price_cents": 54900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/choose-1600.webp"
+            },
+            {
+              "name": "Wide-leg trousers",
+              "price_cents": 69900,
+              "compare_at_cents": 89900,
+              "photo": "/images/templates/retail-boutique/street-1600.webp"
+            },
+            {
+              "name": "Woven tote",
+              "price_cents": 65000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bag-1600.webp"
+            },
+            {
+              "name": "Beaded bracelet stack",
+              "price_cents": 28000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bracelets-1600.webp"
+            },
+            {
+              "name": "Statement earrings",
+              "price_cents": 32000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/earrings-1600.webp"
+            }
+          ]
+        },
+        "home:collections": {
+          "items": [
+            {
+              "title": "Dresses",
+              "text": "Day, work and occasion.",
+              "image": "/images/templates/retail-boutique/rails-1600.webp",
+              "imageAlt": "Browsing a rail of bright dresses",
+              "price": 49900,
+              "linkHref": "/new-in"
+            },
+            {
+              "title": "Accessories",
+              "text": "Bags, scarves and handmade jewellery.",
+              "image": "/images/templates/retail-boutique/scarves-1600.webp",
+              "imageAlt": "Headscarves styled on display busts",
+              "price": 18000,
+              "linkHref": "/accessories"
+            },
+            {
+              "title": "Workwear",
+              "text": "Trousers, blouses and blazers.",
+              "image": "/images/templates/retail-boutique/choose-1600.webp",
+              "imageAlt": "A customer choosing a pastel top",
+              "price": 44900,
+              "linkHref": "/new-in"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Found my graduation dress in ten minutes — and they hemmed it for me.",
+              "name": "Lebogang M.",
+              "detail": "Styling session",
+              "rating": 5
+            },
+            {
+              "quote": "Honest advice. They talked me out of a dress that didn’t suit me.",
+              "name": "Rachel V.",
+              "detail": "Regular",
+              "rating": 5
+            },
+            {
+              "quote": "Ordered on WhatsApp on Monday, wore it on Thursday.",
+              "name": "Kgomotso T.",
+              "detail": "WhatsApp order",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "17:00"
+            }
+          ],
+          "address": "Shop 214, Central Square\nMenlyn Maine, Pretoria"
+        },
+        "home:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "home:promise": {
+          "signature": "Nala Dube, owner"
+        },
+        "new-in:all": {
+          "samples": [
+            {
+              "name": "Linen wrap dress",
+              "price_cents": 89900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/rails-1600.webp"
+            },
+            {
+              "name": "Pastel knit top",
+              "price_cents": 54900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/choose-1600.webp"
+            },
+            {
+              "name": "Wide-leg trousers",
+              "price_cents": 69900,
+              "compare_at_cents": 89900,
+              "photo": "/images/templates/retail-boutique/street-1600.webp"
+            },
+            {
+              "name": "Off-white blouse",
+              "price_cents": 49900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/sunny-1600.webp"
+            },
+            {
+              "name": "Occasion dress",
+              "price_cents": 129000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/hero-a-1600.webp"
+            },
+            {
+              "name": "Woven tote",
+              "price_cents": 65000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bag-1600.webp"
+            }
+          ]
+        },
+        "new-in:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "accessories:acc": {
+          "samples": [
+            {
+              "name": "Woven tote",
+              "price_cents": 65000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bag-1600.webp"
+            },
+            {
+              "name": "Beaded bracelet stack",
+              "price_cents": 28000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/bracelets-1600.webp"
+            },
+            {
+              "name": "Statement earrings",
+              "price_cents": 32000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/earrings-1600.webp"
+            },
+            {
+              "name": "Silk headscarf",
+              "price_cents": 39000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/scarves-1600.webp"
+            },
+            {
+              "name": "Market necklace",
+              "price_cents": 45000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/jewellery-1600.webp"
+            }
+          ]
+        },
+        "accessories:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "styling:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "events:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "about:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "gift-cards:cards": {
+          "items": [
+            {
+              "name": "R250",
+              "price": 25000,
+              "from": false,
+              "inclusions": "Valid for 12 months\nIn store and online",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/visit"
+            },
+            {
+              "name": "R500",
+              "price": 50000,
+              "from": false,
+              "inclusions": "Valid for 12 months\nFree gift wrap",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Buy",
+              "buttonHref": "/visit"
+            },
+            {
+              "name": "Styling & R1,000",
+              "price": 100000,
+              "from": false,
+              "inclusions": "A styling session\nR1,000 to spend",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/visit"
+            }
+          ]
+        },
+        "gift-cards:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "visit:contact": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "071 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": ""
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "17:00"
+            }
+          ]
+        },
+        "visit:footer": {
+          "address": "Shop 214, Menlyn Maine Central Square, Pretoria",
+          "phone": "012 000 0028",
+          "whatsapp": "071 000 0028",
+          "email": "hello@nalaboutique.co.za",
+          "hours": "Mon–Sat 09:00–19:00\nSun 09:00–17:00"
+        },
+        "home:promo": {
+          "text": "Summer edit: 20% off dresses this weekend, in store and online."
+        }
+      }
+    }
   }
 }

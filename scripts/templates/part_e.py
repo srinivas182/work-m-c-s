@@ -95,24 +95,7 @@ t.page('treatments', 'Treatments', [services('treatments', 'Treatments and price
 t.page('book', 'Book', [book('Book a massage', 'Choose a treatment and time; add your address.'), contact('Contact us', 'WhatsApp us for groups and events.')])
 t.write()
 
-# Retail — online gifts and homeware
-t = T('retail', 'retail-gifts-homeware', 'Gifts & homeware', 3,
-      'Curated and stylish: an online shop of gifts, décor and handmade goods.', '#9A3412', '#0F766E', 'editorial', 'soft')
-t.button = ('Shop', '/shop')
-h = t.img('hero', 'Handmade baskets and ceramics on a table', 'Styled homeware: baskets, ceramics, cushions', 'African homeware baskets ceramics', 'gift')
-mk = t.img('maker', 'A craftswoman weaving a basket', 'A maker weaving or crafting', 'African woman weaving basket', 'hand')
-t.page('home', 'Home', [
-    banner('Free delivery on orders over a set amount — add yours', 'Shop now', '/shop'),
-    hero('collage', 'Beautiful things, made here', 'Handmade homeware and gifts from local makers — for your home or someone you love.',
-         ('Shop', '/shop'), ('Our makers', '/makers'), [h, mk]),
-    blk('products', 'ProductGrid', heading='New in', intro='', category='', limit='up-to-6'),
-    image_text('makers', 'Meet the makers', 'Tell the stories of the people who make your products, and how you work with them fairly.', mk, 'right', ('Our makers', '/makers')),
-    features('why', 'Why shop with us', [('heart', 'Handmade', 'Every piece is unique.'), ('star', 'Gift-wrapped', 'Add a note; we wrap it.'),
-                                         ('check', 'Easy returns', 'Explain your returns policy.')]),
-], seo_title='Gifts and homeware — handmade by local makers')
-t.page('shop', 'Shop', [text('intro', 'Shop', 'Homeware and gifts, made by hand.'), blk('products', 'ProductGrid', heading='All products', intro='', category='', limit='up-to-12')])
-t.page('makers', 'Our makers', [text('story', 'Our makers', 'Introduce each maker: where they work, their craft and their story.'), gallery('studio', 'In the studio', [mk, h])])
-t.write()
+# Retail — gifts and homeware: scripts/templates/retail.py (Sprint 49, Signature).
 
 # Fitness — yoga, pilates and dance studio
 t = T('fitness', 'fitness-yoga-dance', 'Yoga, pilates & dance studio', 3,

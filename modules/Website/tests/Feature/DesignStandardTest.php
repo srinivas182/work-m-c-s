@@ -29,6 +29,7 @@ const UPGRADED_DESIGNS = [
     'hospitality-hotel', 'hospitality-restaurant', 'hospitality-cafe-bakery',
     'catering-events', 'catering-corporate', 'catering-home-kitchen',
     'tailor-made-to-measure', 'fashion-label', 'alterations-repairs',
+    'retail-boutique', 'retail-general-store', 'retail-gifts-homeware',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

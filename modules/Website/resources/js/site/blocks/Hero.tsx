@@ -45,6 +45,8 @@ export interface HeroProps extends Record<string, unknown> {
   secondaryHref: string;
   /** Practical facts a local customer looks for first, e.g. "Open today until 18:00". */
   facts: { text: string }[];
+  /** Sprint 49: the line above the chooser's links (default “Where does it hurt?”), e.g. “Shop by aisle”. */
+  factsLabel?: string;
   /** Up to 5; how many are used depends on the layout. */
   images: Photo[];
   /** Slideshow only: advance on its own (slowly, pausable, never with reduced motion). */
@@ -982,8 +984,10 @@ function Chooser({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: 
             {p.text}
           </p>
           {p.facts.length > 0 && (
-            <nav className="mt-8" aria-label="Where does it hurt?">
-              <p className="s-kicker text-[var(--s-fg-muted)]">Where does it hurt?</p>
+            <nav className="mt-8" aria-label={p.factsLabel || 'Where does it hurt?'}>
+              <p className="s-kicker text-[var(--s-fg-muted)]">
+                {p.factsLabel || 'Where does it hurt?'}
+              </p>
               <ul className="mt-3 border-t border-[var(--s-border)]">
                 {p.facts.map((f, i) => (
                   <li key={i} className="border-b border-[var(--s-border)]">
@@ -1566,6 +1570,7 @@ export const Hero: BlockDefinition<HeroProps> = {
     primaryHref: { kind: 'link', label: 'Main button link' },
     secondaryLabel: { kind: 'text', inline: true, label: 'Second link', max: 30 },
     secondaryHref: { kind: 'link', label: 'Second link goes to' },
+    factsLabel: { kind: 'text', label: 'Line above the links (chooser layout)', max: 40 },
     facts: {
       kind: 'list',
       label: 'Quick facts',

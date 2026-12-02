@@ -6,7 +6,7 @@ test('a shopper browses the grid and opens a product page', async ({ page }, tes
   const port = new URL(String(testInfo.project.use.baseURL)).port;
   await page.goto(`http://demo-retail-boutique.wurk.test:${port}/`); // shop:demo
   const grid = page.locator('[data-block="ProductGrid"]');
-  await expect(grid.getByRole('heading', { name: 'New in' })).toBeVisible();
+  await expect(grid.getByRole('heading', { name: 'New this week' })).toBeVisible();
   await expect(grid.getByText('Sold out')).toBeVisible();
   await expectAccessible(page);
 
