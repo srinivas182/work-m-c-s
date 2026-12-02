@@ -43,6 +43,7 @@ const UPGRADED_DESIGNS = [
     'church-community', 'ngo-impact', 'ministry-outreach',
     'events-photographer', 'events-venue-planner', 'events-dj-sound',
     'funeral-home', 'funeral-cover-society', 'memorials-tombstones',
+    'security-armed-response', 'security-guarding', 'security-installations',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */
