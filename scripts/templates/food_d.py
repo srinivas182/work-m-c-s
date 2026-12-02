@@ -185,6 +185,7 @@ t.page('services', 'Services', [
         ('truck', 'Farm delivery', 'Thursdays, within 40 km.'), ('wallet', 'Accounts', 'Monthly accounts for farms and businesses.'),
         ('package', 'Parcel collection', 'Collect and drop off courier parcels.'), ('check', 'Key cutting', 'While you wait.'),
     ]),
+    text('accounts', 'Monthly accounts', 'Farms, schools and small businesses can open a monthly account with a simple form and two trade references. You sign for goods at the till or on delivery, get a statement on the first of the month and pay by EFT within thirty days. Accounts can have more than one authorised buyer, so your farm manager or foreman can collect supplies without a trip to the office.'),
 ], seo_title='Store services — gas, accounts and delivery', seo_description='Gas refills, airtime, farm delivery, accounts, parcels and key cutting.')
 
 t.page('about', 'About', [

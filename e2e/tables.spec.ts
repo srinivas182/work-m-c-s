@@ -4,7 +4,7 @@ import { expectAccessible, signUpBusiness } from './support';
 test('a guest reserves a table on a published restaurant site', async ({ page }, testInfo) => {
   test.setTimeout(60_000);
   const port = new URL(String(testInfo.project.use.baseURL)).port;
-  await page.goto(`http://demo-hospitality-restaurant.wurk.test:${port}/contact`);
+  await page.goto(`http://demo-hospitality-restaurant.wurk.test:${port}/booking`);
   await expect(page.getByLabel('Guests')).toBeVisible();
   const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString('en-CA', {
     timeZone: 'Africa/Johannesburg',

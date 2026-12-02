@@ -2077,5 +2077,642 @@
   "link": "https://images.pexels.com/photos/6697192/pexels-photo-6697192.jpeg?auto=compress&cs=tinysrgb&w=1920",
   "source": "https://www.pexels.com/photo/6697192/",
   "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-restaurant",
+  "slot": "dish-3",
+  "link": "https://images.pexels.com/photos/11653557/pexels-photo-11653557.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/11653557/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-restaurant",
+  "slot": "chef",
+  "link": "https://images.pexels.com/photos/32224391/pexels-photo-32224391.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/32224391/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-restaurant",
+  "slot": "bar",
+  "link": "https://images.pexels.com/photos/16807992/pexels-photo-16807992.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/16807992/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-restaurant",
+  "slot": "dessert",
+  "link": "https://images.pexels.com/photos/27972413/pexels-photo-27972413.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/27972413/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-restaurant",
+  "slot": "private",
+  "link": "https://images.pexels.com/photos/16823275/pexels-photo-16823275.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/16823275/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-restaurant",
+  "slot": "terrace",
+  "link": "https://images.pexels.com/photos/14747485/pexels-photo-14747485.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/14747485/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-restaurant",
+  "slot": "waiter",
+  "link": "https://images.pexels.com/photos/30729111/pexels-photo-30729111.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/30729111/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "barista",
+  "link": "https://images.pexels.com/photos/4927237/pexels-photo-4927237.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/4927237/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "croissant",
+  "link": "https://images.pexels.com/photos/5964501/pexels-photo-5964501.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5964501/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "bread",
+  "link": "https://images.pexels.com/photos/30826792/pexels-photo-30826792.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/30826792/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "cupcakes",
+  "link": "https://images.pexels.com/photos/8874015/pexels-photo-8874015.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/8874015/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "breakfast",
+  "link": "https://images.pexels.com/photos/4062617/pexels-photo-4062617.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/4062617/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "platter",
+  "link": "https://images.pexels.com/photos/34644333/pexels-photo-34644333.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/34644333/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "baker",
+  "link": "https://images.pexels.com/photos/3218467/pexels-photo-3218467.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/3218467/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-cafe-bakery",
+  "slot": "wedding",
+  "link": "https://images.pexels.com/photos/26774581/pexels-photo-26774581.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/26774581/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-hotel",
+  "slot": "room-3",
+  "link": "https://images.pexels.com/photos/5693040/pexels-photo-5693040.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5693040/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-hotel",
+  "slot": "bathroom",
+  "link": "https://images.pexels.com/photos/6032425/pexels-photo-6032425.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6032425/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-hotel",
+  "slot": "breakfast",
+  "link": "https://images.pexels.com/photos/6466281/pexels-photo-6466281.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6466281/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-hotel",
+  "slot": "area",
+  "link": "https://images.pexels.com/photos/33399776/pexels-photo-33399776.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/33399776/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-hotel",
+  "slot": "events",
+  "link": "https://images.pexels.com/photos/26975888/pexels-photo-26975888.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/26975888/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-hotel",
+  "slot": "host",
+  "link": "https://images.pexels.com/photos/3771087/pexels-photo-3771087.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/3771087/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "hospitality-hotel",
+  "slot": "hike",
+  "link": "https://images.pexels.com/photos/32888806/pexels-photo-32888806.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/32888806/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-events",
+  "slot": "ceremony",
+  "link": "https://images.pexels.com/photos/14929469/pexels-photo-14929469.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/14929469/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-events",
+  "slot": "braai",
+  "link": "https://images.pexels.com/photos/1481284/pexels-photo-1481284.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/1481284/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-events",
+  "slot": "canapes",
+  "link": "https://images.pexels.com/photos/34321369/pexels-photo-34321369.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/34321369/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-events",
+  "slot": "setup",
+  "link": "https://images.pexels.com/photos/2922312/pexels-photo-2922312.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/2922312/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-events",
+  "slot": "chef",
+  "link": "https://images.pexels.com/photos/29654213/pexels-photo-29654213.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/29654213/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-events",
+  "slot": "memorial",
+  "link": "https://images.pexels.com/photos/2291367/pexels-photo-2291367.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/2291367/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-events",
+  "slot": "salads",
+  "link": "https://images.pexels.com/photos/13630358/pexels-photo-13630358.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/13630358/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "hero",
+  "link": "https://images.pexels.com/photos/8102212/pexels-photo-8102212.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/8102212/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "breakfast",
+  "link": "https://images.pexels.com/photos/29086305/pexels-photo-29086305.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/29086305/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "conference",
+  "link": "https://images.pexels.com/photos/18749086/pexels-photo-18749086.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/18749086/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "delivery",
+  "link": "https://images.pexels.com/photos/4393657/pexels-photo-4393657.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/4393657/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "yearend",
+  "link": "https://images.pexels.com/photos/6405662/pexels-photo-6405662.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6405662/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "salad",
+  "link": "https://images.pexels.com/photos/34227771/pexels-photo-34227771.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/34227771/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "kitchen",
+  "link": "https://images.pexels.com/photos/17942687/pexels-photo-17942687.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/17942687/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-corporate",
+  "slot": "coffee",
+  "link": "https://images.pexels.com/photos/38598141/pexels-photo-38598141.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/38598141/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-home-kitchen",
+  "slot": "hero",
+  "link": "https://images.pexels.com/photos/37860993/pexels-photo-37860993.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/37860993/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-home-kitchen",
+  "slot": "braai",
+  "link": "https://images.pexels.com/photos/3619859/pexels-photo-3619859.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/3619859/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-home-kitchen",
+  "slot": "stew",
+  "link": "https://images.pexels.com/photos/8952367/pexels-photo-8952367.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/8952367/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-home-kitchen",
+  "slot": "kota",
+  "link": "https://images.pexels.com/photos/34159110/pexels-photo-34159110.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/34159110/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-home-kitchen",
+  "slot": "baking",
+  "link": "https://images.pexels.com/photos/29050586/pexels-photo-29050586.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/29050586/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-home-kitchen",
+  "slot": "family",
+  "link": "https://images.pexels.com/photos/9706064/pexels-photo-9706064.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/9706064/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "catering-home-kitchen",
+  "slot": "collect",
+  "link": "https://images.pexels.com/photos/4254140/pexels-photo-4254140.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/4254140/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-fresh-market",
+  "slot": "farmer",
+  "link": "https://images.pexels.com/photos/34705724/pexels-photo-34705724.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/34705724/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-fresh-market",
+  "slot": "fruit",
+  "link": "https://images.pexels.com/photos/30643513/pexels-photo-30643513.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/30643513/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-fresh-market",
+  "slot": "greens",
+  "link": "https://images.pexels.com/photos/2095569/pexels-photo-2095569.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/2095569/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-fresh-market",
+  "slot": "potatoes",
+  "link": "https://images.pexels.com/photos/16583940/pexels-photo-16583940.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/16583940/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-fresh-market",
+  "slot": "delivery",
+  "link": "https://images.pexels.com/photos/6994261/pexels-photo-6994261.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6994261/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-fresh-market",
+  "slot": "juice",
+  "link": "https://images.pexels.com/photos/5947103/pexels-photo-5947103.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5947103/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-fresh-market",
+  "slot": "restaurant",
+  "link": "https://images.pexels.com/photos/10563271/pexels-photo-10563271.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/10563271/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "maize",
+  "link": "https://images.pexels.com/photos/31113266/pexels-photo-31113266.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/31113266/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "oil",
+  "link": "https://images.pexels.com/photos/12284682/pexels-photo-12284682.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/12284682/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "drinks",
+  "link": "https://images.pexels.com/photos/533353/pexels-photo-533353.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/533353/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "spaza",
+  "link": "https://images.pexels.com/photos/5498236/pexels-photo-5498236.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5498236/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "counter",
+  "link": "https://images.pexels.com/photos/8475146/pexels-photo-8475146.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/8475146/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "rice",
+  "link": "https://images.pexels.com/photos/17555574/pexels-photo-17555574.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/17555574/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "cleaning",
+  "link": "https://images.pexels.com/photos/10558189/pexels-photo-10558189.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/10558189/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "bread",
+  "link": "https://images.pexels.com/photos/1383908/pexels-photo-1383908.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/1383908/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "airtime",
+  "link": "https://images.pexels.com/photos/8422728/pexels-photo-8422728.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/8422728/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "drinks",
+  "link": "https://images.pexels.com/photos/9370121/pexels-photo-9370121.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/9370121/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "snacks",
+  "link": "https://images.pexels.com/photos/27939229/pexels-photo-27939229.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/27939229/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "outside",
+  "link": "https://images.pexels.com/photos/39213889/pexels-photo-39213889.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/39213889/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "grocery-wholesale",
+  "slot": "event",
+  "link": "https://images.pexels.com/photos/17878224/pexels-photo-17878224.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/17878224/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "fruit",
+  "link": "https://images.pexels.com/photos/20543793/pexels-photo-20543793.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/20543793/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "kids",
+  "link": "https://images.pexels.com/photos/12772068/pexels-photo-12772068.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/12772068/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "spaza-corner-shop",
+  "slot": "delivery",
+  "link": "https://images.pexels.com/photos/6868162/pexels-photo-6868162.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6868162/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-boutique",
+  "slot": "styling",
+  "link": "https://images.pexels.com/photos/8387813/pexels-photo-8387813.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/8387813/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-boutique",
+  "slot": "fitting",
+  "link": "https://images.pexels.com/photos/6069560/pexels-photo-6069560.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6069560/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-boutique",
+  "slot": "shoes",
+  "link": "https://images.pexels.com/photos/336372/pexels-photo-336372.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/336372/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-boutique",
+  "slot": "denim",
+  "link": "https://images.pexels.com/photos/7679454/pexels-photo-7679454.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/7679454/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-boutique",
+  "slot": "evening",
+  "link": "https://images.pexels.com/photos/16894090/pexels-photo-16894090.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/16894090/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-boutique",
+  "slot": "packaging",
+  "link": "https://images.pexels.com/photos/5556281/pexels-photo-5556281.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5556281/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-boutique",
+  "slot": "designer",
+  "link": "https://images.pexels.com/photos/9849641/pexels-photo-9849641.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/9849641/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "hardware",
+  "link": "https://images.pexels.com/photos/38575493/pexels-photo-38575493.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/38575493/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "farm",
+  "link": "https://images.pexels.com/photos/29948462/pexels-photo-29948462.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/29948462/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "school",
+  "link": "https://images.pexels.com/photos/28503359/pexels-photo-28503359.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/28503359/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "kitchen",
+  "link": "https://images.pexels.com/photos/5782042/pexels-photo-5782042.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5782042/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "gas",
+  "link": "https://images.pexels.com/photos/36285352/pexels-photo-36285352.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/36285352/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "outside",
+  "link": "https://images.pexels.com/photos/39381520/pexels-photo-39381520.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/39381520/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "team",
+  "link": "https://images.pexels.com/photos/7019226/pexels-photo-7019226.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/7019226/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-general-store",
+  "slot": "delivery",
+  "link": "https://images.pexels.com/photos/15733306/pexels-photo-15733306.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/15733306/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "baskets",
+  "link": "https://images.pexels.com/photos/13833730/pexels-photo-13833730.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/13833730/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "ceramics",
+  "link": "https://images.pexels.com/photos/3094041/pexels-photo-3094041.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/3094041/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "cushions",
+  "link": "https://images.pexels.com/photos/5702452/pexels-photo-5702452.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/5702452/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "candles",
+  "link": "https://images.pexels.com/photos/6755744/pexels-photo-6755744.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6755744/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "giftbox",
+  "link": "https://images.pexels.com/photos/13930487/pexels-photo-13930487.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/13930487/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "corporate",
+  "link": "https://images.pexels.com/photos/16897958/pexels-photo-16897958.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/16897958/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "beads",
+  "link": "https://images.pexels.com/photos/28521274/pexels-photo-28521274.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/28521274/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "table",
+  "link": "https://images.pexels.com/photos/6208120/pexels-photo-6208120.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/6208120/",
+  "licence": "Pexels licence"
+ },
+ {
+  "template": "retail-gifts-homeware",
+  "slot": "studio",
+  "link": "https://images.pexels.com/photos/14770811/pexels-photo-14770811.jpeg?auto=compress&cs=tinysrgb&w=1920",
+  "source": "https://www.pexels.com/photo/14770811/",
+  "licence": "Pexels licence"
  }
 ]

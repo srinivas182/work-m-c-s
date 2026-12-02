@@ -24,5 +24,6 @@ return [
         '1.0.0-rc.4' => ['website:install-templates'], // 29.2: photos replaced in 23 designs
         '1.0.0-rc.11' => ['website:install-templates'], // photos that didn't fit their trade replaced in 11 designs
         '1.0.0-rc.12' => ['website:install-templates'], // Sprint 41: the 12 beauty & wellness designs rebuilt, 82 new photos
+        '1.0.0-rc.13' => ['website:install-templates'], // Sprint 42: 12 food, shop & hospitality designs rebuilt, 91 new photos
     ],
 ];

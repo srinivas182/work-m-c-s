@@ -124,7 +124,7 @@
                 "images": [
                   {
                     "src": "/images/templates/catering-home-kitchen/hero-1600.webp",
-                    "alt": "A home-cooked plate of food"
+                    "alt": "Cooking the week’s meals in big pots"
                   }
                 ],
                 "autoplay": false
@@ -258,7 +258,7 @@
                   },
                   {
                     "src": "/images/templates/catering-home-kitchen/kota-1600.webp",
-                    "alt": "A kota sandwich"
+                    "alt": "Chicken curry with fresh bread"
                   },
                   {
                     "src": "/images/templates/catering-home-kitchen/meals-1600.webp",
@@ -266,7 +266,7 @@
                   },
                   {
                     "src": "/images/templates/catering-home-kitchen/braai-1600.webp",
-                    "alt": "A braai pack ready to collect"
+                    "alt": "Boerewors on the fire"
                   },
                   {
                     "src": "/images/templates/catering-home-kitchen/cake-1600.webp",
@@ -555,7 +555,7 @@
                 "images": [
                   {
                     "src": "/images/templates/catering-home-kitchen/braai-1600.webp",
-                    "alt": "A braai pack ready to collect"
+                    "alt": "Boerewors on the fire"
                   }
                 ],
                 "autoplay": false

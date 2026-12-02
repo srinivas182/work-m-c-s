@@ -24,6 +24,11 @@ const UPGRADED_DESIGNS = [
     'barbershop-classic', 'barbershop-studio', 'barbershop-mobile',
     'spa-day-spa', 'spa-mobile-massage', 'spa-wellness-practitioner',
     'beauty-supply-store', 'beauty-skincare-brand', 'beauty-salon-wholesale',
+    // Sprint 42: food, shops & hospitality
+    'hospitality-restaurant', 'hospitality-cafe-bakery', 'hospitality-hotel',
+    'catering-events', 'catering-corporate', 'catering-home-kitchen',
+    'grocery-fresh-market', 'grocery-wholesale', 'spaza-corner-shop',
+    'retail-boutique', 'retail-general-store', 'retail-gifts-homeware',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */
@@ -58,6 +63,32 @@ it('holds every upgraded design to the standard: pages, home sections, words and
     }
     foreach (array_column($pages, 'key') as $page) {
         expect($page)->not->toBe('book', "{$key}: /book is the booking API on business sites"); // use 'booking'
+    }
+})->with(UPGRADED_DESIGNS);
+
+it('links only to pages a design has (Sprint 42: a booking fallback pointed at a missing /contact page)', function () {
+    foreach (glob(base_path('modules/Website/templates/*.json')) ?: [] as $file) {
+        $source = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+        $pages = array_column($source['definition']['pages'], 'key');
+        preg_match_all('#"(?:primaryHref|secondaryHref|href|linkHref|buttonHref|fallbackHref)":"/([a-z0-9-]*)#', (string) json_encode($source['definition'], JSON_UNESCAPED_SLASHES), $m);
+        foreach (array_unique($m[1]) as $target) {
+            expect($target === '' || in_array($target, [...$pages, 'shop', 'privacy', 'terms', 'cookies'], true))->toBeTrue("{$source['key']} links to /{$target}, which it doesn't have");
+        }
+    }
+});
+
+it('keeps the example’s ratings, counts and specials out of an owner’s site', function (string $key) {
+    $pages = json_decode((string) file_get_contents(base_path("modules/Website/templates/{$key}.json")), true)['definition']['pages'];
+    expect($pages)->not->toBeEmpty();
+    foreach ($pages as $page) {
+        foreach ($page['content']['blocks'] as $block) {
+            if ($block['type'] === 'Stats') {
+                expect($block['props']['items'])->toBe([], "{$key}/{$page['key']}: numbers belong to the example business");
+            }
+            if ($block['type'] === 'PromotionBanner') {
+                expect($block['props']['text'])->toBe('', "{$key}/{$page['key']}: an offer the owner didn't make");
+            }
+        }
     }
 })->with(UPGRADED_DESIGNS);
 

@@ -590,6 +590,15 @@
               }
             },
             {
+              "id": "accounts",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Monthly accounts",
+                "text": "Farms, schools and small businesses can open a monthly account with a simple form and two trade references. You sign for goods at the till or on delivery, get a statement on the first of the month and pay by EFT within thirty days. Accounts can have more than one authorised buyer, so your farm manager or foreman can collect supplies without a trip to the office."
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
