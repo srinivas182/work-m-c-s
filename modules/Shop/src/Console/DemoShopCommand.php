@@ -29,10 +29,10 @@ final class DemoShopCommand extends Command
 
     private const PRODUCTS = [
         'retail-boutique' => [
-            ['Linen summer dress', 'look-1', [['S', 89900, 4], ['M', 89900, 6], ['L', 89900, 0]], 109900],
-            ['Woven tote bag', 'look-2', [[null, 45000, 12]], null],
-            ['Silk scarf', 'look-3', [[null, 32000, 0]], null],
-            ['Gift card', 'store', [[null, 50000, null]], null],
+            ['Linen summer dress', 'rails', [['S', 89900, 4], ['M', 89900, 6], ['L', 89900, 0]], 109900],
+            ['Woven tote bag', 'bag', [[null, 45000, 12]], null],
+            ['Silk scarf', 'scarves', [[null, 32000, 0]], null],
+            ['Gift card', 'jewellery', [[null, 50000, null]], null],
         ],
         'retail-general-store' => [
             ['Rooibos tea, 80 bags', 'shelves', [[null, 4500, 40]], null],
