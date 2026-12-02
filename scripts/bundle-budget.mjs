@@ -3,14 +3,16 @@
 //   first load  = the app + the code nearly every page shares + the heaviest ordinary page  ≤ 225 KB today
 //                 (the target is 170 KB: React, Inertia and the dialog/menu library are most of it; see sprint-24.md)
 //   each page   = the code only that page needs, once the shared code is cached            ≤ 60 KB
-// A few heavy tools load only when someone opens them (the page editor, branding, the design showcase) and have their
-// own, larger budgets. Run after `vite build`; exits 1 when anything is over.
+// A few heavy tools load only when someone opens them (the page editor, branding, the design showcase, the full-site
+// template previews) and have their own, larger budgets. Run after `vite build`; exits 1 when anything is over.
+// The two template previews joined them in Sprint 41: each renders a whole business website with every block type (like the
+// editor) and opens only from the template gallery, so neither belongs in the back office's first load.
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const FIRST_LOAD_KB = 225; // a ceiling that only comes down (target 170)
 const PAGE_KB = 60;
-const HEAVY = { 'Website/resources/js/pages/Editor.tsx': 200, 'Website/resources/js/pages/Branding.tsx': 80, 'Platform/resources/js/pages/DesignSystem.tsx': 80 };
+const HEAVY = { 'Website/resources/js/pages/Editor.tsx': 200, 'Website/resources/js/pages/Branding.tsx': 80, 'Platform/resources/js/pages/DesignSystem.tsx': 80, 'Website/resources/js/pages/Preview.tsx': 40, 'Website/resources/js/pages/TemplatePreview.tsx': 40 };
 
 const manifest = JSON.parse(readFileSync('public/build/manifest.json', 'utf8'));
 const size = new Map();

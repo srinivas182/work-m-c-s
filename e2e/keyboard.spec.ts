@@ -80,7 +80,7 @@ test('sign in with the keyboard, pasting the code', async ({ page, browser }, te
 
 test('book an appointment with the keyboard', async ({ page }, testInfo) => {
   const port = new URL(String(testInfo.project.use.baseURL)).port;
-  await page.goto(`http://demo-salon-hair-braids.wurk.test:${port}/contact`);
+  await page.goto(`http://demo-salon-hair-braids.wurk.test:${port}/booking`);
   await expect(page.getByLabel('Service')).toBeVisible();
   const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString('en-CA', {
     timeZone: 'Africa/Johannesburg',

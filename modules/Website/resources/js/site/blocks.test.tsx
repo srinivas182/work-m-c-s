@@ -49,6 +49,26 @@ describe('block library', () => {
     }
   });
 
+  it('keeps a promotion banner with no offer written off the live site, but shows it in the editor (Sprint 41)', () => {
+    const banner = {
+      id: 'promo',
+      type: 'PromotionBanner',
+      version: 1,
+      props: {
+        text: '',
+        linkLabel: 'Book now',
+        linkHref: '/booking',
+        tone: 'brand',
+        starts: '',
+        ends: '',
+      },
+    };
+    expect(render([banner], false)).not.toContain('aria-label="Promotion"');
+    expect(render([banner], true)).toContain('aria-label="Promotion"');
+    const offer = { ...banner, props: { ...banner.props, text: 'Tuesday special' } };
+    expect(render([offer], false)).toContain('Tuesday special');
+  });
+
   it('upgrades a hero saved by version 1 (single photo) to version 2 (photo list)', () => {
     const props = upgradeBlock({
       id: 'h',

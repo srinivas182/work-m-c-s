@@ -3,7 +3,7 @@
   "key": "beauty-skincare-brand",
   "name": "Skin care brand",
   "position": 2,
-  "description": "Calm and premium: a small range of natural skin and hair products, sold online.",
+  "description": "Clean and elegant: a local skin care brand with its story, routines, ingredients, stockists and online shop.",
   "definition": {
     "branding": {
       "primary": "#7C2D12",
@@ -19,9 +19,29 @@
           "page": "shop"
         },
         {
+          "label": "Routines",
+          "type": "page",
+          "page": "routines"
+        },
+        {
+          "label": "Ingredients",
+          "type": "page",
+          "page": "ingredients"
+        },
+        {
           "label": "Our story",
           "type": "page",
           "page": "story"
+        },
+        {
+          "label": "Stockists",
+          "type": "page",
+          "page": "stockists"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Contact",
@@ -30,6 +50,26 @@
         }
       ],
       "footer": [
+        {
+          "label": "Shop",
+          "type": "page",
+          "page": "shop"
+        },
+        {
+          "label": "Skin guide",
+          "type": "page",
+          "page": "skin-guide"
+        },
+        {
+          "label": "Stockists",
+          "type": "page",
+          "page": "stockists"
+        },
+        {
+          "label": "Contact",
+          "type": "page",
+          "page": "contact"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +93,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Natural skin and hair care, made locally",
-        "seo_description": null,
+        "seo_title": "Natural South African skin care — marula, rooibos, baobab",
+        "seo_description": "Small-batch, cruelty-free skin care for every skin tone. Shop online, free delivery over R600.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,7 +103,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop",
+                "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
                 "sticky": true
               }
@@ -74,31 +114,94 @@
               "version": 2,
               "props": {
                 "layout": "photo",
-                "heading": "Made for our skin, from what grows here",
-                "text": "Small-batch skin and hair care with marula, baobab and shea — gentle, honest and made locally.",
-                "primaryLabel": "Shop the range",
+                "heading": "Skin care made in South Africa, for South African skin",
+                "text": "Small-batch formulas with marula, rooibos and baobab — gentle, effective and kind to every skin tone.",
+                "primaryLabel": "Shop now",
                 "primaryHref": "/shop",
-                "secondaryLabel": "Our story",
-                "secondaryHref": "/story",
-                "facts": [],
+                "secondaryLabel": "Find your routine",
+                "secondaryHref": "/routines",
+                "facts": [
+                  {
+                    "text": "Cruelty-free"
+                  },
+                  {
+                    "text": "Free delivery over R600"
+                  },
+                  {
+                    "text": "Made in Pretoria"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/beauty-skincare-brand/hero-1600.webp",
-                    "alt": "Skin care bottles on a stone surface"
+                    "alt": "Skin care products with marula"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "products",
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Shop sets",
+                "linkHref": "/routines",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "bestsellers",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "Best sellers",
+                "heading": "Bestsellers",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-3"
+                "limit": "up-to-6"
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why {{business}}",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "Local ingredients",
+                    "text": "Marula, rooibos, baobab and kalahari melon."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Dermatologist-tested",
+                    "text": "Gentle enough for sensitive skin."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Cruelty-free",
+                    "text": "Never tested on animals."
+                  },
+                  {
+                    "icon": "flower",
+                    "title": "Fragrance-free options",
+                    "text": "For reactive skin."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "For every skin tone",
+                    "text": "Formulated to even tone without bleaching agents."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Made in small batches",
+                    "text": "Fresh, in Pretoria."
+                  }
+                ]
               }
             },
             {
@@ -106,13 +209,13 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "What goes in",
-                "text": "List your key ingredients, where they come from and what they do. Say what you leave out.",
+                "heading": "Ingredients from home",
+                "text": "Cold-pressed marula oil from Limpopo, rooibos extract from the Cederberg and baobab from the north. We work directly with community co-ops.",
                 "image": "/images/templates/beauty-skincare-brand/ingredients-1600.webp",
-                "imageAlt": "Shea butter and marula oil",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "imageAlt": "Natural ingredients",
+                "imageSide": "right",
+                "buttonLabel": "Our ingredients",
+                "buttonHref": "/ingredients"
               }
             },
             {
@@ -125,17 +228,31 @@
                 "items": [
                   {
                     "title": "Cleanse",
-                    "text": "Gentle, every morning and night."
+                    "text": "Gentle cream cleanser, morning and night."
                   },
                   {
                     "title": "Treat",
-                    "text": "Serum or oil where you need it."
+                    "text": "Two drops of marula face oil."
                   },
                   {
                     "title": "Protect",
-                    "text": "Moisturise; sunscreen by day."
+                    "text": "Day moisturiser with SPF 30."
                   }
                 ]
+              }
+            },
+            {
+              "id": "founder",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Started at a kitchen table",
+                "text": "Lerato started {{business}} in 2019, making face oil for friends with sensitive skin. Today our products are in 40 stores — and still made in small batches.",
+                "image": "/images/templates/beauty-skincare-brand/founder-1600.webp",
+                "imageAlt": "The founder in her studio",
+                "imageSide": "left",
+                "buttonLabel": "Our story",
+                "buttonHref": "/story"
               }
             },
             {
@@ -143,8 +260,9 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What customers say",
-                "items": []
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
@@ -155,18 +273,29 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Are your products tested on animals?",
-                    "answer": "Tell customers how you test your products."
+                    "question": "Is it suitable for sensitive skin?",
+                    "answer": "Yes — all products are dermatologist-tested, with fragrance-free options."
+                  },
+                  {
+                    "question": "Where else can I buy?",
+                    "answer": "At 40 stockists — see our stockists page."
                   },
                   {
                     "question": "How long does delivery take?",
-                    "answer": "Say how long delivery takes to main centres and elsewhere."
-                  },
-                  {
-                    "question": "Can I return a product?",
-                    "answer": "Explain your returns policy for unopened products."
+                    "answer": "2–4 working days; free over R600."
                   }
                 ]
+              }
+            },
+            {
+              "id": "shop",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Find your glow",
+                "text": "Shop the bestsellers or build your routine.",
+                "buttonLabel": "Shop now",
+                "buttonHref": "/shop"
               }
             },
             {
@@ -193,29 +322,274 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop",
+                "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
                 "sticky": true
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "The range",
-                "text": "Every product, with what’s in it and how to use it."
+                "layout": "centered",
+                "heading": "Shop",
+                "text": "Free delivery over R600.",
+                "primaryLabel": "Find your routine",
+                "primaryHref": "/routines",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
-              "id": "products",
+              "id": "all",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "Products",
+                "heading": "All products",
                 "intro": "",
                 "category": "",
                 "limit": "up-to-12"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "routines",
+        "title": "Find your routine",
+        "slug": "routines",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop now",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Find your routine",
+                "text": "Three simple routines for the most common skin concerns.",
+                "primaryLabel": "Shop routines",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/routine-1600.webp",
+                    "alt": "A woman applying serum"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "sets",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Routine sets",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Glow (dull or uneven skin)",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Cream cleanser",
+                      "Marula face oil",
+                      "Day moisturiser SPF 30"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Shop set",
+                    "buttonHref": "/shop"
+                  },
+                  {
+                    "name": "Calm (sensitive skin)",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Fragrance-free cleanser",
+                      "Rooibos calming serum",
+                      "Fragrance-free moisturiser"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Shop set",
+                    "buttonHref": "/shop"
+                  },
+                  {
+                    "name": "Clear (oily or breakouts)",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Gel cleanser",
+                      "Baobab balancing serum",
+                      "Light gel moisturiser"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Shop set",
+                    "buttonHref": "/shop"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "which",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Which routine is for me?",
+                "text": "If your skin looks dull or has dark marks, start with Glow. If it stings, turns red or reacts to fragrance, choose Calm — everything in it is fragrance-free and patch-tested. If you get shiny by midday or have regular breakouts, choose Clear: the gel textures won’t feel heavy in Highveld heat.\n\nNot sure? Send us a photo of your skin in daylight on WhatsApp and our skin therapist will suggest a routine — no obligation to buy."
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Routine questions",
+                "items": [
+                  {
+                    "question": "How long until I see results?",
+                    "answer": "Most people notice a difference in 4–6 weeks."
+                  },
+                  {
+                    "question": "Can I use the oil under make-up?",
+                    "answer": "Yes — let it absorb for a few minutes first."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "ingredients",
+        "title": "Ingredients",
+        "slug": "ingredients",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop now",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our ingredients",
+                "text": "Southern African botanicals, sourced fairly.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/ingredients-1600.webp",
+                    "alt": "Natural ingredients"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "list",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Key ingredients",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "Marula oil",
+                    "text": "Rich in antioxidants and oleic acid — nourishing without clogging."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Rooibos extract",
+                    "text": "Calms redness and irritation."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Baobab oil",
+                    "text": "Light, fast-absorbing and balancing."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Kalahari melon",
+                    "text": "Softens and hydrates."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Niacinamide",
+                    "text": "Evens tone and strengthens the skin barrier."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Zinc oxide",
+                    "text": "Mineral sun protection."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "sourcing",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Fair sourcing",
+                "text": "We buy marula oil from a women’s co-operative in Limpopo, paying above market price and funding training.",
+                "image": "/images/templates/beauty-skincare-brand/lab-1600.webp",
+                "imageAlt": "Products being made in small batches",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -242,37 +616,333 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop",
+                "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
                 "sticky": true
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our story",
+                "text": "From a kitchen table in Pretoria to 40 stores.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/founder-1600.webp",
+                    "alt": "The founder in her studio"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
               "id": "story",
-              "type": "ImageText",
+              "type": "Text",
               "version": 1,
               "props": {
                 "heading": "How it started",
-                "text": "Tell your story: what you couldn’t find, who you made the first batch for, and how you make every product now.",
-                "image": "/images/templates/beauty-skincare-brand/founder-1600.webp",
-                "imageAlt": "The founder in her studio",
+                "text": "Lerato struggled for years to find skin care that worked for her sensitive, melanin-rich skin. In 2019 she started blending marula oil at her kitchen table for herself and friends. Word spread — and {{business}} was born.\n\nToday we’re a team of eight, still making every product in small batches in Pretoria."
+              }
+            },
+            {
+              "id": "lab",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Made in small batches",
+                "text": "Every batch is made, filled and labelled by hand, and dated so you know it’s fresh.",
+                "image": "/images/templates/beauty-skincare-brand/lab-1600.webp",
+                "imageAlt": "Products being made in small batches",
                 "imageSide": "right",
                 "buttonLabel": "",
                 "buttonHref": ""
               }
             },
             {
-              "id": "accreditations",
-              "type": "Accreditations",
+              "id": "promises",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Certified",
+                "heading": "What we promise",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Add a certification",
-                    "logo": "",
-                    "detail": "For example, organic or cruelty-free, if you have it"
+                    "icon": "leaf",
+                    "title": "No harsh lighteners",
+                    "text": "No hydroquinone, mercury or steroids — ever."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Cruelty-free",
+                    "text": "Never tested on animals."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Dermatologist-tested",
+                    "text": "Every formula, before launch."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Proudly local",
+                    "text": "Made in Pretoria with Southern African botanicals."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "stockists",
+        "title": "Stockists",
+        "slug": "stockists",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop now",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Where to buy",
+                "text": "Find us online and in 40 stores.",
+                "primaryLabel": "Shop online",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Stockists",
+                "intro": "A selection of our stockists.",
+                "areas": [],
+                "note": "",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "stock",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Want to stock us?",
+                "text": "We’d love to hear from you.",
+                "buttonLabel": "Wholesale enquiries",
+                "buttonHref": "/contact"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "skin-guide",
+        "title": "Skin guide",
+        "slug": "skin-guide",
+        "is_home": false,
+        "seo_title": "Skin guide — dark marks, sunscreen and layering",
+        "seo_description": "How to fade dark marks safely, why melanin-rich skin needs SPF, and how to layer products.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop now",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Your skin guide",
+                "text": "Straight answers to the questions we’re asked most.",
+                "primaryLabel": "Find your routine",
+                "primaryHref": "/routines",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/marks-1600.webp",
+                    "alt": "Even, glowing skin"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "marks",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Fading dark marks safely",
+                "text": "Dark marks after breakouts (post-inflammatory hyperpigmentation) are common in melanin-rich skin. The most important step is daily sunscreen — without it, marks darken again. Gentle ingredients like niacinamide, vitamin C and marula oil help even the tone over six to twelve weeks.\n\nAvoid harsh scrubs and any product promising overnight lightening. Some contain hydroquinone or mercury, which can damage skin. If you’re unsure about a product, send us a photo of the label and we’ll tell you honestly."
+              }
+            },
+            {
+              "id": "sun",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Yes, you need sunscreen",
+                "text": "Melanin offers some protection, but not enough to stop dark marks and sun damage. Choose a mineral SPF 30 that blends without a white cast — like our day moisturiser.",
+                "image": "/images/templates/beauty-skincare-brand/sun-1600.webp",
+                "imageAlt": "Applying sunscreen outdoors",
+                "imageSide": "left",
+                "buttonLabel": "Shop SPF",
+                "buttonHref": "/shop"
+              }
+            },
+            {
+              "id": "layering",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Layering in the right order",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Cleanser",
+                    "text": "Morning and night."
+                  },
+                  {
+                    "title": "Serum or oil",
+                    "text": "Two to three drops."
+                  },
+                  {
+                    "title": "Moisturiser",
+                    "text": "Locks it in."
+                  },
+                  {
+                    "title": "SPF (morning)",
+                    "text": "Last step, every day."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop now",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Products, orders and delivery.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are your products vegan?",
+                    "answer": "Most are — look for the vegan mark."
+                  },
+                  {
+                    "question": "Are they safe in pregnancy?",
+                    "answer": "Most are; check with your doctor."
+                  },
+                  {
+                    "question": "How long does delivery take?",
+                    "answer": "2–4 working days."
+                  },
+                  {
+                    "question": "Can I return a product?",
+                    "answer": "Unopened within 14 days."
+                  },
+                  {
+                    "question": "Do you ship outside South Africa?",
+                    "answer": "To SADC countries, yes."
+                  },
+                  {
+                    "question": "How should I store them?",
+                    "answer": "Cool and out of direct sun."
                   }
                 ]
               }
@@ -301,7 +971,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop",
+                "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
                 "sticky": true
               }
@@ -311,12 +981,44 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Questions about a product or an order? Message us.",
+                "heading": "Get in touch",
+                "intro": "Questions, orders or wholesale.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
                 "email": ""
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Wholesale & stockist enquiries",
+                "intro": "Tell us about your store.",
+                "services": [
+                  {
+                    "name": "Stock {{business}}"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Store name",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Town",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
               }
             },
             {
@@ -328,6 +1030,198 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Marula & Co.",
+      "place": "Pretoria",
+      "blocks": {
+        "home:bestsellers": {
+          "samples": [
+            {
+              "name": "Marula face oil 30 ml",
+              "price_cents": 34000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
+            },
+            {
+              "name": "Gentle cream cleanser 150 ml",
+              "price_cents": 22000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
+            },
+            {
+              "name": "Day moisturiser SPF 30",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p3-1600.webp"
+            },
+            {
+              "name": "Whipped body butter 200 ml",
+              "price_cents": 26000,
+              "compare_at_cents": 30000,
+              "photo": "/images/templates/beauty-skincare-brand/p4-1600.webp"
+            },
+            {
+              "name": "Glow routine set",
+              "price_cents": 76000,
+              "compare_at_cents": 85000,
+              "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
+            },
+            {
+              "name": "Travel minis",
+              "price_cents": 28000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The face oil faded my dark marks in a month. I’ve tried everything.",
+              "name": "Nolwazi T.",
+              "detail": "Marula face oil",
+              "rating": 5
+            },
+            {
+              "quote": "Finally a sunscreen with no white cast on my skin!",
+              "name": "Busi K.",
+              "detail": "Day moisturiser SPF 30",
+              "rating": 5
+            },
+            {
+              "quote": "Proudly local and genuinely good.",
+              "name": "Carmen L.",
+              "detail": "Glow routine set",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "shop:all": {
+          "samples": [
+            {
+              "name": "Marula face oil 30 ml",
+              "price_cents": 34000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
+            },
+            {
+              "name": "Gentle cream cleanser 150 ml",
+              "price_cents": 22000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
+            },
+            {
+              "name": "Day moisturiser SPF 30",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p3-1600.webp"
+            },
+            {
+              "name": "Whipped body butter 200 ml",
+              "price_cents": 26000,
+              "compare_at_cents": 30000,
+              "photo": "/images/templates/beauty-skincare-brand/p4-1600.webp"
+            },
+            {
+              "name": "Glow routine set",
+              "price_cents": 76000,
+              "compare_at_cents": 85000,
+              "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
+            },
+            {
+              "name": "Travel minis",
+              "price_cents": 28000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
+            }
+          ]
+        },
+        "routines:sets": {
+          "items": [
+            {
+              "name": "Glow (dull or uneven skin)",
+              "price": 76000,
+              "from": false,
+              "inclusions": [
+                "Cream cleanser",
+                "Marula face oil",
+                "Day moisturiser SPF 30"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Shop set",
+              "buttonHref": "/shop"
+            },
+            {
+              "name": "Calm (sensitive skin)",
+              "price": 79000,
+              "from": false,
+              "inclusions": [
+                "Fragrance-free cleanser",
+                "Rooibos calming serum",
+                "Fragrance-free moisturiser"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Shop set",
+              "buttonHref": "/shop"
+            },
+            {
+              "name": "Clear (oily or breakouts)",
+              "price": 74000,
+              "from": false,
+              "inclusions": [
+                "Gel cleanser",
+                "Baobab balancing serum",
+                "Light gel moisturiser"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Shop set",
+              "buttonHref": "/shop"
+            }
+          ]
+        },
+        "stockists:areas": {
+          "areas": [
+            {
+              "name": "Pretoria — Menlyn"
+            },
+            {
+              "name": "Pretoria — Brooklyn"
+            },
+            {
+              "name": "Johannesburg — Rosebank"
+            },
+            {
+              "name": "Johannesburg — Sandton"
+            },
+            {
+              "name": "Cape Town — Gardens"
+            },
+            {
+              "name": "Durban — Umhlanga"
+            },
+            {
+              "name": "Bloemfontein — Loch Logan"
+            },
+            {
+              "name": "Polokwane — Mall of the North"
+            }
+          ]
+        },
+        "contact:contact": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "071 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": ""
+        },
+        "home:promo": {
+          "text": "Free delivery over R600, and a free travel mini with every routine set."
+        }
+      }
+    }
   }
 }

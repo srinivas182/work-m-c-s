@@ -209,79 +209,175 @@
   },
   "salon-hair-braids": {
     "hero": {
-      "shows": "A stylist braiding a client’s hair, or a finished braided style",
-      "search": "braids hairstylist"
+      "shows": "A stylist braiding a client’s hair in a warm salon",
+      "search": "black hairstylist braiding hair salon"
     },
     "story": {
-      "shows": "The stylist or owner, warm and welcoming",
-      "search": "Black hairstylist portrait"
+      "shows": "A client’s braids being finished",
+      "search": "braids salon finishing"
     },
     "work-1": {
-      "shows": "Finished style: knotless braids",
+      "shows": "Finished knotless braids",
       "search": "knotless braids"
     },
     "work-2": {
-      "shows": "Finished style: cornrows or locs",
-      "search": "cornrows hairstyle"
+      "shows": "Finished cornrows / stitch braids",
+      "search": "cornrows braids"
     },
     "work-3": {
-      "shows": "Finished style: natural hair or a wig install",
-      "search": "natural hair afro"
+      "shows": "Healthy natural hair, styled",
+      "search": "natural afro hair woman"
+    },
+    "locs": {
+      "shows": "Locs being retwisted or styled",
+      "search": "locs hairstyle retwist"
+    },
+    "colour": {
+      "shows": "Hair colour being applied in the salon",
+      "search": "hair colour salon black woman"
+    },
+    "wig": {
+      "shows": "A wig install or styled wig",
+      "search": "wig install salon"
+    },
+    "kids": {
+      "shows": "A child with neat braids or cornrows",
+      "search": "child braids hairstyle"
+    },
+    "bride": {
+      "shows": "A bride with an elegant natural-hair updo",
+      "search": "african bride hairstyle"
+    },
+    "inside": {
+      "shows": "The salon interior: chairs, mirrors, products",
+      "search": "hair salon interior"
     }
   },
   "salon-nails-lashes-barbers": {
     "collage-1": {
-      "shows": "Nail art close up",
-      "search": "nail art manicure"
+      "shows": "Nails being painted at the nail bar",
+      "search": "manicure gel nails salon"
     },
     "collage-2": {
-      "shows": "Lashes or brows close up",
-      "search": "eyelash extensions"
+      "shows": "Lash extensions being applied",
+      "search": "eyelash extensions application"
     },
     "collage-3": {
-      "shows": "A fresh haircut or fade",
+      "shows": "A barber finishing a fade",
       "search": "barber fade haircut"
     },
     "studio": {
-      "shows": "The studio — stations, chairs, light",
-      "search": "beauty salon interior"
+      "shows": "The studio: nail stations and barber chairs",
+      "search": "nail salon interior modern"
     },
     "work-1": {
-      "shows": "A technician working on a client",
-      "search": "nail technician client"
+      "shows": "Finished nail art close-up",
+      "search": "nail art close up"
+    },
+    "acrylic": {
+      "shows": "A full set of acrylic or sculpted nails",
+      "search": "acrylic nails set"
+    },
+    "pedi": {
+      "shows": "A pedicure in progress",
+      "search": "pedicure spa feet"
+    },
+    "lashes": {
+      "shows": "Finished lash extensions, close-up",
+      "search": "eyelash extensions close up"
+    },
+    "brows": {
+      "shows": "Brows being shaped or tinted",
+      "search": "eyebrow shaping tint"
+    },
+    "beard": {
+      "shows": "A barber lining up a beard",
+      "search": "barber beard trim"
     }
   },
   "spa-day-spa": {
     "hero": {
-      "shows": "A calm treatment — massage or facial",
-      "search": "Black woman spa massage"
+      "shows": "A calm, warmly lit spa treatment room",
+      "search": "spa treatment room calm"
     },
     "room": {
-      "shows": "A treatment room, soft light, towels and plants",
-      "search": "spa treatment room"
+      "shows": "A massage bed set up with towels",
+      "search": "spa massage bed towels"
     },
     "treat-1": {
-      "shows": "A facial or skincare treatment",
-      "search": "facial treatment skincare"
+      "shows": "A therapist giving a facial",
+      "search": "facial treatment spa"
     },
     "treat-2": {
-      "shows": "A massage, hands and oils",
-      "search": "massage oils hands"
+      "shows": "A relaxing back massage",
+      "search": "back massage spa"
     },
     "treat-3": {
-      "shows": "Spa details — stones, candles, products",
-      "search": "spa stones candles",
+      "shows": "Spa details — candles and products",
+      "search": "spa candles products",
       "decorative": true
+    },
+    "stones": {
+      "shows": "Hot stones on a guest’s back",
+      "search": "hot stone massage"
+    },
+    "couple": {
+      "shows": "A couple at the spa, side by side",
+      "search": "couple spa massage"
+    },
+    "mani": {
+      "shows": "A spa manicure or pedicure",
+      "search": "spa manicure luxury"
+    },
+    "pool": {
+      "shows": "The spa’s relaxation lounge or pool",
+      "search": "spa relaxation lounge"
+    },
+    "voucher": {
+      "shows": "A gift voucher or gift box",
+      "search": "gift box ribbon spa"
     }
   },
   "spa-wellness-practitioner": {
     "portrait": {
-      "shows": "The practitioner, calm and approachable",
-      "search": "Black wellness coach portrait"
+      "shows": "The practitioner, warm portrait in her practice room",
+      "search": "wellness practitioner portrait"
     },
     "space": {
-      "shows": "The practice room or a peaceful space",
-      "search": "yoga meditation room"
+      "shows": "The calm practice room",
+      "search": "wellness therapy room calm"
+    },
+    "reflex": {
+      "shows": "A reflexology treatment on the feet",
+      "search": "reflexology feet treatment"
+    },
+    "aroma": {
+      "shows": "Essential oil bottles and herbs",
+      "search": "essential oils aromatherapy bottles"
+    },
+    "breath": {
+      "shows": "A client in a guided breathing or meditation session",
+      "search": "meditation breathing session"
+    },
+    "consult": {
+      "shows": "Practitioner and client talking in consultation",
+      "search": "therapist consultation conversation"
+    },
+    "notes": {
+      "shows": "Practitioner writing notes after a session",
+      "search": "therapist writing notes"
+    },
+    "yoga": {
+      "shows": "A gentle restorative yoga or stretch session",
+      "search": "restorative yoga stretch"
+    },
+    "tea": {
+      "shows": "A calming cup of herbal tea",
+      "search": "herbal tea cup calm"
+    },
+    "journal": {
+      "shows": "Someone writing in a journal by a window",
+      "search": "journal writing calm morning"
     }
   },
   "trades-home-services": {
@@ -330,61 +426,133 @@
   },
   "barbershop-classic": {
     "hero": {
-      "shows": "A barber finishing a sharp fade on a client in the chair",
-      "search": "Black barber fade haircut"
+      "shows": "A barber giving a classic cut in a traditional shop",
+      "search": "barber classic haircut"
     },
     "chair": {
-      "shows": "The shop: chairs, mirrors and warm light, ready for clients",
+      "shows": "The barbershop interior: chairs and mirrors",
       "search": "barbershop interior chairs"
     },
     "cut-1": {
-      "shows": "A finished skin fade with a crisp line-up",
-      "search": "skin fade haircut"
+      "shows": "A finished classic cut",
+      "search": "mens haircut side part"
     },
     "cut-2": {
-      "shows": "A beard trim and shape, close up",
-      "search": "beard trim barber"
+      "shows": "A finished fade",
+      "search": "black man fade haircut"
     },
     "cut-3": {
-      "shows": "Short twists or a sponge style on natural hair",
-      "search": "twists short natural hair man"
+      "shows": "A finished beard shape",
+      "search": "beard trim barber"
+    },
+    "shave": {
+      "shows": "A straight-razor hot towel shave",
+      "search": "hot towel shave barber"
+    },
+    "kid": {
+      "shows": "A child getting a haircut",
+      "search": "boy haircut barbershop"
+    },
+    "tools": {
+      "shows": "Barber tools laid out",
+      "search": "barber tools clippers razor"
+    },
+    "oil": {
+      "shows": "Beard oil or balm being applied",
+      "search": "beard oil man"
+    },
+    "barber": {
+      "shows": "A barber, portrait at his chair",
+      "search": "black barber portrait"
     }
   },
   "barbershop-studio": {
     "hero": {
-      "shows": "A barber shaping a hair design or part, in the studio’s lights",
-      "search": "barber hair design"
+      "shows": "A barber finishing a fade in a modern studio",
+      "search": "barber fade studio modern"
     },
     "work-1": {
-      "shows": "A freestyle hair design or part, close up",
-      "search": "hair design pattern barber"
+      "shows": "A finished skin fade, close-up",
+      "search": "skin fade haircut close up"
     },
     "work-2": {
-      "shows": "A colour job: platinum, blonde or bright colour on short hair",
-      "search": "bleached short hair man"
+      "shows": "Barber tools, studio detail",
+      "search": "barber scissors wall"
     },
     "work-3": {
-      "shows": "A high-top, flat-top or sponge twists",
-      "search": "high top fade"
+      "shows": "A happy client after his cut",
+      "search": "black man haircut barbershop smile"
     },
     "work-4": {
-      "shows": "The studio busy with clients and barbers",
-      "search": "busy barbershop"
+      "shows": "The studio busy with barbers at work",
+      "search": "barbershop busy barbers"
+    },
+    "design": {
+      "shows": "A hair design / pattern cut into a fade",
+      "search": "haircut design pattern"
+    },
+    "colour": {
+      "shows": "A coloured or bleached short haircut",
+      "search": "men dyed hair blonde"
+    },
+    "twists": {
+      "shows": "Twists or sponge curls with a taper",
+      "search": "twists haircut men"
+    },
+    "class": {
+      "shows": "A barber teaching students",
+      "search": "barber training class"
+    },
+    "care": {
+      "shows": "A client checking his cut in the mirror",
+      "search": "man looking mirror barbershop haircut"
+    },
+    "lineup": {
+      "shows": "A barber doing a razor line-up, close-up",
+      "search": "barber line up razor"
     }
   },
   "barbershop-mobile": {
     "hero": {
-      "shows": "A barber cutting hair in a client’s home or office",
-      "search": "barber cutting hair at home"
-    },
-    "kit": {
-      "shows": "A clean, neatly laid-out barber kit (clippers, cape, brushes)",
-      "search": "barber tools clippers",
-      "decorative": true
+      "shows": "A barber cutting a client’s hair at home or outdoors",
+      "search": "mobile barber haircut home"
     },
     "event": {
-      "shows": "Groomsmen or a team getting cuts before an event",
-      "search": "groomsmen getting ready"
+      "shows": "A barber cutting hair at an event or wedding prep",
+      "search": "barber outdoors haircut"
+    },
+    "kit": {
+      "shows": "A mobile barber’s kit: clippers, cape, mirror",
+      "search": "barber clippers kit",
+      "decorative": true
+    },
+    "office": {
+      "shows": "A haircut set up in an office",
+      "search": "haircut at office"
+    },
+    "family": {
+      "shows": "Father and son, fresh cuts at home",
+      "search": "father son haircut"
+    },
+    "van": {
+      "shows": "A mobile barber arriving with his kit bag",
+      "search": "barber with bag arriving home visit"
+    },
+    "senior": {
+      "shows": "An elderly man getting a haircut at home",
+      "search": "elderly man haircut home"
+    },
+    "groom": {
+      "shows": "A groom getting a haircut or touch-up on his wedding day",
+      "search": "groom haircut wedding day"
+    },
+    "boy": {
+      "shows": "A boy getting a haircut at home",
+      "search": "boy haircut at home"
+    },
+    "cape": {
+      "shows": "Barber cape and clippers ready for a home visit",
+      "search": "barber cape clippers"
     }
   },
   "cleaning-home": {
@@ -538,41 +706,141 @@
   },
   "beauty-supply-store": {
     "hero": {
-      "shows": "Shelves of hair products, braiding hair and wigs in a beauty store",
-      "search": "beauty supply store hair products"
+      "shows": "A well-stocked beauty supply store",
+      "search": "beauty supply store shelves"
     },
     "braids": {
-      "shows": "Packs of braiding hair in different colours",
+      "shows": "Braiding hair packs on display",
       "search": "braiding hair packs"
     },
     "wigs": {
-      "shows": "Wigs on display",
+      "shows": "Wigs on mannequin heads in the store",
       "search": "wigs display store"
+    },
+    "skin": {
+      "shows": "Skin and body care products on a shelf",
+      "search": "skin care products shelf"
+    },
+    "tools": {
+      "shows": "Combs, bonnets and hair tools",
+      "search": "hair accessories combs bonnets"
+    },
+    "counter": {
+      "shows": "A shop assistant helping a customer",
+      "search": "beauty store assistant customer"
+    },
+    "p1": {
+      "shows": "A product: braiding hair pack",
+      "search": "braiding hair pack product"
+    },
+    "p2": {
+      "shows": "A product: hair oil bottle",
+      "search": "hair oil bottle product"
+    },
+    "p3": {
+      "shows": "A product: lace front wig",
+      "search": "lace front wig product"
+    },
+    "p4": {
+      "shows": "A product: human hair bundles",
+      "search": "human hair bundles"
+    },
+    "p5": {
+      "shows": "A product: body butter tub",
+      "search": "body butter jar"
+    },
+    "p6": {
+      "shows": "A product: edge control or gel",
+      "search": "edge control gel hair"
     }
   },
   "beauty-skincare-brand": {
     "hero": {
-      "shows": "The brand’s bottles and jars styled simply",
-      "search": "natural skincare products bottles"
-    },
-    "ingredients": {
-      "shows": "Natural ingredients: shea butter, marula or baobab",
-      "search": "shea butter natural ingredients",
-      "decorative": true
+      "shows": "The brand’s products styled with natural ingredients",
+      "search": "skincare products natural ingredients"
     },
     "founder": {
-      "shows": "The founder making or packing products",
-      "search": "Black woman entrepreneur skincare"
+      "shows": "The brand’s founder",
+      "search": "black woman skincare founder"
+    },
+    "ingredients": {
+      "shows": "Natural ingredients: oils, nuts, botanicals",
+      "search": "natural skincare ingredients oils",
+      "decorative": true
+    },
+    "routine": {
+      "shows": "Someone applying a serum or moisturiser",
+      "search": "woman applying serum face"
+    },
+    "lab": {
+      "shows": "Small-batch production / filling bottles",
+      "search": "skincare small batch making"
+    },
+    "p1": {
+      "shows": "A product: face oil bottle",
+      "search": "face oil dropper bottle"
+    },
+    "p2": {
+      "shows": "A product: cleanser bottle",
+      "search": "facial cleanser bottle"
+    },
+    "p3": {
+      "shows": "A product: moisturiser jar",
+      "search": "face cream jar"
+    },
+    "p4": {
+      "shows": "A product: body butter",
+      "search": "body butter natural"
+    },
+    "sun": {
+      "shows": "Someone applying sunscreen outdoors",
+      "search": "woman applying sunscreen face"
+    },
+    "marks": {
+      "shows": "Close-up of healthy, even skin",
+      "search": "glowing skin close up black woman"
     }
   },
   "beauty-salon-wholesale": {
     "hero": {
-      "shows": "Bulk salon products and equipment on warehouse shelves",
-      "search": "salon products wholesale"
+      "shows": "A wholesale warehouse with salon products",
+      "search": "salon products warehouse wholesale"
     },
     "equipment": {
-      "shows": "Salon equipment: chairs, dryers, trolleys",
-      "search": "salon equipment chair dryer"
+      "shows": "Salon furniture and equipment",
+      "search": "salon equipment chairs"
+    },
+    "colour": {
+      "shows": "Professional hair colour products",
+      "search": "professional hair dye tubes"
+    },
+    "nails": {
+      "shows": "Gel polish and nail products",
+      "search": "gel polish bottles nail salon"
+    },
+    "delivery": {
+      "shows": "Delivery boxes / van being loaded",
+      "search": "delivery boxes van loading"
+    },
+    "rep": {
+      "shows": "A sales representative with a salon owner",
+      "search": "sales rep salon owner"
+    },
+    "training": {
+      "shows": "A training or product demo for stylists",
+      "search": "hairdresser training class"
+    },
+    "basin": {
+      "shows": "Salon backwash basins installed",
+      "search": "salon wash basins"
+    },
+    "retail": {
+      "shows": "A neat retail shelf of hair care products in a salon",
+      "search": "salon retail shelf hair products"
+    },
+    "station": {
+      "shows": "A newly fitted salon interior",
+      "search": "modern hair salon interior"
     }
   },
   "tailor-made-to-measure": {
@@ -893,19 +1161,47 @@
   "beauty-makeup-bridal": {
     "hero": {
       "shows": "A makeup artist doing a bride’s makeup",
-      "search": "African bride makeup artist"
+      "search": "makeup artist bride african"
     },
     "look-1": {
-      "shows": "A finished bridal look, close up",
-      "search": "Black bride makeup"
+      "shows": "A bride in her finished makeup",
+      "search": "african bride makeup"
     },
     "look-2": {
-      "shows": "Soft glam for a matric dance or party",
-      "search": "soft glam makeup Black woman"
+      "shows": "A soft glam makeup look, close-up",
+      "search": "soft glam makeup black woman"
     },
     "look-3": {
-      "shows": "Bridesmaids getting ready together",
-      "search": "bridesmaids getting ready African"
+      "shows": "Matric dance or evening glam",
+      "search": "prom makeup glam"
+    },
+    "kit": {
+      "shows": "A professional makeup kit laid out",
+      "search": "makeup artist kit brushes"
+    },
+    "party": {
+      "shows": "A bridal party getting ready together",
+      "search": "bridesmaids getting ready makeup"
+    },
+    "shoot": {
+      "shows": "Makeup touch-up at a photo shoot",
+      "search": "makeup artist photoshoot"
+    },
+    "artist": {
+      "shows": "The makeup artist, portrait at work",
+      "search": "black makeup artist portrait"
+    },
+    "prep": {
+      "shows": "Skin prep / moisturiser before foundation",
+      "search": "makeup artist skin prep moisturizer"
+    },
+    "trial": {
+      "shows": "A bride-to-be at her makeup trial, mirror",
+      "search": "bridal makeup trial mirror"
+    },
+    "lesson": {
+      "shows": "A makeup lesson: client applying her own makeup with guidance",
+      "search": "makeup lesson woman applying makeup mirror"
     }
   },
   "health-physio": {
@@ -920,13 +1216,45 @@
   },
   "spa-mobile-massage": {
     "hero": {
-      "shows": "A calm massage treatment",
-      "search": "massage therapy relaxing"
+      "shows": "A therapist giving a massage at a client’s home",
+      "search": "massage therapist home"
     },
     "setup": {
-      "shows": "A massage table set up in a home or hotel room",
-      "search": "massage table candles towels",
+      "shows": "A massage table set up with towels and oils",
+      "search": "massage table setup",
       "decorative": true
+    },
+    "office": {
+      "shows": "A seated chair massage at an office",
+      "search": "office chair massage"
+    },
+    "oils": {
+      "shows": "Massage oils and towels",
+      "search": "massage oils aromatherapy"
+    },
+    "sports": {
+      "shows": "A sports massage on an athlete’s legs",
+      "search": "sports massage legs"
+    },
+    "bridal": {
+      "shows": "A group pamper party / bridal shower",
+      "search": "spa party friends"
+    },
+    "therapist": {
+      "shows": "The therapist, friendly portrait",
+      "search": "massage therapist portrait"
+    },
+    "neck": {
+      "shows": "A neck and shoulder massage",
+      "search": "neck shoulder massage"
+    },
+    "feet": {
+      "shows": "A foot massage / reflexology",
+      "search": "foot massage reflexology"
+    },
+    "mum": {
+      "shows": "A pregnant woman having a side-lying massage",
+      "search": "pregnancy massage"
     }
   },
   "retail-gifts-homeware": {

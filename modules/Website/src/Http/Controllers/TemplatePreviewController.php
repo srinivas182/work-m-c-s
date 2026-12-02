@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Website\Support\Branding;
+use Wurk\Website\Support\LegalPages;
+use Wurk\Website\Support\TemplateDefinition;
 use Wurk\Website\Support\Templates;
 
 /**
@@ -23,6 +25,8 @@ final class TemplatePreviewController
         $published = $templates->published($template) ?? abort(404);
         $name = trim(mb_substr(preg_replace('/\s+/u', ' ', (string) $request->query('name', '')) ?? '', 0, 80));
         $definition = $published['definition'];
+        // {{business}} reads as the visitor's name for it, else the example business, as it will once the owner's site is built.
+        $definition = LegalPages::fill($definition, ['business' => $name !== '' ? $name : (string) ($definition['sample']['business'] ?? 'Your business')]);
         $pageKey = (string) $request->query('page', '');
         /** @var list<array{key: string, title: string, is_home: bool, content: array<string, mixed>}> $list */
         $list = (array) $definition['pages'];
@@ -36,11 +40,11 @@ final class TemplatePreviewController
             'template' => ['key' => $published['template']->key, 'name' => $published['template']->name, 'category' => $published['template']->category?->name],
             'page' => ['key' => $page['key'], 'title' => $page['title']],
             'pages' => $pages->map(fn ($p) => ['key' => $p['key'], 'title' => $p['title']])->values()->all(),
-            'content' => $page['content'],
+            'content' => isset($definition['sample']) ? TemplateDefinition::withSample($page, $definition['sample']['blocks']) : $page['content'], // 41: the example business
             'branding' => [...(array) $definition['branding'], ...$this->style($request), ...$this->colours($request), 'logo' => null, 'favicon' => null],
             'menus' => ['header' => $menu($definition['menus']['header'] ?? []), 'footer' => $menu($definition['menus']['footer'] ?? [])],
             'previewBase' => $base,
-            'businessName' => $name !== '' ? $name : null,
+            'businessName' => $name !== '' ? $name : ($definition['sample']['business'] ?? null),
             'embed' => $request->boolean('embed'),
         ]);
     }

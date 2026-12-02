@@ -120,7 +120,7 @@ export default function Chat({ settings, answers, pages, preview, taps, receptio
               <fieldset className="grid gap-2">
                 <legend className="text-sm font-medium">{__('Hide the chat on')}</legend>
                 {pages.map((p) => (
-                  <label key={p.path} className="flex items-center gap-2 text-sm">
+                  <label key={p.path} className="flex min-h-8 items-center gap-2 text-sm">
                     <Checkbox
                       checked={s.data.hidden.includes(p.path)}
                       onCheckedChange={(on) =>

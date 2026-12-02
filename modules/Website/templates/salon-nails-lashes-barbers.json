@@ -3,7 +3,7 @@
   "key": "salon-nails-lashes-barbers",
   "name": "Nails, lashes & barbers",
   "position": 2,
-  "description": "Bold and modern, for nail bars, lash studios and barbershops.",
+  "description": "Bold and modern, for nail bars, lash studios and barbershops: services, prices, the team and online booking.",
   "definition": {
     "branding": {
       "primary": "#18181B",
@@ -14,22 +14,52 @@
     "menus": {
       "header": [
         {
-          "label": "Services",
+          "label": "Nails",
           "type": "page",
-          "page": "services"
+          "page": "nails"
         },
         {
-          "label": "About",
+          "label": "Lashes & brows",
           "type": "page",
-          "page": "about"
+          "page": "lashes"
         },
         {
-          "label": "Contact",
+          "label": "Barber",
           "type": "page",
-          "page": "contact"
+          "page": "barber"
+        },
+        {
+          "label": "Prices",
+          "type": "page",
+          "page": "prices"
+        },
+        {
+          "label": "Team",
+          "type": "page",
+          "page": "team"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Price list",
+          "type": "page",
+          "page": "prices"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Nails, lashes and barber — {{business}}",
+        "seo_description": "Gel, acrylics, lash extensions, brows and fades. Book online, open late Thursday and Friday.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,7 +94,7 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book now",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
@@ -74,61 +104,160 @@
               "version": 2,
               "props": {
                 "layout": "collage",
-                "heading": "Sharp cuts. Flawless nails. Lashes that turn heads.",
-                "text": "Walk out looking your best — book in a minute.",
+                "heading": "Nails, lashes and fades. One studio.",
+                "text": "Gel, acrylics, lash extensions and sharp cuts — booked online, done on time.",
                 "primaryLabel": "Book now",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Services",
-                "secondaryHref": "/services",
-                "facts": [],
+                "primaryHref": "/booking",
+                "secondaryLabel": "Price list",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Open late Thursday & Friday"
+                  },
+                  {
+                    "text": "Walk-ins for barber cuts"
+                  },
+                  {
+                    "text": "Card, cash & SnapScan"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/salon-nails-lashes-barbers/collage-1-1600.webp",
-                    "alt": "Gel nails in a bold pink"
+                    "alt": "A gel manicure being painted"
                   },
                   {
                     "src": "/images/templates/salon-nails-lashes-barbers/collage-2-1600.webp",
-                    "alt": "Lash extensions close up"
+                    "alt": "Lash extensions being applied"
                   },
                   {
                     "src": "/images/templates/salon-nails-lashes-barbers/collage-3-1600.webp",
-                    "alt": "Fresh fade at the barber chair"
+                    "alt": "A sharp fade at the barber bar"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Menu",
+                "heading": "",
+                "note": "",
+                "items": [
+                  {
+                    "value": "4.8★",
+                    "label": "520 reviews"
+                  },
+                  {
+                    "value": "12",
+                    "label": "nail & lash artists"
+                  },
+                  {
+                    "value": "3",
+                    "label": "barbers"
+                  },
+                  {
+                    "value": "Until 20:00",
+                    "label": "Thu & Fri"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What we do",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Gel overlay",
-                    "description": "Hands, with a colour of your choice",
-                    "duration": "1 hr",
+                    "icon": "sparkles",
+                    "title": "Nails",
+                    "text": "Gel overlays, acrylics, BIAB, nail art and pedicures."
+                  },
+                  {
+                    "icon": "eye",
+                    "title": "Lashes & brows",
+                    "text": "Classic, hybrid and volume lashes, lifts, tints and brow lamination."
+                  },
+                  {
+                    "icon": "scissors",
+                    "title": "Barber bar",
+                    "text": "Fades, tapers, beard line-ups and hot towel shaves."
+                  },
+                  {
+                    "icon": "gift",
+                    "title": "Gift vouchers",
+                    "text": "Any amount, sent by WhatsApp in a minute."
+                  },
+                  {
+                    "icon": "hand",
+                    "title": "Pedicures",
+                    "text": "Express, gel and luxury pedicures with a foot massage."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Group bookings",
+                    "text": "Bridal parties, birthdays and girls’ days — book side-by-side stations."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "popular",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Most booked",
+                "intro": "See every service on our price list.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Gel overlay — hands",
+                    "description": "Shaped, buffed, gel colour.",
+                    "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Classic lash set",
-                    "description": "Natural, everyday volume",
+                    "name": "Acrylic full set — medium",
+                    "description": "Any shape, one colour.",
                     "duration": "1.5 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Fade and beard",
-                    "description": "Skin fade with beard shape-up",
+                    "name": "Classic lashes — full set",
+                    "description": "One extension per natural lash.",
+                    "duration": "1.5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Lash lift & tint",
+                    "description": "Lasts 6–8 weeks.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Skin fade",
+                    "description": "With line-up.",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
+                  },
+                  {
+                    "name": "Pedicure with gel",
+                    "description": "Soak, scrub, cuticles and gel.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
@@ -136,34 +265,69 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Your new favourite spot",
-                "text": "Describe your studio: the vibe, the music, the coffee — why people love spending an hour with you.",
+                "heading": "Made for your lunch break — or your night out",
+                "text": "Twelve stations, no waiting around, and artists who keep to time. Book a quick gel fill at lunch or a full glam set before the weekend — the studio is open until 20:00 on Thursdays and Fridays.",
                 "image": "/images/templates/salon-nails-lashes-barbers/studio-1600.webp",
                 "imageAlt": "Inside the studio",
-                "imageSide": "left",
-                "buttonLabel": "Book now",
-                "buttonHref": "/contact"
+                "imageSide": "right",
+                "buttonLabel": "See prices",
+                "buttonHref": "/prices"
               }
             },
             {
-              "id": "gallery",
+              "id": "work",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Fresh from the studio",
+                "heading": "Fresh sets this week",
                 "intro": "",
                 "images": [
                   {
                     "src": "/images/templates/salon-nails-lashes-barbers/work-1-1600.webp",
-                    "alt": "Detailed nail art"
+                    "alt": "Neat nail art"
                   },
                   {
-                    "src": "/images/templates/salon-nails-lashes-barbers/collage-2-1600.webp",
-                    "alt": "Lash extensions close up"
+                    "src": "/images/templates/salon-nails-lashes-barbers/acrylic-1600.webp",
+                    "alt": "A full set of acrylics"
+                  },
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/lashes-1600.webp",
+                    "alt": "Finished volume lashes"
+                  },
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/brows-1600.webp",
+                    "alt": "Shaped and tinted brows"
                   },
                   {
                     "src": "/images/templates/salon-nails-lashes-barbers/collage-3-1600.webp",
-                    "alt": "Fresh fade at the barber chair"
+                    "alt": "A sharp fade at the barber bar"
+                  },
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/pedi-1600.webp",
+                    "alt": "A pedicure in progress"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Booked in three taps",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Pick a service and artist",
+                    "text": "Or choose “first available”."
+                  },
+                  {
+                    "title": "Choose a time",
+                    "text": "See real availability, including evenings."
+                  },
+                  {
+                    "title": "Get reminded",
+                    "text": "A WhatsApp reminder the day before."
                   }
                 ]
               }
@@ -173,19 +337,58 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Reviews",
-                "items": []
+                "heading": "Our clients",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
-              "id": "cta",
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book a pedicure",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Quick answers",
+                "items": [
+                  {
+                    "question": "Do you take walk-ins?",
+                    "answer": "For barber cuts, yes. Nails and lashes are by booking — same-day slots often open up, so check online."
+                  },
+                  {
+                    "question": "How long does gel last?",
+                    "answer": "Two to three weeks. We remove it safely for you — never peel it off."
+                  },
+                  {
+                    "question": "Do lash extensions damage my lashes?",
+                    "answer": "Not when they’re applied and removed properly. We match the weight to your natural lashes."
+                  },
+                  {
+                    "question": "Is there a deposit?",
+                    "answer": "A R100 deposit secures lash and full-set bookings. It comes off your total."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Your chair is waiting",
-                "text": "Book a time that works for you.",
+                "heading": "Your next set is a tap away",
+                "text": "Book online now, or message us on WhatsApp.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking"
               }
             },
             {
@@ -198,12 +401,12 @@
         }
       },
       {
-        "key": "services",
-        "title": "Services",
-        "slug": "services",
+        "key": "nails",
+        "title": "Nails",
+        "slug": "nails",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Gel nails, acrylics, BIAB and pedicures",
+        "seo_description": "Gel overlays from R220, acrylic sets from R320, pedicures and nail art.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -213,83 +416,362 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book now",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Nails that last",
+                "text": "Gel, BIAB, acrylics and art — shaped, buffed and finished properly.",
+                "primaryLabel": "Book nails",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/acrylic-1600.webp",
+                    "alt": "A full set of acrylics"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "hands",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Full menu",
+                "heading": "Hands",
                 "intro": "",
+                "note": "",
                 "items": [
                   {
                     "name": "Gel overlay",
-                    "description": "Hands",
+                    "description": "Shaped, buffed, gel colour.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "BIAB (builder gel)",
+                    "description": "Strengthens natural nails.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Acrylic set",
-                    "description": "Full set with shape of your choice",
+                    "name": "Acrylic full set — short",
+                    "description": "Any shape, one colour.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Acrylic full set — medium/long",
+                    "description": "Any shape, one colour.",
                     "duration": "1.5 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Pedicure",
-                    "description": "Soak, scrub, shape and polish",
+                    "name": "Acrylic fill",
+                    "description": "Within 3 weeks.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Classic lash set",
-                    "description": "Natural volume",
+                    "name": "Nail art",
+                    "description": "Per nail, from.",
+                    "duration": "5 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Gel removal",
+                    "description": "Safe soak-off.",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "feet",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Feet",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Express pedicure",
+                    "description": "Shape, cuticles, polish.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Pedicure with gel",
+                    "description": "Soak, scrub, cuticles and gel.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Luxury pedicure",
+                    "description": "Mask, massage and gel.",
+                    "duration": "1.25 hrs",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "care",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Healthy nails underneath",
+                "text": "We never drill into your natural nail, and we remove gel and acrylics by soaking — so your nails stay strong set after set.",
+                "image": "/images/templates/salon-nails-lashes-barbers/pedi-1600.webp",
+                "imageAlt": "A pedicure in progress",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "art",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Nail art from our team",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/work-1-1600.webp",
+                    "alt": "Neat nail art"
+                  },
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/acrylic-1600.webp",
+                    "alt": "A full set of acrylics"
+                  },
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/collage-1-1600.webp",
+                    "alt": "A gel manicure being painted"
+                  },
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/pedi-1600.webp",
+                    "alt": "A pedicure in progress"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book your nails",
+                "text": "Pick a time that suits you — evenings included.",
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "lashes",
+        "title": "Lashes & brows",
+        "slug": "lashes",
+        "is_home": false,
+        "seo_title": "Lash extensions, lash lifts and brows",
+        "seo_description": "Classic, hybrid and volume lashes, lifts, tints and brow lamination.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Lashes and brows, made to suit you",
+                "text": "Classic, hybrid and volume sets, lifts, tints and brow lamination.",
+                "primaryLabel": "Book lashes",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/lashes-1600.webp",
+                    "alt": "Finished volume lashes"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "lash",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Lashes",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Classic full set",
+                    "description": "Natural, one-to-one.",
                     "duration": "1.5 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Lash fill",
-                    "description": "Within three weeks",
+                    "name": "Hybrid full set",
+                    "description": "Classic mixed with volume.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Volume full set",
+                    "description": "Full and fluffy.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Infill (2–3 weeks)",
+                    "description": "Keep your set full.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Fade and beard",
-                    "description": "Skin fade with beard shape-up",
+                    "name": "Lash lift & tint",
+                    "description": "Lasts 6–8 weeks.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Removal",
+                    "description": "Safe and gentle.",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "brow",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Brows",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Brow shape (wax or thread)",
+                    "description": "",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Brow tint & shape",
+                    "description": "",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Brow lamination",
+                    "description": "Includes tint and shape.",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "prep",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Specials",
+                "heading": "Before your lash appointment",
                 "intro": "",
-                "items": []
+                "items": [
+                  {
+                    "title": "Come without mascara",
+                    "text": "Clean lashes hold extensions best."
+                  },
+                  {
+                    "title": "Skip caffeine",
+                    "text": "You’ll be lying still with your eyes closed — relax."
+                  },
+                  {
+                    "title": "Keep them dry for 24 hours",
+                    "text": "Then wash daily with lash cleanser."
+                  }
+                ]
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "brows",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Before & after",
-                "intro": "",
-                "layout": "side-by-side",
-                "items": []
+                "heading": "Brows that frame your face",
+                "text": "We map your brows to your features before we shape — so they grow back better, not thinner.",
+                "image": "/images/templates/salon-nails-lashes-barbers/brows-1600.webp",
+                "imageAlt": "Shaped and tinted brows",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book your lashes",
+                "text": "A R100 deposit secures full sets.",
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking"
               }
             },
             {
@@ -302,9 +784,344 @@
         }
       },
       {
-        "key": "about",
-        "title": "About",
-        "slug": "about",
+        "key": "barber",
+        "title": "Barber bar",
+        "slug": "barber",
+        "is_home": false,
+        "seo_title": "Barber — fades, tapers and beards | {{business}}",
+        "seo_description": "Skin fades from R150, cut and beard R200, hot towel shaves. Walk-ins welcome.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Sharp cuts, no waiting",
+                "text": "Fades, tapers and beard work by barbers who take pride in the details. Walk in or book.",
+                "primaryLabel": "Book a cut",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/collage-3-1600.webp",
+                    "alt": "A sharp fade at the barber bar"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "cuts",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Cuts & beards",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Skin fade",
+                    "description": "With line-up.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Taper / normal cut",
+                    "description": "",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cut & beard",
+                    "description": "Fade plus beard shape and line-up.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Beard line-up",
+                    "description": "",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Hot towel shave",
+                    "description": "Straight razor, hot towels.",
+                    "duration": "40 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Kids’ cut (under 12)",
+                    "description": "",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "beard",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Beards, sorted",
+                "text": "Shape, line-up, hot towel and oil — your beard leaves looking intentional.",
+                "image": "/images/templates/salon-nails-lashes-barbers/beard-1600.webp",
+                "imageAlt": "A beard line-up",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Need a cut today?",
+                "text": "Walk in, or book to skip the queue.",
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "prices",
+        "title": "Price list",
+        "slug": "prices",
+        "is_home": false,
+        "seo_title": "Price list — nails, lashes, brows and barber",
+        "seo_description": "Every price at {{business}}, including VAT.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Price list",
+                "text": "Everything we do, in one place. Prices include VAT.",
+                "primaryLabel": "Book now",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "nails",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Nails",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Gel overlay",
+                    "description": "",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "BIAB",
+                    "description": "",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Acrylic full set",
+                    "description": "",
+                    "duration": "1–1.5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Acrylic fill",
+                    "description": "",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Pedicure with gel",
+                    "description": "",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Gel removal",
+                    "description": "",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "lashes",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Lashes & brows",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Classic full set",
+                    "description": "",
+                    "duration": "1.5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Hybrid full set",
+                    "description": "",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Volume full set",
+                    "description": "",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Infill",
+                    "description": "",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Lash lift & tint",
+                    "description": "",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Brow lamination",
+                    "description": "",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "barber",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Barber",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Skin fade",
+                    "description": "",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Taper",
+                    "description": "",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cut & beard",
+                    "description": "",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Hot towel shave",
+                    "description": "",
+                    "duration": "40 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Ready?",
+                "text": "Book online in under a minute.",
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "team",
+        "title": "The team",
+        "slug": "team",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -317,17 +1134,30 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book now",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
             {
-              "id": "story",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "About us",
-                "text": "Tell visitors who you are, how you started and what your clients can expect every time they visit."
+                "layout": "split",
+                "heading": "Artists who love what they do",
+                "text": "Nail techs, lash artists and barbers — all trained, all on time.",
+                "primaryLabel": "Book with us",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-nails-lashes-barbers/studio-1600.webp",
+                    "alt": "Inside the studio"
+                  }
+                ],
+                "autoplay": false
               }
             },
             {
@@ -335,9 +1165,30 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "The crew",
-                "intro": "",
+                "heading": "Meet the team",
+                "intro": "Book with a favourite artist online.",
                 "people": []
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "What clients say about our team",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book your favourite",
+                "text": "Choose your artist when you book.",
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking"
               }
             },
             {
@@ -350,9 +1201,9 @@
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -365,7 +1216,102 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book now",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Before you book",
+                "text": "Deposits, walk-ins, aftercare and more.",
+                "primaryLabel": "Book now",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Common questions",
+                "items": [
+                  {
+                    "question": "Do you take walk-ins?",
+                    "answer": "For barber cuts, yes. Nails and lashes are by booking."
+                  },
+                  {
+                    "question": "Is there a deposit?",
+                    "answer": "R100 for lash sets and acrylic full sets, off your total. Refunded if you cancel 24 hours before."
+                  },
+                  {
+                    "question": "How long does gel last?",
+                    "answer": "Two to three weeks."
+                  },
+                  {
+                    "question": "Can I bring my own nail design?",
+                    "answer": "Yes — show us a photo when you book so we can allow time."
+                  },
+                  {
+                    "question": "Do lash extensions damage natural lashes?",
+                    "answer": "Not when applied and removed properly."
+                  },
+                  {
+                    "question": "What payment do you accept?",
+                    "answer": "Card, cash, SnapScan and EFT."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Yes, in the centre’s basement — first hour free."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ask",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Another question?",
+                "text": "Message us on WhatsApp.",
+                "buttonLabel": "Contact us",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
@@ -374,8 +1320,9 @@
               "type": "BookOnline",
               "version": 1,
               "props": {
+                "mode": "appointments",
                 "heading": "Book online",
-                "intro": "Choose a service and a time that suits you.",
+                "intro": "Choose your service, artist and time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -386,8 +1333,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Find us",
-                "intro": "Book on WhatsApp or pop in.",
+                "heading": "Visit or message us",
+                "intro": "We’re in the Rosebank precinct, upstairs from the bank.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -400,29 +1347,18 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
               }
             },
             {
-              "id": "faq",
-              "type": "Faq",
+              "id": "directions",
+              "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Questions",
-                "items": [
-                  {
-                    "question": "Do I need to book?",
-                    "answer": "We recommend booking so we can give you our full attention."
-                  },
-                  {
-                    "question": "How should I prepare for my appointment?",
-                    "answer": "Arrive with clean, dry hair unless we have agreed otherwise. Tell us about any allergies or sensitivities when you book."
-                  },
-                  {
-                    "question": "What if I need to cancel?",
-                    "answer": "Please let us know as early as you can so we can offer your time to someone else."
-                  }
-                ]
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Upstairs, next to the food court",
+                "showMap": true
               }
             },
             {
@@ -434,6 +1370,486 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Polish & Fade Studio",
+      "place": "Rosebank",
+      "blocks": {
+        "home:popular": {
+          "items": [
+            {
+              "name": "Gel overlay — hands",
+              "description": "Shaped, buffed, gel colour.",
+              "duration": "45 min",
+              "price": 22000,
+              "from": false
+            },
+            {
+              "name": "Acrylic full set — medium",
+              "description": "Any shape, one colour.",
+              "duration": "1.5 hrs",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Classic lashes — full set",
+              "description": "One extension per natural lash.",
+              "duration": "1.5 hrs",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Lash lift & tint",
+              "description": "Lasts 6–8 weeks.",
+              "duration": "1 hr",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Skin fade",
+              "description": "With line-up.",
+              "duration": "45 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Pedicure with gel",
+              "description": "Soak, scrub, cuticles and gel.",
+              "duration": "1 hr",
+              "price": 32000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "My gel lasted three weeks without a single chip. I’m never going anywhere else.",
+              "name": "Refilwe T.",
+              "detail": "Gel overlay",
+              "rating": 5
+            },
+            {
+              "quote": "Lashes were done in 90 minutes and look completely natural. Exactly what I asked for.",
+              "name": "Megan V.",
+              "detail": "Classic lashes",
+              "rating": 5
+            },
+            {
+              "quote": "Cleanest fade in Rosebank and they’re open late. Easy.",
+              "name": "Sipho N.",
+              "detail": "Skin fade",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "nails:hands": {
+          "items": [
+            {
+              "name": "Gel overlay",
+              "description": "Shaped, buffed, gel colour.",
+              "duration": "45 min",
+              "price": 22000,
+              "from": false
+            },
+            {
+              "name": "BIAB (builder gel)",
+              "description": "Strengthens natural nails.",
+              "duration": "1 hr",
+              "price": 30000,
+              "from": false
+            },
+            {
+              "name": "Acrylic full set — short",
+              "description": "Any shape, one colour.",
+              "duration": "1 hr",
+              "price": 32000,
+              "from": false
+            },
+            {
+              "name": "Acrylic full set — medium/long",
+              "description": "Any shape, one colour.",
+              "duration": "1.5 hrs",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Acrylic fill",
+              "description": "Within 3 weeks.",
+              "duration": "1 hr",
+              "price": 26000,
+              "from": false
+            },
+            {
+              "name": "Nail art",
+              "description": "Per nail, from.",
+              "duration": "5 min",
+              "price": 1500,
+              "from": true
+            },
+            {
+              "name": "Gel removal",
+              "description": "Safe soak-off.",
+              "duration": "20 min",
+              "price": 8000,
+              "from": false
+            }
+          ]
+        },
+        "nails:feet": {
+          "items": [
+            {
+              "name": "Express pedicure",
+              "description": "Shape, cuticles, polish.",
+              "duration": "30 min",
+              "price": 20000,
+              "from": false
+            },
+            {
+              "name": "Pedicure with gel",
+              "description": "Soak, scrub, cuticles and gel.",
+              "duration": "1 hr",
+              "price": 32000,
+              "from": false
+            },
+            {
+              "name": "Luxury pedicure",
+              "description": "Mask, massage and gel.",
+              "duration": "1.25 hrs",
+              "price": 42000,
+              "from": false
+            }
+          ]
+        },
+        "lashes:lash": {
+          "items": [
+            {
+              "name": "Classic full set",
+              "description": "Natural, one-to-one.",
+              "duration": "1.5 hrs",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Hybrid full set",
+              "description": "Classic mixed with volume.",
+              "duration": "2 hrs",
+              "price": 55000,
+              "from": false
+            },
+            {
+              "name": "Volume full set",
+              "description": "Full and fluffy.",
+              "duration": "2 hrs",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Infill (2–3 weeks)",
+              "description": "Keep your set full.",
+              "duration": "1 hr",
+              "price": 30000,
+              "from": false
+            },
+            {
+              "name": "Lash lift & tint",
+              "description": "Lasts 6–8 weeks.",
+              "duration": "1 hr",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Removal",
+              "description": "Safe and gentle.",
+              "duration": "20 min",
+              "price": 10000,
+              "from": false
+            }
+          ]
+        },
+        "lashes:brow": {
+          "items": [
+            {
+              "name": "Brow shape (wax or thread)",
+              "description": "",
+              "duration": "20 min",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Brow tint & shape",
+              "description": "",
+              "duration": "30 min",
+              "price": 18000,
+              "from": false
+            },
+            {
+              "name": "Brow lamination",
+              "description": "Includes tint and shape.",
+              "duration": "45 min",
+              "price": 38000,
+              "from": false
+            }
+          ]
+        },
+        "barber:cuts": {
+          "items": [
+            {
+              "name": "Skin fade",
+              "description": "With line-up.",
+              "duration": "45 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Taper / normal cut",
+              "description": "",
+              "duration": "30 min",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Cut & beard",
+              "description": "Fade plus beard shape and line-up.",
+              "duration": "1 hr",
+              "price": 20000,
+              "from": false
+            },
+            {
+              "name": "Beard line-up",
+              "description": "",
+              "duration": "20 min",
+              "price": 8000,
+              "from": false
+            },
+            {
+              "name": "Hot towel shave",
+              "description": "Straight razor, hot towels.",
+              "duration": "40 min",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Kids’ cut (under 12)",
+              "description": "",
+              "duration": "30 min",
+              "price": 10000,
+              "from": false
+            }
+          ]
+        },
+        "prices:nails": {
+          "items": [
+            {
+              "name": "Gel overlay",
+              "description": "",
+              "duration": "45 min",
+              "price": 22000,
+              "from": false
+            },
+            {
+              "name": "BIAB",
+              "description": "",
+              "duration": "1 hr",
+              "price": 30000,
+              "from": false
+            },
+            {
+              "name": "Acrylic full set",
+              "description": "",
+              "duration": "1–1.5 hrs",
+              "price": 32000,
+              "from": true
+            },
+            {
+              "name": "Acrylic fill",
+              "description": "",
+              "duration": "1 hr",
+              "price": 26000,
+              "from": false
+            },
+            {
+              "name": "Pedicure with gel",
+              "description": "",
+              "duration": "1 hr",
+              "price": 32000,
+              "from": false
+            },
+            {
+              "name": "Gel removal",
+              "description": "",
+              "duration": "20 min",
+              "price": 8000,
+              "from": false
+            }
+          ]
+        },
+        "prices:lashes": {
+          "items": [
+            {
+              "name": "Classic full set",
+              "description": "",
+              "duration": "1.5 hrs",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Hybrid full set",
+              "description": "",
+              "duration": "2 hrs",
+              "price": 55000,
+              "from": false
+            },
+            {
+              "name": "Volume full set",
+              "description": "",
+              "duration": "2 hrs",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Infill",
+              "description": "",
+              "duration": "1 hr",
+              "price": 30000,
+              "from": false
+            },
+            {
+              "name": "Lash lift & tint",
+              "description": "",
+              "duration": "1 hr",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Brow lamination",
+              "description": "",
+              "duration": "45 min",
+              "price": 38000,
+              "from": false
+            }
+          ]
+        },
+        "prices:barber": {
+          "items": [
+            {
+              "name": "Skin fade",
+              "description": "",
+              "duration": "45 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Taper",
+              "description": "",
+              "duration": "30 min",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Cut & beard",
+              "description": "",
+              "duration": "1 hr",
+              "price": 20000,
+              "from": false
+            },
+            {
+              "name": "Hot towel shave",
+              "description": "",
+              "duration": "40 min",
+              "price": 16000,
+              "from": false
+            }
+          ]
+        },
+        "team:team": {
+          "people": [
+            {
+              "name": "Naledi K.",
+              "role": "Senior nail tech",
+              "bio": "Sculpted acrylics and fine-line art.",
+              "photo": ""
+            },
+            {
+              "name": "Jade P.",
+              "role": "Lash artist",
+              "bio": "Volume sets that still look like you.",
+              "photo": ""
+            },
+            {
+              "name": "Kabelo M.",
+              "role": "Head barber",
+              "bio": "Skin fades and beard design.",
+              "photo": ""
+            },
+            {
+              "name": "Ruth S.",
+              "role": "Brow specialist",
+              "bio": "Mapping, lamination and tints.",
+              "photo": ""
+            }
+          ]
+        },
+        "team:reviews": {
+          "items": [
+            {
+              "quote": "Naledi’s art is next level. People stop me in the street to ask where I got my nails done.",
+              "name": "Thando B.",
+              "detail": "Nail art",
+              "rating": 5
+            },
+            {
+              "quote": "Kabelo’s fade lasts a whole two weeks longer than anywhere else.",
+              "name": "Lwazi M.",
+              "detail": "Barber bar",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "booking:contact": {
+          "address": "Shop 22, The Zone, Rosebank, Johannesburg",
+          "phone": "071 000 0002",
+          "whatsapp": "071 000 0002",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "20:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "20:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "15:00"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Midweek treat: 15% off pedicures every Tuesday and Wednesday."
+        }
+      }
+    }
   }
 }

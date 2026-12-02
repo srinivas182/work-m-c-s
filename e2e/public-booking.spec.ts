@@ -4,7 +4,7 @@ import { expectAccessible } from './support';
 test('a customer books online on a published site', async ({ page }, testInfo) => {
   test.setTimeout(60_000);
   const port = new URL(String(testInfo.project.use.baseURL)).port;
-  await page.goto(`http://demo-salon-hair-braids.wurk.test:${port}/contact`); // bookable demo site (bookings:demo)
+  await page.goto(`http://demo-salon-hair-braids.wurk.test:${port}/booking`); // bookable demo site (bookings:demo)
 
   const service = page.getByLabel('Service');
   await expect(service).toBeVisible(); // the island replaced the "call or message us" fallback

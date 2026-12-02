@@ -7,6 +7,13 @@ export interface ProductGridProps extends Record<string, unknown> {
   intro: string;
   category: string;
   limit: string;
+  /** A design's example products, set only by its sample business (Sprint 41) and shown only in previews. */
+  samples?: {
+    name: string;
+    price_cents: number;
+    compare_at_cents?: number | null;
+    photo?: string;
+  }[];
 }
 
 /** Shown only in template previews (no business yet), so shop templates still look right. */
@@ -64,7 +71,18 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
   },
   defaults: { heading: 'Shop', intro: '', category: '', limit: 'up-to-6' },
   render: (p, site) => {
-    const all = site.products ?? SAMPLES;
+    const examples = p.samples?.map((x, i): ProductSummary => ({
+      id: `sample-${i}`,
+      name: x.name,
+      slug: '',
+      category: null,
+      price_cents: x.price_cents,
+      varies: false,
+      compare_at_cents: x.compare_at_cents ?? null,
+      photo: x.photo ?? null,
+      in_stock: true,
+    }));
+    const all = site.products ?? examples ?? SAMPLES;
     const items = all
       .filter((x) => !p.category || x.category === p.category)
       .slice(0, Number(p.limit.replace('up-to-', '')) || 6);

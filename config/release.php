@@ -23,5 +23,6 @@ return [
         '0.21.0' => ['website:install-templates'],
         '1.0.0-rc.4' => ['website:install-templates'], // 29.2: photos replaced in 23 designs
         '1.0.0-rc.11' => ['website:install-templates'], // photos that didn't fit their trade replaced in 11 designs
+        '1.0.0-rc.12' => ['website:install-templates'], // Sprint 41: the 12 beauty & wellness designs rebuilt, 82 new photos
     ],
 ];

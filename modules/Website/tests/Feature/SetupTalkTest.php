@@ -113,7 +113,7 @@ it('shows the full change list, then sets up the website, bookable services, hou
     $this->actingAs($this->owner)->post("{$this->base}/apply")->assertRedirect()->assertSessionHas('status', fn (string $s) => str_starts_with($s, 'All set up: Website made from'));
     ($this->in)(function () {
         $site = Site::query()->sole();
-        $contact = Page::query()->where('slug', 'contact')->sole();
+        $contact = Page::query()->where('slug', 'booking')->sole();
         $blocks = collect(json_decode($contact->draft, true)['blocks'])->keyBy('type');
         expect($site->settings['checklist']['hours'])->toBeTrue()
             ->and($blocks['Contact']['props']['phone'])->toBe('082 555 0101')
