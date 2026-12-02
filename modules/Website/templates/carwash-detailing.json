@@ -367,7 +367,7 @@
                 "intro": "Choose a package and a drop-off time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {

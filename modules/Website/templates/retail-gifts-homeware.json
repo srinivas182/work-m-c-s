@@ -3,7 +3,7 @@
   "key": "retail-gifts-homeware",
   "name": "Gifts & homeware",
   "position": 3,
-  "description": "Curated and stylish: an online shop of gifts, décor and handmade goods.",
+  "description": "Curated and stylish: an online shop of gifts, décor and handmade goods, with gift wrapping and corporate gifts.",
   "definition": {
     "branding": {
       "primary": "#9A3412",
@@ -19,12 +19,52 @@
           "page": "shop"
         },
         {
-          "label": "Our makers",
+          "label": "Gift boxes",
+          "type": "page",
+          "page": "gift-boxes"
+        },
+        {
+          "label": "Corporate",
+          "type": "page",
+          "page": "corporate"
+        },
+        {
+          "label": "Makers",
           "type": "page",
           "page": "makers"
+        },
+        {
+          "label": "Contact",
+          "type": "page",
+          "page": "contact"
         }
       ],
       "footer": [
+        {
+          "label": "Shop",
+          "type": "page",
+          "page": "shop"
+        },
+        {
+          "label": "Care guide",
+          "type": "page",
+          "page": "care"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Contact",
+          "type": "page",
+          "page": "contact"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +88,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Gifts and homeware — handmade by local makers",
-        "seo_description": null,
+        "seo_title": "Handmade gifts and homeware from South African makers",
+        "seo_description": "Baskets, ceramics, cushions, candles and gift boxes, handmade in South Africa and delivered countrywide.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,22 +98,9 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true
-              }
-            },
-            {
-              "id": "promo",
-              "type": "PromotionBanner",
-              "version": 1,
-              "props": {
-                "text": "Free delivery on orders over a set amount — add yours",
-                "linkLabel": "Shop now",
-                "linkHref": "/shop",
-                "tone": "brand",
-                "starts": "",
-                "ends": ""
               }
             },
             {
@@ -81,50 +108,42 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Beautiful things, made here",
-                "text": "Handmade homeware and gifts from local makers — for your home or someone you love.",
-                "primaryLabel": "Shop",
+                "layout": "split",
+                "heading": "Gifts and homeware, made by hand in South Africa",
+                "text": "Baskets, ceramics, textiles and candles from makers across the country — wrapped beautifully and delivered to your door.",
+                "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
-                "secondaryLabel": "Our makers",
-                "secondaryHref": "/makers",
-                "facts": [],
+                "secondaryLabel": "Corporate gifts",
+                "secondaryHref": "/corporate",
+                "facts": [
+                  {
+                    "text": "Free gift wrapping"
+                  },
+                  {
+                    "text": "Delivered countrywide in 2–4 days"
+                  },
+                  {
+                    "text": "Fair prices paid to makers"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/retail-gifts-homeware/hero-1600.webp",
-                    "alt": "Handmade baskets and ceramics on a table"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/maker-1600.webp",
-                    "alt": "A craftswoman weaving a basket"
+                    "alt": "Styled homeware: baskets and ceramics"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "products",
+              "id": "bestsellers",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "New in",
+                "heading": "Bestsellers",
                 "intro": "",
                 "category": "",
                 "limit": "up-to-6"
-              }
-            },
-            {
-              "id": "makers",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Meet the makers",
-                "text": "Tell the stories of the people who make your products, and how you work with them fairly.",
-                "image": "/images/templates/retail-gifts-homeware/maker-1600.webp",
-                "imageAlt": "A craftswoman weaving a basket",
-                "imageSide": "right",
-                "buttonLabel": "Our makers",
-                "buttonHref": "/makers"
               }
             },
             {
@@ -136,21 +155,183 @@
                 "intro": "",
                 "items": [
                   {
-                    "icon": "heart",
+                    "icon": "hand",
                     "title": "Handmade",
-                    "text": "Every piece is unique."
+                    "text": "Every piece is made by hand, so no two are exactly the same."
                   },
                   {
-                    "icon": "star",
-                    "title": "Gift-wrapped",
-                    "text": "Add a note; we wrap it."
+                    "icon": "heart",
+                    "title": "Fair to makers",
+                    "text": "We pay makers upfront, at prices they set."
                   },
                   {
-                    "icon": "check",
-                    "title": "Easy returns",
-                    "text": "Explain your returns policy."
+                    "icon": "gift",
+                    "title": "Gift-ready",
+                    "text": "Free wrapping and a handwritten card on every order."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Fast delivery",
+                    "text": "Countrywide in 2–4 working days."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Natural materials",
+                    "text": "Grass, clay, cotton and beeswax."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Corporate gifts",
+                    "text": "Hampers for clients and teams, with your branding."
                   }
                 ]
+              }
+            },
+            {
+              "id": "makers",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Meet the makers",
+                "text": "Our baskets are woven by a women’s co-operative in northern KZN, our ceramics are thrown in a studio in Woodstock, and our candles are poured by hand in our own workshop.",
+                "image": "/images/templates/retail-gifts-homeware/maker-1600.webp",
+                "imageAlt": "A maker weaving a basket",
+                "imageSide": "right",
+                "buttonLabel": "Our makers",
+                "buttonHref": "/makers"
+              }
+            },
+            {
+              "id": "home",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In real homes",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/table-1600.webp",
+                    "alt": "A table styled for dinner"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/cushions-1600.webp",
+                    "alt": "Printed cushions on a sofa"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/baskets-1600.webp",
+                    "alt": "Woven baskets"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/ceramics-1600.webp",
+                    "alt": "Handmade ceramic bowls"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/candles-1600.webp",
+                    "alt": "Scented candles"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/beads-1600.webp",
+                    "alt": "Beaded jewellery"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "boxes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Gift boxes",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Little thank you",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Candle",
+                      "Hand cream",
+                      "Card"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Shop",
+                    "buttonHref": "/shop"
+                  },
+                  {
+                    "name": "Home comforts",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Ceramic mug",
+                      "Rooibos tea",
+                      "Candle",
+                      "Throw"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Shop",
+                    "buttonHref": "/shop"
+                  },
+                  {
+                    "name": "New home",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Basket",
+                      "Bowl set",
+                      "Candle",
+                      "Card"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Shop",
+                    "buttonHref": "/shop"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Made with love",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "What customers say",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Shop now",
+                "linkHref": "/shop",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "shop",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Find the perfect gift",
+                "text": "Handmade, wrapped and delivered.",
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop"
               }
             },
             {
@@ -167,8 +348,8 @@
         "title": "Shop",
         "slug": "shop",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Shop handmade gifts and homeware",
+        "seo_description": "Shop baskets, ceramics, textiles, candles and jewellery online.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -177,22 +358,30 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
+                "layout": "centered",
                 "heading": "Shop",
-                "text": "Homeware and gifts, made by hand."
+                "text": "Free gift wrapping on every order.",
+                "primaryLabel": "Gift boxes",
+                "primaryHref": "/gift-boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
-              "id": "products",
+              "id": "all",
               "type": "ProductGrid",
               "version": 1,
               "props": {
@@ -200,6 +389,274 @@
                 "intro": "",
                 "category": "",
                 "limit": "up-to-12"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "gift",
+                    "title": "Gift wrapping",
+                    "text": "Free, with a handwritten card."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Delivery",
+                    "text": "2–4 working days."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Returns",
+                    "text": "14 days, unused."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "gift-boxes",
+        "title": "Gift boxes",
+        "slug": "gift-boxes",
+        "is_home": false,
+        "seo_title": "Gift boxes for every occasion",
+        "seo_description": "Ready-made gift boxes for thank-yous, new homes and new babies, or build your own.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Gift boxes",
+                "text": "Ready-made boxes for every occasion, or build your own.",
+                "primaryLabel": "Shop gift boxes",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/giftbox-1600.webp",
+                    "alt": "A wrapped gift box"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "boxes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Our boxes",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Little thank you",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Candle",
+                      "Hand cream",
+                      "Card"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Shop",
+                    "buttonHref": "/shop"
+                  },
+                  {
+                    "name": "Home comforts",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Mug",
+                      "Rooibos tea",
+                      "Candle",
+                      "Throw"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Shop",
+                    "buttonHref": "/shop"
+                  },
+                  {
+                    "name": "New home",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Basket",
+                      "Bowl set",
+                      "Candle",
+                      "Card"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Shop",
+                    "buttonHref": "/shop"
+                  },
+                  {
+                    "name": "New baby",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Muslin wraps",
+                      "Knitted toy",
+                      "Card"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Shop",
+                    "buttonHref": "/shop"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "build",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Build your own box",
+                "text": "Choose any three products and we’ll pack them in a gift box with tissue and a handwritten card. Tell us the occasion and we’ll suggest something."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "corporate",
+        "title": "Corporate gifts",
+        "slug": "corporate",
+        "is_home": false,
+        "seo_title": "Corporate gifts and branded hampers",
+        "seo_description": "Handmade corporate gift hampers, branded and delivered to your clients and teams.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Corporate gifts",
+                "text": "Handmade hampers for clients and teams, branded and delivered.",
+                "primaryLabel": "Ask for a quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/corporate-1600.webp",
+                    "alt": "Corporate gift hampers"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us your budget",
+                    "text": "And how many gifts."
+                  },
+                  {
+                    "title": "Choose a box",
+                    "text": "Or we design one."
+                  },
+                  {
+                    "title": "Add your branding",
+                    "text": "Cards, stickers or ribbons."
+                  },
+                  {
+                    "title": "We deliver",
+                    "text": "To one office or many addresses."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ideas",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Gift ideas by budget",
+                "text": "Under R300: a hand-poured candle or a beaded keyring with a branded card. R300 to R600: a ceramic mug with rooibos tea and honey, or a small woven basket filled with treats. Over R600: our Home comforts box or a custom hamper with a throw, ceramics and a candle. We can pack each box with a printed note from your CEO and deliver to home addresses for remote teams."
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why companies choose us",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Meaningful",
+                    "text": "Gifts with a story behind them."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Supplier-ready",
+                    "text": "Tax invoices and B-BBEE documents."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Logistics handled",
+                    "text": "Delivery to every address."
+                  }
+                ]
               }
             },
             {
@@ -216,8 +673,8 @@
         "title": "Our makers",
         "slug": "makers",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Meet our makers",
+        "seo_description": "The weavers, potters and beaders behind our products.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -226,18 +683,40 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true
               }
             },
             {
-              "id": "story",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our makers",
+                "text": "More than sixty makers across South Africa.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/maker-1600.webp",
+                    "alt": "A maker weaving a basket"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "fair",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Our makers",
-                "text": "Introduce each maker: where they work, their craft and their story."
+                "heading": "Fair to makers",
+                "text": "We buy upfront at prices makers set, so they’re never waiting for things to sell. Each product page tells you who made it and where."
               }
             },
             {
@@ -245,16 +724,24 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "In the studio",
+                "heading": "Workshops and studios",
                 "intro": "",
                 "images": [
                   {
                     "src": "/images/templates/retail-gifts-homeware/maker-1600.webp",
-                    "alt": "A craftswoman weaving a basket"
+                    "alt": "A maker weaving a basket"
                   },
                   {
-                    "src": "/images/templates/retail-gifts-homeware/hero-1600.webp",
-                    "alt": "Handmade baskets and ceramics on a table"
+                    "src": "/images/templates/retail-gifts-homeware/ceramics-1600.webp",
+                    "alt": "Handmade ceramic bowls"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/beads-1600.webp",
+                    "alt": "Beaded jewellery"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/studio-1600.webp",
+                    "alt": "Our studio and shop"
                   }
                 ]
               }
@@ -267,7 +754,564 @@
             }
           ]
         }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Delivery, wrapping and returns.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "FAQs",
+                "items": [
+                  {
+                    "question": "Can you send a gift straight to someone?",
+                    "answer": "Yes — add their address and a message at checkout. We never include the price."
+                  },
+                  {
+                    "question": "How long does delivery take?",
+                    "answer": "2–4 working days in main centres."
+                  },
+                  {
+                    "question": "Can I return something?",
+                    "answer": "Within 14 days, unused and in its packaging."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "is_home": false,
+        "seo_title": "Contact and corporate quotes",
+        "seo_description": "Contact us or ask for a corporate gift quote.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Contact us",
+                "text": "Questions, corporate quotes or a visit to the studio.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Corporate gift quote",
+                "intro": "We reply within one working day.",
+                "services": [
+                  {
+                    "name": "Client gifts"
+                  },
+                  {
+                    "name": "Team gifts"
+                  },
+                  {
+                    "name": "Event gifts"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Company",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Number of gifts",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Budget per gift",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Date needed",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Contact us",
+                "intro": "Studio visits by appointment.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "care",
+        "title": "Caring for handmade",
+        "slug": "care",
+        "is_home": false,
+        "seo_title": "Caring for handmade baskets, ceramics and textiles",
+        "seo_description": "How to look after woven baskets, ceramics, textiles and candles.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Caring for handmade things",
+                "text": "A little care keeps handmade pieces beautiful for years.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/baskets-1600.webp",
+                    "alt": "Woven baskets"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "baskets",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Woven baskets",
+                "text": "Keep baskets out of direct sunlight and away from damp. Dust them with a soft brush and, if they dry out, mist lightly with water and let them dry in the shade. Ilala palm baskets soften and darken beautifully with age."
+              }
+            },
+            {
+              "id": "ceramics",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Ceramics",
+                "text": "Our ceramics are food-safe and dishwasher-safe, but hand-washing keeps the glaze bright for longer. Avoid sudden temperature changes — don’t put a cold bowl straight into a hot oven."
+              }
+            },
+            {
+              "id": "textiles",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Textiles and candles",
+                "text": "Wash shweshwe and cotton cushion covers inside out on a cold, gentle cycle and dry them in the shade. Trim candle wicks to 5 mm before lighting and burn them for at least two hours the first time, so they melt evenly."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": "About us",
+        "seo_description": "A gift and homeware shop built around makers’ stories.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "About us",
+                "text": "A shop for gifts with a story.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/studio-1600.webp",
+                    "alt": "Our studio and shop"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Our story",
+                "text": "We started at a weekend market with a table of baskets from one co-operative. Customers loved knowing who made what, so we kept the stories with the products. Today we work with more than sixty makers and send gifts all over South Africa — each one wrapped by hand in our Woodstock studio."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ubuntu Home & Co.",
+      "place": "Cape Town",
+      "blocks": {
+        "home:bestsellers": {
+          "samples": [
+            {
+              "name": "Woven ilala basket",
+              "price_cents": 45000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/baskets-1600.webp"
+            },
+            {
+              "name": "Handmade ceramic bowl set",
+              "price_cents": 52000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/ceramics-1600.webp"
+            },
+            {
+              "name": "Shweshwe cushion cover",
+              "price_cents": 32000,
+              "compare_at_cents": 38000,
+              "photo": "/images/templates/retail-gifts-homeware/cushions-1600.webp"
+            },
+            {
+              "name": "Rooibos & vanilla candle",
+              "price_cents": 24000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/candles-1600.webp"
+            },
+            {
+              "name": "Beaded necklace",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/beads-1600.webp"
+            },
+            {
+              "name": "Gift box — Home comforts",
+              "price_cents": 85000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/giftbox-1600.webp"
+            }
+          ]
+        },
+        "home:boxes": {
+          "items": [
+            {
+              "name": "Little thank you",
+              "price": 45000,
+              "from": false,
+              "inclusions": [
+                "Candle",
+                "Hand cream",
+                "Card"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Shop",
+              "buttonHref": "/shop"
+            },
+            {
+              "name": "Home comforts",
+              "price": 85000,
+              "from": false,
+              "inclusions": [
+                "Ceramic mug",
+                "Rooibos tea",
+                "Candle",
+                "Throw"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Shop",
+              "buttonHref": "/shop"
+            },
+            {
+              "name": "New home",
+              "price": 125000,
+              "from": false,
+              "inclusions": [
+                "Basket",
+                "Bowl set",
+                "Candle",
+                "Card"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Shop",
+              "buttonHref": "/shop"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The basket is even more beautiful in person, and the wrapping made my mom cry.",
+              "name": "Ayanda K.",
+              "detail": "Gift order",
+              "rating": 5
+            },
+            {
+              "quote": "We sent 120 client hampers — every one arrived perfect.",
+              "name": "Marketing manager",
+              "detail": "Corporate gifts",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "shop:all": {
+          "samples": [
+            {
+              "name": "Woven ilala basket",
+              "price_cents": 45000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/baskets-1600.webp"
+            },
+            {
+              "name": "Handmade ceramic bowl set",
+              "price_cents": 52000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/ceramics-1600.webp"
+            },
+            {
+              "name": "Shweshwe cushion cover",
+              "price_cents": 32000,
+              "compare_at_cents": 38000,
+              "photo": "/images/templates/retail-gifts-homeware/cushions-1600.webp"
+            },
+            {
+              "name": "Rooibos & vanilla candle",
+              "price_cents": 24000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/candles-1600.webp"
+            },
+            {
+              "name": "Beaded necklace",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/beads-1600.webp"
+            },
+            {
+              "name": "Gift box — Home comforts",
+              "price_cents": 85000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/giftbox-1600.webp"
+            }
+          ]
+        },
+        "gift-boxes:boxes": {
+          "items": [
+            {
+              "name": "Little thank you",
+              "price": 45000,
+              "from": false,
+              "inclusions": [
+                "Candle",
+                "Hand cream",
+                "Card"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Shop",
+              "buttonHref": "/shop"
+            },
+            {
+              "name": "Home comforts",
+              "price": 85000,
+              "from": false,
+              "inclusions": [
+                "Mug",
+                "Rooibos tea",
+                "Candle",
+                "Throw"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Shop",
+              "buttonHref": "/shop"
+            },
+            {
+              "name": "New home",
+              "price": 125000,
+              "from": false,
+              "inclusions": [
+                "Basket",
+                "Bowl set",
+                "Candle",
+                "Card"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Shop",
+              "buttonHref": "/shop"
+            },
+            {
+              "name": "New baby",
+              "price": 65000,
+              "from": false,
+              "inclusions": [
+                "Muslin wraps",
+                "Knitted toy",
+                "Card"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Shop",
+              "buttonHref": "/shop"
+            }
+          ]
+        },
+        "contact:contact": {
+          "address": "88 Albert Road, Woodstock, Cape Town",
+          "phone": "021 000 0021",
+          "whatsapp": "021 000 0021",
+          "email": "hello@example.co.za"
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "60+",
+              "label": "makers"
+            },
+            {
+              "value": "12,000",
+              "label": "gifts sent"
+            },
+            {
+              "value": "4.9★",
+              "label": "reviews"
+            },
+            {
+              "value": "2–4 days",
+              "label": "delivery"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Free delivery on all orders over R750 this month."
+        }
+      }
+    }
   }
 }

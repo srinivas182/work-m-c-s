@@ -147,24 +147,7 @@
               "props": {
                 "heading": "",
                 "note": "",
-                "items": [
-                  {
-                    "value": "1,200+",
-                    "label": "salons supplied"
-                  },
-                  {
-                    "value": "2,000+",
-                    "label": "products"
-                  },
-                  {
-                    "value": "40",
-                    "label": "brands"
-                  },
-                  {
-                    "value": "Next day",
-                    "label": "Durban delivery"
-                  }
-                ]
+                "items": []
               }
             },
             {
@@ -1418,6 +1401,26 @@
             {
               "opens": "",
               "closes": ""
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "1,200+",
+              "label": "salons supplied"
+            },
+            {
+              "value": "2,000+",
+              "label": "products"
+            },
+            {
+              "value": "40",
+              "label": "brands"
+            },
+            {
+              "value": "Next day",
+              "label": "Durban delivery"
             }
           ]
         }

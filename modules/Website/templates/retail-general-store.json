@@ -3,7 +3,7 @@
   "key": "retail-general-store",
   "name": "General store",
   "position": 2,
-  "description": "Friendly and practical, for neighbourhood and general stores.",
+  "description": "Friendly and practical, for neighbourhood and general stores: what we stock, specials, services and delivery.",
   "definition": {
     "branding": {
       "primary": "#EA580C",
@@ -14,9 +14,19 @@
     "menus": {
       "header": [
         {
+          "label": "Specials",
+          "type": "page",
+          "page": "specials"
+        },
+        {
           "label": "What we stock",
           "type": "page",
-          "page": "stock"
+          "page": "departments"
+        },
+        {
+          "label": "Services",
+          "type": "page",
+          "page": "services"
         },
         {
           "label": "About",
@@ -24,12 +34,32 @@
           "page": "about"
         },
         {
-          "label": "Contact",
+          "label": "Visit",
           "type": "page",
-          "page": "contact"
+          "page": "visit"
         }
       ],
       "footer": [
+        {
+          "label": "Specials",
+          "type": "page",
+          "page": "specials"
+        },
+        {
+          "label": "Farm & feed",
+          "type": "page",
+          "page": "farm"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "General dealer — groceries, hardware and farm supplies | {{business}}",
+        "seo_description": "Groceries, hardware, farm supplies, school things and gas under one roof, with farm delivery on Thursdays.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,8 +93,8 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
                 "sticky": true
               }
             },
@@ -73,67 +103,169 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Everything you need, close to home",
-                "text": "Your friendly neighbourhood store.",
-                "primaryLabel": "What we stock",
-                "primaryHref": "/stock",
-                "secondaryLabel": "Find us",
-                "secondaryHref": "/contact",
-                "facts": [],
-                "images": [],
+                "layout": "split",
+                "heading": "Everything you need, under one roof",
+                "text": "Groceries, hardware, farm supplies, school things and gas — with friendly advice and delivery to farms around town.",
+                "primaryLabel": "See specials",
+                "primaryHref": "/specials",
+                "secondaryLabel": "What we stock",
+                "secondaryHref": "/departments",
+                "facts": [
+                  {
+                    "text": "Open 7 days"
+                  },
+                  {
+                    "text": "Gas refills while you wait"
+                  },
+                  {
+                    "text": "Farm delivery on Thursdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/counter-1600.webp",
+                    "alt": "Serving a customer at the counter"
+                  }
+                ],
                 "autoplay": false
               }
             },
             {
-              "id": "products",
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Serving the valley",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "departments",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Under one roof",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "bag",
+                    "title": "Groceries",
+                    "text": "Everyday food, cold drinks and household basics."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Hardware",
+                    "text": "Tools, paint, plumbing and building supplies."
+                  },
+                  {
+                    "icon": "wheat",
+                    "title": "Farm & feed",
+                    "text": "Animal feed, seed, fencing and vet supplies."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "School",
+                    "text": "Uniforms, shoes and stationery lists packed for you."
+                  },
+                  {
+                    "icon": "flame",
+                    "title": "Gas & fuel",
+                    "text": "LP gas refills and exchanges, paraffin and charcoal."
+                  },
+                  {
+                    "icon": "utensils",
+                    "title": "Kitchen & home",
+                    "text": "Pots, potjies, buckets and bedding."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "specials",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "In store now",
+                "heading": "Specials this week",
                 "intro": "",
                 "category": "",
                 "limit": "up-to-6"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "advice",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Why shop with us",
+                "heading": "Advice from people who know",
+                "text": "Ask our team which feed suits your cattle, which paint will cover damp walls or how to fix a leaking tap — we’ve been helping the valley since 1962.",
+                "image": "/images/templates/retail-general-store/team-1600.webp",
+                "imageAlt": "Our friendly team",
+                "imageSide": "right",
+                "buttonLabel": "Meet the team",
+                "buttonHref": "/about"
+              }
+            },
+            {
+              "id": "store",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Around the store",
                 "intro": "",
-                "items": [
+                "images": [
                   {
-                    "icon": "pin",
-                    "title": "Close to home",
-                    "text": "Pop in on your way."
+                    "src": "/images/templates/retail-general-store/shelves-1600.webp",
+                    "alt": "Well-stocked shelves"
                   },
                   {
-                    "icon": "users",
-                    "title": "A friendly face",
-                    "text": "We know our regulars by name."
+                    "src": "/images/templates/retail-general-store/hardware-1600.webp",
+                    "alt": "Hardware and tools"
                   },
                   {
-                    "icon": "check",
-                    "title": "What you need",
-                    "text": "Everyday essentials and more."
+                    "src": "/images/templates/retail-general-store/farm-1600.webp",
+                    "alt": "Animal feed and farm supplies"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/school-1600.webp",
+                    "alt": "School uniforms and stationery"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/kitchen-1600.webp",
+                    "alt": "Pots and kitchenware"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/gas-1600.webp",
+                    "alt": "Gas bottles for refill"
                   }
                 ]
               }
             },
             {
-              "id": "shelves",
-              "type": "ImageText",
+              "id": "delivery",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Well stocked",
-                "text": "Tell customers what you sell and anything you’re known for.",
-                "image": "/images/templates/retail-general-store/shelves-1600.webp",
-                "imageAlt": "Stocked shelves in the store",
-                "imageSide": "right",
-                "buttonLabel": "See what we stock",
-                "buttonHref": "/stock"
+                "heading": "Farm delivery",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Send your order",
+                    "text": "By Wednesday 16:00."
+                  },
+                  {
+                    "title": "We pack it",
+                    "text": "And confirm the total."
+                  },
+                  {
+                    "title": "Delivered Thursday",
+                    "text": "To farms within 40 km."
+                  },
+                  {
+                    "title": "Pay your way",
+                    "text": "Account, EFT or card."
+                  }
+                ]
               }
             },
             {
@@ -141,19 +273,41 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What people say",
-                "items": []
+                "heading": "What customers say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
-              "id": "cta",
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "See specials",
+                "linkHref": "/specials",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "visit",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Can’t find something?",
-                "text": "Message us and we’ll tell you if we have it.",
-                "buttonLabel": "Ask us",
-                "buttonHref": "/contact"
+                "heading": "Pop in, or let us deliver",
+                "text": "Specials change every week.",
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials"
               }
             },
             {
@@ -166,12 +320,12 @@
         }
       },
       {
-        "key": "stock",
-        "title": "What we stock",
-        "slug": "stock",
+        "key": "specials",
+        "title": "Specials",
+        "slug": "specials",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Weekly specials",
+        "seo_description": "This week’s specials on gas, feed, hardware, school and kitchen.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -180,52 +334,259 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
                 "sticky": true
               }
             },
             {
-              "id": "stock",
-              "type": "ServicesPrices",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "What we stock",
-                "intro": "Ask us about anything you don’t see here.",
-                "items": [
+                "layout": "split",
+                "heading": "This week’s specials",
+                "text": "Valid Monday to Saturday while stocks last.",
+                "primaryLabel": "Visit the store",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
                   {
-                    "name": "Groceries",
-                    "description": "Everyday essentials",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Household",
-                    "description": "Cleaning and home goods",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Airtime and electricity",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "src": "/images/templates/retail-general-store/shelves-1600.webp",
+                    "alt": "Well-stocked shelves"
                   }
                 ],
-                "note": ""
+                "autoplay": false
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "products",
+              "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "This week’s specials",
+                "heading": "Specials",
                 "intro": "",
-                "items": []
+                "category": "",
+                "limit": "up-to-12"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "departments",
+        "title": "What we stock",
+        "slug": "departments",
+        "is_home": false,
+        "seo_title": "What we stock — groceries, hardware, farm, school and gas",
+        "seo_description": "Six departments under one roof, with special orders on request.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "What we stock",
+                "text": "More than 8,000 products across six departments.",
+                "primaryLabel": "Ask about an item",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/hardware-1600.webp",
+                    "alt": "Hardware and tools"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "farm",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Farm & feed",
+                "text": "Cattle, sheep, poultry and pet feed, seed and fertiliser, fencing, troughs and vet supplies. Bulk orders delivered to your farm.",
+                "image": "/images/templates/retail-general-store/farm-1600.webp",
+                "imageAlt": "Animal feed and farm supplies",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "school",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "School",
+                "text": "Uniforms for the local schools, school shoes and stationery. Drop off your list and we’ll pack it while you shop.",
+                "image": "/images/templates/retail-general-store/school-1600.webp",
+                "imageAlt": "School uniforms and stationery",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "gas",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Gas",
+                "text": "LP gas refills and exchanges from 3 kg to 48 kg, done safely while you wait.",
+                "image": "/images/templates/retail-general-store/gas-1600.webp",
+                "imageAlt": "Gas bottles for refill",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "kitchen",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Kitchen & home",
+                "text": "Cast-iron potjies in every size, enamel and aluminium pots, buckets, basins, bedding and blankets for cold winter nights. We also stock braai grids, charcoal and firelighters for weekends at home.",
+                "image": "/images/templates/retail-general-store/kitchen-1600.webp",
+                "imageAlt": "Pots and kitchenware",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "building",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Building & repairs",
+                "text": "Cement, sand, bricks on order, plumbing fittings, electrical cable and globes, paint, brushes and roofing screws. Bring a photo or the broken part and we’ll find the right replacement. For bigger building jobs, we can quote and deliver to site on Thursdays with the farm run."
+              }
+            },
+            {
+              "id": "order",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Can’t find something?",
+                "text": "If we don’t stock it, we’ll try to order it in — usually within a week. Ask at the counter or send a WhatsApp."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "services",
+        "title": "Services",
+        "slug": "services",
+        "is_home": false,
+        "seo_title": "Store services — gas, accounts and delivery",
+        "seo_description": "Gas refills, airtime, farm delivery, accounts, parcels and key cutting.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Services",
+                "text": "More than a shop.",
+                "primaryLabel": "Visit the store",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/delivery-1600.webp",
+                    "alt": "Loading a bakkie for delivery"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "services",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "At the store",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "flame",
+                    "title": "Gas refills",
+                    "text": "All sizes, while you wait."
+                  },
+                  {
+                    "icon": "phone",
+                    "title": "Airtime & electricity",
+                    "text": "All networks and prepaid tokens."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Farm delivery",
+                    "text": "Thursdays, within 40 km."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Accounts",
+                    "text": "Monthly accounts for farms and businesses."
+                  },
+                  {
+                    "icon": "package",
+                    "title": "Parcel collection",
+                    "text": "Collect and drop off courier parcels."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Key cutting",
+                    "text": "While you wait."
+                  }
+                ]
               }
             },
             {
@@ -242,8 +603,8 @@
         "title": "About",
         "slug": "about",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "About the store",
+        "seo_description": "A family general dealer serving the valley since 1962.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -252,23 +613,67 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
                 "sticky": true
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Since 1962",
+                "text": "Three generations serving the valley.",
+                "primaryLabel": "Visit us",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/outside-1600.webp",
+                    "alt": "The store from the street"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
               "id": "story",
-              "type": "ImageText",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "About us",
-                "text": "Tell customers about your store and the community you serve.",
-                "image": "/images/templates/retail-general-store/counter-1600.webp",
-                "imageAlt": "The store counter",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Our story",
+                "text": "The store opened in 1962 selling flour, paraffin and fencing wire to farms around town. It has grown with the valley, but some things haven’t changed: we open early, we know our customers, and we’ll always try to find what you need."
+              }
+            },
+            {
+              "id": "store",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The store",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/outside-1600.webp",
+                    "alt": "The store from the street"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/counter-1600.webp",
+                    "alt": "Serving a customer at the counter"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/team-1600.webp",
+                    "alt": "Our friendly team"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/delivery-1600.webp",
+                    "alt": "Loading a bakkie for delivery"
+                  }
+                ]
               }
             },
             {
@@ -281,9 +686,9 @@
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -295,9 +700,135 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Delivery, accounts and services.",
+                "primaryLabel": "Visit us",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "FAQs",
+                "items": [
+                  {
+                    "question": "Where do you deliver?",
+                    "answer": "To farms and homes within 40 km on Thursdays."
+                  },
+                  {
+                    "question": "Can I open an account?",
+                    "answer": "Yes — monthly accounts for farms and businesses."
+                  },
+                  {
+                    "question": "Do you exchange gas bottles?",
+                    "answer": "Yes, all major brands."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": "Visit the store",
+        "seo_description": "Address, opening hours and delivery orders.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Visit the store",
+                "text": "Plenty of parking, including for trailers.",
+                "primaryLabel": "Call us",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Order for delivery",
+                "intro": "Send your list by Wednesday 16:00.",
+                "services": [
+                  {
+                    "name": "Farm order"
+                  },
+                  {
+                    "name": "Hardware"
+                  },
+                  {
+                    "name": "School list"
+                  },
+                  {
+                    "name": "Other"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Farm / address",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Your list",
+                    "type": "long",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
               }
             },
             {
@@ -305,8 +836,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Find us",
-                "intro": "Message us to check stock.",
+                "heading": "Contact the store",
+                "intro": "WhatsApp us your list.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -319,7 +850,144 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "On the main road, next to the co-op",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "farm",
+        "title": "Farm & feed",
+        "slug": "farm",
+        "is_home": false,
+        "seo_title": "Farm supplies and animal feed",
+        "seo_description": "Cattle, sheep, poultry and pet feed, fencing, water and vet supplies with farm delivery.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See specials",
+                "buttonHref": "/specials",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Farm & feed",
+                "text": "Feed, seed, fencing and vet supplies — with advice from people who farm.",
+                "primaryLabel": "Order for delivery",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/farm-1600.webp",
+                    "alt": "Animal feed and farm supplies"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "feed",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Popular feed",
+                "intro": "",
+                "note": "Bulk prices for 20 bags or more.",
+                "items": [
+                  {
+                    "name": "Cattle feed, 40 kg",
+                    "description": "Production lick.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Sheep pellets, 40 kg",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Layer mash, 50 kg",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Dog food, 25 kg",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "advice",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Feeding through winter",
+                "text": "In winter, veld grass loses most of its protein. A protein lick helps cattle hold their condition until the spring rains. Ask us how much to feed for your herd size and we’ll work out a monthly order — delivered on Thursdays so you don’t lose a day in town."
+              }
+            },
+            {
+              "id": "supplies",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Also in stock",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "home",
+                    "title": "Fencing",
+                    "text": "Wire, droppers and gates."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Water",
+                    "text": "Troughs, tanks and fittings."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Vet supplies",
+                    "text": "Dips, dosing and first aid."
+                  }
+                ]
               }
             },
             {
@@ -331,6 +999,234 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Valley General Dealer",
+      "place": "Harrismith",
+      "blocks": {
+        "home:specials": {
+          "samples": [
+            {
+              "name": "LP gas refill, 9 kg",
+              "price_cents": 32000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/gas-1600.webp"
+            },
+            {
+              "name": "Cattle feed, 40 kg",
+              "price_cents": 28500,
+              "compare_at_cents": 31000,
+              "photo": "/images/templates/retail-general-store/farm-1600.webp"
+            },
+            {
+              "name": "School shoes",
+              "price_cents": 39900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/school-1600.webp"
+            },
+            {
+              "name": "Paint, 5 L",
+              "price_cents": 45000,
+              "compare_at_cents": 49900,
+              "photo": "/images/templates/retail-general-store/hardware-1600.webp"
+            },
+            {
+              "name": "Potjie pot no. 3",
+              "price_cents": 65000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/kitchen-1600.webp"
+            },
+            {
+              "name": "Bucket, 20 L",
+              "price_cents": 7500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/kitchen-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "My grandfather shopped here. They still know exactly what my farm needs.",
+              "name": "Johan P.",
+              "detail": "Farmer",
+              "rating": 5
+            },
+            {
+              "quote": "They packed my children’s whole stationery list — saved me hours.",
+              "name": "Thandiwe M.",
+              "detail": "Back to school",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        "specials:products": {
+          "samples": [
+            {
+              "name": "LP gas refill, 9 kg",
+              "price_cents": 32000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/gas-1600.webp"
+            },
+            {
+              "name": "Cattle feed, 40 kg",
+              "price_cents": 28500,
+              "compare_at_cents": 31000,
+              "photo": "/images/templates/retail-general-store/farm-1600.webp"
+            },
+            {
+              "name": "School shoes",
+              "price_cents": 39900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/school-1600.webp"
+            },
+            {
+              "name": "Paint, 5 L",
+              "price_cents": 45000,
+              "compare_at_cents": 49900,
+              "photo": "/images/templates/retail-general-store/hardware-1600.webp"
+            },
+            {
+              "name": "Potjie pot no. 3",
+              "price_cents": 65000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/kitchen-1600.webp"
+            },
+            {
+              "name": "Bucket, 20 L",
+              "price_cents": 7500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/kitchen-1600.webp"
+            }
+          ]
+        },
+        "visit:contact": {
+          "address": "45 Warden Street, Harrismith",
+          "phone": "058 000 0058",
+          "whatsapp": "058 000 0058",
+          "email": ""
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        "farm:feed": {
+          "items": [
+            {
+              "name": "Cattle feed, 40 kg",
+              "description": "Production lick.",
+              "duration": "",
+              "price": 28500,
+              "from": false
+            },
+            {
+              "name": "Sheep pellets, 40 kg",
+              "description": "",
+              "duration": "",
+              "price": 26000,
+              "from": false
+            },
+            {
+              "name": "Layer mash, 50 kg",
+              "description": "",
+              "duration": "",
+              "price": 41000,
+              "from": false
+            },
+            {
+              "name": "Dog food, 25 kg",
+              "description": "",
+              "duration": "",
+              "price": 52000,
+              "from": false
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "1962",
+              "label": "trading since"
+            },
+            {
+              "value": "8,000+",
+              "label": "products"
+            },
+            {
+              "value": "7 days",
+              "label": "a week"
+            },
+            {
+              "value": "Thursday",
+              "label": "farm deliveries"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Back to school: 10% off stationery packs until the end of January."
+        }
+      }
+    }
   }
 }

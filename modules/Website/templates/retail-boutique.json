@@ -3,7 +3,7 @@
   "key": "retail-boutique",
   "name": "Boutique",
   "position": 1,
-  "description": "Editorial and stylish, for fashion and lifestyle boutiques.",
+  "description": "Editorial and stylish, for fashion and lifestyle boutiques: new arrivals, collections, styling and an online shop.",
   "definition": {
     "branding": {
       "primary": "#111827",
@@ -14,9 +14,36 @@
     "menus": {
       "header": [
         {
+          "label": "Shop",
+          "type": "page",
+          "page": "shop"
+        },
+        {
           "label": "Collections",
           "type": "page",
           "page": "collections"
+        },
+        {
+          "label": "Styling",
+          "type": "page",
+          "page": "styling"
+        },
+        {
+          "label": "Designers",
+          "type": "page",
+          "page": "designers"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Shop",
+          "type": "page",
+          "page": "shop"
         },
         {
           "label": "About",
@@ -24,12 +51,15 @@
           "page": "about"
         },
         {
-          "label": "Visit us",
+          "label": "FAQs",
           "type": "page",
-          "page": "contact"
-        }
-      ],
-      "footer": [
+          "page": "faqs"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Women’s fashion boutique — local designers | {{business}}",
+        "seo_description": "Clothing and accessories from South African designers, sizes 6–22, with personal styling and free delivery over R1,000.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,8 +93,8 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
                 "sticky": true
               }
             },
@@ -74,32 +104,42 @@
               "version": 2,
               "props": {
                 "layout": "collage",
-                "heading": "New season, new favourites",
-                "text": "Clothing and accessories picked with care, for every day and every occasion.",
-                "primaryLabel": "See the collections",
-                "primaryHref": "/collections",
-                "secondaryLabel": "Visit the store",
-                "secondaryHref": "/contact",
-                "facts": [],
+                "heading": "Dressed for your life, made to last",
+                "text": "Clothing and accessories from South African designers and a few international labels, chosen for women who like to look effortlessly put together.",
+                "primaryLabel": "Shop new in",
+                "primaryHref": "/shop",
+                "secondaryLabel": "Book a styling session",
+                "secondaryHref": "/styling",
+                "facts": [
+                  {
+                    "text": "Free delivery over R1,000"
+                  },
+                  {
+                    "text": "Easy 14-day exchanges"
+                  },
+                  {
+                    "text": "Personal styling in store"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/retail-boutique/look-1-1600.webp",
-                    "alt": "A model in a linen summer dress"
+                    "alt": "A tailored linen two-piece"
                   },
                   {
                     "src": "/images/templates/retail-boutique/look-2-1600.webp",
-                    "alt": "Accessories on a display table"
+                    "alt": "A printed summer dress"
                   },
                   {
                     "src": "/images/templates/retail-boutique/look-3-1600.webp",
-                    "alt": "Rails of new-season clothing"
+                    "alt": "Gold jewellery and a leather bag"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "products",
+              "id": "new",
               "type": "ProductGrid",
               "version": 1,
               "props": {
@@ -110,40 +150,117 @@
               }
             },
             {
-              "id": "gallery",
-              "type": "Gallery",
+              "id": "why",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "This season",
+                "heading": "Why women shop here",
                 "intro": "",
-                "images": [
+                "items": [
                   {
-                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
-                    "alt": "A model in a linen summer dress"
+                    "icon": "heart",
+                    "title": "Local designers",
+                    "text": "More than half our rails are made in South Africa."
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
-                    "alt": "Accessories on a display table"
+                    "icon": "award",
+                    "title": "Quality you can feel",
+                    "text": "Natural fabrics and careful finishing, chosen piece by piece."
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-3-1600.webp",
-                    "alt": "Rails of new-season clothing"
+                    "icon": "users",
+                    "title": "Sizes 6 to 22",
+                    "text": "Beautiful clothes for real bodies."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Personal styling",
+                    "text": "One-on-one sessions to build a wardrobe that works."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Delivered countrywide",
+                    "text": "Free over R1,000, in 2–4 working days."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Easy exchanges",
+                    "text": "Fourteen days to exchange in store or by courier."
                   }
                 ]
               }
             },
             {
-              "id": "store",
+              "id": "lookbook",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The season’s lookbook",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
+                    "alt": "A tailored linen two-piece"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
+                    "alt": "A printed summer dress"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/evening-1600.webp",
+                    "alt": "An evening gown"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/look-3-1600.webp",
+                    "alt": "Gold jewellery and a leather bag"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/denim-1600.webp",
+                    "alt": "Denim on a rail"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/shoes-1600.webp",
+                    "alt": "Heels and sandals on display"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "styling",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Come and see us",
-                "text": "Describe your store and what makes shopping with you special.",
-                "image": "/images/templates/retail-boutique/store-1600.webp",
-                "imageAlt": "Inside the boutique",
+                "heading": "Book a styling session",
+                "text": "Tell us about your week, your shape and what you love. Our stylist pulls pieces before you arrive and helps you build outfits that work together — no pressure to buy.",
+                "image": "/images/templates/retail-boutique/styling-1600.webp",
+                "imageAlt": "A stylist helping a client",
+                "imageSide": "right",
+                "buttonLabel": "Book a session",
+                "buttonHref": "/styling"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Loved by our clients",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "designers",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Meet our designers",
+                "text": "We work closely with designers from Johannesburg to Cape Town. When you buy their work, you support small studios and the seamstresses they employ.",
+                "image": "/images/templates/retail-boutique/designer-1600.webp",
+                "imageAlt": "A local designer at work",
                 "imageSide": "left",
-                "buttonLabel": "Find us",
-                "buttonHref": "/contact"
+                "buttonLabel": "Our designers",
+                "buttonHref": "/designers"
               }
             },
             {
@@ -151,19 +268,124 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "From our customers",
-                "items": []
+                "heading": "What our clients say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
-              "id": "cta",
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Shop dresses",
+                "linkHref": "/shop",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "shop",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Something caught your eye?",
-                "text": "Message us to check sizes and stock.",
-                "buttonLabel": "Ask about an item",
-                "buttonHref": "/contact"
+                "heading": "Find your next favourite",
+                "text": "Shop online, or visit us in store for styling.",
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "shop",
+        "title": "Shop",
+        "slug": "shop",
+        "is_home": false,
+        "seo_title": "Shop online — new arrivals",
+        "seo_description": "Shop dresses, two-pieces, denim, shoes and accessories online.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Shop",
+                "text": "New arrivals every week. Free delivery over R1,000.",
+                "primaryLabel": "Book styling",
+                "primaryHref": "/styling",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "all",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "All products",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Shop with confidence",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "truck",
+                    "title": "Fast delivery",
+                    "text": "2–4 working days."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "14-day exchanges",
+                    "text": "In store or by courier."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Secure checkout",
+                    "text": "Card, EFT or pay later."
+                  }
+                ]
               }
             },
             {
@@ -180,6 +402,357 @@
         "title": "Collections",
         "slug": "collections",
         "is_home": false,
+        "seo_title": "Collections — workwear, weekend and occasion",
+        "seo_description": "Shop curated edits for work, weekends and special occasions.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Collections",
+                "text": "Curated edits for every part of your life.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/evening-1600.webp",
+                    "alt": "An evening gown"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "edits",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Shop by edit",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "sparkles",
+                    "title": "Workwear",
+                    "text": "Tailoring that moves from boardroom to dinner."
+                  },
+                  {
+                    "icon": "flower",
+                    "title": "Weekend",
+                    "text": "Easy dresses, linen and denim."
+                  },
+                  {
+                    "icon": "gem",
+                    "title": "Occasion",
+                    "text": "Evening gowns, wedding guest and matric dance."
+                  },
+                  {
+                    "icon": "bag",
+                    "title": "Accessories",
+                    "text": "Bags, jewellery and scarves to finish a look."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "looks",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Looks we love",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
+                    "alt": "A tailored linen two-piece"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
+                    "alt": "A printed summer dress"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/look-3-1600.webp",
+                    "alt": "Gold jewellery and a leather bag"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/evening-1600.webp",
+                    "alt": "An evening gown"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/denim-1600.webp",
+                    "alt": "Denim on a rail"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/shoes-1600.webp",
+                    "alt": "Heels and sandals on display"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fit",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Finding your fit",
+                "text": "Our size guide is on every product, but bodies are different. Send us your measurements or a photo on WhatsApp and we’ll tell you honestly how a piece will fit — or which size to choose."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "styling",
+        "title": "Personal styling",
+        "slug": "styling",
+        "is_home": false,
+        "seo_title": "Personal styling sessions",
+        "seo_description": "Free in-store style sessions, wardrobe edits and occasion styling.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Personal styling",
+                "text": "One-on-one sessions in store or on video.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/styling-1600.webp",
+                    "alt": "A stylist helping a client"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "sessions",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Sessions",
+                "intro": "The style session is free; the fee for others comes off what you buy.",
+                "items": [
+                  {
+                    "name": "Style session",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "60 minutes in store",
+                      "Pieces pulled before you arrive"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/visit"
+                  },
+                  {
+                    "name": "Wardrobe edit",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "We visit your home",
+                      "Sort, style and shopping list"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/visit"
+                  },
+                  {
+                    "name": "Occasion styling",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "A look for a wedding or event",
+                      "Accessories included"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/visit"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us about you",
+                    "text": "Your style, size and the occasion."
+                  },
+                  {
+                    "title": "We prepare",
+                    "text": "Pieces pulled in your size."
+                  },
+                  {
+                    "title": "Try on, no pressure",
+                    "text": "Mix and match with our stylist."
+                  },
+                  {
+                    "title": "Go home ready",
+                    "text": "With outfit ideas, even if you don’t buy."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fitting",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A relaxed fitting room",
+                "text": "Our fitting rooms are big, well-lit and private, with a comfortable seat for whoever came along.",
+                "image": "/images/templates/retail-boutique/fitting-1600.webp",
+                "imageAlt": "The fitting room",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "designers",
+        "title": "Our designers",
+        "slug": "designers",
+        "is_home": false,
+        "seo_title": "Our South African designers",
+        "seo_description": "Meet the local designers we stock and why we buy local.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our designers",
+                "text": "Made in South Africa, by people we know.",
+                "primaryLabel": "Shop local",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/designer-1600.webp",
+                    "alt": "A local designer at work"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "local",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Why local matters",
+                "text": "Every local piece we sell supports a small studio, its pattern-makers and seamstresses. We visit our designers, see where their clothes are made and pay them on time — and we tell you who made what on every product."
+              }
+            },
+            {
+              "id": "studio",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the studios",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/designer-1600.webp",
+                    "alt": "A local designer at work"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
+                    "alt": "A printed summer dress"
+                  },
+                  {
+                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
+                    "alt": "A tailored linen two-piece"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
         "seo_title": null,
         "seo_description": null,
         "content": {
@@ -190,55 +763,189 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
                 "sticky": true
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Collections",
-                "text": "Show what you stock — add photos of your favourite pieces and tell customers what’s new."
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Delivery, exchanges and sizing.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
-              "id": "gallery",
-              "type": "Gallery",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "New in",
-                "intro": "",
-                "images": [
+                "heading": "FAQs",
+                "items": [
                   {
-                    "src": "/images/templates/retail-boutique/look-1-1600.webp",
-                    "alt": "A model in a linen summer dress"
+                    "question": "How long does delivery take?",
+                    "answer": "2–4 working days in main centres; free over R1,000."
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-2-1600.webp",
-                    "alt": "Accessories on a display table"
+                    "question": "Can I exchange something?",
+                    "answer": "Yes, within 14 days with the tags on, in store or by courier."
                   },
                   {
-                    "src": "/images/templates/retail-boutique/look-3-1600.webp",
-                    "alt": "Rails of new-season clothing"
+                    "question": "Do you do refunds?",
+                    "answer": "Faulty items are refunded; otherwise we offer an exchange or credit."
                   },
                   {
-                    "src": "/images/templates/retail-boutique/store-1600.webp",
-                    "alt": "Inside the boutique"
+                    "question": "Do you have a size guide?",
+                    "answer": "Yes, on every product page — or ask us on WhatsApp."
                   }
                 ]
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "packaging",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Specials",
-                "intro": "",
-                "items": []
+                "heading": "Gift wrapping",
+                "text": "Every order is wrapped in tissue in a reusable bag. Add a handwritten card for free at checkout.",
+                "image": "/images/templates/retail-boutique/packaging-1600.webp",
+                "imageAlt": "A wrapped order ready to send",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit & contact",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": "Visit the boutique",
+        "seo_description": "Address, opening hours and styling bookings.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Visit the boutique",
+                "text": "Free parking and a cappuccino while you browse.",
+                "primaryLabel": "Book styling",
+                "primaryHref": "/styling",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book a styling session",
+                "intro": "We confirm on WhatsApp.",
+                "services": [
+                  {
+                    "name": "Style session"
+                  },
+                  {
+                    "name": "Wardrobe edit"
+                  },
+                  {
+                    "name": "Occasion styling"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Preferred date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Your size",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Occasion",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Contact us",
+                "intro": "Or message us on WhatsApp.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "On the Keyes Art Mile",
+                "showMap": true
               }
             },
             {
@@ -255,8 +962,8 @@
         "title": "About",
         "slug": "about",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "About the boutique",
+        "seo_description": "A boutique of lasting clothes for every body, mostly made in South Africa.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -265,9 +972,31 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
+                "buttonLabel": "Shop new in",
+                "buttonHref": "/shop",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "About the boutique",
+                "text": "A boutique for women who love clothes that last.",
+                "primaryLabel": "Shop now",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-boutique/store-1600.webp",
+                    "alt": "Inside the boutique"
+                  }
+                ],
+                "autoplay": false
               }
             },
             {
@@ -276,68 +1005,33 @@
               "version": 1,
               "props": {
                 "heading": "Our story",
-                "text": "Tell customers how your boutique started and what you love about what you sell."
+                "text": "Lerato opened the boutique after fifteen years as a fashion buyer, tired of clothes that fell apart after a season. She wanted a shop where every piece was chosen for its fabric, its fit and the story behind it — and where women of every size felt welcome.\n\nToday the boutique stocks more than thirty South African designers alongside a handful of international labels we love, and our styling sessions have dressed brides, CEOs and first-day-at-work graduates."
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "values",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "The team",
+                "heading": "What we stand for",
                 "intro": "",
-                "people": []
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "contact",
-        "title": "Visit us",
-        "slug": "contact",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Visit us",
-                "buttonHref": "/contact",
-                "sticky": true
-              }
-            },
-            {
-              "id": "contact",
-              "type": "Contact",
-              "version": 1,
-              "props": {
-                "heading": "Visit the store",
-                "intro": "Message us to check stock or reserve an item.",
-                "address": "",
-                "phone": "",
-                "whatsapp": "",
-                "email": ""
-              }
-            },
-            {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": ""
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Every body",
+                    "text": "Sizes 6 to 22 on every rail."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Slow fashion",
+                    "text": "Fewer, better pieces."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Local first",
+                    "text": "Most of what we sell is made here."
+                  }
+                ]
               }
             },
             {
@@ -349,6 +1043,251 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Maison Lerato",
+      "place": "Rosebank",
+      "blocks": {
+        "home:new": {
+          "samples": [
+            {
+              "name": "Linen two-piece",
+              "price_cents": 145000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/look-1-1600.webp"
+            },
+            {
+              "name": "Printed midi dress",
+              "price_cents": 115000,
+              "compare_at_cents": 135000,
+              "photo": "/images/templates/retail-boutique/look-2-1600.webp"
+            },
+            {
+              "name": "Leather tote",
+              "price_cents": 165000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/look-3-1600.webp"
+            },
+            {
+              "name": "Block-heel sandals",
+              "price_cents": 89000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/shoes-1600.webp"
+            },
+            {
+              "name": "Wide-leg jeans",
+              "price_cents": 95000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/denim-1600.webp"
+            },
+            {
+              "name": "Evening gown",
+              "price_cents": 285000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/evening-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I left with three outfits that work for the office and the weekend. Best styling session ever.",
+              "name": "Naledi K.",
+              "detail": "Styling client",
+              "rating": 5
+            },
+            {
+              "quote": "Finally a boutique that stocks beautiful clothes in my size.",
+              "name": "Busisiwe M.",
+              "detail": "Size 20",
+              "rating": 5
+            },
+            {
+              "quote": "Gorgeous packaging, fast delivery, and the dress fits perfectly.",
+              "name": "Carla V.",
+              "detail": "Online order",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "14:00"
+            }
+          ]
+        },
+        "shop:all": {
+          "samples": [
+            {
+              "name": "Linen two-piece",
+              "price_cents": 145000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/look-1-1600.webp"
+            },
+            {
+              "name": "Printed midi dress",
+              "price_cents": 115000,
+              "compare_at_cents": 135000,
+              "photo": "/images/templates/retail-boutique/look-2-1600.webp"
+            },
+            {
+              "name": "Leather tote",
+              "price_cents": 165000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/look-3-1600.webp"
+            },
+            {
+              "name": "Block-heel sandals",
+              "price_cents": 89000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/shoes-1600.webp"
+            },
+            {
+              "name": "Wide-leg jeans",
+              "price_cents": 95000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/denim-1600.webp"
+            },
+            {
+              "name": "Evening gown",
+              "price_cents": 285000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-boutique/evening-1600.webp"
+            }
+          ]
+        },
+        "styling:sessions": {
+          "items": [
+            {
+              "name": "Style session",
+              "price": 0,
+              "from": false,
+              "inclusions": [
+                "60 minutes in store",
+                "Pieces pulled before you arrive"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/visit"
+            },
+            {
+              "name": "Wardrobe edit",
+              "price": 150000,
+              "from": false,
+              "inclusions": [
+                "We visit your home",
+                "Sort, style and shopping list"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book",
+              "buttonHref": "/visit"
+            },
+            {
+              "name": "Occasion styling",
+              "price": 45000,
+              "from": false,
+              "inclusions": [
+                "A look for a wedding or event",
+                "Accessories included"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/visit"
+            }
+          ]
+        },
+        "visit:contact": {
+          "address": "Shop 12, Keyes Art Mile, Rosebank",
+          "phone": "011 000 0011",
+          "whatsapp": "011 000 0011",
+          "email": "hello@example.co.za"
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "10:00",
+              "closes": "14:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "4.9★",
+              "label": "Google rating"
+            },
+            {
+              "value": "30+",
+              "label": "local designers"
+            },
+            {
+              "value": "6–22",
+              "label": "size range"
+            },
+            {
+              "value": "14 days",
+              "label": "to exchange"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Spring edit: 15% off selected dresses this week."
+        }
+      }
+    }
   }
 }

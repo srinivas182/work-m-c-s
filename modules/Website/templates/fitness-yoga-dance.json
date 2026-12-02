@@ -340,7 +340,7 @@
                 "intro": "Choose a class and reserve your spot.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {

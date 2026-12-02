@@ -1071,7 +1071,7 @@
                 "intro": "Choose a treatment, time and address.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {

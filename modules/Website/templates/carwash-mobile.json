@@ -236,7 +236,7 @@
                 "intro": "Choose a time; add the address when you book.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {

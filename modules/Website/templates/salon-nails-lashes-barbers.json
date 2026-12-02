@@ -145,24 +145,7 @@
               "props": {
                 "heading": "",
                 "note": "",
-                "items": [
-                  {
-                    "value": "4.8★",
-                    "label": "520 reviews"
-                  },
-                  {
-                    "value": "12",
-                    "label": "nail & lash artists"
-                  },
-                  {
-                    "value": "3",
-                    "label": "barbers"
-                  },
-                  {
-                    "value": "Until 20:00",
-                    "label": "Thu & Fri"
-                  }
-                ]
+                "items": []
               }
             },
             {
@@ -1325,7 +1308,7 @@
                 "intro": "Choose your service, artist and time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {
@@ -1843,6 +1826,26 @@
             {
               "opens": "10:00",
               "closes": "15:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "4.8★",
+              "label": "520 reviews"
+            },
+            {
+              "value": "12",
+              "label": "nail & lash artists"
+            },
+            {
+              "value": "3",
+              "label": "barbers"
+            },
+            {
+              "value": "Until 20:00",
+              "label": "Thu & Fri"
             }
           ]
         },

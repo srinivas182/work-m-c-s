@@ -59,6 +59,9 @@ class T:
                     if block['type'] == 'PromotionBanner' and block['props'].get('text'):
                         self.sample_doc['blocks'].setdefault(f"{page['key']}:{block['id']}", {})['text'] = block['props']['text']
                         block['props']['text'] = ''
+                    if block['type'] == 'Stats' and block['props'].get('items'):  # ratings and counts are the example's, not the owner's
+                        self.sample_doc['blocks'].setdefault(f"{page['key']}:{block['id']}", {})['items'] = block['props']['items']
+                        block['props']['items'] = []
         if self.sample_doc:  # the example's name becomes the owner's own when a site is built (and in previews, the example's)
             name = self.sample_doc['business']
             self.pages = json.loads(json.dumps(self.pages, ensure_ascii=False).replace(json.dumps(name, ensure_ascii=False)[1:-1], '{{business}}'))
@@ -98,9 +101,11 @@ def services(id, heading, items, intro='', note=''):
 
 
 FEATURE_ICONS = {'sparkles', 'heart', 'shield', 'clock', 'calendar', 'star', 'users', 'pin', 'check', 'scissors', 'gem', 'camera', 'gift',
-                 'message', 'wallet', 'droplets', 'leaf', 'flower', 'hand', 'eye', 'palette', 'smile', 'award', 'home', 'car', 'truck', 'phone'}
+                 'message', 'wallet', 'droplets', 'leaf', 'flower', 'hand', 'eye', 'palette', 'smile', 'award', 'home', 'car', 'truck', 'phone',
+                 'utensils', 'coffee', 'flame', 'cake', 'wheat', 'fish', 'trees', 'mountain', 'bag', 'tag', 'package'}
 ICON_ALIASES = {'shield-check': 'shield', 'map-pin': 'pin', 'message-circle': 'message', 'sprout': 'leaf', 'baby': 'smile', 'footprints': 'hand',
-                'graduation-cap': 'award', 'wind': 'sparkles', 'badge-check': 'check', 'calendar-check': 'calendar', 'store': 'home'}
+                'graduation-cap': 'award', 'wind': 'sparkles', 'badge-check': 'check', 'calendar-check': 'calendar', 'store': 'home',
+                'shopping-bag': 'bag', 'chef-hat': 'utensils', 'wine': 'utensils'}
 
 
 def features(id, heading, items, intro=''):
@@ -190,7 +195,7 @@ def question(label, kind, choices, required):
 
 def book(heading='Book online', intro='Choose a service and a time that suits you.', mode='appointments'):
     return blk('book-online', 'BookOnline', mode=mode, heading=heading, intro=intro, fallbackText='Call or message us to book.',
-               fallbackLabel='Contact us', fallbackHref='/contact')
+               fallbackLabel='Contact us', fallbackHref='#contact')
 
 
 def menu(id, heading, sections, intro='', note=''):
@@ -356,3 +361,30 @@ def promo(id, text, label, href):
 
 def facts_bar(id, heading, rows, note=''):
     return stats(id, heading, rows, note)
+
+
+DISH_TAGS = {'Vegetarian', 'Vegan', 'Halaal', 'Gluten-free', 'Contains nuts', 'Spicy'}
+
+
+def dishes(t, page, id, heading, sections, intro='', note=''):
+    """A food menu: [(section, [(dish, description, rand, [tags])])]. Owners start without prices; the example shows them."""
+    for _, rows in sections:
+        for row in rows:
+            assert set(row[3] if len(row) > 3 else []) <= DISH_TAGS, row
+    b = blk(id, 'FoodMenu', heading=heading, intro=intro, note=note, sections=[
+        {'name': n, 'dishes': [{'name': d, 'description': x, 'price': 0, 'tags': [{'tag': g} for g in (r[0] if r else [])]}
+                               for d, x, _, *r in rows]} for n, rows in sections])
+    t.sb(page, id, sections=[{'name': n, 'dishes': [{'name': d, 'description': x, 'price': int(p * 100), 'tags': [{'tag': g} for g in (r[0] if r else [])]}
+                                                    for d, x, p, *r in rows]} for n, rows in sections])
+    return b
+
+
+def rooms(t, page, id, heading, rows, button=('Check availability', '/booking'), intro='', note=''):
+    """Rooms: (name, photo slot, sleeps, rand per night, description, [features]). Prices only in the example."""
+    def room(n, s, sl, p, d, f):
+        ph = t.photo(s)
+        return {'name': n, 'photo': ph['src'], 'photoAlt': ph['alt'], 'sleeps': sl, 'price': p, 'description': d, 'features': '\n'.join(f)}
+    b = blk(id, 'RoomsRates', heading=heading, intro=intro, rooms=[room(n, s, sl, 0, d, f) for n, s, sl, _, d, f in rows],
+            buttonLabel=button[0], buttonHref=button[1], note=note)
+    t.sb(page, id, rooms=[room(n, s, sl, int(p * 100), d, f) for n, s, sl, p, d, f in rows])
+    return b

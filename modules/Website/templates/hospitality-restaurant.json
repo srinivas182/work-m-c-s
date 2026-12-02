@@ -3,7 +3,7 @@
   "key": "hospitality-restaurant",
   "name": "Restaurant",
   "position": 2,
-  "description": "Rich and atmospheric, for restaurants, cafés and bistros.",
+  "description": "Rich and atmospheric, for restaurants and bistros: the menu, specials, functions and table bookings.",
   "definition": {
     "branding": {
       "primary": "#7F1D1D",
@@ -16,7 +16,29 @@
         {
           "label": "Menu",
           "type": "page",
-          "page": "menu"
+          "page": "menu",
+          "children": [
+            {
+              "label": "Food",
+              "type": "page",
+              "page": "menu"
+            },
+            {
+              "label": "Wine & drinks",
+              "type": "page",
+              "page": "drinks"
+            }
+          ]
+        },
+        {
+          "label": "Specials",
+          "type": "page",
+          "page": "specials"
+        },
+        {
+          "label": "Functions",
+          "type": "page",
+          "page": "functions"
         },
         {
           "label": "About",
@@ -24,12 +46,32 @@
           "page": "about"
         },
         {
-          "label": "Book a table",
+          "label": "Book",
           "type": "page",
-          "page": "contact"
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "Functions",
+          "type": "page",
+          "page": "functions"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book a table",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +95,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Flame-grilled steaks and slow-cooked food — {{business}}",
+        "seo_description": "Steaks over hardwood fire, slow-cooked favourites, a local wine list and private dining. Book a table online.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,7 +106,7 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
@@ -73,63 +115,139 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Good food, made with care",
-                "text": "Seasonal dishes, a warm room and a table waiting for you.",
+                "layout": "slideshow",
+                "heading": "Fire, flavour and long evenings",
+                "text": "Flame-grilled steaks, slow-cooked favourites and a wine list made for sharing — in the heart of the neighbourhood.",
                 "primaryLabel": "Book a table",
-                "primaryHref": "/contact",
+                "primaryHref": "/booking",
                 "secondaryLabel": "See the menu",
                 "secondaryHref": "/menu",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Open Tuesday to Sunday"
+                  },
+                  {
+                    "text": "Private dining for up to 40"
+                  },
+                  {
+                    "text": "Halaal and vegan options"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-1-1600.webp",
-                    "alt": "A plated main course"
-                  },
-                  {
                     "src": "/images/templates/hospitality-restaurant/room-1600.webp",
-                    "alt": "The dining room"
+                    "alt": "The dining room set for dinner"
                   },
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-2-1600.webp",
-                    "alt": "A dessert"
+                    "src": "/images/templates/hospitality-restaurant/dish-1-1600.webp",
+                    "alt": "Flame-grilled sirloin with chimichurri"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/terrace-1600.webp",
+                    "alt": "Dinner on the terrace"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/bar-1600.webp",
+                    "alt": "The bar at golden hour"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "menu",
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "A neighbourhood favourite",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why people keep booking",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "flame",
+                    "title": "Cooked over fire",
+                    "text": "Steaks, chops and line fish grilled over hardwood coals, the way they should be."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Local and seasonal",
+                    "text": "Beef from the Karoo, vegetables from growers we know by name."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Warm, unhurried service",
+                    "text": "Stay as long as you like — the table is yours for the evening."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Made for groups",
+                    "text": "Long tables, set menus and a private room for birthdays and work dinners."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "A wine list worth reading",
+                    "text": "South African wines from small cellars, many by the glass."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Easy to book",
+                    "text": "Book online in a minute, with a reminder on WhatsApp."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "signature",
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Menu",
-                "intro": "",
+                "heading": "Signature dishes",
+                "intro": "The plates our regulars order again and again.",
+                "note": "Full menu, with dietary tags, on our menu page.",
                 "sections": [
                   {
-                    "name": "Starters",
+                    "name": "Most ordered",
                     "dishes": [
                       {
-                        "name": "Soup of the day",
-                        "description": "Ask your waiter",
+                        "name": "Sirloin 300 g",
+                        "description": "Aged 21 days, chimichurri or pepper sauce, hand-cut chips.",
                         "price": 0,
                         "tags": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Mains",
-                    "dishes": [
+                      },
                       {
-                        "name": "Chef’s special",
-                        "description": "Ask your waiter",
+                        "name": "Rump 250 g",
+                        "description": "Basted on the grill, with mash or chips.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Line fish of the day",
+                        "description": "Lemon butter, crushed potatoes and greens.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Gluten-free"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Lamb shank",
+                        "description": "Braised for six hours, with samp or mash.",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   }
-                ],
-                "note": "Please tell us about any allergies."
+                ]
               }
             },
             {
@@ -137,13 +255,75 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Our kitchen",
-                "text": "Tell guests about your food, where your ingredients come from and the people who cook it.",
+                "heading": "A kitchen built around the fire",
+                "text": "Our head chef grew up cooking over coals at family gatherings in Limpopo. That’s still the heart of the kitchen: hardwood fire, honest ingredients and recipes that taste like home, just a little sharper.\n\nWe change the specials every week with whatever is best at the market.",
                 "image": "/images/templates/hospitality-restaurant/kitchen-1600.webp",
-                "imageAlt": "Chefs at work in the kitchen",
+                "imageAlt": "The chef at the grill",
                 "imageSide": "right",
-                "buttonLabel": "About us",
+                "buttonLabel": "Our story",
                 "buttonHref": "/about"
+              }
+            },
+            {
+              "id": "food",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "From our kitchen",
+                "intro": "Every photo is our own food.",
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/dish-1-1600.webp",
+                    "alt": "Flame-grilled sirloin with chimichurri"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/dish-2-1600.webp",
+                    "alt": "Sharing plates on the table"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/dish-3-1600.webp",
+                    "alt": "Line fish with lemon butter"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/dessert-1600.webp",
+                    "alt": "Malva pudding with custard"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/bar-1600.webp",
+                    "alt": "The bar at golden hour"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/terrace-1600.webp",
+                    "alt": "Dinner on the terrace"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Booking a table",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose a time",
+                    "text": "Pick the day, time and number of guests online."
+                  },
+                  {
+                    "title": "Tell us the occasion",
+                    "text": "Birthdays and anniversaries get a little extra."
+                  },
+                  {
+                    "title": "Get a reminder",
+                    "text": "We confirm on WhatsApp the day before."
+                  },
+                  {
+                    "title": "Enjoy your evening",
+                    "text": "Your table is yours — no rushing."
+                  }
+                ]
               }
             },
             {
@@ -151,19 +331,67 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What guests say",
-                "items": []
+                "heading": "What our guests say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
-              "id": "cta",
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book Tuesday",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Before you visit",
+                "items": [
+                  {
+                    "question": "Do you take walk-ins?",
+                    "answer": "Yes, when we have space — but weekends fill up, so booking is safer."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Secure parking behind the restaurant, with a car guard in the evenings."
+                  },
+                  {
+                    "question": "Do you cater for dietary needs?",
+                    "answer": "Our menu marks vegetarian, vegan, halaal and gluten-free dishes. Tell your waiter about any allergies."
+                  },
+                  {
+                    "question": "Can I bring my own wine?",
+                    "answer": "Yes, R60 corkage per bottle, one bottle per two guests."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Kitchen closes an hour before we do."
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Join us",
-                "text": "Book a table for lunch or dinner.",
+                "heading": "Your table is waiting",
+                "text": "Book online in a minute — we’ll keep the fire going.",
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking"
               }
             },
             {
@@ -180,8 +408,8 @@
         "title": "Menu",
         "slug": "menu",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Menu — steaks, grills, line fish and desserts",
+        "seo_description": "Our full menu with vegetarian, vegan, halaal and gluten-free options marked.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -191,8 +419,30 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "The menu",
+                "text": "Grilled over fire, cooked with care. Ask about today’s specials.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/dish-2-1600.webp",
+                    "alt": "Sharing plates on the table"
+                  }
+                ],
+                "autoplay": false
               }
             },
             {
@@ -200,33 +450,574 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Menu",
+                "heading": "Food",
                 "intro": "",
+                "note": "Please tell us about allergies. A 10% service charge is added for tables of eight or more.",
                 "sections": [
                   {
-                    "name": "Starters",
+                    "name": "To start",
                     "dishes": [
                       {
-                        "name": "Soup of the day",
-                        "description": "Ask your waiter",
+                        "name": "Chicken livers peri-peri",
+                        "description": "Creamy peri-peri sauce, toasted ciabatta.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Grilled halloumi",
+                        "description": "Honey, thyme and charred lemon.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Salt & pepper calamari",
+                        "description": "Lemon aioli and a crisp salad.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Roasted butternut soup",
+                        "description": "Toasted seeds and sourdough.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "From the grill",
+                    "dishes": [
+                      {
+                        "name": "Sirloin 300 g",
+                        "description": "Aged 21 days, chimichurri or pepper sauce, hand-cut chips.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Rump 250 g",
+                        "description": "Basted on the grill, with mash or chips.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Half chicken",
+                        "description": "Lemon & herb or peri-peri, with savoury rice.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Halaal"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Beef ribs",
+                        "description": "Slow-cooked, then flame-grilled with our sticky basting.",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   },
                   {
-                    "name": "Mains",
+                    "name": "From the kitchen",
                     "dishes": [
                       {
-                        "name": "Chef’s special",
-                        "description": "Ask your waiter",
+                        "name": "Line fish of the day",
+                        "description": "Lemon butter, crushed potatoes and greens.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Gluten-free"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Lamb shank",
+                        "description": "Braised for six hours, with samp or mash.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Mushroom risotto",
+                        "description": "Parmesan, truffle oil and rocket.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Oxtail potjie",
+                        "description": "Our Sunday favourite, with steamed bread.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Something sweet",
+                    "dishes": [
+                      {
+                        "name": "Malva pudding",
+                        "description": "Warm, with vanilla custard.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chocolate fondant",
+                        "description": "With salted-caramel ice cream.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Amarula crème brûlée",
+                        "description": "Shortbread on the side.",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   }
+                ]
+              }
+            },
+            {
+              "id": "diets",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Eating your way",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "Vegetarian & vegan",
+                    "text": "Marked on the menu, with a vegan main every day."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Halaal",
+                    "text": "Our chicken is halaal-certified; ask about other dishes."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Allergies",
+                    "text": "Tell us — the kitchen will adjust or advise honestly."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Hungry yet?",
+                "text": "Book a table, or call for takeaways.",
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "drinks",
+        "title": "Wine & drinks",
+        "slug": "drinks",
+        "is_home": false,
+        "seo_title": "Wine list and cocktails",
+        "seo_description": "South African wines by the glass and bottle, cocktails and alcohol-free drinks.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Wine & drinks",
+                "text": "South African wines from small cellars, classic cocktails and alcohol-free choices.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/bar-1600.webp",
+                    "alt": "The bar at golden hour"
+                  }
                 ],
-                "note": "Please tell us about any allergies."
+                "autoplay": false
+              }
+            },
+            {
+              "id": "drinks",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "By the glass",
+                "intro": "",
+                "note": "",
+                "sections": [
+                  {
+                    "name": "Wine",
+                    "dishes": [
+                      {
+                        "name": "Chenin blanc, Swartland",
+                        "description": "Crisp and fresh.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Pinotage, Stellenbosch",
+                        "description": "Ripe and smoky — great with steak.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Cabernet sauvignon, Paarl",
+                        "description": "Full-bodied.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Méthode Cap Classique",
+                        "description": "Our house bubbly.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Cocktails",
+                    "dishes": [
+                      {
+                        "name": "Rooibos old fashioned",
+                        "description": "Bourbon, rooibos syrup, orange.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Passion fruit mojito",
+                        "description": "Rum, mint, granadilla.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Without alcohol",
+                    "dishes": [
+                      {
+                        "name": "Homemade ginger beer",
+                        "description": "Our own recipe.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Rooibos iced tea",
+                        "description": "With lemon and honey.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pairing",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Ask about pairing",
+                "text": "Not sure what to order? Our team tastes every wine on the list and will happily suggest a glass to go with your meal — whether you like something light with fish or something bold with a sirloin. Corkage is R60 a bottle if you bring your own."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "functions",
+        "title": "Functions & private dining",
+        "slug": "functions",
+        "is_home": false,
+        "seo_title": "Private dining and functions for up to 40",
+        "seo_description": "Set menus, a private room and help with every detail for birthdays and work dinners.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Birthdays, work dinners and celebrations",
+                "text": "Our private room seats up to 40, with set menus and someone to look after every detail.",
+                "primaryLabel": "Ask about your date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/private-1600.webp",
+                    "alt": "A long table set for a private function"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "menus",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Set menus for groups",
+                "intro": "Per person, for groups of 12 or more.",
+                "items": [
+                  {
+                    "name": "Two courses",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Starter or dessert",
+                      "Choice of three mains",
+                      "Bread for the table"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask about a date",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Three courses",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Starter, main and dessert",
+                      "Choice of three mains",
+                      "Welcome drink"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask about a date",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Sharing feast",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Platters for the table",
+                      "Grills, sides and salads",
+                      "Dessert platter"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask about a date",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "plan",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Planning your function",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us the date",
+                    "text": "And roughly how many guests."
+                  },
+                  {
+                    "title": "Choose a menu",
+                    "text": "We adjust for dietary needs."
+                  },
+                  {
+                    "title": "Pay a deposit",
+                    "text": "R1,000 secures the room."
+                  },
+                  {
+                    "title": "Celebrate",
+                    "text": "We handle the cake, décor and speeches timing."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "room",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "The private room",
+                "text": "A long table under warm lights, with its own sound system for speeches and playlists. Bring your own décor, or let us arrange flowers and a cake.",
+                "image": "/images/templates/hospitality-restaurant/private-1600.webp",
+                "imageAlt": "A long table set for a private function",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "ask",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Planning something special?",
+                "text": "Send us your date and number of guests.",
+                "buttonLabel": "Enquire now",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "specials",
+        "title": "Weekly specials",
+        "slug": "specials",
+        "is_home": false,
+        "seo_title": "Weekly specials — steak night, fish Friday and Sunday potjie",
+        "seo_description": "Steak night on Tuesdays, date night on Thursdays and potjie lunch on Sundays.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Every week at {{business}}",
+                "text": "Good reasons to come back on a weeknight.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "week",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "This week",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "flame",
+                    "title": "Tuesday — steak night",
+                    "text": "300 g sirloin, chips and a glass of red."
+                  },
+                  {
+                    "icon": "fish",
+                    "title": "Wednesday — fish & chips",
+                    "text": "Beer-battered hake with homemade tartare."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Thursday — date night",
+                    "text": "Two courses for two with a bottle of wine."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Sunday — potjie lunch",
+                    "text": "Slow-cooked oxtail potjie with steamed bread."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "note",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "text": "Specials are for dine-in only and can’t be combined with other offers. They change with the seasons — follow us or check this page before you visit."
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Which night suits you?",
+                "text": "Book online and mention the special.",
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking"
               }
             },
             {
@@ -243,8 +1034,8 @@
         "title": "About",
         "slug": "about",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "About us — twelve years of cooking over fire",
+        "seo_description": "A neighbourhood restaurant built around a hardwood fire and a team that’s been here for years.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -254,22 +1045,39 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our story",
+                "text": "Twelve years on the same corner, and still cooking over fire.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-restaurant/chef-1600.webp",
+                    "alt": "Our head chef"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
               "id": "story",
-              "type": "ImageText",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "About us",
-                "text": "Share your story — how the restaurant started and what makes it special.",
-                "image": "/images/templates/hospitality-restaurant/room-1600.webp",
-                "imageAlt": "The dining room",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "How it started",
+                "text": "{{business}} began as a small grill house with eight tables and a second-hand braai. The neighbourhood kept coming back, and so did their friends. Today we seat 90, but the cooking hasn’t changed: hardwood coals, good meat and vegetables, and recipes from home.\n\nMost of our team have been with us for more than five years. Ask your waiter what they’d order — they’ll tell you honestly."
               }
             },
             {
@@ -277,30 +1085,34 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "The team",
+                "heading": "The people behind the food",
                 "intro": "",
                 "people": []
               }
             },
             {
-              "id": "gallery",
+              "id": "inside",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "From our kitchen",
+                "heading": "The restaurant",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-1-1600.webp",
-                    "alt": "A plated main course"
+                    "src": "/images/templates/hospitality-restaurant/room-1600.webp",
+                    "alt": "The dining room set for dinner"
                   },
                   {
-                    "src": "/images/templates/hospitality-restaurant/dish-2-1600.webp",
-                    "alt": "A dessert"
+                    "src": "/images/templates/hospitality-restaurant/terrace-1600.webp",
+                    "alt": "Dinner on the terrace"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-restaurant/bar-1600.webp",
+                    "alt": "The bar at golden hour"
                   },
                   {
                     "src": "/images/templates/hospitality-restaurant/kitchen-1600.webp",
-                    "alt": "Chefs at work in the kitchen"
+                    "alt": "The chef at the grill"
                   }
                 ]
               }
@@ -315,12 +1127,12 @@
         }
       },
       {
-        "key": "contact",
-        "title": "Book a table",
-        "slug": "contact",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "FAQs — bookings, parking, children and dietary needs",
+        "seo_description": "Answers about walk-ins, parking, children, accessibility, takeaways and corkage.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -330,21 +1142,101 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a table",
-                "buttonHref": "/contact",
+                "buttonHref": "/booking",
                 "sticky": true
               }
             },
             {
-              "id": "book-table",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Questions",
+                "text": "Everything you might want to know before you visit.",
+                "primaryLabel": "Book a table",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "items": [
+                  {
+                    "question": "Do you take walk-ins?",
+                    "answer": "Yes, when we have space. Book for Friday and Saturday evenings."
+                  },
+                  {
+                    "question": "Are children welcome?",
+                    "answer": "Yes — there’s a kids’ menu and high chairs. Our terrace is great for families at lunch."
+                  },
+                  {
+                    "question": "Is there wheelchair access?",
+                    "answer": "Yes, with a step-free entrance and an accessible bathroom."
+                  },
+                  {
+                    "question": "Do you do takeaways?",
+                    "answer": "Yes, call or WhatsApp your order and collect at the bar."
+                  },
+                  {
+                    "question": "What’s the corkage?",
+                    "answer": "R60 per bottle."
+                  },
+                  {
+                    "question": "How do I cancel a booking?",
+                    "answer": "Reply to your reminder or call us — please let us know 24 hours ahead for groups."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book a table",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": "Book a table",
+        "seo_description": "Book a table online in a minute.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a table",
+                "buttonHref": "/booking",
+                "sticky": true
+              }
+            },
+            {
+              "id": "book-online",
               "type": "BookOnline",
               "version": 1,
               "props": {
                 "mode": "tables",
                 "heading": "Book a table",
-                "intro": "Choose how many guests and a time that suits you.",
-                "fallbackText": "Call or message us to book a table.",
+                "intro": "Choose a day, time and number of guests.",
+                "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {
@@ -352,8 +1244,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Book a table",
-                "intro": "Call or WhatsApp us to book. For groups, let us know numbers and any dietary needs.",
+                "heading": "Contact the restaurant",
+                "intro": "Call or WhatsApp for groups bigger than 10.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -366,7 +1258,18 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "On 7th Street, opposite the bookshop",
+                "showMap": true
               }
             },
             {
@@ -378,6 +1281,436 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ember & Vine",
+      "place": "Melville",
+      "blocks": {
+        "home:signature": {
+          "sections": [
+            {
+              "name": "Most ordered",
+              "dishes": [
+                {
+                  "name": "Sirloin 300 g",
+                  "description": "Aged 21 days, chimichurri or pepper sauce, hand-cut chips.",
+                  "price": 24500,
+                  "tags": []
+                },
+                {
+                  "name": "Rump 250 g",
+                  "description": "Basted on the grill, with mash or chips.",
+                  "price": 21500,
+                  "tags": []
+                },
+                {
+                  "name": "Line fish of the day",
+                  "description": "Lemon butter, crushed potatoes and greens.",
+                  "price": 22500,
+                  "tags": [
+                    {
+                      "tag": "Gluten-free"
+                    }
+                  ]
+                },
+                {
+                  "name": "Lamb shank",
+                  "description": "Braised for six hours, with samp or mash.",
+                  "price": 26500,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The best sirloin in Joburg, and the waiters remember our names.",
+              "name": "Kabelo M.",
+              "detail": "Regular since 2019",
+              "rating": 5
+            },
+            {
+              "quote": "We had my mom’s 60th in the private room. They handled everything.",
+              "name": "Lindiwe S.",
+              "detail": "Private function",
+              "rating": 5
+            },
+            {
+              "quote": "Sunday oxtail potjie is worth the drive across town.",
+              "name": "Pieter V.",
+              "detail": "Sunday lunch",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "12:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "23:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "23:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "16:00"
+            }
+          ]
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "To start",
+              "dishes": [
+                {
+                  "name": "Chicken livers peri-peri",
+                  "description": "Creamy peri-peri sauce, toasted ciabatta.",
+                  "price": 9500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Grilled halloumi",
+                  "description": "Honey, thyme and charred lemon.",
+                  "price": 8900,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Salt & pepper calamari",
+                  "description": "Lemon aioli and a crisp salad.",
+                  "price": 9800,
+                  "tags": []
+                },
+                {
+                  "name": "Roasted butternut soup",
+                  "description": "Toasted seeds and sourdough.",
+                  "price": 7500,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "From the grill",
+              "dishes": [
+                {
+                  "name": "Sirloin 300 g",
+                  "description": "Aged 21 days, chimichurri or pepper sauce, hand-cut chips.",
+                  "price": 24500,
+                  "tags": []
+                },
+                {
+                  "name": "Rump 250 g",
+                  "description": "Basted on the grill, with mash or chips.",
+                  "price": 21500,
+                  "tags": []
+                },
+                {
+                  "name": "Half chicken",
+                  "description": "Lemon & herb or peri-peri, with savoury rice.",
+                  "price": 16500,
+                  "tags": [
+                    {
+                      "tag": "Halaal"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beef ribs",
+                  "description": "Slow-cooked, then flame-grilled with our sticky basting.",
+                  "price": 23500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "From the kitchen",
+              "dishes": [
+                {
+                  "name": "Line fish of the day",
+                  "description": "Lemon butter, crushed potatoes and greens.",
+                  "price": 22500,
+                  "tags": [
+                    {
+                      "tag": "Gluten-free"
+                    }
+                  ]
+                },
+                {
+                  "name": "Lamb shank",
+                  "description": "Braised for six hours, with samp or mash.",
+                  "price": 26500,
+                  "tags": []
+                },
+                {
+                  "name": "Mushroom risotto",
+                  "description": "Parmesan, truffle oil and rocket.",
+                  "price": 16500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Oxtail potjie",
+                  "description": "Our Sunday favourite, with steamed bread.",
+                  "price": 25500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Something sweet",
+              "dishes": [
+                {
+                  "name": "Malva pudding",
+                  "description": "Warm, with vanilla custard.",
+                  "price": 7500,
+                  "tags": []
+                },
+                {
+                  "name": "Chocolate fondant",
+                  "description": "With salted-caramel ice cream.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Amarula crème brûlée",
+                  "description": "Shortbread on the side.",
+                  "price": 7900,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "drinks:drinks": {
+          "sections": [
+            {
+              "name": "Wine",
+              "dishes": [
+                {
+                  "name": "Chenin blanc, Swartland",
+                  "description": "Crisp and fresh.",
+                  "price": 6500,
+                  "tags": []
+                },
+                {
+                  "name": "Pinotage, Stellenbosch",
+                  "description": "Ripe and smoky — great with steak.",
+                  "price": 7500,
+                  "tags": []
+                },
+                {
+                  "name": "Cabernet sauvignon, Paarl",
+                  "description": "Full-bodied.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Méthode Cap Classique",
+                  "description": "Our house bubbly.",
+                  "price": 7000,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Cocktails",
+              "dishes": [
+                {
+                  "name": "Rooibos old fashioned",
+                  "description": "Bourbon, rooibos syrup, orange.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Passion fruit mojito",
+                  "description": "Rum, mint, granadilla.",
+                  "price": 8500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Without alcohol",
+              "dishes": [
+                {
+                  "name": "Homemade ginger beer",
+                  "description": "Our own recipe.",
+                  "price": 4000,
+                  "tags": []
+                },
+                {
+                  "name": "Rooibos iced tea",
+                  "description": "With lemon and honey.",
+                  "price": 3800,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "functions:menus": {
+          "items": [
+            {
+              "name": "Two courses",
+              "price": 32000,
+              "from": false,
+              "inclusions": [
+                "Starter or dessert",
+                "Choice of three mains",
+                "Bread for the table"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask about a date",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Three courses",
+              "price": 39500,
+              "from": false,
+              "inclusions": [
+                "Starter, main and dessert",
+                "Choice of three mains",
+                "Welcome drink"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask about a date",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Sharing feast",
+              "price": 45000,
+              "from": false,
+              "inclusions": [
+                "Platters for the table",
+                "Grills, sides and salads",
+                "Dessert platter"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask about a date",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Chef Tumi",
+              "role": "Head chef",
+              "bio": "Cooks the way his grandmother taught him, with better knives.",
+              "photo": "/images/templates/hospitality-restaurant/chef-1600.webp"
+            },
+            {
+              "name": "Lerato",
+              "role": "Front of house",
+              "bio": "Knows every regular by name — and their usual order.",
+              "photo": "/images/templates/hospitality-restaurant/waiter-1600.webp"
+            }
+          ]
+        },
+        "booking:contact": {
+          "address": "7th Street, Melville, Johannesburg",
+          "phone": "011 000 0042",
+          "whatsapp": "011 000 0042",
+          "email": "hello@example.co.za"
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "12:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "23:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "23:00"
+            },
+            {
+              "opens": "12:00",
+              "closes": "16:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "4.7★",
+              "label": "1,200+ reviews"
+            },
+            {
+              "value": "12 years",
+              "label": "on the same corner"
+            },
+            {
+              "value": "180",
+              "label": "wines on the list"
+            },
+            {
+              "value": "40",
+              "label": "seats for functions"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Tuesday steak night: 300 g sirloin, chips and a glass of red for R199."
+        }
+      }
+    }
   }
 }

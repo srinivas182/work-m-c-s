@@ -295,7 +295,7 @@
                 "intro": "Choose a service and a time that suits you.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {

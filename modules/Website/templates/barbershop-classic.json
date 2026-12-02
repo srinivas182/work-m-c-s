@@ -137,24 +137,7 @@
               "props": {
                 "heading": "",
                 "note": "",
-                "items": [
-                  {
-                    "value": "22 years",
-                    "label": "in Hatfield"
-                  },
-                  {
-                    "value": "4",
-                    "label": "barbers"
-                  },
-                  {
-                    "value": "4.9★",
-                    "label": "600+ reviews"
-                  },
-                  {
-                    "value": "7:30",
-                    "label": "opening time"
-                  }
-                ]
+                "items": []
               }
             },
             {
@@ -1139,7 +1122,7 @@
                 "intro": "Choose your barber and time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {
@@ -1502,6 +1485,26 @@
             {
               "opens": "",
               "closes": ""
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "22 years",
+              "label": "in Hatfield"
+            },
+            {
+              "value": "4",
+              "label": "barbers"
+            },
+            {
+              "value": "4.9★",
+              "label": "600+ reviews"
+            },
+            {
+              "value": "7:30",
+              "label": "opening time"
             }
           ]
         }

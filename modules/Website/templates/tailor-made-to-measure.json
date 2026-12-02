@@ -292,7 +292,7 @@
                 "intro": "Measurements take about 30 minutes.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {

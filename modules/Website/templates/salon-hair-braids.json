@@ -159,24 +159,7 @@
               "props": {
                 "heading": "Loved in the neighbourhood",
                 "note": "",
-                "items": [
-                  {
-                    "value": "4.9★",
-                    "label": "from 380 clients"
-                  },
-                  {
-                    "value": "9 years",
-                    "label": "braiding"
-                  },
-                  {
-                    "value": "6",
-                    "label": "stylists"
-                  },
-                  {
-                    "value": "7 days",
-                    "label": "a week"
-                  }
-                ]
+                "items": []
               }
             },
             {
@@ -806,7 +789,7 @@
                 "imageAlt": "Freshly retwisted locs",
                 "imageSide": "left",
                 "buttonLabel": "Ask on WhatsApp",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking"
               }
             },
             {
@@ -1317,7 +1300,7 @@
                 "heading": "Wedding hair, done calmly",
                 "text": "Bridal updos, braided crowns and styling for your bridal party — in the studio or at your venue.",
                 "primaryLabel": "Ask about your date",
-                "primaryHref": "/contact",
+                "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
@@ -1350,7 +1333,7 @@
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Enquire",
-                    "buttonHref": "/contact"
+                    "buttonHref": "/booking"
                   },
                   {
                     "name": "Bride & party",
@@ -1364,7 +1347,7 @@
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Enquire",
-                    "buttonHref": "/contact"
+                    "buttonHref": "/booking"
                   },
                   {
                     "name": "Mother of the bride",
@@ -1378,7 +1361,7 @@
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Enquire",
-                    "buttonHref": "/contact"
+                    "buttonHref": "/booking"
                   }
                 ]
               }
@@ -1418,7 +1401,7 @@
                 "heading": "Getting married?",
                 "text": "Tell us your date and venue and we’ll send a quote.",
                 "buttonLabel": "Ask about your date",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking"
               }
             },
             {
@@ -1521,7 +1504,7 @@
                 "heading": "Still wondering?",
                 "text": "Ask us on WhatsApp — we usually reply within the hour.",
                 "buttonLabel": "Contact us",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking"
               }
             },
             {
@@ -1563,7 +1546,7 @@
                 "intro": "Choose your service and a time. A R100 deposit secures it.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {
@@ -1993,7 +1976,7 @@
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Enquire",
-              "buttonHref": "/contact"
+              "buttonHref": "/booking"
             },
             {
               "name": "Bride & party",
@@ -2007,7 +1990,7 @@
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Enquire",
-              "buttonHref": "/contact"
+              "buttonHref": "/booking"
             },
             {
               "name": "Mother of the bride",
@@ -2021,7 +2004,7 @@
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Enquire",
-              "buttonHref": "/contact"
+              "buttonHref": "/booking"
             }
           ]
         },
@@ -2060,6 +2043,26 @@
             {
               "opens": "09:00",
               "closes": "14:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "4.9★",
+              "label": "from 380 clients"
+            },
+            {
+              "value": "9 years",
+              "label": "braiding"
+            },
+            {
+              "value": "6",
+              "label": "stylists"
+            },
+            {
+              "value": "7 days",
+              "label": "a week"
             }
           ]
         },

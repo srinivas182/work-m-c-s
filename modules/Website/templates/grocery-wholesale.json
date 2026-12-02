@@ -3,7 +3,7 @@
   "key": "grocery-wholesale",
   "name": "Wholesale & bulk",
   "position": 3,
-  "description": "Practical and price-led: bulk buying for spaza owners, schools, churches and events.",
+  "description": "Practical and price-led: bulk buying for spaza owners, schools, churches and events, with deliveries and accounts.",
   "definition": {
     "branding": {
       "primary": "#1E40AF",
@@ -14,9 +14,19 @@
     "menus": {
       "header": [
         {
-          "label": "Delivery",
+          "label": "Deals",
           "type": "page",
-          "page": "delivery"
+          "page": "deals"
+        },
+        {
+          "label": "For shops",
+          "type": "page",
+          "page": "shops"
+        },
+        {
+          "label": "Events & schools",
+          "type": "page",
+          "page": "bulk"
         },
         {
           "label": "Order",
@@ -25,6 +35,31 @@
         }
       ],
       "footer": [
+        {
+          "label": "Deals",
+          "type": "page",
+          "page": "deals"
+        },
+        {
+          "label": "Delivery",
+          "type": "page",
+          "page": "delivery"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +83,517 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Wholesale groceries — bulk buying for shops, schools and events",
+        "seo_title": "Wholesale groceries and bulk buying — {{business}}",
+        "seo_description": "Wholesale prices for spaza shops, schools, churches and events, with same-day delivery.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a price list",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Buy in bulk. Save every week.",
+                "text": "Wholesale prices on groceries, drinks and cleaning stock for spaza shops, schools, churches and events — delivered or collected.",
+                "primaryLabel": "Get a price list",
+                "primaryHref": "/order",
+                "secondaryLabel": "See this week’s deals",
+                "secondaryHref": "/deals",
+                "facts": [
+                  {
+                    "text": "Open to everyone — no card needed"
+                  },
+                  {
+                    "text": "Delivery from R1,500"
+                  },
+                  {
+                    "text": "Accounts for regular buyers"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/hero-1600.webp",
+                    "alt": "A warehouse with pallets of groceries"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Wholesale made simple",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why shop owners buy here",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "wallet",
+                    "title": "Real wholesale prices",
+                    "text": "Case and bag prices that leave you a margin."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "We deliver",
+                    "text": "Same-day delivery in Tembisa, next day across Ekurhuleni."
+                  },
+                  {
+                    "icon": "package",
+                    "title": "Everything in one place",
+                    "text": "Groceries, drinks, snacks, toiletries and cleaning."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Order on WhatsApp",
+                    "text": "Send your list; we pack it and send the total."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Accounts for regulars",
+                    "text": "7-day accounts for shops that buy weekly."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Events and bulk orders",
+                    "text": "Funerals, weddings and school functions sorted."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "deals",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "This week’s deals",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-6"
+              }
+            },
+            {
+              "id": "spaza",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Built for spaza owners",
+                "text": "Most of our customers run small shops. Send your stock list on WhatsApp before 10:00 and we’ll deliver the same day, so you never close for a trip to town.",
+                "image": "/images/templates/grocery-wholesale/spaza-1600.webp",
+                "imageAlt": "A spaza owner stocking up",
+                "imageSide": "right",
+                "buttonLabel": "For shops",
+                "buttonHref": "/shops"
+              }
+            },
+            {
+              "id": "store",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Inside the warehouse",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/hero-1600.webp",
+                    "alt": "A warehouse with pallets of groceries"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/maize-1600.webp",
+                    "alt": "Bags of maize meal"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/oil-1600.webp",
+                    "alt": "Cooking oil in bulk"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/drinks-1600.webp",
+                    "alt": "Cases of cold drinks"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/cleaning-1600.webp",
+                    "alt": "Cleaning products on shelves"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/counter-1600.webp",
+                    "alt": "Our team at the till"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Ordering for delivery",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Send your list",
+                    "text": "On WhatsApp or the order form."
+                  },
+                  {
+                    "title": "Get the total",
+                    "text": "We confirm stock and price."
+                  },
+                  {
+                    "title": "Pay",
+                    "text": "EFT, card or cash on delivery."
+                  },
+                  {
+                    "title": "We deliver",
+                    "text": "Same day in Tembisa."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "What customers say",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "brands",
+              "type": "Logos",
+              "version": 1,
+              "props": {
+                "heading": "Brands we stock",
+                "items": []
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Get this week’s price list",
+                "text": "Sent to your WhatsApp every Monday.",
+                "buttonLabel": "Get a price list",
+                "buttonHref": "/order"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "deals",
+        "title": "Deals",
+        "slug": "deals",
+        "is_home": false,
+        "seo_title": "Wholesale deals this week",
+        "seo_description": "This week’s best bulk prices on maize meal, oil, rice, drinks and more.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a price list",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "This week’s deals",
+                "text": "Prices valid Monday to Sunday while stocks last.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/maize-1600.webp",
+                    "alt": "Bags of maize meal"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "products",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Deals",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12"
+              }
+            },
+            {
+              "id": "note",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Price list",
+                "text": "Our full price list of more than 2,000 products is sent on WhatsApp every Monday. Prices include VAT."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "shops",
+        "title": "For spaza shops",
+        "slug": "shops",
+        "is_home": false,
+        "seo_title": "Wholesale for spaza shops — same-day delivery",
+        "seo_description": "Same-day stock delivery, weekly accounts and stock advice for spaza shops.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a price list",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Stock your shop without closing it",
+                "text": "Same-day delivery, 7-day accounts and stock advice.",
+                "primaryLabel": "Open an account",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/spaza-1600.webp",
+                    "alt": "A spaza owner stocking up"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "start",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Getting started",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Register your shop",
+                    "text": "Name, address and ID."
+                  },
+                  {
+                    "title": "Get our price list",
+                    "text": "Every Monday on WhatsApp."
+                  },
+                  {
+                    "title": "Order by 10:00",
+                    "text": "Delivered the same day."
+                  },
+                  {
+                    "title": "Pay weekly",
+                    "text": "Once you’ve bought for a month."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tips",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Stock that sells",
+                "text": "Our team sees what sells in hundreds of shops each week. Ask us which fast-moving lines you’re missing — bread, airtime, cold drinks and paraffin usually pay the rent."
+              }
+            },
+            {
+              "id": "loading",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Delivered to your door",
+                "text": "Our bakkies deliver across Tembisa every afternoon, and to Ekurhuleni the next morning. Free delivery on orders over R3,000.",
+                "image": "/images/templates/grocery-wholesale/loading-1600.webp",
+                "imageAlt": "Stock being loaded onto a bakkie",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "bulk",
+        "title": "Events & organisations",
+        "slug": "bulk",
+        "is_home": false,
+        "seo_title": "Bulk groceries for events, schools and churches",
+        "seo_description": "Quantities, quotes and delivery for funerals, weddings, schools and churches.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a price list",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Funerals, weddings, schools and churches",
+                "text": "We help you work out quantities and deliver everything.",
+                "primaryLabel": "Ask for a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/event-1600.webp",
+                    "alt": "Stock for a big event"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "guide",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Planning guide for 100 guests",
+                "intro": "",
+                "note": "A guide only — we’ll quote for your menu.",
+                "items": [
+                  {
+                    "name": "Rice",
+                    "description": "About 10 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Maize meal",
+                    "description": "About 12.5 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Chicken",
+                    "description": "About 30 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cold drinks",
+                    "description": "4 cases of 24",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "schools",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Schools and feeding schemes",
+                "text": "We supply schools, crèches and NGOs on monthly accounts, with delivery notes and tax invoices for your records."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -68,177 +613,16 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Buy in bulk. Save every month.",
-                "text": "Maize meal, rice, oil, sugar, cold drinks and cleaning — at wholesale prices for shops, schools and events.",
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Buying, delivery and accounts.",
                 "primaryLabel": "Get a price list",
                 "primaryHref": "/order",
-                "secondaryLabel": "Delivery",
-                "secondaryHref": "/delivery",
-                "facts": [
-                  {
-                    "text": "Cash, card or EFT"
-                  },
-                  {
-                    "text": "Delivery on orders over a minimum"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/grocery-wholesale/hero-1600.webp",
-                    "alt": "Pallets of bulk groceries in a warehouse"
-                  }
-                ],
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
                 "autoplay": false
-              }
-            },
-            {
-              "id": "numbers",
-              "type": "Stats",
-              "version": 1,
-              "props": {
-                "heading": "Buying with us",
-                "note": "Change these to your own.",
-                "items": [
-                  {
-                    "value": "6 days",
-                    "label": "a week"
-                  },
-                  {
-                    "value": "Same day",
-                    "label": "collection"
-                  },
-                  {
-                    "value": "48 h",
-                    "label": "delivery in our area"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "ranges",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Ranges",
-                "intro": "Prices change weekly with our suppliers — ask for this week’s list.",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Staples",
-                    "description": "Maize meal, rice, flour, sugar, oil",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Drinks",
-                    "description": "Cold drinks, juice and water by the case",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Cleaning",
-                    "description": "Soap, bleach, washing powder",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Snacks",
-                    "description": "Chips, sweets and biscuits by the box",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
-              "props": {
-                "heading": "Bulk specials",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-6"
-              }
-            },
-            {
-              "id": "brands",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "Brands we stock",
-                "items": []
-              }
-            },
-            {
-              "id": "cta",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Stocking a shop or an event?",
-                "text": "Send your list for a quote, or ask for this week’s price list.",
-                "buttonLabel": "Get a price list",
-                "buttonHref": "/order"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "delivery",
-        "title": "Delivery",
-        "slug": "delivery",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Get a price list",
-                "buttonHref": "/order",
-                "sticky": true
-              }
-            },
-            {
-              "id": "delivery",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Delivered to your door",
-                "text": "Explain your delivery days, areas and the minimum order — and that drivers help offload.",
-                "image": "/images/templates/grocery-wholesale/loading-1600.webp",
-                "imageAlt": "Stock being loaded onto a bakkie",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "areas",
-              "type": "ServiceAreas",
-              "version": 1,
-              "props": {
-                "heading": "Delivery areas",
-                "intro": "",
-                "areas": [],
-                "note": "Outside these areas, ask us about a fee.",
-                "mapQuery": ""
               }
             },
             {
@@ -246,19 +630,23 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "FAQs",
                 "items": [
                   {
-                    "question": "Do you sell to the public?",
-                    "answer": "Yes — anyone can buy, but prices are for full cases and bags."
+                    "question": "Do I need a trade card?",
+                    "answer": "No — anyone can buy at wholesale prices."
                   },
                   {
-                    "question": "Can I open an account?",
-                    "answer": "Registered businesses can apply for 30-day accounts."
+                    "question": "What’s the minimum for delivery?",
+                    "answer": "R1,500. Free delivery over R3,000."
                   },
                   {
-                    "question": "How do I pay?",
-                    "answer": "Cash, card or EFT before delivery."
+                    "question": "Can I pay on account?",
+                    "answer": "Yes, after a month of regular orders."
+                  },
+                  {
+                    "question": "Do you give tax invoices?",
+                    "answer": "Yes, with your business name and VAT number."
                   }
                 ]
               }
@@ -277,8 +665,8 @@
         "title": "Order",
         "slug": "order",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Order wholesale stock",
+        "seo_description": "Send your list for delivery or collection, or get our weekly price list.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -293,41 +681,64 @@
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Order or get a price list",
+                "text": "We reply within an hour during business hours.",
+                "primaryLabel": "WhatsApp us",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
               "id": "quote",
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Get a price list or quote",
-                "intro": "Tell us what you buy each month.",
+                "heading": "Your order",
+                "intro": "Paste your list or tell us what you need.",
                 "services": [
                   {
-                    "name": "Spaza / shop"
+                    "name": "Spaza stock"
                   },
                   {
-                    "name": "School"
+                    "name": "Event / funeral"
                   },
                   {
-                    "name": "Church or NGO"
+                    "name": "School / NGO"
                   },
                   {
-                    "name": "Event"
+                    "name": "Price list"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Send",
+                "submitLabel": "Send my request",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Business or organisation",
+                    "label": "Shop or organisation",
                     "type": "short",
                     "choices": "",
                     "required": "no"
                   },
                   {
-                    "label": "What do you need?",
-                    "type": "long",
+                    "label": "Delivery address",
+                    "type": "short",
                     "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Delivery or collect",
+                    "type": "choice",
+                    "choices": "Delivery, Collect",
                     "required": "yes"
                   }
                 ]
@@ -338,8 +749,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the warehouse",
-                "intro": "Call or WhatsApp.",
+                "heading": "Contact us",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -352,7 +763,7 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
+                "note": "Public holidays: please check with us."
               }
             },
             {
@@ -360,9 +771,9 @@
               "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Find the warehouse",
+                "heading": "Find us",
                 "address": "",
-                "landmark": "",
+                "landmark": "Opposite the Tembisa Plaza taxi rank",
                 "showMap": true
               }
             },
@@ -374,7 +785,491 @@
             }
           ]
         }
+      },
+      {
+        "key": "delivery",
+        "title": "Delivery",
+        "slug": "delivery",
+        "is_home": false,
+        "seo_title": "Wholesale delivery rates and areas",
+        "seo_description": "Same-day delivery and next-day across Ekurhuleni.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a price list",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Delivery",
+                "text": "Same day in Tembisa, next day across Ekurhuleni.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/loading-1600.webp",
+                    "alt": "Stock being loaded onto a bakkie"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "rates",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Delivery rates",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Tembisa — over R3,000",
+                    "description": "Same day if ordered by 10:00.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Tembisa — R1,500 to R3,000",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Ekurhuleni",
+                    "description": "Next day.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Further",
+                    "description": "Quoted per trip.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How deliveries work",
+                "text": "Our bakkies leave the warehouse at 12:00 and 15:00. You’ll get a WhatsApp when your order is on the way, with the driver’s name. Count your stock when it arrives and sign the delivery note — if anything is short or damaged, tell the driver and we’ll credit or replace it."
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Where we deliver",
+                "intro": "",
+                "areas": [],
+                "note": "",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": "About our wholesale business",
+        "seo_description": "A family wholesaler supplying spaza shops since 2005.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a price list",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "About us",
+                "text": "A family wholesaler that started with one truck.",
+                "primaryLabel": "Get a price list",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/counter-1600.webp",
+                    "alt": "Our team at the till"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Our story",
+                "text": "We started in 2005 selling maize meal and cooking oil from the back of a truck to spaza shops in Tembisa. Shop owners kept asking for more lines, so we rented a small warehouse, then a bigger one. Today we stock more than 2,000 products and still deliver to many of the same shops we served on day one.\n\nWe believe small shops are the heart of the township economy, and our job is to help them stay stocked and competitive."
+              }
+            },
+            {
+              "id": "warehouse",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The warehouse",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/hero-1600.webp",
+                    "alt": "A warehouse with pallets of groceries"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/rice-1600.webp",
+                    "alt": "Bags of rice and sugar"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/cleaning-1600.webp",
+                    "alt": "Cleaning products on shelves"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/loading-1600.webp",
+                    "alt": "Stock being loaded onto a bakkie"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Kasi Cash & Carry",
+      "place": "Tembisa",
+      "blocks": {
+        "home:deals": {
+          "samples": [
+            {
+              "name": "Maize meal, 10 kg",
+              "price_cents": 8900,
+              "compare_at_cents": 9900,
+              "photo": "/images/templates/grocery-wholesale/maize-1600.webp"
+            },
+            {
+              "name": "Sunflower oil, 5 L",
+              "price_cents": 13500,
+              "compare_at_cents": 14900,
+              "photo": "/images/templates/grocery-wholesale/oil-1600.webp"
+            },
+            {
+              "name": "Rice, 10 kg",
+              "price_cents": 15900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-wholesale/rice-1600.webp"
+            },
+            {
+              "name": "Cold drinks, 24 × 300 ml",
+              "price_cents": 12000,
+              "compare_at_cents": 13500,
+              "photo": "/images/templates/grocery-wholesale/drinks-1600.webp"
+            },
+            {
+              "name": "Sugar, 10 kg",
+              "price_cents": 18500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-wholesale/rice-1600.webp"
+            },
+            {
+              "name": "Dishwashing liquid, 5 L",
+              "price_cents": 7500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-wholesale/cleaning-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Delivery saves me a whole day every week. My shop stays open.",
+              "name": "Sibusiso K.",
+              "detail": "Spaza owner",
+              "rating": 5
+            },
+            {
+              "quote": "Catered my mother’s funeral for 300 people from here — fair prices and they helped plan quantities.",
+              "name": "Mpho L.",
+              "detail": "Bulk order",
+              "rating": 5
+            },
+            {
+              "quote": "School feeding scheme stock, delivered on time every month.",
+              "name": "School principal",
+              "detail": "Account customer",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        "deals:products": {
+          "samples": [
+            {
+              "name": "Maize meal, 10 kg",
+              "price_cents": 8900,
+              "compare_at_cents": 9900,
+              "photo": "/images/templates/grocery-wholesale/maize-1600.webp"
+            },
+            {
+              "name": "Sunflower oil, 5 L",
+              "price_cents": 13500,
+              "compare_at_cents": 14900,
+              "photo": "/images/templates/grocery-wholesale/oil-1600.webp"
+            },
+            {
+              "name": "Rice, 10 kg",
+              "price_cents": 15900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-wholesale/rice-1600.webp"
+            },
+            {
+              "name": "Cold drinks, 24 × 300 ml",
+              "price_cents": 12000,
+              "compare_at_cents": 13500,
+              "photo": "/images/templates/grocery-wholesale/drinks-1600.webp"
+            },
+            {
+              "name": "Sugar, 10 kg",
+              "price_cents": 18500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-wholesale/rice-1600.webp"
+            },
+            {
+              "name": "Dishwashing liquid, 5 L",
+              "price_cents": 7500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-wholesale/cleaning-1600.webp"
+            }
+          ]
+        },
+        "bulk:guide": {
+          "items": [
+            {
+              "name": "Rice",
+              "description": "About 10 kg",
+              "duration": "",
+              "price": 15900,
+              "from": false
+            },
+            {
+              "name": "Maize meal",
+              "description": "About 12.5 kg",
+              "duration": "",
+              "price": 11500,
+              "from": false
+            },
+            {
+              "name": "Chicken",
+              "description": "About 30 kg",
+              "duration": "",
+              "price": 165000,
+              "from": false
+            },
+            {
+              "name": "Cold drinks",
+              "description": "4 cases of 24",
+              "duration": "",
+              "price": 48000,
+              "from": false
+            }
+          ]
+        },
+        "order:contact": {
+          "address": "12 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0090",
+          "whatsapp": "011 000 0090",
+          "email": ""
+        },
+        "order:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        "delivery:rates": {
+          "items": [
+            {
+              "name": "Tembisa — over R3,000",
+              "description": "Same day if ordered by 10:00.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Tembisa — R1,500 to R3,000",
+              "description": "",
+              "duration": "",
+              "price": 8000,
+              "from": false
+            },
+            {
+              "name": "Ekurhuleni",
+              "description": "Next day.",
+              "duration": "",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Further",
+              "description": "Quoted per trip.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            }
+          ]
+        },
+        "delivery:areas": {
+          "areas": [
+            {
+              "name": "Tembisa"
+            },
+            {
+              "name": "Kempton Park"
+            },
+            {
+              "name": "Ivory Park"
+            },
+            {
+              "name": "Rabie Ridge"
+            },
+            {
+              "name": "Olifantsfontein"
+            },
+            {
+              "name": "Midrand"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "2,000+",
+              "label": "products"
+            },
+            {
+              "value": "600",
+              "label": "spaza shops supplied"
+            },
+            {
+              "value": "Same day",
+              "label": "delivery in Tembisa"
+            },
+            {
+              "value": "15%",
+              "label": "average saving"
+            }
+          ]
+        }
+      }
+    }
   }
 }

@@ -142,24 +142,7 @@
               "props": {
                 "heading": "",
                 "note": "",
-                "items": [
-                  {
-                    "value": "15k+",
-                    "label": "cuts a year"
-                  },
-                  {
-                    "value": "6",
-                    "label": "barbers"
-                  },
-                  {
-                    "value": "4.9★",
-                    "label": "Google rating"
-                  },
-                  {
-                    "value": "20:00",
-                    "label": "closing time"
-                  }
-                ]
+                "items": []
               }
             },
             {
@@ -1264,7 +1247,7 @@
                 "intro": "Choose your barber and a time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {
@@ -1589,6 +1572,26 @@
             {
               "opens": "10:00",
               "closes": "16:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "15k+",
+              "label": "cuts a year"
+            },
+            {
+              "value": "6",
+              "label": "barbers"
+            },
+            {
+              "value": "4.9★",
+              "label": "Google rating"
+            },
+            {
+              "value": "20:00",
+              "label": "closing time"
             }
           ]
         },

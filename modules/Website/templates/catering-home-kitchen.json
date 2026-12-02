@@ -3,7 +3,7 @@
   "key": "catering-home-kitchen",
   "name": "Home kitchen & meal prep",
   "position": 3,
-  "description": "Homely and personal: weekly meals, braai packs, cakes and orders to collect.",
+  "description": "Homely and personal: weekly meals, braai packs, cakes and orders to collect or have delivered.",
   "definition": {
     "branding": {
       "primary": "#B45309",
@@ -14,9 +14,24 @@
     "menus": {
       "header": [
         {
-          "label": "Menu",
+          "label": "Weekly menu",
           "type": "page",
           "page": "menu"
+        },
+        {
+          "label": "Braai packs",
+          "type": "page",
+          "page": "braai"
+        },
+        {
+          "label": "Cakes",
+          "type": "page",
+          "page": "cakes"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         },
         {
           "label": "Order",
@@ -25,6 +40,26 @@
         }
       ],
       "footer": [
+        {
+          "label": "Menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "Parties",
+          "type": "page",
+          "page": "parties"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Home-cooked meals, cakes and meal prep",
-        "seo_description": null,
+        "seo_title": "Home-cooked weekly meals, braai packs and cakes — {{business}}",
+        "seo_description": "Weekly home-cooked meals, Sunday lunch, braai packs and cakes to collect or have delivered.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,7 +93,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order",
+                "buttonLabel": "Order this week",
                 "buttonHref": "/order",
                 "sticky": true
               }
@@ -68,83 +103,127 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Home cooking, ready when you are",
-                "text": "Weekly meals, family trays, braai packs and cakes — made in my kitchen, ready to collect or delivered nearby.",
-                "primaryLabel": "Order",
+                "layout": "split",
+                "heading": "Home cooking, made for your week",
+                "text": "Weekly meals, Sunday lunch, braai packs and cakes — cooked in my kitchen, ready for you to collect or have delivered.",
+                "primaryLabel": "Order this week",
                 "primaryHref": "/order",
-                "secondaryLabel": "This week’s menu",
+                "secondaryLabel": "See this week’s menu",
                 "secondaryHref": "/menu",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Order by Thursday for next week"
+                  },
+                  {
+                    "text": "Collect or delivery"
+                  },
+                  {
+                    "text": "Pay by EFT or cash"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/catering-home-kitchen/meals-1600.webp",
-                    "alt": "Weekly meals in containers"
-                  },
-                  {
-                    "src": "/images/templates/catering-home-kitchen/cake-1600.webp",
-                    "alt": "A home-baked celebration cake"
-                  },
-                  {
-                    "src": "/images/templates/catering-home-kitchen/cook-1600.webp",
-                    "alt": "The cook in her kitchen"
+                    "src": "/images/templates/catering-home-kitchen/hero-1600.webp",
+                    "alt": "A home-cooked plate of food"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "menu",
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Feeding families since 2017",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why families order every week",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Cooked like at home",
+                    "text": "Real recipes, generous portions, no shortcuts."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Saves you hours",
+                    "text": "Five dinners sorted, no shopping, no cooking."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Fair prices",
+                    "text": "Cheaper than takeaways and better for you."
+                  },
+                  {
+                    "icon": "package",
+                    "title": "Packed to last",
+                    "text": "Freezer-safe containers with heating instructions."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Delivered nearby",
+                    "text": "Delivery on Sundays and Wednesdays, or collect."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Order on WhatsApp",
+                    "text": "Send your order, pay, done."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "week",
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "This week",
-                "intro": "The menu changes every week. Order by Wednesday for Friday collection.",
-                "note": "",
+                "heading": "This week’s menu",
+                "intro": "",
+                "note": "Each meal serves one generously. Family packs (4) available.",
                 "sections": [
                   {
-                    "name": "Meals",
+                    "name": "Mains",
                     "dishes": [
                       {
-                        "name": "Chicken curry & rice",
-                        "description": "Serves 1 or a family tray",
+                        "name": "Beef stew & pap",
+                        "description": "Slow-cooked with carrots and potatoes.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Beef stew & dumplings",
-                        "description": "",
+                        "name": "Chicken curry & rice",
+                        "description": "Mild, family-friendly.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Halaal"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Mogodu & dumplings",
+                        "description": "Thursdays only.",
                         "price": 0,
                         "tags": []
                       },
                       {
                         "name": "Veg lasagne",
-                        "description": "",
+                        "description": "With butternut and spinach.",
                         "price": 0,
-                        "tags": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Bakes",
-                    "dishes": [
-                      {
-                        "name": "Scones",
-                        "description": "Per dozen",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Vetkoek",
-                        "description": "Per dozen",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Celebration cake",
-                        "description": "Order 3 days ahead",
-                        "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -156,53 +235,277 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "From my kitchen to your table",
-                "text": "Tell people who you are, how you learnt to cook, and what makes your food special.",
+                "heading": "Hi, I’m Nomsa",
+                "text": "I started cooking for neighbours during lockdown, and now my kitchen feeds more than 250 families a week. Everything is cooked fresh in small batches, the way my mother taught me.",
                 "image": "/images/templates/catering-home-kitchen/cook-1600.webp",
-                "imageAlt": "The cook in her kitchen",
+                "imageAlt": "Our cook in her kitchen",
                 "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "My story",
+                "buttonHref": "/about"
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
+              "id": "food",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Collection: Fridays 14:00–18:00 and Saturdays 09:00–12:00."
+                "heading": "From my kitchen",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/stew-1600.webp",
+                    "alt": "A pot of beef stew"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/kota-1600.webp",
+                    "alt": "A kota sandwich"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/meals-1600.webp",
+                    "alt": "Weekly meal-prep containers"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/braai-1600.webp",
+                    "alt": "A braai pack ready to collect"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/cake-1600.webp",
+                    "alt": "A home-baked celebration cake"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/baking-1600.webp",
+                    "alt": "Scones and muffins"
+                  }
+                ]
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
+              "id": "how",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Collection point",
-                "address": "",
-                "landmark": "Tell people where to collect — a street, a complex or a landmark.",
-                "showMap": true
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Good to know",
+                "heading": "How ordering works",
+                "intro": "",
                 "items": [
                   {
-                    "question": "Do you deliver?",
-                    "answer": "Nearby, for a small fee. Collection is free."
+                    "title": "See the menu",
+                    "text": "A new menu every Monday."
                   },
                   {
-                    "question": "How do I pay?",
-                    "answer": "Pay when you order to confirm it."
+                    "title": "Order by Thursday",
+                    "text": "On WhatsApp or the order form."
                   },
                   {
-                    "question": "Can you cook for my party?",
-                    "answer": "Yes — order family trays a week ahead."
+                    "title": "Pay by EFT",
+                    "text": "Or cash on collection."
+                  },
+                  {
+                    "title": "Collect or delivery",
+                    "text": "Sundays and Wednesdays."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "What families say",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Order now",
+                "linkHref": "/order",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Let me cook for you this week",
+                "text": "Order by Thursday for next week’s meals.",
+                "buttonLabel": "Order now",
+                "buttonHref": "/order"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "menu",
+        "title": "Weekly menu",
+        "slug": "menu",
+        "is_home": false,
+        "seo_title": "Weekly menu — home-cooked meals and Sunday lunch",
+        "seo_description": "This week’s home-cooked meals, Sunday lunch and kotas, to order by Thursday.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "This week’s menu",
+                "text": "Order by Thursday for collection or delivery.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/stew-1600.webp",
+                    "alt": "A pot of beef stew"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Menu",
+                "intro": "",
+                "note": "Meals are frozen on request. Heating instructions on every lid.",
+                "sections": [
+                  {
+                    "name": "Mains",
+                    "dishes": [
+                      {
+                        "name": "Beef stew & pap",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chicken curry & rice",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Halaal"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Mogodu & dumplings",
+                        "description": "Thursdays only.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Veg lasagne",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Sunday lunch",
+                    "dishes": [
+                      {
+                        "name": "Roast chicken plate",
+                        "description": "Rice, beetroot, coleslaw and potato salad.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Family Sunday lunch",
+                        "description": "Serves 4.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Kotas & quick meals",
+                    "dishes": [
+                      {
+                        "name": "Full house kota",
+                        "description": "Chips, russian, polony, egg and cheese.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chicken mayo kota",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Meal packs",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "5-day meal prep",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Five dinners for one",
+                      "Balanced portions"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Family pack",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Four portions of two meals",
+                      "Serves 4 for two nights"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
                   }
                 ]
               }
@@ -217,9 +520,304 @@
         }
       },
       {
-        "key": "menu",
-        "title": "Menu",
-        "slug": "menu",
+        "key": "braai",
+        "title": "Braai packs",
+        "slug": "braai",
+        "is_home": false,
+        "seo_title": "Braai packs to order",
+        "seo_description": "Marinated braai packs for 4 or 10 people, with pap and chakalaka.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Braai packs",
+                "text": "Marinated meat packs, ready for the fire.",
+                "primaryLabel": "Order a braai pack",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/braai-1600.webp",
+                    "alt": "A braai pack ready to collect"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Braai packs",
+                "intro": "Order two days ahead.",
+                "items": [
+                  {
+                    "name": "Small (4 people)",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Boerewors, chops, chicken",
+                      "Marinated"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Party (10 people)",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Boerewors, chops, chicken, steak",
+                      "Pap & chakalaka"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tips",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Braai like a pro",
+                "text": "Light the fire an hour before you cook so the coals are hot and even. Start with chicken, then chops and wors, and leave the steak for last. Let the meat rest for five minutes before serving."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "cakes",
+        "title": "Cakes & baking",
+        "slug": "cakes",
+        "is_home": false,
+        "seo_title": "Homemade cakes, scones and rusks",
+        "seo_description": "Birthday cakes, cupcakes, scones and rusks baked at home.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Cakes & baking",
+                "text": "Birthday cakes, scones and rusks, baked at home.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/cake-1600.webp",
+                    "alt": "A home-baked celebration cake"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "baking",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Baking",
+                "intro": "",
+                "note": "Order three days ahead.",
+                "sections": [
+                  {
+                    "name": "Cakes",
+                    "dishes": [
+                      {
+                        "name": "Birthday cake (20 cm)",
+                        "description": "Chocolate, vanilla or red velvet.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Cupcakes (12)",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Tea-time",
+                    "dishes": [
+                      {
+                        "name": "Scones (12)",
+                        "description": "With jam and cream.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Buttermilk rusks (1 kg)",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bakes",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent bakes",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/cake-1600.webp",
+                    "alt": "A home-baked celebration cake"
+                  },
+                  {
+                    "src": "/images/templates/catering-home-kitchen/baking-1600.webp",
+                    "alt": "Scones and muffins"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": "About {{business}}",
+        "seo_description": "A home kitchen feeding 250 families a week.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "About me",
+                "text": "From feeding neighbours to feeding 250 families.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/cook-1600.webp",
+                    "alt": "Our cook in her kitchen"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "My story",
+                "text": "When lockdown started, I cooked a big pot of stew for neighbours who were struggling. They told their friends, and their friends told theirs. Today I cook from a registered home kitchen with two helpers, and I still answer every WhatsApp myself."
+              }
+            },
+            {
+              "id": "family",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Food that brings families together",
+                "text": "My favourite messages are photos of families sitting down to eat together. That’s why I do this.",
+                "image": "/images/templates/catering-home-kitchen/family-1600.webp",
+                "imageAlt": "A family dinner",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -231,84 +829,66 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order",
+                "buttonLabel": "Order this week",
                 "buttonHref": "/order",
                 "sticky": true
               }
             },
             {
-              "id": "trays",
-              "type": "ServicesPrices",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Ordering, paying and collecting.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Family trays & packs",
-                "intro": "",
-                "note": "",
+                "heading": "FAQs",
                 "items": [
                   {
-                    "name": "Family tray",
-                    "description": "Serves 4–6",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "question": "When must I order?",
+                    "answer": "By Thursday 18:00 for the following week."
                   },
                   {
-                    "name": "Braai pack",
-                    "description": "Wors, chops, chicken — for 4",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "question": "Where do you deliver?",
+                    "answer": "Within 10 km, for R30, on Sundays and Wednesdays."
                   },
                   {
-                    "name": "Salads",
-                    "description": "Potato, coleslaw or beetroot",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "question": "How long do meals last?",
+                    "answer": "Three days in the fridge or three months in the freezer."
                   },
                   {
-                    "name": "Celebration cake",
-                    "description": "20 cm, choice of flavour",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "question": "How do I pay?",
+                    "answer": "EFT before collection, or cash when you collect."
                   }
                 ]
               }
             },
             {
-              "id": "menu",
-              "type": "FoodMenu",
+              "id": "collect",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Weekly meals",
-                "intro": "",
-                "note": "Tell me about allergies when you order.",
-                "sections": [
-                  {
-                    "name": "This week",
-                    "dishes": [
-                      {
-                        "name": "Chicken curry & rice",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Beef stew & dumplings",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Veg lasagne",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
-                  }
-                ]
+                "heading": "Collecting your order",
+                "text": "Collection is from my gate on Sundays 10:00–14:00 and Wednesdays 16:00–19:00. Bring a cooler bag in summer.",
+                "image": "/images/templates/catering-home-kitchen/collect-1600.webp",
+                "imageAlt": "A customer collecting an order",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -325,8 +905,8 @@
         "title": "Order",
         "slug": "order",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Order home-cooked meals",
+        "seo_description": "Order weekly meals, braai packs and cakes for collection or delivery.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -335,9 +915,26 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order",
+                "buttonLabel": "Order this week",
                 "buttonHref": "/order",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Place your order",
+                "text": "Order by Thursday for next week.",
+                "primaryLabel": "Order on WhatsApp",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
@@ -345,39 +942,45 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Place an order",
-                "intro": "Choose what you’d like and when you’ll collect.",
+                "heading": "Your order",
+                "intro": "I’ll confirm on WhatsApp with the total.",
                 "services": [
                   {
-                    "name": "Weekly meals"
+                    "name": "5-day meal prep"
                   },
                   {
-                    "name": "Family tray"
+                    "name": "Family pack"
+                  },
+                  {
+                    "name": "Sunday lunch"
                   },
                   {
                     "name": "Braai pack"
                   },
                   {
                     "name": "Cake"
-                  },
-                  {
-                    "name": "Bakes"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Send my order",
+                "submitLabel": "Send my request",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Collection or delivery date",
-                    "type": "date",
-                    "choices": "",
+                    "label": "Collect or delivery?",
+                    "type": "choice",
+                    "choices": "Collect, Delivery",
                     "required": "yes"
                   },
                   {
-                    "label": "Quantity and details",
-                    "type": "long",
+                    "label": "Delivery address",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Date needed",
+                    "type": "date",
                     "choices": "",
                     "required": "yes"
                   }
@@ -390,7 +993,7 @@
               "version": 1,
               "props": {
                 "heading": "Contact me",
-                "intro": "WhatsApp is quickest.",
+                "intro": "WhatsApp is best.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -405,7 +1008,441 @@
             }
           ]
         }
+      },
+      {
+        "key": "parties",
+        "title": "Small parties",
+        "slug": "parties",
+        "is_home": false,
+        "seo_title": "Food for small parties and family gatherings",
+        "seo_description": "Party food for birthdays, baby showers and family days for 10 to 60 people.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order this week",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Small parties & family gatherings",
+                "text": "Food for birthdays, baby showers and family days, for 10 to 60 people.",
+                "primaryLabel": "Ask for a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-home-kitchen/family-1600.webp",
+                    "alt": "A family dinner"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Party food",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Family day (20 people)",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Two meats, pap and rice",
+                      "Two salads",
+                      "Dessert"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Baby shower platters",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Sandwiches and wraps",
+                      "Scones and cupcakes",
+                      "Serves 20"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How party orders work",
+                "text": "Tell me the date, the number of people and what you’d like, and I’ll send a menu and price on WhatsApp. Pay half to book your date, and collect your food hot on the day in my containers — just bring them back the next week. For more than 40 people, I can bring a helper to serve for an extra fee."
+              }
+            },
+            {
+              "id": "tips",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Planning tips",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book early",
+                    "text": "Month-end weekends fill up fast."
+                  },
+                  {
+                    "title": "Count the children",
+                    "text": "Kids eat about half portions."
+                  },
+                  {
+                    "title": "Plan for seconds",
+                    "text": "Add 10% to be safe."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Nomsa’s Kitchen",
+      "place": "Soshanguve",
+      "blocks": {
+        "home:week": {
+          "sections": [
+            {
+              "name": "Mains",
+              "dishes": [
+                {
+                  "name": "Beef stew & pap",
+                  "description": "Slow-cooked with carrots and potatoes.",
+                  "price": 7500,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken curry & rice",
+                  "description": "Mild, family-friendly.",
+                  "price": 7000,
+                  "tags": [
+                    {
+                      "tag": "Halaal"
+                    }
+                  ]
+                },
+                {
+                  "name": "Mogodu & dumplings",
+                  "description": "Thursdays only.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Veg lasagne",
+                  "description": "With butternut and spinach.",
+                  "price": 6500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "My kids ask for Nomsa’s chicken curry every week. It tastes like my mother’s.",
+              "name": "Lerato M.",
+              "detail": "Weekly family pack",
+              "rating": 5
+            },
+            {
+              "quote": "The braai pack for my birthday was perfect — and so much cheaper than the butcher.",
+              "name": "Thabo K.",
+              "detail": "Braai pack",
+              "rating": 5
+            },
+            {
+              "quote": "Healthy meals ready in the freezer has saved my sanity.",
+              "name": "Dineo P.",
+              "detail": "Meal prep",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "Mains",
+              "dishes": [
+                {
+                  "name": "Beef stew & pap",
+                  "description": "",
+                  "price": 7500,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken curry & rice",
+                  "description": "",
+                  "price": 7000,
+                  "tags": [
+                    {
+                      "tag": "Halaal"
+                    }
+                  ]
+                },
+                {
+                  "name": "Mogodu & dumplings",
+                  "description": "Thursdays only.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Veg lasagne",
+                  "description": "",
+                  "price": 6500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Sunday lunch",
+              "dishes": [
+                {
+                  "name": "Roast chicken plate",
+                  "description": "Rice, beetroot, coleslaw and potato salad.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Family Sunday lunch",
+                  "description": "Serves 4.",
+                  "price": 34000,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Kotas & quick meals",
+              "dishes": [
+                {
+                  "name": "Full house kota",
+                  "description": "Chips, russian, polony, egg and cheese.",
+                  "price": 5500,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken mayo kota",
+                  "description": "",
+                  "price": 4500,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "menu:packs": {
+          "items": [
+            {
+              "name": "5-day meal prep",
+              "price": 34000,
+              "from": false,
+              "inclusions": [
+                "Five dinners for one",
+                "Balanced portions"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Family pack",
+              "price": 52000,
+              "from": false,
+              "inclusions": [
+                "Four portions of two meals",
+                "Serves 4 for two nights"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "braai:packs": {
+          "items": [
+            {
+              "name": "Small (4 people)",
+              "price": 35000,
+              "from": false,
+              "inclusions": [
+                "Boerewors, chops, chicken",
+                "Marinated"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Party (10 people)",
+              "price": 95000,
+              "from": false,
+              "inclusions": [
+                "Boerewors, chops, chicken, steak",
+                "Pap & chakalaka"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "cakes:baking": {
+          "sections": [
+            {
+              "name": "Cakes",
+              "dishes": [
+                {
+                  "name": "Birthday cake (20 cm)",
+                  "description": "Chocolate, vanilla or red velvet.",
+                  "price": 38000,
+                  "tags": []
+                },
+                {
+                  "name": "Cupcakes (12)",
+                  "description": "",
+                  "price": 18000,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Tea-time",
+              "dishes": [
+                {
+                  "name": "Scones (12)",
+                  "description": "With jam and cream.",
+                  "price": 12000,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Buttermilk rusks (1 kg)",
+                  "description": "",
+                  "price": 14000,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "order:contact": {
+          "address": "Block L, Soshanguve",
+          "phone": "072 000 0072",
+          "whatsapp": "072 000 0072",
+          "email": ""
+        },
+        "parties:packs": {
+          "items": [
+            {
+              "name": "Family day (20 people)",
+              "price": 180000,
+              "from": false,
+              "inclusions": [
+                "Two meats, pap and rice",
+                "Two salads",
+                "Dessert"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Baby shower platters",
+              "price": 120000,
+              "from": false,
+              "inclusions": [
+                "Sandwiches and wraps",
+                "Scones and cupcakes",
+                "Serves 20"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "250+",
+              "label": "regular families"
+            },
+            {
+              "value": "5★",
+              "label": "on Facebook"
+            },
+            {
+              "value": "Thursday",
+              "label": "order cut-off"
+            },
+            {
+              "value": "R65",
+              "label": "meals from"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "New customers: 10% off your first family pack this month."
+        }
+      }
+    }
   }
 }

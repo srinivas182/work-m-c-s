@@ -3,7 +3,7 @@
   "key": "hospitality-cafe-bakery",
   "name": "Café & bakery",
   "position": 3,
-  "description": "Cosy and appetising: menu, fresh bakes, cake orders and opening hours.",
+  "description": "Cosy and appetising: the menu, fresh bakes, celebration cakes to order, platters and opening hours.",
   "definition": {
     "branding": {
       "primary": "#78350F",
@@ -22,9 +22,49 @@
           "label": "Cakes",
           "type": "page",
           "page": "cakes"
+        },
+        {
+          "label": "Bakery",
+          "type": "page",
+          "page": "bakery"
+        },
+        {
+          "label": "Platters",
+          "type": "page",
+          "page": "platters"
+        },
+        {
+          "label": "Order & visit",
+          "type": "page",
+          "page": "order"
         }
       ],
       "footer": [
+        {
+          "label": "Menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "Cakes",
+          "type": "page",
+          "page": "cakes"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +88,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Café and bakery — breakfast, coffee and cakes",
-        "seo_description": null,
+        "seo_title": "Café and bakery — coffee, fresh bread and cakes | {{business}}",
+        "seo_description": "Coffee roasted in Durban, bread baked at dawn and celebration cakes made to order.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -59,7 +99,7 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Order a cake",
-                "buttonHref": "/cakes",
+                "buttonHref": "/order",
                 "sticky": true
               }
             },
@@ -69,18 +109,21 @@
               "version": 2,
               "props": {
                 "layout": "split",
-                "heading": "Fresh bakes, good coffee, every morning",
-                "text": "Breakfast, light lunches, coffee and cakes baked here daily.",
-                "primaryLabel": "See the menu",
-                "primaryHref": "/menu",
-                "secondaryLabel": "Order a cake",
-                "secondaryHref": "/cakes",
+                "heading": "Fresh from the oven, every morning",
+                "text": "Coffee roasted down the road, bread and pastries baked at dawn, and celebration cakes made to order.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/order",
+                "secondaryLabel": "See the menu",
+                "secondaryHref": "/menu",
                 "facts": [
                   {
-                    "text": "Open from 07:00"
+                    "text": "Open daily from 06:30"
                   },
                   {
-                    "text": "Free Wi-Fi"
+                    "text": "Cakes from 2 days’ notice"
+                  },
+                  {
+                    "text": "Office platters delivered"
                   }
                 ],
                 "images": [
@@ -93,55 +136,93 @@
               }
             },
             {
-              "id": "menu",
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Baked with love",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why locals start their day here",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "coffee",
+                    "title": "Proper coffee",
+                    "text": "Single-origin beans, roasted in Durban, made by baristas who care."
+                  },
+                  {
+                    "icon": "wheat",
+                    "title": "Baked at dawn",
+                    "text": "Sourdough, croissants and buns made fresh every morning."
+                  },
+                  {
+                    "icon": "cake",
+                    "title": "Cakes for every occasion",
+                    "text": "Birthdays, weddings and baby showers, decorated by hand."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "A place to slow down",
+                    "text": "Free Wi-Fi, comfy corners and a garden table in the sun."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Something for everyone",
+                    "text": "Vegetarian, vegan and gluten-free bakes every day."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Platters to your office",
+                    "text": "Breakfast and lunch platters delivered for meetings."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "favourites",
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Favourites",
+                "heading": "Our favourites",
                 "intro": "",
-                "note": "",
+                "note": "Full menu on our menu page.",
                 "sections": [
                   {
-                    "name": "Breakfast",
+                    "name": "Most loved",
                     "dishes": [
                       {
-                        "name": "Full breakfast",
+                        "name": "Crumb breakfast",
+                        "description": "Two eggs, bacon or mushrooms, toast and grilled tomato.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Avo on sourdough",
+                        "description": "Smashed avocado, feta, chilli and lemon.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Butter croissant",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Vetkoek & mince",
+                        "name": "Cinnamon bun",
                         "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Granola bowl",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Bakery",
-                    "dishes": [
-                      {
-                        "name": "Croissants",
-                        "description": "Baked every morning",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Scones",
-                        "description": "With jam and cream",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Carrot cake",
-                        "description": "Per slice",
                         "price": 0,
                         "tags": []
                       }
@@ -155,36 +236,97 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Cakes for every celebration",
-                "text": "Birthdays, weddings and baby showers — order three days ahead.",
+                "heading": "Cakes that make the party",
+                "text": "Tell us the occasion, the number of guests and the look you love — we’ll design a cake that tastes as good as it looks. Order at least two days ahead, or two weeks for wedding cakes.",
                 "image": "/images/templates/hospitality-cafe-bakery/cakes-1600.webp",
                 "imageAlt": "A celebration cake",
                 "imageSide": "right",
                 "buttonLabel": "Order a cake",
-                "buttonHref": "/cakes"
+                "buttonHref": "/order"
               }
             },
             {
-              "id": "inside",
+              "id": "bakes",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "The café",
+                "heading": "Today at the counter",
                 "intro": "",
                 "images": [
                   {
+                    "src": "/images/templates/hospitality-cafe-bakery/croissant-1600.webp",
+                    "alt": "Fresh croissants"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/bread-1600.webp",
+                    "alt": "Sourdough loaves"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/cupcakes-1600.webp",
+                    "alt": "Cupcakes for a party"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/breakfast-1600.webp",
+                    "alt": "A café breakfast"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/barista-1600.webp",
+                    "alt": "A barista pouring latte art"
+                  },
+                  {
                     "src": "/images/templates/hospitality-cafe-bakery/inside-1600.webp",
                     "alt": "Inside the café"
-                  },
-                  {
-                    "src": "/images/templates/hospitality-cafe-bakery/hero-1600.webp",
-                    "alt": "Coffee and pastries on a café table"
-                  },
-                  {
-                    "src": "/images/templates/hospitality-cafe-bakery/cakes-1600.webp",
-                    "alt": "A celebration cake"
                   }
                 ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Ordering a cake",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us the details",
+                    "text": "Date, flavour, size and any photos you love."
+                  },
+                  {
+                    "title": "Get a quote",
+                    "text": "We reply within a few hours with a design and price."
+                  },
+                  {
+                    "title": "Pay a 50% deposit",
+                    "text": "Your date is booked."
+                  },
+                  {
+                    "title": "Collect or delivery",
+                    "text": "Collect in store, or we deliver nearby."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "What our regulars say",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "See the bakery",
+                "linkHref": "/bakery",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -193,18 +335,18 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": "Open every day; kitchen closes 30 minutes before."
+                "note": "Public holidays: please check with us."
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
+              "id": "order",
+              "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Find us",
-                "address": "",
-                "landmark": "",
-                "showMap": true
+                "heading": "Celebrating something?",
+                "text": "Order your cake online — we’ll reply with a design and quote.",
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/order"
               }
             },
             {
@@ -221,8 +363,8 @@
         "title": "Menu",
         "slug": "menu",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Café menu — breakfast, lunch, coffee and bakes",
+        "seo_description": "Breakfast, light lunches, specialty coffee and fresh bakes.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -232,8 +374,30 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Order a cake",
-                "buttonHref": "/cakes",
+                "buttonHref": "/order",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "The menu",
+                "text": "Breakfast until 11:30, lunch until 15:00 and coffee all day.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/breakfast-1600.webp",
+                    "alt": "A café breakfast"
+                  }
+                ],
+                "autoplay": false
               }
             },
             {
@@ -241,30 +405,44 @@
               "type": "FoodMenu",
               "version": 1,
               "props": {
-                "heading": "Menu",
+                "heading": "Eat & drink",
                 "intro": "",
-                "note": "Ask us about allergies.",
+                "note": "Oat and almond milk available. Please tell us about allergies.",
                 "sections": [
                   {
-                    "name": "Breakfast",
+                    "name": "Breakfast (until 11:30)",
                     "dishes": [
                       {
-                        "name": "Full breakfast",
-                        "description": "",
+                        "name": "Crumb breakfast",
+                        "description": "Two eggs, bacon or mushrooms, toast and grilled tomato.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Vetkoek & mince",
-                        "description": "",
+                        "name": "Avo on sourdough",
+                        "description": "Smashed avocado, feta, chilli and lemon.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Flapjack stack",
+                        "description": "Bacon and syrup, or berries and cream.",
                         "price": 0,
                         "tags": []
                       },
                       {
                         "name": "Granola bowl",
-                        "description": "",
+                        "description": "Our own granola, yoghurt and seasonal fruit.",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -272,42 +450,52 @@
                     "name": "Lunch",
                     "dishes": [
                       {
-                        "name": "Chicken wrap",
-                        "description": "",
+                        "name": "Chicken & mayo croissant",
+                        "description": "On a fresh butter croissant.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Toasted sandwiches",
-                        "description": "",
+                        "name": "Toasted cheese & tomato",
+                        "description": "On our sourdough, with a side salad.",
                         "price": 0,
-                        "tags": []
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
                       },
                       {
                         "name": "Soup of the day",
-                        "description": "",
+                        "description": "With a sourdough roll.",
                         "price": 0,
                         "tags": []
                       }
                     ]
                   },
                   {
-                    "name": "Coffee & drinks",
+                    "name": "Coffee",
                     "dishes": [
                       {
                         "name": "Cappuccino",
+                        "description": "Single origin, roasted in Durban.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Flat white",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Rooibos latte",
-                        "description": "",
+                        "name": "Red cappuccino",
+                        "description": "Rooibos, caffeine-free.",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Fresh juice",
+                        "name": "Iced latte",
                         "description": "",
                         "price": 0,
                         "tags": []
@@ -315,27 +503,211 @@
                     ]
                   },
                   {
-                    "name": "Bakery",
+                    "name": "From the bakery",
                     "dishes": [
                       {
-                        "name": "Croissants",
+                        "name": "Butter croissant",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Scones",
+                        "name": "Cinnamon bun",
                         "description": "",
                         "price": 0,
                         "tags": []
                       },
                       {
-                        "name": "Cake of the day",
-                        "description": "Per slice",
+                        "name": "Lemon meringue slice",
+                        "description": "",
                         "price": 0,
                         "tags": []
+                      },
+                      {
+                        "name": "Carrot cake slice",
+                        "description": "Cream cheese icing.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Contains nuts"
+                          }
+                        ]
                       }
                     ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "visit",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Come in or call ahead",
+                "text": "Phone your order and collect at the counter.",
+                "buttonLabel": "Visit us",
+                "buttonHref": "/order"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "cakes",
+        "title": "Celebration cakes",
+        "slug": "cakes",
+        "is_home": false,
+        "seo_title": "Celebration and wedding cakes to order",
+        "seo_description": "Birthday, baby shower and wedding cakes designed for you. Order two days ahead.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Celebration cakes",
+                "text": "Designed for your day, baked from scratch and decorated by hand.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/cakes-1600.webp",
+                    "alt": "A celebration cake"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "sizes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Cake sizes",
+                "intro": "Flavours: vanilla, chocolate, red velvet, carrot, lemon. Toppers and figurines priced separately.",
+                "items": [
+                  {
+                    "name": "Small — 15 cm",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Serves 8–10",
+                      "Two layers",
+                      "Simple decoration"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Medium — 20 cm",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Serves 15–20",
+                      "Three layers",
+                      "Custom decoration"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Large — 25 cm",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Serves 30",
+                      "Three layers",
+                      "Custom decoration"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "wedding",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Wedding cakes",
+                "text": "Tiered cakes with fresh flowers, buttercream or fondant. Book a tasting of three flavours (R250, off your order) at least a month before your wedding.",
+                "image": "/images/templates/hospitality-cafe-bakery/wedding-1600.webp",
+                "imageAlt": "A tiered wedding cake",
+                "imageSide": "left",
+                "buttonLabel": "Ask about a tasting",
+                "buttonHref": "/order"
+              }
+            },
+            {
+              "id": "cupcakes",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Cupcakes & party treats",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/cupcakes-1600.webp",
+                    "alt": "Cupcakes for a party"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/cakes-1600.webp",
+                    "alt": "A celebration cake"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/wedding-1600.webp",
+                    "alt": "A tiered wedding cake"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Cake questions",
+                "items": [
+                  {
+                    "question": "How far ahead must I order?",
+                    "answer": "Two days for standard cakes, a week for custom designs and two weeks for weddings."
+                  },
+                  {
+                    "question": "Do you do eggless or vegan cakes?",
+                    "answer": "Yes — eggless and vegan chocolate and vanilla."
+                  },
+                  {
+                    "question": "Can you deliver?",
+                    "answer": "Yes, within 10 km for R80. Wedding cakes are delivered and set up."
                   }
                 ]
               }
@@ -350,9 +722,256 @@
         }
       },
       {
-        "key": "cakes",
-        "title": "Cakes",
-        "slug": "cakes",
+        "key": "bakery",
+        "title": "Bread & pastries",
+        "slug": "bakery",
+        "is_home": false,
+        "seo_title": "Sourdough, croissants and fresh bread daily",
+        "seo_description": "Sourdough and pastries baked every morning. Reserve your loaf on WhatsApp.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Bread & pastries",
+                "text": "Baked before sunrise, gone by the afternoon.",
+                "primaryLabel": "Visit the bakery",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/bread-1600.webp",
+                    "alt": "Sourdough loaves"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "bread",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Baked daily",
+                "intro": "",
+                "note": "",
+                "sections": [
+                  {
+                    "name": "Bread",
+                    "dishes": [
+                      {
+                        "name": "Country sourdough",
+                        "description": "48-hour ferment.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Seeded rye",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Ciabatta",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Farm loaf",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Pastries",
+                    "dishes": [
+                      {
+                        "name": "Butter croissant",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Pain au chocolat",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Cinnamon bun",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Koeksister (2)",
+                        "description": "On Saturdays.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "baker",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Up before the sun",
+                "text": "Our bakers start at 03:30 so the first loaves come out as we open the doors. We use stoneground flour, real butter and time — no premixes.",
+                "image": "/images/templates/hospitality-cafe-bakery/baker-1600.webp",
+                "imageAlt": "Our baker shaping dough",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "preorder",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Reserve your loaf",
+                "text": "Popular loaves sell out by 10:00 on Saturdays. WhatsApp us the day before and we’ll put yours aside."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "platters",
+        "title": "Office platters",
+        "slug": "platters",
+        "is_home": false,
+        "seo_title": "Office breakfast and lunch platters delivered",
+        "seo_description": "Pastry, sandwich and sweet platters for meetings, delivered next day.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Platters for meetings and events",
+                "text": "Breakfast and lunch platters, delivered to your office.",
+                "primaryLabel": "Order a platter",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/platter-1600.webp",
+                    "alt": "A platter of pastries for a meeting"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "platters",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Popular platters",
+                "intro": "Order by 15:00 the day before. Delivery within 10 km.",
+                "items": [
+                  {
+                    "name": "Breakfast platter",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Mini croissants and muffins",
+                      "Fresh fruit",
+                      "Serves 10"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Sandwich platter",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Four fillings",
+                      "Wraps and rolls",
+                      "Serves 10"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Sweet treats",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Brownies, slices and cookies",
+                      "Serves 12"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -365,8 +984,97 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Order a cake",
-                "buttonHref": "/cakes",
+                "buttonHref": "/order",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Questions",
+                "text": "Good to know before you visit or order.",
+                "primaryLabel": "Order a cake",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "FAQs",
+                "items": [
+                  {
+                    "question": "Do you have Wi-Fi?",
+                    "answer": "Yes, free for customers. Ask for the password at the counter."
+                  },
+                  {
+                    "question": "Is there seating outside?",
+                    "answer": "Yes, a small garden at the back."
+                  },
+                  {
+                    "question": "Do you cater for gluten-free?",
+                    "answer": "We bake gluten-free brownies and banana bread daily, but our kitchen uses wheat flour."
+                  },
+                  {
+                    "question": "Can I book a table?",
+                    "answer": "We don’t take bookings for under six people; groups can WhatsApp us."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "order",
+        "title": "Order & visit",
+        "slug": "order",
+        "is_home": false,
+        "seo_title": "Order a cake, platter or visit the café",
+        "seo_description": "Order a celebration cake or office platter, or find our café.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Order a cake or visit us",
+                "text": "Send the details and we’ll reply with a design and quote.",
+                "primaryLabel": "Order on WhatsApp",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
@@ -374,24 +1082,24 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Order a cake",
-                "intro": "Tell us about the celebration.",
+                "heading": "Order a cake or platter",
+                "intro": "We reply within a few hours, during opening times.",
                 "services": [
                   {
-                    "name": "Birthday"
+                    "name": "Celebration cake"
                   },
                   {
-                    "name": "Wedding"
-                  },
-                  {
-                    "name": "Baby shower"
+                    "name": "Wedding cake"
                   },
                   {
                     "name": "Cupcakes"
+                  },
+                  {
+                    "name": "Office platter"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Order",
+                "submitLabel": "Send my request",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
@@ -402,15 +1110,15 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Number of people",
+                    "label": "Number of guests",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Photo of a cake you like",
-                    "type": "file",
-                    "choices": "",
+                    "label": "Flavour",
+                    "type": "choice",
+                    "choices": "Vanilla, Chocolate, Red velvet, Carrot, Lemon",
                     "required": "no"
                   }
                 ]
@@ -421,12 +1129,132 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Call or WhatsApp the café.",
+                "heading": "Visit the café",
+                "intro": "Parking in the street out front.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
                 "email": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Next to the bookshop on Bulwer Road",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": "About the café",
+        "seo_description": "A neighbourhood café and bakery that bakes everything by hand.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a cake",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our story",
+                "text": "A neighbourhood café that started with one oven.",
+                "primaryLabel": "Visit us",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-cafe-bakery/baker-1600.webp",
+                    "alt": "Our baker shaping dough"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How it started",
+                "text": "We opened with one oven, four tables and a coffee machine we couldn’t really afford. The croissants sold out by nine every morning, so we bought a second oven, then a third. Today we bake more than 600 pastries a day — still by hand, still with real butter.\n\nOur coffee is roasted in Durban by a small roastery we visit every month, and our cakes are decorated by two cake artists who trained with us from school."
+              }
+            },
+            {
+              "id": "inside",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A place to stay a while",
+                "text": "Come for breakfast, stay for a second cup. We have plug points at the long table, a quiet corner for reading and a garden that’s perfect for slow Saturday mornings.",
+                "image": "/images/templates/hospitality-cafe-bakery/inside-1600.webp",
+                "imageAlt": "Inside the café",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "values",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What we believe",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "wheat",
+                    "title": "Real ingredients",
+                    "text": "Butter, stoneground flour, free-range eggs."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Kindness",
+                    "text": "Everyone is welcome, laptops included."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Less waste",
+                    "text": "Day-old bread goes to the shelter down the road."
+                  }
+                ]
               }
             },
             {
@@ -438,6 +1266,448 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Crumb & Co.",
+      "place": "Glenwood",
+      "blocks": {
+        "home:favourites": {
+          "sections": [
+            {
+              "name": "Most loved",
+              "dishes": [
+                {
+                  "name": "Crumb breakfast",
+                  "description": "Two eggs, bacon or mushrooms, toast and grilled tomato.",
+                  "price": 8900,
+                  "tags": []
+                },
+                {
+                  "name": "Avo on sourdough",
+                  "description": "Smashed avocado, feta, chilli and lemon.",
+                  "price": 8500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Butter croissant",
+                  "description": "",
+                  "price": 2800,
+                  "tags": []
+                },
+                {
+                  "name": "Cinnamon bun",
+                  "description": "",
+                  "price": 3200,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The croissants are as good as Paris. I’m not exaggerating.",
+              "name": "Thandeka N.",
+              "detail": "Regular",
+              "rating": 5
+            },
+            {
+              "quote": "Our wedding cake was perfect, and so was the service.",
+              "name": "Ryan & Megan",
+              "detail": "Wedding cake",
+              "rating": 5
+            },
+            {
+              "quote": "Best cappuccino in Glenwood and they know my order.",
+              "name": "Sipho D.",
+              "detail": "Every morning",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "Breakfast (until 11:30)",
+              "dishes": [
+                {
+                  "name": "Crumb breakfast",
+                  "description": "Two eggs, bacon or mushrooms, toast and grilled tomato.",
+                  "price": 8900,
+                  "tags": []
+                },
+                {
+                  "name": "Avo on sourdough",
+                  "description": "Smashed avocado, feta, chilli and lemon.",
+                  "price": 8500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Flapjack stack",
+                  "description": "Bacon and syrup, or berries and cream.",
+                  "price": 7900,
+                  "tags": []
+                },
+                {
+                  "name": "Granola bowl",
+                  "description": "Our own granola, yoghurt and seasonal fruit.",
+                  "price": 7200,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Lunch",
+              "dishes": [
+                {
+                  "name": "Chicken & mayo croissant",
+                  "description": "On a fresh butter croissant.",
+                  "price": 7500,
+                  "tags": []
+                },
+                {
+                  "name": "Toasted cheese & tomato",
+                  "description": "On our sourdough, with a side salad.",
+                  "price": 6500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Soup of the day",
+                  "description": "With a sourdough roll.",
+                  "price": 6900,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Coffee",
+              "dishes": [
+                {
+                  "name": "Cappuccino",
+                  "description": "Single origin, roasted in Durban.",
+                  "price": 3400,
+                  "tags": []
+                },
+                {
+                  "name": "Flat white",
+                  "description": "",
+                  "price": 3600,
+                  "tags": []
+                },
+                {
+                  "name": "Red cappuccino",
+                  "description": "Rooibos, caffeine-free.",
+                  "price": 3400,
+                  "tags": []
+                },
+                {
+                  "name": "Iced latte",
+                  "description": "",
+                  "price": 4200,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "From the bakery",
+              "dishes": [
+                {
+                  "name": "Butter croissant",
+                  "description": "",
+                  "price": 2800,
+                  "tags": []
+                },
+                {
+                  "name": "Cinnamon bun",
+                  "description": "",
+                  "price": 3200,
+                  "tags": []
+                },
+                {
+                  "name": "Lemon meringue slice",
+                  "description": "",
+                  "price": 4500,
+                  "tags": []
+                },
+                {
+                  "name": "Carrot cake slice",
+                  "description": "Cream cheese icing.",
+                  "price": 4800,
+                  "tags": [
+                    {
+                      "tag": "Contains nuts"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cakes:sizes": {
+          "items": [
+            {
+              "name": "Small — 15 cm",
+              "price": 45000,
+              "from": false,
+              "inclusions": [
+                "Serves 8–10",
+                "Two layers",
+                "Simple decoration"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Medium — 20 cm",
+              "price": 75000,
+              "from": false,
+              "inclusions": [
+                "Serves 15–20",
+                "Three layers",
+                "Custom decoration"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Large — 25 cm",
+              "price": 110000,
+              "from": false,
+              "inclusions": [
+                "Serves 30",
+                "Three layers",
+                "Custom decoration"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "bakery:bread": {
+          "sections": [
+            {
+              "name": "Bread",
+              "dishes": [
+                {
+                  "name": "Country sourdough",
+                  "description": "48-hour ferment.",
+                  "price": 6500,
+                  "tags": []
+                },
+                {
+                  "name": "Seeded rye",
+                  "description": "",
+                  "price": 7000,
+                  "tags": []
+                },
+                {
+                  "name": "Ciabatta",
+                  "description": "",
+                  "price": 4500,
+                  "tags": []
+                },
+                {
+                  "name": "Farm loaf",
+                  "description": "",
+                  "price": 3800,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Pastries",
+              "dishes": [
+                {
+                  "name": "Butter croissant",
+                  "description": "",
+                  "price": 2800,
+                  "tags": []
+                },
+                {
+                  "name": "Pain au chocolat",
+                  "description": "",
+                  "price": 3400,
+                  "tags": []
+                },
+                {
+                  "name": "Cinnamon bun",
+                  "description": "",
+                  "price": 3200,
+                  "tags": []
+                },
+                {
+                  "name": "Koeksister (2)",
+                  "description": "On Saturdays.",
+                  "price": 2500,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "platters:platters": {
+          "items": [
+            {
+              "name": "Breakfast platter",
+              "price": 65000,
+              "from": false,
+              "inclusions": [
+                "Mini croissants and muffins",
+                "Fresh fruit",
+                "Serves 10"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Sandwich platter",
+              "price": 78000,
+              "from": false,
+              "inclusions": [
+                "Four fillings",
+                "Wraps and rolls",
+                "Serves 10"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Sweet treats",
+              "price": 52000,
+              "from": false,
+              "inclusions": [
+                "Brownies, slices and cookies",
+                "Serves 12"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "order:contact": {
+          "address": "120 Bulwer Road, Glenwood, Durban",
+          "phone": "031 000 0017",
+          "whatsapp": "031 000 0017",
+          "email": ""
+        },
+        "order:hours": {
+          "hours": [
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "16:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "15:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "06:30",
+              "label": "doors open"
+            },
+            {
+              "value": "3,000+",
+              "label": "cakes made"
+            },
+            {
+              "value": "4.8★",
+              "label": "Google rating"
+            },
+            {
+              "value": "100%",
+              "label": "butter, no shortcuts"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Fresh bread Fridays: buy two sourdough loaves, get a third free."
+        }
+      }
+    }
   }
 }

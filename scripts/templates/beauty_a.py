@@ -121,7 +121,7 @@ t.page('braids', 'Braids & locs', [
         ('sparkles', 'Stitch braids', 'Sharp straight-back or freestyle designs, drawn with clean parts.'),
         ('sparkles', 'Locs', 'Starter locs, retwists and styling, from neat updos to barrel twists.'),
     ]),
-    image_text('size', 'Which size should I choose?', 'Large braids are quickest and lightest. Medium is our most popular — neat, versatile and easy to style up. Small braids take longest and last longest.\n\nNot sure? Send a photo of your hair and the look you like on WhatsApp, and your stylist will advise before you book.', locs, side='left', button=('Ask on WhatsApp', '/contact')),
+    image_text('size', 'Which size should I choose?', 'Large braids are quickest and lightest. Medium is our most popular — neat, versatile and easy to style up. Small braids take longest and last longest.\n\nNot sure? Send a photo of your hair and the look you like on WhatsApp, and your stylist will advise before you book.', locs, side='left', button=('Ask on WhatsApp', '/booking')),
     steps('aftercare', 'Make your braids last', [
         ('Sleep in silk', 'A satin bonnet or pillowcase stops frizz and keeps your parts neat.'),
         ('Moisturise the scalp', 'A light oil or braid spray every two to three days — never heavy grease.'),
@@ -185,11 +185,11 @@ t.page('about', 'About & stylists', [
 ], seo_title='About Glow Braids Studio and our stylists', seo_description='Six stylists trained in tension-free braiding and natural hair care.')
 
 t.page('bridal', 'Bridal & events', [
-    hero('split', 'Wedding hair, done calmly', 'Bridal updos, braided crowns and styling for your bridal party — in the studio or at your venue.', ('Ask about your date', '/contact'), images=[bride]),
+    hero('split', 'Wedding hair, done calmly', 'Bridal updos, braided crowns and styling for your bridal party — in the studio or at your venue.', ('Ask about your date', '/booking'), images=[bride]),
     offers(t, 'bridal', 'packages', 'Bridal packages', [
-        ('Bride', ['Trial styling session', 'Wedding-day styling', 'Pins, flowers or accessories fitted'], 1800, False, 'Enquire', '/contact'),
-        ('Bride & party', ['Bride package', 'Styling for up to 4 bridesmaids', 'A stylist at your venue'], 3800, True, 'Enquire', '/contact'),
-        ('Mother of the bride', ['Consultation', 'Elegant updo or set', 'Touch-up kit'], 650, False, 'Enquire', '/contact'),
+        ('Bride', ['Trial styling session', 'Wedding-day styling', 'Pins, flowers or accessories fitted'], 1800, False, 'Enquire', '/booking'),
+        ('Bride & party', ['Bride package', 'Styling for up to 4 bridesmaids', 'A stylist at your venue'], 3800, True, 'Enquire', '/booking'),
+        ('Mother of the bride', ['Consultation', 'Elegant updo or set', 'Touch-up kit'], 650, False, 'Enquire', '/booking'),
     ], intro='Travel within 20 km included.'),
     steps('plan', 'How we plan your wedding hair', [
         ('Tell us your date', 'We hold it for 48 hours while you decide.'),
@@ -197,7 +197,7 @@ t.page('bridal', 'Bridal & events', [
         ('Pay 50% to confirm', 'Your stylist is booked for your day.'),
         ('Relax on the day', 'We arrive early with everything we need.'),
     ]),
-    cta('enquire', 'Getting married?', 'Tell us your date and venue and we’ll send a quote.', 'Ask about your date', '/contact'),
+    cta('enquire', 'Getting married?', 'Tell us your date and venue and we’ll send a quote.', 'Ask about your date', '/booking'),
 ], seo_title='Bridal hair and wedding styling', seo_description='Bridal updos, braided crowns and bridal party styling, at our studio or your venue.')
 
 t.page('faqs', 'FAQs', [
@@ -207,7 +207,7 @@ t.page('faqs', 'FAQs', [
         ('Do you take card?', 'Card, cash, SnapScan and EFT.'),
         ('Is there parking?', 'Yes, free parking right outside the studio.'),
     ]),
-    cta('ask', 'Still wondering?', 'Ask us on WhatsApp — we usually reply within the hour.', 'Contact us', '/contact'),
+    cta('ask', 'Still wondering?', 'Ask us on WhatsApp — we usually reply within the hour.', 'Contact us', '/booking'),
 ], seo_title='FAQs — deposits, braiding hair, timing and kids', seo_description='Answers about deposits, braiding hair, how long styles take, and children’s hair.')
 
 t.page('booking', 'Book', [

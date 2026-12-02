@@ -164,24 +164,7 @@
               "props": {
                 "heading": "",
                 "note": "",
-                "items": [
-                  {
-                    "value": "4.9★",
-                    "label": "410 reviews"
-                  },
-                  {
-                    "value": "7",
-                    "label": "therapists"
-                  },
-                  {
-                    "value": "3",
-                    "label": "treatment suites"
-                  },
-                  {
-                    "value": "2014",
-                    "label": "pampering since"
-                  }
-                ]
+                "items": []
               }
             },
             {
@@ -1345,7 +1328,7 @@
                 "intro": "Choose a treatment, therapist and time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "fallbackHref": "#contact"
               }
             },
             {
@@ -1783,6 +1766,26 @@
             {
               "opens": "09:00",
               "closes": "15:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "4.9★",
+              "label": "410 reviews"
+            },
+            {
+              "value": "7",
+              "label": "therapists"
+            },
+            {
+              "value": "3",
+              "label": "treatment suites"
+            },
+            {
+              "value": "2014",
+              "label": "pampering since"
             }
           ]
         },

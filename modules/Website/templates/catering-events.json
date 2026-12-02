@@ -3,7 +3,7 @@
   "key": "catering-events",
   "name": "Event catering",
   "position": 1,
-  "description": "Generous and celebratory: weddings, funerals, parties and traditional ceremonies.",
+  "description": "Generous and celebratory: weddings, memorials, parties and traditional ceremonies, with menus, packages and quotes.",
   "definition": {
     "branding": {
       "primary": "#9A3412",
@@ -14,9 +14,29 @@
     "menus": {
       "header": [
         {
-          "label": "Sample menus",
+          "label": "Menus",
           "type": "page",
           "page": "menus"
+        },
+        {
+          "label": "Weddings",
+          "type": "page",
+          "page": "weddings"
+        },
+        {
+          "label": "Ceremonies",
+          "type": "page",
+          "page": "ceremonies"
+        },
+        {
+          "label": "Parties",
+          "type": "page",
+          "page": "parties"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         },
         {
           "label": "Get a quote",
@@ -25,6 +45,21 @@
         }
       ],
       "footer": [
+        {
+          "label": "Menus",
+          "type": "page",
+          "page": "menus"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Get a quote",
+          "type": "page",
+          "page": "quote"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Event catering — weddings, funerals and celebrations",
-        "seo_description": null,
+        "seo_title": "Wedding, ceremony and event catering in KZN",
+        "seo_description": "Catering for weddings, traditional ceremonies, memorials and parties, from 30 to 1,000 guests.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -69,25 +104,35 @@
               "version": 2,
               "props": {
                 "layout": "slideshow",
-                "heading": "Food your guests will talk about",
-                "text": "Weddings, memorials, birthdays and traditional ceremonies — cooked with love, served on time.",
+                "heading": "Food that brings everyone to the table",
+                "text": "Weddings, traditional ceremonies, memorials and parties — cooked with love, served with care, from 30 to 1,000 guests.",
                 "primaryLabel": "Get a quote",
                 "primaryHref": "/quote",
-                "secondaryLabel": "Sample menus",
+                "secondaryLabel": "See our menus",
                 "secondaryHref": "/menus",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "30 to 1,000 guests"
+                  },
+                  {
+                    "text": "Halaal on request"
+                  },
+                  {
+                    "text": "Staff, crockery and setup included"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/catering-events/spread-1600.webp",
-                    "alt": "A buffet table with many dishes"
+                    "alt": "A buffet spread at a wedding"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/setup-1600.webp",
+                    "alt": "Tables set for a reception"
                   },
                   {
                     "src": "/images/templates/catering-events/plated-1600.webp",
                     "alt": "A plated main course"
-                  },
-                  {
-                    "src": "/images/templates/catering-events/team-1600.webp",
-                    "alt": "Chefs serving guests at a function"
                   },
                   {
                     "src": "/images/templates/catering-events/dessert-1600.webp",
@@ -95,6 +140,16 @@
                   }
                 ],
                 "autoplay": false
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Trusted for the days that matter",
+                "note": "",
+                "items": []
               }
             },
             {
@@ -106,19 +161,34 @@
                 "intro": "",
                 "items": [
                   {
+                    "icon": "utensils",
+                    "title": "Generous portions",
+                    "text": "Nobody leaves hungry — we plan for seconds."
+                  },
+                  {
                     "icon": "heart",
-                    "title": "Cooked like at home",
-                    "text": "Traditional and modern dishes, made fresh on the day."
+                    "title": "Tradition, done right",
+                    "text": "Umembeso, lobola, umemulo and memorials, with the dishes your family expects."
                   },
                   {
                     "icon": "users",
-                    "title": "Staff included",
-                    "text": "Servers, chafing dishes and clean-up on request."
+                    "title": "Friendly, uniformed staff",
+                    "text": "Serving, clearing and washing up, so you can enjoy your day."
                   },
                   {
-                    "icon": "calendar",
-                    "title": "Big or small",
-                    "text": "From 30 to 1 000 guests."
+                    "icon": "check",
+                    "title": "Everything included",
+                    "text": "Chafing dishes, crockery, cutlery and linen."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Food safety first",
+                    "text": "Certified kitchen, trained staff and food kept hot or cold."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Clear quotes",
+                    "text": "Per-head prices with no surprises on the day."
                   }
                 ]
               }
@@ -128,34 +198,49 @@
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Menus per guest",
-                "intro": "",
+                "heading": "Popular packages",
+                "intro": "Per guest, for 100 guests or more. Smaller groups welcome — ask us.",
                 "items": [
-                  {
-                    "name": "Traditional",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Pap, samp, rice, chakalaka, salads, two meats, dessert",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
-                  },
                   {
                     "name": "Celebration buffet",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Three mains, sides, salads and desserts",
+                    "inclusions": [
+                      "Two meats, rice and pap",
+                      "Three salads",
+                      "Dessert",
+                      "Staff and crockery"
+                    ],
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Get a quote",
                     "buttonHref": "/quote"
                   },
                   {
-                    "name": "Plated dinner",
+                    "name": "Wedding feast",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Starter, main and dessert, served at the table",
+                    "inclusions": [
+                      "Canapés on arrival",
+                      "Three meats, four sides",
+                      "Dessert table",
+                      "Full service team"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Memorial lunch",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "One meat, rice and pap",
+                      "Two salads",
+                      "Juice",
+                      "Staff to serve"
+                    ],
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Get a quote",
@@ -165,28 +250,77 @@
               }
             },
             {
-              "id": "gallery",
+              "id": "story",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Cooking for families since 2010",
+                "text": "It started with Mama cooking for her church’s weddings. Word spread, and now our team caters for more than 60 events a year — but every pot is still seasoned the way she taught us.",
+                "image": "/images/templates/catering-events/chef-1600.webp",
+                "imageAlt": "Our head cook",
+                "imageSide": "right",
+                "buttonLabel": "Our story",
+                "buttonHref": "/about"
+              }
+            },
+            {
+              "id": "events",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "From recent events",
+                "heading": "Recent events",
                 "intro": "",
                 "images": [
                   {
                     "src": "/images/templates/catering-events/spread-1600.webp",
-                    "alt": "A buffet table with many dishes"
+                    "alt": "A buffet spread at a wedding"
                   },
                   {
                     "src": "/images/templates/catering-events/plated-1600.webp",
                     "alt": "A plated main course"
                   },
                   {
-                    "src": "/images/templates/catering-events/team-1600.webp",
-                    "alt": "Chefs serving guests at a function"
-                  },
-                  {
                     "src": "/images/templates/catering-events/dessert-1600.webp",
                     "alt": "A dessert table"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/ceremony-1600.webp",
+                    "alt": "Food for a traditional ceremony"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/setup-1600.webp",
+                    "alt": "Tables set for a reception"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/team-1600.webp",
+                    "alt": "Our team serving guests"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us about your event",
+                    "text": "Date, venue, number of guests and the kind of food you’d love."
+                  },
+                  {
+                    "title": "Get a quote in 24 hours",
+                    "text": "A clear per-head price with menu options."
+                  },
+                  {
+                    "title": "Tasting & deposit",
+                    "text": "Weddings get a tasting; a 50% deposit books your date."
+                  },
+                  {
+                    "title": "We cook, serve and clean",
+                    "text": "You enjoy the day."
                   }
                 ]
               }
@@ -196,17 +330,44 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What hosts say",
-                "items": []
+                "heading": "What families say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions families ask",
+                "items": [
+                  {
+                    "question": "How far ahead should we book?",
+                    "answer": "Three to six months for weddings in summer; two weeks for most other events."
+                  },
+                  {
+                    "question": "Do you bring crockery and staff?",
+                    "answer": "Yes, it’s included in our packages."
+                  },
+                  {
+                    "question": "Can you cook halaal or vegetarian?",
+                    "answer": "Yes — we have a halaal menu and plenty of vegetarian dishes."
+                  },
+                  {
+                    "question": "How far do you travel?",
+                    "answer": "Anywhere in KZN; travel beyond 50 km is quoted separately."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
               "type": "CallToAction",
               "version": 1,
               "props": {
                 "heading": "Planning an event?",
-                "text": "Tell us the date and guests — we’ll send a menu and price.",
+                "text": "Tell us the date and number of guests — we’ll reply within 24 hours.",
                 "buttonLabel": "Get a quote",
                 "buttonHref": "/quote"
               }
@@ -222,8 +383,709 @@
       },
       {
         "key": "menus",
-        "title": "Sample menus",
+        "title": "Menus",
         "slug": "menus",
+        "is_home": false,
+        "seo_title": "Catering menus — meats, sides, salads and desserts",
+        "seo_description": "Choose your dishes for weddings and events: halaal and vegetarian options available.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our menus",
+                "text": "Mix and match, or let us suggest a menu for your event.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/plated-1600.webp",
+                    "alt": "A plated main course"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Choose your dishes",
+                "intro": "",
+                "note": "Prices depend on your menu and number of guests — see our packages or ask for a quote.",
+                "sections": [
+                  {
+                    "name": "Meats",
+                    "dishes": [
+                      {
+                        "name": "Roast chicken",
+                        "description": "Herb-roasted, falling off the bone.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Halaal"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Beef stew",
+                        "description": "Slow-cooked with vegetables.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Lamb curry",
+                        "description": "Durban-style, medium heat.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Braai meat",
+                        "description": "Boerewors, chops and chicken.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Starch",
+                    "dishes": [
+                      {
+                        "name": "Yellow rice with raisins",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Pap and chakalaka",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Samp and beans",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Roast potatoes",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Salads & sides",
+                    "dishes": [
+                      {
+                        "name": "Beetroot salad",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Coleslaw",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Potato salad",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Roast vegetables",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Desserts",
+                    "dishes": [
+                      {
+                        "name": "Malva pudding & custard",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Trifle",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Fruit salad & ice cream",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "food",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "On the table",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/spread-1600.webp",
+                    "alt": "A buffet spread at a wedding"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/salads-1600.webp",
+                    "alt": "Fresh salads in bowls"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/braai-1600.webp",
+                    "alt": "Meat on the braai at a party"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/canapes-1600.webp",
+                    "alt": "Canapés on a tray"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/dessert-1600.webp",
+                    "alt": "A dessert table"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "weddings",
+        "title": "Weddings",
+        "slug": "weddings",
+        "is_home": false,
+        "seo_title": "Wedding catering packages",
+        "seo_description": "Buffet, feast and plated wedding packages with a tasting and full service team.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Wedding catering",
+                "text": "From canapés on arrival to the last slice of cake.",
+                "primaryLabel": "Get a wedding quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/setup-1600.webp",
+                    "alt": "Tables set for a reception"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Wedding packages",
+                "intro": "Per guest, from 100 guests. Includes crockery, cutlery and linen.",
+                "items": [
+                  {
+                    "name": "Classic",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Buffet: two meats, four sides",
+                      "Dessert",
+                      "Service team"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Feast",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Canapés on arrival",
+                      "Three meats, five sides",
+                      "Dessert table",
+                      "Service team"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Plated",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Three-course plated meal",
+                      "Waiters per table",
+                      "Coffee & tea"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "On your wedding day",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Setup",
+                    "text": "We arrive four hours early to set up the kitchen and buffet."
+                  },
+                  {
+                    "title": "Welcome",
+                    "text": "Canapés and drinks as guests arrive."
+                  },
+                  {
+                    "title": "The meal",
+                    "text": "Served hot, on time, with seconds."
+                  },
+                  {
+                    "title": "Clean up",
+                    "text": "We pack up and leave the venue tidy."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tasting",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A tasting before you decide",
+                "text": "Couples booking a wedding package come in for a tasting of up to six dishes, so you know exactly what your guests will enjoy.",
+                "image": "/images/templates/catering-events/plated-1600.webp",
+                "imageAlt": "A plated main course",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "ceremonies",
+        "title": "Ceremonies & memorials",
+        "slug": "ceremonies",
+        "is_home": false,
+        "seo_title": "Catering for traditional ceremonies and memorials",
+        "seo_description": "Umembeso, lobola, umemulo, memorials and unveilings, catered with respect.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Traditional ceremonies & memorials",
+                "text": "Respectful service and the food your family expects.",
+                "primaryLabel": "Ask for a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/ceremony-1600.webp",
+                    "alt": "Food for a traditional ceremony"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "ceremonies",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "We cater for",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Umembeso & lobola",
+                    "text": "Traditional dishes cooked in big pots, served with care."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Umemulo & coming-of-age",
+                    "text": "Feasts for the whole community."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Memorials & after-tears",
+                    "text": "Simple, generous meals with staff who serve quietly."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Unveilings",
+                    "text": "Lunches for family and guests after the ceremony."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "memorial",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "When you need us quickly",
+                "text": "We understand that memorials are often arranged within days. Call us — we can usually confirm within a few hours and keep the menu simple and dignified.",
+                "image": "/images/templates/catering-events/memorial-1600.webp",
+                "imageAlt": "A respectful memorial lunch",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "cultural",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Your traditions, your way",
+                "text": "Every family does things differently. Tell us how your ceremony runs — who eats first, which dishes are served when, and anything we should know — and our team will follow it respectfully."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "parties",
+        "title": "Parties & corporate",
+        "slug": "parties",
+        "is_home": false,
+        "seo_title": "Party and year-end function catering",
+        "seo_description": "Braai parties, finger food and buffets for birthdays and year-end functions.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Parties, birthdays and year-end functions",
+                "text": "Braais, finger food and buffets for 30 guests and more.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/braai-1600.webp",
+                    "alt": "Meat on the braai at a party"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Party menus",
+                "intro": "Per guest, from 30 guests.",
+                "items": [
+                  {
+                    "name": "Braai party",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Three braai meats",
+                      "Pap, chakalaka and salads",
+                      "Braai master"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Finger food",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Eight snacks per person",
+                      "Sweet treats",
+                      "Serving staff"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "food",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Party food",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/braai-1600.webp",
+                    "alt": "Meat on the braai at a party"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/canapes-1600.webp",
+                    "alt": "Canapés on a tray"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/dessert-1600.webp",
+                    "alt": "A dessert table"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": "About us — a family catering business since 2010",
+        "seo_description": "Family recipes, a certified kitchen and a team of 25.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our story",
+                "text": "A family kitchen that grew one event at a time.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/chef-1600.webp",
+                    "alt": "Our head cook"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How we started",
+                "text": "Mama started cooking for weddings at her church in 2010, with borrowed pots and her sisters as staff. Today we have a certified kitchen, a fleet of vans and a team of 25 — and every recipe still comes from her notebook."
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The team",
+                "intro": "",
+                "people": []
+              }
+            },
+            {
+              "id": "work",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Our team at work",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-events/team-1600.webp",
+                    "alt": "Our team serving guests"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/setup-1600.webp",
+                    "alt": "Tables set for a reception"
+                  },
+                  {
+                    "src": "/images/templates/catering-events/spread-1600.webp",
+                    "alt": "A buffet spread at a wedding"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -241,105 +1103,48 @@
               }
             },
             {
-              "id": "menu",
-              "type": "FoodMenu",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Questions",
+                "text": "Everything you need to plan with confidence.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Sample menu",
-                "intro": "Every menu is made to order — tell us what you love.",
-                "note": "Halaal, vegetarian and other needs on request.",
-                "sections": [
+                "heading": "FAQs",
+                "items": [
                   {
-                    "name": "Mains",
-                    "dishes": [
-                      {
-                        "name": "Beef stew",
-                        "description": "Slow-cooked",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Roast chicken",
-                        "description": "Herb and lemon",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Lamb curry",
-                        "description": "Mild or hot",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
+                    "question": "What’s the minimum number of guests?",
+                    "answer": "30 guests for most packages."
                   },
                   {
-                    "name": "Sides",
-                    "dishes": [
-                      {
-                        "name": "Pap & chakalaka",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Samp & beans",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Yellow rice",
-                        "description": "With raisins",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
+                    "question": "What’s included?",
+                    "answer": "Food, serving staff, chafing dishes, crockery, cutlery and linen. Tables, chairs and décor can be added."
                   },
                   {
-                    "name": "Salads",
-                    "dishes": [
-                      {
-                        "name": "Beetroot salad",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Coleslaw",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Potato salad",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
+                    "question": "How do payments work?",
+                    "answer": "50% deposit to book, the balance seven days before the event."
                   },
                   {
-                    "name": "Desserts",
-                    "dishes": [
-                      {
-                        "name": "Malva pudding",
-                        "description": "With custard",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Trifle",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Fruit platter",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
+                    "question": "Can we bring our own cake?",
+                    "answer": "Yes, and we’ll cut and serve it for you."
+                  },
+                  {
+                    "question": "What if guest numbers change?",
+                    "answer": "Final numbers are needed 7 days before the event."
                   }
                 ]
               }
@@ -358,8 +1163,8 @@
         "title": "Get a quote",
         "slug": "quote",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Get a catering quote",
+        "seo_description": "Tell us your date and number of guests for a quote within 24 hours.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -374,31 +1179,48 @@
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Get a quote",
+                "text": "Tell us about your event — we reply within 24 hours.",
+                "primaryLabel": "Call us",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
               "id": "quote",
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Get a quote",
-                "intro": "Tell us about your event.",
+                "heading": "Your event",
+                "intro": "No obligation.",
                 "services": [
                   {
                     "name": "Wedding"
                   },
                   {
-                    "name": "Memorial / funeral"
-                  },
-                  {
-                    "name": "Birthday"
-                  },
-                  {
                     "name": "Traditional ceremony"
                   },
                   {
-                    "name": "Corporate event"
+                    "name": "Memorial"
+                  },
+                  {
+                    "name": "Party"
+                  },
+                  {
+                    "name": "Corporate function"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Get my quote",
+                "submitLabel": "Send my request",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
@@ -415,15 +1237,15 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Venue / area",
+                    "label": "Venue / town",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Staff and equipment?",
-                    "type": "choice",
-                    "choices": "Food only, Food and servers, Full service",
+                    "label": "Halaal needed?",
+                    "type": "yesno",
+                    "choices": "",
                     "required": "no"
                   }
                 ]
@@ -435,11 +1257,23 @@
               "version": 1,
               "props": {
                 "heading": "Contact us",
-                "intro": "Call or WhatsApp to talk about your menu.",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
                 "email": ""
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Where we cater",
+                "intro": "Across KZN.",
+                "areas": [],
+                "note": "",
+                "mapQuery": ""
               }
             },
             {
@@ -451,6 +1285,375 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mama’s Table Catering",
+      "place": "Pietermaritzburg",
+      "blocks": {
+        "home:packages": {
+          "items": [
+            {
+              "name": "Celebration buffet",
+              "price": 18500,
+              "from": false,
+              "inclusions": [
+                "Two meats, rice and pap",
+                "Three salads",
+                "Dessert",
+                "Staff and crockery"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Wedding feast",
+              "price": 32000,
+              "from": false,
+              "inclusions": [
+                "Canapés on arrival",
+                "Three meats, four sides",
+                "Dessert table",
+                "Full service team"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Memorial lunch",
+              "price": 12000,
+              "from": false,
+              "inclusions": [
+                "One meat, rice and pap",
+                "Two salads",
+                "Juice",
+                "Staff to serve"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "400 guests at our wedding and the food was still hot at the end. Everyone asked for their number.",
+              "name": "Zanele & Mandla",
+              "detail": "Wedding",
+              "rating": 5
+            },
+            {
+              "quote": "They handled my father’s memorial with so much respect. One less thing to worry about.",
+              "name": "Busi N.",
+              "detail": "Memorial",
+              "rating": 5
+            },
+            {
+              "quote": "The umembeso food was exactly how gogo would make it.",
+              "name": "Thobeka M.",
+              "detail": "Umembeso",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "menus:menu": {
+          "sections": [
+            {
+              "name": "Meats",
+              "dishes": [
+                {
+                  "name": "Roast chicken",
+                  "description": "Herb-roasted, falling off the bone.",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Halaal"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beef stew",
+                  "description": "Slow-cooked with vegetables.",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Lamb curry",
+                  "description": "Durban-style, medium heat.",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Braai meat",
+                  "description": "Boerewors, chops and chicken.",
+                  "price": 0,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Starch",
+              "dishes": [
+                {
+                  "name": "Yellow rice with raisins",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Pap and chakalaka",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                },
+                {
+                  "name": "Samp and beans",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                },
+                {
+                  "name": "Roast potatoes",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Salads & sides",
+              "dishes": [
+                {
+                  "name": "Beetroot salad",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                },
+                {
+                  "name": "Coleslaw",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Potato salad",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Roast vegetables",
+                  "description": "",
+                  "price": 0,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Desserts",
+              "dishes": [
+                {
+                  "name": "Malva pudding & custard",
+                  "description": "",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Trifle",
+                  "description": "",
+                  "price": 0,
+                  "tags": []
+                },
+                {
+                  "name": "Fruit salad & ice cream",
+                  "description": "",
+                  "price": 0,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "weddings:packages": {
+          "items": [
+            {
+              "name": "Classic",
+              "price": 26000,
+              "from": false,
+              "inclusions": [
+                "Buffet: two meats, four sides",
+                "Dessert",
+                "Service team"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Feast",
+              "price": 32000,
+              "from": false,
+              "inclusions": [
+                "Canapés on arrival",
+                "Three meats, five sides",
+                "Dessert table",
+                "Service team"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Plated",
+              "price": 42000,
+              "from": false,
+              "inclusions": [
+                "Three-course plated meal",
+                "Waiters per table",
+                "Coffee & tea"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "parties:packages": {
+          "items": [
+            {
+              "name": "Braai party",
+              "price": 16500,
+              "from": false,
+              "inclusions": [
+                "Three braai meats",
+                "Pap, chakalaka and salads",
+                "Braai master"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Finger food",
+              "price": 14000,
+              "from": false,
+              "inclusions": [
+                "Eight snacks per person",
+                "Sweet treats",
+                "Serving staff"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Mama Nomvula",
+              "role": "Founder & head cook",
+              "bio": "Still tastes every pot before it leaves the kitchen.",
+              "photo": "/images/templates/catering-events/chef-1600.webp"
+            }
+          ]
+        },
+        "quote:contact": {
+          "address": "22 Church Street, Pietermaritzburg",
+          "phone": "033 000 0033",
+          "whatsapp": "033 000 0033",
+          "email": ""
+        },
+        "quote:areas": {
+          "areas": [
+            {
+              "name": "Pietermaritzburg"
+            },
+            {
+              "name": "Durban"
+            },
+            {
+              "name": "Howick"
+            },
+            {
+              "name": "Richmond"
+            },
+            {
+              "name": "Ladysmith"
+            },
+            {
+              "name": "Midlands"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "900+",
+              "label": "events catered"
+            },
+            {
+              "value": "15 years",
+              "label": "in business"
+            },
+            {
+              "value": "4.9★",
+              "label": "client rating"
+            },
+            {
+              "value": "1,000",
+              "label": "guests at our biggest wedding"
+            }
+          ]
+        }
+      }
+    }
   }
 }

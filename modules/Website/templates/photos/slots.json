@@ -104,43 +104,99 @@
     }
   },
   "hospitality-hotel": {
-    "garden": {
-      "shows": "The garden, pool or view guests enjoy",
-      "search": "lodge garden pool Africa"
-    },
     "hero": {
       "shows": "The guesthouse or lodge from outside, in good light",
-      "search": "guesthouse exterior Africa"
-    },
-    "lounge": {
-      "shows": "A comfortable lounge or breakfast area",
-      "search": "hotel lounge interior"
+      "search": "guesthouse exterior sunset"
     },
     "room-1": {
       "shows": "A made-up bedroom, bright and inviting",
-      "search": "hotel bedroom"
+      "search": "hotel bedroom bright"
     },
     "room-2": {
       "shows": "A second room type or bathroom detail",
-      "search": "hotel room bathroom"
+      "search": "hotel twin room"
+    },
+    "room-3": {
+      "shows": "A family room with extra beds",
+      "search": "hotel family room"
+    },
+    "bathroom": {
+      "shows": "A bathroom with a bath or shower",
+      "search": "hotel bathroom bathtub"
+    },
+    "garden": {
+      "shows": "The garden, pool or view guests enjoy",
+      "search": "guesthouse garden pool"
+    },
+    "lounge": {
+      "shows": "A comfortable lounge or breakfast area",
+      "search": "guesthouse lounge fireplace"
+    },
+    "breakfast": {
+      "shows": "A cooked breakfast or breakfast spread",
+      "search": "hotel breakfast table"
+    },
+    "area": {
+      "shows": "The landscape or attraction near the lodge",
+      "search": "mountains landscape south africa golden"
+    },
+    "events": {
+      "shows": "A small wedding or function at the venue",
+      "search": "small garden wedding reception"
+    },
+    "host": {
+      "shows": "The owners or hosts, welcoming",
+      "search": "guesthouse hosts couple welcome"
+    },
+    "hike": {
+      "shows": "Guests hiking or cycling nearby",
+      "search": "hiking trail mountains people"
     }
   },
   "hospitality-restaurant": {
+    "room": {
+      "shows": "The dining room with guests or set tables",
+      "search": "restaurant dining room evening"
+    },
     "dish-1": {
       "shows": "A signature dish, plated, close up",
-      "search": "African food plate"
+      "search": "grilled steak plated restaurant"
     },
     "dish-2": {
       "shows": "A second dish or a spread of food on the table",
-      "search": "African dishes table spread"
+      "search": "sharing plates restaurant table"
+    },
+    "dish-3": {
+      "shows": "A fish or seafood dish, plated",
+      "search": "grilled fish plated restaurant"
     },
     "kitchen": {
       "shows": "A cook at work in the kitchen",
-      "search": "Black chef cooking kitchen"
+      "search": "chef cooking restaurant kitchen flames"
     },
-    "room": {
-      "shows": "The dining room with guests or set tables",
-      "search": "restaurant interior diners"
+    "chef": {
+      "shows": "The head chef, portrait in the kitchen",
+      "search": "black chef portrait kitchen"
+    },
+    "bar": {
+      "shows": "The bar with drinks being poured",
+      "search": "restaurant bar cocktails bartender"
+    },
+    "dessert": {
+      "shows": "A dessert, plated",
+      "search": "dessert plated restaurant"
+    },
+    "private": {
+      "shows": "A long table set for a private dinner or function",
+      "search": "long table dinner party restaurant"
+    },
+    "terrace": {
+      "shows": "Guests on an outdoor terrace or patio",
+      "search": "restaurant terrace outdoor dining friends"
+    },
+    "waiter": {
+      "shows": "A waiter serving guests at a table",
+      "search": "waiter serving food restaurant"
     }
   },
   "mechanics-panel-auto-electrical": {
@@ -182,29 +238,89 @@
   "retail-boutique": {
     "look-1": {
       "shows": "A styled outfit or product, fashion-shoot quality",
-      "search": "African fashion model"
+      "search": "black woman fashion outfit editorial"
     },
     "look-2": {
       "shows": "A second look or product",
-      "search": "African print fashion"
+      "search": "african print dress fashion"
     },
     "look-3": {
       "shows": "A third look, accessories or a detail",
-      "search": "fashion accessories"
+      "search": "fashion accessories bag jewellery"
     },
     "store": {
       "shows": "The shop floor or rails, inviting",
-      "search": "boutique clothing store"
+      "search": "boutique clothing rails interior"
+    },
+    "styling": {
+      "shows": "A stylist helping a client choose an outfit",
+      "search": "personal stylist client boutique"
+    },
+    "fitting": {
+      "shows": "A client in the fitting room or mirror",
+      "search": "fitting room mirror boutique"
+    },
+    "shoes": {
+      "shows": "Shoes on display",
+      "search": "shoes display boutique"
+    },
+    "denim": {
+      "shows": "Denim or casual wear on a rail",
+      "search": "denim jeans rail store"
+    },
+    "evening": {
+      "shows": "An evening dress or formal look",
+      "search": "evening gown elegant woman"
+    },
+    "packaging": {
+      "shows": "A gift-wrapped order or shopping bag",
+      "search": "luxury shopping bag packaging"
+    },
+    "designer": {
+      "shows": "A local designer sewing or sketching",
+      "search": "african fashion designer studio"
     }
   },
   "retail-general-store": {
     "counter": {
       "shows": "A shopkeeper at the counter serving a customer",
-      "search": "African shopkeeper store"
+      "search": "shopkeeper serving customer counter"
     },
     "shelves": {
       "shows": "Well-stocked shelves",
-      "search": "grocery shelves"
+      "search": "general store shelves"
+    },
+    "hardware": {
+      "shows": "Hardware: tools, nails, paint",
+      "search": "hardware store tools shelves"
+    },
+    "farm": {
+      "shows": "Animal feed bags and farm supplies",
+      "search": "animal feed bags farm store"
+    },
+    "school": {
+      "shows": "School shoes, uniforms and stationery",
+      "search": "school stationery supplies shop"
+    },
+    "kitchen": {
+      "shows": "Pots, buckets and kitchenware",
+      "search": "pots kitchenware shop"
+    },
+    "gas": {
+      "shows": "LP gas cylinders for refill or exchange",
+      "search": "lpg gas cylinders store"
+    },
+    "outside": {
+      "shows": "The front of a country general store",
+      "search": "country general store front"
+    },
+    "team": {
+      "shows": "Shop staff, friendly, in the aisles",
+      "search": "store staff smiling aisle"
+    },
+    "delivery": {
+      "shows": "Goods loaded onto a bakkie for a farm delivery",
+      "search": "bakkie loaded supplies farm"
     }
   },
   "salon-hair-braids": {
@@ -631,29 +747,89 @@
   "catering-events": {
     "spread": {
       "shows": "A generous buffet spread at an event",
-      "search": "African buffet catering"
+      "search": "african wedding buffet food"
     },
     "plated": {
       "shows": "A beautifully plated main course",
-      "search": "plated food catering"
+      "search": "plated main course event catering"
     },
     "team": {
       "shows": "Catering staff serving guests at a wedding or function",
-      "search": "catering staff serving"
+      "search": "catering staff serving guests"
     },
     "dessert": {
       "shows": "A dessert table or wedding cake",
       "search": "dessert table wedding"
+    },
+    "ceremony": {
+      "shows": "Food for a traditional ceremony (umembeso, lobola, umemulo)",
+      "search": "traditional african ceremony food pots"
+    },
+    "braai": {
+      "shows": "Meat cooking on a braai or spit at an event",
+      "search": "braai meat event"
+    },
+    "canapes": {
+      "shows": "Canapés or finger food on a tray",
+      "search": "canapes finger food tray"
+    },
+    "setup": {
+      "shows": "Tables set with linen and décor for a reception",
+      "search": "wedding reception tables decor"
+    },
+    "chef": {
+      "shows": "The head cook or caterer, portrait",
+      "search": "african woman chef portrait"
+    },
+    "memorial": {
+      "shows": "A simple, respectful buffet for a memorial or after-tears",
+      "search": "simple buffet lunch community hall"
+    },
+    "salads": {
+      "shows": "Bowls of fresh salads and sides",
+      "search": "salads bowls buffet"
     }
   },
   "catering-corporate": {
     "platter": {
       "shows": "A meeting platter: wraps, sandwiches and fruit",
-      "search": "catering platter sandwiches"
+      "search": "sandwich wrap platter meeting"
     },
     "lunchbox": {
       "shows": "Neatly packed lunch boxes ready to deliver",
-      "search": "lunch boxes delivery"
+      "search": "packed lunch boxes"
+    },
+    "hero": {
+      "shows": "Colleagues enjoying a catered lunch in an office",
+      "search": "office team lunch catering"
+    },
+    "breakfast": {
+      "shows": "Breakfast platter: pastries, fruit, yoghurt",
+      "search": "breakfast platter pastries fruit"
+    },
+    "conference": {
+      "shows": "A buffet at a conference or training day",
+      "search": "conference buffet lunch"
+    },
+    "yearend": {
+      "shows": "A year-end function with guests and food",
+      "search": "corporate year end party dinner"
+    },
+    "delivery": {
+      "shows": "A driver delivering catering to an office",
+      "search": "catering delivery office"
+    },
+    "salad": {
+      "shows": "A healthy salad or grain bowl",
+      "search": "healthy salad bowl"
+    },
+    "kitchen": {
+      "shows": "A professional catering kitchen at work",
+      "search": "commercial kitchen chefs preparing food"
+    },
+    "coffee": {
+      "shows": "A coffee and tea station at a meeting",
+      "search": "coffee station conference"
     }
   },
   "catering-home-kitchen": {
@@ -667,41 +843,161 @@
     },
     "cook": {
       "shows": "The cook in a home kitchen, smiling",
-      "search": "African woman cooking kitchen"
+      "search": "african woman cooking home kitchen smiling"
+    },
+    "hero": {
+      "shows": "A generous home-cooked plate: meat, pap or rice and veg",
+      "search": "african home cooked meal plate"
+    },
+    "braai": {
+      "shows": "Raw braai meat pack: boerewors, chops, chicken",
+      "search": "braai meat pack raw"
+    },
+    "stew": {
+      "shows": "A pot of stew or curry on the stove",
+      "search": "beef stew pot"
+    },
+    "kota": {
+      "shows": "A kota or bunny chow",
+      "search": "kota sandwich south african"
+    },
+    "baking": {
+      "shows": "Homemade scones, muffins or rusks",
+      "search": "homemade scones muffins"
+    },
+    "collect": {
+      "shows": "A customer collecting a food order at the door",
+      "search": "food order pickup customer smiling"
+    },
+    "family": {
+      "shows": "A family sharing a meal at home",
+      "search": "african family dinner table"
     }
   },
   "spaza-corner-shop": {
     "hero": {
       "shows": "A friendly shopkeeper at the counter of a local shop",
-      "search": "spaza shop owner counter"
+      "search": "shopkeeper counter local shop africa"
     },
     "shelves": {
       "shows": "Neat, well-stocked shelves of everyday groceries",
-      "search": "grocery shelves stocked"
+      "search": "grocery shelves small shop"
+    },
+    "bread": {
+      "shows": "Fresh loaves of bread",
+      "search": "fresh bread loaves shop"
+    },
+    "airtime": {
+      "shows": "A customer paying at the till with a phone",
+      "search": "customer paying phone shop counter"
+    },
+    "drinks": {
+      "shows": "A fridge full of cold drinks",
+      "search": "drinks fridge shop"
+    },
+    "snacks": {
+      "shows": "Snacks, chips and sweets on display",
+      "search": "snacks chips sweets display shop"
+    },
+    "fruit": {
+      "shows": "Fresh fruit and veg at the shop entrance",
+      "search": "fruit vegetables shop entrance"
+    },
+    "kids": {
+      "shows": "Children buying something at the shop",
+      "search": "children buying sweets shop"
+    },
+    "outside": {
+      "shows": "The front of a small neighbourhood shop",
+      "search": "township shop front"
+    },
+    "delivery": {
+      "shows": "A small grocery delivery being carried to a home",
+      "search": "grocery bag delivery home"
     }
   },
   "grocery-fresh-market": {
     "produce": {
       "shows": "Crates of fresh, colourful fruit and vegetables",
-      "search": "fresh vegetables market Africa"
+      "search": "fresh vegetables market crates"
     },
     "stall": {
       "shows": "The stall or shop with customers choosing produce",
-      "search": "fruit vegetable market stall"
+      "search": "fresh produce market shoppers"
     },
     "box": {
       "shows": "A packed box of mixed fruit and vegetables",
-      "search": "vegetable box"
+      "search": "vegetable box delivery"
+    },
+    "farmer": {
+      "shows": "A local farmer harvesting vegetables",
+      "search": "african farmer harvesting vegetables"
+    },
+    "fruit": {
+      "shows": "Ripe seasonal fruit on display",
+      "search": "mangoes oranges fruit market"
+    },
+    "greens": {
+      "shows": "Leafy greens and herbs",
+      "search": "spinach herbs bunches market"
+    },
+    "potatoes": {
+      "shows": "Bags of potatoes and onions",
+      "search": "potatoes onions sacks market"
+    },
+    "delivery": {
+      "shows": "A fresh box being delivered to a home",
+      "search": "grocery box delivery door"
+    },
+    "juice": {
+      "shows": "Fresh juices or smoothies",
+      "search": "fresh fruit juice bottles"
+    },
+    "restaurant": {
+      "shows": "Bulk produce for a restaurant or school kitchen",
+      "search": "restaurant kitchen vegetables delivery"
     }
   },
   "grocery-wholesale": {
     "hero": {
       "shows": "A warehouse floor with pallets of bulk groceries",
-      "search": "warehouse groceries pallets"
+      "search": "warehouse pallets groceries"
     },
     "loading": {
       "shows": "Bulk stock being loaded onto a bakkie or truck",
-      "search": "loading truck goods"
+      "search": "loading bakkie boxes warehouse"
+    },
+    "maize": {
+      "shows": "Stacked bags of maize meal / mealie meal",
+      "search": "maize meal bags stacked"
+    },
+    "oil": {
+      "shows": "Cases of cooking oil",
+      "search": "cooking oil bottles bulk"
+    },
+    "drinks": {
+      "shows": "Cases of soft drinks stacked",
+      "search": "soft drink cases stacked"
+    },
+    "spaza": {
+      "shows": "A small shop owner with a trolley of stock",
+      "search": "shop owner trolley wholesale"
+    },
+    "counter": {
+      "shows": "Staff at the wholesale till or counter",
+      "search": "wholesale store cashier"
+    },
+    "rice": {
+      "shows": "Bags of rice and sugar in bulk",
+      "search": "rice sugar bags bulk"
+    },
+    "cleaning": {
+      "shows": "Bulk cleaning products and toiletries",
+      "search": "cleaning products shelves bulk"
+    },
+    "event": {
+      "shows": "Bulk food and drinks for a wedding or funeral",
+      "search": "catering supplies bulk event"
     }
   },
   "beauty-supply-store": {
@@ -1260,11 +1556,47 @@
   "retail-gifts-homeware": {
     "hero": {
       "shows": "Styled homeware: baskets, ceramics, cushions",
-      "search": "African homeware baskets ceramics"
+      "search": "african homeware baskets ceramics styled"
     },
     "maker": {
       "shows": "A maker weaving or crafting",
-      "search": "African woman weaving basket"
+      "search": "woman weaving basket africa"
+    },
+    "baskets": {
+      "shows": "Woven baskets",
+      "search": "woven baskets african"
+    },
+    "ceramics": {
+      "shows": "Handmade ceramic bowls or mugs",
+      "search": "handmade ceramic bowls"
+    },
+    "cushions": {
+      "shows": "Printed cushions on a sofa",
+      "search": "printed cushions sofa"
+    },
+    "candles": {
+      "shows": "Scented candles",
+      "search": "scented candles jars"
+    },
+    "giftbox": {
+      "shows": "A gift box beautifully wrapped",
+      "search": "gift box wrapped ribbon kraft"
+    },
+    "corporate": {
+      "shows": "Branded corporate gift hampers",
+      "search": "corporate gift hamper"
+    },
+    "beads": {
+      "shows": "Handmade beaded jewellery",
+      "search": "african beaded jewellery"
+    },
+    "table": {
+      "shows": "A dinner table styled with homeware",
+      "search": "table setting homeware styled"
+    },
+    "studio": {
+      "shows": "The shop or studio interior",
+      "search": "homeware shop interior"
     }
   },
   "fitness-yoga-dance": {
@@ -1300,15 +1632,47 @@
   "hospitality-cafe-bakery": {
     "hero": {
       "shows": "Coffee and fresh pastries on a café table",
-      "search": "coffee pastries cafe"
+      "search": "coffee croissant cafe table"
     },
     "cakes": {
       "shows": "A celebration cake from the bakery",
-      "search": "celebration cake bakery"
+      "search": "birthday cake bakery"
     },
     "inside": {
       "shows": "Inside the café, warm and busy",
-      "search": "cosy cafe interior Africa"
+      "search": "cosy cafe interior people"
+    },
+    "barista": {
+      "shows": "A barista making coffee, latte art",
+      "search": "barista latte art"
+    },
+    "croissant": {
+      "shows": "A tray of fresh croissants or pastries",
+      "search": "fresh croissants tray bakery"
+    },
+    "bread": {
+      "shows": "Fresh sourdough and bread loaves",
+      "search": "sourdough bread loaves bakery"
+    },
+    "cupcakes": {
+      "shows": "Decorated cupcakes",
+      "search": "decorated cupcakes"
+    },
+    "breakfast": {
+      "shows": "A café breakfast plate",
+      "search": "cafe breakfast eggs avocado toast"
+    },
+    "platter": {
+      "shows": "A platter of pastries or sandwiches for an office",
+      "search": "pastry platter catering"
+    },
+    "baker": {
+      "shows": "A baker shaping dough early in the morning",
+      "search": "baker kneading dough"
+    },
+    "wedding": {
+      "shows": "A tiered wedding cake",
+      "search": "wedding cake tiers"
     }
   },
   "trades-builder-renovations": {

@@ -3,7 +3,7 @@
   "key": "spaza-corner-shop",
   "name": "Corner shop",
   "position": 1,
-  "description": "Friendly and local: what’s in stock, opening hours and airtime at the counter.",
+  "description": "Friendly and local: what’s in stock, specials, opening hours, airtime and electricity at the counter.",
   "definition": {
     "branding": {
       "primary": "#B91C1C",
@@ -14,9 +14,19 @@
     "menus": {
       "header": [
         {
-          "label": "What we stock",
+          "label": "In stock",
           "type": "page",
           "page": "stock"
+        },
+        {
+          "label": "Airtime & services",
+          "type": "page",
+          "page": "services"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         },
         {
           "label": "Order",
@@ -25,6 +35,31 @@
         }
       ],
       "footer": [
+        {
+          "label": "In stock",
+          "type": "page",
+          "page": "stock"
+        },
+        {
+          "label": "Delivery",
+          "type": "page",
+          "page": "delivery"
+        },
+        {
+          "label": "Save at month-end",
+          "type": "page",
+          "page": "saving"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Corner shop — groceries, airtime and electricity",
-        "seo_description": null,
+        "seo_title": "Corner shop — groceries, airtime and delivery | {{business}}",
+        "seo_description": "Bread, milk, groceries, airtime, data and electricity, open 06:00–21:00 with free local delivery.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,22 +93,9 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
+                "buttonLabel": "Order on WhatsApp",
                 "buttonHref": "/order",
                 "sticky": true
-              }
-            },
-            {
-              "id": "promo",
-              "type": "PromotionBanner",
-              "version": 1,
-              "props": {
-                "text": "Bread and milk delivered fresh every morning",
-                "linkLabel": "Order on WhatsApp",
-                "linkHref": "/order",
-                "tone": "brand",
-                "starts": "",
-                "ends": ""
               }
             },
             {
@@ -82,24 +104,374 @@
               "version": 2,
               "props": {
                 "layout": "split",
-                "heading": "Everything you need, around the corner",
-                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late.",
-                "primaryLabel": "WhatsApp an order",
+                "heading": "Your shop around the corner",
+                "text": "Bread, milk, airtime and electricity — open early, open late, and happy to deliver to your door.",
+                "primaryLabel": "Order on WhatsApp",
                 "primaryHref": "/order",
-                "secondaryLabel": "What we stock",
+                "secondaryLabel": "What’s in stock",
                 "secondaryHref": "/stock",
                 "facts": [
                   {
-                    "text": "Open 06:00–21:00"
+                    "text": "Open 06:00 to 21:00 every day"
                   },
                   {
-                    "text": "Airtime and electricity"
+                    "text": "Airtime, data and electricity"
+                  },
+                  {
+                    "text": "Free delivery nearby"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/spaza-corner-shop/hero-1600.webp",
-                    "alt": "The shop counter with shelves behind"
+                    "alt": "The shopkeeper at the counter"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Part of the neighbourhood",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why neighbours shop here",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "Open early and late",
+                    "text": "Bread from 06:00 and open until 21:00."
+                  },
+                  {
+                    "icon": "phone",
+                    "title": "Airtime, data, electricity",
+                    "text": "All networks, plus prepaid electricity tokens."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Delivery to your door",
+                    "text": "Free within 1 km — send your list on WhatsApp."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Fair prices",
+                    "text": "Specials every week, posted here and on the door."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Friendly faces",
+                    "text": "We know your name and your usual."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Card and cash",
+                    "text": "Pay by card, cash or a quick EFT."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "stock",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Everyday basics",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-6"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "More than groceries",
+                "text": "Buy airtime and data for any network, prepaid electricity, and send or collect money — all at the counter. Ask us about paying your accounts.",
+                "image": "/images/templates/spaza-corner-shop/airtime-1600.webp",
+                "imageAlt": "Buying airtime at the till",
+                "imageSide": "right",
+                "buttonLabel": "Services",
+                "buttonHref": "/services"
+              }
+            },
+            {
+              "id": "shop",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the shop",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/shelves-1600.webp",
+                    "alt": "Well-stocked shelves"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/bread-1600.webp",
+                    "alt": "Fresh bread on the counter"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/drinks-1600.webp",
+                    "alt": "A fridge of cold drinks"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/snacks-1600.webp",
+                    "alt": "Snacks and sweets"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/fruit-1600.webp",
+                    "alt": "Fruit and veg at the door"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/outside-1600.webp",
+                    "alt": "The shop from the street"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Order on WhatsApp",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Send your list",
+                    "text": "Or a voice note."
+                  },
+                  {
+                    "title": "We pack it",
+                    "text": "And send the total."
+                  },
+                  {
+                    "title": "Pay on delivery",
+                    "text": "Cash or card."
+                  },
+                  {
+                    "title": "Delivered",
+                    "text": "Usually within the hour."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "What neighbours say",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "See specials",
+                "linkHref": "/stock",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Need something now?",
+                "text": "Send your list on WhatsApp — delivered within the hour.",
+                "buttonLabel": "Order on WhatsApp",
+                "buttonHref": "/order"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "stock",
+        "title": "In stock & specials",
+        "slug": "stock",
+        "is_home": false,
+        "seo_title": "What’s in stock and this week’s specials",
+        "seo_description": "Everyday basics and weekly specials at your corner shop.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order on WhatsApp",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "In stock & specials",
+                "text": "Everyday basics and this week’s specials.",
+                "primaryLabel": "Order on WhatsApp",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/shelves-1600.webp",
+                    "alt": "Well-stocked shelves"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "products",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Specials",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12"
+              }
+            },
+            {
+              "id": "basics",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Everyday prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Bread, white",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bread, brown",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Milk, 1 L",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Paraffin, 1 L",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Candles, 6",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Sugar, 2.5 kg",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "services",
+        "title": "Airtime & services",
+        "slug": "services",
+        "is_home": false,
+        "seo_title": "Airtime, data, electricity and money transfers",
+        "seo_description": "Buy airtime, data and prepaid electricity, send money and pay accounts at the counter.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order on WhatsApp",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Airtime, data and electricity",
+                "text": "At the counter, every day from 06:00 to 21:00.",
+                "primaryLabel": "Visit us",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/airtime-1600.webp",
+                    "alt": "Buying airtime at the till"
                   }
                 ],
                 "autoplay": false
@@ -114,66 +486,53 @@
                 "intro": "",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "Open early and late",
-                    "text": "Before work and after — every day."
+                    "icon": "phone",
+                    "title": "Airtime & data",
+                    "text": "Vodacom, MTN, Cell C and Telkom."
                   },
                   {
-                    "icon": "star",
-                    "title": "Airtime, data and electricity",
-                    "text": "All networks and prepaid electricity."
+                    "icon": "sparkles",
+                    "title": "Prepaid electricity",
+                    "text": "Tokens printed or sent to your phone."
                   },
                   {
-                    "icon": "heart",
-                    "title": "Order on WhatsApp",
-                    "text": "Send your list; collect it packed, or ask about delivery nearby."
+                    "icon": "wallet",
+                    "title": "Send & collect money",
+                    "text": "Quick and safe money transfers."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Pay accounts",
+                    "text": "Pay your DStv and other accounts."
                   }
                 ]
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "electricity",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Specials this week",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-6"
+                "heading": "Buying electricity",
+                "text": "Bring your meter number or the last slip you bought. Tell us how much you want to buy, pay at the till and we’ll print the token and send it to your phone. Type the twenty digits into your meter and press enter — the units load straight away. If the meter says the token was rejected, come back with the slip and we’ll check it with the supplier while you wait."
               }
             },
             {
-              "id": "stock",
-              "type": "ImageText",
+              "id": "money",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Stocked for the neighbourhood",
-                "text": "Tell people what you always have: fresh bread, cold drinks, maize meal, paraffin, household basics — and anything special you bring in.",
-                "image": "/images/templates/spaza-corner-shop/shelves-1600.webp",
-                "imageAlt": "Shelves stocked with groceries",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Sending money",
+                "text": "Send money to family anywhere in South Africa: bring your ID and the cellphone number of the person receiving it. They get an SMS with a code and can collect at any participating shop or ATM, usually within minutes."
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
+              "id": "safety",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Open every day, including public holidays."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the shop",
-                "address": "",
-                "landmark": "Tell people what the shop is next to — a school, a church or a taxi stop.",
-                "showMap": true
+                "heading": "Safe and quick",
+                "text": "Tokens and airtime are sent straight to your phone with a printed slip. Keep your slip until the token works — if anything goes wrong, we’ll sort it out."
               }
             },
             {
@@ -186,9 +545,83 @@
         }
       },
       {
-        "key": "stock",
-        "title": "What we stock",
-        "slug": "stock",
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": "About the shop",
+        "seo_description": "A family-run corner shop serving the street since 2010.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order on WhatsApp",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "About Mama Joy’s",
+                "text": "Fifteen years on the same corner.",
+                "primaryLabel": "Order on WhatsApp",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/outside-1600.webp",
+                    "alt": "The shop from the street"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Our story",
+                "text": "Mama Joy opened the shop from her front room in 2010 with a fridge and a few shelves. Today the whole street shops here — and her grandchildren help after school. We still open at 06:00 so everyone can get fresh bread before work."
+              }
+            },
+            {
+              "id": "kids",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A shop for the whole street",
+                "text": "We sponsor the local soccer team’s oranges and keep a list for neighbours who need a little help at month-end.",
+                "image": "/images/templates/spaza-corner-shop/kids-1600.webp",
+                "imageAlt": "Children buying sweets",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -200,74 +633,62 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
+                "buttonLabel": "Order on WhatsApp",
                 "buttonHref": "/order",
                 "sticky": true
               }
             },
             {
-              "id": "stock",
-              "type": "ServicesPrices",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Delivery, payment and opening hours.",
+                "primaryLabel": "Order on WhatsApp",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Always in stock",
-                "intro": "",
-                "note": "Prices change with our suppliers; ask in the shop.",
+                "heading": "FAQs",
                 "items": [
                   {
-                    "name": "Bread & milk",
-                    "description": "Delivered fresh every morning",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "question": "Do you deliver?",
+                    "answer": "Yes, free within 1 km. Further away, R15."
                   },
                   {
-                    "name": "Maize meal, rice & flour",
-                    "description": "All the main sizes",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "question": "Can I pay by card?",
+                    "answer": "Yes — card, cash or EFT."
                   },
                   {
-                    "name": "Cold drinks & snacks",
-                    "description": "From the fridge",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Household",
-                    "description": "Soap, paraffin, candles, matches",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Airtime & data",
-                    "description": "All networks",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Prepaid electricity",
-                    "description": "Bring your meter number",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "question": "Are you open on public holidays?",
+                    "answer": "Yes, usually 07:00 to 18:00."
                   }
                 ]
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "delivery",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Specials",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-9"
+                "heading": "Delivered by our team",
+                "text": "Our delivery is done on foot or by bicycle by people from the neighbourhood.",
+                "image": "/images/templates/spaza-corner-shop/delivery-1600.webp",
+                "imageAlt": "A delivery to a neighbour",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -281,11 +702,11 @@
       },
       {
         "key": "order",
-        "title": "Order",
+        "title": "Order & visit",
         "slug": "order",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Order or visit",
+        "seo_description": "Send your order on WhatsApp or visit the shop.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -294,9 +715,26 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
+                "buttonLabel": "Order on WhatsApp",
                 "buttonHref": "/order",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Order or visit",
+                "text": "WhatsApp your list, or pop in.",
+                "primaryLabel": "WhatsApp us",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
@@ -304,21 +742,30 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Send your order",
-                "intro": "Type your list; we’ll confirm the total and when it’s ready.",
+                "heading": "Your order",
+                "intro": "We confirm the total on WhatsApp.",
                 "services": [
                   {
-                    "name": "Collect"
+                    "name": "Groceries"
                   },
                   {
-                    "name": "Deliver nearby"
+                    "name": "Bread & milk"
+                  },
+                  {
+                    "name": "Other"
                   }
                 ],
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Send my order",
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
+                  {
+                    "label": "Your address",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
                   {
                     "label": "Your list",
                     "type": "long",
@@ -342,6 +789,199 @@
               }
             },
             {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Opposite the clinic",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "delivery",
+        "title": "Delivery",
+        "slug": "delivery",
+        "is_home": false,
+        "seo_title": "Grocery delivery to your door",
+        "seo_description": "Free delivery within 1 km, usually within the hour.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order on WhatsApp",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Delivery to your door",
+                "text": "Free within 1 km, usually within the hour.",
+                "primaryLabel": "Order on WhatsApp",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/delivery-1600.webp",
+                    "alt": "A delivery to a neighbour"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Send your list",
+                    "text": "A message or voice note is fine."
+                  },
+                  {
+                    "title": "We confirm",
+                    "text": "What we have and the total."
+                  },
+                  {
+                    "title": "We deliver",
+                    "text": "Usually within the hour."
+                  },
+                  {
+                    "title": "Pay at the door",
+                    "text": "Cash or card."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "times",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Delivery times",
+                "text": "We deliver from 07:00 to 20:00 every day. Early-morning bread and milk orders can be sent the night before and we’ll drop them off when we open. For older neighbours, we’re happy to take a weekly order over the phone and deliver it every Friday."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "saving",
+        "title": "Save at month-end",
+        "slug": "saving",
+        "is_home": false,
+        "seo_title": "Month-end saving tips and combo packs",
+        "seo_description": "Combo packs and tips to stretch your month-end budget.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order on WhatsApp",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Save at month-end",
+                "text": "Small ways to stretch your budget.",
+                "primaryLabel": "See specials",
+                "primaryHref": "/stock",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/shelves-1600.webp",
+                    "alt": "Well-stocked shelves"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "tips",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Our tips",
+                "text": "Buy maize meal, rice and sugar in bigger bags when they’re on special — they keep for months. Check our specials board every Monday. Ask about our month-end combo packs: bread, milk, eggs and maize meal together cost less than buying them separately.\n\nShare a bulk pack with a neighbour, and buy airtime bundles instead of single top-ups — bundles go much further."
+              }
+            },
+            {
+              "id": "combos",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Month-end combos",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Breakfast combo",
+                    "description": "Bread, milk, eggs, margarine.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Family staples",
+                    "description": "Maize meal 10 kg, rice 2 kg, oil 2 L, sugar 2.5 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
@@ -350,6 +990,266 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mama Joy’s Shop",
+      "place": "Khayelitsha",
+      "blocks": {
+        "home:stock": {
+          "samples": [
+            {
+              "name": "Bread, white loaf",
+              "price_cents": 1800,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/bread-1600.webp"
+            },
+            {
+              "name": "Milk, 2 L",
+              "price_cents": 3400,
+              "compare_at_cents": 3800,
+              "photo": "/images/templates/spaza-corner-shop/shelves-1600.webp"
+            },
+            {
+              "name": "Cold drink, 2 L",
+              "price_cents": 2500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/drinks-1600.webp"
+            },
+            {
+              "name": "Maize meal, 5 kg",
+              "price_cents": 5900,
+              "compare_at_cents": 6500,
+              "photo": "/images/templates/spaza-corner-shop/shelves-1600.webp"
+            },
+            {
+              "name": "Eggs, 6",
+              "price_cents": 2400,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/shelves-1600.webp"
+            },
+            {
+              "name": "Chips & sweets",
+              "price_cents": 1000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/snacks-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Mama Joy delivers my bread and milk before work. What would we do without her?",
+              "name": "Sindiswa N.",
+              "detail": "Neighbour",
+              "rating": 5
+            },
+            {
+              "quote": "Always has airtime and electricity, even at 20:00.",
+              "name": "Lwazi P.",
+              "detail": "Regular",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            }
+          ]
+        },
+        "stock:products": {
+          "samples": [
+            {
+              "name": "Bread, white loaf",
+              "price_cents": 1800,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/bread-1600.webp"
+            },
+            {
+              "name": "Milk, 2 L",
+              "price_cents": 3400,
+              "compare_at_cents": 3800,
+              "photo": "/images/templates/spaza-corner-shop/shelves-1600.webp"
+            },
+            {
+              "name": "Cold drink, 2 L",
+              "price_cents": 2500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/drinks-1600.webp"
+            },
+            {
+              "name": "Maize meal, 5 kg",
+              "price_cents": 5900,
+              "compare_at_cents": 6500,
+              "photo": "/images/templates/spaza-corner-shop/shelves-1600.webp"
+            },
+            {
+              "name": "Eggs, 6",
+              "price_cents": 2400,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/shelves-1600.webp"
+            },
+            {
+              "name": "Chips & sweets",
+              "price_cents": 1000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/snacks-1600.webp"
+            }
+          ]
+        },
+        "stock:basics": {
+          "items": [
+            {
+              "name": "Bread, white",
+              "description": "",
+              "duration": "",
+              "price": 1800,
+              "from": false
+            },
+            {
+              "name": "Bread, brown",
+              "description": "",
+              "duration": "",
+              "price": 1700,
+              "from": false
+            },
+            {
+              "name": "Milk, 1 L",
+              "description": "",
+              "duration": "",
+              "price": 1900,
+              "from": false
+            },
+            {
+              "name": "Paraffin, 1 L",
+              "description": "",
+              "duration": "",
+              "price": 2800,
+              "from": false
+            },
+            {
+              "name": "Candles, 6",
+              "description": "",
+              "duration": "",
+              "price": 3000,
+              "from": false
+            },
+            {
+              "name": "Sugar, 2.5 kg",
+              "description": "",
+              "duration": "",
+              "price": 5500,
+              "from": false
+            }
+          ]
+        },
+        "order:contact": {
+          "address": "23 Lansdowne Road, Khayelitsha",
+          "phone": "073 000 0073",
+          "whatsapp": "073 000 0073",
+          "email": ""
+        },
+        "order:hours": {
+          "hours": [
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            }
+          ]
+        },
+        "saving:combos": {
+          "items": [
+            {
+              "name": "Breakfast combo",
+              "description": "Bread, milk, eggs, margarine.",
+              "duration": "",
+              "price": 8500,
+              "from": false
+            },
+            {
+              "name": "Family staples",
+              "description": "Maize meal 10 kg, rice 2 kg, oil 2 L, sugar 2.5 kg.",
+              "duration": "",
+              "price": 29900,
+              "from": false
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "15 years",
+              "label": "on this corner"
+            },
+            {
+              "value": "06:00",
+              "label": "fresh bread"
+            },
+            {
+              "value": "7 days",
+              "label": "a week"
+            },
+            {
+              "value": "Free",
+              "label": "delivery within 1 km"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Weekend special: 2 loaves and 2 L milk for R65."
+        }
+      }
+    }
   }
 }

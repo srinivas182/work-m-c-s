@@ -3,7 +3,7 @@
   "key": "grocery-fresh-market",
   "name": "Fresh produce market",
   "position": 2,
-  "description": "Fresh and colourful: fruit, vegetables and the day’s specials, with order-ahead boxes.",
+  "description": "Fresh and colourful: fruit, vegetables and the day’s specials, with order-ahead boxes and delivery.",
   "definition": {
     "branding": {
       "primary": "#15803D",
@@ -19,12 +19,47 @@
           "page": "specials"
         },
         {
-          "label": "Order a box",
+          "label": "Fresh boxes",
           "type": "page",
           "page": "boxes"
+        },
+        {
+          "label": "Our farmers",
+          "type": "page",
+          "page": "farmers"
+        },
+        {
+          "label": "For businesses",
+          "type": "page",
+          "page": "trade"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
         }
       ],
       "footer": [
+        {
+          "label": "Specials",
+          "type": "page",
+          "page": "specials"
+        },
+        {
+          "label": "Boxes",
+          "type": "page",
+          "page": "boxes"
+        },
+        {
+          "label": "Recipes",
+          "type": "page",
+          "page": "recipes"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +83,734 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Fresh produce — fruit and vegetables, weekly boxes",
+        "seo_title": "Fresh fruit and vegetables — boxes delivered | {{business}}",
+        "seo_description": "Fresh local produce at fair prices, with fruit and veg boxes delivered on Tuesdays and Fridays.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/boxes",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Fresh from the farm, every morning",
+                "text": "Fruit and vegetables picked this week by local farmers — on our tables at the market, or packed in a box for your door.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "This week’s specials",
+                "secondaryHref": "/specials",
+                "facts": [
+                  {
+                    "text": "Delivery on Tuesdays and Fridays"
+                  },
+                  {
+                    "text": "Farmers within 80 km"
+                  },
+                  {
+                    "text": "Bulk prices for restaurants"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/produce-1600.webp",
+                    "alt": "Crates of fresh fruit and vegetables"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Fresh, local, fair",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why shop with us",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "Picked this week",
+                    "text": "Most produce reaches us within two days of harvest."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Local farmers paid fairly",
+                    "text": "We buy direct, so more of your rand goes to the grower."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Better than supermarket prices",
+                    "text": "Fewer middlemen means lower prices."
+                  },
+                  {
+                    "icon": "package",
+                    "title": "Boxes to your door",
+                    "text": "Choose a box size and we pack the best of the week."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Bulk for businesses",
+                    "text": "Restaurants, schools and caterers get trade prices."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Freshness promise",
+                    "text": "Not happy with something? We’ll replace it."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "specials",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "This week’s specials",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-6"
+              }
+            },
+            {
+              "id": "farmers",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Meet the farmers",
+                "text": "We work with more than forty small farmers around Limpopo. We visit their farms, agree fair prices upfront and collect twice a week, so their vegetables reach you at their best.",
+                "image": "/images/templates/grocery-fresh-market/farmer-1600.webp",
+                "imageAlt": "A farmer in the field",
+                "imageSide": "right",
+                "buttonLabel": "Our farmers",
+                "buttonHref": "/farmers"
+              }
+            },
+            {
+              "id": "boxes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Fresh boxes",
+                "intro": "Free delivery within 10 km on orders over R250.",
+                "items": [
+                  {
+                    "name": "Small box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "8–10 seasonal items",
+                      "Feeds 1–2 for a week"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/boxes"
+                  },
+                  {
+                    "name": "Medium box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "12–15 items",
+                      "Feeds a family of 4"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/boxes"
+                  },
+                  {
+                    "name": "Large box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "18–20 items",
+                      "For big families"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/boxes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "market",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "At the market",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/stall-1600.webp",
+                    "alt": "Customers choosing produce"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/fruit-1600.webp",
+                    "alt": "A pile of ripe mangoes and oranges"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/greens-1600.webp",
+                    "alt": "Bunches of spinach and herbs"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/potatoes-1600.webp",
+                    "alt": "Bags of potatoes and onions"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/juice-1600.webp",
+                    "alt": "Fresh juice and smoothies"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/produce-1600.webp",
+                    "alt": "Crates of fresh fruit and vegetables"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How boxes work",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose a box",
+                    "text": "Small, medium or large."
+                  },
+                  {
+                    "title": "Pick a day",
+                    "text": "Tuesday or Friday."
+                  },
+                  {
+                    "title": "We pack it fresh",
+                    "text": "The morning of delivery."
+                  },
+                  {
+                    "title": "Delivered to you",
+                    "text": "Or collect at the market."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "What customers say",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "See specials",
+                "linkHref": "/specials",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Fresh food at your door",
+                "text": "Order a box by Monday or Thursday at 18:00.",
+                "buttonLabel": "Order a box",
+                "buttonHref": "/boxes"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "specials",
+        "title": "Specials",
+        "slug": "specials",
+        "is_home": false,
+        "seo_title": "Weekly fruit and vegetable specials",
+        "seo_description": "This week’s best prices on fresh, local fruit and vegetables.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/boxes",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "This week’s specials",
+                "text": "The freshest picks at the best prices — changes every Monday.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/fruit-1600.webp",
+                    "alt": "A pile of ripe mangoes and oranges"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "products",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Specials",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12"
+              }
+            },
+            {
+              "id": "season",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What’s in season now",
+                "text": "In summer: mangoes, litchis, tomatoes, green beans and sweetcorn. In winter: citrus, butternut, cabbage and sweet potatoes. Eating in season means better flavour and better prices."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "boxes",
+        "title": "Fresh boxes",
+        "slug": "boxes",
+        "is_home": false,
+        "seo_title": "Fruit and vegetable boxes delivered",
+        "seo_description": "Small, medium, large and fruit boxes delivered on Tuesdays and Fridays.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/boxes",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Fresh boxes",
+                "text": "A box of the week’s best, packed the morning it’s delivered.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/box-1600.webp",
+                    "alt": "A packed box of fruit and veg"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "boxes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Choose your box",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Small box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "8–10 seasonal items",
+                      "Feeds 1–2"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/boxes"
+                  },
+                  {
+                    "name": "Medium box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "12–15 items",
+                      "Feeds 4"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/boxes"
+                  },
+                  {
+                    "name": "Large box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "18–20 items",
+                      "Feeds 6+"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/boxes"
+                  },
+                  {
+                    "name": "Fruit box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Seasonal fruit only",
+                      "Great for lunchboxes"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/boxes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Order a box",
+                "intro": "We confirm on WhatsApp with payment details.",
+                "services": [
+                  {
+                    "name": "Small box"
+                  },
+                  {
+                    "name": "Medium box"
+                  },
+                  {
+                    "name": "Large box"
+                  },
+                  {
+                    "name": "Fruit box"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Delivery day",
+                    "type": "choice",
+                    "choices": "Tuesday, Friday",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Address",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Every week?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "delivery",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Delivered fresh",
+                "text": "Boxes are packed the morning of delivery and reach you by 15:00. Not home? We’ll leave it with security or a neighbour.",
+                "image": "/images/templates/grocery-fresh-market/delivery-1600.webp",
+                "imageAlt": "A box being delivered to a door",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "farmers",
+        "title": "Our farmers",
+        "slug": "farmers",
+        "is_home": false,
+        "seo_title": "Our local farmers",
+        "seo_description": "We buy direct from more than forty small farmers around Limpopo.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/boxes",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Our farmers",
+                "text": "Small farms, fair prices, fresh food.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/farmer-1600.webp",
+                    "alt": "A farmer in the field"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How we work with farmers",
+                "text": "We agree prices with farmers before they plant, so they know what they’ll earn. We collect twice a week, pay within seven days and help with packaging and transport. Many of our farmers have doubled their planting since joining us."
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Where your food grows",
+                "intro": "Farms within 80 km of the market.",
+                "areas": [],
+                "note": "",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "trade",
+        "title": "Restaurants & schools",
+        "slug": "trade",
+        "is_home": false,
+        "seo_title": "Bulk produce for restaurants and schools",
+        "seo_description": "Trade prices and next-morning delivery for restaurants, schools and caterers.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/boxes",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Bulk produce for restaurants, schools and caterers",
+                "text": "Trade prices, daily delivery and a dedicated account manager.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/restaurant-1600.webp",
+                    "alt": "Produce delivered to a restaurant kitchen"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Trade prices (sample)",
+                "intro": "",
+                "note": "Prices change weekly. Accounts get a price list every Monday.",
+                "items": [
+                  {
+                    "name": "Tomatoes, 10 kg crate",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Onions, 10 kg pocket",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Potatoes, 10 kg",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cabbage, each",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How trade orders work",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Open an account",
+                    "text": "Takes a day."
+                  },
+                  {
+                    "title": "Order by 16:00",
+                    "text": "On WhatsApp or email."
+                  },
+                  {
+                    "title": "Delivered by 08:00",
+                    "text": "The next morning."
+                  },
+                  {
+                    "title": "Pay in 14 days",
+                    "text": "Weekly statements."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -68,130 +830,101 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Fresh from the farm this morning",
-                "text": "Fruit and vegetables bought fresh every day — choose in store, or order a box for the week.",
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Boxes, delivery and freshness.",
                 "primaryLabel": "Order a box",
                 "primaryHref": "/boxes",
-                "secondaryLabel": "Today’s specials",
-                "secondaryHref": "/specials",
+                "secondaryLabel": "",
+                "secondaryHref": "",
                 "facts": [],
-                "images": [
-                  {
-                    "src": "/images/templates/grocery-fresh-market/produce-1600.webp",
-                    "alt": "Crates of fresh vegetables"
-                  },
-                  {
-                    "src": "/images/templates/grocery-fresh-market/stall-1600.webp",
-                    "alt": "The market stall with customers"
-                  },
-                  {
-                    "src": "/images/templates/grocery-fresh-market/box-1600.webp",
-                    "alt": "A box of mixed vegetables"
-                  }
-                ],
+                "images": [],
                 "autoplay": false
               }
             },
             {
-              "id": "how",
-              "type": "Steps",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Weekly boxes, simply",
-                "intro": "",
+                "heading": "FAQs",
                 "items": [
                   {
-                    "title": "Choose a box",
-                    "text": "Small, family or the big one."
+                    "question": "Can I choose what goes in my box?",
+                    "answer": "Boxes are packed with the week’s best, but tell us what you don’t like and we’ll swap it."
                   },
                   {
-                    "title": "Order by Thursday",
-                    "text": "On WhatsApp or here."
+                    "question": "Where do you deliver?",
+                    "answer": "Within 15 km of the market; free over R250."
                   },
                   {
-                    "title": "Collect on Saturday",
-                    "text": "Or we deliver nearby."
+                    "question": "How do I pay?",
+                    "answer": "EFT, card on delivery or cash at the market."
+                  },
+                  {
+                    "question": "What if something isn’t fresh?",
+                    "answer": "Send a photo on WhatsApp and we’ll replace it with your next order."
                   }
                 ]
               }
             },
             {
-              "id": "boxes",
-              "type": "Packages",
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit us",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": "Visit the market",
+        "seo_description": "Opening hours, address and directions.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
               "version": 1,
               "props": {
-                "heading": "Weekly boxes",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "Small box",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "For one or two: seasonal fruit and veg",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Order",
-                    "buttonHref": "/boxes"
-                  },
-                  {
-                    "name": "Family box",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "For four: the week’s fruit, veg and potatoes",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Order",
-                    "buttonHref": "/boxes"
-                  },
-                  {
-                    "name": "Big box",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Bigger families and spaza owners",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Order",
-                    "buttonHref": "/boxes"
-                  }
-                ]
+                "buttonLabel": "Order a box",
+                "buttonHref": "/boxes",
+                "sticky": true
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Today’s specials",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-6"
+                "layout": "centered",
+                "heading": "Visit the market",
+                "text": "Come early for the best choice.",
+                "primaryLabel": "Get directions",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "contact",
+              "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Why shop with us",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "heart",
-                    "title": "Fresh every day",
-                    "text": "We buy at the market each morning."
-                  },
-                  {
-                    "icon": "users",
-                    "title": "Local farmers",
-                    "text": "We buy from small farmers where we can."
-                  },
-                  {
-                    "icon": "check",
-                    "title": "Fair prices",
-                    "text": "Prices on every crate."
-                  }
-                ]
+                "heading": "Contact us",
+                "intro": "Order on WhatsApp.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
               }
             },
             {
@@ -200,7 +933,7 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": "Market hours change in winter; check here first."
+                "note": "Public holidays: please check with us."
               }
             },
             {
@@ -208,9 +941,9 @@
               "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Find the market",
+                "heading": "Find us",
                 "address": "",
-                "landmark": "",
+                "landmark": "Next to the taxi rank",
                 "showMap": true
               }
             },
@@ -224,12 +957,12 @@
         }
       },
       {
-        "key": "specials",
-        "title": "Specials",
-        "slug": "specials",
+        "key": "recipes",
+        "title": "Cook with the season",
+        "slug": "recipes",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Seasonal recipes and storage tips",
+        "seo_description": "Simple recipes and storage tips for the fruit and vegetables in your box.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -244,103 +977,52 @@
               }
             },
             {
-              "id": "intro",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Cook with the season",
+                "text": "Simple ideas for what’s in your box this week.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/greens-1600.webp",
+                    "alt": "Bunches of spinach and herbs"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "spinach",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "This week’s specials",
-                "text": "Fresh deals every week — come in early for the best choice."
+                "heading": "Creamed spinach in ten minutes",
+                "text": "Wash and chop a bunch of spinach. Fry an onion in butter until soft, add the spinach and a pinch of salt, and stir until it wilts. Add two tablespoons of cream or a spoon of cream cheese, a grating of nutmeg and black pepper. Serve with pap and wors, or stir through pasta."
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "tomato",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Specials",
-                "intro": "Prices for this week; while stocks last.",
-                "category": "",
-                "limit": "up-to-12"
+                "heading": "Tomato and onion relish",
+                "text": "Fry two sliced onions slowly until golden. Add six chopped tomatoes, a teaspoon of sugar, a little chilli and salt. Simmer for twenty minutes until thick. It keeps for a week in the fridge and goes with everything from eggs to braai meat."
               }
             },
             {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "boxes",
-        "title": "Order a box",
-        "slug": "boxes",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
+              "id": "storage",
+              "type": "Text",
               "version": 1,
               "props": {
-                "buttonLabel": "Order a box",
-                "buttonHref": "/boxes",
-                "sticky": true
-              }
-            },
-            {
-              "id": "quote",
-              "type": "QuoteForm",
-              "version": 1,
-              "props": {
-                "heading": "Order a box",
-                "intro": "Choose a box and when to collect.",
-                "services": [
-                  {
-                    "name": "Small box"
-                  },
-                  {
-                    "name": "Family box"
-                  },
-                  {
-                    "name": "Big box"
-                  }
-                ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Order my box",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
-                  {
-                    "label": "Collect or deliver?",
-                    "type": "choice",
-                    "choices": "Collect, Deliver nearby",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Date",
-                    "type": "date",
-                    "choices": "",
-                    "required": "yes"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "contact",
-              "type": "Contact",
-              "version": 1,
-              "props": {
-                "heading": "Contact us",
-                "intro": "WhatsApp us your order any time.",
-                "address": "",
-                "phone": "",
-                "whatsapp": "",
-                "email": ""
+                "heading": "Keeping produce fresh",
+                "text": "Store tomatoes, potatoes and onions out of the fridge, away from sunlight. Wrap greens in a damp cloth in the fridge. Keep bananas away from other fruit — they make everything ripen faster. Most of your box will last a week; eat the soft fruit and greens first."
               }
             },
             {
@@ -352,6 +1034,358 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Green Valley Fresh",
+      "place": "Polokwane",
+      "blocks": {
+        "home:specials": {
+          "samples": [
+            {
+              "name": "Tomatoes, 1 kg",
+              "price_cents": 2200,
+              "compare_at_cents": 2900,
+              "photo": "/images/templates/grocery-fresh-market/produce-1600.webp"
+            },
+            {
+              "name": "Spinach, bunch",
+              "price_cents": 1500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-fresh-market/greens-1600.webp"
+            },
+            {
+              "name": "Potatoes, 7 kg",
+              "price_cents": 7900,
+              "compare_at_cents": 9500,
+              "photo": "/images/templates/grocery-fresh-market/potatoes-1600.webp"
+            },
+            {
+              "name": "Mangoes, 4 pack",
+              "price_cents": 3500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-fresh-market/fruit-1600.webp"
+            },
+            {
+              "name": "Mixed veg box, medium",
+              "price_cents": 22000,
+              "compare_at_cents": 26000,
+              "photo": "/images/templates/grocery-fresh-market/box-1600.webp"
+            },
+            {
+              "name": "Orange juice, 2 L",
+              "price_cents": 4200,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-fresh-market/juice-1600.webp"
+            }
+          ]
+        },
+        "home:boxes": {
+          "items": [
+            {
+              "name": "Small box",
+              "price": 15000,
+              "from": false,
+              "inclusions": [
+                "8–10 seasonal items",
+                "Feeds 1–2 for a week"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            },
+            {
+              "name": "Medium box",
+              "price": 26000,
+              "from": false,
+              "inclusions": [
+                "12–15 items",
+                "Feeds a family of 4"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            },
+            {
+              "name": "Large box",
+              "price": 38000,
+              "from": false,
+              "inclusions": [
+                "18–20 items",
+                "For big families"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The tomatoes taste like tomatoes again. My family won’t go back to the supermarket.",
+              "name": "Refilwe M.",
+              "detail": "Weekly medium box",
+              "rating": 5
+            },
+            {
+              "quote": "We buy all our restaurant veg here — better quality and better prices.",
+              "name": "Chef Tshepo",
+              "detail": "Restaurant client",
+              "rating": 5
+            },
+            {
+              "quote": "Love that I can see which farm my food comes from.",
+              "name": "Hannah V.",
+              "detail": "Market regular",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "14:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "12:00"
+            }
+          ]
+        },
+        "specials:products": {
+          "samples": [
+            {
+              "name": "Tomatoes, 1 kg",
+              "price_cents": 2200,
+              "compare_at_cents": 2900,
+              "photo": "/images/templates/grocery-fresh-market/produce-1600.webp"
+            },
+            {
+              "name": "Spinach, bunch",
+              "price_cents": 1500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-fresh-market/greens-1600.webp"
+            },
+            {
+              "name": "Potatoes, 7 kg",
+              "price_cents": 7900,
+              "compare_at_cents": 9500,
+              "photo": "/images/templates/grocery-fresh-market/potatoes-1600.webp"
+            },
+            {
+              "name": "Mangoes, 4 pack",
+              "price_cents": 3500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-fresh-market/fruit-1600.webp"
+            },
+            {
+              "name": "Orange juice, 2 L",
+              "price_cents": 4200,
+              "compare_at_cents": null,
+              "photo": "/images/templates/grocery-fresh-market/juice-1600.webp"
+            },
+            {
+              "name": "Mixed veg box",
+              "price_cents": 22000,
+              "compare_at_cents": 26000,
+              "photo": "/images/templates/grocery-fresh-market/box-1600.webp"
+            }
+          ]
+        },
+        "boxes:boxes": {
+          "items": [
+            {
+              "name": "Small box",
+              "price": 15000,
+              "from": false,
+              "inclusions": [
+                "8–10 seasonal items",
+                "Feeds 1–2"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            },
+            {
+              "name": "Medium box",
+              "price": 26000,
+              "from": false,
+              "inclusions": [
+                "12–15 items",
+                "Feeds 4"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            },
+            {
+              "name": "Large box",
+              "price": 38000,
+              "from": false,
+              "inclusions": [
+                "18–20 items",
+                "Feeds 6+"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            },
+            {
+              "name": "Fruit box",
+              "price": 18000,
+              "from": false,
+              "inclusions": [
+                "Seasonal fruit only",
+                "Great for lunchboxes"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            }
+          ]
+        },
+        "farmers:areas": {
+          "areas": [
+            {
+              "name": "Moletjie"
+            },
+            {
+              "name": "Mankweng"
+            },
+            {
+              "name": "Haenertsburg"
+            },
+            {
+              "name": "Tzaneen"
+            },
+            {
+              "name": "Dendron"
+            }
+          ]
+        },
+        "trade:prices": {
+          "items": [
+            {
+              "name": "Tomatoes, 10 kg crate",
+              "description": "",
+              "duration": "",
+              "price": 18000,
+              "from": false
+            },
+            {
+              "name": "Onions, 10 kg pocket",
+              "description": "",
+              "duration": "",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Potatoes, 10 kg",
+              "description": "",
+              "duration": "",
+              "price": 10500,
+              "from": false
+            },
+            {
+              "name": "Cabbage, each",
+              "description": "",
+              "duration": "",
+              "price": 1400,
+              "from": false
+            }
+          ]
+        },
+        "visit:contact": {
+          "address": "Corner of Rissik & Thabo Mbeki Streets, Polokwane",
+          "phone": "015 000 0015",
+          "whatsapp": "015 000 0015",
+          "email": ""
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "14:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "12:00"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "40+",
+              "label": "local farmers"
+            },
+            {
+              "value": "2 days",
+              "label": "farm to table"
+            },
+            {
+              "value": "1,500",
+              "label": "boxes a month"
+            },
+            {
+              "value": "4.8★",
+              "label": "customer rating"
+            }
+          ]
+        },
+        "home:promo": {
+          "text": "Mango season: 4 mangoes for R35 while they last."
+        }
+      }
+    }
   }
 }

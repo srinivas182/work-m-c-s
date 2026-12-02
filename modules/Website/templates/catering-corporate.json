@@ -3,7 +3,7 @@
   "key": "catering-corporate",
   "name": "Corporate & office catering",
   "position": 2,
-  "description": "Crisp and dependable: daily lunches, meeting platters and year-end functions.",
+  "description": "Crisp and dependable: daily lunches, meeting platters, conferences and year-end functions, ordered with ease.",
   "definition": {
     "branding": {
       "primary": "#0F766E",
@@ -19,12 +19,47 @@
           "page": "menu"
         },
         {
+          "label": "Daily lunches",
+          "type": "page",
+          "page": "daily"
+        },
+        {
+          "label": "Conferences",
+          "type": "page",
+          "page": "events"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
           "label": "Order",
           "type": "page",
           "page": "order"
         }
       ],
       "footer": [
+        {
+          "label": "Menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "Quality",
+          "type": "page",
+          "page": "quality"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +83,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Office catering — platters, lunch boxes and functions",
-        "seo_description": null,
+        "seo_title": "Office and corporate catering and Joburg — {{business}}",
+        "seo_description": "Meeting platters, daily staff lunches and conference catering, delivered on time with monthly invoicing.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,7 +93,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order for the office",
+                "buttonLabel": "Request a quote",
                 "buttonHref": "/order",
                 "sticky": true
               }
@@ -69,51 +104,181 @@
               "version": 2,
               "props": {
                 "layout": "split",
-                "heading": "Lunch, sorted",
-                "text": "Meeting platters, daily lunches and year-end functions — delivered on time, every time.",
-                "primaryLabel": "Order for the office",
+                "heading": "Office catering that just works",
+                "text": "Meeting platters, staff lunches and conference catering — on time, beautifully packed and easy to order.",
+                "primaryLabel": "Request a quote",
                 "primaryHref": "/order",
-                "secondaryLabel": "Menu",
+                "secondaryLabel": "See the menu",
                 "secondaryHref": "/menu",
                 "facts": [
                   {
-                    "text": "Order by 10:00 for lunch"
+                    "text": "Order by 15:00 for tomorrow"
                   },
                   {
-                    "text": "Invoices for your accounts team"
+                    "text": "Delivered across Joburg"
+                  },
+                  {
+                    "text": "Monthly invoicing for companies"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/catering-corporate/platter-1600.webp",
-                    "alt": "A platter of wraps and sandwiches"
+                    "src": "/images/templates/catering-corporate/hero-1600.webp",
+                    "alt": "A team lunch at the office"
                   }
                 ],
                 "autoplay": false
               }
             },
             {
-              "id": "offer",
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Feeding busy teams",
+                "note": "",
+                "items": []
+              }
+            },
+            {
+              "id": "why",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "For busy teams",
+                "heading": "Why offices order from us",
                 "intro": "",
                 "items": [
                   {
                     "icon": "clock",
-                    "title": "On time",
-                    "text": "Delivered before your meeting starts."
+                    "title": "On time, every time",
+                    "text": "Delivered and set up before your meeting starts."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Fresh and balanced",
+                    "text": "Wholesome food, with vegetarian and vegan options in every order."
                   },
                   {
                     "icon": "check",
-                    "title": "Easy invoicing",
-                    "text": "Monthly accounts and purchase orders."
+                    "title": "Dietary needs labelled",
+                    "text": "Halaal, gluten-free and allergens clearly marked."
                   },
                   {
-                    "icon": "heart",
-                    "title": "Something for everyone",
-                    "text": "Vegetarian, halaal and low-carb options, for 5 people or 500."
+                    "icon": "wallet",
+                    "title": "Easy invoicing",
+                    "text": "Order online, pay on account, get one monthly invoice."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "We deliver and set up",
+                    "text": "Platters arrive ready to serve, with napkins and plates."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Scales with you",
+                    "text": "From a board meeting of 8 to a conference of 500."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "platters",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Most-ordered platters",
+                "intro": "Per person, minimum 8 people.",
+                "items": [
+                  {
+                    "name": "Breakfast platter",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Mini croissants and muffins",
+                      "Yoghurt and granola cups",
+                      "Fresh fruit"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Lunch platter",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Wraps and gourmet sandwiches",
+                      "Salad",
+                      "Sweet treat"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Hot lunch",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Choice of two mains",
+                      "Rice or salad",
+                      "Delivered in warmers"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "daily",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Daily staff lunches",
+                "text": "Give your team lunch every day without running a canteen. Choose from a rotating weekly menu, and staff order their meals through a simple link by 10:00.",
+                "image": "/images/templates/catering-corporate/lunchbox-1600.webp",
+                "imageAlt": "Packed lunch boxes",
+                "imageSide": "right",
+                "buttonLabel": "How it works",
+                "buttonHref": "/daily"
+              }
+            },
+            {
+              "id": "food",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "From our kitchen",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/platter-1600.webp",
+                    "alt": "A meeting platter"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/breakfast-1600.webp",
+                    "alt": "A breakfast platter for a meeting"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/salad-1600.webp",
+                    "alt": "A healthy salad bowl"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/conference-1600.webp",
+                    "alt": "A conference buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/coffee-1600.webp",
+                    "alt": "Coffee station"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/yearend-1600.webp",
+                    "alt": "A year-end function"
                   }
                 ]
               }
@@ -123,36 +288,36 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "How ordering works",
+                "heading": "Ordering is easy",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Choose",
-                    "text": "Pick platters or lunch boxes from the menu."
+                    "title": "Choose your platters",
+                    "text": "From the menu, or ask for a custom spread."
                   },
                   {
-                    "title": "Order by 10:00",
-                    "text": "For lunch the same day; earlier for big orders."
+                    "title": "Tell us when and where",
+                    "text": "Order by 15:00 for next-day delivery."
                   },
                   {
-                    "title": "We deliver",
-                    "text": "Set up in your boardroom, collected later."
+                    "title": "We deliver and set up",
+                    "text": "On time, with plates and napkins."
+                  },
+                  {
+                    "title": "One monthly invoice",
+                    "text": "For companies with an account."
                   }
                 ]
               }
             },
             {
-              "id": "boxes",
-              "type": "ImageText",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Daily lunch boxes",
-                "text": "A different menu every day, delivered to your office for the whole team.",
-                "image": "/images/templates/catering-corporate/lunchbox-1600.webp",
-                "imageAlt": "Lunch boxes ready for delivery",
-                "imageSide": "left",
-                "buttonLabel": "See the menu",
-                "buttonHref": "/menu"
+                "heading": "What our clients say",
+                "items": [],
+                "real": "not-yet"
               }
             },
             {
@@ -160,18 +325,40 @@
               "type": "Logos",
               "version": 1,
               "props": {
-                "heading": "Companies we feed",
+                "heading": "Trusted by teams across Joburg",
                 "items": []
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What’s the minimum order?",
+                    "answer": "8 people for platters, 15 for hot lunches."
+                  },
+                  {
+                    "question": "Can I order on the same day?",
+                    "answer": "Before 09:00 for lunch, subject to availability."
+                  },
+                  {
+                    "question": "Do you open company accounts?",
+                    "answer": "Yes — 30-day accounts for registered companies."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "order",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Feeding a meeting tomorrow?",
-                "text": "Order now, or ask about a monthly account.",
-                "buttonLabel": "Order",
+                "heading": "Feed your next meeting",
+                "text": "Request a quote or set up a company account today.",
+                "buttonLabel": "Request a quote",
                 "buttonHref": "/order"
               }
             },
@@ -189,6 +376,482 @@
         "title": "Menu",
         "slug": "menu",
         "is_home": false,
+        "seo_title": "Corporate catering menu",
+        "seo_description": "Breakfast and lunch platters, hot meals and drinks for meetings.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Request a quote",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Menu",
+                "text": "Platters and hot meals, with dietary needs labelled.",
+                "primaryLabel": "Request a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/platter-1600.webp",
+                    "alt": "A meeting platter"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Our menu",
+                "intro": "",
+                "note": "Prices per person, excluding VAT. Delivery free over R2,500.",
+                "sections": [
+                  {
+                    "name": "Breakfast",
+                    "dishes": [
+                      {
+                        "name": "Pastry & fruit platter",
+                        "description": "Per person.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Yoghurt & granola cups",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Breakfast wraps",
+                        "description": "Egg, cheese and bacon or mushroom.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Lunch platters",
+                    "dishes": [
+                      {
+                        "name": "Gourmet sandwiches",
+                        "description": "Four fillings.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Wrap platter",
+                        "description": "Chicken, falafel and beef.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Salad bowls",
+                        "description": "Grain, greens and protein.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Hot meals",
+                    "dishes": [
+                      {
+                        "name": "Butter chicken & rice",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Halaal"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Beef lasagne & salad",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Vegetable curry & rice",
+                        "description": "",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          },
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Drinks & extras",
+                    "dishes": [
+                      {
+                        "name": "Coffee & tea station",
+                        "description": "Per person.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Juice & water",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Sweet treats",
+                        "description": "Brownies and slices.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "daily",
+        "title": "Daily staff lunches",
+        "slug": "daily",
+        "is_home": false,
+        "seo_title": "Daily staff lunch service",
+        "seo_description": "A healthy lunch delivered daily for your team, with simple ordering and monthly invoicing.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Request a quote",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Daily staff lunches",
+                "text": "A healthy lunch for your team every day — no canteen needed.",
+                "primaryLabel": "Ask about a trial week",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/lunchbox-1600.webp",
+                    "alt": "Packed lunch boxes"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose a plan",
+                    "text": "Company-paid, subsidised or staff-paid."
+                  },
+                  {
+                    "title": "Staff order by 10:00",
+                    "text": "Through a simple link."
+                  },
+                  {
+                    "title": "We deliver by 12:30",
+                    "text": "Labelled with each person’s name."
+                  },
+                  {
+                    "title": "Monthly invoice",
+                    "text": "With a report per department."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "plans",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why it works",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Happier teams",
+                    "text": "Lunch together, every day."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Balanced menu",
+                    "text": "A new menu every week."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Predictable cost",
+                    "text": "Set price per meal."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "kitchen",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Cooked fresh every morning",
+                "text": "Our kitchen starts at 05:00 so every meal is cooked that morning, packed in recyclable containers and delivered while it’s fresh.",
+                "image": "/images/templates/catering-corporate/kitchen-1600.webp",
+                "imageAlt": "Our kitchen team",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "events",
+        "title": "Conferences & functions",
+        "slug": "events",
+        "is_home": false,
+        "seo_title": "Conference and year-end function catering",
+        "seo_description": "Full conference days and year-end functions for 30 to 500 guests.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Request a quote",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Conferences, training days and year-end functions",
+                "text": "Full-day catering and evening functions for 30 to 500 guests.",
+                "primaryLabel": "Request a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/conference-1600.webp",
+                    "alt": "A conference buffet"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Packages",
+                "intro": "Per person, from 30 guests.",
+                "items": [
+                  {
+                    "name": "Full conference day",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Arrival coffee & breakfast",
+                      "Mid-morning tea",
+                      "Buffet lunch",
+                      "Afternoon tea"
+                    ],
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Request a quote",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Year-end function",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": [
+                      "Canapés",
+                      "Buffet or plated dinner",
+                      "Service staff"
+                    ],
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Request a quote",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "events",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent functions",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/conference-1600.webp",
+                    "alt": "A conference buffet"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/yearend-1600.webp",
+                    "alt": "A year-end function"
+                  },
+                  {
+                    "src": "/images/templates/catering-corporate/coffee-1600.webp",
+                    "alt": "Coffee station"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": "About us",
+        "seo_description": "A professional catering kitchen with our own delivery team.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Request a quote",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "About us",
+                "text": "Reliable catering, run like a business.",
+                "primaryLabel": "Request a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/delivery-1600.webp",
+                    "alt": "Our driver delivering an order"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "story",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Our story",
+                "text": "We started {{business}} after too many meetings with late, soggy sandwiches. Today we deliver more than 6,000 meals a month, with our own drivers and a kitchen that runs on checklists and temperature logs."
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Certificates",
+                "intro": "",
+                "items": []
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
         "seo_title": null,
         "seo_description": null,
         "content": {
@@ -199,113 +862,50 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order for the office",
+                "buttonLabel": "Request a quote",
                 "buttonHref": "/order",
                 "sticky": true
               }
             },
             {
-              "id": "menu",
-              "type": "FoodMenu",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Menu",
-                "intro": "",
-                "note": "Ask about allergies and dietary needs.",
-                "sections": [
-                  {
-                    "name": "Platters (serves 10)",
-                    "dishes": [
-                      {
-                        "name": "Wrap platter",
-                        "description": "Chicken, beef and veg",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Sandwich platter",
-                        "description": "Assorted",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Fruit platter",
-                        "description": "Seasonal",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Lunch boxes",
-                    "dishes": [
-                      {
-                        "name": "Chicken & rice",
-                        "description": "With salad",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Beef stew & pap",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Vegetarian bowl",
-                        "description": "Grains and roast veg",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
-                  },
-                  {
-                    "name": "Breakfast",
-                    "dishes": [
-                      {
-                        "name": "Muffins & pastries",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      },
-                      {
-                        "name": "Yoghurt & granola cups",
-                        "description": "",
-                        "price": 0,
-                        "tags": []
-                      }
-                    ]
-                  }
-                ]
+                "layout": "centered",
+                "heading": "FAQs",
+                "text": "Ordering, delivery and accounts.",
+                "primaryLabel": "Request a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
-              "id": "functions",
-              "type": "Packages",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Functions",
-                "intro": "",
+                "heading": "FAQs",
                 "items": [
                   {
-                    "name": "Year-end function",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Buffet or plated, staff included",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/order"
+                    "question": "Which areas do you deliver to?",
+                    "answer": "Sandton, Rosebank, Midrand, Fourways and the Joburg CBD."
                   },
                   {
-                    "name": "Product launch",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Canapés and drinks service",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/order"
+                    "question": "Do you supply plates and napkins?",
+                    "answer": "Yes, eco-friendly disposables are included."
+                  },
+                  {
+                    "question": "Can you handle allergies?",
+                    "answer": "Yes — tell us, and each meal is labelled."
+                  },
+                  {
+                    "question": "Do you supply supplier documents?",
+                    "answer": "Tax clearance, B-BBEE certificate and bank letter on request."
                   }
                 ]
               }
@@ -321,11 +921,11 @@
       },
       {
         "key": "order",
-        "title": "Order",
+        "title": "Order & quote",
         "slug": "order",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Order corporate catering",
+        "seo_description": "Request a quote or order platters for next-day delivery.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -334,9 +934,26 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order for the office",
+                "buttonLabel": "Request a quote",
                 "buttonHref": "/order",
                 "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "centered",
+                "heading": "Request a quote or place an order",
+                "text": "We reply within two working hours.",
+                "primaryLabel": "Call us",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [],
+                "autoplay": false
               }
             },
             {
@@ -344,24 +961,24 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Order for the office",
-                "intro": "Tell us what you need and when.",
+                "heading": "Your order",
+                "intro": "Orders by 15:00 are delivered the next working day.",
                 "services": [
                   {
-                    "name": "Platters"
+                    "name": "Meeting platters"
                   },
                   {
-                    "name": "Lunch boxes"
+                    "name": "Daily staff lunches"
                   },
                   {
-                    "name": "Breakfast"
+                    "name": "Conference"
                   },
                   {
-                    "name": "Function"
+                    "name": "Year-end function"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Send my order",
+                "submitLabel": "Send my request",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
@@ -372,7 +989,7 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Delivery date",
+                    "label": "Date",
                     "type": "date",
                     "choices": "",
                     "required": "yes"
@@ -384,10 +1001,10 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Delivery time",
-                    "type": "short",
+                    "label": "Dietary needs",
+                    "type": "long",
                     "choices": "",
-                    "required": "yes"
+                    "required": "no"
                   }
                 ]
               }
@@ -398,11 +1015,123 @@
               "version": 1,
               "props": {
                 "heading": "Contact us",
-                "intro": "Accounts and big orders: call us.",
+                "intro": "Email or WhatsApp for accounts.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
                 "email": ""
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Delivery areas",
+                "intro": "",
+                "areas": [],
+                "note": "",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {}
+            }
+          ]
+        }
+      },
+      {
+        "key": "quality",
+        "title": "Quality & food safety",
+        "slug": "quality",
+        "is_home": false,
+        "seo_title": "Quality and food safety",
+        "seo_description": "Certified kitchen, labelled allergens and meals cooked the same morning.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Request a quote",
+                "buttonHref": "/order",
+                "sticky": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "split",
+                "heading": "Quality & food safety",
+                "text": "How we keep every meal safe, fresh and on time.",
+                "primaryLabel": "Request a quote",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/catering-corporate/kitchen-1600.webp",
+                    "alt": "Our kitchen team"
+                  }
+                ],
+                "autoplay": false
+              }
+            },
+            {
+              "id": "safety",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Food safety you can check",
+                "text": "Our kitchen holds a municipal certificate of acceptability and is inspected every year. Every hot meal is cooked to a safe core temperature, chilled food is kept below 5 °C, and every delivery travels in insulated boxes with the time it left the kitchen on the label.\n\nOur staff are trained in food hygiene, and we keep temperature logs you can ask to see."
+              }
+            },
+            {
+              "id": "quality",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our standards",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Certified kitchen",
+                    "text": "Certificate of acceptability and annual inspections."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Allergens labelled",
+                    "text": "Each meal lists the main allergens."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Cooked the same morning",
+                    "text": "Nothing is cooked the day before."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Less packaging",
+                    "text": "Recyclable containers and platters collected for reuse."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "suppliers",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Where our food comes from",
+                "text": "We buy vegetables from growers in the Magaliesberg, bread from a bakery in Fourways and meat from a butcher we’ve worked with for years. When something isn’t good enough, we change the menu rather than lower the standard."
               }
             },
             {
@@ -414,6 +1143,293 @@
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Boardroom Kitchen",
+      "place": "Sandton",
+      "blocks": {
+        "home:platters": {
+          "items": [
+            {
+              "name": "Breakfast platter",
+              "price": 8500,
+              "from": false,
+              "inclusions": [
+                "Mini croissants and muffins",
+                "Yoghurt and granola cups",
+                "Fresh fruit"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Lunch platter",
+              "price": 12000,
+              "from": false,
+              "inclusions": [
+                "Wraps and gourmet sandwiches",
+                "Salad",
+                "Sweet treat"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Hot lunch",
+              "price": 14500,
+              "from": false,
+              "inclusions": [
+                "Choice of two mains",
+                "Rice or salad",
+                "Delivered in warmers"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Never once late in two years. Our board meetings depend on it.",
+              "name": "Office manager",
+              "detail": "Financial services firm",
+              "rating": 5
+            },
+            {
+              "quote": "The daily lunch service changed our office culture. Everyone eats together now.",
+              "name": "HR director",
+              "detail": "Tech company, 80 staff",
+              "rating": 5
+            },
+            {
+              "quote": "500 delegates, three days, not a single complaint.",
+              "name": "Events lead",
+              "detail": "Industry conference",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "Breakfast",
+              "dishes": [
+                {
+                  "name": "Pastry & fruit platter",
+                  "description": "Per person.",
+                  "price": 8500,
+                  "tags": []
+                },
+                {
+                  "name": "Yoghurt & granola cups",
+                  "description": "",
+                  "price": 3500,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Breakfast wraps",
+                  "description": "Egg, cheese and bacon or mushroom.",
+                  "price": 5500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Lunch platters",
+              "dishes": [
+                {
+                  "name": "Gourmet sandwiches",
+                  "description": "Four fillings.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Wrap platter",
+                  "description": "Chicken, falafel and beef.",
+                  "price": 11000,
+                  "tags": []
+                },
+                {
+                  "name": "Salad bowls",
+                  "description": "Grain, greens and protein.",
+                  "price": 8900,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Hot meals",
+              "dishes": [
+                {
+                  "name": "Butter chicken & rice",
+                  "description": "",
+                  "price": 14500,
+                  "tags": [
+                    {
+                      "tag": "Halaal"
+                    }
+                  ]
+                },
+                {
+                  "name": "Beef lasagne & salad",
+                  "description": "",
+                  "price": 14500,
+                  "tags": []
+                },
+                {
+                  "name": "Vegetable curry & rice",
+                  "description": "",
+                  "price": 12500,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    },
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Drinks & extras",
+              "dishes": [
+                {
+                  "name": "Coffee & tea station",
+                  "description": "Per person.",
+                  "price": 3500,
+                  "tags": []
+                },
+                {
+                  "name": "Juice & water",
+                  "description": "",
+                  "price": 2500,
+                  "tags": []
+                },
+                {
+                  "name": "Sweet treats",
+                  "description": "Brownies and slices.",
+                  "price": 3000,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "events:packages": {
+          "items": [
+            {
+              "name": "Full conference day",
+              "price": 39500,
+              "from": false,
+              "inclusions": [
+                "Arrival coffee & breakfast",
+                "Mid-morning tea",
+                "Buffet lunch",
+                "Afternoon tea"
+              ],
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Request a quote",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Year-end function",
+              "price": 45000,
+              "from": false,
+              "inclusions": [
+                "Canapés",
+                "Buffet or plated dinner",
+                "Service staff"
+              ],
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Request a quote",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "about:accreditations": {
+          "items": [
+            {
+              "name": "Certificate of acceptability",
+              "logo": "",
+              "detail": "Municipal food safety certificate"
+            },
+            {
+              "name": "Halaal certified",
+              "logo": "",
+              "detail": "Selected dishes"
+            },
+            {
+              "name": "B-BBEE Level 2",
+              "logo": "",
+              "detail": "Supplier documents on request"
+            }
+          ]
+        },
+        "order:contact": {
+          "address": "5 Rivonia Road, Sandton",
+          "phone": "011 000 0055",
+          "whatsapp": "011 000 0055",
+          "email": "orders@example.co.za"
+        },
+        "order:areas": {
+          "areas": [
+            {
+              "name": "Sandton"
+            },
+            {
+              "name": "Rosebank"
+            },
+            {
+              "name": "Midrand"
+            },
+            {
+              "name": "Fourways"
+            },
+            {
+              "name": "Joburg CBD"
+            }
+          ]
+        },
+        "home:numbers": {
+          "items": [
+            {
+              "value": "98%",
+              "label": "on time"
+            },
+            {
+              "value": "120",
+              "label": "companies served"
+            },
+            {
+              "value": "6,000",
+              "label": "meals a month"
+            },
+            {
+              "value": "15:00",
+              "label": "next-day cut-off"
+            }
+          ]
+        }
+      }
+    }
   }
 }
