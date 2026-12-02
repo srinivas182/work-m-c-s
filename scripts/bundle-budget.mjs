@@ -12,45 +12,62 @@ import { gzipSync } from 'node:zlib';
 
 const FIRST_LOAD_KB = 225; // a ceiling that only comes down (target 170)
 const PAGE_KB = 60;
-const HEAVY = { 'Website/resources/js/pages/Editor.tsx': 210, 'Website/resources/js/pages/Branding.tsx': 80, 'Platform/resources/js/pages/DesignSystem.tsx': 80, 'Website/resources/js/pages/Preview.tsx': 44, 'Website/resources/js/pages/TemplatePreview.tsx': 44 };
+const HEAVY = {
+    'Website/resources/js/pages/Editor.tsx': 210,
+    'Website/resources/js/pages/Branding.tsx': 80,
+    'Platform/resources/js/pages/DesignSystem.tsx': 80,
+    'Website/resources/js/pages/Preview.tsx': 44,
+    'Website/resources/js/pages/TemplatePreview.tsx': 44,
+};
 // Sprint 44–45: +10 KB / +4 KB for the Signature design library (14 hero layouts, product shelves, the class programme) that every preview renders.
 
 const manifest = JSON.parse(readFileSync('public/build/manifest.json', 'utf8'));
 const size = new Map();
 const kb = (file) => {
-  if (!size.has(file)) size.set(file, gzipSync(readFileSync(`public/build/${file}`)).length / 1024);
-  return size.get(file);
+    if (!size.has(file))
+        size.set(file, gzipSync(readFileSync(`public/build/${file}`)).length / 1024);
+    return size.get(file);
 };
 const closure = (key, into = new Set()) => {
-  if (into.has(key)) return into;
-  into.add(key);
-  for (const i of manifest[key].imports ?? []) closure(i, into);
-  return into;
+    if (into.has(key)) return into;
+    into.add(key);
+    for (const i of manifest[key].imports ?? []) closure(i, into);
+    return into;
 };
 const entry = closure('resources/js/app.tsx');
 // The block board is a design tool that production never serves (404 there), so no owner ever downloads it.
 const NOT_SERVED = ['Website/resources/js/pages/BlockBoard.tsx'];
-const pages = Object.keys(manifest).filter((k) => /\/pages\/.*\.tsx$/.test(k) && !/\.test\./.test(k) && !NOT_SERVED.some((p) => k.endsWith(p)));
+const pages = Object.keys(manifest).filter(
+    (k) =>
+        /\/pages\/.*\.tsx$/.test(k) &&
+        !/\.test\./.test(k) &&
+        !NOT_SERVED.some((p) => k.endsWith(p)),
+);
 const uses = new Map();
 const own = new Map(pages.map((p) => [p, [...closure(p)].filter((k) => !entry.has(k))]));
 for (const list of own.values()) for (const k of list) uses.set(k, (uses.get(k) ?? 0) + 1);
-const shared = new Set([...uses].filter(([, n]) => n >= Math.max(10, pages.length * 0.25)).map(([k]) => k)); // what nearly every page needs
+const shared = new Set(
+    [...uses].filter(([, n]) => n >= Math.max(10, pages.length * 0.25)).map(([k]) => k),
+); // what nearly every page needs
 const sum = (keys) => keys.reduce((t, k) => t + kb(manifest[k].file), 0);
 
 const base = sum([...entry]) + sum([...shared]);
 const problems = [];
 let heaviest = 0;
 for (const [page, list] of own) {
-  const mine = sum(list.filter((k) => !shared.has(k)));
-  const heavy = Object.entries(HEAVY).find(([p]) => page.endsWith(p));
-  const limit = heavy ? heavy[1] : PAGE_KB;
-  if (!heavy) heaviest = Math.max(heaviest, mine);
-  if (mine > limit) problems.push(`${page}: ${mine.toFixed(1)} KB (budget ${limit} KB)`);
+    const mine = sum(list.filter((k) => !shared.has(k)));
+    const heavy = Object.entries(HEAVY).find(([p]) => page.endsWith(p));
+    const limit = heavy ? heavy[1] : PAGE_KB;
+    if (!heavy) heaviest = Math.max(heaviest, mine);
+    if (mine > limit) problems.push(`${page}: ${mine.toFixed(1)} KB (budget ${limit} KB)`);
 }
 const first = base + heaviest;
-console.log(`first load ${first.toFixed(1)} KB (budget ${FIRST_LOAD_KB}); shared ${base.toFixed(1)} KB; heaviest ordinary page ${heaviest.toFixed(1)} KB (budget ${PAGE_KB})`);
-if (first > FIRST_LOAD_KB) problems.unshift(`first load: ${first.toFixed(1)} KB (budget ${FIRST_LOAD_KB} KB)`);
+console.log(
+    `first load ${first.toFixed(1)} KB (budget ${FIRST_LOAD_KB}); shared ${base.toFixed(1)} KB; heaviest ordinary page ${heaviest.toFixed(1)} KB (budget ${PAGE_KB})`,
+);
+if (first > FIRST_LOAD_KB)
+    problems.unshift(`first load: ${first.toFixed(1)} KB (budget ${FIRST_LOAD_KB} KB)`);
 if (problems.length) {
-  console.error('Over the data budget:\n  ' + problems.join('\n  '));
-  process.exit(1);
+    console.error('Over the data budget:\n  ' + problems.join('\n  '));
+    process.exit(1);
 }
