@@ -1746,6 +1746,26 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
   const match =
     select && [...select.options].find((o) => o.value.toLowerCase() === service.toLowerCase());
   if (select && match) select.value = match.value;
+  // Sprint 56: the estate agent's property search (?deal=Buy&area=Fourways&beds=3%2B&budget=R2.5m).
+  const deal = q.get('deal') ?? '';
+  if (/^(buy|rent)$/i.test(deal)) {
+    const want =
+      select && [...select.options].find((o) => o.value.toLowerCase() === deal.toLowerCase());
+    if (select && want) select.value = want.value;
+    const area = (q.get('area') ?? '').trim().slice(0, 60);
+    const beds = q.get('beds') ?? '';
+    const budget = q.get('budget') ?? '';
+    const note = root.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (note && !note.value) {
+      const parts = [
+        /^\d\+?$/.test(beds) ? `${beds} bedrooms` : '',
+        /^R[\d.,]+m?\+?( a month)?$/.test(budget) ? `up to ${budget}` : '',
+      ].filter(Boolean);
+      note.value =
+        `I’m looking to ${deal.toLowerCase()}${area ? ` in ${area}` : ''}` +
+        (parts.length ? `: ${parts.join(', ')}.` : '.');
+    }
+  }
   if (!arrive && !leave && !guests) return;
   const iso = /^\d{4}-\d{2}-\d{2}$/;
   const dates = [...root.querySelectorAll<HTMLInputElement>('input[type="date"]')];

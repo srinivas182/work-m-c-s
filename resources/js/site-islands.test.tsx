@@ -989,3 +989,24 @@ describe('focus near the phone’s floating booking button', () => {
     expect(scrollBy).toHaveBeenCalledWith({ top: 760 + 48 - 771 + 16, behavior: 'instant' });
   });
 });
+
+describe('prefill (Sprint 56: the estate agent’s property search)', () => {
+  it('chooses buy or rent and writes the search into an empty message', () => {
+    document.body.innerHTML = `<form><select name="service"><option>Buy</option><option>Rent</option><option>Sell</option></select><textarea name="message"></textarea></form>`;
+    const form = document.querySelector('form') as HTMLElement;
+    prefill(form, '?deal=Rent&area=Fourways&beds=2%2B&budget=R20%2C000+a+month');
+    expect(form.querySelector('select')?.value).toBe('Rent');
+    expect(form.querySelector('textarea')?.value).toBe(
+      'I’m looking to rent in Fourways: 2+ bedrooms, up to R20,000 a month.',
+    );
+  });
+
+  it('leaves out anything that is not a bedroom count or a listed price, and never overwrites the message', () => {
+    document.body.innerHTML = `<form><select name="service"><option>Buy</option></select><textarea name="message"></textarea></form>`;
+    const form = document.querySelector('form') as HTMLElement;
+    prefill(form, '?deal=buy&beds=lots&budget=<b>');
+    expect(form.querySelector('textarea')?.value).toBe('I’m looking to buy.');
+    prefill(form, '?deal=buy&area=Sandton');
+    expect(form.querySelector('textarea')?.value).toBe('I’m looking to buy.');
+  });
+});

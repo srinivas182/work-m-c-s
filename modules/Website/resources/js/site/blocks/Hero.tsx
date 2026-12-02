@@ -35,7 +35,8 @@ export type HeroLayout =
   | 'blueprint'
   | 'manifesto'
   | 'checklist'
-  | 'reveal';
+  | 'reveal'
+  | 'search';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -94,6 +95,7 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   manifesto: 1,
   checklist: 1,
   reveal: 2,
+  search: 1,
 };
 
 function AddPhotos({
@@ -1708,6 +1710,127 @@ function Reveal({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: 
 }
 
 /**
+ * Signature — search (Sprint 56): the estate agent's opening — the words over a wide photo of a home and, resting on its
+ * edge, a property search (buy or rent, area, bedrooms, price). Like the stay bar it is a plain form: it opens the
+ * properties page, whose “what are you looking for” form is filled in from the search.
+ */
+function Search({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  const field =
+    'min-h-12 w-full rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] bg-[var(--s-bg)] px-3 text-[var(--s-fg)]';
+  const label =
+    'grid gap-1.5 text-xs font-semibold tracking-wide text-[var(--s-fg-muted)] uppercase';
+  const id = useId();
+  return (
+    <section className="s-hero-search px-3 pt-3 pb-12 sm:px-5 sm:pt-5 sm:pb-20">
+      <div className="relative isolate overflow-hidden rounded-[var(--s-radius)] text-white">
+        {heroImg(photo, 'absolute inset-0 -z-20 size-full object-cover', '100vw')}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/40 to-black/5"
+        />
+        <div className="mx-auto flex min-h-[520px] w-full max-w-6xl flex-col justify-center px-5 pt-20 pb-32 sm:min-h-[min(calc(100svh-14rem),640px)] sm:px-8">
+          <Kicker className="text-white/85">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-5 max-w-3xl text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-white/85">
+            {p.text}
+          </p>
+          {p.facts.length > 0 && (
+            <ul
+              className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold"
+              aria-label="Quick facts"
+            >
+              {p.facts.map((f, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span aria-hidden className="size-1.5 rounded-full bg-[var(--s-brand-soft)]" />
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <form
+        method="get"
+        action={site.editing ? undefined : p.primaryHref}
+        aria-label="Search properties"
+        className="relative z-10 mx-auto -mt-20 grid max-w-5xl gap-3 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] p-4 shadow-2xl shadow-black/15 sm:mx-6 sm:grid-cols-2 sm:p-5 lg:mx-auto lg:grid-cols-[auto_1.3fr_0.8fr_1fr_auto] lg:items-end"
+      >
+        <fieldset className="grid gap-1.5">
+          <legend className="mb-1.5 text-xs font-semibold tracking-wide text-[var(--s-fg-muted)] uppercase">
+            I want to
+          </legend>
+          <div className="grid min-h-12 grid-cols-2 rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] p-1">
+            {['Buy', 'Rent'].map((d, i) => (
+              <label key={d} className="s-deal relative">
+                <input
+                  type="radio"
+                  name="deal"
+                  value={d}
+                  defaultChecked={i === 0}
+                  disabled={site.editing}
+                  className="peer sr-only"
+                  id={`${id}-${d}`}
+                />
+                <span className="grid h-full place-items-center rounded-[calc(var(--s-radius)*0.45)] px-4 font-semibold text-[var(--s-fg-muted)] peer-checked:bg-[var(--s-brand)] peer-checked:text-[var(--s-on-brand)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--s-brand)]">
+                  {d}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <label className={label}>
+          Area or suburb
+          <input
+            type="text"
+            name="area"
+            placeholder="e.g. Fourways"
+            className={field}
+            disabled={site.editing}
+          />
+        </label>
+        <label className={label}>
+          Bedrooms
+          <select name="beds" className={field} defaultValue="" disabled={site.editing}>
+            {['', '1+', '2+', '3+', '4+'].map((b) => (
+              <option key={b} value={b}>
+                {b || 'Any'}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className={label}>
+          Up to
+          <select name="budget" className={field} defaultValue="" disabled={site.editing}>
+            {['', 'R10,000 a month', 'R20,000 a month', 'R1.5m', 'R2.5m', 'R4m', 'R6m+'].map(
+              (b) => (
+                <option key={b} value={b}>
+                  {b || 'Any price'}
+                </option>
+              ),
+            )}
+          </select>
+        </label>
+        <button
+          type="submit"
+          disabled={site.editing}
+          className="s-btn min-h-12 rounded-[calc(var(--s-radius)*0.6)] bg-[var(--s-brand)] px-7 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110"
+        >
+          {p.primaryLabel || 'Search homes'}
+        </button>
+        {p.secondaryLabel && (
+          <a
+            href={site.editing ? undefined : p.secondaryHref}
+            className="text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline sm:col-span-2 lg:col-span-5"
+          >
+            {p.secondaryLabel} →
+          </a>
+        )}
+      </form>
+    </section>
+  );
+}
+
+/**
  * Signature — manifesto (Sprint 52): the agency's opening — one statement set as large as the screen allows, its last
  * words in the brand colour, a round photo of the team tucked into the corner and the facts as a line of tags beneath,
  * the way the studios on Awwwards open.
@@ -1816,6 +1939,7 @@ export const Hero: BlockDefinition<HeroProps> = {
         },
         { value: 'checklist', label: 'Signature — words beside a photo with a ticked checklist' },
         { value: 'reveal', label: 'Signature — before and after, swept by a squeegee line' },
+        { value: 'search', label: 'Signature — a wide photo with a property search (buy or rent)' },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -1923,6 +2047,7 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'manifesto') return <Manifesto p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'checklist') return <Checklist p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'reveal') return <Reveal p={p} site={site} photos={photos} />;
+    if (p.layout === 'search') return <Search p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (
