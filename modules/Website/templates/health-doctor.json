@@ -3,13 +3,14 @@
   "key": "health-doctor",
   "name": "Doctor’s practice",
   "position": 2,
-  "description": "Clear and trustworthy, for GPs and specialist practices.",
+  "description": "Signature practice: a calm family practice — a practice card with today’s facts, services, chronic care, children and vaccinations, the doctors, fees and booking.",
   "definition": {
     "branding": {
-      "primary": "#1E3A8A",
-      "secondary": "#0EA5E9",
-      "font_pairing": "modern",
-      "corners": "soft"
+      "primary": "#1E3A5F",
+      "secondary": "#7DB9E8",
+      "font_pairing": "clean",
+      "corners": "soft",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -19,17 +20,47 @@
           "page": "services"
         },
         {
-          "label": "About",
+          "label": "Chronic care",
+          "type": "page",
+          "page": "chronic"
+        },
+        {
+          "label": "Children & vaccines",
+          "type": "page",
+          "page": "family"
+        },
+        {
+          "label": "Our doctors",
           "type": "page",
           "page": "about"
         },
         {
-          "label": "Contact",
+          "label": "FAQs",
           "type": "page",
-          "page": "contact"
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Repeat prescriptions",
+          "type": "page",
+          "page": "prescriptions"
+        },
+        {
+          "label": "Services",
+          "type": "page",
+          "page": "services"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Family doctor — GP appointments and chronic care | {{business}}",
+        "seo_description": "Same-day GP appointments, chronic care, children’s health and vaccinations. Medical aid and cash patients welcome.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,8 +95,21 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Read more",
+                "linkHref": "/family",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -73,98 +117,168 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Caring, unhurried medical care",
-                "text": "A family practice that takes the time to listen.",
+                "layout": "practice",
+                "heading": "Your family doctor, close to home.",
+                "text": "Unhurried consultations, chronic care that keeps you well, and doctors who remember you — for every age, from newborns to grandparents.",
                 "primaryLabel": "Book an appointment",
-                "primaryHref": "/contact",
+                "primaryHref": "/booking",
                 "secondaryLabel": "Our services",
                 "secondaryHref": "/services",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "facts": [
+                  {
+                    "text": "Open today 07:30–18:00"
+                  },
+                  {
+                    "text": "Same-day appointments"
+                  },
+                  {
+                    "text": "Medical aid & cash patients welcome"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/hero-1600.webp",
+                    "alt": "A doctor talking with a patient at his desk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Family practice · Durban North"
               }
             },
             {
-              "id": "emergency",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "In an emergency",
-                "text": "For a medical emergency, call 10177 or 112 from a mobile phone, or go to your nearest emergency unit. Please don’t wait for an appointment."
-              }
-            },
-            {
-              "id": "why",
+              "id": "ways",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "What to expect",
+                "heading": "How can we help today?",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "Time to talk",
-                    "text": "Appointments long enough to understand what’s going on."
+                    "icon": "calendar",
+                    "title": "Book an appointment",
+                    "text": "Online, by phone or WhatsApp."
+                  },
+                  {
+                    "icon": "pin",
+                    "title": "Repeat prescriptions",
+                    "text": "Request online; ready in 24 hours."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Test results",
+                    "text": "We call you when they’re in."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Chronic care",
+                    "text": "Diabetes, blood pressure, asthma."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Children & vaccines",
+                    "text": "Well-baby checks and immunisations."
                   },
                   {
                     "icon": "shield",
-                    "title": "Your privacy, protected",
-                    "text": "Your health information stays confidential."
+                    "title": "Medicals & forms",
+                    "text": "Work, sport and travel."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Start here"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "Fifteen minutes is a minimum here, not a maximum. You’ll leave knowing what’s wrong, what to do, and when to come back.",
+                "signature": "",
+                "linkLabel": "Meet the doctors",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Services",
+                "heading": "Care for every stage of life",
+                "intro": "Consultation fees shown for cash patients; medical aid members pay medical aid rates.",
+                "items": [
+                  {
+                    "title": "Everyday illness",
+                    "text": "Infections, injuries, aches and worries.",
+                    "image": "/images/templates/health-doctor/consult-1600.webp",
+                    "imageAlt": "A doctor explaining a plan to a patient",
+                    "price": 0,
+                    "linkHref": "/services"
                   },
                   {
-                    "icon": "calendar",
-                    "title": "Easy to book",
-                    "text": "Book by phone or message, at a time that suits you."
+                    "title": "Chronic care",
+                    "text": "Regular reviews that keep you well.",
+                    "image": "/images/templates/health-doctor/senior-1600.webp",
+                    "imageAlt": "A doctor explaining results to a patient",
+                    "price": 0,
+                    "linkHref": "/chronic"
+                  },
+                  {
+                    "title": "Children & babies",
+                    "text": "Well-baby checks and vaccinations.",
+                    "image": "/images/templates/health-doctor/child-1600.webp",
+                    "imageAlt": "A friendly doctor, ready for young patients",
+                    "price": 0,
+                    "linkHref": "/family"
                   }
                 ]
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Services",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "Consultations",
-                    "description": "General consultations for adults and children",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Chronic care",
-                    "description": "Ongoing care for long-term conditions",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Vaccinations",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "note": ""
-              }
-            },
-            {
-              "id": "consult",
+              "id": "chronic",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "A practice you can trust",
-                "text": "Describe your practice and your approach to care.",
-                "image": "/images/templates/health-doctor/consult-1600.webp",
-                "imageAlt": "A doctor in a consultation",
+                "heading": "Chronic care that keeps you well",
+                "text": "For diabetes, high blood pressure, asthma or thyroid conditions, we set up a simple plan: regular reviews, the right tests at the right time, and reminders so nothing slips. We register your chronic medication with your medical aid and send scripts to the pharmacy you choose.",
+                "image": "/images/templates/health-doctor/chart-1600.webp",
+                "imageAlt": "Reviewing results together",
                 "imageSide": "left",
-                "buttonLabel": "About us",
-                "buttonHref": "/about"
+                "buttonLabel": "Chronic care",
+                "buttonHref": "/chronic",
+                "layout": "overlap",
+                "kicker": "Long-term care",
+                "image2": "/images/templates/health-doctor/bp-1600.webp",
+                "image2Alt": "A blood pressure check"
+              }
+            },
+            {
+              "id": "visit",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your visit",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book",
+                    "text": "Online, by phone or WhatsApp."
+                  },
+                  {
+                    "title": "Arrive 10 minutes early",
+                    "text": "Bring your ID and medical aid card."
+                  },
+                  {
+                    "title": "See your doctor",
+                    "text": "Unhurried — at least 15 minutes."
+                  },
+                  {
+                    "title": "Follow-up",
+                    "text": "Results by phone; scripts sent to your pharmacy."
+                  }
+                ]
               }
             },
             {
@@ -172,26 +286,90 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What people say",
-                "items": []
+                "heading": "Patients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Your doctors",
+                "intro": "",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Doctors"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you see walk-ins?",
+                    "answer": "Yes, mornings — but booking avoids the wait."
+                  },
+                  {
+                    "question": "Which medical aids do you accept?",
+                    "answer": "Most, including GEMS, Discovery and Bonitas — cash patients welcome."
+                  },
+                  {
+                    "question": "How do I get a repeat prescription?",
+                    "answer": "Request it online or on WhatsApp; it’s ready within 24 hours."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Walk-ins, medical aid and prescriptions.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "On Kensington Drive",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/health-doctor/desk-1600.webp",
+                "imageAlt": "A doctor in the practice",
+                "linkLabel": "Get directions",
+                "linkHref": "/booking"
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Need to see a doctor?",
-                "text": "Book an appointment by phone or message.",
+                "heading": "See a doctor today.",
+                "text": "Same-day appointments, every weekday.",
                 "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/health-doctor/coat-1600.webp",
+                "imageAlt": "A doctor ready for the next patient"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
             }
           ]
         }
@@ -212,79 +390,362 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Services",
+                "text": "Everyday illness, check-ups, chronic care, children, medicals and minor procedures.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open today 07:30–18:00"
+                  },
+                  {
+                    "text": "Same-day appointments"
+                  },
+                  {
+                    "text": "Medical aid & cash patients welcome"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/consult-1600.webp",
+                    "alt": "A doctor explaining a plan to a patient"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fees",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
-                "intro": "Ask us about anything you don’t see here.",
+                "heading": "Cash fees",
+                "intro": "",
+                "note": "Medical aid members are billed at medical aid rates.",
                 "items": [
                   {
-                    "name": "Consultations",
-                    "description": "Adults and children",
-                    "duration": "",
+                    "name": "Consultation",
+                    "description": "Standard, at least 15 minutes.",
+                    "duration": "15 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Chronic care",
-                    "description": "Long-term conditions",
-                    "duration": "",
+                    "name": "Long consultation",
+                    "description": "For complex problems.",
+                    "duration": "30 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Vaccinations",
-                    "description": "",
-                    "duration": "",
+                    "name": "Child consultation",
+                    "description": "Under 12s.",
+                    "duration": "15 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Medicals",
-                    "description": "Work and sport medicals",
-                    "duration": "",
+                    "name": "Medical certificate exam",
+                    "description": "Work, sport or travel.",
+                    "duration": "20 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Minor procedures",
-                    "description": "",
+                    "name": "Minor procedure",
+                    "description": "Stitches, mole removal, from.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Repeat prescription",
+                    "description": "For stable chronic patients.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "accred",
-              "type": "Accreditations",
+              "id": "more",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Medical aids",
-                "intro": "Medical aids we work with.",
-                "items": []
+                "heading": "Also at the practice",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "ECGs",
+                    "text": "Heart tracings, same day."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Blood tests",
+                    "text": "Drawn here by the lab."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Travel health",
+                    "text": "Vaccines and advice."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Women’s health",
+                    "text": "Pap smears and contraception."
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "chronic",
+        "title": "Chronic care",
+        "slug": "chronic",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Chronic care",
+                "text": "Simple plans for diabetes, blood pressure, asthma and more.",
+                "primaryLabel": "Book a review",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open today 07:30–18:00"
+                  },
+                  {
+                    "text": "Same-day appointments"
+                  },
+                  {
+                    "text": "Medical aid & cash patients welcome"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/senior-1600.webp",
+                    "alt": "A doctor explaining results to a patient"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plan",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How chronic care works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "First review",
+                    "text": "History, examination and tests."
+                  },
+                  {
+                    "title": "Your plan",
+                    "text": "Targets, medication and lifestyle steps."
+                  },
+                  {
+                    "title": "Regular reviews",
+                    "text": "Every three to six months."
+                  },
+                  {
+                    "title": "Reminders",
+                    "text": "SMS before tests and scripts run out."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "register",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Chronic medication and your medical aid",
+                "text": "Most medical aids pay for chronic medication from a separate benefit once it’s registered. We complete the forms with you, attach the test results your scheme needs, and renew the application each year — so your medication isn’t paid from your day-to-day benefits."
+              }
+            },
+            {
+              "id": "results",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Results, explained",
+                "text": "We call you when results arrive, and talk through what they mean at your next review — with a printout to keep.",
+                "image": "/images/templates/health-doctor/tablet-1600.webp",
+                "imageAlt": "Results on a tablet",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "family",
+        "title": "Children & vaccines",
+        "slug": "family",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Children, babies & vaccines",
+                "text": "Well-baby clinic, immunisations and a doctor who is good with kids.",
+                "primaryLabel": "Book a baby clinic visit",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open today 07:30–18:00"
+                  },
+                  {
+                    "text": "Same-day appointments"
+                  },
+                  {
+                    "text": "Medical aid & cash patients welcome"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/child-1600.webp",
+                    "alt": "A friendly doctor, ready for young patients"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "baby",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Well-baby clinic",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Weigh & measure",
+                    "text": "Growth plotted on your Road to Health booklet."
+                  },
+                  {
+                    "title": "Milestones",
+                    "text": "Development checked at every visit."
+                  },
+                  {
+                    "title": "Vaccines",
+                    "text": "On schedule, with comfort tips."
+                  },
+                  {
+                    "title": "Your questions",
+                    "text": "Feeding, sleep and rashes."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "flu",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Flu vaccines",
+                "text": "Flu vaccines are recommended for everyone over six months, and especially for people over 65, pregnant women and anyone with a chronic condition. Walk in Monday to Saturday mornings, or book with your consultation."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
             }
           ]
         }
       },
       {
         "key": "about",
-        "title": "About",
+        "title": "Our doctors",
         "slug": "about",
         "is_home": false,
         "seo_title": null,
@@ -298,22 +759,42 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "story",
-              "type": "ImageText",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "About the practice",
-                "text": "Introduce your doctors and your practice.",
-                "image": "/images/templates/health-doctor/practice-1600.webp",
-                "imageAlt": "Reception at the practice",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "layout": "practice",
+                "heading": "Our doctors",
+                "text": "A small team who know their patients.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open today 07:30–18:00"
+                  },
+                  {
+                    "text": "Same-day appointments"
+                  },
+                  {
+                    "text": "Medical aid & cash patients welcome"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/dr-1-1600.webp",
+                    "alt": "Dr Amara Okafor"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -321,24 +802,80 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Our doctors",
+                "heading": "The team",
                 "intro": "",
                 "people": []
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registrations",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "HPCSA registered",
+                    "logo": "",
+                    "detail": "All doctors"
+                  },
+                  {
+                    "name": "SANC registered",
+                    "logo": "",
+                    "detail": "Practice nurse"
+                  },
+                  {
+                    "name": "Practice number",
+                    "logo": "",
+                    "detail": "On every invoice"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "practice",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The practice",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/desk-1600.webp",
+                    "alt": "A doctor in the practice"
+                  },
+                  {
+                    "src": "/images/templates/health-doctor/consult-1600.webp",
+                    "alt": "A doctor explaining a plan to a patient"
+                  },
+                  {
+                    "src": "/images/templates/health-doctor/script-1600.webp",
+                    "alt": "Writing a prescription"
+                  },
+                  {
+                    "src": "/images/templates/health-doctor/chart-1600.webp",
+                    "alt": "Reviewing results together"
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "prescriptions",
+        "title": "Repeat prescriptions",
+        "slug": "prescriptions",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -351,8 +888,222 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Repeat prescriptions",
+                "text": "For stable chronic patients — ready within 24 hours.",
+                "primaryLabel": "Request a prescription",
+                "primaryHref": "/prescriptions",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open today 07:30–18:00"
+                  },
+                  {
+                    "text": "Same-day appointments"
+                  },
+                  {
+                    "text": "Medical aid & cash patients welcome"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/script-1600.webp",
+                    "alt": "Writing a prescription"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Request a repeat prescription",
+                "intro": "We’ll WhatsApp you when it’s sent to your pharmacy.",
+                "services": [
+                  {
+                    "name": "Repeat prescription"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Your full name",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Medication and dose",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Your pharmacy",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "note",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Please note",
+                "text": "Repeat prescriptions are for medication you take regularly and that your doctor has reviewed in the last six months. New symptoms need a consultation."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "FAQs",
+                "text": "Appointments, medical aid, prescriptions and results.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open today 07:30–18:00"
+                  },
+                  {
+                    "text": "Same-day appointments"
+                  },
+                  {
+                    "text": "Medical aid & cash patients welcome"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-doctor/coat-1600.webp",
+                    "alt": "A doctor ready for the next patient"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you see walk-ins?",
+                    "answer": "Mornings, yes."
+                  },
+                  {
+                    "question": "Which medical aids?",
+                    "answer": "Most — cash patients welcome."
+                  },
+                  {
+                    "question": "How do I get results?",
+                    "answer": "We call you; ask at reception if you haven’t heard in three days."
+                  },
+                  {
+                    "question": "Do you do house calls?",
+                    "answer": "For housebound patients, by arrangement."
+                  },
+                  {
+                    "question": "Can I get a sick note?",
+                    "answer": "Yes, after a consultation."
+                  },
+                  {
+                    "question": "What if it’s an emergency?",
+                    "answer": "Call 10177 or go to the nearest emergency unit."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -360,8 +1111,9 @@
               "type": "BookOnline",
               "version": 1,
               "props": {
-                "heading": "Book online",
-                "intro": "Choose a service and a time that suits you.",
+                "mode": "appointments",
+                "heading": "Book an appointment",
+                "intro": "Choose a doctor and a time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -372,8 +1124,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the practice",
-                "intro": "Call or message us to book. Please don’t include medical details in messages — we’ll talk about them in person.",
+                "heading": "Contact reception",
+                "intro": "For results, prescriptions and questions.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -386,36 +1138,312 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
               }
             },
             {
-              "id": "faq",
-              "type": "Faq",
+              "id": "directions",
+              "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Questions",
-                "items": [
-                  {
-                    "question": "Do you accept medical aid?",
-                    "answer": "Tell us your medical aid when you book and we’ll confirm what’s covered."
-                  },
-                  {
-                    "question": "Can I be seen the same day?",
-                    "answer": "Call us — we’ll do our best to fit you in."
-                  }
-                ]
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Opposite the library, parking at the back",
+                "showMap": true
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Family doctors in Durban North — appointments, chronic care, children’s health and repeat prescriptions."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Parkview Family Practice",
+      "place": "Durban North",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Everyday illness",
+              "text": "Infections, injuries, aches and worries.",
+              "image": "/images/templates/health-doctor/consult-1600.webp",
+              "imageAlt": "A doctor explaining a plan to a patient",
+              "price": 52000,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Chronic care",
+              "text": "Regular reviews that keep you well.",
+              "image": "/images/templates/health-doctor/senior-1600.webp",
+              "imageAlt": "A doctor explaining results to a patient",
+              "price": 52000,
+              "linkHref": "/chronic"
+            },
+            {
+              "title": "Children & babies",
+              "text": "Well-baby checks and vaccinations.",
+              "image": "/images/templates/health-doctor/child-1600.webp",
+              "imageAlt": "A friendly doctor, ready for young patients",
+              "price": 48000,
+              "linkHref": "/family"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Dr Okafor actually listens. I’ve never felt rushed.",
+              "name": "Nomsa D.",
+              "detail": "Patient since 2019",
+              "rating": 5
+            },
+            {
+              "quote": "Booked online at 7 and was seen by 9. Brilliant with my toddler.",
+              "name": "Kyle R.",
+              "detail": "Family patient",
+              "rating": 5
+            },
+            {
+              "quote": "My diabetes has never been better controlled.",
+              "name": "Mr Govender",
+              "detail": "Chronic care",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Dr Amara Okafor",
+              "role": "General practitioner",
+              "bio": "Family medicine and women’s health.",
+              "photo": "/images/templates/health-doctor/dr-1-1600.webp"
+            },
+            {
+              "name": "Dr Naledi Dlamini",
+              "role": "General practitioner",
+              "bio": "Chronic care and family medicine.",
+              "photo": "/images/templates/health-doctor/coat-1600.webp"
+            },
+            {
+              "name": "Sr Busi Zulu",
+              "role": "Practice nurse",
+              "bio": "Vaccinations and baby clinic.",
+              "photo": "/images/templates/health-doctor/bp-1600.webp"
+            }
+          ]
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "12:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ],
+          "address": "41 Kensington Drive\nDurban North"
+        },
+        "home:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "home:promise": {
+          "signature": "Dr Amara Okafor, family doctor"
+        },
+        "services:fees": {
+          "items": [
+            {
+              "name": "Consultation",
+              "description": "Standard, at least 15 minutes.",
+              "duration": "15 min",
+              "price": 52000,
+              "from": false
+            },
+            {
+              "name": "Long consultation",
+              "description": "For complex problems.",
+              "duration": "30 min",
+              "price": 85000,
+              "from": false
+            },
+            {
+              "name": "Child consultation",
+              "description": "Under 12s.",
+              "duration": "15 min",
+              "price": 48000,
+              "from": false
+            },
+            {
+              "name": "Medical certificate exam",
+              "description": "Work, sport or travel.",
+              "duration": "20 min",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Minor procedure",
+              "description": "Stitches, mole removal, from.",
+              "duration": "30 min",
+              "price": 90000,
+              "from": true
+            },
+            {
+              "name": "Repeat prescription",
+              "description": "For stable chronic patients.",
+              "duration": "",
+              "price": 15000,
+              "from": false
+            }
+          ]
+        },
+        "services:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "chronic:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "family:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Dr Amara Okafor",
+              "role": "General practitioner",
+              "bio": "Family medicine and women’s health.",
+              "photo": "/images/templates/health-doctor/dr-1-1600.webp"
+            },
+            {
+              "name": "Dr Naledi Dlamini",
+              "role": "General practitioner",
+              "bio": "Chronic care and family medicine.",
+              "photo": "/images/templates/health-doctor/coat-1600.webp"
+            },
+            {
+              "name": "Sr Busi Zulu",
+              "role": "Practice nurse",
+              "bio": "Vaccinations and baby clinic.",
+              "photo": "/images/templates/health-doctor/bp-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "prescriptions:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "booking:contact": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "071 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "18:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "12:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "booking:footer": {
+          "address": "41 Kensington Drive, Durban North",
+          "phone": "031 000 0017",
+          "whatsapp": "071 000 0017",
+          "email": "reception@parkviewpractice.co.za",
+          "hours": "Mon–Fri 07:30–18:00\nSat 08:00–12:00"
+        },
+        "home:promo": {
+          "text": "Flu vaccines are in — walk in Monday to Saturday mornings."
+        }
+      }
+    }
   }
 }

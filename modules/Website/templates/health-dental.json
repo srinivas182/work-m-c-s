@@ -3,20 +3,38 @@
   "key": "health-dental",
   "name": "Dental practice",
   "position": 1,
-  "description": "Calm and reassuring, for general and family dentistry.",
+  "description": "Signature care: a friendly, modern dental practice — a warm opening with reassurance cards, treatments with clear prices, family and cosmetic dentistry, emergencies, the team and online booking.",
   "definition": {
     "branding": {
-      "primary": "#0E7490",
-      "secondary": "#22C55E",
-      "font_pairing": "clean",
-      "corners": "round"
+      "primary": "#0F3D3E",
+      "secondary": "#8ED1C2",
+      "font_pairing": "friendly",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
           "label": "Treatments",
           "type": "page",
-          "page": "treatments"
+          "page": "treatments",
+          "children": [
+            {
+              "label": "General dentistry",
+              "type": "page",
+              "page": "treatments"
+            },
+            {
+              "label": "Whitening & aligners",
+              "type": "page",
+              "page": "cosmetic"
+            },
+            {
+              "label": "Kids & family",
+              "type": "page",
+              "page": "family"
+            }
+          ]
         },
         {
           "label": "About",
@@ -24,12 +42,32 @@
           "page": "about"
         },
         {
-          "label": "Contact",
+          "label": "FAQs",
           "type": "page",
-          "page": "contact"
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Treatments",
+          "type": "page",
+          "page": "treatments"
+        },
+        {
+          "label": "Emergencies",
+          "type": "page",
+          "page": "emergencies"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +91,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Dentist — family, cosmetic and emergency dentistry | {{business}}",
+        "seo_description": "Gentle check-ups, fillings, whitening and emergencies. Evening and Saturday appointments; most medical aids accepted.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +101,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book now",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -73,80 +124,211 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Gentle dental care for the whole family",
-                "text": "Check-ups, cleaning and treatment in a calm, unhurried practice.",
-                "primaryLabel": "Book an appointment",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Our treatments",
+                "layout": "care",
+                "heading": "Gentle dentistry for the whole family.",
+                "text": "Check-ups, cleaning, fillings, whitening and emergencies — explained clearly, priced upfront, and never rushed.",
+                "primaryLabel": "Book a check-up",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Treatments & prices",
                 "secondaryHref": "/treatments",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "4.9 from 600+ Google reviews"
+                  },
+                  {
+                    "text": "Evening & Saturday appointments"
+                  },
+                  {
+                    "text": "Most medical aids accepted"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/health-dental/hero-1600.webp",
-                    "alt": "Dentist talking a patient through a check-up"
+                    "alt": "A patient smiling in the dental chair"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Dental practice · Midrand"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "care-strip",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Why patients choose us",
-                "intro": "",
                 "items": [
                   {
-                    "icon": "heart",
-                    "title": "Gentle and patient",
-                    "text": "We explain every step and go at your pace."
+                    "text": "Check-ups"
                   },
                   {
-                    "icon": "shield",
-                    "title": "Careful with your health",
-                    "text": "Strict hygiene and sterilisation in every room."
+                    "text": "Hygiene"
                   },
                   {
-                    "icon": "users",
-                    "title": "Care for all ages",
-                    "text": "From a child’s first visit to grandparents."
+                    "text": "Fillings"
+                  },
+                  {
+                    "text": "Whitening"
+                  },
+                  {
+                    "text": "Clear aligners"
+                  },
+                  {
+                    "text": "Kids’ dentistry"
+                  },
+                  {
+                    "text": "Emergencies"
                   }
                 ]
               }
             },
             {
-              "id": "treatments",
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Treatments",
+                "heading": "Everything your smile needs",
+                "intro": "Every visit starts with a conversation, and every treatment with a written quote.",
+                "items": [
+                  {
+                    "title": "Check-up & clean",
+                    "text": "Exam, X-rays, scale and polish.",
+                    "image": "/images/templates/health-dental/care-1600.webp",
+                    "imageAlt": "A hygienist cleaning a patient’s teeth",
+                    "price": 0,
+                    "linkHref": "/treatments"
+                  },
+                  {
+                    "title": "Whitening & aligners",
+                    "text": "Brighter, straighter — planned with you.",
+                    "image": "/images/templates/health-dental/mirror-1600.webp",
+                    "imageAlt": "A patient admiring her smile in a hand mirror",
+                    "price": 0,
+                    "linkHref": "/cosmetic"
+                  },
+                  {
+                    "title": "Kids & family",
+                    "text": "Friendly first visits from age two.",
+                    "image": "/images/templates/health-dental/family-1600.webp",
+                    "imageAlt": "A patient relaxed before his check-up",
+                    "price": 0,
+                    "linkHref": "/family"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "You’ll always know what we’re doing, why, and what it costs — before we start. If you’re nervous, tell us: we go at your pace.",
+                "signature": "",
+                "linkLabel": "Meet the team",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "nervous",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Nervous about the dentist? You’re not alone.",
+                "text": "Many of our patients hadn’t been to a dentist in years. We start with a chat in a calm room, explain every step, agree a stop signal, and offer numbing gel before every injection.\n\nFor longer treatments we can arrange sedation with an anaesthetist.",
+                "image": "/images/templates/health-dental/calm-1600.webp",
+                "imageAlt": "A friendly nurse at the practice",
+                "imageSide": "left",
+                "buttonLabel": "How we help nervous patients",
+                "buttonHref": "/faqs",
+                "layout": "overlap",
+                "kicker": "Gentle care",
+                "image2": "/images/templates/health-dental/model-1600.webp",
+                "image2Alt": "A model of teeth and instruments"
+              }
+            },
+            {
+              "id": "visit",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your first visit",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book online",
+                    "text": "Choose a time — evenings and Saturdays too."
+                  },
+                  {
+                    "title": "Check-up",
+                    "text": "Exam, X-rays and a gentle clean."
+                  },
+                  {
+                    "title": "Your plan",
+                    "text": "Options, prices and medical aid explained."
+                  },
+                  {
+                    "title": "Smile",
+                    "text": "Treatment at your pace."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Treatments",
-                "intro": "Ask us about treatments you don’t see here.",
+                "heading": "Popular treatments",
+                "intro": "Medical aid rates apply for members; we’ll check your benefits before treatment.",
+                "note": "Prices are a guide; you’ll get a written quote first.",
                 "items": [
                   {
-                    "name": "Check-up and clean",
-                    "description": "Examination, scale and polish",
+                    "name": "Check-up, scale & polish",
+                    "description": "Including two small X-rays.",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Fillings",
-                    "description": "Tooth-coloured fillings",
+                    "name": "Emergency appointment",
+                    "description": "Same day for pain or a broken tooth.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "White filling",
+                    "description": "Tooth-coloured, from.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Teeth whitening — in-chair",
+                    "description": "One visit, with take-home top-up.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Clear aligners",
+                    "description": "Full treatment, from.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Teeth whitening",
-                    "description": "In-practice whitening",
-                    "duration": "",
+                    "name": "Children’s check-up",
+                    "description": "Under 12s.",
+                    "duration": "20 min",
                     "price": 0,
                     "from": false
                   }
                 ],
-                "note": ""
+                "layout": "columns",
+                "kicker": "Fees"
               }
             },
             {
@@ -154,8 +336,23 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What people say",
-                "items": []
+                "heading": "Patients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Your dental team",
+                "intro": "Experienced, gentle and easy to talk to.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
               }
             },
             {
@@ -163,39 +360,65 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Good to know",
+                "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do you accept medical aid?",
-                    "answer": "Tell us your medical aid when you book and we’ll confirm what’s covered."
+                    "question": "Do you take my medical aid?",
+                    "answer": "We work with most medical aids and submit claims for you. Ask us to check your benefits."
                   },
                   {
-                    "question": "I’m nervous about the dentist — can you help?",
-                    "answer": "Let us know when you book. We’ll take things slowly and explain every step."
+                    "question": "What if I’m in pain today?",
+                    "answer": "Call or WhatsApp — we keep emergency slots every day."
                   },
                   {
-                    "question": "What should I bring?",
-                    "answer": "Your ID and medical aid card, if you have one."
+                    "question": "Do you see children?",
+                    "answer": "Yes, from age two. First visits are short and fun."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Medical aid, emergencies and children.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
-              "id": "cta",
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Easy to reach, easy to park",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/health-dental/room-1600.webp",
+                "imageAlt": "A modern, bright treatment room",
+                "linkLabel": "Get directions",
+                "linkHref": "/booking"
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Time for a check-up?",
-                "text": "Book a time that suits you.",
-                "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact"
+                "heading": "Book your check-up today.",
+                "text": "Online in under a minute — or WhatsApp us.",
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "kicker": "Book",
+                "image": "/images/templates/health-dental/family-1600.webp",
+                "imageAlt": "A patient relaxed before his check-up"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
             }
           ]
         }
@@ -215,91 +438,450 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "treatments",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Treatments & fees",
+                "text": "Clear prices, written quotes, and medical aid claims done for you.",
+                "primaryLabel": "Book a check-up",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 600+ Google reviews"
+                  },
+                  {
+                    "text": "Evening & Saturday appointments"
+                  },
+                  {
+                    "text": "Most medical aids accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-dental/care-1600.webp",
+                    "alt": "A hygienist cleaning a patient’s teeth"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "general",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Treatments",
-                "intro": "We’ll confirm costs before any treatment.",
+                "heading": "General dentistry",
+                "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "name": "Check-up and clean",
-                    "description": "Examination, scale and polish",
+                    "name": "Check-up, scale & polish",
+                    "description": "Including two small X-rays.",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Fillings",
-                    "description": "Tooth-coloured fillings",
-                    "duration": "",
+                    "name": "White filling",
+                    "description": "From.",
+                    "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Root canal treatment",
-                    "description": "",
-                    "duration": "",
+                    "description": "Front tooth, from.",
+                    "duration": "90 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Crowns and bridges",
-                    "description": "",
-                    "duration": "",
+                    "name": "Crown",
+                    "description": "Porcelain, from.",
+                    "duration": "2 visits",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Teeth whitening",
-                    "description": "In-practice whitening",
-                    "duration": "",
+                    "name": "Extraction",
+                    "description": "Simple, from.",
+                    "duration": "30 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Children’s dentistry",
-                    "description": "",
-                    "duration": "",
+                    "name": "Emergency appointment",
+                    "description": "Same day.",
+                    "duration": "30 min",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "quotes",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Smile results",
-                "intro": "",
-                "layout": "slider",
-                "items": []
+                "heading": "Medical aid and quotes",
+                "text": "Before any treatment beyond a check-up, you’ll receive a written quote with treatment codes, so you can confirm cover with your medical aid. We submit claims electronically and only charge you the difference.\n\nIf you’re not on medical aid, ask about our payment plans for larger treatments such as crowns and aligners."
               }
             },
             {
-              "id": "accred",
-              "type": "Accreditations",
+              "id": "hygiene",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Medical aids",
-                "intro": "Medical aids we work with.",
-                "items": []
+                "heading": "Hygiene appointments",
+                "text": "A professional clean every six months removes tartar, protects your gums and keeps your breath fresh. Our hygienist will show you the two or three habits that make the biggest difference at home.",
+                "image": "/images/templates/health-dental/care-1600.webp",
+                "imageAlt": "A hygienist cleaning a patient’s teeth",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "cosmetic",
+        "title": "Whitening & aligners",
+        "slug": "cosmetic",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Whitening & clear aligners",
+                "text": "Brighter and straighter — planned carefully, with results you can preview.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 600+ Google reviews"
+                  },
+                  {
+                    "text": "Evening & Saturday appointments"
+                  },
+                  {
+                    "text": "Most medical aids accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-dental/whitening-1600.webp",
+                    "alt": "A tray of clean instruments with a smile sign"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "options",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Cosmetic options",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "In-chair whitening",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "One 90-minute visit\nTake-home top-up kit",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Take-home whitening",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Custom trays\nTwo weeks of gel",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Clear aligners",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Scan and digital preview\nFrom 6 months",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a consultation",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "safe",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Is whitening safe?",
+                "text": "Professional whitening is safe when it’s planned by a dentist: we check for decay and gum problems first, protect your gums during treatment, and use gels at strengths that are legal and comfortable. Some people feel brief sensitivity for a day or two.\n\nWhitening doesn’t change the colour of fillings or crowns, so we’ll talk about any that show when you smile."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "family",
+        "title": "Kids & family",
+        "slug": "family",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Dentistry for kids & families",
+                "text": "Friendly first visits, sealants and fluoride — and parents in the room.",
+                "primaryLabel": "Book a family visit",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 600+ Google reviews"
+                  },
+                  {
+                    "text": "Evening & Saturday appointments"
+                  },
+                  {
+                    "text": "Most medical aids accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-dental/family-1600.webp",
+                    "alt": "A patient relaxed before his check-up"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "first",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your child’s first visit",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Meet the chair",
+                    "text": "A ride up and down, and a look at the tools."
+                  },
+                  {
+                    "title": "Count the teeth",
+                    "text": "A gentle look with a mirror."
+                  },
+                  {
+                    "title": "A sticker",
+                    "text": "Every visit ends with a small reward."
+                  },
+                  {
+                    "title": "Tips for parents",
+                    "text": "Brushing, snacks and teething."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "when",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "When should children first see a dentist?",
+                "text": "Bring your child at around their second birthday, or earlier if you notice dark spots or they have pain. Short, happy early visits make check-ups normal — and catch small problems before they become big ones.\n\nFissure sealants on back teeth at around six and twelve years old are one of the best ways to prevent decay."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "emergencies",
+        "title": "Emergencies",
+        "slug": "emergencies",
+        "is_home": false,
+        "seo_title": "Emergency dentist — same-day appointments | {{business}}",
+        "seo_description": "Same-day emergency dental appointments for pain, broken teeth and swelling.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Dental emergencies",
+                "text": "Pain, a broken tooth or swelling? We keep same-day slots every day.",
+                "primaryLabel": "Call or WhatsApp us",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 600+ Google reviews"
+                  },
+                  {
+                    "text": "Evening & Saturday appointments"
+                  },
+                  {
+                    "text": "Most medical aids accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-dental/calm-1600.webp",
+                    "alt": "A friendly nurse at the practice"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "now",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "What to do right now",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Call or WhatsApp us",
+                    "text": "Tell us what happened and we’ll find a slot."
+                  },
+                  {
+                    "title": "Knocked-out tooth",
+                    "text": "Keep it in milk and come straight in."
+                  },
+                  {
+                    "title": "Swelling",
+                    "text": "A cold compress outside the cheek — never heat."
+                  },
+                  {
+                    "title": "Pain",
+                    "text": "Take the painkiller you normally use, as directed."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "after",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "After hours",
+                "text": "Outside our hours, our voicemail gives the number of the dentist on call. If you have swelling spreading to your eye or neck, or difficulty breathing or swallowing, go to the nearest emergency unit."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
             }
           ]
         }
@@ -319,23 +901,43 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "story",
-              "type": "ImageText",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
+                "layout": "care",
                 "heading": "About the practice",
-                "text": "Introduce your practice: who you are, how long you’ve been caring for patients, and what a visit feels like.",
-                "image": "/images/templates/health-dental/room-1600.webp",
-                "imageAlt": "A treatment room in the practice",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "text": "A small, independent practice since 2011.",
+                "primaryLabel": "Book a check-up",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 600+ Google reviews"
+                  },
+                  {
+                    "text": "Evening & Saturday appointments"
+                  },
+                  {
+                    "text": "Most medical aids accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-dental/team-1600.webp",
+                    "alt": "A dentist with a smiling patient"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -343,24 +945,80 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Our team",
+                "heading": "The team",
                 "intro": "",
                 "people": []
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registrations",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "HPCSA registered",
+                    "logo": "",
+                    "detail": "All dentists and the hygienist"
+                  },
+                  {
+                    "name": "SADA members",
+                    "logo": "",
+                    "detail": "South African Dental Association"
+                  },
+                  {
+                    "name": "Infection control",
+                    "logo": "",
+                    "detail": "Autoclave-sterilised instruments, every patient"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "practice",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The practice",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/health-dental/room-1600.webp",
+                    "alt": "A modern, bright treatment room"
+                  },
+                  {
+                    "src": "/images/templates/health-dental/tools-1600.webp",
+                    "alt": "Sterilised instruments ready for the day"
+                  },
+                  {
+                    "src": "/images/templates/health-dental/checkup-1600.webp",
+                    "alt": "A gentle check-up with the dentist and assistant"
+                  },
+                  {
+                    "src": "/images/templates/health-dental/calm-1600.webp",
+                    "alt": "A friendly nurse at the practice"
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -372,9 +1030,110 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book an appointment",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "FAQs",
+                "text": "Medical aid, appointments and nervous patients.",
+                "primaryLabel": "Book a check-up",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "4.9 from 600+ Google reviews"
+                  },
+                  {
+                    "text": "Evening & Saturday appointments"
+                  },
+                  {
+                    "text": "Most medical aids accepted"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-dental/model-1600.webp",
+                    "alt": "A model of teeth and instruments"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you take my medical aid?",
+                    "answer": "Most — we submit claims for you."
+                  },
+                  {
+                    "question": "Do you see nervous patients?",
+                    "answer": "Yes — tell us when you book and we’ll plan a gentle visit."
+                  },
+                  {
+                    "question": "How often should I have a check-up?",
+                    "answer": "Every six months for most people."
+                  },
+                  {
+                    "question": "What’s your cancellation policy?",
+                    "answer": "Free up to 24 hours before."
+                  },
+                  {
+                    "question": "Do you have parking?",
+                    "answer": "Free parking at Waterfall Corner."
+                  },
+                  {
+                    "question": "Can I pay in instalments?",
+                    "answer": "For larger treatments, yes — ask us."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a check-up",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -382,8 +1141,9 @@
               "type": "BookOnline",
               "version": 1,
               "props": {
-                "heading": "Book online",
-                "intro": "Choose a service and a time that suits you.",
+                "mode": "appointments",
+                "heading": "Book an appointment",
+                "intro": "Choose a treatment and a time that suits you.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -395,7 +1155,7 @@
               "version": 1,
               "props": {
                 "heading": "Contact the practice",
-                "intro": "Call or message us to book. Please don’t include medical details in messages — we’ll talk about them in person.",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -408,18 +1168,392 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Next to the pharmacy, ground floor",
+                "showMap": true
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Gentle family, cosmetic and emergency dentistry in Midrand — with evening and Saturday appointments."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Brightside Dental",
+      "place": "Midrand",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Check-up & clean",
+              "text": "Exam, X-rays, scale and polish.",
+              "image": "/images/templates/health-dental/care-1600.webp",
+              "imageAlt": "A hygienist cleaning a patient’s teeth",
+              "price": 95000,
+              "linkHref": "/treatments"
+            },
+            {
+              "title": "Whitening & aligners",
+              "text": "Brighter, straighter — planned with you.",
+              "image": "/images/templates/health-dental/mirror-1600.webp",
+              "imageAlt": "A patient admiring her smile in a hand mirror",
+              "price": 350000,
+              "linkHref": "/cosmetic"
+            },
+            {
+              "title": "Kids & family",
+              "text": "Friendly first visits from age two.",
+              "image": "/images/templates/health-dental/family-1600.webp",
+              "imageAlt": "A patient relaxed before his check-up",
+              "price": 45000,
+              "linkHref": "/family"
+            }
+          ]
+        },
+        "home:prices": {
+          "items": [
+            {
+              "name": "Check-up, scale & polish",
+              "description": "Including two small X-rays.",
+              "duration": "45 min",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "Emergency appointment",
+              "description": "Same day for pain or a broken tooth.",
+              "duration": "30 min",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "White filling",
+              "description": "Tooth-coloured, from.",
+              "duration": "45 min",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Teeth whitening — in-chair",
+              "description": "One visit, with take-home top-up.",
+              "duration": "90 min",
+              "price": 350000,
+              "from": false
+            },
+            {
+              "name": "Clear aligners",
+              "description": "Full treatment, from.",
+              "duration": "",
+              "price": 2800000,
+              "from": true
+            },
+            {
+              "name": "Children’s check-up",
+              "description": "Under 12s.",
+              "duration": "20 min",
+              "price": 45000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I hadn’t been to a dentist in eight years. Dr Mthembu made it easy and painless.",
+              "name": "Thandi M.",
+              "detail": "New patient",
+              "rating": 5
+            },
+            {
+              "quote": "My kids actually ask when their next check-up is.",
+              "name": "Pieter V.",
+              "detail": "Family patient",
+              "rating": 5
+            },
+            {
+              "quote": "Broke a tooth on a Saturday morning — fixed by lunchtime.",
+              "name": "Ravi P.",
+              "detail": "Emergency",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Dr Zanele Mthembu",
+              "role": "Dentist & owner",
+              "bio": "Family and cosmetic dentistry. 14 years in practice.",
+              "photo": "/images/templates/health-dental/dentist-1600.webp"
+            },
+            {
+              "name": "Dr Sipho Khumalo",
+              "role": "Dentist",
+              "bio": "Root canals, crowns and nervous patients.",
+              "photo": "/images/templates/health-dental/team-1600.webp"
+            },
+            {
+              "name": "Lerato Molefe",
+              "role": "Oral hygienist",
+              "bio": "Gentle cleans and gum care.",
+              "photo": "/images/templates/health-dental/checkup-1600.webp"
+            }
+          ]
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ],
+          "address": "Shop 12, Waterfall Corner\nMidrand"
+        },
+        "home:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "home:promise": {
+          "signature": "Dr Zanele Mthembu, dentist"
+        },
+        "treatments:general": {
+          "items": [
+            {
+              "name": "Check-up, scale & polish",
+              "description": "Including two small X-rays.",
+              "duration": "45 min",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "White filling",
+              "description": "From.",
+              "duration": "45 min",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Root canal treatment",
+              "description": "Front tooth, from.",
+              "duration": "90 min",
+              "price": 420000,
+              "from": true
+            },
+            {
+              "name": "Crown",
+              "description": "Porcelain, from.",
+              "duration": "2 visits",
+              "price": 680000,
+              "from": true
+            },
+            {
+              "name": "Extraction",
+              "description": "Simple, from.",
+              "duration": "30 min",
+              "price": 75000,
+              "from": true
+            },
+            {
+              "name": "Emergency appointment",
+              "description": "Same day.",
+              "duration": "30 min",
+              "price": 65000,
+              "from": false
+            }
+          ]
+        },
+        "treatments:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "cosmetic:options": {
+          "items": [
+            {
+              "name": "In-chair whitening",
+              "price": 350000,
+              "from": false,
+              "inclusions": "One 90-minute visit\nTake-home top-up kit",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Take-home whitening",
+              "price": 240000,
+              "from": false,
+              "inclusions": "Custom trays\nTwo weeks of gel",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Clear aligners",
+              "price": 2800000,
+              "from": false,
+              "inclusions": "Scan and digital preview\nFrom 6 months",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a consultation",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "cosmetic:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "family:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "emergencies:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Dr Zanele Mthembu",
+              "role": "Dentist & owner",
+              "bio": "Family and cosmetic dentistry.",
+              "photo": "/images/templates/health-dental/dentist-1600.webp"
+            },
+            {
+              "name": "Dr Sipho Khumalo",
+              "role": "Dentist",
+              "bio": "Root canals and crowns.",
+              "photo": "/images/templates/health-dental/team-1600.webp"
+            },
+            {
+              "name": "Lerato Molefe",
+              "role": "Oral hygienist",
+              "bio": "Gentle cleans and gum care.",
+              "photo": "/images/templates/health-dental/checkup-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "faqs:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "booking:contact": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "071 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:30",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "13:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "booking:footer": {
+          "address": "Shop 12, Waterfall Corner, Midrand",
+          "phone": "011 000 0016",
+          "whatsapp": "071 000 0016",
+          "email": "hello@brightsidedental.co.za",
+          "hours": "Mon–Fri 07:30–19:00\nSat 08:00–13:00"
+        },
+        "home:promo": {
+          "text": "New patients: check-up, scale & polish and X-rays for R950 — or covered by most medical aids."
+        }
+      }
+    }
   }
 }

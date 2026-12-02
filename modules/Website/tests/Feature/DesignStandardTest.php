@@ -24,6 +24,8 @@ const UPGRADED_DESIGNS = [
     'barbershop-classic', 'barbershop-studio', 'barbershop-mobile',
     'spa-day-spa', 'spa-mobile-massage', 'spa-wellness-practitioner',
     'beauty-supply-store', 'beauty-skincare-brand', 'beauty-salon-wholesale',
+    'fitness-gym-studio', 'fitness-personal-trainer', 'fitness-yoga-dance',
+    'health-dental', 'health-doctor', 'health-physio',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

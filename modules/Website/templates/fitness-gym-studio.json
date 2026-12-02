@@ -3,13 +3,14 @@
   "key": "fitness-gym-studio",
   "name": "Gym & class studio",
   "position": 1,
-  "description": "High-energy and modern, for gyms and class studios.",
+  "description": "Signature impact: a dark, high-energy gym and class studio — huge words over a full-screen photo, class cards, the week’s programme, memberships, coaches and a free first class.",
   "definition": {
     "branding": {
-      "primary": "#DC2626",
-      "secondary": "#111827",
-      "font_pairing": "technical",
-      "corners": "square"
+      "primary": "#84CC16",
+      "secondary": "#BEF264",
+      "font_pairing": "athletic",
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
@@ -24,12 +25,42 @@
           "page": "memberships"
         },
         {
-          "label": "Contact",
+          "label": "Coaches",
+          "type": "page",
+          "page": "coaches"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
           "type": "page",
           "page": "contact"
         }
       ],
       "footer": [
+        {
+          "label": "Classes",
+          "type": "page",
+          "page": "classes"
+        },
+        {
+          "label": "Your first month",
+          "type": "page",
+          "page": "first-weeks"
+        },
+        {
+          "label": "Free first class",
+          "type": "page",
+          "page": "trial"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "contact"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Gym and class studio — strength, HIIT and boxing | {{business}}",
+        "seo_description": "Coached strength, conditioning and boxing classes, max 14 people. First class free.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +94,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Join now",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book a free class",
+                "linkHref": "/trial",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -73,21 +117,136 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Stronger every week",
-                "text": "Classes, equipment and coaching for every fitness level.",
-                "primaryLabel": "See the timetable",
-                "primaryHref": "/classes",
-                "secondaryLabel": "Memberships",
-                "secondaryHref": "/memberships",
-                "facts": [],
+                "layout": "impact",
+                "heading": "Train hard. Leave stronger.",
+                "text": "Coached strength, conditioning and boxing classes in the heart of Braamfontein — small groups, big energy, every level welcome.",
+                "primaryLabel": "Book a free class",
+                "primaryHref": "/trial",
+                "secondaryLabel": "See the programme",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "First class free"
+                  },
+                  {
+                    "text": "Max 14 per class"
+                  },
+                  {
+                    "text": "Open from 05:00"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/fitness-gym-studio/hero-1600.webp",
-                    "alt": "People training together in a class"
+                    "alt": "A boxer training on the heavy bag"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Athletic club · Braamfontein"
+              }
+            },
+            {
+              "id": "classes-strip",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Strength"
+                  },
+                  {
+                    "text": "HIIT"
+                  },
+                  {
+                    "text": "Boxing"
+                  },
+                  {
+                    "text": "Engine"
+                  },
+                  {
+                    "text": "Olympic lifting"
+                  },
+                  {
+                    "text": "Mobility"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "disciplines",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Classes",
+                "heading": "Pick your fight",
+                "intro": "Every class is coached, scaled to you and capped at 14 people.",
+                "items": [
+                  {
+                    "title": "Strength",
+                    "text": "Barbell, kettlebell and gymnastics — coached technique.",
+                    "image": "/images/templates/fitness-gym-studio/strength-1600.webp",
+                    "imageAlt": "Barbells racked on the gym floor",
+                    "price": 0,
+                    "linkHref": "/classes"
+                  },
+                  {
+                    "title": "Conditioning",
+                    "text": "Intervals that leave nothing in the tank.",
+                    "image": "/images/templates/fitness-gym-studio/hiit-1600.webp",
+                    "imageAlt": "Battle ropes in a conditioning class",
+                    "price": 0,
+                    "linkHref": "/classes"
+                  },
+                  {
+                    "title": "Boxing",
+                    "text": "Pads, bags and footwork. No sparring needed.",
+                    "image": "/images/templates/fitness-gym-studio/boxing-1600.webp",
+                    "imageAlt": "A boxer in silhouette",
+                    "price": 0,
+                    "linkHref": "/classes"
+                  },
+                  {
+                    "title": "Engine",
+                    "text": "Rower, ski and air bike — your heart’s gym.",
+                    "image": "/images/templates/fitness-gym-studio/ride-1600.webp",
+                    "imageAlt": "An air bike sprint",
+                    "price": 0,
+                    "linkHref": "/classes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "programme",
+              "type": "ClassTimetable",
+              "version": 1,
+              "props": {
+                "heading": "This week at Forge",
+                "intro": "Book online up to seven days ahead. Late cancellations lose the credit.",
+                "classes": [],
+                "note": "",
+                "bookLabel": "Book a class",
+                "bookHref": "/contact",
+                "layout": "agenda",
+                "kicker": "The programme"
+              }
+            },
+            {
+              "id": "community",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A room that pushes you",
+                "text": "Forge is a small club, not a factory: coaches who learn your name, members who cheer the last person to finish, and a Saturday team workout that ends with coffee.\n\nNew here? Your first session starts with a ten-minute chat about goals and injuries.",
+                "image": "/images/templates/fitness-gym-studio/crew-1600.webp",
+                "imageAlt": "Members after a team workout",
+                "imageSide": "left",
+                "buttonLabel": "Meet the coaches",
+                "buttonHref": "/coaches",
+                "layout": "overlap",
+                "kicker": "The club",
+                "image2": "/images/templates/fitness-gym-studio/push-1600.webp",
+                "image2Alt": "A member doing push-ups"
               }
             },
             {
@@ -95,69 +254,81 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why train with us",
+                "heading": "Why members stay",
                 "intro": "",
                 "items": [
                   {
                     "icon": "users",
-                    "title": "Classes for all levels",
-                    "text": "From your first class to your best ever."
+                    "title": "Small classes",
+                    "text": "Never more than 14 — the coach sees every rep."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Qualified coaches",
+                    "text": "Registered, first-aid trained and always learning."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Early & late",
+                    "text": "Classes from 05:30 and until 19:15."
                   },
                   {
                     "icon": "calendar",
-                    "title": "Train when it suits you",
-                    "text": "Early mornings, lunchtimes and evenings."
+                    "title": "Book in seconds",
+                    "text": "App and WhatsApp reminders."
                   },
                   {
                     "icon": "heart",
-                    "title": "Coaches who care",
-                    "text": "Help with technique, every session."
+                    "title": "Every level",
+                    "text": "Every workout scaled to you."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Clean & safe",
+                    "text": "Fresh mats, chalk-free zone, lockers."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "The difference"
               }
             },
             {
-              "id": "timetable",
-              "type": "ClassTimetable",
-              "version": 1,
-              "props": {
-                "heading": "Class timetable",
-                "intro": "",
-                "classes": [],
-                "note": "",
-                "bookLabel": "Book a class",
-                "bookHref": "/contact"
-              }
-            },
-            {
-              "id": "packages",
+              "id": "plans",
               "type": "Packages",
               "version": 1,
               "props": {
                 "heading": "Memberships",
                 "intro": "",
-                "items": []
-              }
-            },
-            {
-              "id": "gallery",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Inside the gym",
-                "intro": "",
-                "images": [
+                "items": [
                   {
-                    "src": "/images/templates/fitness-gym-studio/floor-1600.webp",
-                    "alt": "The training floor"
+                    "name": "Unlimited",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "All classes\nOpen gym hours\nFree InBody scan each quarter",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Join",
+                    "buttonHref": "/memberships"
                   },
                   {
-                    "src": "/images/templates/fitness-gym-studio/class-1600.webp",
-                    "alt": "A class in progress"
+                    "name": "8 classes a month",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Any 8 classes\nOpen gym hours",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Join",
+                    "buttonHref": "/memberships"
                   },
                   {
-                    "src": "/images/templates/fitness-gym-studio/hero-1600.webp",
-                    "alt": "People training together in a class"
+                    "name": "Class pack of 10",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Valid for 3 months\nShare with a partner",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/memberships"
                   }
                 ]
               }
@@ -167,26 +338,100 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Member stories",
-                "items": []
+                "heading": "Members say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Members"
               }
             },
             {
-              "id": "cta",
+              "id": "floor-gallery",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The floor",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-gym-studio/floor-1600.webp",
+                    "alt": "The training floor in morning light"
+                  },
+                  {
+                    "src": "/images/templates/fitness-gym-studio/weights-1600.webp",
+                    "alt": "Dumbbells on the rack"
+                  },
+                  {
+                    "src": "/images/templates/fitness-gym-studio/rope-1600.webp",
+                    "alt": "Climbing the rope"
+                  },
+                  {
+                    "src": "/images/templates/fitness-gym-studio/class-1600.webp",
+                    "alt": "A class training together in the studio"
+                  },
+                  {
+                    "src": "/images/templates/fitness-gym-studio/bag-1600.webp",
+                    "alt": "A heavy bag in a dark gym"
+                  },
+                  {
+                    "src": "/images/templates/fitness-gym-studio/coach-2-1600.webp",
+                    "alt": "Coach Ayanda stretching"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Inside Forge"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Before your first class",
+                "items": [
+                  {
+                    "question": "I’m not fit. Can I still come?",
+                    "answer": "Yes — every class is scaled. Most members started unfit."
+                  },
+                  {
+                    "question": "What should I bring?",
+                    "answer": "Water, a towel and closed shoes. We have showers and lockers."
+                  },
+                  {
+                    "question": "Is there a contract?",
+                    "answer": "Month to month, with 30 days’ notice."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Fitness, kit and contracts.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "trial",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Try a class",
-                "text": "Come and see what it’s like.",
-                "buttonLabel": "Get in touch",
-                "buttonHref": "/contact"
+                "heading": "Your first class is on us.",
+                "text": "Book a free session — we’ll show you around and coach you through it.",
+                "buttonLabel": "Book a free class",
+                "buttonHref": "/trial",
+                "layout": "photo",
+                "kicker": "Start",
+                "image": "/images/templates/fitness-gym-studio/bag-1600.webp",
+                "imageAlt": "A heavy bag in a dark gym"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
             }
           ]
         }
@@ -206,47 +451,108 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Join now",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "timetable",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "The programme",
+                "text": "Strength, conditioning, boxing and engine — all coached, all scaled.",
+                "primaryLabel": "Book a class",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-gym-studio/class-1600.webp",
+                    "alt": "A class training together in the studio"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "programme",
               "type": "ClassTimetable",
               "version": 1,
               "props": {
-                "heading": "Class timetable",
+                "heading": "The week",
                 "intro": "",
                 "classes": [],
-                "note": "",
+                "note": "Public holidays: one team workout at 08:00.",
                 "bookLabel": "Book a class",
-                "bookHref": "/contact"
+                "bookHref": "/contact",
+                "layout": "agenda",
+                "kicker": "Timetable"
               }
             },
             {
-              "id": "faq",
-              "type": "Faq",
+              "id": "types",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "First time?",
+                "heading": "What each class is",
+                "intro": "",
                 "items": [
                   {
-                    "question": "What should I bring?",
-                    "answer": "Comfortable clothes, trainers, a towel and water."
+                    "icon": "award",
+                    "title": "Strength Club",
+                    "text": "Squat, press and pull with a coach on your technique. 60 minutes."
                   },
                   {
-                    "question": "Do I need to be fit already?",
-                    "answer": "No — every class can be adjusted to your level."
+                    "icon": "clock",
+                    "title": "Forge HIIT",
+                    "text": "Short, sharp intervals with bodyweight, kettlebells and rowers. 45 minutes."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Boxing",
+                    "text": "Fundamentals for beginners; conditioning for the hooked. Gloves on loan."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Engine",
+                    "text": "Rower, ski and air bike intervals for your heart and lungs."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Mobility & Core",
+                    "text": "Slow, deep work for hips, shoulders and backs."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Saturday Team WOD",
+                    "text": "Partner workouts, music and coffee after."
                   }
                 ]
+              }
+            },
+            {
+              "id": "levels",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Which class should I start with?",
+                "text": "If you’re new to training, start with Boxing Fundamentals or Mobility & Core in your first week, then add Forge HIIT. If you’ve lifted before, Strength Club will build on what you know, and our coaches will check your technique before adding weight.\n\nThe Olympic Lifting class is for members who have done at least a month of Strength Club. Not sure? Book your free first class and we’ll suggest a plan."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
             }
           ]
         }
@@ -266,44 +572,500 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Join now",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "packages",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Memberships",
+                "text": "Month to month. No joining fee in December.",
+                "primaryLabel": "Book a free class",
+                "primaryHref": "/trial",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-gym-studio/floor-1600.webp",
+                    "alt": "The training floor in morning light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plans",
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Memberships",
+                "heading": "Choose your plan",
                 "intro": "",
-                "items": []
+                "items": [
+                  {
+                    "name": "Unlimited",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "All classes\nOpen gym hours\nFree InBody scan each quarter",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Join",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "8 classes a month",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Any 8 classes\nOpen gym hours",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Join",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Class pack of 10",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Valid for 3 months\nShare with a partner",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Student",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Unlimited classes\nWith a valid student card",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Join",
+                    "buttonHref": "/contact"
+                  }
+                ]
               }
             },
             {
-              "id": "cta",
-              "type": "CallToAction",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions about joining?",
-                "text": "Message us and we’ll help you choose.",
-                "buttonLabel": "Ask us",
-                "buttonHref": "/contact"
+                "heading": "Membership questions",
+                "items": [
+                  {
+                    "question": "Can I pause my membership?",
+                    "answer": "Yes, up to two months a year for travel or injury."
+                  },
+                  {
+                    "question": "How do I cancel?",
+                    "answer": "Give us 30 days’ notice by email or WhatsApp."
+                  },
+                  {
+                    "question": "Do you offer corporate rates?",
+                    "answer": "Yes — 15% off for teams of five or more."
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "coaches",
+        "title": "Coaches",
+        "slug": "coaches",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "The coaches",
+                "text": "Qualified, first-aid trained and in your corner.",
+                "primaryLabel": "Book a free class",
+                "primaryHref": "/trial",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-gym-studio/coach-1-1600.webp",
+                    "alt": "Coach Tumi between sets"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Meet the team",
+                "intro": "Every class is led by one of them.",
+                "people": []
+              }
+            },
+            {
+              "id": "standards",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "How we coach",
+                "text": "Every session starts with a briefing and a warm-up, every movement is demonstrated, and every member gets a scale that fits the day. We’d rather you lift a little less with perfect form than chase a number and get hurt.",
+                "image": "/images/templates/fitness-gym-studio/rope-1600.webp",
+                "imageAlt": "Climbing the rope",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "trial",
+        "title": "Free first class",
+        "slug": "trial",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Your first class is free",
+                "text": "Tell us a little about you and we’ll book you in.",
+                "primaryLabel": "See the programme",
+                "primaryHref": "/classes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-gym-studio/push-1600.webp",
+                    "alt": "A member doing push-ups"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How your free class works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book",
+                    "text": "Choose a class or ask us to suggest one."
+                  },
+                  {
+                    "title": "Arrive 10 minutes early",
+                    "text": "A quick chat about goals and injuries."
+                  },
+                  {
+                    "title": "Train",
+                    "text": "Your coach scales every movement for you."
+                  },
+                  {
+                    "title": "Decide",
+                    "text": "Join, buy a pack — or just say thanks."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book your free class",
+                "intro": "We reply within a few hours.",
+                "services": [
+                  {
+                    "name": "Free first class"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Which class would you like?",
+                    "type": "choice",
+                    "choices": "Forge HIIT, Strength Club, Boxing Fundamentals, Not sure — suggest one",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Any injuries we should know about?",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "first-weeks",
+        "title": "Your first month",
+        "slug": "first-weeks",
+        "is_home": false,
+        "seo_title": "Your first month at the gym — a simple plan",
+        "seo_description": "How many classes to do, which ones, and what to expect in your first four weeks.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Your first month at Forge",
+                "text": "A simple plan so the first four weeks stick.",
+                "primaryLabel": "Book a free class",
+                "primaryHref": "/trial",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-gym-studio/ride-1600.webp",
+                    "alt": "An air bike sprint"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plan",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Start with two or three classes a week",
+                "text": "Your body adapts between sessions, not during them. In your first month, aim for two or three classes a week with at least a day between them. Mix one strength class, one conditioning class and one boxing or mobility class.\n\nExpect some stiffness for the first fortnight — it fades quickly. Sleep, water and protein at every meal make the biggest difference to how you feel."
+              }
+            },
+            {
+              "id": "weeks",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Four weeks, step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Week 1",
+                    "text": "Two classes. Learn the warm-up and the basics."
+                  },
+                  {
+                    "title": "Week 2",
+                    "text": "Three classes. Ask your coach about your starting weights."
+                  },
+                  {
+                    "title": "Week 3",
+                    "text": "Add Engine or Mobility & Core."
+                  },
+                  {
+                    "title": "Week 4",
+                    "text": "An InBody scan and a chat about your next goal."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "FAQs",
+                "text": "Classes, memberships and the club.",
+                "primaryLabel": "Book a free class",
+                "primaryHref": "/trial",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-gym-studio/weights-1600.webp",
+                    "alt": "Dumbbells on the rack"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "I’m not fit. Can I still come?",
+                    "answer": "Yes — every class is scaled."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Secure parking next door, free for members after 17:00."
+                  },
+                  {
+                    "question": "Do you have showers?",
+                    "answer": "Yes, with lockers and towels for hire."
+                  },
+                  {
+                    "question": "Is there a contract?",
+                    "answer": "Month to month, 30 days’ notice."
+                  },
+                  {
+                    "question": "Can I bring a friend?",
+                    "answer": "Yes — friends train free on Saturdays."
+                  },
+                  {
+                    "question": "Do you do personal training?",
+                    "answer": "Yes, with any of our coaches."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
             }
           ]
         }
       },
       {
         "key": "contact",
-        "title": "Contact",
+        "title": "Book & contact",
         "slug": "contact",
         "is_home": false,
         "seo_title": null,
@@ -316,9 +1078,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Join now",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free first class",
+                "buttonHref": "/trial",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -326,12 +1089,12 @@
               "type": "BookOnline",
               "version": 1,
               "props": {
+                "mode": "classes",
                 "heading": "Book a class",
-                "intro": "Choose a class and save your place.",
+                "intro": "Pick a class and reserve your spot.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact",
-                "mode": "classes"
+                "fallbackHref": "/contact"
               }
             },
             {
@@ -339,8 +1102,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Find us",
-                "intro": "Message us to book a first class.",
+                "heading": "Contact the club",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -353,18 +1116,462 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Opposite the university library, above the bike shop",
+                "showMap": true
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Strength, conditioning and boxing classes in Braamfontein — coached, every session."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Forge Athletic Club",
+      "place": "Braamfontein",
+      "blocks": {
+        "home:disciplines": {
+          "items": [
+            {
+              "title": "Strength",
+              "text": "Barbell, kettlebell and gymnastics — coached technique.",
+              "image": "/images/templates/fitness-gym-studio/strength-1600.webp",
+              "imageAlt": "Barbells racked on the gym floor",
+              "price": 0,
+              "linkHref": "/classes"
+            },
+            {
+              "title": "Conditioning",
+              "text": "Intervals that leave nothing in the tank.",
+              "image": "/images/templates/fitness-gym-studio/hiit-1600.webp",
+              "imageAlt": "Battle ropes in a conditioning class",
+              "price": 0,
+              "linkHref": "/classes"
+            },
+            {
+              "title": "Boxing",
+              "text": "Pads, bags and footwork. No sparring needed.",
+              "image": "/images/templates/fitness-gym-studio/boxing-1600.webp",
+              "imageAlt": "A boxer in silhouette",
+              "price": 0,
+              "linkHref": "/classes"
+            },
+            {
+              "title": "Engine",
+              "text": "Rower, ski and air bike — your heart’s gym.",
+              "image": "/images/templates/fitness-gym-studio/ride-1600.webp",
+              "imageAlt": "An air bike sprint",
+              "price": 0,
+              "linkHref": "/classes"
+            }
+          ]
+        },
+        "home:programme": {
+          "classes": [
+            {
+              "day": "Monday",
+              "start": "05:30",
+              "end": "06:15",
+              "name": "Forge HIIT",
+              "instructor": "Tumi",
+              "level": "All levels"
+            },
+            {
+              "day": "Monday",
+              "start": "12:15",
+              "end": "12:50",
+              "name": "Lunch Burn",
+              "instructor": "Ayanda",
+              "level": "All levels"
+            },
+            {
+              "day": "Monday",
+              "start": "18:00",
+              "end": "19:00",
+              "name": "Strength Club",
+              "instructor": "Tumi",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Tuesday",
+              "start": "06:00",
+              "end": "06:45",
+              "name": "Boxing Fundamentals",
+              "instructor": "Neo",
+              "level": "Beginner"
+            },
+            {
+              "day": "Tuesday",
+              "start": "18:30",
+              "end": "19:15",
+              "name": "Engine (row & ride)",
+              "instructor": "Ayanda",
+              "level": "All levels"
+            },
+            {
+              "day": "Wednesday",
+              "start": "05:30",
+              "end": "06:15",
+              "name": "Forge HIIT",
+              "instructor": "Tumi",
+              "level": "All levels"
+            },
+            {
+              "day": "Wednesday",
+              "start": "18:00",
+              "end": "19:00",
+              "name": "Olympic Lifting",
+              "instructor": "Tumi",
+              "level": "Advanced"
+            },
+            {
+              "day": "Thursday",
+              "start": "06:00",
+              "end": "06:45",
+              "name": "Boxing Conditioning",
+              "instructor": "Neo",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Thursday",
+              "start": "18:30",
+              "end": "19:15",
+              "name": "Mobility & Core",
+              "instructor": "Ayanda",
+              "level": "All levels"
+            },
+            {
+              "day": "Saturday",
+              "start": "08:00",
+              "end": "09:00",
+              "name": "Saturday Team WOD",
+              "instructor": "All coaches",
+              "level": "All levels"
+            }
+          ]
+        },
+        "home:plans": {
+          "items": [
+            {
+              "name": "Unlimited",
+              "price": 89900,
+              "from": false,
+              "inclusions": "All classes\nOpen gym hours\nFree InBody scan each quarter",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Join",
+              "buttonHref": "/memberships"
+            },
+            {
+              "name": "8 classes a month",
+              "price": 64900,
+              "from": false,
+              "inclusions": "Any 8 classes\nOpen gym hours",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Join",
+              "buttonHref": "/memberships"
+            },
+            {
+              "name": "Class pack of 10",
+              "price": 95000,
+              "from": false,
+              "inclusions": "Valid for 3 months\nShare with a partner",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/memberships"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I’ve tried big gyms for years. Six months here and I deadlift my body weight.",
+              "name": "Palesa M.",
+              "detail": "Member since 2024",
+              "rating": 5
+            },
+            {
+              "quote": "The 05:30 HIIT crew gets me out of bed. Coaches are next level.",
+              "name": "Kabelo D.",
+              "detail": "Forge HIIT",
+              "rating": 5
+            },
+            {
+              "quote": "Boxing Fundamentals was the most fun I’ve had exercising.",
+              "name": "Ruth A.",
+              "detail": "Boxing",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "classes:programme": {
+          "classes": [
+            {
+              "day": "Monday",
+              "start": "05:30",
+              "end": "06:15",
+              "name": "Forge HIIT",
+              "instructor": "Tumi",
+              "level": "All levels"
+            },
+            {
+              "day": "Monday",
+              "start": "12:15",
+              "end": "12:50",
+              "name": "Lunch Burn",
+              "instructor": "Ayanda",
+              "level": "All levels"
+            },
+            {
+              "day": "Monday",
+              "start": "18:00",
+              "end": "19:00",
+              "name": "Strength Club",
+              "instructor": "Tumi",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Tuesday",
+              "start": "06:00",
+              "end": "06:45",
+              "name": "Boxing Fundamentals",
+              "instructor": "Neo",
+              "level": "Beginner"
+            },
+            {
+              "day": "Tuesday",
+              "start": "18:30",
+              "end": "19:15",
+              "name": "Engine (row & ride)",
+              "instructor": "Ayanda",
+              "level": "All levels"
+            },
+            {
+              "day": "Wednesday",
+              "start": "05:30",
+              "end": "06:15",
+              "name": "Forge HIIT",
+              "instructor": "Tumi",
+              "level": "All levels"
+            },
+            {
+              "day": "Wednesday",
+              "start": "18:00",
+              "end": "19:00",
+              "name": "Olympic Lifting",
+              "instructor": "Tumi",
+              "level": "Advanced"
+            },
+            {
+              "day": "Thursday",
+              "start": "06:00",
+              "end": "06:45",
+              "name": "Boxing Conditioning",
+              "instructor": "Neo",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Thursday",
+              "start": "18:30",
+              "end": "19:15",
+              "name": "Mobility & Core",
+              "instructor": "Ayanda",
+              "level": "All levels"
+            },
+            {
+              "day": "Saturday",
+              "start": "08:00",
+              "end": "09:00",
+              "name": "Saturday Team WOD",
+              "instructor": "All coaches",
+              "level": "All levels"
+            }
+          ]
+        },
+        "classes:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "memberships:plans": {
+          "items": [
+            {
+              "name": "Unlimited",
+              "price": 89900,
+              "from": false,
+              "inclusions": "All classes\nOpen gym hours\nFree InBody scan each quarter",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Join",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "8 classes a month",
+              "price": 64900,
+              "from": false,
+              "inclusions": "Any 8 classes\nOpen gym hours",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Join",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Class pack of 10",
+              "price": 95000,
+              "from": false,
+              "inclusions": "Valid for 3 months\nShare with a partner",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Student",
+              "price": 59900,
+              "from": false,
+              "inclusions": "Unlimited classes\nWith a valid student card",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Join",
+              "buttonHref": "/contact"
+            }
+          ]
+        },
+        "memberships:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "coaches:team": {
+          "people": [
+            {
+              "name": "Tumi",
+              "role": "Head coach",
+              "bio": "Strength and Olympic lifting. Ten years coaching.",
+              "photo": "/images/templates/fitness-gym-studio/coach-1-1600.webp"
+            },
+            {
+              "name": "Ayanda",
+              "role": "Conditioning coach",
+              "bio": "Engine, mobility and returning-from-injury training.",
+              "photo": "/images/templates/fitness-gym-studio/coach-2-1600.webp"
+            },
+            {
+              "name": "Neo",
+              "role": "Boxing coach",
+              "bio": "Former provincial amateur boxer.",
+              "photo": "/images/templates/fitness-gym-studio/boxing-1600.webp"
+            }
+          ]
+        },
+        "coaches:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "trial:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "first-weeks:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "contact:contact": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "071 000 0013",
+          "whatsapp": "071 000 0013",
+          "email": ""
+        },
+        "contact:hours": {
+          "hours": [
+            {
+              "opens": "05:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "05:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "05:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "05:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "05:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "14:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "12:00"
+            }
+          ]
+        },
+        "contact:footer": {
+          "address": "22 De Korte Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0013",
+          "whatsapp": "071 000 0013",
+          "instagram": "forgeathletic",
+          "hours": "Mon–Fri 05:00–21:00\nSat 06:00–14:00 · Sun 07:00–12:00"
+        },
+        "home:promo": {
+          "text": "Your first class is free — and December joiners pay no sign-up fee."
+        }
+      }
+    }
   }
 }

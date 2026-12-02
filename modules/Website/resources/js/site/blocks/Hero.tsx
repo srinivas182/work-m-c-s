@@ -17,7 +17,13 @@ export type HeroLayout =
   | 'bleed'
   | 'diptych'
   | 'panel'
-  | 'ledger';
+  | 'ledger'
+  | 'impact'
+  | 'portrait'
+  | 'halo'
+  | 'care'
+  | 'practice'
+  | 'chooser';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -53,6 +59,12 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   diptych: 2,
   panel: 1,
   ledger: 1,
+  impact: 1,
+  portrait: 2,
+  halo: 3,
+  care: 1,
+  practice: 1,
+  chooser: 1,
 };
 
 function AddPhotos({
@@ -405,7 +417,7 @@ function Bleed({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Ph
 }
 
 /**
- * Signature — diptych (Sprint 45): two photos side by side to the edges — a texture or a face, and the product — with
+ * Signature — diptych (Sprint 44): two photos side by side to the edges — a texture or a face, and the product — with
  * the words low on the first, the way skin care houses open a campaign. On phones the first photo carries it alone.
  */
 function Diptych({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
@@ -468,7 +480,7 @@ function Diptych({ p, site, photos }: { p: HeroProps; site: SiteContext; photos:
 }
 
 /**
- * Signature — panel (Sprint 45): the words on a solid block of the brand colour, a photo beside it to the edge — the
+ * Signature — panel (Sprint 44): the words on a solid block of the brand colour, a photo beside it to the edge — the
  * confident colour-block of the big beauty retailers. The facts sit as tags; on phones the photo leads.
  */
 function Panel({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
@@ -539,7 +551,7 @@ const figure = (text: string) => {
 };
 
 /**
- * Signature — ledger (Sprint 45): for the trade — the words and a framed photo, then the business's numbers set large
+ * Signature — ledger (Sprint 44): for the trade — the words and a framed photo, then the business's numbers set large
  * in a ruled row beneath, like the cover of a supplier's catalogue.
  */
 function Ledger({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
@@ -608,6 +620,385 @@ function Ledger({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: P
   );
 }
 
+/**
+ * Signature — impact (Sprint 44): the gym's opening — a full-screen photo, the heading in huge condensed capitals
+ * across the screen, and a card with the offer and the facts, like the leading boutique gyms.
+ */
+function Impact({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-impact relative isolate flex min-h-[640px] flex-col justify-end overflow-hidden text-white sm:min-h-[min(calc(100svh-9rem),900px)]">
+      {photo ? (
+        <img
+          src={photo.src}
+          srcSet={photoSrcSet(photo.src)}
+          sizes="100vw"
+          alt={photo.alt}
+          fetchPriority="high"
+          className="s-kenburns absolute inset-0 -z-20 size-full object-cover object-[center_30%]"
+        />
+      ) : (
+        <AddPhotos count={1} className="absolute inset-4 -z-20 bg-neutral-800 text-white" />
+      )}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/45"
+      />
+      <div className="px-5 pt-40 pb-10 sm:px-8 sm:pb-14">
+        <div className="mx-auto max-w-6xl">
+          <Kicker className="text-white/85">{p.kicker}</Kicker>
+          <h1 className="s-impact mt-5 text-balance">{p.heading}</h1>
+          <div className="mt-8 grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+            <div className="max-w-xl">
+              <p className="text-lg leading-relaxed text-pretty text-white/85 sm:text-xl">
+                {p.text}
+              </p>
+              <SignatureActions p={p} site={site} onPhoto />
+            </div>
+            {p.facts.length > 0 && (
+              <ul
+                className="grid gap-px overflow-hidden rounded-[var(--s-radius)] border border-white/25 bg-white/20 text-sm backdrop-blur-md sm:grid-cols-3 lg:grid-cols-1"
+                aria-label="Quick facts"
+              >
+                {p.facts.map((f, i) => (
+                  <li
+                    key={i}
+                    className="flex items-center gap-3 bg-black/45 px-5 py-3.5 font-semibold"
+                  >
+                    <span aria-hidden className="size-2 bg-[var(--s-brand)]" />
+                    {f.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — portrait (Sprint 44): the coach's opening — a tall portrait with a second, smaller photo tucked against
+ * it, the words beside them, and the facts as large result cards.
+ */
+function Portrait({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [a, b] = photos;
+  return (
+    <section className="s-hero-portrait overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="relative isolate order-2 mx-auto w-full max-w-[480px] lg:order-1">
+          {a ? (
+            <img
+              src={a.src}
+              srcSet={photoSrcSet(a.src)}
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              alt={a.alt}
+              fetchPriority="high"
+              className="aspect-[4/5] w-full rounded-[var(--s-radius)] object-cover"
+            />
+          ) : (
+            <AddPhotos count={2} className="aspect-[4/5] w-full" />
+          )}
+          {b && (
+            <img
+              src={b.src}
+              srcSet={photoSrcSet(b.src)}
+              sizes="(min-width: 1024px) 16vw, 36vw"
+              alt={b.alt}
+              loading="lazy"
+              className="absolute -right-3 -bottom-8 aspect-square w-[38%] rounded-[var(--s-radius)] border-[6px] border-[var(--s-bg)] object-cover shadow-xl sm:-right-10"
+            />
+          )}
+          <span
+            aria-hidden
+            className="absolute -top-4 -left-4 -z-10 h-1/2 w-1/2 rounded-[var(--s-radius)] bg-[var(--s-brand)]"
+          />
+        </div>
+        <div className="order-1 lg:order-2">
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+          {p.facts.length > 0 && (
+            <ul className="mt-12 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Quick facts">
+              {p.facts.map((f, i) => {
+                const { n, words } = figure(f.text);
+                return (
+                  <li
+                    key={i}
+                    className="rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-surface)] px-3 py-3 sm:px-5 sm:py-4"
+                  >
+                    {n && (
+                      <span className="s-display block text-2xl text-[var(--s-brand-text)] sm:text-[1.75rem]">
+                        {n}
+                      </span>
+                    )}
+                    <span
+                      className={
+                        n
+                          ? 'mt-1 block text-xs text-[var(--s-fg-muted)] sm:text-sm'
+                          : 'font-semibold'
+                      }
+                    >
+                      {words}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — halo (Sprint 44): a studio's quiet opening — the words centred on the ground, then three photos in a
+ * row, the middle one tall and rounded like a window; on phones the middle photo carries it alone.
+ */
+function Halo({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [a, b, c] = photos;
+  const img = (ph: Photo | undefined, className: string, sizes: string, first = false) =>
+    ph ? (
+      <img
+        src={ph.src}
+        srcSet={photoSrcSet(ph.src)}
+        sizes={sizes}
+        alt={ph.alt}
+        {...(first ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+        className={className}
+      />
+    ) : null;
+  return (
+    <section className="s-hero-halo overflow-hidden px-5 pt-12 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="mx-auto max-w-6xl text-center">
+        <Kicker className="justify-center text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+        <h1 className="s-display s-display-lg mx-auto mt-5 max-w-4xl text-balance">{p.heading}</h1>
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+          {p.text}
+        </p>
+        <div className="flex justify-center">
+          <SignatureActions p={p} site={site} onPhoto={false} />
+        </div>
+        <div className="mt-10 grid grid-cols-[1fr] items-end gap-4 sm:grid-cols-[1fr_1.15fr_1fr] sm:gap-6">
+          <div className="hidden sm:block sm:-translate-y-14">
+            {img(a, 'aspect-[4/5] w-full rounded-[var(--s-radius)] object-cover', '30vw')}
+          </div>
+          <div>
+            {b ? (
+              img(
+                b,
+                'aspect-[4/5] w-full rounded-t-[999px] rounded-b-[var(--s-radius)] object-cover sm:aspect-[3/4.4]',
+                '(min-width: 640px) 36vw, 90vw',
+                true,
+              )
+            ) : (
+              <AddPhotos count={3} className="aspect-[4/5] w-full rounded-t-[999px]" />
+            )}
+          </div>
+          <div className="hidden sm:block sm:translate-y-10">
+            {img(c, 'aspect-[4/5] w-full rounded-[var(--s-radius)] object-cover', '30vw')}
+          </div>
+        </div>
+        {p.facts.length > 0 && (
+          <ul
+            className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[var(--s-fg-muted)]"
+            aria-label="Quick facts"
+          >
+            {p.facts.map((f, i) => (
+              <li key={i} className="flex items-center gap-3">
+                <span aria-hidden className="size-1.5 rounded-full bg-[var(--s-brand)]" />
+                {f.text}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const heroImg = (photo: Photo | undefined, className: string, sizes: string, count = 1) =>
+  photo ? (
+    <img
+      src={photo.src}
+      srcSet={photoSrcSet(photo.src)}
+      sizes={sizes}
+      alt={photo.alt}
+      fetchPriority="high"
+      className={className}
+    />
+  ) : (
+    <AddPhotos count={count} className={className} />
+  );
+
+/**
+ * Signature — care (Sprint 44): the friendly practice's opening — words on the left; on the right a large rounded
+ * photo with small reassurance cards resting on it (the rating, the next free time, medical aid), the way the best
+ * modern dental and health brands open.
+ */
+function Care({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  const [rating, next, aid] = p.facts.map((f) => f.text);
+  return (
+    <section className="s-hero-care overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+        </div>
+        <div className="relative isolate mx-auto w-full max-w-[560px] pb-6 lg:pb-0">
+          {heroImg(
+            photo,
+            'aspect-[5/4.6] w-full rounded-[2rem] object-cover',
+            '(min-width: 1024px) 46vw, 92vw',
+          )}
+          <span
+            aria-hidden
+            className="absolute -right-4 -bottom-4 -z-10 h-2/3 w-2/3 rounded-[2rem] bg-[var(--s-brand-soft)]"
+          />
+          {rating && (
+            <p className="s-care-card absolute top-5 -left-2 flex items-center gap-2 sm:-left-8">
+              <span aria-hidden className="text-[var(--s-brand-text)]">
+                ★
+              </span>
+              {rating}
+            </p>
+          )}
+          {next && (
+            <p className="s-care-card absolute -bottom-2 left-6 grid sm:left-10">
+              <span className="text-xs font-semibold tracking-wide text-[var(--s-fg-muted)] uppercase">
+                Good to know
+              </span>
+              <span className="font-semibold">{next}</span>
+            </p>
+          )}
+          {aid && (
+            <p className="s-care-card absolute top-1/2 -right-2 hidden sm:block lg:-right-6">
+              {aid}
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — practice (Sprint 44): the family doctor's opening — a calm heading on the left, and on the right a
+ * practice card: a photo, the practical facts in ruled rows, and the booking button, like a well-kept notice board.
+ */
+function Practice({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-practice px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          {p.secondaryLabel && (
+            <a
+              href={site.editing ? undefined : p.secondaryHref}
+              className="s-link-arrow s-btn mt-8 inline-flex min-h-12 items-center gap-3 font-semibold text-[var(--s-fg)]"
+            >
+              {p.secondaryLabel}
+              <span aria-hidden className="s-arrow">
+                →
+              </span>
+            </a>
+          )}
+        </div>
+        <div className="overflow-hidden rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] shadow-xl shadow-black/5">
+          {heroImg(photo, 'aspect-[16/10] w-full object-cover', '(min-width: 1024px) 40vw, 92vw')}
+          <div className="p-6 sm:p-8">
+            {p.facts.length > 0 && (
+              <ul className="divide-y divide-[var(--s-border)]" aria-label="Quick facts">
+                {p.facts.map((f, i) => (
+                  <li key={i} className="flex items-center gap-3 py-3 first:pt-0">
+                    <span aria-hidden className="size-2 rounded-full bg-[var(--s-brand)]" />
+                    {f.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {p.primaryLabel && (
+              <a
+                href={site.editing ? undefined : p.primaryHref}
+                className="s-btn mt-6 flex min-h-13 items-center justify-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-8 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110"
+              >
+                {p.primaryLabel}
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — chooser (Sprint 44): the physio's opening — a photo to the left edge; on the right the words and a short
+ * “where does it hurt?” list (the facts), each a large link, so a visitor in pain finds their way in one tap.
+ */
+function Chooser({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-chooser grid lg:min-h-[min(calc(100svh-8rem),860px)] lg:grid-cols-[1fr_1fr]">
+      <div className="relative min-h-[48svh] overflow-hidden lg:min-h-0">
+        {heroImg(
+          photo,
+          'absolute inset-0 size-full object-cover',
+          '(min-width: 1024px) 50vw, 100vw',
+        )}
+      </div>
+      <div className="flex items-center px-5 py-14 sm:px-8 sm:py-20 lg:py-12 lg:pr-[max(2rem,calc((100vw-72rem)/2))] lg:pl-16">
+        <div className="w-full max-w-xl">
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-5 text-balance">{p.heading}</h1>
+          <p className="mt-5 text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)]">
+            {p.text}
+          </p>
+          {p.facts.length > 0 && (
+            <nav className="mt-8" aria-label="Where does it hurt?">
+              <p className="s-kicker text-[var(--s-fg-muted)]">Where does it hurt?</p>
+              <ul className="mt-3 border-t border-[var(--s-border)]">
+                {p.facts.map((f, i) => (
+                  <li key={i} className="border-b border-[var(--s-border)]">
+                    <a
+                      href={site.editing ? undefined : p.secondaryHref || '#'}
+                      className="s-link-row group flex min-h-14 items-center justify-between gap-4 py-3 text-lg font-semibold"
+                    >
+                      {f.text}
+                      <span aria-hidden className="s-arrow text-[var(--s-brand-text)]">
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          {p.primaryLabel && (
+            <a
+              href={site.editing ? undefined : p.primaryHref}
+              className="s-btn mt-8 inline-flex min-h-13 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-8 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110"
+            >
+              {p.primaryLabel}
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -638,6 +1029,18 @@ export const Hero: BlockDefinition<HeroProps> = {
         { value: 'diptych', label: 'Signature — two photos side by side, words over them' },
         { value: 'panel', label: 'Signature — words on a block of your colour beside a photo' },
         { value: 'ledger', label: 'Signature — words and a photo, your numbers beneath' },
+        { value: 'impact', label: 'Signature — huge words across a full-screen photo' },
+        { value: 'portrait', label: 'Signature — a tall portrait with your results beside it' },
+        { value: 'halo', label: 'Signature — calm words above three photos' },
+        { value: 'care', label: 'Signature — words beside a photo with small reassurance cards' },
+        {
+          value: 'practice',
+          label: 'Signature — words beside a practice card (photo, facts, button)',
+        },
+        {
+          value: 'chooser',
+          label: 'Signature — a photo to the edge, with “where does it hurt?” links',
+        },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -722,6 +1125,12 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'diptych') return <Diptych p={p} site={site} photos={photos} />;
     if (p.layout === 'panel') return <Panel p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'ledger') return <Ledger p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'impact') return <Impact p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'portrait') return <Portrait p={p} site={site} photos={photos} />;
+    if (p.layout === 'halo') return <Halo p={p} site={site} photos={photos} />;
+    if (p.layout === 'care') return <Care p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'practice') return <Practice p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'chooser') return <Chooser p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

@@ -34,6 +34,7 @@ const FONTS = [
     'Instrument Sans',
     'Bricolage Grotesque',
     'Figtree',
+    'Big Shoulders',
 ];
 const byName = Object.fromEntries(
     Object.values(entireMetricsCollection).map((m) => [m.familyName, m]),

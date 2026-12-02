@@ -20,6 +20,9 @@ Before any design ships, new or reworked, it must pass this gate. Otherwise it i
 
 6. **Every design is unique in every aspect:** layout and section order, hero, colour, type, photography style and the look of each section. Visitors comparing two WURK sites must never feel they are the same template with different content. Within a sub-category, the three designs must differ in structure, not only in colour and font; across sub-categories no two designs share a home-page composition.
 
+7. **Compare against the live demos, not memory** (WURK, 2 Dec 2026). For each sub-category, open the current best-selling ThemeForest demos and at least one leading business's site, capture their first screen and one section further down, and put them side by side with ours on one board. Keep the board in the sprint's record and say plainly where a reference wins.
+8. **The first screen of a typical laptop holds the promise.** At 1366 × 768 and 1440 × 900 the heading, the main button and a photo must all be visible without scrolling (display sizes step down on short screens in `site.css`).
+
 Things that make a page read as a template fail the gate:
 
 - alternating "zebra" section backgrounds;

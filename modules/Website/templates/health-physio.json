@@ -3,28 +3,69 @@
   "key": "health-physio",
   "name": "Physiotherapy & allied health",
   "position": 3,
-  "description": "Active and reassuring: treatments, conditions, medical aids and online booking.",
+  "description": "Signature chooser: an active physiotherapy practice — “where does it hurt?” from the first screen, conditions, treatments, sports injuries, your first visit, fees and booking.",
   "definition": {
     "branding": {
-      "primary": "#0F766E",
-      "secondary": "#F97316",
-      "font_pairing": "modern",
-      "corners": "round"
+      "primary": "#0E5C63",
+      "secondary": "#E07A3F",
+      "font_pairing": "market",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
+        {
+          "label": "Conditions",
+          "type": "page",
+          "page": "conditions"
+        },
         {
           "label": "Treatments",
           "type": "page",
           "page": "treatments"
         },
         {
+          "label": "Sports injuries",
+          "type": "page",
+          "page": "sports"
+        },
+        {
+          "label": "First visit",
+          "type": "page",
+          "page": "first-visit"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
           "label": "Book",
           "type": "page",
-          "page": "book"
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Conditions",
+          "type": "page",
+          "page": "conditions"
+        },
+        {
+          "label": "First visit",
+          "type": "page",
+          "page": "first-visit"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +89,311 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Physiotherapy — injuries, pain and rehabilitation",
+        "seo_title": "Physiotherapist — back, knee, shoulder and sports injuries | {{business}}",
+        "seo_description": "Hands-on physiotherapy and exercise plans for back, neck, knee, shoulder and sports injuries. Medical aid claims.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Move without pain again.",
+                "text": "Hands-on treatment and a clear exercise plan for backs, necks, knees, shoulders and sports injuries — most people feel better within three sessions.",
+                "primaryLabel": "Book an assessment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Conditions",
+                "secondaryHref": "/conditions",
+                "facts": [
+                  {
+                    "text": "Back & neck"
+                  },
+                  {
+                    "text": "Knee & hip"
+                  },
+                  {
+                    "text": "Shoulder & sports injury"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-physio/hero-1600.webp",
+                    "alt": "A physiotherapist treating a patient’s leg"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Physiotherapy · Claremont"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "How we work",
+                "text": "Find the cause, not just the pain. Then give you the exercises — and the confidence — to keep it from coming back.",
+                "signature": "",
+                "linkLabel": "Your first visit",
+                "linkHref": "/first-visit"
+              }
+            },
+            {
+              "id": "conditions",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Conditions",
+                "heading": "What we treat most",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Back & neck pain",
+                    "text": "Desk posture, stiffness and sciatica.",
+                    "image": "/images/templates/health-physio/back-1600.webp",
+                    "imageAlt": "Hands-on treatment for back pain",
+                    "price": 0,
+                    "linkHref": "/conditions"
+                  },
+                  {
+                    "title": "Knee & hip",
+                    "text": "Runner’s knee, arthritis and after surgery.",
+                    "image": "/images/templates/health-physio/knee-1600.webp",
+                    "imageAlt": "Treating a painful knee",
+                    "price": 0,
+                    "linkHref": "/conditions"
+                  },
+                  {
+                    "title": "Shoulder & elbow",
+                    "text": "Frozen shoulder, tendinopathy, tennis elbow.",
+                    "image": "/images/templates/health-physio/shoulder-1600.webp",
+                    "imageAlt": "Hands-on treatment for the hip",
+                    "price": 0,
+                    "linkHref": "/conditions"
+                  },
+                  {
+                    "title": "Sports injuries",
+                    "text": "Sprains, strains and return to sport.",
+                    "image": "/images/templates/health-physio/tape-1600.webp",
+                    "imageAlt": "Taping a knee after an injury",
+                    "price": 0,
+                    "linkHref": "/sports"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "journey",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "From pain to back to normal",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Assess",
+                    "text": "A full assessment and a clear explanation."
+                  },
+                  {
+                    "title": "Treat",
+                    "text": "Hands-on treatment to ease pain."
+                  },
+                  {
+                    "title": "Strengthen",
+                    "text": "A short exercise plan you’ll actually do."
+                  },
+                  {
+                    "title": "Prevent",
+                    "text": "Habits that stop it coming back."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "exercise",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Exercise is the medicine",
+                "text": "Hands-on treatment eases pain quickly, but lasting results come from the right exercises done well. Every patient leaves with a short plan on their phone — with videos — and we check and progress it at every visit.",
+                "image": "/images/templates/health-physio/rehab-1600.webp",
+                "imageAlt": "Taping a knee for support",
+                "imageSide": "left",
+                "buttonLabel": "Treatments",
+                "buttonHref": "/treatments",
+                "layout": "overlap",
+                "kicker": "The method",
+                "image2": "/images/templates/health-physio/coach-1600.webp",
+                "image2Alt": "Guiding a shoulder movement"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Sessions & fees",
+                "intro": "Medical aids pay physiotherapy from day-to-day benefits; we claim for you.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Initial assessment & treatment",
+                    "description": "A full assessment, explanation and first treatment.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Follow-up treatment",
+                    "description": "",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Sports massage",
+                    "description": "Pre- or post-event.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Dry needling add-on",
+                    "description": "With any treatment.",
+                    "duration": "+10 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Fees",
+                "image": "/images/templates/health-physio/stretch-1600.webp",
+                "imageAlt": "Hands-on treatment for the shoulder"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Patients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "practice",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "At MoveWell",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/health-physio/field-1600.webp",
+                    "alt": "Sports massage for a tired knee"
+                  },
+                  {
+                    "src": "/images/templates/health-physio/team-1600.webp",
+                    "alt": "A physiotherapist with a patient on the plinth"
+                  },
+                  {
+                    "src": "/images/templates/health-physio/arm-1600.webp",
+                    "alt": "Electrotherapy on the knee"
+                  },
+                  {
+                    "src": "/images/templates/health-physio/taped-1600.webp",
+                    "alt": "Taping the lower back"
+                  },
+                  {
+                    "src": "/images/templates/health-physio/rehab-1600.webp",
+                    "alt": "Taping a knee for support"
+                  },
+                  {
+                    "src": "/images/templates/health-physio/stretch-1600.webp",
+                    "alt": "Hands-on treatment for the shoulder"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "The practice",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need a doctor’s referral?",
+                    "answer": "No — you can book directly. We’ll refer you if you need scans or a specialist."
+                  },
+                  {
+                    "question": "Does medical aid cover physio?",
+                    "answer": "Most plans pay from day-to-day benefits; we submit the claim."
+                  },
+                  {
+                    "question": "What should I wear?",
+                    "answer": "Comfortable clothes that let us see the area — shorts for knees."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Referrals, medical aid and what to wear.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book your assessment.",
+                "text": "Same-week appointments, early mornings and evenings.",
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/health-physio/field-1600.webp",
+                "imageAlt": "Sports massage for a tired knee"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "conditions",
+        "title": "Conditions",
+        "slug": "conditions",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -58,9 +403,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a session",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,116 +414,92 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Move well. Feel better.",
-                "text": "Treatment for injuries, back and neck pain, sports and recovery after surgery — with a plan that gets you back to normal.",
-                "primaryLabel": "Book a session",
-                "primaryHref": "/book",
-                "secondaryLabel": "What we treat",
-                "secondaryHref": "/treatments",
+                "layout": "chooser",
+                "heading": "Conditions we treat",
+                "text": "Pain, stiffness and injuries — at any age.",
+                "primaryLabel": "Book an assessment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Medical aids accepted"
+                    "text": "Back & neck"
                   },
                   {
-                    "text": "Same-week appointments"
+                    "text": "Knee & hip"
+                  },
+                  {
+                    "text": "Shoulder & sports injury"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/health-physio/hero-1600.webp",
-                    "alt": "A physiotherapist treating a patient’s knee"
+                    "src": "/images/templates/health-physio/back-1600.webp",
+                    "alt": "Hands-on treatment for back pain"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "treat",
+              "id": "list",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "What we treat",
+                "heading": "Common conditions",
                 "intro": "",
                 "items": [
                   {
+                    "icon": "hand",
+                    "title": "Back pain & sciatica",
+                    "text": "Acute and long-standing."
+                  },
+                  {
                     "icon": "heart",
-                    "title": "Back and neck pain",
-                    "text": "Posture, desk work and lifting injuries."
+                    "title": "Neck pain & headaches",
+                    "text": "Often from desk posture."
                   },
                   {
                     "icon": "star",
-                    "title": "Sports injuries",
-                    "text": "Ankles, knees, shoulders and hamstrings."
+                    "title": "Knee pain",
+                    "text": "Runner’s knee, ligaments, after surgery."
                   },
                   {
-                    "icon": "clock",
-                    "title": "After surgery",
-                    "text": "Rehab after knee, hip and shoulder operations."
+                    "icon": "hand",
+                    "title": "Shoulder pain",
+                    "text": "Rotator cuff, frozen shoulder."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Ankle sprains",
+                    "text": "And recurring ankle weakness."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Before & after surgery",
+                    "text": "Hips, knees and shoulders."
                   }
                 ]
               }
             },
             {
-              "id": "how",
-              "type": "Steps",
+              "id": "when",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Your first visit",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Assessment",
-                    "text": "We find what’s causing the problem."
-                  },
-                  {
-                    "title": "Treatment",
-                    "text": "Hands-on treatment and exercises."
-                  },
-                  {
-                    "title": "Your plan",
-                    "text": "What to do at home, and how many sessions you need."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "rehab",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Our practice",
-                "text": "Describe your rooms, rehab area and the therapists who work here.",
-                "image": "/images/templates/health-physio/rehab-1600.webp",
-                "imageAlt": "A patient doing rehab exercises",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "medical-aids",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "Medical aids we work with",
-                "items": []
-              }
-            },
-            {
-              "id": "reviews",
-              "type": "Testimonials",
-              "version": 1,
-              "props": {
-                "heading": "What patients say",
-                "items": []
+                "heading": "When should I see a physio?",
+                "text": "If pain hasn’t settled after a week or two, keeps coming back, or stops you sleeping, working or exercising, it’s worth an assessment. Early treatment usually means fewer sessions.\n\nSee a doctor urgently if back pain comes with numbness around the groin, loss of bladder control, fever or unexplained weight loss."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
             }
           ]
         }
@@ -197,89 +519,116 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a session",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
+                "layout": "chooser",
                 "heading": "Treatments",
+                "text": "Hands-on care and an exercise plan that works.",
+                "primaryLabel": "Book an assessment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Back & neck"
+                  },
+                  {
+                    "text": "Knee & hip"
+                  },
+                  {
+                    "text": "Shoulder & sports injury"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-physio/stretch-1600.webp",
+                    "alt": "Hands-on treatment for the shoulder"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "types",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What we use",
                 "intro": "",
-                "note": "Rates as per medical aid; cash rates on request.",
                 "items": [
                   {
-                    "name": "First consultation",
-                    "description": "Assessment and treatment",
-                    "duration": "45 min",
-                    "price": 0,
-                    "from": false
+                    "icon": "hand",
+                    "title": "Manual therapy",
+                    "text": "Joint mobilisation and soft-tissue release."
                   },
                   {
-                    "name": "Follow-up",
-                    "description": "Treatment",
-                    "duration": "30 min",
-                    "price": 0,
-                    "from": false
+                    "icon": "star",
+                    "title": "Exercise therapy",
+                    "text": "Strength, mobility and control."
                   },
                   {
-                    "name": "Sports massage",
-                    "description": "",
-                    "duration": "45 min",
-                    "price": 0,
-                    "from": false
+                    "icon": "sparkles",
+                    "title": "Dry needling",
+                    "text": "For tight, painful muscles."
                   },
                   {
-                    "name": "Dry needling",
-                    "description": "",
-                    "duration": "30 min",
-                    "price": 0,
-                    "from": false
+                    "icon": "check",
+                    "title": "Taping & bracing",
+                    "text": "Support while you recover."
                   },
                   {
-                    "name": "Rehab class",
-                    "description": "Small group",
-                    "duration": "45 min",
-                    "price": 0,
-                    "from": false
+                    "icon": "heart",
+                    "title": "Education",
+                    "text": "Understand your pain and what helps."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Home programmes",
+                    "text": "Videos on your phone."
                   }
                 ]
               }
             },
             {
-              "id": "faq",
-              "type": "Faq",
+              "id": "needling",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Questions",
-                "items": [
-                  {
-                    "question": "Do I need a referral?",
-                    "answer": "No, you can book directly."
-                  },
-                  {
-                    "question": "What should I wear?",
-                    "answer": "Loose clothes you can move in."
-                  }
-                ]
+                "heading": "Dry needling & electrotherapy",
+                "text": "Fine needles or gentle electrical stimulation can ease pain in tight, painful muscle and help you move again sooner. Both are always optional, and always combined with exercise.",
+                "image": "/images/templates/health-physio/arm-1600.webp",
+                "imageAlt": "Electrotherapy on the knee",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
             }
           ]
         }
       },
       {
-        "key": "book",
-        "title": "Book",
-        "slug": "book",
+        "key": "sports",
+        "title": "Sports injuries",
+        "slug": "sports",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -291,9 +640,421 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a session",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Sports injuries",
+                "text": "Back to running, cycling, football and the gym — safely.",
+                "primaryLabel": "Book an assessment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Back & neck"
+                  },
+                  {
+                    "text": "Knee & hip"
+                  },
+                  {
+                    "text": "Shoulder & sports injury"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-physio/tape-1600.webp",
+                    "alt": "Taping a knee after an injury"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "return",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Return to sport",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Settle",
+                    "text": "Calm the injury and keep you moving."
+                  },
+                  {
+                    "title": "Rebuild",
+                    "text": "Strength and control, step by step."
+                  },
+                  {
+                    "title": "Test",
+                    "text": "Hop, sprint and change-of-direction tests."
+                  },
+                  {
+                    "title": "Return",
+                    "text": "A plan for your first weeks back."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "field",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Pitch-side and race-day",
+                "text": "We cover local school and club matches and offer race-day sports massage for the Cape Town Marathon and Two Oceans.",
+                "image": "/images/templates/health-physio/field-1600.webp",
+                "imageAlt": "Sports massage for a tired knee",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "first-visit",
+        "title": "Your first visit",
+        "slug": "first-visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Your first visit",
+                "text": "What to expect, step by step.",
+                "primaryLabel": "Book an assessment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Back & neck"
+                  },
+                  {
+                    "text": "Knee & hip"
+                  },
+                  {
+                    "text": "Shoulder & sports injury"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-physio/coach-1600.webp",
+                    "alt": "Guiding a shoulder movement"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Arrive 5 minutes early",
+                    "text": "A short form on your phone."
+                  },
+                  {
+                    "title": "Talk",
+                    "text": "How it started, what helps, what doesn’t."
+                  },
+                  {
+                    "title": "Assess",
+                    "text": "Movement, strength and specific tests."
+                  },
+                  {
+                    "title": "Treat & plan",
+                    "text": "First treatment and your exercise plan."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bring",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What to bring",
+                "text": "Bring any scans, reports or referral letters, a list of your medication, and your medical aid card. Wear comfortable clothes — shorts for knee or hip problems, and a vest or sports bra for shoulder or back problems."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "About MoveWell",
+                "text": "Three physiotherapists, one approach: find the cause.",
+                "primaryLabel": "Book an assessment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Back & neck"
+                  },
+                  {
+                    "text": "Knee & hip"
+                  },
+                  {
+                    "text": "Shoulder & sports injury"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-physio/team-1600.webp",
+                    "alt": "A physiotherapist with a patient on the plinth"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The team",
+                "intro": "",
+                "people": []
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registrations",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "HPCSA registered",
+                    "logo": "",
+                    "detail": "All physiotherapists"
+                  },
+                  {
+                    "name": "SASP members",
+                    "logo": "",
+                    "detail": "South African Society of Physiotherapy"
+                  },
+                  {
+                    "name": "Practice number",
+                    "logo": "",
+                    "detail": "On every invoice"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "FAQs",
+                "text": "Referrals, medical aid, sessions and what to wear.",
+                "primaryLabel": "Book an assessment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Back & neck"
+                  },
+                  {
+                    "text": "Knee & hip"
+                  },
+                  {
+                    "text": "Shoulder & sports injury"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/health-physio/knee-1600.webp",
+                    "alt": "Treating a painful knee"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need a referral?",
+                    "answer": "No."
+                  },
+                  {
+                    "question": "Does medical aid cover physio?",
+                    "answer": "Most plans, from day-to-day benefits."
+                  },
+                  {
+                    "question": "How many sessions will I need?",
+                    "answer": "Most people need three to six."
+                  },
+                  {
+                    "question": "Is dry needling painful?",
+                    "answer": "A brief ache; it’s always optional."
+                  },
+                  {
+                    "question": "Can I bring my child?",
+                    "answer": "Yes — we treat teenagers and children with a parent present."
+                  },
+                  {
+                    "question": "What’s your cancellation policy?",
+                    "answer": "Free up to 24 hours before."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an assessment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -302,8 +1063,8 @@
               "version": 1,
               "props": {
                 "mode": "appointments",
-                "heading": "Book a session",
-                "intro": "Choose a service and a time that suits you.",
+                "heading": "Book an assessment",
+                "intro": "Choose a time — early mornings and evenings available.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -315,7 +1076,7 @@
               "version": 1,
               "props": {
                 "heading": "Contact the practice",
-                "intro": "Bring your medical aid card and ID.",
+                "intro": "Questions before you book?",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -328,7 +1089,7 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
+                "note": "Public holidays: please check with us."
               }
             },
             {
@@ -336,9 +1097,9 @@
               "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Find the practice",
+                "heading": "Find us",
                 "address": "",
-                "landmark": "",
+                "landmark": "Above the pharmacy, lift on the left",
                 "showMap": true
               }
             },
@@ -346,11 +1107,230 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Physiotherapy for backs, necks, knees, shoulders and sports injuries in Claremont, Cape Town."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "MoveWell Physio",
+      "place": "Claremont",
+      "blocks": {
+        "home:conditions": {
+          "items": [
+            {
+              "title": "Back & neck pain",
+              "text": "Desk posture, stiffness and sciatica.",
+              "image": "/images/templates/health-physio/back-1600.webp",
+              "imageAlt": "Hands-on treatment for back pain",
+              "price": 62000,
+              "linkHref": "/conditions"
+            },
+            {
+              "title": "Knee & hip",
+              "text": "Runner’s knee, arthritis and after surgery.",
+              "image": "/images/templates/health-physio/knee-1600.webp",
+              "imageAlt": "Treating a painful knee",
+              "price": 62000,
+              "linkHref": "/conditions"
+            },
+            {
+              "title": "Shoulder & elbow",
+              "text": "Frozen shoulder, tendinopathy, tennis elbow.",
+              "image": "/images/templates/health-physio/shoulder-1600.webp",
+              "imageAlt": "Hands-on treatment for the hip",
+              "price": 62000,
+              "linkHref": "/conditions"
+            },
+            {
+              "title": "Sports injuries",
+              "text": "Sprains, strains and return to sport.",
+              "image": "/images/templates/health-physio/tape-1600.webp",
+              "imageAlt": "Taping a knee after an injury",
+              "price": 62000,
+              "linkHref": "/sports"
+            }
+          ]
+        },
+        "home:fees": {
+          "items": [
+            {
+              "name": "Initial assessment & treatment",
+              "description": "A full assessment, explanation and first treatment.",
+              "duration": "45 min",
+              "price": 72000,
+              "from": false
+            },
+            {
+              "name": "Follow-up treatment",
+              "description": "",
+              "duration": "30 min",
+              "price": 62000,
+              "from": false
+            },
+            {
+              "name": "Sports massage",
+              "description": "Pre- or post-event.",
+              "duration": "45 min",
+              "price": 59000,
+              "from": false
+            },
+            {
+              "name": "Dry needling add-on",
+              "description": "With any treatment.",
+              "duration": "+10 min",
+              "price": 15000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Three sessions and my back pain of two years was gone. The exercises work.",
+              "name": "Jaco S.",
+              "detail": "Back pain",
+              "rating": 5
+            },
+            {
+              "quote": "Got me back running the Two Oceans after a knee injury.",
+              "name": "Ayesha K.",
+              "detail": "Sports injury",
+              "rating": 5
+            },
+            {
+              "quote": "Clear, kind and practical. Finally understood my shoulder.",
+              "name": "Linda M.",
+              "detail": "Shoulder",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        },
+        "home:promise": {
+          "signature": "Megan Adams, physiotherapist"
+        },
+        "conditions:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        },
+        "treatments:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        },
+        "sports:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        },
+        "first-visit:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Megan Adams",
+              "role": "Physiotherapist & owner",
+              "bio": "Sports and spinal physiotherapy.",
+              "photo": "/images/templates/health-physio/team-1600.webp"
+            },
+            {
+              "name": "Ruan Botha",
+              "role": "Physiotherapist",
+              "bio": "Knees, hips and post-surgery rehab.",
+              "photo": "/images/templates/health-physio/coach-1600.webp"
+            },
+            {
+              "name": "Zinhle Dube",
+              "role": "Physiotherapist",
+              "bio": "Shoulders, necks and dry needling.",
+              "photo": "/images/templates/health-physio/arm-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        },
+        "booking:contact": {
+          "address": "Suite 3, 18 Main Road, Claremont",
+          "phone": "071 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "12:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "booking:footer": {
+          "address": "Suite 3, 18 Main Road, Claremont, Cape Town",
+          "phone": "021 000 0018",
+          "whatsapp": "071 000 0018",
+          "email": "book@movewellphysio.co.za",
+          "hours": "Mon–Fri 07:00–19:00\nSat 08:00–12:00"
+        }
+      }
+    }
   }
 }

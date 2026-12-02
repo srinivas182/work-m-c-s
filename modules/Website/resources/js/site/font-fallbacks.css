@@ -422,3 +422,21 @@
   descent-override: 24.7675%;
   line-gap-override: 0%;
 }
+
+@font-face {
+  font-family: 'Big Shoulders Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 75.4821%;
+  ascent-override: 130.5607%;
+  descent-override: 28.4173%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Big Shoulders Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 75.6479%;
+  ascent-override: 130.2747%;
+  descent-override: 28.3551%;
+  line-gap-override: 0%;
+}

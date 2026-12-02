@@ -47,12 +47,12 @@ beforeEach(function () {
 it('lists every photo place of a design, with what it should show and where to find one', function () {
     $this->actingAs($this->staff)->get($this->base)->assertOk()->assertInertia(fn (Assert $p) => $p
         ->component('Website::Admin/Template')
-        ->where('demoPhotos.0.slot', 'hero')
-        ->where('demoPhotos.0.shows', 'A dentist with a relaxed, smiling patient in a bright surgery')
-        ->where('demoPhotos.0.photo', '/images/templates/health-dental/hero-640.webp')
+        ->where('demoPhotos.0.slot', 'calm')
+        ->where('demoPhotos.0.shows', 'A welcoming member of the team (landscape)')
+        ->where('demoPhotos.0.photo', '/images/templates/health-dental/calm-640.webp')
         ->where('demoPhotos.0.chosen', null)
-        ->where('demoPhotos.0.find.0', ['site' => 'Nappy', 'url' => 'https://nappy.co/search?q=Black%20dentist%20patient%20smile'])
-        ->where('demoPhotos.1.slot', 'room')
+        ->where('demoPhotos.0.find.0.site', 'Nappy')
+        ->where('demoPhotos.1.slot', 'care')
         ->has('licences', 6));
 });
 
@@ -214,8 +214,9 @@ it('tells demo photos from the business’s own', function () {
 it('offers owners the design’s demo set: HQ’s photo where there is one, the stand-in elsewhere', function () {
     $this->actingAs($this->staff)->post($this->base.'/demo-photos/room', ['photo' => UploadedFile::fake()->image('room.jpg', 1600, 1000), 'licence' => 'Paid licence'])->assertSessionHasNoErrors();
     $set = app(TemplatePhotos::class)->demoSet($this->dental);
-    expect(array_column($set, 'name'))->toBe(['A dentist with a relaxed, smiling patient in a bright surgery', 'A clean, modern treatment room'])
-        ->and($set[0]['src'])->toBe('/images/templates/health-dental/hero-1600.webp')
-        ->and($set[1]['src'])->toContain('templates/health-dental/')->toEndWith('-1600.webp')
-        ->and(TemplatePhotos::isDemo($set[1]['src']))->toBeTrue();
+    $byName = array_column($set, 'src', 'name');
+    expect($set)->toHaveCount(12) // Sprint 45: the rebuilt dental design has twelve photo places
+        ->and($byName['A relaxed, smiling patient in the chair (landscape)'])->toBe('/images/templates/health-dental/hero-1600.webp')
+        ->and($byName['The treatment room (portrait)'])->toContain('templates/health-dental/')->toEndWith('-1600.webp')->not->toBe('/images/templates/health-dental/room-1600.webp')
+        ->and(TemplatePhotos::isDemo($byName['The treatment room (portrait)']))->toBeTrue();
 });

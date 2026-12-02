@@ -202,7 +202,7 @@
                     "title": "Parties & showers",
                     "text": "Mini-massages and hand treatments for your guests.",
                     "image": "/images/templates/spa-mobile-massage/bridal-1600.webp",
-                    "imageAlt": "Two friends having massages side by side",
+                    "imageAlt": "A pamper-party facial",
                     "price": 0,
                     "linkHref": "/events"
                   }
@@ -680,7 +680,7 @@
                 "images": [
                   {
                     "src": "/images/templates/spa-mobile-massage/bridal-1600.webp",
-                    "alt": "Two friends having massages side by side"
+                    "alt": "A pamper-party facial"
                   }
                 ],
                 "autoplay": false,
@@ -1178,7 +1178,7 @@
               "title": "Parties & showers",
               "text": "Mini-massages and hand treatments for your guests.",
               "image": "/images/templates/spa-mobile-massage/bridal-1600.webp",
-              "imageAlt": "Two friends having massages side by side",
+              "imageAlt": "A pamper-party facial",
               "price": 240000,
               "linkHref": "/events"
             }

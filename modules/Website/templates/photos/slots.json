@@ -60,47 +60,203 @@
     }
   },
   "fitness-gym-studio": {
-    "class": {
-      "shows": "A group class in progress — energy, movement, a coach leading",
-      "search": "fitness class Black women"
+    "hero": {
+      "shows": "A powerful training moment in a dark gym (landscape)",
+      "search": "boxer heavy bag dark gym"
+    },
+    "strength": {
+      "shows": "The strength floor with barbells (portrait)",
+      "search": "barbells gym floor"
+    },
+    "hiit": {
+      "shows": "A conditioning workout with battle ropes (portrait)",
+      "search": "battle ropes workout"
+    },
+    "boxing": {
+      "shows": "Boxing training, dramatic light (portrait)",
+      "search": "boxer silhouette training"
+    },
+    "ride": {
+      "shows": "Cardio: an air bike or rower sprint (portrait)",
+      "search": "air bike gym"
+    },
+    "crew": {
+      "shows": "Members together in the gym (landscape)",
+      "search": "two women gym confident"
     },
     "floor": {
-      "shows": "The gym floor with equipment, clean and well lit",
-      "search": "gym interior weights"
+      "shows": "The gym’s training floor (landscape)",
+      "search": "industrial gym interior"
     },
-    "hero": {
-      "shows": "One athlete training hard (lifting, boxing or running)",
-      "search": "Black man training gym"
+    "push": {
+      "shows": "A member mid-workout (landscape)",
+      "search": "man push up gym"
+    },
+    "rope": {
+      "shows": "A rope climb (portrait)",
+      "search": "rope climb gym"
+    },
+    "class": {
+      "shows": "A group class in full flow (landscape)",
+      "search": "group fitness class gym"
+    },
+    "coach-1": {
+      "shows": "A coach, portrait",
+      "search": "black man coach gym portrait"
+    },
+    "coach-2": {
+      "shows": "A coach stretching, portrait",
+      "search": "man stretching gym"
+    },
+    "bag": {
+      "shows": "A moody heavy bag (landscape)",
+      "search": "punching bag dark gym"
+    },
+    "weights": {
+      "shows": "Dumbbells on a rack (landscape)",
+      "search": "dumbbells rack dark"
     }
   },
   "fitness-personal-trainer": {
     "portrait": {
-      "shows": "The trainer, confident, in training clothes",
-      "search": "Black personal trainer portrait"
+      "shows": "The coach, confident portrait (portrait)",
+      "search": "black male personal trainer portrait gym"
     },
-    "session": {
-      "shows": "A trainer coaching one client through an exercise",
-      "search": "personal trainer client workout"
+    "greet": {
+      "shows": "Coach and client shaking hands (square)",
+      "search": "trainer client handshake gym"
+    },
+    "one-to-one": {
+      "shows": "One-to-one coaching (portrait)",
+      "search": "personal trainer client rowing machine"
+    },
+    "outdoor": {
+      "shows": "A client training (portrait)",
+      "search": "personal trainer outdoor park dumbbell"
+    },
+    "online": {
+      "shows": "Online coaching at home (portrait)",
+      "search": "man plank laptop home workout"
+    },
+    "plan": {
+      "shows": "Coach and client (landscape)",
+      "search": "trainer client plan clipboard"
+    },
+    "form": {
+      "shows": "A client in the gym (portrait)",
+      "search": "trainer barbell technique woman"
+    },
+    "support": {
+      "shows": "Supportive coaching moment (landscape)",
+      "search": "trainer helping woman dumbbell"
+    },
+    "meals": {
+      "shows": "Meal prep for the week (landscape)",
+      "search": "meal prep containers rice vegetables"
+    },
+    "couple": {
+      "shows": "Training at home (landscape)",
+      "search": "couple home workout laptop"
+    },
+    "cta": {
+      "shows": "An energetic training photo for the closing band (landscape)",
+      "search": "personal trainer client dumbbell outdoor"
     }
   },
   "health-dental": {
     "hero": {
-      "shows": "A dentist with a relaxed, smiling patient in a bright surgery",
-      "search": "Black dentist patient smile"
+      "shows": "A relaxed, smiling patient in the chair (landscape)",
+      "search": "smiling woman dental chair"
+    },
+    "mirror": {
+      "shows": "A patient happy with the result (portrait)",
+      "search": "woman mirror dental smile"
+    },
+    "team": {
+      "shows": "A friendly check-up (portrait)",
+      "search": "two dentists clinic"
+    },
+    "dentist": {
+      "shows": "A dentist portrait (portrait)",
+      "search": "female dentist portrait clinic"
+    },
+    "checkup": {
+      "shows": "A check-up in progress (landscape)",
+      "search": "dentist checkup patient smiling"
+    },
+    "whitening": {
+      "shows": "A cheerful dental still life (portrait)",
+      "search": "smile whitening woman mirror"
+    },
+    "family": {
+      "shows": "A relaxed male patient (portrait)",
+      "search": "man smiling dental chair"
+    },
+    "care": {
+      "shows": "A hygiene appointment (landscape)",
+      "search": "dental hygienist cleaning"
     },
     "room": {
-      "shows": "A clean, modern treatment room",
-      "search": "dental clinic room"
+      "shows": "The treatment room (portrait)",
+      "search": "modern dental treatment room"
+    },
+    "model": {
+      "shows": "A dental model (portrait)",
+      "search": "dentist teeth model"
+    },
+    "tools": {
+      "shows": "Clean, sterilised instruments (landscape)",
+      "search": "dental instruments lamp"
+    },
+    "calm": {
+      "shows": "A welcoming member of the team (landscape)",
+      "search": "dentist talking patient"
     }
   },
   "health-doctor": {
-    "consult": {
-      "shows": "A doctor talking with a patient across a desk",
-      "search": "Black doctor consultation patient"
+    "hero": {
+      "shows": "A warm consultation (landscape)",
+      "search": "doctor consultation patient office"
     },
-    "practice": {
-      "shows": "A welcoming reception or waiting area",
-      "search": "medical clinic reception"
+    "dr-1": {
+      "shows": "A doctor portrait (portrait)",
+      "search": "black female doctor portrait"
+    },
+    "bp": {
+      "shows": "A routine check (portrait)",
+      "search": "doctor blood pressure check"
+    },
+    "child": {
+      "shows": "A warm doctor portrait (portrait)",
+      "search": "pediatrician child consultation"
+    },
+    "consult": {
+      "shows": "Explaining a plan (portrait)",
+      "search": "doctor explaining patient desk"
+    },
+    "chart": {
+      "shows": "Reviewing results with a patient (portrait)",
+      "search": "doctor reviewing chart patient"
+    },
+    "tablet": {
+      "shows": "Results explained on a tablet (portrait)",
+      "search": "doctor tablet results patient"
+    },
+    "senior": {
+      "shows": "Explaining results (landscape)",
+      "search": "senior patient doctor office"
+    },
+    "script": {
+      "shows": "A prescription being written (landscape)",
+      "search": "doctor writing prescription"
+    },
+    "desk": {
+      "shows": "A doctor at work (landscape)",
+      "search": "doctor patient desk consultation"
+    },
+    "coat": {
+      "shows": "A doctor at the desk (landscape)",
+      "search": "doctor white coat desk"
     }
   },
   "hospitality-hotel": {
@@ -418,7 +574,7 @@
       "search": "hot stone massage"
     },
     "couple": {
-      "shows": "A couple at the spa, side by side",
+      "shows": "A relaxing spa-day facial",
       "search": "couple spa massage"
     },
     "mani": {
@@ -472,7 +628,7 @@
       "search": "essential oils aromatherapy bottles"
     },
     "breath": {
-      "shows": "A client in a guided breathing or meditation session",
+      "shows": "A calm meditation moment",
       "search": "meditation breathing session"
     },
     "consult": {
@@ -1031,7 +1187,7 @@
   },
   "beauty-salon-wholesale": {
     "hero": {
-      "shows": "A wall of professional colour, someone choosing (landscape)",
+      "shows": "A wall of professional colour (landscape)",
       "search": "hair colour shelves stylist"
     },
     "equipment": {
@@ -1486,12 +1642,52 @@
   },
   "health-physio": {
     "hero": {
-      "shows": "A physiotherapist treating a patient",
-      "search": "Black physiotherapist patient treatment"
+      "shows": "Hands-on treatment (portrait)",
+      "search": "physiotherapist leg rehabilitation"
+    },
+    "stretch": {
+      "shows": "Hands-on treatment (portrait)",
+      "search": "physiotherapist stretching patient"
+    },
+    "knee": {
+      "shows": "Knee treatment (portrait)",
+      "search": "physiotherapist knee treatment"
+    },
+    "shoulder": {
+      "shows": "Hip treatment (portrait)",
+      "search": "physiotherapist shoulder patient"
+    },
+    "back": {
+      "shows": "Back treatment (portrait)",
+      "search": "physiotherapy back pain treatment"
+    },
+    "tape": {
+      "shows": "Sports taping (landscape)",
+      "search": "kinesiology tape knee"
     },
     "rehab": {
-      "shows": "A patient doing guided exercises in the practice",
-      "search": "physiotherapy rehab exercise"
+      "shows": "Taping (landscape)",
+      "search": "rehab exercise mat physiotherapist"
+    },
+    "field": {
+      "shows": "Sports massage (landscape)",
+      "search": "sports therapist football field"
+    },
+    "coach": {
+      "shows": "Mobility work (landscape)",
+      "search": "physiotherapist instructing patient"
+    },
+    "team": {
+      "shows": "The physio at work (portrait)",
+      "search": "physiotherapist with patient clinic"
+    },
+    "arm": {
+      "shows": "Electrotherapy (portrait)",
+      "search": "physiotherapist arm stretch woman"
+    },
+    "taped": {
+      "shows": "Back taping (portrait)",
+      "search": "kinesiology tape back woman"
     }
   },
   "spa-mobile-massage": {
@@ -1517,7 +1713,7 @@
       "search": "sports massage legs"
     },
     "bridal": {
-      "shows": "Friends having massages side by side (a pamper party)",
+      "shows": "A facial at a pamper party",
       "search": "spa party friends"
     },
     "therapist": {
@@ -1564,13 +1760,61 @@
     }
   },
   "fitness-yoga-dance": {
-    "hero": {
-      "shows": "A class in a bright studio",
-      "search": "yoga class Black women studio"
+    "flow": {
+      "shows": "A yoga class in a bright studio (portrait)",
+      "search": "yoga class studio group"
+    },
+    "reformer": {
+      "shows": "A calm, strong pose (portrait)",
+      "search": "pilates reformer woman studio"
+    },
+    "room": {
+      "shows": "The pilates studio interior (portrait)",
+      "search": "pilates studio reformers interior"
+    },
+    "yoga": {
+      "shows": "Yoga class (portrait)",
+      "search": "yoga class raised arms"
+    },
+    "pilates": {
+      "shows": "Reformer class (portrait)",
+      "search": "reformer pilates class"
+    },
+    "barre": {
+      "shows": "A yoga twist (portrait)",
+      "search": "ballet dancers stretching studio"
+    },
+    "calm": {
+      "shows": "Meditation or savasana (portrait)",
+      "search": "yoga class meditation"
+    },
+    "teacher": {
+      "shows": "A teacher assisting a student (portrait)",
+      "search": "yoga teacher assist handstand"
+    },
+    "mats": {
+      "shows": "A calm studio set up for class (landscape)",
+      "search": "yoga studio mats blankets"
     },
     "dance": {
-      "shows": "A dance or pilates class in motion",
-      "search": "dance class studio Africa"
+      "shows": "An energetic dance class (landscape)",
+      "search": "dance class women studio"
+    },
+    "group": {
+      "shows": "Students and teachers together (landscape)",
+      "search": "group reformer pilates"
+    },
+    "hall": {
+      "shows": "The yoga room (landscape)",
+      "search": "yoga studio natural light"
+    },
+    "duo": {
+      "shows": "A student practising (landscape)",
+      "search": "ballet dancers studio practice"
+    },
+    "roll": {
+      "shows": "Students getting ready for class (landscape)",
+      "search": "rolling yoga mats class"
     }
   },
   "professional-consultant": {
