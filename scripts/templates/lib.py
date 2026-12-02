@@ -44,6 +44,15 @@ class T:
     def page(self, key, title, blocks, seo_title=None, seo_description=None, menu=True):
         header = blk('header', 'Header', buttonLabel=self.button[0], buttonHref=self.button[1], sticky=True)
         footer = blk('footer', 'Footer')
+        # Sprint 43 (Signature): the header lies over a full-screen first photo; the footer ends in the name, large.
+        first = next((b for b in blocks if b['type'] != 'PromotionBanner'), None)
+        if getattr(self, 'signature', False):
+            footer['props'].update(layout='signature', text=getattr(self, 'footer_text', ''))
+            header['props']['mobileBar'] = True
+            if getattr(self, 'footer_contact', None):  # the example's address and numbers: previews only
+                self.sb(key, 'footer', **self.footer_contact)
+            if first and first['type'] == 'Hero' and first['props'].get('layout') == 'editorial':
+                header['props']['layout'] = 'overlay'
         self.pages.append({'key': key, 'title': title, 'slug': key, 'is_home': key == 'home',
                            'seo_title': seo_title, 'seo_description': seo_description,
                            'content': {'schema': 1, 'blocks': [header, *blocks, footer]}})
@@ -356,3 +365,28 @@ def promo(id, text, label, href):
 
 def facts_bar(id, heading, rows, note=''):
     return stats(id, heading, rows, note)
+
+
+# ── Sprint 43: the Signature layer ──────────────────────────────────────────────────────────────────────────────────
+
+def sig(block, **props):
+    """The same block in its Signature look: sig(gallery(...), layout='editorial', kicker='Portfolio')."""
+    block['props'].update(props)
+    return block
+
+
+def statement(id, kicker, text, signature='', link=('', '')):
+    return blk(id, 'Statement', kicker=kicker, text=text, signature=signature, linkLabel=link[0], linkHref=link[1])
+
+
+def marquee(id, words):
+    return blk(id, 'Marquee', items=[{'text': w} for w in words])
+
+
+def cards(t, page, id, kicker, heading, rows, intro=''):
+    """Service photo cards: (title, text, photo, rand-from or 0, href). Prices are the example's only (previews)."""
+    b = blk(id, 'ServiceCards', kicker=kicker, heading=heading, intro=intro,
+            items=[{'title': ti, 'text': tx, 'image': ph['src'], 'imageAlt': ph['alt'], 'price': 0, 'linkHref': h} for ti, tx, ph, r, h in rows])
+    t.sb(page, id, items=[{'title': ti, 'text': tx, 'image': ph['src'], 'imageAlt': ph['alt'], 'price': int(r * 100), 'linkHref': h}
+                          for ti, tx, ph, r, h in rows])
+    return b

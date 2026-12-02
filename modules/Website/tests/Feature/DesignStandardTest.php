@@ -87,7 +87,7 @@ it('refuses an example business that breaks a page or points at a section that i
     expect(collect($content['blocks'])->firstWhere('id', 'reviews')['props']['heading'])->toBe('What clients say');
 
     $real['pages'] = [...$real['pages'], ...LegalPages::pages()];
-    expect(TemplateDefinition::validate($real)['sample']['business'])->toBe('Glow Braids Studio'); // the real one passes
+    expect(TemplateDefinition::validate($real)['sample']['business'])->toBe('Maison Amara'); // the real one passes
     $definition = fn (array $sample) => [...$real, 'sample' => $sample];
     expect(fn () => TemplateDefinition::validate($definition(['business' => '', 'blocks' => []])))->toThrow(ValidationException::class)
         ->and(fn () => TemplateDefinition::validate($definition(['business' => 'Glow', 'blocks' => ['home:nope' => ['heading' => 'x']]])))->toThrow(ValidationException::class)

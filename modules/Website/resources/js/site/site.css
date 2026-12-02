@@ -8,6 +8,8 @@
 .wurk-site {
   font-family: var(--s-font-body);
   -webkit-font-smoothing: antialiased;
+  /* Sprint 43: prices and numbers in modern figures, even in serifs that default to old-style ("R1 100", not "RI IOO"). */
+  font-variant-numeric: lining-nums;
 }
 
 .wurk-site :is(h1, h2, h3, h4, h5, h6) {
@@ -55,29 +57,11 @@
   font-size: var(--s-btn-size, 1rem);
 }
 
-/* Luxury: bands are deep and quiet, with every colour inside them taken from the dark palette. */
-.wurk-site[data-style='luxury']
-  :is(
-    .s-band:nth-child(even of .s-band),
-    [data-puck-component]:nth-child(even of :has(> .s-band)) > .s-band
-  ) {
-  --s-bg: var(--s-inv-bg);
-  --s-surface: var(--s-inv-surface);
-  --s-surface-2: var(--s-inv-surface-2);
-  --s-border: var(--s-inv-border);
-  --s-fg: var(--s-inv-fg);
-  --s-fg-muted: var(--s-inv-fg-muted);
-  --s-brand: var(--s-inv-brand);
-  --s-on-brand: var(--s-inv-on-brand);
-  --s-brand-text: var(--s-inv-brand-text);
-  --s-brand-soft: var(--s-inv-brand-soft);
-  --s-brand-softer: var(--s-inv-brand-softer);
-  --s-accent: var(--s-inv-accent);
-  --s-on-accent: var(--s-inv-on-accent);
-  background: var(--s-inv-bg);
-  color: var(--s-inv-fg);
-}
-
+/*
+ * Luxury (reworked in Sprint 43, after the market's leading salon and spa sites): warm ivory with sand bands — never
+ * near-black sections, which read as heavy on a phone. Depth comes from photos and the deep brand colour, used sparingly
+ * (the ribbon, the footer, buttons). The warm neutrals themselves are set in theme.ts.
+ */
 .wurk-site[data-style='luxury'] .s-btn {
   font-weight: 600;
 }
@@ -142,4 +126,291 @@
   .wurk-site[data-motion] .s-kenburns {
     animation: s-kenburns 16s cubic-bezier(0.2, 0.6, 0.2, 1) both;
   }
+}
+
+/*
+ * Signature (Sprint 43): the editorial layer behind the "Signature" layouts — very large display type, kickers,
+ * numerals, hairlines, a menu card, a moving ribbon and a wordmark footer. Every size scales with the screen.
+ */
+.wurk-site .s-kicker {
+  font-family: var(--s-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.wurk-site .s-display {
+  font-family: var(--s-font-display);
+  font-size: clamp(2.375rem, 1.6rem + 3.4vw, 4.5rem);
+  font-weight: var(--s-display-weight, 500);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.wurk-site .s-display-lg {
+  font-size: clamp(2.75rem, 1.6rem + 3.8vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.wurk-site .s-display-xl {
+  font-size: clamp(3rem, 1.5rem + 6.4vw, 7.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+/* An italic word in the display face reads as a flourish ("Braids, *beautifully* done"). */
+.wurk-site .s-display em {
+  font-style: italic;
+  font-weight: inherit;
+}
+
+.wurk-site .s-statement {
+  font-family: var(--s-font-display);
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  font-weight: var(--s-display-weight, 500);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.wurk-site .s-lede {
+  font-family: var(--s-font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.wurk-site .s-numeral {
+  font-family: var(--s-font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+}
+
+.wurk-site .s-card-title {
+  font-family: var(--s-font-display);
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+  font-weight: var(--s-display-weight, 500);
+  line-height: 1.15;
+}
+
+.wurk-site .s-menu-name {
+  font-family: var(--s-font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.wurk-site .s-menu-price {
+  /* The body face: some display serifs only have old-style figures, and a price must read at a glance. */
+  font-family: var(--s-font-body);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--s-brand-text);
+}
+
+.wurk-site .s-quote-mark {
+  display: block;
+  font-family: var(--s-font-display);
+  font-size: 7rem;
+  line-height: 1;
+  height: 4.5rem;
+}
+
+.wurk-site .s-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.wurk-site .s-link-arrow {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.15rem;
+  min-height: 0;
+}
+
+.wurk-site .s-link-arrow:hover .s-arrow {
+  transform: translateX(6px);
+}
+
+.wurk-site .s-zoom img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.wurk-site .s-zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* The header lying over a full-screen photo: white type, an outlined button, menus that open in the site's colours. */
+.wurk-site .s-header-overlay :is(nav > a, nav > details > summary) {
+  color: rgb(255 255 255 / 0.88);
+}
+
+.wurk-site .s-header-overlay :is(nav > a, nav > details > summary):hover {
+  color: #fff;
+}
+
+.wurk-site .s-header-overlay details > :is(div, nav) {
+  color: var(--s-fg);
+}
+
+.wurk-site .s-header-overlay details > summary[aria-label] {
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+.wurk-site .s-header-overlay .s-btn {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7);
+}
+
+.wurk-site .s-header-overlay .s-btn:hover {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+/* The moving ribbon. */
+.wurk-site .s-marquee {
+  font-family: var(--s-font-display);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem);
+  font-style: italic;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+@keyframes s-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wurk-site[data-motion] .s-marquee-track {
+    animation: s-marquee 48s linear infinite;
+  }
+
+  .wurk-site[data-motion] .s-marquee:hover .s-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Still (editor, reduced motion): the words wrap and the copy for the loop is not shown. */
+@media (prefers-reduced-motion: reduce) {
+  .wurk-site .s-marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .wurk-site .s-marquee-run[aria-hidden] {
+    display: none;
+  }
+}
+
+.wurk-site:not([data-motion]) .s-marquee-track {
+  width: auto;
+  justify-content: center;
+}
+
+.wurk-site:not([data-motion]) .s-marquee-run[aria-hidden] {
+  display: none;
+}
+
+/* The wordmark footer: the dark side of the site's own palette, ending in the business's name across the page. */
+.wurk-site .s-footer-signature {
+  background: var(--s-brand);
+  color: var(--s-on-brand);
+}
+
+.wurk-site .s-wordmark {
+  font-family: var(--s-font-display);
+  font-size: clamp(3rem, 0.5rem + 10.5vw, 11rem);
+  font-weight: var(--s-display-weight, 500);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+/* Luxury (Sprint 43): questions and opening hours speak in the same display face as the rest of the page. */
+.wurk-site[data-style='luxury'] [data-block='Faq'] summary {
+  font-family: var(--s-font-display);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 500;
+}
+
+.wurk-site[data-style='luxury'] [data-block='OpeningHours'] dt {
+  font-weight: 500;
+}
+
+.wurk-site[data-style='luxury'] :is([data-block='Faq'], [data-block='OpeningHours']) h2 {
+  font-weight: var(--s-display-weight, 500);
+}
+
+.wurk-site .s-cards a:hover .s-arrow {
+  transform: translateX(6px);
+}
+
+.wurk-site .s-cards {
+  scrollbar-width: none;
+}
+
+/* The full-screen photo viewer (Sprint 43): round, high-contrast buttons, large enough to tap. */
+.wurk-site .s-lb-btn,
+.s-lightbox .s-lb-btn {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font-size: 1.25rem;
+  backdrop-filter: blur(6px);
+}
+
+.s-lightbox .s-lb-btn:hover {
+  background: rgb(255 255 255 / 0.28);
+}
+
+/*
+ * Signature designs (Sprint 43, marked by their footer): one calm background instead of alternating "zebra" bands —
+ * the striping is what makes a page read as a template. A few sections get the quiet second tone on purpose.
+ */
+.wurk-site:has(.s-footer-signature)
+  :is(
+    .s-band:nth-child(even of .s-band),
+    [data-puck-component]:nth-child(even of :has(> .s-band)) > .s-band
+  ) {
+  --s-bg: inherit;
+  --s-surface: inherit;
+  background: transparent;
+  border-block: 0;
+}
+
+.wurk-site:has(.s-footer-signature)
+  :is(
+    [data-block='ServicesPrices'],
+    [data-block='Testimonials'],
+    [data-block='OpeningHours']
+  ).s-band {
+  background: var(
+    --s-surface
+  ) !important; /* chosen on purpose, whatever its place in the page's rhythm */
+}
+
+.wurk-site .s-band > section.s-strip {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+.wurk-site .s-faq-q {
+  font-family: var(--s-font-display);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 500;
+}
+
+/* Signature designs (Sprint 43): every section heading speaks in the same display voice, older sections included. */
+.wurk-site:has(.s-footer-signature) .s-band :is(h1, h2):not(.s-display, .s-kicker, .s-card-title) {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  font-weight: var(--s-display-weight, 500);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }

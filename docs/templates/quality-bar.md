@@ -1,5 +1,36 @@
 # Template quality bar
 
+## 0. The owner's first-impression gate (Sprint 43, decided by WURK on 2 Dec 2026)
+
+**The design sells WURK. The features only keep the customer.** An owner judges a design in the first few seconds of its preview, on looks alone. If it isn't the best-looking option they've seen, they never get as far as booking, CRM, local content or WURK's other modules.
+
+Before any design ships, new or reworked, it must pass this gate. Otherwise it is fixed first:
+
+1. **Judge it as that sub-category's owner.** Ask: "Would I be proud to send this link to my clients today?"
+2. **Compare it side by side, on looks alone,** with three groups:
+   - the leading businesses' own sites in that sub-category;
+   - the top **paid** themes for it (ThemeForest, CodeCanyon, TemplateMonster);
+   - the best **free** Wix, Squarespace and WordPress themes.
+
+   Check colour and shades, type, spacing rhythm, section and image alignment, and image composition. **It must be better, not equal.** Features, booking and content do not count in this step.
+3. **Phone first.** Most customers see the design on a phone. It must look premium at 390 px before desktop is judged.
+4. **Record what wins and what still loses** in the sprint doc, with screenshots. Fix what loses, and only then release.
+5. **Go sub-category by sub-category,** with three designs per sub-category, each the best of its kind. Don't spread thin across all industries.
+
+6. **Every design is unique in every aspect:** layout and section order, hero, colour, type, photography style and the look of each section. Visitors comparing two WURK sites must never feel they are the same template with different content. Within a sub-category, the three designs must differ in structure, not only in colour and font; across sub-categories no two designs share a home-page composition.
+
+Things that make a page read as a template fail the gate:
+- alternating "zebra" section backgrounds;
+- near-black bands on light pages;
+- sections pinned to the left with an empty right half;
+- flat colour boxes;
+- inconsistent photo crops or colour grading;
+- stock photos with distracting props or brand logos;
+- old-style figures in prices;
+- mixed heading styles on one page;
+- a footer without address, phone and hours;
+- no booking button within reach on a phone.
+
 Every WURK design must meet this bar before release, measured against the premium templates of Squarespace, Wix, WordPress (Astra, Kadence, Elementor kits) and Shopify. The bar applies in each of the three styles (Luxury, Modern minimal, Bold) and in any colour an owner chooses.
 
 Each line says how it's checked:

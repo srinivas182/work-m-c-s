@@ -3,13 +3,14 @@
   "key": "beauty-makeup-bridal",
   "name": "Makeup & bridal beauty",
   "position": 3,
-  "description": "Glamorous and personal: makeup for weddings, matric dances and shoots, on location.",
+  "description": "Signature: a romantic, editorial bridal artistry site — full-screen bridal portraits, packages, a trial-to-wedding-day story and date enquiries.",
   "definition": {
     "branding": {
-      "primary": "#831843",
-      "secondary": "#D4A373",
-      "font_pairing": "elegant",
-      "corners": "soft"
+      "primary": "#1C1917",
+      "secondary": "#C2A27C",
+      "font_pairing": "bold",
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -51,6 +52,11 @@
       ],
       "footer": [
         {
+          "label": "Bridal",
+          "type": "page",
+          "page": "bridal"
+        },
+        {
           "label": "Packages",
           "type": "page",
           "page": "packages"
@@ -89,7 +95,7 @@
         "slug": "home",
         "is_home": true,
         "seo_title": "Bridal and matric dance makeup artist — {{business}}",
-        "seo_description": "Wedding, matric dance and event makeup at your home or venue. Trials, lashes and touch-up kits included.",
+        "seo_description": "Wedding, traditional, matric dance and event makeup at your home or venue. Trials, lashes and touch-up kits included.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -100,7 +106,21 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Check my date",
+                "linkHref": "/contact",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -108,115 +128,44 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "slideshow",
-                "heading": "You, on your most beautiful day",
-                "text": "Bridal, matric and event makeup that lasts from first photo to last dance — at your home or venue.",
+                "layout": "editorial",
+                "heading": "You, on your most beautiful day.",
+                "text": "Bridal, matric and event makeup that lasts from the first photo to the last dance — at your home, hotel or venue.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/contact",
-                "secondaryLabel": "See packages",
+                "secondaryLabel": "View packages",
                 "secondaryHref": "/packages",
                 "facts": [
                   {
-                    "text": "Travel across Durban & surrounds"
+                    "text": "Trials included with bridal"
                   },
                   {
-                    "text": "Long-wear, photo-ready products"
+                    "text": "Long-wear, photo-ready skin"
                   },
                   {
-                    "text": "Trials available"
+                    "text": "We come to you"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/beauty-makeup-bridal/hero-1600.webp",
-                    "alt": "A bride having her makeup done"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
-                    "alt": "A bride in her finished look"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
-                    "alt": "A soft glam look"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
-                    "alt": "Matric dance glam"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/party-1600.webp",
-                    "alt": "A bridal party getting ready"
+                    "alt": "A bride having her eye makeup applied before the ceremony"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Bridal & event makeup artistry"
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
+              "id": "promise",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "",
-                "note": "",
-                "items": [
-                  {
-                    "value": "300+",
-                    "label": "brides"
-                  },
-                  {
-                    "value": "8 years",
-                    "label": "experience"
-                  },
-                  {
-                    "value": "5★",
-                    "label": "Google rating"
-                  },
-                  {
-                    "value": "100%",
-                    "label": "on-time record"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "services",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Makeup for every big moment",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "gem",
-                    "title": "Bridal",
-                    "text": "Trials, wedding-day makeup and touch-ups that survive tears and dancing."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Matric dance",
-                    "text": "Glam that photographs beautifully, done at home before the limo arrives."
-                  },
-                  {
-                    "icon": "camera",
-                    "title": "Shoots & events",
-                    "text": "Editorial, graduation, birthday and corporate shoots."
-                  },
-                  {
-                    "icon": "award",
-                    "title": "Makeup lessons",
-                    "text": "One-on-one lessons to master your everyday look."
-                  },
-                  {
-                    "icon": "users",
-                    "title": "Bridal parties",
-                    "text": "Moms, bridesmaids and flower girls, all on the same timeline."
-                  },
-                  {
-                    "icon": "pin",
-                    "title": "We come to you",
-                    "text": "Your home, hotel or venue across Durban and surrounds."
-                  }
-                ]
+                "kicker": "The Nala philosophy",
+                "text": "Makeup should make you feel more like yourself, not less — flawless on camera, comfortable all day, and right for every skin tone.",
+                "signature": "",
+                "linkLabel": "Meet the artist",
+                "linkHref": "/about"
               }
             },
             {
@@ -224,32 +173,100 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Recent looks",
-                "intro": "",
+                "heading": "Recent brides & looks",
+                "intro": "Real brides and clients, photographed on the day.",
                 "images": [
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
-                    "alt": "A bride in her finished look"
+                    "alt": "A bride in a beaded gown, softly lit"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
+                    "alt": "A bride under a pearl-dotted veil, in black and white"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
-                    "alt": "A soft glam look"
+                    "alt": "Soft glam with gold earrings"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
+                    "alt": "A bride in a lace gown in a golden room"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                    "alt": "Glam makeup with a pearl choker"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
-                    "alt": "Matric dance glam"
+                    "alt": "Evening glam with a deep lip"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Portfolio"
+              }
+            },
+            {
+              "id": "ribbon",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Bridal"
                   },
                   {
-                    "src": "/images/templates/beauty-makeup-bridal/party-1600.webp",
-                    "alt": "A bridal party getting ready"
+                    "text": "Traditional weddings"
                   },
                   {
-                    "src": "/images/templates/beauty-makeup-bridal/shoot-1600.webp",
-                    "alt": "Makeup for a photo shoot"
+                    "text": "Umembeso"
                   },
                   {
-                    "src": "/images/templates/beauty-makeup-bridal/hero-1600.webp",
-                    "alt": "A bride having her makeup done"
+                    "text": "Matric dance"
+                  },
+                  {
+                    "text": "Engagements"
+                  },
+                  {
+                    "text": "Shoots"
+                  },
+                  {
+                    "text": "Lessons"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Services",
+                "heading": "Makeup for every big moment",
+                "intro": "From your first trial to your last touch-up — at your home, hotel or venue.",
+                "items": [
+                  {
+                    "title": "Bridal",
+                    "text": "Trials, wedding-day makeup and touch-ups that survive tears, hugs and dancing.",
+                    "image": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
+                    "imageAlt": "A bride in a beaded gown, softly lit",
+                    "price": 0,
+                    "linkHref": "/bridal"
+                  },
+                  {
+                    "title": "Matric dance",
+                    "text": "Glam that photographs beautifully, done at home before the car arrives.",
+                    "image": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
+                    "imageAlt": "Evening glam with a deep lip",
+                    "price": 0,
+                    "linkHref": "/matric"
+                  },
+                  {
+                    "title": "Events & shoots",
+                    "text": "Engagements, graduations, birthdays and brand shoots.",
+                    "image": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+                    "imageAlt": "Soft glam with gold earrings",
+                    "price": 0,
+                    "linkHref": "/events"
                   }
                 ]
               }
@@ -260,7 +277,7 @@
               "version": 1,
               "props": {
                 "heading": "Most-loved packages",
-                "intro": "Travel within 25 km included.",
+                "intro": "Travel within 30 km included.",
                 "items": [
                   {
                     "name": "Bridal glam",
@@ -284,7 +301,7 @@
                     "inclusions": [
                       "Full glam at home",
                       "Lashes included",
-                      "Setting for 12+ hours"
+                      "Set for 12+ hours"
                     ],
                     "validUntil": "",
                     "highlight": false,
@@ -292,7 +309,7 @@
                     "buttonHref": "/contact"
                   },
                   {
-                    "name": "Event / shoot",
+                    "name": "Event or shoot",
                     "price": 0,
                     "from": false,
                     "inclusions": [
@@ -312,13 +329,17 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Hi, I’m Thandi",
-                "text": "I’ve been doing makeup for eight years — over 300 brides, countless matric dances, and shoots for local brands. I specialise in skin that looks like skin: flawless on camera, comfortable all day, and right for every skin tone.",
+                "heading": "Hello, I’m Nala",
+                "text": "I’ve been doing makeup for nine years — more than 300 brides, countless matric dances and shoots for local brands. I specialise in skin that looks like skin: flawless on camera, comfortable all day, and right for every skin tone.\n\nOn your wedding morning I arrive early, set up by the window and keep the room calm — so the only thing you need to think about is the day ahead.",
                 "image": "/images/templates/beauty-makeup-bridal/artist-1600.webp",
-                "imageAlt": "The makeup artist at work",
-                "imageSide": "right",
+                "imageAlt": "The makeup artist at work, in black and white",
+                "imageSide": "left",
                 "buttonLabel": "More about me",
-                "buttonHref": "/about"
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "The artist",
+                "image2": "/images/templates/beauty-makeup-bridal/prep-1600.webp",
+                "image2Alt": "Lipstick being applied to a bride"
               }
             },
             {
@@ -326,24 +347,24 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "How booking works",
+                "heading": "From enquiry to “I do”",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Check my date",
+                    "title": "Check your date",
                     "text": "Send your date, venue and number of faces."
                   },
                   {
-                    "title": "Get your quote",
+                    "title": "Receive your quote",
                     "text": "Within a day, with travel included."
                   },
                   {
-                    "title": "Pay 50% to secure it",
-                    "text": "Your date is locked in."
+                    "title": "Secure it with 50%",
+                    "text": "Your date is reserved for you."
                   },
                   {
-                    "title": "Trial & big day",
-                    "text": "We perfect your look, then I arrive early on the day."
+                    "title": "Trial, then the day",
+                    "text": "We perfect your look, then I arrive early on the morning."
                   }
                 ]
               }
@@ -355,7 +376,59 @@
               "props": {
                 "heading": "Brides and clients",
                 "items": [],
-                "real": "not-yet"
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Love notes"
+              }
+            },
+            {
+              "id": "ba",
+              "type": "BeforeAfter",
+              "version": 1,
+              "props": {
+                "heading": "The morning, and the moment",
+                "intro": "From a calm, hydrated base to a finish that lasts through every photo.",
+                "layout": "side-by-side",
+                "items": []
+              }
+            },
+            {
+              "id": "insta",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Fresh on our Instagram",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+                    "alt": "Soft glam with gold earrings"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                    "alt": "Glam makeup with a pearl choker"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
+                    "alt": "A bride under a pearl-dotted veil, in black and white"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
+                    "alt": "A bride in a lace gown in a golden room"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/glow-1600.webp",
+                    "alt": "Glowing skin in warm light"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
+                    "alt": "Evening glam with a deep lip"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "@ nala.bridal",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -367,21 +440,26 @@
                 "items": [
                   {
                     "question": "How far in advance should I book?",
-                    "answer": "Six to twelve months for weekends in wedding season (September–April). Weekdays and winter are easier."
+                    "answer": "Six to twelve months for weekends in wedding season (September to April). Weekdays and winter are easier."
                   },
                   {
                     "question": "Do I need a trial?",
-                    "answer": "We recommend one — it’s included in the bridal package, 4–8 weeks before the wedding."
+                    "answer": "We recommend one — it’s included in every bridal package, four to eight weeks before the wedding."
                   },
                   {
                     "question": "Do you travel?",
-                    "answer": "Yes, travel within 25 km is included; beyond that it’s R6 per km."
+                    "answer": "Yes — travel within 30 km is included; beyond that it’s R7 per km. Destination weddings by quote."
                   },
                   {
                     "question": "What products do you use?",
-                    "answer": "Professional, long-wear brands with shades for every skin tone. Tell us about allergies when you book."
+                    "answer": "Professional, long-wear brands with shades for every skin tone. Tell us about allergies and we’ll patch test."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Booking, trials, travel and products.",
+                "linkLabel": "See all questions",
+                "linkHref": "/faqs"
               }
             },
             {
@@ -390,16 +468,23 @@
               "version": 1,
               "props": {
                 "heading": "Is your date still free?",
-                "text": "Weekends in wedding season go fast — check now.",
+                "text": "Wedding-season Saturdays go quickly — check yours now.",
                 "buttonLabel": "Check my date",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Enquiries",
+                "image": "/images/templates/beauty-makeup-bridal/cta-1600.webp",
+                "imageAlt": "A woman in gold earrings, softly lit"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -410,7 +495,7 @@
         "slug": "bridal",
         "is_home": false,
         "seo_title": "Bridal makeup packages",
-        "seo_description": "Bridal makeup with trial, lashes and touch-up kit. Bridal party packages available.",
+        "seo_description": "Bridal makeup with trial, lashes and touch-up kit. Bridal party and two-look packages.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -421,7 +506,9 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -429,21 +516,32 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Bridal makeup that lasts all day",
+                "layout": "editorial",
+                "heading": "Bridal makeup that lasts all day.",
                 "text": "From your trial to your last dance — calm, on time and camera-ready.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/contact",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "secondaryLabel": "Bridal packages",
+                "secondaryHref": "/packages",
+                "facts": [
                   {
-                    "src": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
-                    "alt": "A bride in her finished look"
+                    "text": "Trial included"
+                  },
+                  {
+                    "text": "Lashes & touch-up kit"
+                  },
+                  {
+                    "text": "Two-look weddings"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
+                    "alt": "A bride under a pearl-dotted veil, in black and white"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Bridal"
               }
             },
             {
@@ -475,7 +573,7 @@
                     "from": false,
                     "inclusions": [
                       "Bride package",
-                      "Makeup for 3 bridesmaids or moms",
+                      "Makeup for three bridesmaids or moms",
                       "Lashes for all"
                     ],
                     "validUntil": "",
@@ -489,7 +587,7 @@
                     "from": false,
                     "inclusions": [
                       "Ceremony and reception looks",
-                      "Second artist on request"
+                      "A second artist on request"
                     ],
                     "validUntil": "",
                     "highlight": false,
@@ -504,12 +602,12 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Your wedding-day timeline",
+                "heading": "Your wedding-morning timeline",
                 "intro": "",
                 "items": [
                   {
-                    "title": "3 hours before",
-                    "text": "I arrive, set up near natural light."
+                    "title": "Three hours before",
+                    "text": "I arrive and set up by natural light."
                   },
                   {
                     "title": "Bridal party first",
@@ -517,7 +615,7 @@
                   },
                   {
                     "title": "The bride last",
-                    "text": "Your look is the freshest for photos."
+                    "text": "So your look is the freshest for photos."
                   },
                   {
                     "title": "Touch-up kit",
@@ -532,12 +630,16 @@
               "version": 1,
               "props": {
                 "heading": "Your trial: no surprises on the day",
-                "text": "Your trial is about two hours, ideally four to eight weeks before the wedding. Bring photos of looks you love, your dress neckline and colours, and wear a light top. We try two options, photograph them in daylight and flash, and write down every product so the day itself is calm.",
+                "text": "Your trial takes about two hours, ideally four to eight weeks before the wedding. Bring photos of looks you love, your dress neckline and colours, and wear a light top.\n\nWe try two options, photograph them in daylight and flash, and write down every product — so the morning itself is calm.",
                 "image": "/images/templates/beauty-makeup-bridal/trial-1600.webp",
-                "imageAlt": "A bridal makeup trial",
-                "imageSide": "right",
+                "imageAlt": "A bride in a robe having her makeup done by the window",
+                "imageSide": "left",
                 "buttonLabel": "",
-                "buttonHref": ""
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "The trial",
+                "image2": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+                "image2Alt": "Soft glam with gold earrings"
               }
             },
             {
@@ -545,13 +647,17 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "It starts with skin",
-                "text": "Makeup lasts when skin is prepared. Two weeks before, avoid new facials or harsh peels. On the morning, I cleanse, hydrate and prime for your skin type — oily skin gets mattifying primer, dry skin a hydrating base — so your foundation sits beautifully for 12+ hours.",
-                "image": "/images/templates/beauty-makeup-bridal/prep-1600.webp",
-                "imageAlt": "Skin being prepped before makeup",
-                "imageSide": "left",
+                "heading": "It begins with skin",
+                "text": "Makeup lasts when skin is prepared. Two weeks before, avoid new facials or strong peels. On the morning I cleanse, hydrate and prime for your skin type — mattifying for oily skin, a hydrating base for dry — so your foundation sits beautifully for twelve hours or more.",
+                "image": "/images/templates/beauty-makeup-bridal/glow-1600.webp",
+                "imageAlt": "Glowing skin in warm light",
+                "imageSide": "right",
                 "buttonLabel": "",
-                "buttonHref": ""
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "Skin first",
+                "image2": "/images/templates/beauty-makeup-bridal/prep-1600.webp",
+                "image2Alt": "Lipstick being applied to a bride"
               }
             },
             {
@@ -560,12 +666,16 @@
               "version": 1,
               "props": {
                 "heading": "Your bridal party, taken care of",
-                "text": "Moms, bridesmaids and flower girls — each gets a look that suits her and matches your wedding.",
+                "text": "Moms, bridesmaids and flower girls — each gets a look that suits her and belongs to your wedding.",
                 "image": "/images/templates/beauty-makeup-bridal/party-1600.webp",
-                "imageAlt": "A bridal party getting ready",
+                "imageAlt": "A bride laughing with her bridesmaids",
                 "imageSide": "left",
                 "buttonLabel": "",
-                "buttonHref": ""
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "Bridal party",
+                "image2": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
+                "image2Alt": "A bride in a lace gown in a golden room"
               }
             },
             {
@@ -576,14 +686,21 @@
                 "heading": "Let’s plan your look",
                 "text": "Send your date and venue for a quote.",
                 "buttonLabel": "Check my date",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Enquiries",
+                "image": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
+                "imageAlt": "A bride in a beaded gown, softly lit"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -593,8 +710,8 @@
         "title": "Matric dance",
         "slug": "matric",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Matric dance makeup at home",
+        "seo_description": "Full glam for matric dances, at home, with lashes and long-wear setting.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -605,7 +722,8 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -613,8 +731,8 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Matric dance glam",
+                "layout": "arch",
+                "heading": "Matric dance glam.",
                 "text": "A full glam look at home, finished in time for photos with the family.",
                 "primaryLabel": "Book matric makeup",
                 "primaryHref": "/contact",
@@ -624,10 +742,15 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
-                    "alt": "Matric dance glam"
+                    "alt": "Evening glam with a deep lip"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                    "alt": "Glam makeup with a pearl choker"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Matric dance"
               }
             },
             {
@@ -648,19 +771,23 @@
                   },
                   {
                     "name": "Glam + mom",
-                    "description": "Two faces, same visit.",
+                    "description": "Two faces, one visit.",
                     "duration": "2.5 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Group (3+ girls)",
+                    "name": "Group (three or more)",
                     "description": "Per face, at one home.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "menu",
+                "kicker": "Prices",
+                "image": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                "imageAlt": "Glam makeup with a pearl choker"
               }
             },
             {
@@ -672,7 +799,7 @@
                 "items": [
                   {
                     "question": "When should we book?",
-                    "answer": "As soon as the school confirms the date — dances cluster in the same weeks."
+                    "answer": "As soon as the school confirms the date — dances cluster in the same few weeks."
                   },
                   {
                     "question": "Can she bring a look she likes?",
@@ -691,16 +818,23 @@
               "version": 1,
               "props": {
                 "heading": "Book her glam",
-                "text": "Send the date, address and time she needs to be ready.",
+                "text": "Send the date, address and the time she needs to be ready.",
                 "buttonLabel": "Book",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Matric dance",
+                "image": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                "imageAlt": "Glam makeup with a pearl choker"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -710,8 +844,8 @@
         "title": "Events & shoots",
         "slug": "events",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Event and photo-shoot makeup",
+        "seo_description": "Soft and full glam for events, on-set artists for shoots, and one-on-one makeup lessons.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -722,7 +856,8 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -730,9 +865,9 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Makeup for events and shoots",
-                "text": "Graduations, birthdays, music videos and brand shoots.",
+                "layout": "arch",
+                "heading": "Makeup for events and shoots.",
+                "text": "Engagements, graduations, birthdays, music videos and brand shoots.",
                 "primaryLabel": "Ask for a quote",
                 "primaryHref": "/contact",
                 "secondaryLabel": "",
@@ -741,10 +876,15 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-makeup-bridal/shoot-1600.webp",
-                    "alt": "Makeup for a photo shoot"
+                    "alt": "Makeup being finished under a ring light"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+                    "alt": "Soft glam with gold earrings"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Events & shoots"
               }
             },
             {
@@ -772,26 +912,30 @@
                   },
                   {
                     "name": "On-set artist — half day",
-                    "description": "Up to 4 hours of touch-ups.",
+                    "description": "Up to four hours of touch-ups.",
                     "duration": "4 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "On-set artist — full day",
-                    "description": "Up to 8 hours.",
+                    "description": "Up to eight hours.",
                     "duration": "8 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Makeup lesson",
-                    "description": "One-on-one, your own kit.",
+                    "description": "One-on-one, with your own kit.",
                     "duration": "2 hrs",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "menu",
+                "kicker": "Prices",
+                "image": "/images/templates/beauty-makeup-bridal/shoot-1600.webp",
+                "imageAlt": "Makeup being finished under a ring light"
               }
             },
             {
@@ -805,21 +949,11 @@
                 "imageAlt": "A one-on-one makeup lesson",
                 "imageSide": "left",
                 "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "kit",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Kit for every skin tone",
-                "text": "Foundations from the fairest to the deepest shades, hygienic tools for every client, and products that hold up under studio lights.",
-                "image": "/images/templates/beauty-makeup-bridal/kit-1600.webp",
-                "imageAlt": "A makeup artist’s kit",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "Lessons",
+                "image2": "/images/templates/beauty-makeup-bridal/kit-1600.webp",
+                "image2Alt": "A case of professional makeup brushes"
               }
             },
             {
@@ -830,14 +964,21 @@
                 "heading": "Planning a shoot?",
                 "text": "Tell us the date, location and number of faces.",
                 "buttonLabel": "Ask for a quote",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Enquiries",
+                "image": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+                "imageAlt": "Soft glam with gold earrings"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -847,8 +988,8 @@
         "title": "Packages",
         "slug": "packages",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Bridal and event makeup packages",
+        "seo_description": "Bridal, bridal party, matric dance and event packages with clear prices.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -859,7 +1000,8 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -867,16 +1009,26 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Packages & prices",
-                "text": "Clear prices, travel within 25 km included.",
+                "layout": "arch",
+                "heading": "Packages & prices.",
+                "text": "Clear prices, with travel within 30 km included.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/contact",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/menu-1600.webp",
+                    "alt": "A bride holding white roses against a dark wall"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+                    "alt": "Soft glam with gold earrings"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Packages"
               }
             },
             {
@@ -908,7 +1060,7 @@
                     "from": false,
                     "inclusions": [
                       "Bride package",
-                      "3 extra faces"
+                      "Three extra faces"
                     ],
                     "validUntil": "",
                     "highlight": false,
@@ -950,7 +1102,7 @@
               "version": 1,
               "props": {
                 "heading": "Booking terms",
-                "text": "50% secures your date and is non-refundable within 30 days of the event. Travel beyond 25 km is R6 per km. Early starts before 06:00 add R300."
+                "text": "50% secures your date and is non-refundable within 30 days of the event. Travel beyond 30 km is R7 per km. Starts before 06:00 add R400."
               }
             },
             {
@@ -961,14 +1113,21 @@
                 "heading": "Ready to book?",
                 "text": "Check your date now.",
                 "buttonLabel": "Check my date",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Enquiries",
+                "image": "/images/templates/beauty-makeup-bridal/menu-1600.webp",
+                "imageAlt": "A bride holding white roses against a dark wall"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -978,8 +1137,8 @@
         "title": "Portfolio",
         "slug": "portfolio",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Portfolio — bridal, matric and editorial makeup",
+        "seo_description": "Bridal, traditional wedding, matric dance and editorial makeup by our team.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -990,7 +1149,9 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -998,16 +1159,22 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Portfolio",
+                "layout": "editorial",
+                "heading": "The portfolio.",
                 "text": "Real brides and clients, photographed on the day.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/contact",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
+                    "alt": "A bride in a lace gown in a golden room"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Our work"
               }
             },
             {
@@ -1016,49 +1183,59 @@
               "version": 1,
               "props": {
                 "heading": "Bridal, matric and editorial",
-                "intro": "",
+                "intro": "Every face here was done by our team.",
                 "images": [
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
-                    "alt": "A bride in her finished look"
+                    "alt": "A bride in a beaded gown, softly lit"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
+                    "alt": "A bride under a pearl-dotted veil, in black and white"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
-                    "alt": "A soft glam look"
+                    "alt": "Soft glam with gold earrings"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
+                    "alt": "A bride in a lace gown in a golden room"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                    "alt": "Glam makeup with a pearl choker"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
-                    "alt": "Matric dance glam"
+                    "alt": "Evening glam with a deep lip"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/party-1600.webp",
-                    "alt": "A bridal party getting ready"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/shoot-1600.webp",
-                    "alt": "Makeup for a photo shoot"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/hero-1600.webp",
-                    "alt": "A bride having her makeup done"
+                    "alt": "A bride laughing with her bridesmaids"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/trial-1600.webp",
-                    "alt": "A bridal makeup trial"
+                    "alt": "A bride in a robe having her makeup done by the window"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/glow-1600.webp",
+                    "alt": "Glowing skin in warm light"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/menu-1600.webp",
+                    "alt": "A bride holding white roses against a dark wall"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/shoot-1600.webp",
+                    "alt": "Makeup being finished under a ring light"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/prep-1600.webp",
-                    "alt": "Skin being prepped before makeup"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/lesson-1600.webp",
-                    "alt": "A one-on-one makeup lesson"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/kit-1600.webp",
-                    "alt": "A makeup artist’s kit"
+                    "alt": "Lipstick being applied to a bride"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Portfolio"
               }
             },
             {
@@ -1069,14 +1246,21 @@
                 "heading": "Love what you see?",
                 "text": "Let’s create your look.",
                 "buttonLabel": "Check my date",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Enquiries",
+                "image": "/images/templates/beauty-makeup-bridal/glow-1600.webp",
+                "imageAlt": "Glowing skin in warm light"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -1086,8 +1270,8 @@
         "title": "About",
         "slug": "about",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "About Nala, bridal makeup artist",
+        "seo_description": "Nine years of bridal, matric and editorial makeup across KwaZulu-Natal.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -1098,7 +1282,8 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1106,9 +1291,9 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Meet Thandi",
-                "text": "Makeup artist, bride-whisperer and lover of glowing skin.",
+                "layout": "arch",
+                "heading": "Meet Nala.",
+                "text": "Makeup artist, calm presence on wedding mornings, lover of glowing skin.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/contact",
                 "secondaryLabel": "",
@@ -1117,19 +1302,33 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-makeup-bridal/artist-1600.webp",
-                    "alt": "The makeup artist at work"
+                    "alt": "The makeup artist at work, in black and white"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/glow-1600.webp",
+                    "alt": "Glowing skin in warm light"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "About"
               }
             },
             {
               "id": "story",
-              "type": "Text",
+              "type": "ImageText",
               "version": 1,
               "props": {
                 "heading": "My story",
-                "text": "I started doing makeup for friends in varsity and haven’t stopped. After training in Johannesburg I came home to Durban, and today I work with brides, families and brands across KwaZulu-Natal.\n\nI believe makeup should make you feel like yourself on your best day — never like someone else."
+                "text": "I started doing makeup for friends at varsity and never stopped. After training in Johannesburg I came home to KwaZulu-Natal, and today I work with brides, families and brands from Umhlanga to the Midlands.\n\nI believe makeup should make you feel like yourself on your best day — never like someone else.",
+                "image": "/images/templates/beauty-makeup-bridal/trial-1600.webp",
+                "imageAlt": "A bride in a robe having her makeup done by the window",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "Since 2016",
+                "image2": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
+                "image2Alt": "A bride in a beaded gown, softly lit"
               }
             },
             {
@@ -1147,7 +1346,7 @@
                   },
                   {
                     "icon": "shield",
-                    "title": "Hygiene",
+                    "title": "Spotless hygiene",
                     "text": "Clean brushes and disposable applicators for every face."
                   },
                   {
@@ -1155,7 +1354,9 @@
                     "title": "Every skin tone",
                     "text": "Shades and techniques for every complexion."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "The promise"
               }
             },
             {
@@ -1165,7 +1366,9 @@
               "props": {
                 "heading": "Kind words",
                 "items": [],
-                "real": "not-yet"
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Love notes"
               }
             },
             {
@@ -1176,14 +1379,21 @@
                 "heading": "Let’s talk about your day",
                 "text": "I’d love to hear your plans.",
                 "buttonLabel": "Check my date",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Enquiries",
+                "image": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
+                "imageAlt": "A bride in a lace gown in a golden room"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -1193,8 +1403,8 @@
         "title": "FAQs",
         "slug": "faqs",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "FAQs — booking, trials, travel and products",
+        "seo_description": "Answers about booking, bridal trials, travel and products.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -1205,7 +1415,8 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1213,16 +1424,26 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Questions & answers",
+                "layout": "arch",
+                "heading": "Good to know.",
                 "text": "Booking, trials, travel and products.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/contact",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
+                    "alt": "A bride under a pearl-dotted veil, in black and white"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                    "alt": "Glam makeup with a pearl choker"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Questions"
               }
             },
             {
@@ -1234,31 +1455,35 @@
                 "items": [
                   {
                     "question": "How far in advance should I book?",
-                    "answer": "Six to twelve months for wedding-season weekends."
+                    "answer": "Six to twelve months for weekends in wedding season (September to April). Weekdays and winter are easier."
                   },
                   {
-                    "question": "Is a trial included?",
-                    "answer": "Yes, in the bridal packages."
-                  },
-                  {
-                    "question": "What’s your deposit?",
-                    "answer": "50% secures your date."
+                    "question": "Do I need a trial?",
+                    "answer": "We recommend one — it’s included in every bridal package, four to eight weeks before the wedding."
                   },
                   {
                     "question": "Do you travel?",
-                    "answer": "Yes — within 25 km included, then R6 per km."
+                    "answer": "Yes — travel within 30 km is included; beyond that it’s R7 per km. Destination weddings by quote."
                   },
                   {
-                    "question": "Do you do lashes?",
-                    "answer": "Strip lashes are included in every package."
-                  },
-                  {
-                    "question": "Can you work with sensitive skin?",
-                    "answer": "Yes. Tell us about allergies and we’ll patch test."
+                    "question": "What products do you use?",
+                    "answer": "Professional, long-wear brands with shades for every skin tone. Tell us about allergies and we’ll patch test."
                   },
                   {
                     "question": "Do you do hair too?",
-                    "answer": "We work with trusted hairstylists and can book them for you."
+                    "answer": "We work with trusted bridal hairstylists and can book them alongside us."
+                  },
+                  {
+                    "question": "What’s the deposit?",
+                    "answer": "50% secures your date. The balance is due a week before the wedding."
+                  },
+                  {
+                    "question": "Do you include lashes?",
+                    "answer": "Strip lashes are included in every package; individual lashes on request."
+                  },
+                  {
+                    "question": "Can you work with sensitive skin?",
+                    "answer": "Yes. Tell us about allergies and we’ll patch test at your trial."
                   }
                 ]
               }
@@ -1271,14 +1496,21 @@
                 "heading": "Check your date",
                 "text": "Weekends book up early.",
                 "buttonLabel": "Check my date",
-                "buttonHref": "/contact"
+                "buttonHref": "/contact",
+                "layout": "photo",
+                "kicker": "Enquiries",
+                "image": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
+                "imageAlt": "A bride under a pearl-dotted veil, in black and white"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
@@ -1288,8 +1520,8 @@
         "title": "Check my date",
         "slug": "contact",
         "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Check your date",
+        "seo_description": "Send your date, venue and number of faces for a quote within a day.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -1300,7 +1532,8 @@
               "props": {
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1316,6 +1549,9 @@
                   },
                   {
                     "name": "Bridal party"
+                  },
+                  {
+                    "name": "Traditional wedding"
                   },
                   {
                     "name": "Matric dance"
@@ -1370,21 +1606,52 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
+              }
             }
           ]
         }
       }
     ],
     "sample": {
-      "business": "Thandi Glam Co.",
-      "place": "Durban",
+      "business": "Nala Bridal Artistry",
+      "place": "Umhlanga",
       "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Bridal",
+              "text": "Trials, wedding-day makeup and touch-ups that survive tears, hugs and dancing.",
+              "image": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
+              "imageAlt": "A bride in a beaded gown, softly lit",
+              "price": 420000,
+              "linkHref": "/bridal"
+            },
+            {
+              "title": "Matric dance",
+              "text": "Glam that photographs beautifully, done at home before the car arrives.",
+              "image": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
+              "imageAlt": "Evening glam with a deep lip",
+              "price": 120000,
+              "linkHref": "/matric"
+            },
+            {
+              "title": "Events & shoots",
+              "text": "Engagements, graduations, birthdays and brand shoots.",
+              "image": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+              "imageAlt": "Soft glam with gold earrings",
+              "price": 95000,
+              "linkHref": "/events"
+            }
+          ]
+        },
         "home:packages": {
           "items": [
             {
               "name": "Bridal glam",
-              "price": 350000,
+              "price": 420000,
               "from": false,
               "inclusions": [
                 "Trial session",
@@ -1399,12 +1666,12 @@
             },
             {
               "name": "Matric dance",
-              "price": 95000,
+              "price": 120000,
               "from": false,
               "inclusions": [
                 "Full glam at home",
                 "Lashes included",
-                "Setting for 12+ hours"
+                "Set for 12+ hours"
               ],
               "validUntil": "",
               "highlight": false,
@@ -1412,8 +1679,8 @@
               "buttonHref": "/contact"
             },
             {
-              "name": "Event / shoot",
-              "price": 75000,
+              "name": "Event or shoot",
+              "price": 95000,
               "from": false,
               "inclusions": [
                 "Soft or full glam",
@@ -1429,19 +1696,19 @@
         "home:reviews": {
           "items": [
             {
-              "quote": "I cried three times and my makeup didn’t move. Thandi is worth every cent.",
+              "quote": "I cried three times and my makeup didn’t move. Nala is worth every cent — and she made the morning the calmest part of the day.",
               "name": "Ayanda N.",
               "detail": "Bride, December",
               "rating": 5
             },
             {
-              "quote": "She made all eight bridesmaids look like themselves, just better. And finished early!",
+              "quote": "She made all eight bridesmaids look like themselves, just better — and finished early.",
               "name": "Zama K.",
               "detail": "Bridal party",
               "rating": 5
             },
             {
-              "quote": "My daughter felt like a star at her matric dance. Lasted all night.",
+              "quote": "My daughter felt like a star at her matric dance. It lasted all night.",
               "name": "Mrs Govender",
               "detail": "Matric dance",
               "rating": 5
@@ -1449,11 +1716,19 @@
           ],
           "real": "yes"
         },
+        "home:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
+        },
         "bridal:packages": {
           "items": [
             {
               "name": "Bride",
-              "price": 350000,
+              "price": 420000,
               "from": false,
               "inclusions": [
                 "Trial session",
@@ -1468,11 +1743,11 @@
             },
             {
               "name": "Bride + 3",
-              "price": 590000,
+              "price": 690000,
               "from": false,
               "inclusions": [
                 "Bride package",
-                "Makeup for 3 bridesmaids or moms",
+                "Makeup for three bridesmaids or moms",
                 "Lashes for all"
               ],
               "validUntil": "",
@@ -1482,11 +1757,11 @@
             },
             {
               "name": "Two-look wedding",
-              "price": 480000,
+              "price": 560000,
               "from": false,
               "inclusions": [
                 "Ceremony and reception looks",
-                "Second artist on request"
+                "A second artist on request"
               ],
               "validUntil": "",
               "highlight": false,
@@ -1495,30 +1770,46 @@
             }
           ]
         },
+        "bridal:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
+        },
         "matric:prices": {
           "items": [
             {
               "name": "Full glam at home",
               "description": "Lashes included.",
               "duration": "1.5 hrs",
-              "price": 95000,
+              "price": 120000,
               "from": false
             },
             {
               "name": "Glam + mom",
-              "description": "Two faces, same visit.",
+              "description": "Two faces, one visit.",
               "duration": "2.5 hrs",
-              "price": 160000,
+              "price": 200000,
               "from": false
             },
             {
-              "name": "Group (3+ girls)",
+              "name": "Group (three or more)",
               "description": "Per face, at one home.",
               "duration": "1 hr",
-              "price": 75000,
+              "price": 95000,
               "from": false
             }
           ]
+        },
+        "matric:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
         },
         "events:prices": {
           "items": [
@@ -1526,44 +1817,52 @@
               "name": "Soft glam",
               "description": "Lashes included.",
               "duration": "1 hr",
-              "price": 65000,
+              "price": 85000,
               "from": false
             },
             {
               "name": "Full glam",
               "description": "Lashes included.",
               "duration": "1.25 hrs",
-              "price": 75000,
+              "price": 95000,
               "from": false
             },
             {
               "name": "On-set artist — half day",
-              "description": "Up to 4 hours of touch-ups.",
+              "description": "Up to four hours of touch-ups.",
               "duration": "4 hrs",
-              "price": 250000,
+              "price": 320000,
               "from": false
             },
             {
               "name": "On-set artist — full day",
-              "description": "Up to 8 hours.",
+              "description": "Up to eight hours.",
               "duration": "8 hrs",
-              "price": 450000,
+              "price": 580000,
               "from": false
             },
             {
               "name": "Makeup lesson",
-              "description": "One-on-one, your own kit.",
+              "description": "One-on-one, with your own kit.",
               "duration": "2 hrs",
-              "price": 120000,
+              "price": 150000,
               "from": false
             }
           ]
+        },
+        "events:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
         },
         "packages:all": {
           "items": [
             {
               "name": "Bride",
-              "price": 350000,
+              "price": 420000,
               "from": false,
               "inclusions": [
                 "Trial",
@@ -1578,11 +1877,11 @@
             },
             {
               "name": "Bride + 3",
-              "price": 590000,
+              "price": 690000,
               "from": false,
               "inclusions": [
                 "Bride package",
-                "3 extra faces"
+                "Three extra faces"
               ],
               "validUntil": "",
               "highlight": false,
@@ -1591,7 +1890,7 @@
             },
             {
               "name": "Matric dance",
-              "price": 95000,
+              "price": 120000,
               "from": false,
               "inclusions": [
                 "Full glam at home",
@@ -1604,7 +1903,7 @@
             },
             {
               "name": "Event glam",
-              "price": 75000,
+              "price": 95000,
               "from": false,
               "inclusions": [
                 "Soft or full glam",
@@ -1617,10 +1916,26 @@
             }
           ]
         },
+        "packages:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
+        },
+        "portfolio:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
+        },
         "about:reviews": {
           "items": [
             {
-              "quote": "Thandi made the morning of my wedding the calmest part of the day.",
+              "quote": "Nala made the morning of my wedding the calmest part of the day.",
               "name": "Nokuthula S.",
               "detail": "Bride",
               "rating": 5
@@ -1628,11 +1943,60 @@
           ],
           "real": "yes"
         },
+        "about:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
+        },
+        "faqs:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
+        },
         "contact:contact": {
-          "address": "Studio by appointment, Morningside, Durban",
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
           "phone": "071 000 0003",
           "whatsapp": "071 000 0003",
           "email": ""
+        },
+        "contact:footer": {
+          "address": "Studio by appointment, Umhlanga Ridge, Durban",
+          "phone": "031 000 0003",
+          "whatsapp": "071 000 0003",
+          "email": "hello@nalabridal.co.za",
+          "instagram": "nala.bridal",
+          "hours": "Consultations Mon–Fri 09:00–17:00\nWeddings every day, by booking"
+        },
+        "home:ba": {
+          "items": [
+            {
+              "before": "/images/templates/beauty-makeup-bridal/trial-1600.webp",
+              "beforeAlt": "A bride in a robe having her makeup done by the window",
+              "after": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
+              "afterAlt": "A bride in a beaded gown, softly lit",
+              "caption": "Bridal: from skin prep to the ceremony"
+            },
+            {
+              "before": "/images/templates/beauty-makeup-bridal/prep-1600.webp",
+              "beforeAlt": "Lipstick being applied to a bride",
+              "after": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
+              "afterAlt": "Soft glam with gold earrings",
+              "caption": "Soft glam, finished"
+            }
+          ]
+        },
+        "home:insta": {
+          "linkLabel": "Follow @nala.bridal on Instagram",
+          "linkHref": "https://instagram.com/nala.bridal"
+        },
+        "home:promo": {
+          "text": "Now booking 2027 weddings — a few spring Saturdays are still open."
         }
       }
     }

@@ -11,8 +11,8 @@
 import { writeFileSync } from 'node:fs';
 import { entireMetricsCollection } from '@capsizecss/metrics/entireMetricsCollection';
 
-const SERIF = ['Playfair Display', 'Cormorant Garamond', 'Fraunces'];
-const FONTS = ['Plus Jakarta Sans', 'Inter', 'Playfair Display', 'Source Sans 3', 'Nunito', 'Nunito Sans', 'Cormorant Garamond', 'Lato', 'Archivo', 'DM Sans', 'Fraunces', 'Work Sans', 'Space Grotesk', 'IBM Plex Sans'];
+const SERIF = ['Playfair Display', 'Cormorant Garamond', 'Fraunces', 'Bodoni Moda'];
+const FONTS = ['Plus Jakarta Sans', 'Inter', 'Playfair Display', 'Source Sans 3', 'Nunito', 'Nunito Sans', 'Cormorant Garamond', 'Lato', 'Archivo', 'DM Sans', 'Fraunces', 'Work Sans', 'Space Grotesk', 'IBM Plex Sans', 'Bodoni Moda', 'Jost', 'Manrope'];
 const byName = Object.fromEntries(Object.values(entireMetricsCollection).map((m) => [m.familyName, m]));
 const pct = (n) => `${(n * 100).toFixed(4)}%`;
 

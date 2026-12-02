@@ -33,6 +33,9 @@ import { Listings } from './blocks/Listings';
 import { Logos } from './blocks/Logos';
 import { Stats } from './blocks/Stats';
 import { Steps } from './blocks/Steps';
+import { Statement } from './blocks/Statement';
+import { Marquee } from './blocks/Marquee';
+import { ServiceCards } from './blocks/ServiceCards';
 import type { BlockDefinition } from './types';
 
 type AnyBlock = BlockDefinition<Record<string, unknown>>;
@@ -43,6 +46,9 @@ export const BLOCKS: Record<string, AnyBlock> = Object.fromEntries(
   [
     Header,
     Hero,
+    Statement,
+    Marquee,
+    ServiceCards,
     FeatureGrid,
     ServicesPrices,
     ImageText,

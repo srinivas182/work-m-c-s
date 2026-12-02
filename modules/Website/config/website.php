@@ -13,6 +13,9 @@ return [
         'clean' => ['label' => 'Clean — DM Sans & DM Sans', 'display' => 'DM Sans', 'body' => 'DM Sans'],
         'editorial' => ['label' => 'Editorial — Fraunces & Work Sans', 'display' => 'Fraunces', 'body' => 'Work Sans'],
         'technical' => ['label' => 'Technical — Space Grotesk & IBM Plex Sans', 'display' => 'Space Grotesk', 'body' => 'IBM Plex Sans'],
+        // Sprint 43: the Signature designs' pairings — fashion-magazine contrast and a quiet couture serif.
+        'couture' => ['label' => 'Couture — Bodoni Moda & Jost', 'display' => 'Bodoni Moda', 'body' => 'Jost'],
+        'atelier' => ['label' => 'Atelier — Cormorant Garamond & Manrope', 'display' => 'Cormorant Garamond', 'body' => 'Manrope'],
     ],
 
     'corner_styles' => ['square', 'soft', 'round'],

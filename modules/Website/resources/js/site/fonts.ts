@@ -18,3 +18,6 @@ import '@fontsource-variable/fraunces';
 import '@fontsource-variable/work-sans';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/jost';
+import '@fontsource-variable/manrope';

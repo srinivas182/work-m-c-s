@@ -42,6 +42,17 @@ export const FONT_PAIRINGS: Record<string, FontPairing> = {
       "'Fraunces Variable', Fraunces, 'Fraunces Fallback', 'Fraunces Fallback Android', 'Fraunces Fallback Times', Georgia, serif",
     body: "'Work Sans Variable', 'Work Sans', 'Work Sans Fallback', 'Work Sans Fallback Android', system-ui, sans-serif",
   },
+  // Sprint 43 (Signature designs): high-contrast fashion serif with a geometric sans, and a couture serif with a calm sans.
+  couture: {
+    display:
+      "'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', 'Bodoni Moda Fallback Android', 'Bodoni Moda Fallback Times', Georgia, serif",
+    body: "'Jost Variable', Jost, 'Jost Fallback', 'Jost Fallback Android', system-ui, sans-serif",
+  },
+  atelier: {
+    display:
+      "'Cormorant Garamond Variable', 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Cormorant Garamond Fallback Android', 'Cormorant Garamond Fallback Times', Georgia, serif",
+    body: "'Manrope Variable', Manrope, 'Manrope Fallback', 'Manrope Fallback Android', system-ui, sans-serif",
+  },
   technical: {
     display:
       "'Space Grotesk Variable', 'Space Grotesk', 'Space Grotesk Fallback', 'Space Grotesk Fallback Android', system-ui, sans-serif",
@@ -61,7 +72,7 @@ export const STYLES: Record<
 > = {
   luxury: {
     label: 'Luxury',
-    description: 'Refined serif type, generous space and deep, quiet bands.',
+    description: 'Refined serif type, warm ivory and sand, generous space.',
     font_pairing: 'elegant',
     corners: 'square',
   },
@@ -100,13 +111,20 @@ const STYLE_VARS: Record<SiteStyle, Record<string, string>> = {
   },
   bold: {
     '--s-section-y': 'clamp(4rem, 8vw, 6.5rem)',
-    '--s-heading-weight': '800',
+    '--s-heading-weight': '700',
     '--s-heading-tracking': '-0.035em',
     '--s-heading-scale': '1.22',
     '--s-btn-case': 'none',
     '--s-btn-tracking': '-0.005em',
     '--s-btn-size': '1.0625rem',
   },
+};
+
+const WARM: Record<string, string> = {
+  '--s-bg': 'color-mix(in oklab, var(--s-brand) 3%, #fbf8f3)',
+  '--s-surface': 'color-mix(in oklab, var(--s-brand) 7%, #f4ede4)',
+  '--s-surface-2': 'color-mix(in oklab, var(--s-brand) 12%, #ece3d8)',
+  '--s-border': 'color-mix(in oklab, var(--s-brand) 18%, #ddd2c4)',
 };
 
 /**
@@ -140,6 +158,9 @@ export function siteTheme(branding: Branding): CSSProperties {
     '--s-font-body': fonts.body,
     '--s-radius': RADIUS[branding.corners] ?? RADIUS.soft,
     ...STYLE_VARS[branding.style ?? 'minimal'],
+    // Luxury (Sprint 43): warm ivory and sand, lightly tinted by the brand — the leading salons' palette — instead of
+    // the cooler neutrals. Text keeps the neutral scale's dark steps, so contrast stays above 4.5:1.
+    ...(branding.style === 'luxury' ? WARM : {}),
     // The colours of a deep band (Luxury's alternate sections): the dark side of the same palettes, so text on it is
     // as readable as on the light side, whatever colour the owner picks.
     ...inverted(branding),

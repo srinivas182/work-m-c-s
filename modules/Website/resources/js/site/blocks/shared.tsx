@@ -97,3 +97,78 @@ export function photoSrcSet(src: string): string | undefined {
   if (!match || width <= 640) return undefined;
   return `${match[1]}-640.webp 640w, ${src} ${width}w`;
 }
+
+/**
+ * A small uppercase line above a heading ("Est. 2016 · Soweto"), the editorial touch of the Signature layouts
+ * (Sprint 43). Decorative rule before it; nothing at all when empty.
+ */
+export function Kicker({ children, className = '' }: { children: ReactNode; className?: string }) {
+  if (!children) return null;
+  return (
+    <p className={`s-kicker flex items-center gap-3 ${className}`}>
+      <span aria-hidden className="h-px w-8 bg-current/60" />
+      {children}
+    </p>
+  );
+}
+
+/** The Signature layouts' display heading: very large, tight, balanced (Sprint 43). */
+export function DisplayTitle({
+  className = '',
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return <SectionTitle className={`s-display text-balance ${className}`}>{children}</SectionTitle>;
+}
+
+/**
+ * The Signature layouts' section heading (Sprint 43): kicker, a large display heading and an optional introduction,
+ * either stacked or — on wide screens — heading left, introduction right.
+ */
+export function SignatureHeading({
+  kicker,
+  intro,
+  children,
+  align = 'start',
+}: {
+  kicker?: string;
+  intro?: string;
+  children: ReactNode;
+  align?: 'start' | 'center' | 'split';
+}) {
+  const center = align === 'center';
+  const head = (
+    <div className={center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
+      {kicker && (
+        <Kicker className={`mb-5 text-[var(--s-brand-text)] ${center ? 'justify-center' : ''}`}>
+          {kicker}
+        </Kicker>
+      )}
+      <DisplayTitle>{children}</DisplayTitle>
+    </div>
+  );
+  if (align === 'split' && intro) {
+    return (
+      <div className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        {head}
+        <p className="text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] lg:pb-2">
+          {intro}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <>
+      {head}
+      {intro && (
+        <p
+          className={`mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] ${center ? 'mx-auto text-center' : ''}`}
+        >
+          {intro}
+        </p>
+      )}
+    </>
+  );
+}

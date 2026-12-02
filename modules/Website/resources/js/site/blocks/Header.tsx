@@ -5,6 +5,10 @@ export interface HeaderProps extends Record<string, unknown> {
   buttonLabel: string;
   buttonHref: string;
   sticky: boolean;
+  /** Signature (Sprint 43): lies over a full-screen photo, in white, instead of sitting above it. */
+  layout?: 'standard' | 'overlay';
+  /** Sprint 43: on phones, the booking button stays at the bottom of the screen while visitors scroll. */
+  mobileBar?: boolean;
 }
 
 /** Logo or name, menu, and one action. The phone menu is a native disclosure: works before any script loads. */
@@ -16,6 +20,22 @@ export const Header: BlockDefinition<HeaderProps> = {
   fields: {
     buttonLabel: { kind: 'text', inline: true, label: 'Button', max: 24 },
     buttonHref: { kind: 'link', label: 'Button link' },
+    layout: {
+      kind: 'select',
+      label: 'Look',
+      options: [
+        { value: 'standard', label: 'Standard bar' },
+        { value: 'overlay', label: 'Over the first photo (Signature)' },
+      ],
+    },
+    mobileBar: {
+      kind: 'select',
+      label: 'On phones, keep the button at the bottom of the screen',
+      options: [
+        { value: true, label: 'Yes (recommended for bookings)' },
+        { value: false, label: 'No' },
+      ],
+    },
     sticky: {
       kind: 'select',
       label: 'Stays at the top when scrolling',
@@ -25,7 +45,13 @@ export const Header: BlockDefinition<HeaderProps> = {
       ],
     },
   },
-  defaults: { buttonLabel: 'Book now', buttonHref: '#book', sticky: true },
+  defaults: {
+    buttonLabel: 'Book now',
+    buttonHref: '#book',
+    sticky: true,
+    layout: 'standard',
+    mobileBar: false,
+  },
   render: (p, site) => {
     const items = site.menus?.header ?? [];
     const href = (h: string) => (site.editing ? undefined : h);
@@ -41,9 +67,16 @@ export const Header: BlockDefinition<HeaderProps> = {
         {site.businessName}
       </span>
     );
-    return (
+    // Over the photo only on live pages and previews; in the editor it stays a normal, clickable bar.
+    const overlay = p.layout === 'overlay' && !site.editing;
+    const bar = (
       <header
-        className={`z-30 border-b border-[var(--s-border)] bg-[var(--s-bg)]/90 px-5 backdrop-blur sm:px-8 ${p.sticky ? 'sticky top-0' : ''}`}
+        data-overlay={overlay ? '' : undefined}
+        className={
+          overlay
+            ? 's-header-overlay relative z-30 border-b border-white/20 px-5 text-white sm:px-8'
+            : `z-30 border-b border-[var(--s-border)] bg-[var(--s-bg)]/90 px-5 backdrop-blur sm:px-8 ${p.sticky ? 'sticky top-0' : ''}`
+        }
       >
         {/* Padding outside the column, like every section, so the logo and button line up with the content below. */}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 py-4 sm:gap-6">
@@ -144,6 +177,23 @@ export const Header: BlockDefinition<HeaderProps> = {
           </div>
         </div>
       </header>
+    );
+    // Takes no room in the page, so the first section (a full-screen photo) starts under it.
+    // Booking one tap away on phones, on live pages and previews (never in the editor, where it would cover sections).
+    const dock =
+      p.mobileBar && p.buttonLabel && !site.editing ? (
+        <a
+          href={p.buttonHref}
+          className="s-btn s-dock fixed inset-x-4 bottom-4 z-40 inline-flex min-h-13 items-center justify-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)] shadow-xl shadow-black/25 md:hidden"
+        >
+          {p.buttonLabel}
+        </a>
+      ) : null;
+    return (
+      <>
+        {overlay ? <div className="relative z-30 h-0">{bar}</div> : bar}
+        {dock}
+      </>
     );
   },
 };
