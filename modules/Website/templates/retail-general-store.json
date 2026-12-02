@@ -1,35 +1,61 @@
 {
   "category": "retail",
   "key": "retail-general-store",
-  "name": "General store",
+  "name": "General dealer",
   "position": 2,
-  "description": "Friendly and practical, for neighbourhood and general stores.",
+  "description": "Signature aisles: a general dealer — “Shop by aisle” from the first screen, groceries, building and hardware, household, farm and garden, airtime and services, and the store’s hours.",
   "definition": {
     "branding": {
-      "primary": "#EA580C",
-      "secondary": "#15803D",
+      "primary": "#9A3412",
+      "secondary": "#FCD34D",
       "font_pairing": "bold",
-      "corners": "soft"
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "What we stock",
+          "label": "Groceries",
           "type": "page",
-          "page": "stock"
+          "page": "groceries"
+        },
+        {
+          "label": "Building & hardware",
+          "type": "page",
+          "page": "hardware"
+        },
+        {
+          "label": "Household",
+          "type": "page",
+          "page": "household"
+        },
+        {
+          "label": "Farm & garden",
+          "type": "page",
+          "page": "farm"
+        },
+        {
+          "label": "Services",
+          "type": "page",
+          "page": "services"
         },
         {
           "label": "About",
           "type": "page",
           "page": "about"
-        },
-        {
-          "label": "Contact",
-          "type": "page",
-          "page": "contact"
         }
       ],
       "footer": [
+        {
+          "label": "Visit & order",
+          "type": "page",
+          "page": "visit"
+        },
+        {
+          "label": "Services",
+          "type": "page",
+          "page": "services"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "General dealer — groceries, building supplies, farm and household | {{business}}",
+        "seo_description": "Groceries and bulk, cement and hardware, seed and fertiliser, airtime and electricity. Same-day delivery within 20 km.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +89,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "See specials",
+                "linkHref": "/groceries",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -73,67 +112,157 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Everything you need, close to home",
-                "text": "Your friendly neighbourhood store.",
-                "primaryLabel": "What we stock",
-                "primaryHref": "/stock",
-                "secondaryLabel": "Find us",
-                "secondaryHref": "/contact",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "layout": "chooser",
+                "heading": "Everything for home, farm and build — under one roof.",
+                "text": "Groceries and bulk buys, cement and roofing, seed and fertiliser, airtime and electricity — and we deliver within 20 km.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/visit",
+                "secondaryLabel": "See our aisles",
+                "secondaryHref": "/groceries",
+                "facts": [
+                  {
+                    "text": "Groceries & bulk"
+                  },
+                  {
+                    "text": "Building & hardware"
+                  },
+                  {
+                    "text": "Farm & garden"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/hero-1600.webp",
+                    "alt": "The owner standing in his well-stocked store"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "General dealer · Bushbuckridge",
+                "factsLabel": "Shop by aisle"
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
-              "props": {
-                "heading": "In store now",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-6"
-              }
-            },
-            {
-              "id": "why",
+              "id": "services",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why shop with us",
+                "heading": "More than a shop",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "pin",
-                    "title": "Close to home",
-                    "text": "Pop in on your way."
+                    "icon": "phone",
+                    "title": "Airtime & data",
+                    "text": "All networks, any amount."
                   },
                   {
-                    "icon": "users",
-                    "title": "A friendly face",
-                    "text": "We know our regulars by name."
+                    "icon": "home",
+                    "title": "Prepaid electricity",
+                    "text": "Eskom and municipal."
                   },
                   {
-                    "icon": "check",
-                    "title": "What you need",
-                    "text": "Everyday essentials and more."
+                    "icon": "wallet",
+                    "title": "Send & receive money",
+                    "text": "Money transfers and grant collections."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Parcel pick-up",
+                    "text": "Collect your online orders here."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Lay-bys",
+                    "text": "Pay over three months."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "Local delivery",
+                    "text": "Within 20 km, from R50."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
+              }
+            },
+            {
+              "id": "specials",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "This month’s specials",
+                "intro": "Prices valid until month-end, while stock lasts.",
+                "category": "",
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Specials",
+                "linkLabel": "All groceries",
+                "linkHref": "/groceries"
+              }
+            },
+            {
+              "id": "aisles",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Aisles",
+                "heading": "What we stock",
+                "intro": "If we don’t have it, we’ll order it — usually by Friday.",
+                "items": [
+                  {
+                    "title": "Groceries & bulk",
+                    "text": "Staples by the bag and by the case.",
+                    "image": "/images/templates/retail-general-store/shopper-1600.webp",
+                    "imageAlt": "A customer choosing groceries",
+                    "price": 0,
+                    "linkHref": "/groceries"
+                  },
+                  {
+                    "title": "Building & hardware",
+                    "text": "Cement, roofing, plumbing and tools.",
+                    "image": "/images/templates/retail-general-store/plumbing-1600.webp",
+                    "imageAlt": "Taps, fittings and plumbing tools",
+                    "price": 0,
+                    "linkHref": "/hardware"
+                  },
+                  {
+                    "title": "Farm & garden",
+                    "text": "Seed, fertiliser, feed and tools.",
+                    "image": "/images/templates/retail-general-store/garden-1600.webp",
+                    "imageAlt": "Spades, forks and rakes outside the shop",
+                    "price": 0,
+                    "linkHref": "/farm"
                   }
                 ]
               }
             },
             {
-              "id": "shelves",
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Since 1998",
+                "text": "My father opened this shop with one shelf and a paraffin pump. We still know most customers by name — and we still give credit to the families who’ve shopped here for twenty years.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "delivery",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Well stocked",
-                "text": "Tell customers what you sell and anything you’re known for.",
-                "image": "/images/templates/retail-general-store/shelves-1600.webp",
-                "imageAlt": "Stocked shelves in the store",
-                "imageSide": "right",
-                "buttonLabel": "See what we stock",
-                "buttonHref": "/stock"
+                "heading": "Delivered to your door",
+                "text": "WhatsApp your list before 12:00 and we’ll deliver the same afternoon within 20 km — building materials on the bakkie, groceries on the bike. Pay with cash, card or EFT on delivery.",
+                "image": "/images/templates/retail-general-store/delivery-1600.webp",
+                "imageAlt": "A motorbike ready for local deliveries",
+                "imageSide": "left",
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "layout": "overlap",
+                "kicker": "Delivery",
+                "image2": "/images/templates/retail-general-store/counter-1600.webp",
+                "image2Alt": "Our shop assistant leaning on the counter"
               }
             },
             {
@@ -141,34 +270,71 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What people say",
-                "items": []
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
-              "type": "CallToAction",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Can’t find something?",
-                "text": "Message us and we’ll tell you if we have it.",
-                "buttonLabel": "Ask us",
-                "buttonHref": "/contact"
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you deliver?",
+                    "answer": "Within 20 km, the same afternoon if you order before 12:00."
+                  },
+                  {
+                    "question": "Can I order something you don’t stock?",
+                    "answer": "Yes — most special orders arrive by Friday."
+                  },
+                  {
+                    "question": "Do you take card?",
+                    "answer": "Cash, card, EFT and SnapScan."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Delivery, orders and payment.",
+                "linkLabel": "Visit & contact",
+                "linkHref": "/visit"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "On Main Road, next to the taxi rank",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/retail-general-store/busy-1600.webp",
+                "imageAlt": "Customers outside the shop on a busy morning",
+                "linkLabel": "Get directions",
+                "linkHref": "/visit"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
             }
           ]
         }
       },
       {
-        "key": "stock",
-        "title": "What we stock",
-        "slug": "stock",
+        "key": "groceries",
+        "title": "Groceries",
+        "slug": "groceries",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -180,66 +346,607 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "stock",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Groceries & bulk",
+                "text": "Staples by the bag and by the case — for the house, the spaza and the stokvel.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/visit",
+                "secondaryLabel": "See our aisles",
+                "secondaryHref": "/groceries",
+                "facts": [
+                  {
+                    "text": "Groceries & bulk"
+                  },
+                  {
+                    "text": "Building & hardware"
+                  },
+                  {
+                    "text": "Farm & garden"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/pantry-1600.webp",
+                    "alt": "Wooden shelves stacked with groceries"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by aisle"
+              }
+            },
+            {
+              "id": "staples",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "What we stock",
-                "intro": "Ask us about anything you don’t see here.",
+                "heading": "Everyday prices",
+                "intro": "",
+                "note": "Stokvel and bulk orders: ask for a quote.",
                 "items": [
                   {
-                    "name": "Groceries",
-                    "description": "Everyday essentials",
+                    "name": "Maize meal",
+                    "description": "12.5 kg",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Household",
-                    "description": "Cleaning and home goods",
+                    "name": "Rice",
+                    "description": "10 kg",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Airtime and electricity",
-                    "description": "",
+                    "name": "Sugar",
+                    "description": "10 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cooking oil",
+                    "description": "5 L",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Flour",
+                    "description": "12.5 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Tinned fish, case",
+                    "description": "24 tins",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "stokvel",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "This week’s specials",
-                "intro": "",
-                "items": []
+                "heading": "Stokvel orders",
+                "text": "Send us your group’s list in November and we’ll hold December prices, pack each member’s share separately and deliver on the day you choose."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "hardware",
+        "title": "Building & hardware",
+        "slug": "hardware",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Building & hardware",
+                "text": "Cement, bricks, roofing, plumbing, paint and tools — delivered to site.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/visit",
+                "secondaryLabel": "See our aisles",
+                "secondaryHref": "/groceries",
+                "facts": [
+                  {
+                    "text": "Groceries & bulk"
+                  },
+                  {
+                    "text": "Building & hardware"
+                  },
+                  {
+                    "text": "Farm & garden"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/plumbing-1600.webp",
+                    "alt": "Taps, fittings and plumbing tools"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by aisle"
+              }
+            },
+            {
+              "id": "build",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Building materials",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Cement",
+                    "description": "25 kg bag",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "River sand",
+                    "description": "per cube",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "IBR roof sheet",
+                    "description": "3 m",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bricks",
+                    "description": "per 1,000",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "PVC pipe",
+                    "description": "50 mm, 6 m",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Paint",
+                    "description": "20 L",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tools",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Tools & fittings",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/tools-1600.webp",
+                    "alt": "Pliers, screwdrivers and spanners on the wall"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/plumbing-1600.webp",
+                    "alt": "Taps, fittings and plumbing tools"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/household-1600.webp",
+                    "alt": "Buckets, brooms and cleaning supplies"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/shelves-1600.webp",
+                    "alt": "Shelves of goods behind the counter"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "household",
+        "title": "Household",
+        "slug": "household",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Household",
+                "text": "Cleaning, kitchen, bedding and small appliances — with lay-bys.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/visit",
+                "secondaryLabel": "See our aisles",
+                "secondaryHref": "/groceries",
+                "facts": [
+                  {
+                    "text": "Groceries & bulk"
+                  },
+                  {
+                    "text": "Building & hardware"
+                  },
+                  {
+                    "text": "Farm & garden"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/household-1600.webp",
+                    "alt": "Buckets, brooms and cleaning supplies"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by aisle"
+              }
+            },
+            {
+              "id": "house",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "In store",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "home",
+                    "title": "Cleaning",
+                    "text": "Buckets, mops, soaps and bleach."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Kitchen",
+                    "text": "Pots, plastics and gas cookers."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Bedding",
+                    "text": "Blankets, sheets and mattresses."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Lay-bys",
+                    "text": "Pay over three months."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "farm",
+        "title": "Farm & garden",
+        "slug": "farm",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Farm & garden",
+                "text": "Seed, fertiliser, animal feed, wire and tools — for the yard and the field.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/visit",
+                "secondaryLabel": "See our aisles",
+                "secondaryHref": "/groceries",
+                "facts": [
+                  {
+                    "text": "Groceries & bulk"
+                  },
+                  {
+                    "text": "Building & hardware"
+                  },
+                  {
+                    "text": "Farm & garden"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/garden-1600.webp",
+                    "alt": "Spades, forks and rakes outside the shop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by aisle"
+              }
+            },
+            {
+              "id": "farm",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Farm prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Maize seed",
+                    "description": "10 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Fertiliser 2:3:2",
+                    "description": "50 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Layer mash",
+                    "description": "50 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Barbed wire",
+                    "description": "50 kg roll",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Wheelbarrow",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Garden fork",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "season",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Planting season",
+                "text": "From October we stock seed and fertiliser for the season, and bring in extra wheelbarrows, hoes and wire. Pre-order in September to lock in the price."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "services",
+        "title": "Airtime & services",
+        "slug": "services",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Airtime & services",
+                "text": "Airtime, electricity, money transfers and parcel pick-ups at the counter.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/visit",
+                "secondaryLabel": "See our aisles",
+                "secondaryHref": "/groceries",
+                "facts": [
+                  {
+                    "text": "Groceries & bulk"
+                  },
+                  {
+                    "text": "Building & hardware"
+                  },
+                  {
+                    "text": "Farm & garden"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/counter-1600.webp",
+                    "alt": "Our shop assistant leaning on the counter"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by aisle"
+              }
+            },
+            {
+              "id": "counter",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "At the counter",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "phone",
+                    "title": "Airtime & data",
+                    "text": "All networks."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Prepaid electricity",
+                    "text": "Eskom and municipal."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Money transfers",
+                    "text": "Send and receive."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Parcel pick-up",
+                    "text": "For online orders."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hours",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Service hours",
+                "text": "Counter services run during all shop hours. Money transfers close 30 minutes before the shop."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
             }
           ]
         }
       },
       {
         "key": "about",
-        "title": "About",
+        "title": "Our story",
         "slug": "about",
         "is_home": false,
         "seo_title": null,
@@ -252,38 +959,101 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Our story",
+                "text": "A family shop on Main Road since 1998.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/visit",
+                "secondaryLabel": "See our aisles",
+                "secondaryHref": "/groceries",
+                "facts": [
+                  {
+                    "text": "Groceries & bulk"
+                  },
+                  {
+                    "text": "Building & hardware"
+                  },
+                  {
+                    "text": "Farm & garden"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/clipboard-1600.webp",
+                    "alt": "Checking stock with a clipboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by aisle"
               }
             },
             {
               "id": "story",
-              "type": "ImageText",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "About us",
-                "text": "Tell customers about your store and the community you serve.",
-                "image": "/images/templates/retail-general-store/counter-1600.webp",
-                "imageAlt": "The store counter",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "kicker": "Our story",
+                "text": "My father, Joseph Mathebula, opened the shop with one shelf, a paraffin pump and credit from the wholesaler. Today we employ twelve people from the village — and we still give credit to the families who stood by us.",
+                "signature": "Lucky Mathebula",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "shop",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The shop",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/hero-1600.webp",
+                    "alt": "The owner standing in his well-stocked store"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/shelves-1600.webp",
+                    "alt": "Shelves of goods behind the counter"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/busy-1600.webp",
+                    "alt": "Customers outside the shop on a busy morning"
+                  },
+                  {
+                    "src": "/images/templates/retail-general-store/clipboard-1600.webp",
+                    "alt": "Checking stock with a clipboard"
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "visit",
+        "title": "Visit & order",
+        "slug": "visit",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -295,9 +1065,60 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Contact us",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "WhatsApp us your order",
+                "intro": "Send your list — we confirm the total and delivery time.",
+                "services": [
+                  {
+                    "name": "Groceries"
+                  },
+                  {
+                    "name": "Building materials"
+                  },
+                  {
+                    "name": "Farm & garden"
+                  },
+                  {
+                    "name": "Household"
+                  },
+                  {
+                    "name": "Special order"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my order",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Delivery or collection",
+                    "type": "choice",
+                    "choices": "Delivery, Collection",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Your area",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Your list",
+                    "type": "long",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
               }
             },
             {
@@ -305,8 +1126,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Find us",
-                "intro": "Message us to check stock.",
+                "heading": "Contact the shop",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -319,18 +1140,400 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Next to the taxi rank",
+                "showMap": true
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ubuntu General Dealer",
+      "place": "Bushbuckridge",
+      "blocks": {
+        "home:specials": {
+          "samples": [
+            {
+              "name": "Maize meal, 12.5 kg",
+              "price_cents": 10900,
+              "compare_at_cents": 12900,
+              "photo": "/images/templates/retail-general-store/pantry-1600.webp"
+            },
+            {
+              "name": "Cement, 25 kg",
+              "price_cents": 9900,
+              "compare_at_cents": 11500,
+              "photo": "/images/templates/retail-general-store/busy-1600.webp"
+            },
+            {
+              "name": "Cooking oil, 5 L",
+              "price_cents": 13900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/shelves-1600.webp"
+            },
+            {
+              "name": "Hand tool set",
+              "price_cents": 34900,
+              "compare_at_cents": 39900,
+              "photo": "/images/templates/retail-general-store/tools-1600.webp"
+            },
+            {
+              "name": "Garden fork",
+              "price_cents": 18900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/garden-1600.webp"
+            },
+            {
+              "name": "Mop & bucket set",
+              "price_cents": 15900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/household-1600.webp"
+            }
+          ]
+        },
+        "home:aisles": {
+          "items": [
+            {
+              "title": "Groceries & bulk",
+              "text": "Staples by the bag and by the case.",
+              "image": "/images/templates/retail-general-store/shopper-1600.webp",
+              "imageAlt": "A customer choosing groceries",
+              "price": 0,
+              "linkHref": "/groceries"
+            },
+            {
+              "title": "Building & hardware",
+              "text": "Cement, roofing, plumbing and tools.",
+              "image": "/images/templates/retail-general-store/plumbing-1600.webp",
+              "imageAlt": "Taps, fittings and plumbing tools",
+              "price": 0,
+              "linkHref": "/hardware"
+            },
+            {
+              "title": "Farm & garden",
+              "text": "Seed, fertiliser, feed and tools.",
+              "image": "/images/templates/retail-general-store/garden-1600.webp",
+              "imageAlt": "Spades, forks and rakes outside the shop",
+              "price": 0,
+              "linkHref": "/farm"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "They delivered 40 bags of cement to my site the same day. Better price than town.",
+              "name": "Sibusiso N.",
+              "detail": "Building a house",
+              "rating": 5
+            },
+            {
+              "quote": "I buy my month’s groceries, my airtime and my seed in one place.",
+              "name": "Gogo Mnisi",
+              "detail": "Customer since 2001",
+              "rating": 5
+            },
+            {
+              "quote": "The lay-by helped me buy a stove for my mother.",
+              "name": "Thandiwe K.",
+              "detail": "Lay-by",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "14:00"
+            }
+          ],
+          "address": "Main Road\nBushbuckridge"
+        },
+        "home:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "home:promise": {
+          "signature": "Lucky Mathebula, owner"
+        },
+        "groceries:staples": {
+          "items": [
+            {
+              "name": "Maize meal",
+              "description": "12.5 kg",
+              "duration": "",
+              "price": 10900,
+              "from": false
+            },
+            {
+              "name": "Rice",
+              "description": "10 kg",
+              "duration": "",
+              "price": 16500,
+              "from": false
+            },
+            {
+              "name": "Sugar",
+              "description": "10 kg",
+              "duration": "",
+              "price": 18900,
+              "from": false
+            },
+            {
+              "name": "Cooking oil",
+              "description": "5 L",
+              "duration": "",
+              "price": 13900,
+              "from": false
+            },
+            {
+              "name": "Flour",
+              "description": "12.5 kg",
+              "duration": "",
+              "price": 15900,
+              "from": false
+            },
+            {
+              "name": "Tinned fish, case",
+              "description": "24 tins",
+              "duration": "",
+              "price": 42000,
+              "from": false
+            }
+          ]
+        },
+        "groceries:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "hardware:build": {
+          "items": [
+            {
+              "name": "Cement",
+              "description": "25 kg bag",
+              "duration": "",
+              "price": 9900,
+              "from": false
+            },
+            {
+              "name": "River sand",
+              "description": "per cube",
+              "duration": "",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "IBR roof sheet",
+              "description": "3 m",
+              "duration": "",
+              "price": 28900,
+              "from": false
+            },
+            {
+              "name": "Bricks",
+              "description": "per 1,000",
+              "duration": "",
+              "price": 260000,
+              "from": false
+            },
+            {
+              "name": "PVC pipe",
+              "description": "50 mm, 6 m",
+              "duration": "",
+              "price": 14900,
+              "from": false
+            },
+            {
+              "name": "Paint",
+              "description": "20 L",
+              "duration": "",
+              "price": 69000,
+              "from": false
+            }
+          ]
+        },
+        "hardware:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "household:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "farm:farm": {
+          "items": [
+            {
+              "name": "Maize seed",
+              "description": "10 kg",
+              "duration": "",
+              "price": 62000,
+              "from": false
+            },
+            {
+              "name": "Fertiliser 2:3:2",
+              "description": "50 kg",
+              "duration": "",
+              "price": 54000,
+              "from": false
+            },
+            {
+              "name": "Layer mash",
+              "description": "50 kg",
+              "duration": "",
+              "price": 39500,
+              "from": false
+            },
+            {
+              "name": "Barbed wire",
+              "description": "50 kg roll",
+              "duration": "",
+              "price": 98000,
+              "from": false
+            },
+            {
+              "name": "Wheelbarrow",
+              "description": "",
+              "duration": "",
+              "price": 79000,
+              "from": false
+            },
+            {
+              "name": "Garden fork",
+              "description": "",
+              "duration": "",
+              "price": 18900,
+              "from": false
+            }
+          ]
+        },
+        "farm:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "services:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "about:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "visit:contact": {
+          "address": "Main Road, Bushbuckridge",
+          "phone": "071 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": ""
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "14:00"
+            }
+          ]
+        },
+        "visit:footer": {
+          "address": "Main Road, Bushbuckridge, Mpumalanga",
+          "phone": "013 000 0029",
+          "whatsapp": "071 000 0029",
+          "email": "orders@ubuntugeneral.co.za",
+          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        },
+        "home:promo": {
+          "text": "Month-end specials: 12.5 kg maize meal R109 and 25 kg cement R99 — while stock lasts."
+        }
+      }
+    }
   }
 }

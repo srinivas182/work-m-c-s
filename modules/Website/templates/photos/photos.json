@@ -140,48 +140,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "retail-boutique",
-    "slot": "look-1",
-    "link": "https://images.pexels.com/photos/28959523/pexels-photo-28959523.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-african-fashion-model-posing-outdoors-28959523/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "retail-boutique",
-    "slot": "look-2",
-    "link": "https://images.pexels.com/photos/32965721/pexels-photo-32965721.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/stylish-editorial-fashion-in-ilorin-nigeria-32965721/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "retail-boutique",
-    "slot": "look-3",
-    "link": "https://images.pexels.com/photos/8187056/pexels-photo-8187056.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/handmade-bags-and-embroidered-top-8187056/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "retail-boutique",
-    "slot": "store",
-    "link": "https://images.pexels.com/photos/5490970/pexels-photo-5490970.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-stylish-boutique-with-colorful-clothes-5490970/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "retail-general-store",
-    "slot": "counter",
-    "link": "https://images.pexels.com/photos/30848031/pexels-photo-30848031.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/small-shop-interior-with-local-shopkeeper-30848031/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "retail-general-store",
-    "slot": "shelves",
-    "link": "https://images.pexels.com/photos/17546505/pexels-photo-17546505.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/rack-of-grains-17546505/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "salon-hair-braids",
     "slot": "work-2",
     "link": "https://images.pexels.com/photos/33664383/pexels-photo-33664383.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -921,20 +879,6 @@
     "slot": "setup",
     "link": "https://images.pexels.com/photos/35884499/pexels-photo-35884499.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/cozy-spa-massage-table-with-candle-and-decor-35884499/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "retail-gifts-homeware",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/8058762/pexels-photo-8058762.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/woven-baskets-besides-a-wooden-table-8058762/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "retail-gifts-homeware",
-    "slot": "maker",
-    "link": "https://images.pexels.com/photos/31964014/pexels-photo-31964014.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/traditional-basket-weaving-in-daura-nigeria-31964014/",
     "licence": "Pexels licence"
   },
   {
@@ -3700,6 +3644,265 @@
     "slot": "hand",
     "link": "https://images.pexels.com/photos/6358808/pexels-photo-6358808.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/6358808/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/30848031/pexels-photo-30848031.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30848031/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "counter",
+    "link": "https://images.pexels.com/photos/30019690/pexels-photo-30019690.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30019690/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "clipboard",
+    "link": "https://images.pexels.com/photos/17125158/pexels-photo-17125158.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/17125158/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "busy",
+    "link": "https://images.pexels.com/photos/28505434/pexels-photo-28505434.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28505434/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "shelves",
+    "link": "https://images.pexels.com/photos/14201321/pexels-photo-14201321.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14201321/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "pantry",
+    "link": "https://images.pexels.com/photos/12280949/pexels-photo-12280949.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12280949/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "shopper",
+    "link": "https://images.pexels.com/photos/4177725/pexels-photo-4177725.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4177725/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "tools",
+    "link": "https://images.pexels.com/photos/38575493/pexels-photo-38575493.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38575493/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "plumbing",
+    "link": "https://images.pexels.com/photos/12340557/pexels-photo-12340557.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12340557/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "garden",
+    "link": "https://images.pexels.com/photos/18730812/pexels-photo-18730812.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18730812/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "household",
+    "link": "https://images.pexels.com/photos/36296197/pexels-photo-36296197.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36296197/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-general-store",
+    "slot": "delivery",
+    "link": "https://images.pexels.com/photos/38835009/pexels-photo-38835009.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38835009/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "hero-a",
+    "link": "https://images.pexels.com/photos/29681464/pexels-photo-29681464.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29681464/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "hero-b",
+    "link": "https://images.pexels.com/photos/8770056/pexels-photo-8770056.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8770056/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "rails",
+    "link": "https://images.pexels.com/photos/8396303/pexels-photo-8396303.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8396303/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "choose",
+    "link": "https://images.pexels.com/photos/8386665/pexels-photo-8386665.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8386665/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "street",
+    "link": "https://images.pexels.com/photos/4972270/pexels-photo-4972270.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4972270/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "sunny",
+    "link": "https://images.pexels.com/photos/4972267/pexels-photo-4972267.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4972267/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "scarves",
+    "link": "https://images.pexels.com/photos/13722668/pexels-photo-13722668.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13722668/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "jewellery",
+    "link": "https://images.pexels.com/photos/38209148/pexels-photo-38209148.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38209148/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "bracelets",
+    "link": "https://images.pexels.com/photos/28521274/pexels-photo-28521274.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28521274/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "earrings",
+    "link": "https://images.pexels.com/photos/33337883/pexels-photo-33337883.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33337883/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-boutique",
+    "slot": "bag",
+    "link": "https://images.pexels.com/photos/29663368/pexels-photo-29663368.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29663368/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "plates",
+    "link": "https://images.pexels.com/photos/31653080/pexels-photo-31653080.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31653080/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "bowls",
+    "link": "https://images.pexels.com/photos/38483283/pexels-photo-38483283.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38483283/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "market",
+    "link": "https://images.pexels.com/photos/20164064/pexels-photo-20164064.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20164064/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "trays",
+    "link": "https://images.pexels.com/photos/20164066/pexels-photo-20164066.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20164066/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "pots",
+    "link": "https://images.pexels.com/photos/32879941/pexels-photo-32879941.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32879941/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "calabash",
+    "link": "https://images.pexels.com/photos/33955919/pexels-photo-33955919.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33955919/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "ceramics",
+    "link": "https://images.pexels.com/photos/32409583/pexels-photo-32409583.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32409583/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "painted",
+    "link": "https://images.pexels.com/photos/32409582/pexels-photo-32409582.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32409582/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "potter",
+    "link": "https://images.pexels.com/photos/20362433/pexels-photo-20362433.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20362433/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "africa",
+    "link": "https://images.pexels.com/photos/29663367/pexels-photo-29663367.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29663367/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "beadwork",
+    "link": "https://images.pexels.com/photos/32405949/pexels-photo-32405949.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32405949/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "lidded",
+    "link": "https://images.pexels.com/photos/31794673/pexels-photo-31794673.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31794673/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "weaving",
+    "link": "https://images.pexels.com/photos/31964014/pexels-photo-31964014.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31964014/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "retail-gifts-homeware",
+    "slot": "weaver",
+    "link": "https://images.pexels.com/photos/33337889/pexels-photo-33337889.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33337889/",
     "licence": "Pexels licence"
   }
 ]

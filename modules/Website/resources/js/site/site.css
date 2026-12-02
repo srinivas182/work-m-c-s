@@ -380,6 +380,9 @@
   .wurk-site :is(.s-hero-feast, .s-hero-polaroid) .s-display-xl {
     font-size: clamp(3rem, 1rem + 3.6vw, 4.75rem);
   }
+  .wurk-site .s-hero-diptych {
+    min-height: max(520px, calc(100svh - 10rem));
+  }
   .wurk-site .s-hero-runway .s-display-xl {
     font-size: clamp(3rem, 1rem + 4vw, 5rem);
   }
