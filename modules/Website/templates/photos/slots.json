@@ -818,26 +818,114 @@
   },
   "trades-home-services": {
     "hero": {
-      "shows": "A tradesperson at work in a home (plumbing, painting, building)",
-      "search": "Black plumber worker home"
+      "shows": "A friendly technician (portrait)",
+      "search": "black woman technician helmet vest smiling"
     },
-    "work": {
-      "shows": "Finished work — a new kitchen, bathroom or painted room",
-      "search": "renovated kitchen"
+    "plumber": {
+      "shows": "A plumber (portrait)",
+      "search": "female plumber wrench safety gear"
+    },
+    "drill": {
+      "shows": "Electrical work (portrait)",
+      "search": "construction worker drill wall"
+    },
+    "smile": {
+      "shows": "A happy technician (portrait)",
+      "search": "smiling woman safety gear drill"
+    },
+    "tools": {
+      "shows": "Handyman jobs (portrait)",
+      "search": "female engineer drill hammer"
+    },
+    "senior": {
+      "shows": "An experienced technician (portrait)",
+      "search": "construction worker drill safety gear"
+    },
+    "worker": {
+      "shows": "An electrician (portrait)",
+      "search": "african american worker hard hat portrait"
+    },
+    "seated": {
+      "shows": "Between jobs (portrait)",
+      "search": "construction worker hardhat seated"
+    },
+    "hammer": {
+      "shows": "Handyman (portrait)",
+      "search": "woman construction worker hammer smiling"
+    },
+    "floor": {
+      "shows": "Carpentry (landscape)",
+      "search": "handyman drilling wood floor"
+    },
+    "wrench": {
+      "shows": "Plumbing tools (landscape)",
+      "search": "gloved hand adjustable wrench"
+    },
+    "toolbox": {
+      "shows": "The toolbox (landscape)",
+      "search": "open toolbox tools light bulb"
+    },
+    "vest": {
+      "shows": "Ready to go (portrait)",
+      "search": "smiling construction worker reflective vest"
     }
   },
   "trades-solar-electrical": {
-    "board": {
-      "shows": "An electrician at a distribution board or inverter",
-      "search": "electrician working"
-    },
     "hero": {
-      "shows": "Solar panels on a roof, under a blue sky",
-      "search": "solar panels roof Africa"
+      "shows": "Installing panels (landscape)",
+      "search": "solar technician installing panel rooftop"
     },
-    "roof": {
-      "shows": "Installers fitting panels on a roof",
-      "search": "solar installers roof"
+    "mount": {
+      "shows": "Mounting the panels (portrait)",
+      "search": "technician installs solar panel rooftop"
+    },
+    "array": {
+      "shows": "A rooftop array (landscape)",
+      "search": "solar technician installing panels"
+    },
+    "check": {
+      "shows": "Wiring check (portrait)",
+      "search": "solar technician safety gear"
+    },
+    "rooftop": {
+      "shows": "A house install (landscape)",
+      "search": "solar technician inspecting panels"
+    },
+    "carry": {
+      "shows": "Panels on the roof (portrait)",
+      "search": "worker installing solar panels rooftop"
+    },
+    "tighten": {
+      "shows": "Clamping (portrait)",
+      "search": "technician installing solar panels sunny"
+    },
+    "ppe": {
+      "shows": "Safety first (portrait)",
+      "search": "solar technician ppe outdoors"
+    },
+    "service": {
+      "shows": "Maintenance (landscape)",
+      "search": "solar technician performing maintenance"
+    },
+    "team": {
+      "shows": "A business install (landscape)",
+      "search": "team installing solar panels"
+    },
+    "red": {
+      "shows": "A tiled-roof install (landscape)",
+      "search": "solar panels red roof technician"
+    },
+    "engineers": {
+      "shows": "Testing the system (landscape)",
+      "search": "electrical engineers testing solar"
+    },
+    "board": {
+      "shows": "The DB board (landscape)",
+      "search": "circuit breaker panel wiring"
+    },
+    "cables": {
+      "shows": "Cabling (portrait)",
+      "search": "technician solar panel installation cables"
     }
   },
   "transport-couriers-removals": {
@@ -2464,16 +2552,60 @@
   },
   "trades-builder-renovations": {
     "hero": {
-      "shows": "Builders at work on an extension or new house",
-      "search": "construction workers building house Africa"
+      "shows": "The team on site (landscape)",
+      "search": "construction workers scaffolding"
     },
-    "project-1": {
-      "shows": "A finished extension or new room",
-      "search": "house extension finished"
+    "foundation": {
+      "shows": "Foundations (portrait)",
+      "search": "workers laying foundation bricks"
     },
-    "project-2": {
-      "shows": "A renovated bathroom or kitchen",
-      "search": "renovated bathroom tiles"
+    "scaffold": {
+      "shows": "Groundworks (portrait)",
+      "search": "workers foundation trench"
+    },
+    "hammer": {
+      "shows": "Roof timbers (portrait)",
+      "search": "black man helmet hammer building house"
+    },
+    "crew": {
+      "shows": "The crew (landscape)",
+      "search": "construction workers group site"
+    },
+    "foreman": {
+      "shows": "The site foreman (portrait)",
+      "search": "smiling construction worker helmet"
+    },
+    "ramp": {
+      "shows": "Materials going up (portrait)",
+      "search": "workers carrying materials ramp"
+    },
+    "tools": {
+      "shows": "On the tools (portrait)",
+      "search": "african man safety helmet tools"
+    },
+    "team": {
+      "shows": "The team (landscape)",
+      "search": "smiling construction workers vests helmets"
+    },
+    "bricks": {
+      "shows": "Materials on site (landscape)",
+      "search": "construction site bricks materials"
+    },
+    "kitchen": {
+      "shows": "A finished kitchen (landscape)",
+      "search": "renovated kitchen interior"
+    },
+    "kitchen2": {
+      "shows": "A kitchen renovation (landscape)",
+      "search": "modern kitchen interior"
+    },
+    "island": {
+      "shows": "A kitchen with an island (landscape)",
+      "search": "modern kitchen island"
+    },
+    "hallway": {
+      "shows": "A finished room (portrait)",
+      "search": "modern kitchen hallway interior"
     }
   },
   "education-driving-school": {

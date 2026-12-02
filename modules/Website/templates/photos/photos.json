@@ -196,41 +196,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "trades-home-services",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/plumber-repairing-pipe-with-wrench-indoors-32588548/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "trades-home-services",
-    "slot": "work",
-    "link": "https://images.pexels.com/photos/7005268/pexels-photo-7005268.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-modern-bathroom-with-glass-shower-cabin-7005268/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "trades-solar-electrical",
-    "slot": "board",
-    "link": "https://images.pexels.com/photos/17842843/pexels-photo-17842843.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-man-maintaining-an-inverter-17842843/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "trades-solar-electrical",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/8457868/pexels-photo-8457868.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/solar-panels-on-tiled-roofs-of-a-house-8457868/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "trades-solar-electrical",
-    "slot": "roof",
-    "link": "https://images.pexels.com/photos/6961085/pexels-photo-6961085.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/solar-technicians-installing-solar-panels-6961085/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "transport-couriers-removals",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/4175032/pexels-photo-4175032.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -858,27 +823,6 @@
     "slot": "alignment",
     "link": "https://images.pexels.com/photos/3807799/pexels-photo-3807799.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/serious-mechanic-checking-car-wheels-on-lift-in-modern-car-service-garage-3807799/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "trades-builder-renovations",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/11429199/pexels-photo-11429199.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/brick-workers-at-construction-site-11429199/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "trades-builder-renovations",
-    "slot": "project-1",
-    "link": "https://images.pexels.com/photos/7018387/pexels-photo-7018387.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-modern-kitchen-and-dining-zone-in-apartment-7018387/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "trades-builder-renovations",
-    "slot": "project-2",
-    "link": "https://images.pexels.com/photos/16113325/pexels-photo-16113325.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/modern-bathroom-interior-design-16113325/",
     "licence": "Pexels licence"
   },
   {
@@ -4092,6 +4036,293 @@
     "slot": "fresh",
     "link": "https://images.pexels.com/photos/15612248/pexels-photo-15612248.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/15612248/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/30661413/pexels-photo-30661413.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30661413/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "foundation",
+    "link": "https://images.pexels.com/photos/11293627/pexels-photo-11293627.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11293627/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "scaffold",
+    "link": "https://images.pexels.com/photos/33595992/pexels-photo-33595992.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33595992/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "hammer",
+    "link": "https://images.pexels.com/photos/4442490/pexels-photo-4442490.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4442490/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "crew",
+    "link": "https://images.pexels.com/photos/38706745/pexels-photo-38706745.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38706745/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "foreman",
+    "link": "https://images.pexels.com/photos/19982408/pexels-photo-19982408.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19982408/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "ramp",
+    "link": "https://images.pexels.com/photos/9485447/pexels-photo-9485447.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9485447/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "tools",
+    "link": "https://images.pexels.com/photos/11321790/pexels-photo-11321790.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11321790/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/38706752/pexels-photo-38706752.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38706752/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "bricks",
+    "link": "https://images.pexels.com/photos/33597033/pexels-photo-33597033.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33597033/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "kitchen",
+    "link": "https://images.pexels.com/photos/4713242/pexels-photo-4713242.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4713242/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "kitchen2",
+    "link": "https://images.pexels.com/photos/10827396/pexels-photo-10827396.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10827396/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "island",
+    "link": "https://images.pexels.com/photos/6035312/pexels-photo-6035312.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6035312/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-builder-renovations",
+    "slot": "hallway",
+    "link": "https://images.pexels.com/photos/19857237/pexels-photo-19857237.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19857237/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/8487364/pexels-photo-8487364.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8487364/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "plumber",
+    "link": "https://images.pexels.com/photos/8486978/pexels-photo-8486978.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8486978/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "drill",
+    "link": "https://images.pexels.com/photos/8486929/pexels-photo-8486929.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8486929/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "smile",
+    "link": "https://images.pexels.com/photos/8487370/pexels-photo-8487370.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8487370/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "tools",
+    "link": "https://images.pexels.com/photos/8486935/pexels-photo-8486935.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8486935/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "senior",
+    "link": "https://images.pexels.com/photos/8487376/pexels-photo-8487376.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8487376/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "worker",
+    "link": "https://images.pexels.com/photos/10682438/pexels-photo-10682438.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10682438/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "seated",
+    "link": "https://images.pexels.com/photos/8488024/pexels-photo-8488024.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8488024/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "hammer",
+    "link": "https://images.pexels.com/photos/8487734/pexels-photo-8487734.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8487734/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "floor",
+    "link": "https://images.pexels.com/photos/1249610/pexels-photo-1249610.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1249610/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "wrench",
+    "link": "https://images.pexels.com/photos/5534767/pexels-photo-5534767.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5534767/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "toolbox",
+    "link": "https://images.pexels.com/photos/7640990/pexels-photo-7640990.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7640990/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-home-services",
+    "slot": "vest",
+    "link": "https://images.pexels.com/photos/8487397/pexels-photo-8487397.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8487397/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/8853502/pexels-photo-8853502.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853502/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "mount",
+    "link": "https://images.pexels.com/photos/8853504/pexels-photo-8853504.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853504/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "array",
+    "link": "https://images.pexels.com/photos/8853470/pexels-photo-8853470.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853470/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "check",
+    "link": "https://images.pexels.com/photos/8853540/pexels-photo-8853540.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853540/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "rooftop",
+    "link": "https://images.pexels.com/photos/8853512/pexels-photo-8853512.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853512/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "carry",
+    "link": "https://images.pexels.com/photos/8853507/pexels-photo-8853507.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853507/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "tighten",
+    "link": "https://images.pexels.com/photos/8853505/pexels-photo-8853505.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853505/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "ppe",
+    "link": "https://images.pexels.com/photos/8853506/pexels-photo-8853506.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853506/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "service",
+    "link": "https://images.pexels.com/photos/8853537/pexels-photo-8853537.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8853537/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/6961085/pexels-photo-6961085.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6961085/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "red",
+    "link": "https://images.pexels.com/photos/14613940/pexels-photo-14613940.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14613940/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "engineers",
+    "link": "https://images.pexels.com/photos/11645013/pexels-photo-11645013.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11645013/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "board",
+    "link": "https://images.pexels.com/photos/28950842/pexels-photo-28950842.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28950842/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "trades-solar-electrical",
+    "slot": "cables",
+    "link": "https://images.pexels.com/photos/30285845/pexels-photo-30285845.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30285845/",
     "licence": "Pexels licence"
   }
 ]
