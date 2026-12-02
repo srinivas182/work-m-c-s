@@ -393,8 +393,8 @@
   },
   "spa-day-spa": {
     "hero": {
-      "shows": "A calm, warmly lit spa treatment room",
-      "search": "spa treatment room calm"
+      "shows": "A calm massage moment, warm light (landscape)",
+      "search": "back massage warm light spa"
     },
     "room": {
       "shows": "A massage bed set up with towels",
@@ -426,12 +426,32 @@
       "search": "spa manicure luxury"
     },
     "pool": {
-      "shows": "The spa’s relaxation lounge or pool",
-      "search": "spa relaxation lounge"
+      "shows": "A calm, light treatment room",
+      "search": "light spa treatment room flowers"
     },
     "voucher": {
-      "shows": "A gift voucher or gift box",
-      "search": "gift box ribbon spa"
+      "shows": "A calm spa still life for gift vouchers",
+      "search": "spa towel pampas still life"
+    },
+    "neck": {
+      "shows": "A guest relaxed during a neck and shoulder massage",
+      "search": "neck massage spa relaxed woman"
+    },
+    "candles": {
+      "shows": "Candles, towels and stones — a spa still life",
+      "search": "spa candles towels stones"
+    },
+    "bottles": {
+      "shows": "Amber spa product bottles",
+      "search": "amber spa bottles diffuser"
+    },
+    "hands": {
+      "shows": "Massage hands, close and calm (portrait)",
+      "search": "massage hands back close"
+    },
+    "dusk": {
+      "shows": "A warm, dimly lit treatment room (landscape)",
+      "search": "spa treatment room dim warm"
     }
   },
   "spa-wellness-practitioner": {
@@ -466,6 +486,14 @@
     "yoga": {
       "shows": "A gentle restorative yoga or stretch session",
       "search": "restorative yoga stretch"
+    },
+    "stones": {
+      "shows": "A dark, calm still life of oils and stones",
+      "search": "dark bottles black stones still life"
+    },
+    "herbs": {
+      "shows": "A herbal still life for holistic treatments",
+      "search": "herbal compress spices tray"
     },
     "tea": {
       "shows": "A calming cup of herbal tea",
@@ -1405,12 +1433,28 @@
       "search": "sports massage legs"
     },
     "bridal": {
-      "shows": "A group pamper party / bridal shower",
+      "shows": "Friends having massages side by side (a pamper party)",
       "search": "spa party friends"
     },
     "therapist": {
       "shows": "The therapist, friendly portrait",
       "search": "massage therapist portrait"
+    },
+    "still": {
+      "shows": "A warm massage still life: towels, oils, flowers",
+      "search": "massage towels incense flowers"
+    },
+    "outdoor": {
+      "shows": "A massage outdoors or on a patio",
+      "search": "outdoor massage therapy"
+    },
+    "care": {
+      "shows": "A shoulder massage, close and warm (landscape)",
+      "search": "shoulder massage close warm"
+    },
+    "back-m": {
+      "shows": "A back massage, warm tones (portrait)",
+      "search": "back massage warm tones"
     },
     "neck": {
       "shows": "A neck and shoulder massage",

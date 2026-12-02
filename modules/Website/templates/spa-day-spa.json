@@ -3,13 +3,14 @@
   "key": "spa-day-spa",
   "name": "Day spa",
   "position": 1,
-  "description": "Calm and elegant: massages, facials, spa days, gift vouchers and online booking.",
+  "description": "Signature: a calm, resort-like day spa — a full-screen first moment, treatment cards, a printed spa menu, spa days, gift vouchers and online booking.",
   "definition": {
     "branding": {
-      "primary": "#3F6212",
-      "secondary": "#B45309",
-      "font_pairing": "elegant",
-      "corners": "round"
+      "primary": "#3E4B3A",
+      "secondary": "#B5714C",
+      "font_pairing": "editorial",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -122,7 +123,21 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book now",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -130,7 +145,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
+                "layout": "editorial",
                 "heading": "Slow down. Breathe. Be looked after.",
                 "text": "Massages, facials and full spa days in a calm space five minutes from Umhlanga beach.",
                 "primaryLabel": "Book a treatment",
@@ -151,87 +166,68 @@
                 "images": [
                   {
                     "src": "/images/templates/spa-day-spa/hero-1600.webp",
-                    "alt": "A calm spa treatment room"
+                    "alt": "A slow back massage in warm light"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Day spa · Umhlanga"
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
+              "id": "promise",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "",
-                "note": "",
-                "items": [
-                  {
-                    "value": "4.9★",
-                    "label": "410 reviews"
-                  },
-                  {
-                    "value": "7",
-                    "label": "therapists"
-                  },
-                  {
-                    "value": "3",
-                    "label": "treatment suites"
-                  },
-                  {
-                    "value": "2014",
-                    "label": "pampering since"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "why",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Your time is yours here",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "leaf",
-                    "title": "Natural products",
-                    "text": "Locally made oils and botanicals, gentle on sensitive skin."
-                  },
-                  {
-                    "icon": "hand",
-                    "title": "Skilled therapists",
-                    "text": "Qualified, experienced and focused on you."
-                  },
-                  {
-                    "icon": "heart",
-                    "title": "Couples’ suite",
-                    "text": "Side-by-side treatments for two."
-                  },
-                  {
-                    "icon": "clock",
-                    "title": "Unrushed",
-                    "text": "We leave time between guests, so you never feel hurried."
-                  },
-                  {
-                    "icon": "gift",
-                    "title": "Gift vouchers",
-                    "text": "Any treatment or amount, sent in minutes."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Spotless",
-                    "text": "Fresh linen and sanitised rooms for every guest."
-                  }
-                ]
+                "kicker": "The Serenity way",
+                "text": "Your time here is yours: no rushing between guests, no selling at the end — just skilled hands, natural oils and a quiet room.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/about"
               }
             },
             {
               "id": "treatments",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Treatments",
+                "heading": "Choose your calm",
+                "intro": "Every treatment begins with a short consultation, so it’s chosen for you.",
+                "items": [
+                  {
+                    "title": "Massage",
+                    "text": "Swedish, deep tissue, hot stone and couples’.",
+                    "image": "/images/templates/spa-day-spa/neck-1600.webp",
+                    "imageAlt": "A guest relaxing during a neck massage",
+                    "price": 0,
+                    "linkHref": "/massage"
+                  },
+                  {
+                    "title": "Facials & skin",
+                    "text": "Hydrating, brightening and calming facials.",
+                    "image": "/images/templates/spa-day-spa/treat-1-1600.webp",
+                    "imageAlt": "A facial treatment",
+                    "price": 0,
+                    "linkHref": "/facials"
+                  },
+                  {
+                    "title": "Spa days",
+                    "text": "Two or three treatments, the lounge and a light lunch.",
+                    "image": "/images/templates/spa-day-spa/couple-1600.webp",
+                    "imageAlt": "Two guests relaxing side by side",
+                    "price": 0,
+                    "linkHref": "/spa-days"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "treatments-menu",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Signature treatments",
-                "intro": "See all treatments on our menu.",
+                "heading": "The spa menu",
+                "intro": "Our most-loved treatments. See the full menu on each treatment page.",
                 "note": "",
                 "items": [
                   {
@@ -276,56 +272,56 @@
                     "price": 0,
                     "from": false
                   }
+                ],
+                "layout": "menu",
+                "kicker": "Most loved",
+                "image": "/images/templates/spa-day-spa/hands-1600.webp",
+                "imageAlt": "A therapist’s hands working oil into the back"
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "A spa day, unhurried",
+                "intro": "Our spa days are our most-loved gift — and the best way to switch off completely.",
+                "items": [
+                  {
+                    "title": "10:00 — Arrive & unwind",
+                    "text": "Robe, slippers, herbal tea in the lounge."
+                  },
+                  {
+                    "title": "10:30 — First treatment",
+                    "text": "A 60-minute massage of your choice."
+                  },
+                  {
+                    "title": "12:00 — Light lunch",
+                    "text": "Fresh, seasonal and served in the garden."
+                  },
+                  {
+                    "title": "13:30 — Facial & finish",
+                    "text": "A signature facial, then take your time."
+                  }
                 ]
               }
             },
             {
-              "id": "spa-day",
+              "id": "story",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Spend the whole day",
-                "text": "Arrive, unwind in the lounge, enjoy two or three treatments and a light lunch. Our spa days are our most-loved gift — and the best way to switch off completely.",
-                "image": "/images/templates/spa-day-spa/pool-1600.webp",
-                "imageAlt": "The relaxation lounge",
-                "imageSide": "right",
-                "buttonLabel": "See spa days",
-                "buttonHref": "/spa-days"
-              }
-            },
-            {
-              "id": "spa",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Inside the spa",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/spa-day-spa/room-1600.webp",
-                    "alt": "A massage bed ready for a guest"
-                  },
-                  {
-                    "src": "/images/templates/spa-day-spa/treat-1-1600.webp",
-                    "alt": "A facial treatment"
-                  },
-                  {
-                    "src": "/images/templates/spa-day-spa/treat-2-1600.webp",
-                    "alt": "A back massage"
-                  },
-                  {
-                    "src": "/images/templates/spa-day-spa/stones-1600.webp",
-                    "alt": "A hot stone massage"
-                  },
-                  {
-                    "src": "/images/templates/spa-day-spa/couple-1600.webp",
-                    "alt": "Two guests relaxing side by side"
-                  },
-                  {
-                    "src": "/images/templates/spa-day-spa/treat-3-1600.webp",
-                    "alt": "Spa candles and products"
-                  }
-                ]
+                "heading": "Ten years of quiet hands",
+                "text": "Serenity opened in 2014 with one treatment room and a simple idea: leave time between guests so nobody ever feels hurried. Today seven therapists work from three suites, using locally made oils and botanicals.\n\nWe keep things gentle on sensitive skin and honest at the till — no upselling, ever.",
+                "image": "/images/templates/spa-day-spa/candles-1600.webp",
+                "imageAlt": "Candles and folded towels on stone",
+                "imageSide": "left",
+                "buttonLabel": "Meet the therapists",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Since 2014",
+                "image2": "/images/templates/spa-day-spa/bottles-1600.webp",
+                "image2Alt": "Amber oil bottles and a reed diffuser"
               }
             },
             {
@@ -335,33 +331,23 @@
               "props": {
                 "heading": "Guests say",
                 "items": [],
-                "real": "not-yet"
-              }
-            },
-            {
-              "id": "promo",
-              "type": "PromotionBanner",
-              "version": 1,
-              "props": {
-                "text": "",
-                "linkLabel": "Book now",
-                "linkHref": "/booking",
-                "starts": "",
-                "ends": ""
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Guests say"
               }
             },
             {
               "id": "vouchers",
-              "type": "ImageText",
+              "type": "CallToAction",
               "version": 1,
               "props": {
                 "heading": "Give the gift of calm",
                 "text": "Birthdays, Mother’s Day, thank-yous — choose a treatment or an amount and we’ll send a beautiful voucher by WhatsApp or email.",
-                "image": "/images/templates/spa-day-spa/voucher-1600.webp",
-                "imageAlt": "A gift voucher with a ribbon",
-                "imageSide": "left",
                 "buttonLabel": "Buy a voucher",
-                "buttonHref": "/vouchers"
+                "buttonHref": "/vouchers",
+                "kicker": "Gift vouchers",
+                "image": "/images/templates/spa-day-spa/voucher-1600.webp",
+                "imageAlt": "A rolled towel with dried pampas"
               }
             },
             {
@@ -387,7 +373,12 @@
                     "question": "What’s your cancellation policy?",
                     "answer": "Free up to 24 hours before. Later cancellations are charged 50%."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Arriving, what to wear, pregnancy and cancellations.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
@@ -395,8 +386,14 @@
               "type": "OpeningHours",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Public holidays: please check with us."
+                "heading": "Five minutes from the beach",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/spa-day-spa/room-1600.webp",
+                "imageAlt": "A massage bed ready for a guest",
+                "linkLabel": "Get directions",
+                "linkHref": "/booking"
               }
             },
             {
@@ -404,17 +401,24 @@
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Your quiet hour is waiting",
+                "heading": "Your quiet hour is waiting.",
                 "text": "Book online in a minute.",
                 "buttonLabel": "Book a treatment",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/spa-day-spa/dusk-1600.webp",
+                "imageAlt": "A softly lit treatment suite"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -436,7 +440,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -444,7 +449,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "arch",
                 "heading": "Massage",
                 "text": "From gentle relaxation to deep tissue work — tell us how you feel and we’ll choose the right pressure.",
                 "primaryLabel": "Book a massage",
@@ -456,9 +461,14 @@
                   {
                     "src": "/images/templates/spa-day-spa/treat-2-1600.webp",
                     "alt": "A back massage"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -551,14 +561,21 @@
                 "heading": "Book your massage",
                 "text": "Choose your time and therapist.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/spa-day-spa/dusk-1600.webp",
+                "imageAlt": "A softly lit treatment suite"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -580,7 +597,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -588,7 +606,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "arch",
                 "heading": "Facials for every skin",
                 "text": "Hydrating, brightening and calming facials, with advice you can use at home.",
                 "primaryLabel": "Book a facial",
@@ -600,9 +618,14 @@
                   {
                     "src": "/images/templates/spa-day-spa/treat-1-1600.webp",
                     "alt": "A facial treatment"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -694,14 +717,21 @@
                 "heading": "Book your facial",
                 "text": "Your skin will thank you.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/spa-day-spa/dusk-1600.webp",
+                "imageAlt": "A softly lit treatment suite"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -723,7 +753,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -731,7 +762,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "arch",
                 "heading": "Body, hands & feet",
                 "text": "Scrubs, wraps, manicures and pedicures.",
                 "primaryLabel": "Book now",
@@ -743,9 +774,14 @@
                   {
                     "src": "/images/templates/spa-day-spa/mani-1600.webp",
                     "alt": "A spa manicure"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -810,14 +846,21 @@
                 "heading": "Treat yourself",
                 "text": "Add a scrub to any massage.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/spa-day-spa/dusk-1600.webp",
+                "imageAlt": "A softly lit treatment suite"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -839,7 +882,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -847,7 +891,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "arch",
                 "heading": "Spa days & couples",
                 "text": "Half or full days of treatments, lunch and time in the lounge.",
                 "primaryLabel": "Book a spa day",
@@ -859,9 +903,14 @@
                   {
                     "src": "/images/templates/spa-day-spa/couple-1600.webp",
                     "alt": "Two guests relaxing side by side"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -876,11 +925,7 @@
                     "name": "Half day escape",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "60-min massage",
-                      "Express facial",
-                      "Lounge & refreshments"
-                    ],
+                    "inclusions": "60-min massage\nExpress facial\nLounge & refreshments",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
@@ -890,12 +935,7 @@
                     "name": "Full day bliss",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "90-min massage",
-                      "Signature facial",
-                      "Spa pedicure",
-                      "Light lunch"
-                    ],
+                    "inclusions": "90-min massage\nSignature facial\nSpa pedicure\nLight lunch",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Book",
@@ -905,11 +945,7 @@
                     "name": "Couples’ retreat",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "60-min couples’ massage",
-                      "Express facials for two",
-                      "Bubbly & treats"
-                    ],
+                    "inclusions": "60-min couples’ massage\nExpress facials for two\nBubbly & treats",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
@@ -919,11 +955,7 @@
                     "name": "Mom-to-be",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Pregnancy massage",
-                      "Spa pedicure",
-                      "Lunch"
-                    ],
+                    "inclusions": "Pregnancy massage\nSpa pedicure\nLunch",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
@@ -940,7 +972,7 @@
                 "heading": "Time in the lounge",
                 "text": "Between treatments, relax in the lounge with herbal tea, infused water and fresh fruit.",
                 "image": "/images/templates/spa-day-spa/pool-1600.webp",
-                "imageAlt": "The relaxation lounge",
+                "imageAlt": "A light treatment room with fresh flowers",
                 "imageSide": "left",
                 "buttonLabel": "",
                 "buttonHref": ""
@@ -954,14 +986,21 @@
                 "heading": "Plan your spa day",
                 "text": "Weekends book up two weeks ahead.",
                 "buttonLabel": "Book a spa day",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/spa-day-spa/dusk-1600.webp",
+                "imageAlt": "A softly lit treatment suite"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -983,7 +1022,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -991,7 +1031,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "arch",
                 "heading": "Gift vouchers",
                 "text": "The gift everyone loves. Any treatment or amount, valid for three years.",
                 "primaryLabel": "Buy a voucher",
@@ -1002,10 +1042,15 @@
                 "images": [
                   {
                     "src": "/images/templates/spa-day-spa/voucher-1600.webp",
-                    "alt": "A gift voucher with a ribbon"
+                    "alt": "A rolled towel with dried pampas"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -1053,7 +1098,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -1075,7 +1123,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1083,7 +1132,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "arch",
                 "heading": "Inside Serenity",
                 "text": "A quiet place to switch off.",
                 "primaryLabel": "Book a treatment",
@@ -1091,8 +1140,18 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/spa-day-spa/room-1600.webp",
+                    "alt": "A massage bed ready for a guest"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -1105,7 +1164,7 @@
                 "images": [
                   {
                     "src": "/images/templates/spa-day-spa/hero-1600.webp",
-                    "alt": "A calm spa treatment room"
+                    "alt": "A slow back massage in warm light"
                   },
                   {
                     "src": "/images/templates/spa-day-spa/room-1600.webp",
@@ -1137,7 +1196,7 @@
                   },
                   {
                     "src": "/images/templates/spa-day-spa/pool-1600.webp",
-                    "alt": "The relaxation lounge"
+                    "alt": "A light treatment room with fresh flowers"
                   }
                 ]
               }
@@ -1146,7 +1205,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -1168,7 +1230,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1176,7 +1239,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "arch",
                 "heading": "About Serenity",
                 "text": "A small, independent day spa since 2014.",
                 "primaryLabel": "Book a treatment",
@@ -1188,9 +1251,14 @@
                   {
                     "src": "/images/templates/spa-day-spa/room-1600.webp",
                     "alt": "A massage bed ready for a guest"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -1226,7 +1294,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -1248,7 +1319,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1256,7 +1328,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "arch",
                 "heading": "FAQs",
                 "text": "Everything you need to know before your visit.",
                 "primaryLabel": "Book a treatment",
@@ -1264,8 +1336,18 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/spa-day-spa/room-1600.webp",
+                    "alt": "A massage bed ready for a guest"
+                  },
+                  {
+                    "src": "/images/templates/spa-day-spa/candles-1600.webp",
+                    "alt": "Candles and folded towels on stone"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Day spa"
               }
             },
             {
@@ -1310,7 +1392,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -1332,7 +1417,8 @@
               "props": {
                 "buttonLabel": "Book a treatment",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1385,7 +1471,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Massages, facials and spa days, five minutes from Umhlanga beach."
+              }
             }
           ]
         }
@@ -1398,45 +1487,73 @@
         "home:treatments": {
           "items": [
             {
+              "title": "Massage",
+              "text": "Swedish, deep tissue, hot stone and couples’.",
+              "image": "/images/templates/spa-day-spa/neck-1600.webp",
+              "imageAlt": "A guest relaxing during a neck massage",
+              "price": 55000,
+              "linkHref": "/massage"
+            },
+            {
+              "title": "Facials & skin",
+              "text": "Hydrating, brightening and calming facials.",
+              "image": "/images/templates/spa-day-spa/treat-1-1600.webp",
+              "imageAlt": "A facial treatment",
+              "price": 35000,
+              "linkHref": "/facials"
+            },
+            {
+              "title": "Spa days",
+              "text": "Two or three treatments, the lounge and a light lunch.",
+              "image": "/images/templates/spa-day-spa/couple-1600.webp",
+              "imageAlt": "Two guests relaxing side by side",
+              "price": 145000,
+              "linkHref": "/spa-days"
+            }
+          ]
+        },
+        "home:treatments-menu": {
+          "items": [
+            {
               "name": "Swedish massage — 60 min",
               "description": "Relaxing full-body massage.",
               "duration": "60 min",
-              "price": 55000,
+              "price": 65000,
               "from": false
             },
             {
               "name": "Deep tissue massage — 60 min",
               "description": "For tight muscles and knots.",
               "duration": "60 min",
-              "price": 62000,
+              "price": 72000,
               "from": false
             },
             {
               "name": "Hot stone massage — 75 min",
               "description": "Warm basalt stones melt tension.",
               "duration": "75 min",
-              "price": 72000,
+              "price": 82000,
               "from": false
             },
             {
               "name": "Signature facial",
               "description": "Cleanse, exfoliate, mask and massage.",
               "duration": "60 min",
-              "price": 58000,
+              "price": 68000,
               "from": false
             },
             {
               "name": "Spa manicure & pedicure",
               "description": "With hand and foot massage.",
               "duration": "90 min",
-              "price": 48000,
+              "price": 56000,
               "from": false
             },
             {
               "name": "Couples’ massage — 60 min",
               "description": "Side by side, for two.",
               "duration": "60 min",
-              "price": 105000,
+              "price": 125000,
               "from": false
             }
           ]
@@ -1494,7 +1611,18 @@
               "opens": "09:00",
               "closes": "15:00"
             }
-          ]
+          ],
+          "address": "14 Lagoon Drive\nUmhlanga Rocks"
+        },
+        "home:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
+        },
+        "home:promise": {
+          "signature": "Thandeka Nkosi, founder"
         },
         "massage:prices": {
           "items": [
@@ -1556,6 +1684,13 @@
             }
           ]
         },
+        "massage:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
+        },
         "facials:prices": {
           "items": [
             {
@@ -1601,6 +1736,13 @@
               "from": false
             }
           ]
+        },
+        "facials:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
         },
         "body:prices": {
           "items": [
@@ -1648,17 +1790,20 @@
             }
           ]
         },
+        "body:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
+        },
         "spa-days:packages": {
           "items": [
             {
               "name": "Half day escape",
               "price": 98000,
               "from": false,
-              "inclusions": [
-                "60-min massage",
-                "Express facial",
-                "Lounge & refreshments"
-              ],
+              "inclusions": "60-min massage\nExpress facial\nLounge & refreshments",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Book",
@@ -1668,12 +1813,7 @@
               "name": "Full day bliss",
               "price": 185000,
               "from": false,
-              "inclusions": [
-                "90-min massage",
-                "Signature facial",
-                "Spa pedicure",
-                "Light lunch"
-              ],
+              "inclusions": "90-min massage\nSignature facial\nSpa pedicure\nLight lunch",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Book",
@@ -1683,11 +1823,7 @@
               "name": "Couples’ retreat",
               "price": 220000,
               "from": false,
-              "inclusions": [
-                "60-min couples’ massage",
-                "Express facials for two",
-                "Bubbly & treats"
-              ],
+              "inclusions": "60-min couples’ massage\nExpress facials for two\nBubbly & treats",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Book",
@@ -1697,17 +1833,34 @@
               "name": "Mom-to-be",
               "price": 125000,
               "from": false,
-              "inclusions": [
-                "Pregnancy massage",
-                "Spa pedicure",
-                "Lunch"
-              ],
+              "inclusions": "Pregnancy massage\nSpa pedicure\nLunch",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Book",
               "buttonHref": "/booking"
             }
           ]
+        },
+        "spa-days:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
+        },
+        "vouchers:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
+        },
+        "gallery:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
         },
         "about:team": {
           "people": [
@@ -1748,6 +1901,20 @@
           ],
           "real": "yes"
         },
+        "about:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
+        },
+        "faqs:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
+        },
         "booking:contact": {
           "address": "7 Lighthouse Road, Umhlanga Rocks",
           "phone": "071 000 0007",
@@ -1785,6 +1952,13 @@
               "closes": "15:00"
             }
           ]
+        },
+        "booking:footer": {
+          "address": "14 Lagoon Drive, Umhlanga Rocks",
+          "phone": "031 000 0007",
+          "whatsapp": "071 000 0007",
+          "instagram": "serenity.dayspa",
+          "hours": "Mon–Fri 09:00–18:00\nSat 08:00–17:00 · Sun 09:00–15:00"
         },
         "home:promo": {
           "text": "Midweek escape: 20% off any 90-minute treatment, Monday to Wednesday."

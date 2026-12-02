@@ -422,6 +422,6 @@
 }
 
 /* Signature designs (Sprint 43): a single narrow column (questions, hours, terms) sits in the middle, never pinned left. */
-.wurk-site:has(.s-sig) .s-band > section > .mx-auto > .max-w-3xl {
+.wurk-site:has(.s-sig) .s-band > section > .mx-auto > .max-w-3xl:only-child {
   margin-inline: auto;
 }

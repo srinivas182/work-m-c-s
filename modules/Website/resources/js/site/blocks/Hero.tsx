@@ -13,7 +13,8 @@ export type HeroLayout =
   | 'centered'
   | 'editorial'
   | 'arch'
-  | 'poster';
+  | 'poster'
+  | 'bleed';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -45,6 +46,7 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   editorial: 1,
   arch: 2,
   poster: 1,
+  bleed: 1,
 };
 
 function AddPhotos({
@@ -351,6 +353,51 @@ function Poster({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: P
   );
 }
 
+/**
+ * Signature — bleed (Sprint 44): calm and spacious — the words on the ground on the left, a tall photo running to the
+ * very edge of the screen on the right, the way the quietest wellness brands open.
+ */
+function Bleed({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-bleed grid lg:min-h-[min(92svh,900px)] lg:grid-cols-2">
+      <div className="flex items-center px-5 py-16 sm:px-8 sm:py-24 lg:py-20 lg:pr-16 lg:pl-[max(2rem,calc((100vw-72rem)/2))]">
+        <div className="max-w-xl">
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-7 text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+          {p.facts.length > 0 && (
+            <ul className="mt-12 grid gap-3 text-[var(--s-fg-muted)]" aria-label="Quick facts">
+              {p.facts.map((f, i) => (
+                <li key={i} className="flex items-center gap-4">
+                  <span aria-hidden className="h-px w-6 bg-[var(--s-brand)]" />
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+      <div className="relative min-h-[60svh] lg:min-h-0">
+        {photo ? (
+          <img
+            src={photo.src}
+            srcSet={photoSrcSet(photo.src)}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            alt={photo.alt}
+            fetchPriority="high"
+            className="s-kenburns absolute inset-0 size-full object-cover"
+          />
+        ) : (
+          <AddPhotos count={1} className="absolute inset-4" />
+        )}
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -377,6 +424,7 @@ export const Hero: BlockDefinition<HeroProps> = {
         { value: 'editorial', label: 'Signature — full-screen photo' },
         { value: 'arch', label: 'Signature — arched photo' },
         { value: 'poster', label: 'Signature — poster: words above a wide photo' },
+        { value: 'bleed', label: 'Signature — words beside a photo to the edge' },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -457,6 +505,7 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'editorial') return <Editorial p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'arch') return <Arch p={p} site={site} photos={photos} />;
     if (p.layout === 'poster') return <Poster p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'bleed') return <Bleed p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

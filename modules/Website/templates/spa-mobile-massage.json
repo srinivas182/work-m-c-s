@@ -3,13 +3,14 @@
   "key": "spa-mobile-massage",
   "name": "Massage & mobile spa",
   "position": 3,
-  "description": "Relaxed and trustworthy: massages at home, the office or your event, with areas and booking.",
+  "description": "Signature: warm and reassuring — a massage in your own space, how it works, visit types, clear prices, where we go and booking.",
   "definition": {
     "branding": {
-      "primary": "#365314",
-      "secondary": "#D97706",
-      "font_pairing": "clean",
-      "corners": "round"
+      "primary": "#8A4B2E",
+      "secondary": "#D9A066",
+      "font_pairing": "friendly",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -100,7 +101,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -108,9 +110,9 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "A proper massage, in your own space",
-                "text": "We bring the table, oils and calm music. You just lie down.",
+                "layout": "collage",
+                "heading": "A proper massage, in your own space.",
+                "text": "We bring the table, fresh linen, oils and calm music. You just lie down — and stay on the couch afterwards.",
                 "primaryLabel": "Book a massage",
                 "primaryHref": "/booking",
                 "secondaryLabel": "Treatments",
@@ -128,11 +130,20 @@
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/spa-mobile-massage/hero-1600.webp",
-                    "alt": "A massage at home"
+                    "src": "/images/templates/spa-mobile-massage/back-m-1600.webp",
+                    "alt": "Hands working along the back"
+                  },
+                  {
+                    "src": "/images/templates/spa-mobile-massage/still-1600.webp",
+                    "alt": "Rolled towels, incense and flowers"
+                  },
+                  {
+                    "src": "/images/templates/spa-mobile-massage/outdoor-1600.webp",
+                    "alt": "A massage outdoors in soft light"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Mobile massage · Cape Town"
               }
             },
             {
@@ -141,7 +152,7 @@
               "version": 1,
               "props": {
                 "heading": "How it works",
-                "intro": "",
+                "intro": "Four steps. No traffic either way.",
                 "items": [
                   {
                     "title": "Book online",
@@ -163,13 +174,49 @@
               }
             },
             {
+              "id": "visits",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Visits",
+                "heading": "Calm, wherever you are",
+                "intro": "Travel included within 10 km of Rondebosch.",
+                "items": [
+                  {
+                    "title": "At home",
+                    "text": "Relaxation, deep tissue, sports and pregnancy massage.",
+                    "image": "/images/templates/spa-mobile-massage/hero-1600.webp",
+                    "imageAlt": "A massage at home",
+                    "price": 0,
+                    "linkHref": "/treatments"
+                  },
+                  {
+                    "title": "At work",
+                    "text": "Chair massages for your team — 15 minutes each.",
+                    "image": "/images/templates/spa-mobile-massage/office-1600.webp",
+                    "imageAlt": "A shoulder massage for a busy team",
+                    "price": 0,
+                    "linkHref": "/corporate"
+                  },
+                  {
+                    "title": "Parties & showers",
+                    "text": "Mini-massages and hand treatments for your guests.",
+                    "image": "/images/templates/spa-mobile-massage/bridal-1600.webp",
+                    "imageAlt": "Two friends having massages side by side",
+                    "price": 0,
+                    "linkHref": "/events"
+                  }
+                ]
+              }
+            },
+            {
               "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
                 "heading": "Popular treatments",
-                "intro": "",
-                "note": "Travel included within 10 km.",
+                "intro": "Every price includes travel within 10 km.",
+                "note": "Further away: R6 per km. Card, SnapScan or EFT before the visit.",
                 "items": [
                   {
                     "name": "Relaxation massage — 60 min",
@@ -205,8 +252,17 @@
                     "duration": "60 min",
                     "price": 0,
                     "from": false
+                  },
+                  {
+                    "name": "Neck & shoulders — 30 min",
+                    "description": "A quick reset.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
                   }
-                ]
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
               }
             },
             {
@@ -247,62 +303,9 @@
                     "title": "Easy WhatsApp booking",
                     "text": "Book, move or ask questions."
                   }
-                ]
-              }
-            },
-            {
-              "id": "moments",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Calm, wherever you are",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/spa-mobile-massage/hero-1600.webp",
-                    "alt": "A massage at home"
-                  },
-                  {
-                    "src": "/images/templates/spa-mobile-massage/setup-1600.webp",
-                    "alt": "A massage table set up"
-                  },
-                  {
-                    "src": "/images/templates/spa-mobile-massage/oils-1600.webp",
-                    "alt": "Massage oils"
-                  },
-                  {
-                    "src": "/images/templates/spa-mobile-massage/sports-1600.webp",
-                    "alt": "A sports massage on the legs"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "office",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Massage at work",
-                "text": "Chair massages for your team — 15 minutes each, fully clothed, no oils. A small treat that does wonders for morale.",
-                "image": "/images/templates/spa-mobile-massage/office-1600.webp",
-                "imageAlt": "A shoulder massage for a busy team",
-                "imageSide": "right",
-                "buttonLabel": "Corporate massage",
-                "buttonHref": "/corporate"
-              }
-            },
-            {
-              "id": "events",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Pamper parties & bridal showers",
-                "text": "Two or three therapists, mini-massages and hand treatments for your guests — at home or your venue.",
-                "image": "/images/templates/spa-mobile-massage/bridal-1600.webp",
-                "imageAlt": "Friends relaxing at a spa party",
-                "imageSide": "left",
-                "buttonLabel": "Event packages",
-                "buttonHref": "/events"
+                ],
+                "layout": "numbered",
+                "kicker": "The difference"
               }
             },
             {
@@ -345,6 +348,10 @@
                   {
                     "question": "Can I choose a female therapist?",
                     "answer": "Yes, tell us when you book."
+                  },
+                  {
+                    "question": "Do you bring music?",
+                    "answer": "Yes — calm music on a small speaker, or none if you prefer."
                   }
                 ]
               }
@@ -355,16 +362,22 @@
               "version": 1,
               "props": {
                 "heading": "Ready to switch off?",
-                "text": "Book your massage in a minute.",
+                "text": "Book your massage in a minute — we’ll message you when we’re on our way.",
                 "buttonLabel": "Book a massage",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "kicker": "Book",
+                "image": "/images/templates/spa-mobile-massage/care-1600.webp",
+                "imageAlt": "A therapist’s hands easing the shoulders"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -386,7 +399,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -408,7 +422,8 @@
                     "alt": "Massage oils"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Mobile massage"
               }
             },
             {
@@ -523,7 +538,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -545,7 +563,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -567,7 +586,8 @@
                     "alt": "A shoulder massage for a busy team"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Mobile massage"
               }
             },
             {
@@ -582,10 +602,7 @@
                     "name": "Wellness hour",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "1 therapist, 1 hour",
-                      "Up to 4 people × 15 min"
-                    ],
+                    "inclusions": "1 therapist, 1 hour\nUp to 4 people × 15 min",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Ask for a quote",
@@ -595,10 +612,7 @@
                     "name": "Team half-day",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "2 therapists, 4 hours",
-                      "Up to 32 people"
-                    ],
+                    "inclusions": "2 therapists, 4 hours\nUp to 32 people",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Ask for a quote",
@@ -608,10 +622,7 @@
                     "name": "Monthly massage day",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "A day every month",
-                      "Booking sheet for staff"
-                    ],
+                    "inclusions": "A day every month\nBooking sheet for staff",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Ask for a quote",
@@ -624,7 +635,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -646,7 +660,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -665,10 +680,11 @@
                 "images": [
                   {
                     "src": "/images/templates/spa-mobile-massage/bridal-1600.webp",
-                    "alt": "Friends relaxing at a spa party"
+                    "alt": "Two friends having massages side by side"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Mobile massage"
               }
             },
             {
@@ -683,10 +699,7 @@
                     "name": "Mini pamper (6 guests)",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "20-min massage each",
-                      "Hand treatment"
-                    ],
+                    "inclusions": "20-min massage each\nHand treatment",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Ask",
@@ -696,11 +709,7 @@
                     "name": "Bridal shower (10 guests)",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "2 therapists",
-                      "Massages & hand treatments",
-                      "Bride gets 60 min"
-                    ],
+                    "inclusions": "2 therapists\nMassages & hand treatments\nBride gets 60 min",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Ask",
@@ -713,7 +722,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -735,7 +747,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -743,7 +756,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "split",
                 "heading": "Where we go",
                 "text": "Travel included within 10 km.",
                 "primaryLabel": "Book a massage",
@@ -751,8 +764,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/spa-mobile-massage/hero-1600.webp",
+                    "alt": "A massage at home"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Mobile massage"
               }
             },
             {
@@ -771,7 +790,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -793,7 +815,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -815,7 +838,8 @@
                     "alt": "The massage therapist"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Mobile massage"
               }
             },
             {
@@ -845,7 +869,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -867,7 +894,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -889,7 +917,8 @@
                     "alt": "A neck and shoulder massage"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Mobile massage"
               }
             },
             {
@@ -956,7 +985,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -978,7 +1010,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -986,7 +1019,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "split",
                 "heading": "FAQs",
                 "text": "Mobile massage, explained.",
                 "primaryLabel": "Book a massage",
@@ -994,8 +1027,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/spa-mobile-massage/hero-1600.webp",
+                    "alt": "A massage at home"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Mobile massage"
               }
             },
             {
@@ -1036,7 +1075,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -1058,7 +1100,8 @@
               "props": {
                 "buttonLabel": "Book a massage",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1100,7 +1143,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Massages at home, at work and at your event — across Cape Town’s Southern Suburbs and the CBD."
+              }
             }
           ]
         }
@@ -1110,41 +1156,76 @@
       "business": "Restore Mobile Massage",
       "place": "Cape Town Southern Suburbs",
       "blocks": {
+        "home:visits": {
+          "items": [
+            {
+              "title": "At home",
+              "text": "Relaxation, deep tissue, sports and pregnancy massage.",
+              "image": "/images/templates/spa-mobile-massage/hero-1600.webp",
+              "imageAlt": "A massage at home",
+              "price": 65000,
+              "linkHref": "/treatments"
+            },
+            {
+              "title": "At work",
+              "text": "Chair massages for your team — 15 minutes each.",
+              "image": "/images/templates/spa-mobile-massage/office-1600.webp",
+              "imageAlt": "A shoulder massage for a busy team",
+              "price": 18000,
+              "linkHref": "/corporate"
+            },
+            {
+              "title": "Parties & showers",
+              "text": "Mini-massages and hand treatments for your guests.",
+              "image": "/images/templates/spa-mobile-massage/bridal-1600.webp",
+              "imageAlt": "Two friends having massages side by side",
+              "price": 240000,
+              "linkHref": "/events"
+            }
+          ]
+        },
         "home:prices": {
           "items": [
             {
               "name": "Relaxation massage — 60 min",
               "description": "Full body, medium pressure.",
               "duration": "60 min",
-              "price": 65000,
+              "price": 68000,
               "from": false
             },
             {
               "name": "Deep tissue — 60 min",
               "description": "For knots and tight muscles.",
               "duration": "60 min",
-              "price": 72000,
+              "price": 76000,
               "from": false
             },
             {
               "name": "Sports massage — 45 min",
               "description": "Before or after a race.",
               "duration": "45 min",
-              "price": 58000,
+              "price": 62000,
               "from": false
             },
             {
               "name": "Pregnancy massage — 60 min",
               "description": "Side-lying, from 2nd trimester.",
               "duration": "60 min",
-              "price": 68000,
+              "price": 72000,
               "from": false
             },
             {
               "name": "Couples’ massage — 60 min",
               "description": "Two therapists, side by side.",
               "duration": "60 min",
-              "price": 125000,
+              "price": 135000,
+              "from": false
+            },
+            {
+              "name": "Neck & shoulders — 30 min",
+              "description": "A quick reset.",
+              "duration": "30 min",
+              "price": 38000,
               "from": false
             }
           ]
@@ -1205,6 +1286,13 @@
               "name": "Tokai"
             }
           ]
+        },
+        "home:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
         },
         "treatments:massage": {
           "items": [
@@ -1284,16 +1372,20 @@
             }
           ]
         },
+        "treatments:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
+        },
         "corporate:plans": {
           "items": [
             {
               "name": "Wellness hour",
               "price": 95000,
               "from": false,
-              "inclusions": [
-                "1 therapist, 1 hour",
-                "Up to 4 people × 15 min"
-              ],
+              "inclusions": "1 therapist, 1 hour\nUp to 4 people × 15 min",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Ask for a quote",
@@ -1303,10 +1395,7 @@
               "name": "Team half-day",
               "price": 650000,
               "from": false,
-              "inclusions": [
-                "2 therapists, 4 hours",
-                "Up to 32 people"
-              ],
+              "inclusions": "2 therapists, 4 hours\nUp to 32 people",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Ask for a quote",
@@ -1316,10 +1405,7 @@
               "name": "Monthly massage day",
               "price": 1100000,
               "from": false,
-              "inclusions": [
-                "A day every month",
-                "Booking sheet for staff"
-              ],
+              "inclusions": "A day every month\nBooking sheet for staff",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Ask for a quote",
@@ -1327,16 +1413,20 @@
             }
           ]
         },
+        "corporate:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
+        },
         "events:packages": {
           "items": [
             {
               "name": "Mini pamper (6 guests)",
               "price": 240000,
               "from": false,
-              "inclusions": [
-                "20-min massage each",
-                "Hand treatment"
-              ],
+              "inclusions": "20-min massage each\nHand treatment",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Ask",
@@ -1346,17 +1436,20 @@
               "name": "Bridal shower (10 guests)",
               "price": 420000,
               "from": false,
-              "inclusions": [
-                "2 therapists",
-                "Massages & hand treatments",
-                "Bride gets 60 min"
-              ],
+              "inclusions": "2 therapists\nMassages & hand treatments\nBride gets 60 min",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Ask",
               "buttonHref": "/booking"
             }
           ]
+        },
+        "events:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
         },
         "areas:areas": {
           "areas": [
@@ -1398,6 +1491,34 @@
             }
           ]
         },
+        "areas:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
+        },
+        "about:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
+        },
+        "guide:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
+        },
+        "faqs:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
+        },
         "booking:contact": {
           "address": "Mobile — Cape Town Southern Suburbs",
           "phone": "071 000 0008",
@@ -1435,6 +1556,13 @@
               "closes": "21:00"
             }
           ]
+        },
+        "booking:footer": {
+          "address": "Mobile across the Southern Suburbs & CBD — based in Rondebosch",
+          "phone": "021 000 0008",
+          "whatsapp": "071 000 0008",
+          "instagram": "restore.massage",
+          "hours": "Every day 07:00–21:00, by booking"
         }
       }
     }
