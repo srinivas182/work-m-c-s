@@ -812,27 +812,21 @@
                 "questions": [
                   {
                     "label": "Business name",
-                    "type": "text",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   },
                   {
                     "label": "Type of business",
-                    "type": "select",
-                    "choices": [
-                      "Hair salon",
-                      "Nail bar",
-                      "Spa",
-                      "Barbershop",
-                      "Freelance"
-                    ],
-                    "required": true
+                    "type": "choice",
+                    "choices": "Hair salon, Nail bar, Spa, Barbershop, Freelance",
+                    "required": "yes"
                   },
                   {
                     "label": "Town",
-                    "type": "text",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   }
                 ]
               }

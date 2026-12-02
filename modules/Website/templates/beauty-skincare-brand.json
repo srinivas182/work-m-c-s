@@ -1008,15 +1008,15 @@
                 "questions": [
                   {
                     "label": "Store name",
-                    "type": "text",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   },
                   {
                     "label": "Town",
-                    "type": "text",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   }
                 ]
               }

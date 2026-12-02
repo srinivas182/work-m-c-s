@@ -823,15 +823,15 @@
                 "questions": [
                   {
                     "label": "Salon name",
-                    "type": "text",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   },
                   {
                     "label": "Where are you?",
-                    "type": "text",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   }
                 ]
               }

@@ -1335,20 +1335,20 @@
                   {
                     "label": "Event date",
                     "type": "date",
-                    "choices": [],
-                    "required": true
+                    "choices": "",
+                    "required": "yes"
                   },
                   {
                     "label": "Venue or area",
-                    "type": "text",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   },
                   {
                     "label": "Number of faces",
-                    "type": "number",
-                    "choices": [],
-                    "required": true
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
                   }
                 ]
               }

@@ -170,7 +170,22 @@ def directions(heading='Find us', landmark=''):
 def quote(heading, intro, service_names, questions=(), details='Tell us more', submit='Send my request'):
     return blk('quote', 'QuoteForm', heading=heading, intro=intro, services=[{'name': n} for n in service_names],
                detailsLabel=details, submitLabel=submit, leads='yes', askNews='yes',
-               questions=[{'label': l, 'type': t, 'choices': c, 'required': r} for l, t, c, r in questions])
+               questions=[question(*q) for q in questions])
+
+
+QUESTION_TYPES = {'short': 'short', 'text': 'short', 'number': 'short', 'long': 'long', 'choice': 'choice', 'select': 'choice',
+                  'date': 'date', 'yesno': 'yesno', 'file': 'file'}
+
+
+def question(label, kind, choices, required):
+    """A quote-form question in the block's own terms (types, comma-separated choices, "yes"/"no")."""
+    assert kind in QUESTION_TYPES, f'unknown question type {kind}'
+    if isinstance(choices, (list, tuple)):
+        choices = ', '.join(choices)
+    if isinstance(required, bool):
+        required = 'yes' if required else 'no'
+    assert required in ('yes', 'no')
+    return {'label': label, 'type': QUESTION_TYPES[kind], 'choices': choices, 'required': required}
 
 
 def book(heading='Book online', intro='Choose a service and a time that suits you.', mode='appointments'):
