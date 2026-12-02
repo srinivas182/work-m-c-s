@@ -3,13 +3,14 @@
   "key": "events-dj-sound",
   "name": "DJ, sound & entertainment",
   "position": 3,
-  "description": "High-energy: a DJ or sound-hire business with mixes, packages and date checks.",
+  "description": "Signature impact: a DJ and sound-hire crew — the name huge over the party, packages, sound and lighting hire, mixes, the gear list, a date check and deposits explained.",
   "definition": {
     "branding": {
-      "primary": "#0F172A",
-      "secondary": "#A3E635",
-      "font_pairing": "technical",
-      "corners": "square"
+      "primary": "#7C3AED",
+      "secondary": "#22D3EE",
+      "font_pairing": "bold",
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
@@ -19,12 +20,37 @@
           "page": "packages"
         },
         {
-          "label": "Book",
+          "label": "Hire",
           "type": "page",
-          "page": "book"
+          "page": "hire"
+        },
+        {
+          "label": "Mixes",
+          "type": "page",
+          "page": "mixes"
+        },
+        {
+          "label": "Team",
+          "type": "page",
+          "page": "team"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "DJ, sound and lighting hire for events",
-        "seo_description": null,
+        "seo_title": "DJ and sound hire — {{business}}",
+        "seo_description": "DJs, MCs, sound, lighting and staging for weddings, parties and corporate events across Gauteng. Packages from R4,500 with backup power on every booking.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -59,8 +85,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Check my date",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,35 +95,68 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Your event. Your sound.",
-                "text": "DJs, sound and lights for weddings, parties, corporate events and festivals.",
+                "layout": "impact",
+                "heading": "Soundwave",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, and backup power on every booking.",
                 "primaryLabel": "Check my date",
-                "primaryHref": "/book",
+                "primaryHref": "/booking",
                 "secondaryLabel": "Packages",
                 "secondaryHref": "/packages",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/events-dj-sound/hero-1600.webp",
-                    "alt": "A DJ performing at an event"
+                    "text": "DJ & sound from R4,500"
+                  },
+                  {
+                    "text": "Backup power on every booking"
+                  },
+                  {
+                    "text": "50% deposit secures the date"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/dj-1600.webp",
+                    "alt": "Our DJ in red behind the decks at a tent party"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "DJ & sound hire · Pretoria"
               }
             },
             {
-              "id": "video",
-              "type": "Video",
+              "id": "genres",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Watch a set",
-                "text": "A minute from a recent event.",
-                "video": {
-                  "src": "",
-                  "poster": ""
-                },
-                "description": "Highlights from a recent event"
+                "items": [
+                  {
+                    "text": "Amapiano"
+                  },
+                  {
+                    "text": "Afro house"
+                  },
+                  {
+                    "text": "Gqom"
+                  },
+                  {
+                    "text": "Kwaito"
+                  },
+                  {
+                    "text": "R&B"
+                  },
+                  {
+                    "text": "Old school"
+                  },
+                  {
+                    "text": "Gospel"
+                  },
+                  {
+                    "text": "Hip hop"
+                  },
+                  {
+                    "text": "Top 40"
+                  }
+                ]
               }
             },
             {
@@ -108,66 +168,248 @@
                 "intro": "",
                 "items": [
                   {
-                    "name": "Party",
+                    "name": "House party",
                     "price": 0,
                     "from": false,
-                    "inclusions": "DJ, sound and basic lights — 5 hours",
+                    "inclusions": "DJ for 4 hours\nSound for 80 guests\nBasic party lights",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Check my date",
-                    "buttonHref": "/book"
+                    "buttonHref": "/booking"
                   },
                   {
                     "name": "Wedding",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Ceremony sound, MC mic, DJ and dance floor lights",
+                    "inclusions": "MC and DJ for 8 hours\nCeremony and reception sound\nDance-floor lighting",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Check my date",
-                    "buttonHref": "/book"
+                    "buttonHref": "/booking"
                   },
                   {
                     "name": "Corporate",
                     "price": 0,
                     "from": false,
-                    "inclusions": "PA, mics and background music",
+                    "inclusions": "Sound and mics for speeches\nDJ for the party\nStage and screen on request",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/book"
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/booking"
                   }
                 ]
               }
             },
             {
-              "id": "sound",
-              "type": "ImageText",
+              "id": "why",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Sound and light hire",
-                "text": "List your equipment for hire: speakers, mics, lights, staging.",
-                "image": "/images/templates/events-dj-sound/sound-1600.webp",
-                "imageAlt": "Speakers and lights set up for an event",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Why Soundwave",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "check",
+                    "title": "Backup power",
+                    "text": "An inverter on every booking — load-shedding never stops the party."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Reads the room",
+                    "text": "DJs who know when to play gospel and when to play gqom."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Professional gear",
+                    "text": "Pro speakers, wireless mics and spares for everything."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
               }
             },
             {
-              "id": "venues",
-              "type": "Logos",
+              "id": "services",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Venues we’ve played",
-                "items": []
+                "kicker": "Services",
+                "heading": "Everything for the party",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "DJs & MCs",
+                    "text": "For weddings, parties and functions.",
+                    "image": "/images/templates/events-dj-sound/set-1600.webp",
+                    "imageAlt": "The DJ mid-set under the tent lights",
+                    "price": 0,
+                    "linkHref": "/packages"
+                  },
+                  {
+                    "title": "Sound hire",
+                    "text": "Speakers, mixers and mics — delivered and set up.",
+                    "image": "/images/templates/events-dj-sound/rack-1600.webp",
+                    "imageAlt": "An amplifier rack ready for the show",
+                    "price": 0,
+                    "linkHref": "/hire"
+                  },
+                  {
+                    "title": "Lighting & staging",
+                    "text": "Dance-floor lights, lasers, haze and stages.",
+                    "image": "/images/templates/events-dj-sound/beams-1600.webp",
+                    "imageAlt": "White light beams over the dance floor",
+                    "price": 0,
+                    "linkHref": "/hire"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "weddings",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Weddings, done right",
+                "text": "Ceremony mics that actually work, a playlist you planned with us, an MC who pronounces every name correctly, and a dance floor that stays full until the last song.",
+                "image": "/images/templates/events-dj-sound/cheer-1600.webp",
+                "imageAlt": "Two friends cheering in the crowd",
+                "imageSide": "left",
+                "buttonLabel": "Wedding package",
+                "buttonHref": "/packages",
+                "layout": "overlap",
+                "kicker": "Weddings",
+                "image2": "/images/templates/events-dj-sound/decks-1600.webp",
+                "image2Alt": "Hands on the mixer under orange light"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2014",
+                "note": "",
+                "items": [
+                  {
+                    "value": "900+",
+                    "label": "events"
+                  },
+                  {
+                    "value": "6",
+                    "label": "DJs and MCs"
+                  },
+                  {
+                    "value": "0",
+                    "label": "parties stopped by load-shedding"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nights",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent nights",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/booth-1600.webp",
+                    "alt": "The crowd in front of the DJ booth"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/crowd-1600.webp",
+                    "alt": "Hands in the air under the stage lights"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/lasers-1600.webp",
+                    "alt": "Pink lasers over the crowd"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/haze-1600.webp",
+                    "alt": "Light beams through the haze"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/fans-1600.webp",
+                    "alt": "A crowd celebrating at a stadium event"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/controller-1600.webp",
+                    "alt": "A DJ controller at an outdoor event"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery",
+                "linkLabel": "Mixes",
+                "linkHref": "/mixes"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How do we book?",
+                    "answer": "Check your date, then a 50% deposit secures it; the balance is due a week before."
+                  },
+                  {
+                    "question": "Do you travel?",
+                    "answer": "Across Gauteng at no charge; further afield with a travel fee."
+                  },
+                  {
+                    "question": "Can we choose the music?",
+                    "answer": "Yes — send us a must-play and a do-not-play list."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Booking, travel and music.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Got a date? Let’s make it loud.",
+                "text": "WhatsApp us the date, venue and number of guests.",
+                "buttonLabel": "Check my date",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/events-dj-sound/fans-1600.webp",
+                "imageAlt": "A crowd celebrating at a stadium event"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
             }
           ]
         }
@@ -188,81 +430,116 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Check my date",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "hire",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Packages",
+                "text": "DJ packages for every kind of party.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "DJ & sound from R4,500"
+                  },
+                  {
+                    "text": "Backup power on every booking"
+                  },
+                  {
+                    "text": "50% deposit secures the date"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/set-1600.webp",
+                    "alt": "The DJ mid-set under the tent lights"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Equipment hire",
+                "heading": "DJ packages",
                 "intro": "",
                 "note": "",
                 "items": [
                   {
-                    "name": "Speaker pair",
-                    "description": "With stands",
-                    "duration": "Per day",
+                    "name": "House party",
+                    "description": "DJ, sound for 80, basic lights.",
+                    "duration": "4 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Wireless mics",
-                    "description": "Each",
-                    "duration": "Per day",
+                    "name": "Birthday",
+                    "description": "DJ, sound for 150, dance-floor lights.",
+                    "duration": "5 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Dance-floor lights",
-                    "description": "Set",
-                    "duration": "Per day",
+                    "name": "Wedding",
+                    "description": "MC and DJ, ceremony and reception sound.",
+                    "duration": "8 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Generator",
-                    "description": "For outdoor events",
-                    "duration": "Per day",
+                    "name": "Corporate",
+                    "description": "Speeches, DJ, optional stage.",
+                    "duration": "5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Extra hour",
+                    "description": "Any package.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Travel outside Gauteng",
+                    "description": "Per km, return.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ]
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Questions",
-                "items": [
-                  {
-                    "question": "Do you bring a generator?",
-                    "answer": "Ask us for outdoor events."
-                  },
-                  {
-                    "question": "Can we choose the music?",
-                    "answer": "Yes — send a must-play and a do-not-play list."
-                  }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Prices"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
             }
           ]
         }
       },
       {
-        "key": "book",
-        "title": "Book",
-        "slug": "book",
+        "key": "hire",
+        "title": "Sound & lighting hire",
+        "slug": "hire",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -275,8 +552,489 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Check my date",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Sound & lighting hire",
+                "text": "Delivered, set up and collected.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "DJ & sound from R4,500"
+                  },
+                  {
+                    "text": "Backup power on every booking"
+                  },
+                  {
+                    "text": "50% deposit secures the date"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/rack-1600.webp",
+                    "alt": "An amplifier rack ready for the show"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Hire prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "PA for 100 guests",
+                    "description": "Two speakers, a mixer, two mics.",
+                    "duration": "per day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "PA for 300 guests",
+                    "description": "Four speakers, two subs, four mics.",
+                    "duration": "per day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Dance-floor lighting",
+                    "description": "Moving heads and wash lights.",
+                    "duration": "per day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Lasers & haze",
+                    "description": "With an operator.",
+                    "duration": "per day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Stage",
+                    "description": "6 × 4 m, with skirting.",
+                    "duration": "per day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Inverter backup",
+                    "description": "Four hours of power.",
+                    "duration": "per day",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Hire"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "mixes",
+        "title": "Mixes",
+        "slug": "mixes",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Mixes",
+                "text": "Hear what we play before you book.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "DJ & sound from R4,500"
+                  },
+                  {
+                    "text": "Backup power on every booking"
+                  },
+                  {
+                    "text": "50% deposit secures the date"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/decks-1600.webp",
+                    "alt": "Hands on the mixer under orange light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "mixes",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Our mixes",
+                "text": "New mixes every month on SoundCloud and Mixcloud — an amapiano set, an Afro-house set and a wedding set that goes from the first dance to the last song. Ask on WhatsApp for the links."
+              }
+            },
+            {
+              "id": "booth",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the booth",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/dj-1600.webp",
+                    "alt": "Our DJ in red behind the decks at a tent party"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/set-1600.webp",
+                    "alt": "The DJ mid-set under the tent lights"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/decks-1600.webp",
+                    "alt": "Hands on the mixer under orange light"
+                  },
+                  {
+                    "src": "/images/templates/events-dj-sound/controller-1600.webp",
+                    "alt": "A DJ controller at an outdoor event"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "team",
+        "title": "Team",
+        "slug": "team",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "The crew",
+                "text": "DJs, MCs and sound engineers.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "DJ & sound from R4,500"
+                  },
+                  {
+                    "text": "Backup power on every booking"
+                  },
+                  {
+                    "text": "50% deposit secures the date"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/booth-1600.webp",
+                    "alt": "The crowd in front of the DJ booth"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "DJs & MCs",
+                "intro": "Six DJs and MCs, each with their own style.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "People"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "About Soundwave",
+                "text": "From school discos to stadium afterparties since 2014.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "DJ & sound from R4,500"
+                  },
+                  {
+                    "text": "Backup power on every booking"
+                  },
+                  {
+                    "text": "50% deposit secures the date"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/event-1600.webp",
+                    "alt": "Guests arriving at an outdoor event"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I started DJing school parties with two speakers and a borrowed laptop. Today Soundwave plays 900 events a year — but we still bring the same energy to a 40-person birthday as to a stadium.",
+                "signature": "Kabelo Mabena, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "FAQs",
+                "text": "Deposits, power, travel and music.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "DJ & sound from R4,500"
+                  },
+                  {
+                    "text": "Backup power on every booking"
+                  },
+                  {
+                    "text": "50% deposit secures the date"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-dj-sound/crowd-1600.webp",
+                    "alt": "Hands in the air under the stage lights"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Deposit?",
+                    "answer": "50% to secure the date."
+                  },
+                  {
+                    "question": "Load-shedding?",
+                    "answer": "Backup power on every booking."
+                  },
+                  {
+                    "question": "Travel?",
+                    "answer": "Free in Gauteng."
+                  },
+                  {
+                    "question": "Music requests?",
+                    "answer": "Send must-play and do-not-play lists."
+                  },
+                  {
+                    "question": "Setup time?",
+                    "answer": "Two hours before guests arrive."
+                  },
+                  {
+                    "question": "Public liability?",
+                    "answer": "Yes, we’re insured."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -285,22 +1043,22 @@
               "version": 1,
               "props": {
                 "heading": "Check my date",
-                "intro": "Tell us about your event.",
+                "intro": "Tell us about the event — we’ll reply with availability and a quote.",
                 "services": [
                   {
-                    "name": "Wedding"
+                    "name": "House party"
                   },
                   {
-                    "name": "Party"
+                    "name": "Birthday"
+                  },
+                  {
+                    "name": "Wedding"
                   },
                   {
                     "name": "Corporate"
                   },
                   {
-                    "name": "Festival"
-                  },
-                  {
-                    "name": "Equipment hire"
+                    "name": "Sound or lighting hire"
                   }
                 ],
                 "detailsLabel": "Tell us more",
@@ -315,7 +1073,7 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Venue / area",
+                    "label": "Venue or area",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
@@ -334,8 +1092,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Bookings and hire.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -346,11 +1104,281 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "DJs, sound, lighting and staging for weddings, parties and corporate events across Gauteng — amapiano to old-school, with backup power on every booking."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Soundwave Events",
+      "place": "Pretoria",
+      "blocks": {
+        "home:packages": {
+          "items": [
+            {
+              "name": "House party",
+              "price": 450000,
+              "from": false,
+              "inclusions": "DJ for 4 hours\nSound for 80 guests\nBasic party lights",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Check my date",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Wedding",
+              "price": 1250000,
+              "from": false,
+              "inclusions": "MC and DJ for 8 hours\nCeremony and reception sound\nDance-floor lighting",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Check my date",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Corporate",
+              "price": 1850000,
+              "from": false,
+              "inclusions": "Sound and mics for speeches\nDJ for the party\nStage and screen on request",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "DJs & MCs",
+              "text": "For weddings, parties and functions.",
+              "image": "/images/templates/events-dj-sound/set-1600.webp",
+              "imageAlt": "The DJ mid-set under the tent lights",
+              "price": 450000,
+              "linkHref": "/packages"
+            },
+            {
+              "title": "Sound hire",
+              "text": "Speakers, mixers and mics — delivered and set up.",
+              "image": "/images/templates/events-dj-sound/rack-1600.webp",
+              "imageAlt": "An amplifier rack ready for the show",
+              "price": 250000,
+              "linkHref": "/hire"
+            },
+            {
+              "title": "Lighting & staging",
+              "text": "Dance-floor lights, lasers, haze and stages.",
+              "image": "/images/templates/events-dj-sound/beams-1600.webp",
+              "imageAlt": "White light beams over the dance floor",
+              "price": 350000,
+              "linkHref": "/hire"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The dance floor was full from the first song to 2 a.m. Our grannies danced to amapiano.",
+              "name": "Lerato & Sipho",
+              "detail": "Wedding, Pretoria East",
+              "rating": 5
+            },
+            {
+              "quote": "The power went out and the music didn’t even skip.",
+              "name": "Events coordinator",
+              "detail": "Corporate year-end",
+              "rating": 5
+            },
+            {
+              "quote": "Booked on WhatsApp on Tuesday, perfect party on Saturday.",
+              "name": "Thato M.",
+              "detail": "30th birthday",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        },
+        "packages:prices": {
+          "items": [
+            {
+              "name": "House party",
+              "description": "DJ, sound for 80, basic lights.",
+              "duration": "4 hrs",
+              "price": 450000,
+              "from": false
+            },
+            {
+              "name": "Birthday",
+              "description": "DJ, sound for 150, dance-floor lights.",
+              "duration": "5 hrs",
+              "price": 650000,
+              "from": false
+            },
+            {
+              "name": "Wedding",
+              "description": "MC and DJ, ceremony and reception sound.",
+              "duration": "8 hrs",
+              "price": 1250000,
+              "from": false
+            },
+            {
+              "name": "Corporate",
+              "description": "Speeches, DJ, optional stage.",
+              "duration": "5 hrs",
+              "price": 1850000,
+              "from": true
+            },
+            {
+              "name": "Extra hour",
+              "description": "Any package.",
+              "duration": "1 hr",
+              "price": 85000,
+              "from": false
+            },
+            {
+              "name": "Travel outside Gauteng",
+              "description": "Per km, return.",
+              "duration": "",
+              "price": 800,
+              "from": false
+            }
+          ]
+        },
+        "packages:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        },
+        "hire:prices": {
+          "items": [
+            {
+              "name": "PA for 100 guests",
+              "description": "Two speakers, a mixer, two mics.",
+              "duration": "per day",
+              "price": 250000,
+              "from": false
+            },
+            {
+              "name": "PA for 300 guests",
+              "description": "Four speakers, two subs, four mics.",
+              "duration": "per day",
+              "price": 550000,
+              "from": false
+            },
+            {
+              "name": "Dance-floor lighting",
+              "description": "Moving heads and wash lights.",
+              "duration": "per day",
+              "price": 350000,
+              "from": false
+            },
+            {
+              "name": "Lasers & haze",
+              "description": "With an operator.",
+              "duration": "per day",
+              "price": 280000,
+              "from": false
+            },
+            {
+              "name": "Stage",
+              "description": "6 × 4 m, with skirting.",
+              "duration": "per day",
+              "price": 650000,
+              "from": false
+            },
+            {
+              "name": "Inverter backup",
+              "description": "Four hours of power.",
+              "duration": "per day",
+              "price": 120000,
+              "from": false
+            }
+          ]
+        },
+        "hire:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        },
+        "mixes:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        },
+        "team:team": {
+          "people": [
+            {
+              "name": "DJ Mpho K",
+              "role": "Amapiano & Afro house",
+              "bio": "Twelve years behind the decks.",
+              "photo": "/images/templates/events-dj-sound/dj-1600.webp"
+            },
+            {
+              "name": "MC Thandi",
+              "role": "Weddings",
+              "bio": "Never mispronounces a name.",
+              "photo": "/images/templates/events-dj-sound/cheer-1600.webp"
+            },
+            {
+              "name": "Tumi Sound",
+              "role": "Sound engineer",
+              "bio": "Makes speeches sound like radio.",
+              "photo": "/images/templates/events-dj-sound/rack-1600.webp"
+            }
+          ]
+        },
+        "team:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        },
+        "about:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        },
+        "faqs:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        },
+        "booking:contact": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "084 000 0060",
+          "whatsapp": "084 000 0060",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Unit 7, 12 Lynnwood Road, Pretoria",
+          "phone": "012 000 0260",
+          "whatsapp": "084 000 0060",
+          "email": "bookings@soundwaveevents.co.za",
+          "hours": "Office Mon–Fri 09:00–17:00\nEvents seven days"
+        }
+      }
+    }
   }
 }

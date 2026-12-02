@@ -137,30 +137,7 @@ t.write()
 
 # Education — driving school: scripts/templates/education.py (Sprint 57, Signature).
 
-# Events & creative — DJ, sound and entertainment
-t = T('events-creative', 'events-dj-sound', 'DJ, sound & entertainment', 3,
-      'High-energy: a DJ or sound-hire business with mixes, packages and date checks.', '#0F172A', '#A3E635', 'technical', 'square')
-t.button = ('Check my date', '/book')
-h = t.img('hero', 'A DJ performing at an event', 'A DJ performing to a crowd', 'African DJ party crowd', 'disc-3')
-s = t.img('sound', 'Speakers and lights set up for an event', 'Sound and lighting set up at a venue', 'event speakers lighting setup', 'speaker')
-t.page('home', 'Home', [
-    hero('photo', 'Your event. Your sound.', 'DJs, sound and lights for weddings, parties, corporate events and festivals.',
-         ('Check my date', '/book'), ('Packages', '/packages'), [h]),
-    video('Watch a set', 'A minute from a recent event.', 'Highlights from a recent event'),
-    packages('packages', 'Packages', [('Party', 'DJ, sound and basic lights — 5 hours', False, 'Check my date', '/book'),
-                                      ('Wedding', 'Ceremony sound, MC mic, DJ and dance floor lights', True, 'Check my date', '/book'),
-                                      ('Corporate', 'PA, mics and background music', False, 'Ask us', '/book')]),
-    image_text('sound', 'Sound and light hire', 'List your equipment for hire: speakers, mics, lights, staging.', s, 'right'),
-    logos('venues', 'Venues we’ve played'),
-], seo_title='DJ, sound and lighting hire for events')
-t.page('packages', 'Packages', [services('hire', 'Equipment hire', [('Speaker pair', 'With stands', 'Per day'), ('Wireless mics', 'Each', 'Per day'),
-                                                                    ('Dance-floor lights', 'Set', 'Per day'), ('Generator', 'For outdoor events', 'Per day')]),
-    faq('faq', 'Questions', [('Do you bring a generator?', 'Ask us for outdoor events.'), ('Can we choose the music?', 'Yes — send a must-play and a do-not-play list.')])])
-t.page('book', 'Book', [
-    quote('Check my date', 'Tell us about your event.', ['Wedding', 'Party', 'Corporate', 'Festival', 'Equipment hire'],
-          [('Date', 'date', '', 'yes'), ('Venue / area', 'short', '', 'yes'), ('Number of guests', 'short', '', 'no')], submit='Check my date'),
-    contact('Contact us', 'Bookings and hire.')])
-t.write()
+# Events & creative — DJ, sound and entertainment: scripts/templates/events.py (Sprint 60, Signature).
 
 # Transport & logistics — freight and trucking
 t = T('transport-logistics', 'transport-freight', 'Freight & trucking', 3,

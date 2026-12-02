@@ -112,39 +112,119 @@
     }
   },
   "events-photographer": {
-    "hero": {
-      "shows": "A striking wedding or event photograph — a couple or a celebration",
-      "search": "African wedding couple"
+    "couple": {
+      "shows": "Weddings (portrait)",
+      "search": "african wedding couple garden"
     },
-    "shot-1": {
-      "shows": "A portrait from a shoot (graduation, family or studio)",
-      "search": "Black family portrait"
+    "family": {
+      "shows": "Families (portrait)",
+      "search": "african family portrait newborn"
     },
-    "shot-2": {
-      "shows": "A candid moment at an event — dancing, laughter, guests",
-      "search": "African celebration dancing"
+    "bride": {
+      "shows": "Portraits (portrait)",
+      "search": "african bride portrait"
     },
-    "shot-3": {
-      "shows": "A detail shot — rings, flowers, décor or a cake",
-      "search": "wedding details flowers"
+    "walk": {
+      "shows": "The walk (portrait)",
+      "search": "wedding couple walking garden"
+    },
+    "bench": {
+      "shows": "Candid (landscape)",
+      "search": "wedding couple bench laughing"
+    },
+    "dress": {
+      "shows": "Details (portrait)",
+      "search": "wedding dress lawn train"
+    },
+    "tree": {
+      "shows": "Couples (portrait)",
+      "search": "bride groom trees"
+    },
+    "newborn": {
+      "shows": "Newborns (portrait)",
+      "search": "newborn baby sleeping wrap"
+    },
+    "home": {
+      "shows": "At home (landscape)",
+      "search": "african family couch portrait"
+    },
+    "dad": {
+      "shows": "Fathers (portrait)",
+      "search": "african father newborn"
+    },
+    "mother": {
+      "shows": "Mothers (portrait)",
+      "search": "african mother baby portrait"
+    },
+    "kente": {
+      "shows": "Portraits (portrait)",
+      "search": "african woman kente dress portrait"
+    },
+    "party": {
+      "shows": "Bridal party (landscape)",
+      "search": "african bridesmaids red dresses"
+    },
+    "robes": {
+      "shows": "Getting ready (landscape)",
+      "search": "african bridal party robes"
     }
   },
   "events-venue-planner": {
-    "detail": {
-      "shows": "A styled table detail — place settings, flowers, candles",
-      "search": "event table setting"
+    "tables": {
+      "shows": "The pavilion (landscape)",
+      "search": "wedding reception tables thatch"
     },
-    "garden": {
-      "shows": "An outdoor venue or garden set up for a ceremony",
-      "search": "outdoor wedding venue"
+    "long": {
+      "shows": "The courtyard (landscape)",
+      "search": "long tables courtyard wedding"
     },
-    "hall": {
-      "shows": "An indoor hall dressed for a function, wide view",
-      "search": "event hall decor"
+    "grazing": {
+      "shows": "Grazing tables (landscape)",
+      "search": "grazing table charcuterie"
     },
-    "table": {
-      "shows": "Guests at a long table during a celebration",
-      "search": "African dinner party guests"
+    "setting": {
+      "shows": "Place settings (portrait)",
+      "search": "wedding place setting gold charger"
+    },
+    "chairs": {
+      "shows": "Tables (portrait)",
+      "search": "tiffany chairs wedding table"
+    },
+    "pavilion": {
+      "shows": "Florals (portrait)",
+      "search": "wedding pavilion florals hanging"
+    },
+    "glasses": {
+      "shows": "The bar (portrait)",
+      "search": "champagne glasses wedding"
+    },
+    "head": {
+      "shows": "Head table (landscape)",
+      "search": "wedding head table courtyard"
+    },
+    "entrance": {
+      "shows": "The entrance (landscape)",
+      "search": "courtyard entrance flowers wedding"
+    },
+    "aisle": {
+      "shows": "Ceremonies (landscape)",
+      "search": "wedding aisle rose petals marquee"
+    },
+    "cake": {
+      "shows": "Cakes (portrait)",
+      "search": "tiered wedding cake pink"
+    },
+    "sweets": {
+      "shows": "Desserts (landscape)",
+      "search": "dessert table cupcakes"
+    },
+    "dance": {
+      "shows": "The first dance (landscape)",
+      "search": "wedding first dance purple lights"
+    },
+    "buffet": {
+      "shows": "Dining room (landscape)",
+      "search": "buffet table dining room"
     }
   },
   "fitness-gym-studio": {
@@ -3761,13 +3841,57 @@
     }
   },
   "events-dj-sound": {
-    "hero": {
-      "shows": "A DJ performing to a crowd",
-      "search": "African DJ party crowd"
+    "dj": {
+      "shows": "The DJ (landscape)",
+      "search": "black dj red shirt party tent"
     },
-    "sound": {
-      "shows": "Sound and lighting set up at a venue",
-      "search": "event speakers lighting setup"
+    "set": {
+      "shows": "Mid-set (landscape)",
+      "search": "dj party tent lights"
+    },
+    "decks": {
+      "shows": "The decks (landscape)",
+      "search": "dj mixer hands orange light"
+    },
+    "controller": {
+      "shows": "The controller (landscape)",
+      "search": "dj controller outdoor"
+    },
+    "booth": {
+      "shows": "The booth (portrait)",
+      "search": "dj booth crowd stage"
+    },
+    "crowd": {
+      "shows": "The crowd (portrait)",
+      "search": "concert crowd lights"
+    },
+    "beams": {
+      "shows": "Lighting (portrait)",
+      "search": "stage light beams crowd"
+    },
+    "lasers": {
+      "shows": "Lasers (portrait)",
+      "search": "lasers concert crowd"
+    },
+    "haze": {
+      "shows": "Atmosphere (portrait)",
+      "search": "stage beams haze"
+    },
+    "rack": {
+      "shows": "Sound gear (portrait)",
+      "search": "audio amplifier rack"
+    },
+    "cheer": {
+      "shows": "The party (landscape)",
+      "search": "african women cheering event"
+    },
+    "fans": {
+      "shows": "Big events (portrait)",
+      "search": "african crowd cheering stadium"
+    },
+    "event": {
+      "shows": "Events (landscape)",
+      "search": "african outdoor event crowd"
     }
   },
   "transport-freight": {

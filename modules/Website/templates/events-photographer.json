@@ -3,13 +3,14 @@
   "key": "events-photographer",
   "name": "Photographer & events portfolio",
   "position": 1,
-  "description": "Editorial and image-led, for photographers, videographers and creatives.",
+  "description": "Signature runway: a photographer — the studio name huge over three staggered portraits, weddings, families and portraits, packages with prices, the process, a fast portfolio and date checks.",
   "definition": {
     "branding": {
-      "primary": "#18181B",
-      "secondary": "#A16207",
-      "font_pairing": "editorial",
-      "corners": "square"
+      "primary": "#1C1917",
+      "secondary": "#D6D3D1",
+      "font_pairing": "atelier",
+      "corners": "square",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -19,17 +20,37 @@
           "page": "portfolio"
         },
         {
-          "label": "Packages",
+          "label": "Weddings",
           "type": "page",
-          "page": "packages"
+          "page": "weddings"
         },
         {
-          "label": "Contact",
+          "label": "Families",
           "type": "page",
-          "page": "contact"
+          "page": "families"
+        },
+        {
+          "label": "How it works",
+          "type": "page",
+          "page": "process"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Enquire",
+          "type": "page",
+          "page": "enquire"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Wedding and family photographer — {{business}}",
+        "seo_description": "Natural, joyful wedding, family and portrait photography and across South Africa. Packages from R2,950 and galleries in three weeks.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Check my dates",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,58 +95,205 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Moments worth keeping",
-                "text": "Weddings, events and portraits, photographed with care.",
-                "primaryLabel": "Check my dates",
-                "primaryHref": "/contact",
-                "secondaryLabel": "See my work",
+                "layout": "runway",
+                "heading": "{{business}}",
+                "text": "Wedding, family and portrait photography in Johannesburg — natural, joyful and unposed, with your gallery delivered in three weeks and prints that last a lifetime.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the portfolio",
                 "secondaryHref": "/portfolio",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/events-photographer/hero-1600.webp",
-                    "alt": "A couple photographed at golden hour"
+                    "text": "Weddings from R14,500"
+                  },
+                  {
+                    "text": "Gallery in three weeks"
+                  },
+                  {
+                    "text": "Travel anywhere in SA"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/events-photographer/couple-1600.webp",
+                    "alt": "A bride and groom under a tree in the garden"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/family-1600.webp",
+                    "alt": "A family portrait with a newborn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/bride-1600.webp",
+                    "alt": "A bride smiling in soft light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Photography · Johannesburg"
               }
             },
             {
-              "id": "gallery",
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "How we work",
+                "text": "We don’t line you up and say cheese. We get to know you, find the best light and catch the moments you’ll want to remember — the laugh, the tears, your grandmother dancing.",
+                "signature": "Naledi Dube, photographer",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "weddings",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Recent work",
+                "heading": "Weddings",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/events-photographer/shot-1-1600.webp",
-                    "alt": "A bride getting ready"
+                    "src": "/images/templates/events-photographer/walk-1600.webp",
+                    "alt": "The couple walking hand in hand"
                   },
                   {
-                    "src": "/images/templates/events-photographer/shot-2-1600.webp",
-                    "alt": "Guests celebrating at a reception"
+                    "src": "/images/templates/events-photographer/bench-1600.webp",
+                    "alt": "The couple laughing on a garden bench"
                   },
                   {
-                    "src": "/images/templates/events-photographer/shot-3-1600.webp",
-                    "alt": "A portrait in natural light"
+                    "src": "/images/templates/events-photographer/dress-1600.webp",
+                    "alt": "The bride’s dress spread across the lawn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/tree-1600.webp",
+                    "alt": "Bride and groom framed by the trees"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/party-1600.webp",
+                    "alt": "The bridesmaids in red"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/robes-1600.webp",
+                    "alt": "The bride and her friends getting ready"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Recent work",
+                "linkLabel": "Full portfolio",
+                "linkHref": "/portfolio"
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Packages",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Wedding essentials",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "6 hours of coverage\n400+ edited photos\nOnline gallery for guests",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Check my date",
+                    "buttonHref": "/enquire"
+                  },
+                  {
+                    "name": "Wedding story",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Full day, two photographers\n700+ edited photos\nA 30 × 30 cm album",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Check my date",
+                    "buttonHref": "/enquire"
+                  },
+                  {
+                    "name": "Family session",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "1 hour at home or outdoors\n40 edited photos\nThree prints",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a session",
+                    "buttonHref": "/enquire"
                   }
                 ]
               }
             },
             {
-              "id": "about",
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why couples choose Zuri",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "camera",
+                    "title": "Natural light",
+                    "text": "Warm, true-to-skin colour — no orange filters."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Three weeks",
+                    "text": "Your full gallery, with sneak peeks in 48 hours."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Backed up twice",
+                    "text": "Two cards in every camera, and cloud backup the same night."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "families",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Hello, I’m your photographer",
-                "text": "Introduce yourself: your style, how you work on the day and what clients receive afterwards.",
-                "image": "/images/templates/events-photographer/shot-3-1600.webp",
-                "imageAlt": "A portrait in natural light",
+                "heading": "Families, newborns and milestones",
+                "text": "From the first week home to a grandparent’s eightieth, we photograph families at home or in the studio — relaxed, patient with little ones, and finished in time for the frame.",
+                "image": "/images/templates/events-photographer/home-1600.webp",
+                "imageAlt": "Parents and children on the couch at home",
                 "imageSide": "left",
-                "buttonLabel": "My packages",
-                "buttonHref": "/packages"
+                "buttonLabel": "Family sessions",
+                "buttonHref": "/families",
+                "layout": "overlap",
+                "kicker": "Families",
+                "image2": "/images/templates/events-photographer/newborn-1600.webp",
+                "image2Alt": "A newborn sleeping in a soft wrap"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2015",
+                "note": "",
+                "items": [
+                  {
+                    "value": "320+",
+                    "label": "weddings"
+                  },
+                  {
+                    "value": "1,100+",
+                    "label": "family sessions"
+                  },
+                  {
+                    "value": "3 weeks",
+                    "label": "gallery delivery"
+                  },
+                  {
+                    "value": "5.0",
+                    "label": "average Google rating"
+                  }
+                ]
               }
             },
             {
@@ -132,26 +301,63 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Kind words",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How far ahead should we book?",
+                    "answer": "Most couples book 9 to 12 months ahead — we take a 30% deposit to hold the date."
+                  },
+                  {
+                    "question": "Do you travel?",
+                    "answer": "Anywhere in South Africa; travel is free within 80 km of Johannesburg."
+                  },
+                  {
+                    "question": "Do we get the raw files?",
+                    "answer": "No — but you get every good photo, fully edited, in high resolution."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Booking, travel and files.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "date",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Planning something special?",
-                "text": "Tell me your date and I’ll check availability.",
-                "buttonLabel": "Check my dates",
-                "buttonHref": "/contact"
+                "heading": "Is your date still free?",
+                "text": "Tell us the date and venue — we’ll reply within a day.",
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "layout": "photo",
+                "kicker": "Enquire",
+                "image": "/images/templates/events-photographer/tree-1600.webp",
+                "imageAlt": "Bride and groom framed by the trees"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
             }
           ]
         }
@@ -171,53 +377,108 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Check my dates",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
+                "layout": "runway",
                 "heading": "Portfolio",
-                "text": "A selection of weddings, events and portraits."
+                "text": "Weddings, families and portraits from the last year.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the portfolio",
+                "secondaryHref": "/portfolio",
+                "facts": [
+                  {
+                    "text": "Weddings from R14,500"
+                  },
+                  {
+                    "text": "Gallery in three weeks"
+                  },
+                  {
+                    "text": "Travel anywhere in SA"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-photographer/bench-1600.webp",
+                    "alt": "The couple laughing on a garden bench"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/kente-1600.webp",
+                    "alt": "A portrait in a kente dress"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/mother-1600.webp",
+                    "alt": "A mother cradling her baby"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "portfolio",
-              "type": "Portfolio",
-              "version": 1,
-              "props": {
-                "heading": "Stories",
-                "intro": "",
-                "projects": []
-              }
-            },
-            {
-              "id": "gallery",
+              "id": "all",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Gallery",
+                "heading": "Portfolio",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/events-photographer/hero-1600.webp",
-                    "alt": "A couple photographed at golden hour"
+                    "src": "/images/templates/events-photographer/couple-1600.webp",
+                    "alt": "A bride and groom under a tree in the garden"
                   },
                   {
-                    "src": "/images/templates/events-photographer/shot-1-1600.webp",
-                    "alt": "A bride getting ready"
+                    "src": "/images/templates/events-photographer/walk-1600.webp",
+                    "alt": "The couple walking hand in hand"
                   },
                   {
-                    "src": "/images/templates/events-photographer/shot-2-1600.webp",
-                    "alt": "Guests celebrating at a reception"
+                    "src": "/images/templates/events-photographer/bench-1600.webp",
+                    "alt": "The couple laughing on a garden bench"
                   },
                   {
-                    "src": "/images/templates/events-photographer/shot-3-1600.webp",
-                    "alt": "A portrait in natural light"
+                    "src": "/images/templates/events-photographer/dress-1600.webp",
+                    "alt": "The bride’s dress spread across the lawn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/tree-1600.webp",
+                    "alt": "Bride and groom framed by the trees"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/party-1600.webp",
+                    "alt": "The bridesmaids in red"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/robes-1600.webp",
+                    "alt": "The bride and her friends getting ready"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/family-1600.webp",
+                    "alt": "A family portrait with a newborn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/home-1600.webp",
+                    "alt": "Parents and children on the couch at home"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/dad-1600.webp",
+                    "alt": "A father holding his newborn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/kente-1600.webp",
+                    "alt": "A portrait in a kente dress"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/bride-1600.webp",
+                    "alt": "A bride smiling in soft light"
                   }
                 ]
               }
@@ -226,15 +487,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
             }
           ]
         }
       },
       {
-        "key": "packages",
-        "title": "Packages",
-        "slug": "packages",
+        "key": "weddings",
+        "title": "Weddings",
+        "slug": "weddings",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -246,28 +510,464 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Check my dates",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "intro",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "Weddings",
+                "text": "From getting ready to the last dance.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the portfolio",
+                "secondaryHref": "/portfolio",
+                "facts": [
+                  {
+                    "text": "Weddings from R14,500"
+                  },
+                  {
+                    "text": "Gallery in three weeks"
+                  },
+                  {
+                    "text": "Travel anywhere in SA"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-photographer/walk-1600.webp",
+                    "alt": "The couple walking hand in hand"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/dress-1600.webp",
+                    "alt": "The bride’s dress spread across the lawn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/robes-1600.webp",
+                    "alt": "The bride and her friends getting ready"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your wedding day",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Getting ready",
+                    "text": "Details, dresses and nervous laughs."
+                  },
+                  {
+                    "title": "Ceremony",
+                    "text": "Unobtrusive, no flash."
+                  },
+                  {
+                    "title": "Portraits",
+                    "text": "30 minutes in the best light."
+                  },
+                  {
+                    "title": "Reception",
+                    "text": "Speeches, dances and the party."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "traditional",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Packages",
-                "text": "Every booking is different — ask for a quote tailored to your day."
+                "heading": "Traditional and white weddings",
+                "text": "Many of our couples have two ceremonies — a traditional wedding and a white wedding — sometimes in different provinces. We photograph both, and our packages can be split across two days."
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "footer",
+              "type": "Footer",
               "version": 1,
               "props": {
-                "heading": "Packages",
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "families",
+        "title": "Families",
+        "slug": "families",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "Families & newborns",
+                "text": "At home, outdoors or in the studio.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the portfolio",
+                "secondaryHref": "/portfolio",
+                "facts": [
+                  {
+                    "text": "Weddings from R14,500"
+                  },
+                  {
+                    "text": "Gallery in three weeks"
+                  },
+                  {
+                    "text": "Travel anywhere in SA"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-photographer/family-1600.webp",
+                    "alt": "A family portrait with a newborn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/dad-1600.webp",
+                    "alt": "A father holding his newborn"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/newborn-1600.webp",
+                    "alt": "A newborn sleeping in a soft wrap"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Family prices",
                 "intro": "",
-                "items": []
+                "note": "",
+                "items": [
+                  {
+                    "name": "Family session",
+                    "description": "1 hour, 40 edited photos.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Newborn session",
+                    "description": "In your home, first two weeks.",
+                    "duration": "2–3 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Milestone portrait",
+                    "description": "Birthdays, graduations, anniversaries.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Extended family",
+                    "description": "Up to 20 people.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "process",
+        "title": "How it works",
+        "slug": "process",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "How it works",
+                "text": "From first message to framed prints.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the portfolio",
+                "secondaryHref": "/portfolio",
+                "facts": [
+                  {
+                    "text": "Weddings from R14,500"
+                  },
+                  {
+                    "text": "Gallery in three weeks"
+                  },
+                  {
+                    "text": "Travel anywhere in SA"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-photographer/tree-1600.webp",
+                    "alt": "Bride and groom framed by the trees"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/home-1600.webp",
+                    "alt": "Parents and children on the couch at home"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/kente-1600.webp",
+                    "alt": "A portrait in a kente dress"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Enquire",
+                    "text": "Tell us your date and plans."
+                  },
+                  {
+                    "title": "Book",
+                    "text": "A 30% deposit holds the date."
+                  },
+                  {
+                    "title": "Plan",
+                    "text": "A call a month before to plan timings."
+                  },
+                  {
+                    "title": "Deliver",
+                    "text": "An online gallery in three weeks."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "About Zuri",
+                "text": "“Zuri” means beautiful. That’s what we look for in every frame.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the portfolio",
+                "secondaryHref": "/portfolio",
+                "facts": [
+                  {
+                    "text": "Weddings from R14,500"
+                  },
+                  {
+                    "text": "Gallery in three weeks"
+                  },
+                  {
+                    "text": "Travel anywhere in SA"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-photographer/bride-1600.webp",
+                    "alt": "A bride smiling in soft light"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/mother-1600.webp",
+                    "alt": "A mother cradling her baby"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/couple-1600.webp",
+                    "alt": "A bride and groom under a tree in the garden"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I started photographing my cousins’ weddings with a borrowed camera. Ten years later, Zuri is a team of three, and we still treat every wedding like it’s family.",
+                "signature": "Naledi Dube, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "FAQs",
+                "text": "Booking, travel, files and prints.",
+                "primaryLabel": "Check my date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the portfolio",
+                "secondaryHref": "/portfolio",
+                "facts": [
+                  {
+                    "text": "Weddings from R14,500"
+                  },
+                  {
+                    "text": "Gallery in three weeks"
+                  },
+                  {
+                    "text": "Travel anywhere in SA"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-photographer/robes-1600.webp",
+                    "alt": "The bride and her friends getting ready"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/party-1600.webp",
+                    "alt": "The bridesmaids in red"
+                  },
+                  {
+                    "src": "/images/templates/events-photographer/dress-1600.webp",
+                    "alt": "The bride’s dress spread across the lawn"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -278,12 +978,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "How do I book?",
-                    "answer": "Get in touch with your date and I’ll confirm availability."
+                    "question": "How do we book?",
+                    "answer": "A 30% deposit holds the date."
                   },
                   {
-                    "question": "When will we receive our photos?",
-                    "answer": "Tell clients how long you take to deliver photos."
+                    "question": "Do you travel?",
+                    "answer": "Yes, anywhere in South Africa."
+                  },
+                  {
+                    "question": "When do we get photos?",
+                    "answer": "Sneak peeks in 48 hours; the gallery in three weeks."
+                  },
+                  {
+                    "question": "Do you do video?",
+                    "answer": "Through our partner videographer."
+                  },
+                  {
+                    "question": "Can we print?",
+                    "answer": "Yes, through our professional lab."
+                  },
+                  {
+                    "question": "What if it rains?",
+                    "answer": "We have a plan B for every venue."
                   }
                 ]
               }
@@ -292,15 +1008,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "enquire",
+        "title": "Enquire",
+        "slug": "enquire",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -312,9 +1031,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Check my dates",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Check my date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -322,24 +1042,49 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Check my dates",
-                "intro": "Tell me about your event.",
+                "heading": "Check my date",
+                "intro": "Tell us about your plans — we’ll reply within a day.",
                 "services": [
                   {
                     "name": "Wedding"
                   },
                   {
-                    "name": "Event"
+                    "name": "Family session"
+                  },
+                  {
+                    "name": "Newborn"
                   },
                   {
                     "name": "Portrait"
                   },
                   {
-                    "name": "Something else"
+                    "name": "Event"
                   }
                 ],
-                "detailsLabel": "Date, place and what you have in mind",
-                "submitLabel": "Send request"
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Check my date",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Venue or area",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Number of guests",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -347,8 +1092,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Other ways to reach me",
-                "intro": "",
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -359,11 +1104,171 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Wedding, family and portrait photography in Johannesburg and across South Africa — natural, joyful and printed to last."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Zuri Studio",
+      "place": "Johannesburg",
+      "blocks": {
+        "home:packages": {
+          "items": [
+            {
+              "name": "Wedding essentials",
+              "price": 1450000,
+              "from": false,
+              "inclusions": "6 hours of coverage\n400+ edited photos\nOnline gallery for guests",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Check my date",
+              "buttonHref": "/enquire"
+            },
+            {
+              "name": "Wedding story",
+              "price": 2450000,
+              "from": false,
+              "inclusions": "Full day, two photographers\n700+ edited photos\nA 30 × 30 cm album",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Check my date",
+              "buttonHref": "/enquire"
+            },
+            {
+              "name": "Family session",
+              "price": 295000,
+              "from": false,
+              "inclusions": "1 hour at home or outdoors\n40 edited photos\nThree prints",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a session",
+              "buttonHref": "/enquire"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "We cried looking at our gallery. Naledi caught every moment we didn’t even know happened.",
+              "name": "Thabo & Lindi",
+              "detail": "Wedding, Magaliesberg",
+              "rating": 5
+            },
+            {
+              "quote": "So patient with our newborn — and the photos are on every wall in our house.",
+              "name": "The Okafor family",
+              "detail": "Newborn session",
+              "rating": 5
+            },
+            {
+              "quote": "She made my 70-year-old mother feel like a model.",
+              "name": "Busisiwe N.",
+              "detail": "Family portrait",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        },
+        "portfolio:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        },
+        "weddings:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        },
+        "families:prices": {
+          "items": [
+            {
+              "name": "Family session",
+              "description": "1 hour, 40 edited photos.",
+              "duration": "1 hr",
+              "price": 295000,
+              "from": false
+            },
+            {
+              "name": "Newborn session",
+              "description": "In your home, first two weeks.",
+              "duration": "2–3 hrs",
+              "price": 395000,
+              "from": false
+            },
+            {
+              "name": "Milestone portrait",
+              "description": "Birthdays, graduations, anniversaries.",
+              "duration": "45 min",
+              "price": 195000,
+              "from": false
+            },
+            {
+              "name": "Extended family",
+              "description": "Up to 20 people.",
+              "duration": "2 hrs",
+              "price": 495000,
+              "from": false
+            }
+          ]
+        },
+        "families:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        },
+        "process:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        },
+        "about:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        },
+        "faqs:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        },
+        "enquire:contact": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "082 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": ""
+        },
+        "enquire:footer": {
+          "address": "Studio 4, 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0060",
+          "whatsapp": "082 000 0060",
+          "email": "hello@zuristudio.co.za",
+          "hours": "Studio by appointment\nShoots seven days a week"
+        }
+      }
+    }
   }
 }
