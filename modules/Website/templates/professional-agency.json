@@ -3,13 +3,14 @@
   "key": "professional-agency",
   "name": "Agency / consultancy",
   "position": 2,
-  "description": "Bold and modern, for agencies, studios and consultants.",
+  "description": "Signature manifesto: a creative agency — one huge statement and a round team photo, the work, services and packages, how projects run, the team and a brief to send.",
   "definition": {
     "branding": {
-      "primary": "#7C3AED",
-      "secondary": "#0F172A",
-      "font_pairing": "technical",
-      "corners": "round"
+      "primary": "#F2545B",
+      "secondary": "#0B0B0B",
+      "font_pairing": "market",
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
@@ -24,12 +25,32 @@
           "page": "services"
         },
         {
-          "label": "Contact",
+          "label": "How we work",
           "type": "page",
-          "page": "contact"
+          "page": "process"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "Careers",
+          "type": "page",
+          "page": "careers"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Start a project",
+          "type": "page",
+          "page": "brief"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Creative agency in Johannesburg — brand, websites and social",
+        "seo_description": "Brand identity, websites and social campaigns for African businesses, from a studio.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,8 +85,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Start a project",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,66 +95,214 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "We help good businesses grow",
-                "text": "Strategy, design and digital work that brings in customers.",
+                "layout": "manifesto",
+                "heading": "We make African brands impossible to ignore.",
+                "text": "Brand identity, websites and social campaigns for businesses that want to be noticed — strategy first, then work that people stop scrolling for.",
                 "primaryLabel": "Start a project",
-                "primaryHref": "/contact",
-                "secondaryLabel": "See our work",
+                "primaryHref": "/brief",
+                "secondaryLabel": "See the work",
                 "secondaryHref": "/work",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "facts": [
+                  {
+                    "text": "Brand"
+                  },
+                  {
+                    "text": "Web"
+                  },
+                  {
+                    "text": "Social"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/hero-1600.webp",
+                    "alt": "The team in front of a blue backdrop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Creative studio · Braamfontein"
               }
             },
             {
-              "id": "portfolio",
-              "type": "Portfolio",
+              "id": "clients",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Selected work",
-                "intro": "",
-                "projects": []
-              }
-            },
-            {
-              "id": "how",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "How we work",
-                "intro": "",
                 "items": [
                   {
-                    "icon": "check",
-                    "title": "Clear plans",
-                    "text": "Agreed goals, scope and timelines before we begin."
+                    "text": "Brand identity"
                   },
                   {
-                    "icon": "users",
-                    "title": "A small, senior team",
-                    "text": "The people you meet are the people who do the work."
+                    "text": "Websites"
                   },
                   {
-                    "icon": "star",
-                    "title": "Work that performs",
-                    "text": "Measured against the results you care about."
+                    "text": "Social campaigns"
+                  },
+                  {
+                    "text": "Packaging"
+                  },
+                  {
+                    "text": "Launch strategy"
+                  },
+                  {
+                    "text": "Content"
                   }
                 ]
               }
             },
             {
-              "id": "studio",
-              "type": "ImageText",
+              "id": "work",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Who we are",
-                "text": "Tell visitors about your team, your approach and the kind of clients you love working with.",
-                "image": "/images/templates/professional-agency/studio-1600.webp",
-                "imageAlt": "The team at work in the studio",
-                "imageSide": "left",
-                "buttonLabel": "About us",
-                "buttonHref": "/services"
+                "heading": "Selected work",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/brainstorm-1600.webp",
+                    "alt": "Brainstorming around the table"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/headsets-1600.webp",
+                    "alt": "The social team on a campaign launch"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/table-1600.webp",
+                    "alt": "A strategy session around a big table"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/studio-1600.webp",
+                    "alt": "The studio from above, everyone at work"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/desk-1600.webp",
+                    "alt": "Designers working side by side"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/four-1600.webp",
+                    "alt": "Four of the team around one laptop"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Work",
+                "linkLabel": "All work",
+                "linkHref": "/work"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Services",
+                "heading": "What we do",
+                "intro": "Prices are a guide — every proposal is written for your project.",
+                "items": [
+                  {
+                    "title": "Brand identity",
+                    "text": "Strategy, name, logo, voice and guidelines.",
+                    "image": "/images/templates/professional-agency/table-1600.webp",
+                    "imageAlt": "A strategy session around a big table",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Websites",
+                    "text": "Fast, beautiful sites that sell.",
+                    "image": "/images/templates/professional-agency/focus-1600.webp",
+                    "imageAlt": "A designer at her screen",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Social & content",
+                    "text": "Monthly content, campaigns and community.",
+                    "image": "/images/templates/professional-agency/headsets-1600.webp",
+                    "imageAlt": "The social team on a campaign launch",
+                    "price": 0,
+                    "linkHref": "/services"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "How we think",
+                "text": "Every project starts with one question: what should people feel, and do, when they meet your brand? Everything else — the logo, the site, the posts — answers it.",
+                "signature": "",
+                "linkLabel": "How we work",
+                "linkHref": "/process"
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Popular packages",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Launch kit",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Logo & identity\nOne-page site\nLaunch social posts",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Start a project",
+                    "buttonHref": "/brief"
+                  },
+                  {
+                    "name": "Brand & web",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Full identity & guidelines\nFive-page website\nCopywriting",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Start a project",
+                    "buttonHref": "/brief"
+                  },
+                  {
+                    "name": "Always on",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Monthly content plan\n20 posts & 4 reels\nReporting",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Start a project",
+                    "buttonHref": "/brief"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "process",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How projects run",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Brief",
+                    "text": "A call and a written brief."
+                  },
+                  {
+                    "title": "Strategy",
+                    "text": "Who it’s for and what it must do."
+                  },
+                  {
+                    "title": "Design",
+                    "text": "Two rounds of concepts and refinements."
+                  },
+                  {
+                    "title": "Launch",
+                    "text": "Handover, files and a launch plan."
+                  }
+                ]
               }
             },
             {
@@ -140,26 +310,48 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Client feedback",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The studio",
+                "intro": "Twelve people who care a lot about details.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
+              }
+            },
+            {
+              "id": "brief",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Have a project in mind?",
-                "text": "Tell us about it.",
+                "heading": "Got a project? Let’s talk.",
+                "text": "Send a brief — we reply within a day with questions, not a sales pitch.",
                 "buttonLabel": "Start a project",
-                "buttonHref": "/contact"
+                "buttonHref": "/brief",
+                "layout": "photo",
+                "kicker": "Brief",
+                "image": "/images/templates/professional-agency/handshake-1600.webp",
+                "imageAlt": "A handshake after a pitch"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
             }
           ]
         }
@@ -180,44 +372,95 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Start a project",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Our work",
-                "text": "A selection of projects for clients we’re proud to work with. Get in touch to talk about yours."
+                "layout": "manifesto",
+                "heading": "Work that gets noticed.",
+                "text": "Brands, websites and campaigns from the last two years.",
+                "primaryLabel": "Start a project",
+                "primaryHref": "/brief",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Brand"
+                  },
+                  {
+                    "text": "Web"
+                  },
+                  {
+                    "text": "Social"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/studio-1600.webp",
+                    "alt": "The studio from above, everyone at work"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "portfolio",
-              "type": "Portfolio",
+              "id": "work",
+              "type": "Gallery",
               "version": 1,
               "props": {
                 "heading": "Projects",
                 "intro": "",
-                "projects": []
-              }
-            },
-            {
-              "id": "accred",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Clients and partners",
-                "intro": "Add the logos of clients and partners you’re allowed to show.",
-                "items": []
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/brainstorm-1600.webp",
+                    "alt": "Brainstorming around the table"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/headsets-1600.webp",
+                    "alt": "The social team on a campaign launch"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/table-1600.webp",
+                    "alt": "A strategy session around a big table"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/studio-1600.webp",
+                    "alt": "The studio from above, everyone at work"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/desk-1600.webp",
+                    "alt": "Designers working side by side"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/four-1600.webp",
+                    "alt": "Four of the team around one laptop"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/team-1600.webp",
+                    "alt": "Colleagues talking over a laptop"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/handshake-1600.webp",
+                    "alt": "A handshake after a pitch"
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
             }
           ]
         }
@@ -238,66 +481,131 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Start a project",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Brand, web and social.",
+                "text": "Strategy first, then design that answers it.",
+                "primaryLabel": "Start a project",
+                "primaryHref": "/brief",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Brand"
+                  },
+                  {
+                    "text": "Web"
+                  },
+                  {
+                    "text": "Social"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/desk-1600.webp",
+                    "alt": "Designers working side by side"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
+                "heading": "Guide prices",
                 "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "name": "Strategy",
-                    "description": "Positioning, planning and research",
+                    "name": "Brand identity",
+                    "description": "Strategy to guidelines.",
+                    "duration": "6 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Website",
+                    "description": "Five pages, copy included.",
+                    "duration": "6 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Social & content",
+                    "description": "Per month.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Design",
-                    "description": "Brand identity and design",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Digital",
-                    "description": "Websites, campaigns and content",
-                    "duration": "",
+                    "name": "Packaging",
+                    "description": "Per product range.",
+                    "duration": "4 weeks",
                     "price": 0,
                     "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "also",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Packages",
+                "heading": "We also do",
                 "intro": "",
-                "items": []
+                "items": [
+                  {
+                    "icon": "camera",
+                    "title": "Photography",
+                    "text": "Product and team shoots."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Copywriting",
+                    "text": "Sites, ads and packaging."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Launch strategy",
+                    "text": "Plans that make noise."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Workshops",
+                    "text": "Brand days for your team."
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "process",
+        "title": "How we work",
+        "slug": "process",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -310,8 +618,391 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Start a project",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "How we work, step by step.",
+                "text": "Clear stages, fixed prices, and no surprises.",
+                "primaryLabel": "Start a project",
+                "primaryHref": "/brief",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Brand"
+                  },
+                  {
+                    "text": "Web"
+                  },
+                  {
+                    "text": "Social"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/table-1600.webp",
+                    "alt": "A strategy session around a big table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "The process",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Brief & proposal",
+                    "text": "Fixed price and timeline."
+                  },
+                  {
+                    "title": "Discovery",
+                    "text": "Your customers and competitors."
+                  },
+                  {
+                    "title": "Concepts",
+                    "text": "Two routes, presented in person."
+                  },
+                  {
+                    "title": "Delivery",
+                    "text": "Every file, and a guide to use them."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pay",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Payments",
+                "text": "Half to start, half on delivery. Monthly retainers are billed at the start of each month, with a three-month minimum."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start a project",
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Twelve people. One loud studio.",
+                "text": "Founded in Braamfontein in 2018.",
+                "primaryLabel": "Start a project",
+                "primaryHref": "/brief",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Brand"
+                  },
+                  {
+                    "text": "Web"
+                  },
+                  {
+                    "text": "Social"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/huddle-1600.webp",
+                    "alt": "A team huddle before a launch"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We started Loud because African brands were being designed to look like everyone else. Our work is proudly from here — and built to compete anywhere.",
+                "signature": "Thabo Ndlovu",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "studio",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The studio",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/focus-1600.webp",
+                    "alt": "A designer at her screen"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/braids-1600.webp",
+                    "alt": "A developer typing at her keyboard"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/desk-1600.webp",
+                    "alt": "Designers working side by side"
+                  },
+                  {
+                    "src": "/images/templates/professional-agency/team-1600.webp",
+                    "alt": "Colleagues talking over a laptop"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "careers",
+        "title": "Careers",
+        "slug": "careers",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start a project",
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Come and make noise with us.",
+                "text": "We hire designers, developers and writers twice a year.",
+                "primaryLabel": "Send your portfolio",
+                "primaryHref": "/brief",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Brand"
+                  },
+                  {
+                    "text": "Web"
+                  },
+                  {
+                    "text": "Social"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/team-1600.webp",
+                    "alt": "Colleagues talking over a laptop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "jobs",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Working at Loud",
+                "text": "We hire for curiosity and craft. Juniors get a mentor, a real project in their first month and Friday afternoons for their own work. Everyone gets a learning budget, two studio days a week and a proper December break. Send your portfolio any time — we read every one."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start a project",
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Questions, answered.",
+                "text": "Budgets, timelines and how we work.",
+                "primaryLabel": "Start a project",
+                "primaryHref": "/brief",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Brand"
+                  },
+                  {
+                    "text": "Web"
+                  },
+                  {
+                    "text": "Social"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-agency/four-1600.webp",
+                    "alt": "Four of the team around one laptop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What’s your minimum budget?",
+                    "answer": "R25,000 for a project."
+                  },
+                  {
+                    "question": "How long does a brand take?",
+                    "answer": "About six weeks."
+                  },
+                  {
+                    "question": "Do you work outside Johannesburg?",
+                    "answer": "Across Africa, online."
+                  },
+                  {
+                    "question": "Do you do retainers?",
+                    "answer": "Yes, from R14,000 a month."
+                  },
+                  {
+                    "question": "Who owns the work?",
+                    "answer": "You do, on final payment."
+                  },
+                  {
+                    "question": "Can you work with our team?",
+                    "answer": "Yes — we often do."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "brief",
+        "title": "Start a project",
+        "slug": "brief",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start a project",
+                "buttonHref": "/brief",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -320,20 +1011,48 @@
               "version": 1,
               "props": {
                 "heading": "Start a project",
-                "intro": "Tell us what you’re planning and we’ll be in touch.",
+                "intro": "Tell us about it — we reply within a day with questions.",
                 "services": [
                   {
-                    "name": "Strategy"
+                    "name": "Brand identity"
                   },
                   {
-                    "name": "Design"
+                    "name": "Website"
                   },
                   {
-                    "name": "Digital"
+                    "name": "Social & content"
+                  },
+                  {
+                    "name": "Packaging"
+                  },
+                  {
+                    "name": "Something else"
                   }
                 ],
-                "detailsLabel": "Tell us about your project",
-                "submitLabel": "Send request"
+                "detailsLabel": "Tell us about the project",
+                "submitLabel": "Send brief",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Company",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Budget",
+                    "type": "choice",
+                    "choices": "Under R50,000, R50,000–R150,000, Over R150,000",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Launch date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -341,8 +1060,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Other ways to reach us",
-                "intro": "",
+                "heading": "Visit the studio",
+                "intro": "Coffee’s on us.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -353,11 +1072,224 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Loud Studio",
+      "place": "Braamfontein",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Brand identity",
+              "text": "Strategy, name, logo, voice and guidelines.",
+              "image": "/images/templates/professional-agency/table-1600.webp",
+              "imageAlt": "A strategy session around a big table",
+              "price": 4500000,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Websites",
+              "text": "Fast, beautiful sites that sell.",
+              "image": "/images/templates/professional-agency/focus-1600.webp",
+              "imageAlt": "A designer at her screen",
+              "price": 3800000,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Social & content",
+              "text": "Monthly content, campaigns and community.",
+              "image": "/images/templates/professional-agency/headsets-1600.webp",
+              "imageAlt": "The social team on a campaign launch",
+              "price": 1400000,
+              "linkHref": "/services"
+            }
+          ]
+        },
+        "home:packages": {
+          "items": [
+            {
+              "name": "Launch kit",
+              "price": 3500000,
+              "from": false,
+              "inclusions": "Logo & identity\nOne-page site\nLaunch social posts",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Start a project",
+              "buttonHref": "/brief"
+            },
+            {
+              "name": "Brand & web",
+              "price": 8500000,
+              "from": false,
+              "inclusions": "Full identity & guidelines\nFive-page website\nCopywriting",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Start a project",
+              "buttonHref": "/brief"
+            },
+            {
+              "name": "Always on",
+              "price": 1400000,
+              "from": false,
+              "inclusions": "Monthly content plan\n20 posts & 4 reels\nReporting",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Start a project",
+              "buttonHref": "/brief"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "They found our brand’s voice in a week. Sales in the first month doubled.",
+              "name": "Neo M.",
+              "detail": "Founder, skincare brand",
+              "rating": 5
+            },
+            {
+              "quote": "The site launched on time, and it’s the fastest in our industry.",
+              "name": "Kabelo D.",
+              "detail": "Logistics company",
+              "rating": 5
+            },
+            {
+              "quote": "Our reels went from 2,000 views to 200,000.",
+              "name": "Ama O.",
+              "detail": "Restaurant group",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Thabo Ndlovu",
+              "role": "Creative director",
+              "bio": "Brand strategy and identity.",
+              "photo": "/images/templates/professional-agency/focus-1600.webp"
+            },
+            {
+              "name": "Zanele Khoza",
+              "role": "Head of web",
+              "bio": "Websites that load fast and sell.",
+              "photo": "/images/templates/professional-agency/braids-1600.webp"
+            },
+            {
+              "name": "Kwame Asante",
+              "role": "Head of social",
+              "bio": "Content and campaigns.",
+              "photo": "/images/templates/professional-agency/huddle-1600.webp"
+            }
+          ]
+        },
+        "home:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        },
+        "home:promise": {
+          "signature": "Thabo Ndlovu, creative director"
+        },
+        "work:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        },
+        "services:prices": {
+          "items": [
+            {
+              "name": "Brand identity",
+              "description": "Strategy to guidelines.",
+              "duration": "6 weeks",
+              "price": 4500000,
+              "from": true
+            },
+            {
+              "name": "Website",
+              "description": "Five pages, copy included.",
+              "duration": "6 weeks",
+              "price": 3800000,
+              "from": true
+            },
+            {
+              "name": "Social & content",
+              "description": "Per month.",
+              "duration": "",
+              "price": 1400000,
+              "from": true
+            },
+            {
+              "name": "Packaging",
+              "description": "Per product range.",
+              "duration": "4 weeks",
+              "price": 2800000,
+              "from": true
+            }
+          ]
+        },
+        "services:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        },
+        "process:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        },
+        "about:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        },
+        "careers:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        },
+        "faqs:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        },
+        "brief:contact": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "071 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": ""
+        },
+        "brief:footer": {
+          "address": "Studio 4, 73 Juta Street, Braamfontein",
+          "phone": "011 000 0038",
+          "whatsapp": "071 000 0038",
+          "email": "hello@loudstudio.africa",
+          "hours": "Mon–Fri 09:00–18:00"
+        }
+      }
+    }
   }
 }

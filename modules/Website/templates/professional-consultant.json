@@ -3,28 +3,59 @@
   "key": "professional-consultant",
   "name": "Consultant & coach",
   "position": 3,
-  "description": "Personal and credible: one expert, their offer, results and a discovery call.",
+  "description": "Signature portrait: a coach or consultant — a tall portrait with results beside it, programmes and prices, speaking, the method, client stories and a discovery call.",
   "definition": {
     "branding": {
-      "primary": "#1E293B",
-      "secondary": "#EAB308",
-      "font_pairing": "editorial",
-      "corners": "square"
+      "primary": "#6B2D5C",
+      "secondary": "#C9B6E4",
+      "font_pairing": "couture",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Services",
+          "label": "Programmes",
           "type": "page",
-          "page": "services"
+          "page": "programmes"
         },
         {
-          "label": "Book a call",
+          "label": "Workshops",
           "type": "page",
-          "page": "call"
+          "page": "workshops"
+        },
+        {
+          "label": "Speaking",
+          "type": "page",
+          "page": "speaking"
+        },
+        {
+          "label": "Method",
+          "type": "page",
+          "page": "method"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Business consultant and coach",
-        "seo_description": null,
+        "seo_title": "Leadership coach — coaching for women leaders and teams | {{business}}",
+        "seo_description": "Leadership coaching for women stepping into bigger roles, and team workshops. ICF certified, and online.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +89,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a call",
-                "buttonHref": "/call",
-                "sticky": true
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,91 +100,168 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Clarity for your next move",
-                "text": "I help small-business owners and teams plan, grow and lead — practical advice, no jargon.",
-                "primaryLabel": "Book a call",
-                "primaryHref": "/call",
-                "secondaryLabel": "How I help",
-                "secondaryHref": "/services",
-                "facts": [],
-                "images": [
+                "layout": "portrait",
+                "heading": "Lead with clarity. Grow with confidence.",
+                "text": "Leadership coaching for women stepping into bigger roles — and workshops for the teams they lead. One-to-one in Johannesburg or online.",
+                "primaryLabel": "Book a discovery call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
                   {
-                    "src": "/images/templates/professional-consultant/hero-1600.webp",
-                    "alt": "A consultant speaking with a client"
+                    "text": "300+ leaders coached"
+                  },
+                  {
+                    "text": "90% promoted within a year"
+                  },
+                  {
+                    "text": "ICF certified"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/portrait-1600.webp",
+                    "alt": "Thandeka in a red dress, reading in her office"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/tablet-1600.webp",
+                    "alt": "Thandeka with her tablet between sessions"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Leadership coach · Johannesburg"
               }
             },
             {
-              "id": "clients",
-              "type": "Logos",
+              "id": "promise",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "Clients I’ve worked with",
-                "items": []
+                "kicker": "Why I coach",
+                "text": "I spent fifteen years as the only woman in the boardroom. Now I help the next generation get there faster — and stay there on their own terms.",
+                "signature": "Thandeka Moyo",
+                "linkLabel": "My story",
+                "linkHref": "/about"
               }
             },
             {
-              "id": "offer",
-              "type": "FeatureGrid",
+              "id": "programmes",
+              "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "How I help",
-                "intro": "",
+                "heading": "Programmes",
+                "intro": "Companies can pay for programmes; I’ll send an invoice to your HR team.",
                 "items": [
                   {
-                    "icon": "star",
-                    "title": "Strategy",
-                    "text": "A clear plan for the next 12 months."
+                    "name": "Clarity session",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "90 minutes, one-to-one\nA written action plan",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
                   },
                   {
-                    "icon": "users",
-                    "title": "Leadership coaching",
-                    "text": "One-to-one, for owners and managers."
+                    "name": "Leadership programme",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Six months, twelve sessions\nWhatsApp support between sessions\n360° feedback",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book a call",
+                    "buttonHref": "/booking"
                   },
                   {
-                    "icon": "sparkles",
-                    "title": "Workshops",
-                    "text": "Half- or full-day sessions with your team."
+                    "name": "Team workshop",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "A full day for up to 20\nPre-work and follow-up",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Enquire",
+                    "buttonHref": "/booking"
                   }
                 ]
               }
             },
             {
-              "id": "workshops",
-              "type": "ImageText",
+              "id": "ways",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Workshops that change how teams work",
-                "text": "Describe a typical workshop and what teams take away.",
-                "image": "/images/templates/professional-consultant/workshop-1600.webp",
-                "imageAlt": "A workshop with a team",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "how",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "Working together",
+                "kicker": "Ways to work together",
+                "heading": "One-to-one, teams and stages",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Discovery call",
-                    "text": "Free, 30 minutes."
+                    "title": "One-to-one coaching",
+                    "text": "For new managers, directors and founders.",
+                    "image": "/images/templates/professional-consultant/duo-1600.webp",
+                    "imageAlt": "A coaching session in progress",
+                    "price": 0,
+                    "linkHref": "/programmes"
                   },
                   {
-                    "title": "Proposal",
-                    "text": "Scope, timeline and fee."
+                    "title": "Team workshops",
+                    "text": "Trust, feedback and difficult conversations.",
+                    "image": "/images/templates/professional-consultant/group-1600.webp",
+                    "imageAlt": "A team workshop with four women leaders",
+                    "price": 0,
+                    "linkHref": "/workshops"
                   },
                   {
-                    "title": "Work",
-                    "text": "Sessions, check-ins and results."
+                    "title": "Speaking",
+                    "text": "Keynotes on women in leadership.",
+                    "image": "/images/templates/professional-consultant/event-1600.webp",
+                    "imageAlt": "Speaking at a leadership conference",
+                    "price": 0,
+                    "linkHref": "/speaking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "method",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "The CLEAR method",
+                "text": "Every programme follows five steps: Clarity about where you are, Leverage in your strengths, Energy you protect, Action you commit to, and Review you can measure. Simple to remember, hard to fake.",
+                "image": "/images/templates/professional-consultant/lilac-1600.webp",
+                "imageAlt": "Writing a programme at her laptop",
+                "imageSide": "left",
+                "buttonLabel": "How it works",
+                "buttonHref": "/method",
+                "layout": "overlap",
+                "kicker": "The method",
+                "image2": "/images/templates/professional-consultant/talk-1600.webp",
+                "image2Alt": "A one-to-one conversation at the table"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Results",
+                "note": "",
+                "items": [
+                  {
+                    "value": "300+",
+                    "label": "leaders coached"
+                  },
+                  {
+                    "value": "90%",
+                    "label": "promoted within a year"
+                  },
+                  {
+                    "value": "40+",
+                    "label": "companies"
+                  },
+                  {
+                    "value": "12",
+                    "label": "countries"
                   }
                 ]
               }
@@ -162,23 +271,71 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What clients say",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Can my company pay?",
+                    "answer": "Yes — I invoice HR directly."
+                  },
+                  {
+                    "question": "Do you coach online?",
+                    "answer": "Yes, most clients meet on video."
+                  },
+                  {
+                    "question": "How do I know it’s a fit?",
+                    "answer": "The discovery call is free, 30 minutes, and honest."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Payment, online sessions and fit.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "call",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Let’s talk about where you’re going.",
+                "text": "A free, 30-minute discovery call.",
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Start",
+                "image": "/images/templates/professional-consultant/cheer-1600.webp",
+                "imageAlt": "A team celebrating together"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
             }
           ]
         }
       },
       {
-        "key": "services",
-        "title": "Services",
-        "slug": "services",
+        "key": "programmes",
+        "title": "Programmes",
+        "slug": "programmes",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -190,74 +347,106 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a call",
-                "buttonHref": "/call",
-                "sticky": true
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "packages",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Programmes",
+                "text": "One session, six months, or a team — choose your starting point.",
+                "primaryLabel": "Book a discovery call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "300+ leaders coached"
+                  },
+                  {
+                    "text": "90% promoted within a year"
+                  },
+                  {
+                    "text": "ICF certified"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/lilac-1600.webp",
+                    "alt": "Writing a programme at her laptop"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/duo-1600.webp",
+                    "alt": "A coaching session in progress"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "programmes",
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Ways to work with me",
+                "heading": "Programmes",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Strategy day",
+                    "name": "Clarity session",
                     "price": 0,
                     "from": false,
-                    "inclusions": "One day, one plan",
+                    "inclusions": "90 minutes\nAction plan",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Book a call",
-                    "buttonHref": "/call"
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
                   },
                   {
-                    "name": "Coaching",
+                    "name": "Leadership programme",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Monthly one-to-one sessions",
+                    "inclusions": "Six months\nTwelve sessions",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Book a call",
-                    "buttonHref": "/call"
+                    "buttonHref": "/booking"
                   },
                   {
-                    "name": "Team workshop",
+                    "name": "Founder intensive",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Half or full day",
+                    "inclusions": "Three months\nWeekly sessions",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book a call",
-                    "buttonHref": "/call"
+                    "buttonHref": "/booking"
                   }
                 ]
-              }
-            },
-            {
-              "id": "about",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "About me",
-                "text": "Your background, qualifications and why you do this work."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
             }
           ]
         }
       },
       {
-        "key": "call",
-        "title": "Book a call",
-        "slug": "call",
+        "key": "workshops",
+        "title": "Team workshops",
+        "slug": "workshops",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -269,37 +458,513 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a call",
-                "buttonHref": "/call",
-                "sticky": true
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "form",
-              "type": "Form",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "purpose": "enquiry",
-                "heading": "Book a discovery call",
-                "intro": "Tell me a little about your business.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Book my call",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
+                "layout": "portrait",
+                "heading": "Team workshops",
+                "text": "Trust, feedback and difficult conversations — for teams of up to twenty.",
+                "primaryLabel": "Book a discovery call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "label": "Business",
-                    "type": "short",
-                    "choices": "",
-                    "required": "no"
+                    "text": "300+ leaders coached"
                   },
                   {
-                    "label": "What would you like help with?",
-                    "type": "long",
-                    "choices": "",
-                    "required": "yes"
+                    "text": "90% promoted within a year"
+                  },
+                  {
+                    "text": "ICF certified"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/group-1600.webp",
+                    "alt": "A team workshop with four women leaders"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/table-1600.webp",
+                    "alt": "Reviewing a client’s goals"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "topics",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Popular topics",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "users",
+                    "title": "Building trust",
+                    "text": "Why teams stall, and how to restart."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Feedback that lands",
+                    "text": "Give it, take it, use it."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Difficult conversations",
+                    "text": "Say the hard thing kindly."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Leading women",
+                    "text": "For managers of growing teams."
                   }
                 ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "speaking",
+        "title": "Speaking",
+        "slug": "speaking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Speaking",
+                "text": "Keynotes on women in leadership, for conferences and company days.",
+                "primaryLabel": "Enquire about a date",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "300+ leaders coached"
+                  },
+                  {
+                    "text": "90% promoted within a year"
+                  },
+                  {
+                    "text": "ICF certified"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/event-1600.webp",
+                    "alt": "Speaking at a leadership conference"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/pink-1600.webp",
+                    "alt": "Preparing for a client session"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "talks",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Talks",
+                "text": "“The only one in the room” — on leading when you’re different. “Promote yourself” — on visibility without arrogance. “Teams that tell the truth” — on feedback cultures. Each runs 30 to 60 minutes, with Q&A, and can be followed by a half-day workshop for the leadership team so the ideas turn into habits."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "method",
+        "title": "The method",
+        "slug": "method",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "The CLEAR method",
+                "text": "Five steps, measured from the first session to the last.",
+                "primaryLabel": "Book a discovery call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "300+ leaders coached"
+                  },
+                  {
+                    "text": "90% promoted within a year"
+                  },
+                  {
+                    "text": "ICF certified"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/lilac-1600.webp",
+                    "alt": "Writing a programme at her laptop"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/talk-1600.webp",
+                    "alt": "A one-to-one conversation at the table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "clear",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "CLEAR",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Clarity",
+                    "text": "Where you are, honestly."
+                  },
+                  {
+                    "title": "Leverage",
+                    "text": "Your strengths, used on purpose."
+                  },
+                  {
+                    "title": "Energy",
+                    "text": "What you protect and drop."
+                  },
+                  {
+                    "title": "Action & review",
+                    "text": "Commitments you measure."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "About Thandeka",
+                "text": "From the boardroom to coaching — fifteen years in banking, nine years coaching.",
+                "primaryLabel": "Book a discovery call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "300+ leaders coached"
+                  },
+                  {
+                    "text": "90% promoted within a year"
+                  },
+                  {
+                    "text": "ICF certified"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/portrait-1600.webp",
+                    "alt": "Thandeka in a red dress, reading in her office"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/home-1600.webp",
+                    "alt": "Working from her home office"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "My story",
+                "text": "I left a director’s role at a bank to do the work I loved most: helping people find their voice. I’m ICF-certified, a mother of two, and I still answer my own WhatsApps.",
+                "signature": "Thandeka Moyo",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "moments",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Moments",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/event-1600.webp",
+                    "alt": "Speaking at a leadership conference"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/group-1600.webp",
+                    "alt": "A team workshop with four women leaders"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/scarf-1600.webp",
+                    "alt": "A client celebrating a promotion with his team"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/home-1600.webp",
+                    "alt": "Working from her home office"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "FAQs",
+                "text": "Payment, online sessions and confidentiality.",
+                "primaryLabel": "Book a discovery call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "300+ leaders coached"
+                  },
+                  {
+                    "text": "90% promoted within a year"
+                  },
+                  {
+                    "text": "ICF certified"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/home-1600.webp",
+                    "alt": "Working from her home office"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/pink-1600.webp",
+                    "alt": "Preparing for a client session"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Can my company pay?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "Is it confidential?",
+                    "answer": "Completely — even when your company pays."
+                  },
+                  {
+                    "question": "Online or in person?",
+                    "answer": "Both."
+                  },
+                  {
+                    "question": "How long are sessions?",
+                    "answer": "60 to 90 minutes."
+                  },
+                  {
+                    "question": "What if I need to reschedule?",
+                    "answer": "Free with 24 hours’ notice."
+                  },
+                  {
+                    "question": "Are you certified?",
+                    "answer": "ICF PCC."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a discovery call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "book-online",
+              "type": "BookOnline",
+              "version": 1,
+              "props": {
+                "mode": "appointments",
+                "heading": "Book a discovery call",
+                "intro": "Thirty minutes, free, on video.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
               }
             },
             {
@@ -307,8 +972,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact me",
-                "intro": "Speaking and media requests welcome.",
+                "heading": "Contact Thandeka",
+                "intro": "For workshops and speaking, WhatsApp or email.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -319,11 +984,201 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Thandeka Moyo Coaching",
+      "place": "Johannesburg",
+      "blocks": {
+        "home:programmes": {
+          "items": [
+            {
+              "name": "Clarity session",
+              "price": 250000,
+              "from": false,
+              "inclusions": "90 minutes, one-to-one\nA written action plan",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Leadership programme",
+              "price": 3600000,
+              "from": false,
+              "inclusions": "Six months, twelve sessions\nWhatsApp support between sessions\n360° feedback",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Team workshop",
+              "price": 2800000,
+              "from": false,
+              "inclusions": "A full day for up to 20\nPre-work and follow-up",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Enquire",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "home:ways": {
+          "items": [
+            {
+              "title": "One-to-one coaching",
+              "text": "For new managers, directors and founders.",
+              "image": "/images/templates/professional-consultant/duo-1600.webp",
+              "imageAlt": "A coaching session in progress",
+              "price": 250000,
+              "linkHref": "/programmes"
+            },
+            {
+              "title": "Team workshops",
+              "text": "Trust, feedback and difficult conversations.",
+              "image": "/images/templates/professional-consultant/group-1600.webp",
+              "imageAlt": "A team workshop with four women leaders",
+              "price": 2800000,
+              "linkHref": "/workshops"
+            },
+            {
+              "title": "Speaking",
+              "text": "Keynotes on women in leadership.",
+              "image": "/images/templates/professional-consultant/event-1600.webp",
+              "imageAlt": "Speaking at a leadership conference",
+              "price": 0,
+              "linkHref": "/speaking"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Six months with Thandeka and I walked into my director interview knowing I’d get it. I did.",
+              "name": "Naledi K.",
+              "detail": "Director, financial services",
+              "rating": 5
+            },
+            {
+              "quote": "The best team day we’ve ever had — and the changes stuck.",
+              "name": "Peter M.",
+              "detail": "Head of operations",
+              "rating": 5
+            },
+            {
+              "quote": "She asks the questions nobody else dares to.",
+              "name": "Amina B.",
+              "detail": "Founder",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        },
+        "programmes:programmes": {
+          "items": [
+            {
+              "name": "Clarity session",
+              "price": 250000,
+              "from": false,
+              "inclusions": "90 minutes\nAction plan",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Leadership programme",
+              "price": 3600000,
+              "from": false,
+              "inclusions": "Six months\nTwelve sessions",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Founder intensive",
+              "price": 2400000,
+              "from": false,
+              "inclusions": "Three months\nWeekly sessions",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "programmes:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        },
+        "workshops:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        },
+        "speaking:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        },
+        "method:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        },
+        "about:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        },
+        "faqs:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        },
+        "booking:contact": {
+          "address": "44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "071 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@thandekamoyo.co.za",
+          "hours": "Mon–Fri 08:00–18:00"
+        }
+      }
+    }
   }
 }

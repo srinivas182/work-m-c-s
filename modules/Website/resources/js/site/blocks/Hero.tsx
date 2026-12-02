@@ -32,7 +32,8 @@ export type HeroLayout =
   | 'polaroid'
   | 'runway'
   | 'measure'
-  | 'blueprint';
+  | 'blueprint'
+  | 'manifesto';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -85,6 +86,7 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   runway: 3,
   measure: 1,
   blueprint: 1,
+  manifesto: 1,
 };
 
 function AddPhotos({
@@ -1558,6 +1560,52 @@ function Blueprint({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?
   );
 }
 
+/**
+ * Signature — manifesto (Sprint 52): the agency's opening — one statement set as large as the screen allows, its last
+ * words in the brand colour, a round photo of the team tucked into the corner and the facts as a line of tags beneath,
+ * the way the studios on Awwwards open.
+ */
+function Manifesto({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  const words = p.heading.trim().split(/\s+/);
+  const cut = Math.max(1, words.length - 2);
+  return (
+    <section className="s-hero-manifesto overflow-hidden px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto max-w-6xl">
+        <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+        <h1 className="s-display s-manifesto mt-6 text-balance">
+          {words.slice(0, cut).join(' ')}{' '}
+          <span className="text-[var(--s-brand-text)]">{words.slice(cut).join(' ')}</span>
+        </h1>
+        <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+          <div className="max-w-2xl">
+            <p className="text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+              {p.text}
+            </p>
+            <SignatureActions p={p} site={site} onPhoto={false} />
+            {p.facts.length > 0 && (
+              <ul className="mt-8 flex flex-wrap gap-2" aria-label="Quick facts">
+                {p.facts.map((f, i) => (
+                  <li
+                    key={i}
+                    className="rounded-full border border-[var(--s-fg)] px-4 py-1.5 text-sm font-semibold"
+                  >
+                    {f.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {heroImg(
+            photo,
+            'aspect-square w-48 rounded-full object-cover sm:w-64 lg:w-72',
+            '(min-width: 1024px) 288px, 256px',
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -1615,6 +1663,10 @@ export const Hero: BlockDefinition<HeroProps> = {
           label: 'Signature — a tall photo, with your steps along a tape measure',
         },
         { value: 'blueprint', label: 'Signature — words on a drafting grid with a spec sheet' },
+        {
+          value: 'manifesto',
+          label: 'Signature — one statement as large as the screen, a round photo',
+        },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -1715,6 +1767,7 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'runway') return <Runway p={p} site={site} photos={photos} />;
     if (p.layout === 'measure') return <Measure p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'blueprint') return <Blueprint p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'manifesto') return <Manifesto p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

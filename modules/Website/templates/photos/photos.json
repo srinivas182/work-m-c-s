@@ -119,27 +119,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "professional-advisory",
-    "slot": "meeting",
-    "link": "https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/1181396/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "professional-advisory",
-    "slot": "office",
-    "link": "https://images.pexels.com/photos/7841469/pexels-photo-7841469.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-group-people-having-a-meeting-inside-the-office-7841469/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "professional-agency",
-    "slot": "studio",
-    "link": "https://images.pexels.com/photos/20209020/pexels-photo-20209020.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/20209020/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "salon-hair-braids",
     "slot": "work-2",
     "link": "https://images.pexels.com/photos/33664383/pexels-photo-33664383.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -795,20 +774,6 @@
     "slot": "setup",
     "link": "https://images.pexels.com/photos/35884499/pexels-photo-35884499.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/cozy-spa-massage-table-with-candle-and-decor-35884499/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "professional-consultant",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/5905895/pexels-photo-5905895.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/confident-black-woman-in-formal-clothes-5905895/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "professional-consultant",
-    "slot": "workshop",
-    "link": "https://images.pexels.com/photos/6000098/pexels-photo-6000098.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6000098/",
     "licence": "Pexels licence"
   },
   {
@@ -4323,6 +4288,258 @@
     "slot": "cables",
     "link": "https://images.pexels.com/photos/30285845/pexels-photo-30285845.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/30285845/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/5685956/pexels-photo-5685956.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5685956/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "review",
+    "link": "https://images.pexels.com/photos/12911736/pexels-photo-12911736.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12911736/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "laptop",
+    "link": "https://images.pexels.com/photos/5668845/pexels-photo-5668845.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5668845/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "glasses",
+    "link": "https://images.pexels.com/photos/11507562/pexels-photo-11507562.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11507562/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "files",
+    "link": "https://images.pexels.com/photos/12911305/pexels-photo-12911305.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12911305/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "manager",
+    "link": "https://images.pexels.com/photos/5668877/pexels-photo-5668877.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5668877/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "tablet",
+    "link": "https://images.pexels.com/photos/7446590/pexels-photo-7446590.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7446590/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "charts",
+    "link": "https://images.pexels.com/photos/5915200/pexels-photo-5915200.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5915200/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "walk",
+    "link": "https://images.pexels.com/photos/6077545/pexels-photo-6077545.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6077545/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "meeting",
+    "link": "https://images.pexels.com/photos/9301745/pexels-photo-9301745.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301745/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "couple",
+    "link": "https://images.pexels.com/photos/7108446/pexels-photo-7108446.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7108446/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-advisory",
+    "slot": "colleagues",
+    "link": "https://images.pexels.com/photos/9301299/pexels-photo-9301299.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301299/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/9489396/pexels-photo-9489396.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9489396/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "brainstorm",
+    "link": "https://images.pexels.com/photos/9301294/pexels-photo-9301294.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301294/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "huddle",
+    "link": "https://images.pexels.com/photos/9489084/pexels-photo-9489084.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9489084/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "studio",
+    "link": "https://images.pexels.com/photos/9433160/pexels-photo-9433160.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9433160/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "headsets",
+    "link": "https://images.pexels.com/photos/7689856/pexels-photo-7689856.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7689856/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "desk",
+    "link": "https://images.pexels.com/photos/9301193/pexels-photo-9301193.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301193/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "table",
+    "link": "https://images.pexels.com/photos/9301252/pexels-photo-9301252.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301252/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "focus",
+    "link": "https://images.pexels.com/photos/3869652/pexels-photo-3869652.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3869652/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "braids",
+    "link": "https://images.pexels.com/photos/7689676/pexels-photo-7689676.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7689676/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "handshake",
+    "link": "https://images.pexels.com/photos/9301151/pexels-photo-9301151.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301151/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/8547282/pexels-photo-8547282.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8547282/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-agency",
+    "slot": "four",
+    "link": "https://images.pexels.com/photos/9301197/pexels-photo-9301197.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301197/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "portrait",
+    "link": "https://images.pexels.com/photos/11396279/pexels-photo-11396279.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11396279/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "tablet",
+    "link": "https://images.pexels.com/photos/11396272/pexels-photo-11396272.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11396272/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "pink",
+    "link": "https://images.pexels.com/photos/8872683/pexels-photo-8872683.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8872683/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "lilac",
+    "link": "https://images.pexels.com/photos/8872698/pexels-photo-8872698.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8872698/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "table",
+    "link": "https://images.pexels.com/photos/10375930/pexels-photo-10375930.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10375930/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "home",
+    "link": "https://images.pexels.com/photos/12911779/pexels-photo-12911779.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12911779/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "group",
+    "link": "https://images.pexels.com/photos/3894376/pexels-photo-3894376.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3894376/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "duo",
+    "link": "https://images.pexels.com/photos/7446595/pexels-photo-7446595.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7446595/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "talk",
+    "link": "https://images.pexels.com/photos/1181606/pexels-photo-1181606.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1181606/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "event",
+    "link": "https://images.pexels.com/photos/8761679/pexels-photo-8761679.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8761679/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "scarf",
+    "link": "https://images.pexels.com/photos/9301465/pexels-photo-9301465.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9301465/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "professional-consultant",
+    "slot": "cheer",
+    "link": "https://images.pexels.com/photos/7793999/pexels-photo-7793999.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7793999/",
     "licence": "Pexels licence"
   }
 ]

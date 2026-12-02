@@ -127,32 +127,7 @@ t.page('timetable', 'Timetable', [blk('timetable', 'ClassTimetable', heading='Ti
 t.page('book', 'Book', [book('Book a class', 'Choose a class and reserve your spot.', mode='classes'), contact('Contact the studio', 'Private classes and events: ask us.'), directions('Find the studio')])
 t.write()
 
-# Professional services — coach or solo consultant
-t = T('professional-services', 'professional-consultant', 'Consultant & coach', 3,
-      'Personal and credible: one expert, their offer, results and a discovery call.', '#1E293B', '#EAB308', 'editorial', 'square')
-t.button = ('Book a call', '/call')
-h = t.img('hero', 'A consultant speaking with a client', 'The consultant, professional portrait or with a client', 'Black businesswoman consultant portrait', 'user')
-w = t.img('workshop', 'A workshop with a team', 'Running a workshop with a team', 'business workshop facilitator Africa', 'presentation')
-t.page('home', 'Home', [
-    hero('split', 'Clarity for your next move', 'I help small-business owners and teams plan, grow and lead — practical advice, no jargon.',
-         ('Book a call', '/call'), ('How I help', '/services'), [h]),
-    logos('clients', 'Clients I’ve worked with'),
-    features('offer', 'How I help', [('star', 'Strategy', 'A clear plan for the next 12 months.'), ('users', 'Leadership coaching', 'One-to-one, for owners and managers.'),
-                                     ('sparkles', 'Workshops', 'Half- or full-day sessions with your team.')]),
-    image_text('workshops', 'Workshops that change how teams work', 'Describe a typical workshop and what teams take away.', w, 'left'),
-    steps('how', 'Working together', [('Discovery call', 'Free, 30 minutes.'), ('Proposal', 'Scope, timeline and fee.'), ('Work', 'Sessions, check-ins and results.')]),
-    reviews('What clients say'),
-], seo_title='Business consultant and coach')
-t.page('services', 'Services', [
-    packages('packages', 'Ways to work with me', [('Strategy day', 'One day, one plan', False, 'Book a call', '/call'),
-                                                   ('Coaching', 'Monthly one-to-one sessions', True, 'Book a call', '/call'),
-                                                   ('Team workshop', 'Half or full day', False, 'Book a call', '/call')]),
-    text('about', 'About me', 'Your background, qualifications and why you do this work.')])
-t.page('call', 'Book a call', [
-    form('enquiry', 'Book a discovery call', 'Tell me a little about your business.',
-         [('Business', 'short', '', 'no'), ('What would you like help with?', 'long', '', 'yes')], submit='Book my call'),
-    contact('Contact me', 'Speaking and media requests welcome.')])
-t.write()
+# Professional services — consultant & coach: scripts/templates/professional.py (Sprint 52, Signature).
 
 # Car mechanics — tyres and fitment centre
 t = T('car-mechanics', 'mechanics-tyres-fitment', 'Tyres & fitment centre', 3,
