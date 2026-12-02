@@ -29,7 +29,9 @@ export type HeroLayout =
   | 'stay'
   | 'feast'
   | 'ticket'
-  | 'polaroid';
+  | 'polaroid'
+  | 'runway'
+  | 'measure';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -77,6 +79,8 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   feast: 3,
   ticket: 1,
   polaroid: 3,
+  runway: 3,
+  measure: 1,
 };
 
 function AddPhotos({
@@ -1414,6 +1418,89 @@ function Polaroid({ p, site, photos }: { p: HeroProps; site: SiteContext; photos
   );
 }
 
+/**
+ * Signature — runway (Sprint 48): the fashion label's opening — the collection's name set huge across the page, then
+ * three portraits staggered like a showroom wall, the words and buttons sitting in the middle column, the way the
+ * leading fashion houses open (Zara's editorial canvas), with the shop one tap away.
+ */
+function Runway({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [a, b, c] = photos;
+  const tall = (ph: Photo | undefined, cls: string) =>
+    heroImg(ph, `aspect-[3/4] w-full object-cover ${cls}`, '(min-width: 1024px) 30vw, 90vw', 3);
+  return (
+    <section className="s-hero-runway overflow-hidden px-5 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-24">
+      <div className="mx-auto max-w-6xl">
+        <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+        <h1 className="s-display s-display-xl s-runway mt-5 text-balance uppercase">{p.heading}</h1>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-8">
+          <div className="lg:-mt-6">{tall(a, '')}</div>
+          <div className="flex flex-col justify-between gap-8 sm:order-3 lg:order-none">
+            <div>
+              <p className="text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+                {p.text}
+              </p>
+              <SignatureActions p={p} site={site} onPhoto={false} />
+              {p.facts.length > 0 && (
+                <ul
+                  className="mt-8 grid gap-2 border-t border-[var(--s-border)] pt-5 text-sm font-semibold"
+                  aria-label="Quick facts"
+                >
+                  {p.facts.map((f, i) => (
+                    <li key={i}>{f.text}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            {b && <div className="hidden lg:block">{tall(b, '')}</div>}
+          </div>
+          <div className="lg:mt-24">{tall(c ?? b, '')}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — measure (Sprint 48): the tailor's opening — a tall photo of the fitting room, the words beside it, and
+ * beneath them a tape measure with the steps (the facts) marked along it, so the promise reads as a process.
+ */
+function Measure({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-measure overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        {heroImg(
+          photo,
+          'aspect-[4/5] w-full rounded-[var(--s-radius)] object-cover',
+          '(min-width: 1024px) 42vw, 92vw',
+        )}
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+          {p.facts.length > 0 && (
+            <div className="mt-12">
+              <div aria-hidden className="s-tape h-9 rounded-sm" />
+              <ol className="mt-4 grid grid-cols-3 gap-4" aria-label="How it works">
+                {p.facts.map((f, i) => (
+                  <li key={i} className="border-l-2 border-[var(--s-brand)] pl-3">
+                    <span className="s-numeral text-[var(--s-brand-text)]">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="mt-1 block text-sm font-semibold sm:text-base">{f.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -1464,6 +1551,11 @@ export const Hero: BlockDefinition<HeroProps> = {
         {
           value: 'polaroid',
           label: 'Signature — this week’s dishes as pinned photos, with a note',
+        },
+        { value: 'runway', label: 'Signature — a huge title over three staggered portraits' },
+        {
+          value: 'measure',
+          label: 'Signature — a tall photo, with your steps along a tape measure',
         },
       ],
     },
@@ -1561,6 +1653,8 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'feast') return <Feast p={p} site={site} photos={photos} />;
     if (p.layout === 'ticket') return <Ticket p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'polaroid') return <Polaroid p={p} site={site} photos={photos} />;
+    if (p.layout === 'runway') return <Runway p={p} site={site} photos={photos} />;
+    if (p.layout === 'measure') return <Measure p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

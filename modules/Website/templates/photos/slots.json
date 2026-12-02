@@ -1481,53 +1481,160 @@
   },
   "tailor-made-to-measure": {
     "hero": {
-      "shows": "A tailor taking a client’s measurements",
-      "search": "African tailor measuring client"
+      "shows": "A client in his finished suit (portrait)",
+      "search": "african man suit tailor shop"
     },
-    "fabric": {
-      "shows": "Rolls of colourful print fabric (shweshwe, ankara, kente)",
-      "search": "African print fabric rolls",
-      "decorative": true
+    "measured": {
+      "shows": "A fitting in progress (landscape)",
+      "search": "tailor measuring black client chest"
     },
-    "look-1": {
-      "shows": "A finished traditional outfit on a client",
-      "search": "African traditional attire"
+    "brown": {
+      "shows": "A finished suit (portrait)",
+      "search": "african man brown suit waistcoat"
     },
-    "look-2": {
-      "shows": "A finished tailored suit",
-      "search": "tailored suit Black man"
+    "columns": {
+      "shows": "A suit, styled (portrait)",
+      "search": "elegant man suit columns rwanda"
+    },
+    "teal": {
+      "shows": "A statement suit (portrait)",
+      "search": "black man teal suit"
+    },
+    "crossed": {
+      "shows": "A business suit (portrait)",
+      "search": "african man navy suit tie"
+    },
+    "agbada": {
+      "shows": "Traditional wear (portrait)",
+      "search": "man traditional african outfit cap"
+    },
+    "robe": {
+      "shows": "Embroidered traditional wear (portrait)",
+      "search": "man african embroidered robe"
+    },
+    "kaftan": {
+      "shows": "A kaftan (portrait)",
+      "search": "man green traditional african attire"
+    },
+    "button": {
+      "shows": "A finishing detail (portrait)",
+      "search": "hand button tailored suit"
+    },
+    "jacket": {
+      "shows": "A jacket in the making (portrait)",
+      "search": "suit jacket mannequin tape measure"
+    },
+    "embroidery": {
+      "shows": "Hand embroidery (landscape)",
+      "search": "nigerian tailor embroidery"
+    },
+    "stitch": {
+      "shows": "Hand stitching (portrait)",
+      "search": "tailor hand stitching white garment"
     }
   },
   "fashion-label": {
-    "hero": {
-      "shows": "A model in the label’s latest collection, editorial shoot",
-      "search": "African fashion model editorial"
+    "hero-a": {
+      "shows": "The collection, first look (portrait)",
+      "search": "african woman blue ankara dress garden"
     },
-    "look-1": {
-      "shows": "Lookbook: a full outfit from the collection",
-      "search": "African fashion lookbook"
+    "hero-b": {
+      "shows": "The collection, second look (portrait)",
+      "search": "african woman pink ankara dress"
     },
-    "look-2": {
-      "shows": "Lookbook: a second outfit",
-      "search": "African designer clothing"
+    "hero-c": {
+      "shows": "The collection, third look (portrait)",
+      "search": "woman vibrant african dress seated"
     },
-    "look-3": {
-      "shows": "Lookbook: a detail — print, beadwork or tailoring",
-      "search": "fashion detail fabric"
+    "teal": {
+      "shows": "A gown (portrait)",
+      "search": "nigerian woman ankara indoors"
     },
-    "studio": {
-      "shows": "The designer at work in the studio",
-      "search": "fashion designer studio Africa"
+    "dark": {
+      "shows": "A dress (portrait)",
+      "search": "woman ankara dark background"
+    },
+    "mermaid": {
+      "shows": "An evening gown (portrait)",
+      "search": "ankara mermaid gown headwrap"
+    },
+    "shades": {
+      "shows": "A styled look (portrait)",
+      "search": "african attire sunglasses portrait"
+    },
+    "textile": {
+      "shows": "The cloth (portrait)",
+      "search": "model colorful textiles abuja"
+    },
+    "pair": {
+      "shows": "Two looks together (portrait)",
+      "search": "two african women ankara outdoors"
+    },
+    "seated": {
+      "shows": "A matching set (portrait)",
+      "search": "nigerian ankara dress headwrap seated"
+    },
+    "offshoulder": {
+      "shows": "A two-piece (portrait)",
+      "search": "african woman off shoulder print"
+    },
+    "kano": {
+      "shows": "Outdoor look (portrait)",
+      "search": "african attire outdoors kano"
+    },
+    "handbag": {
+      "shows": "An accessorised look (portrait)",
+      "search": "african attire handbag portrait"
+    },
+    "headwrap": {
+      "shows": "A headwrap (portrait)",
+      "search": "nigerian woman blue head wrap"
     }
   },
   "alterations-repairs": {
     "hero": {
-      "shows": "A sewing machine stitching a hem, close up",
-      "search": "sewing machine hem"
+      "shows": "The tailor at work (portrait)",
+      "search": "smiling african tailor sewing machine"
     },
-    "counter": {
-      "shows": "Altered clothes on hangers, tagged for collection",
-      "search": "clothes on hangers tailor shop"
+    "workshop": {
+      "shows": "The workshop (portrait)",
+      "search": "tailor sewing machine colorful workshop"
+    },
+    "kampala": {
+      "shows": "A repair in progress (portrait)",
+      "search": "tailor workshop sewing africa"
+    },
+    "market": {
+      "shows": "A seamstress at work (portrait)",
+      "search": "african woman sewing vibrant fabric"
+    },
+    "studio": {
+      "shows": "Our seamstress (landscape)",
+      "search": "young woman sewing machine workshop"
+    },
+    "braids": {
+      "shows": "A friendly face (portrait)",
+      "search": "woman sewing machine lagos braids"
+    },
+    "outdoor": {
+      "shows": "Traditional garments (portrait)",
+      "search": "african seamstress sewing machine"
+    },
+    "buttons": {
+      "shows": "A button repair (landscape)",
+      "search": "tailor sewing button"
+    },
+    "machine": {
+      "shows": "The tools (portrait)",
+      "search": "sewing machine measuring tape"
+    },
+    "seam": {
+      "shows": "A seam being stitched (landscape)",
+      "search": "sewing machine stitching fabric"
+    },
+    "hand": {
+      "shows": "Close-up stitching (portrait)",
+      "search": "hands sewing machine fabric"
     }
   },
   "farm-produce": {

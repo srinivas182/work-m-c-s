@@ -333,6 +333,21 @@
   z-index: 2;
 }
 
+/* Sprint 48: the fashion label's title, set tight; the tailor's tape measure (centimetre ticks, every fifth taller). */
+.wurk-site .s-runway {
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+.wurk-site .s-tape {
+  background:
+    repeating-linear-gradient(90deg, var(--s-on-brand) 0 1px, transparent 1px 10px) 0 0 / 100% 35%
+      no-repeat,
+    repeating-linear-gradient(90deg, var(--s-on-brand) 0 2px, transparent 2px 50px) 0 0 / 100% 60%
+      no-repeat,
+    var(--s-brand);
+}
+
 /*
  * Short laptop screens (1366×768, 1440×900): the first screen must hold the heading, the buttons and a photo — the
  * owner's first impression (Sprint 44, found side by side with the leading themes). The display sizes step down.
@@ -364,6 +379,9 @@
   }
   .wurk-site :is(.s-hero-feast, .s-hero-polaroid) .s-display-xl {
     font-size: clamp(3rem, 1rem + 3.6vw, 4.75rem);
+  }
+  .wurk-site .s-hero-runway .s-display-xl {
+    font-size: clamp(3rem, 1rem + 4vw, 5rem);
   }
   .wurk-site .s-hero-bakery .s-display-xl {
     font-size: clamp(3rem, 1rem + 3.4vw, 4.5rem);

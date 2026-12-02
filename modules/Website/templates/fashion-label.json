@@ -3,33 +3,59 @@
   "key": "fashion-label",
   "name": "Fashion label",
   "position": 2,
-  "description": "Editorial and bold: a designer’s collections, lookbook and online shop.",
+  "description": "Signature runway: a fashion label — the collection’s name over three staggered portraits, the shop, the lookbook, made-to-order pieces and a size guide.",
   "definition": {
     "branding": {
-      "primary": "#18181B",
-      "secondary": "#E11D48",
-      "font_pairing": "editorial",
-      "corners": "square"
+      "primary": "#B5482F",
+      "secondary": "#2B3A67",
+      "font_pairing": "couture",
+      "corners": "square",
+      "style": "minimal"
     },
     "menus": {
       "header": [
+        {
+          "label": "Shop",
+          "type": "page",
+          "page": "collection"
+        },
         {
           "label": "Lookbook",
           "type": "page",
           "page": "lookbook"
         },
         {
-          "label": "Shop",
+          "label": "Made to order",
           "type": "page",
-          "page": "shop"
+          "page": "made-to-order"
+        },
+        {
+          "label": "Size guide",
+          "type": "page",
+          "page": "size-guide"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Size guide",
+          "type": "page",
+          "page": "size-guide"
         },
         {
           "label": "Contact",
           "type": "page",
           "page": "contact"
-        }
-      ],
-      "footer": [
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,7 +79,252 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Fashion label — contemporary African design",
+        "seo_title": "African print womenswear — wax print and adire, made in Johannesburg",
+        "seo_description": "Modern African womenswear in wax print and hand-dyed adire, sizes 6 to 24, made in small runs.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop the collection",
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Shop now",
+                "linkHref": "/collection",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "The Lagos to Joburg collection",
+                "text": "Wax print and hand-dyed adire, cut into easy shapes you’ll wear to work, to weddings and on Sunday — made in small runs in our Braamfontein studio.",
+                "primaryLabel": "Shop the collection",
+                "primaryHref": "/collection",
+                "secondaryLabel": "See the lookbook",
+                "secondaryHref": "/lookbook",
+                "facts": [
+                  {
+                    "text": "Sizes 6 to 24"
+                  },
+                  {
+                    "text": "Free exchanges within 30 days"
+                  },
+                  {
+                    "text": "Made in Johannesburg"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/hero-a-1600.webp",
+                    "alt": "A model in a blue wax-print dress in a garden"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/hero-b-1600.webp",
+                    "alt": "A model in a pink wrap dress and headwrap"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/hero-c-1600.webp",
+                    "alt": "A model in a patterned dress and headwrap, seated"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "New season · Summer 2026"
+              }
+            },
+            {
+              "id": "new",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "New in",
+                "intro": "Small runs — when a print sells out, it’s gone.",
+                "category": "",
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Shop",
+                "linkLabel": "Shop everything",
+                "linkHref": "/collection"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "The label",
+                "text": "Every print is chosen by hand in Lagos and Kumasi markets, every pattern cut for a real South African body, and every piece sewn by six women in our studio who are paid properly for it.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "adire",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Hand-dyed adire",
+                "text": "Adire is Yoruba resist-dyed cloth, patterned by hand with cassava paste and indigo. We work with two families of dyers in Abeokuta — no two lengths are the same, so no two of these pieces are either.",
+                "image": "/images/templates/fashion-label/textile-1600.webp",
+                "imageAlt": "A model surrounded by colourful textiles",
+                "imageSide": "left",
+                "buttonLabel": "Shop adire",
+                "buttonHref": "/collection",
+                "layout": "overlap",
+                "kicker": "The cloth",
+                "image2": "/images/templates/fashion-label/headwrap-1600.webp",
+                "image2Alt": "A blue headwrap with a print dress"
+              }
+            },
+            {
+              "id": "lookbook",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The lookbook",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/pair-1600.webp",
+                    "alt": "Two friends in matching wax-print dresses"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/dark-1600.webp",
+                    "alt": "A printed dress against a dark backdrop"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/shades-1600.webp",
+                    "alt": "A bold print with a headwrap and sunglasses"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/handbag-1600.webp",
+                    "alt": "A print dress styled with a handbag"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/kano-1600.webp",
+                    "alt": "A print dress photographed outdoors"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/seated-1600.webp",
+                    "alt": "A model in a wax-print dress and headwrap, seated"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Lookbook",
+                "linkLabel": "See the full lookbook",
+                "linkHref": "/lookbook"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Beyond the rail",
+                "heading": "Made for you, too",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Made to order",
+                    "text": "Any style in your size and choice of print.",
+                    "image": "/images/templates/fashion-label/mermaid-1600.webp",
+                    "imageAlt": "A fitted mermaid gown in wax print",
+                    "price": 0,
+                    "linkHref": "/made-to-order"
+                  },
+                  {
+                    "title": "Bridal & aso ebi",
+                    "text": "Matching looks for the whole party.",
+                    "image": "/images/templates/fashion-label/pair-1600.webp",
+                    "imageAlt": "Two friends in matching wax-print dresses",
+                    "price": 0,
+                    "linkHref": "/made-to-order"
+                  },
+                  {
+                    "title": "Size guide",
+                    "text": "Measure once, shop with confidence.",
+                    "image": "/images/templates/fashion-label/offshoulder-1600.webp",
+                    "imageAlt": "An off-shoulder print top and skirt",
+                    "price": 0,
+                    "linkHref": "/size-guide"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long does delivery take?",
+                    "answer": "Two to four working days in South Africa."
+                  },
+                  {
+                    "question": "Can I exchange a size?",
+                    "answer": "Yes — free within 30 days, unworn and with tags."
+                  },
+                  {
+                    "question": "Do you make plus sizes?",
+                    "answer": "Every piece comes in sizes 6 to 24, and made to order beyond."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Delivery, exchanges and sizes.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "collection",
+        "title": "Shop",
+        "slug": "collection",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -64,8 +335,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Shop the collection",
-                "buttonHref": "/shop",
-                "sticky": true
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,84 +345,63 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "slideshow",
-                "heading": "The new collection",
-                "text": "Contemporary African design, made in small runs. Tell people what this season is about.",
-                "primaryLabel": "Shop the collection",
-                "primaryHref": "/shop",
-                "secondaryLabel": "Lookbook",
-                "secondaryHref": "/lookbook",
-                "facts": [],
-                "images": [
+                "layout": "runway",
+                "heading": "The collection",
+                "text": "Dresses, sets, gowns and headwraps — small runs, sizes 6 to 24.",
+                "primaryLabel": "See the lookbook",
+                "primaryHref": "/lookbook",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "src": "/images/templates/fashion-label/hero-1600.webp",
-                    "alt": "A model wearing the new collection"
+                    "text": "Sizes 6 to 24"
                   },
                   {
-                    "src": "/images/templates/fashion-label/look-1-1600.webp",
-                    "alt": "Lookbook image, look one"
+                    "text": "Free exchanges within 30 days"
                   },
                   {
-                    "src": "/images/templates/fashion-label/look-2-1600.webp",
-                    "alt": "Lookbook image, look two"
+                    "text": "Made in Johannesburg"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/teal-1600.webp",
+                    "alt": "A wax-print gown in teal and orange"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/mermaid-1600.webp",
+                    "alt": "A fitted mermaid gown in wax print"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/kano-1600.webp",
+                    "alt": "A print dress photographed outdoors"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "products",
+              "id": "all",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "Shop the collection",
+                "heading": "Everything",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-6"
-              }
-            },
-            {
-              "id": "designer",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "The designer",
-                "text": "Introduce yourself: your training, your influences and how each piece is made.",
-                "image": "/images/templates/fashion-label/studio-1600.webp",
-                "imageAlt": "The designer at work in the studio",
-                "imageSide": "right",
-                "buttonLabel": "Our story",
-                "buttonHref": "/lookbook"
-              }
-            },
-            {
-              "id": "video",
-              "type": "Video",
-              "version": 1,
-              "props": {
-                "heading": "Behind the collection",
-                "text": "A short film from the shoot or the studio.",
-                "video": {
-                  "src": "",
-                  "poster": ""
-                },
-                "description": "Behind the scenes of the collection shoot"
-              }
-            },
-            {
-              "id": "press",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "As seen in",
-                "items": []
+                "limit": "up-to-12",
+                "layout": "feature",
+                "kicker": "Shop"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
             }
           ]
         }
@@ -171,33 +422,91 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Shop the collection",
-                "buttonHref": "/shop",
-                "sticky": true
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "lookbook",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "Lookbook",
+                "text": "Summer 2026, photographed in Lagos and Johannesburg.",
+                "primaryLabel": "Shop the collection",
+                "primaryHref": "/collection",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Sizes 6 to 24"
+                  },
+                  {
+                    "text": "Free exchanges within 30 days"
+                  },
+                  {
+                    "text": "Made in Johannesburg"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/pair-1600.webp",
+                    "alt": "Two friends in matching wax-print dresses"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/shades-1600.webp",
+                    "alt": "A bold print with a headwrap and sunglasses"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/dark-1600.webp",
+                    "alt": "A printed dress against a dark backdrop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "looks",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Lookbook",
-                "intro": "Photographed for this season’s collection.",
+                "heading": "The looks",
+                "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/fashion-label/hero-1600.webp",
-                    "alt": "A model wearing the new collection"
+                    "src": "/images/templates/fashion-label/hero-a-1600.webp",
+                    "alt": "A model in a blue wax-print dress in a garden"
                   },
                   {
-                    "src": "/images/templates/fashion-label/look-1-1600.webp",
-                    "alt": "Lookbook image, look one"
+                    "src": "/images/templates/fashion-label/hero-b-1600.webp",
+                    "alt": "A model in a pink wrap dress and headwrap"
                   },
                   {
-                    "src": "/images/templates/fashion-label/look-2-1600.webp",
-                    "alt": "Lookbook image, look two"
+                    "src": "/images/templates/fashion-label/hero-c-1600.webp",
+                    "alt": "A model in a patterned dress and headwrap, seated"
                   },
                   {
-                    "src": "/images/templates/fashion-label/look-3-1600.webp",
-                    "alt": "Lookbook image, look three"
+                    "src": "/images/templates/fashion-label/pair-1600.webp",
+                    "alt": "Two friends in matching wax-print dresses"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/dark-1600.webp",
+                    "alt": "A printed dress against a dark backdrop"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/shades-1600.webp",
+                    "alt": "A bold print with a headwrap and sunglasses"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/handbag-1600.webp",
+                    "alt": "A print dress styled with a handbag"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/kano-1600.webp",
+                    "alt": "A print dress photographed outdoors"
                   }
                 ]
               }
@@ -206,15 +515,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
             }
           ]
         }
       },
       {
-        "key": "shop",
-        "title": "Shop",
-        "slug": "shop",
+        "key": "made-to-order",
+        "title": "Made to order",
+        "slug": "made-to-order",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -227,44 +539,116 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Shop the collection",
-                "buttonHref": "/shop",
-                "sticky": true
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Shop",
-                "text": "Pieces from the current collection, made in small runs."
-              }
-            },
-            {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
-              "props": {
-                "heading": "The collection",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-12"
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Orders",
-                "items": [
+                "layout": "runway",
+                "heading": "Made to order",
+                "text": "Any style in your size and print — or a look for your whole aso ebi party.",
+                "primaryLabel": "Ask for a quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "question": "How long does delivery take?",
-                    "answer": "Say how long delivery takes."
+                    "text": "Sizes 6 to 24"
                   },
                   {
-                    "question": "Can I exchange a size?",
-                    "answer": "Explain your exchange policy."
+                    "text": "Free exchanges within 30 days"
+                  },
+                  {
+                    "text": "Made in Johannesburg"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/mermaid-1600.webp",
+                    "alt": "A fitted mermaid gown in wax print"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/pair-1600.webp",
+                    "alt": "Two friends in matching wax-print dresses"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/seated-1600.webp",
+                    "alt": "A model in a wax-print dress and headwrap, seated"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose",
+                    "text": "A style from the collection, or bring a picture."
+                  },
+                  {
+                    "title": "Measure",
+                    "text": "At the studio, or with our guide at home."
+                  },
+                  {
+                    "title": "Print",
+                    "text": "Choose from 40 prints in stock."
+                  },
+                  {
+                    "title": "Delivered",
+                    "text": "In three weeks."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "options",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Made-to-order prices",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "A dress",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Your style and print\nOne fitting",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask for a quote",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Bridal look",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Gown & headwrap\nTwo fittings",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask for a quote",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Aso ebi, per guest",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Matching print\nFrom ten guests",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask for a quote",
+                    "buttonHref": "/contact"
                   }
                 ]
               }
@@ -273,7 +657,341 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "size-guide",
+        "title": "Size guide",
+        "slug": "size-guide",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop the collection",
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "Size guide",
+                "text": "Measure once, shop with confidence.",
+                "primaryLabel": "Shop the collection",
+                "primaryHref": "/collection",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Sizes 6 to 24"
+                  },
+                  {
+                    "text": "Free exchanges within 30 days"
+                  },
+                  {
+                    "text": "Made in Johannesburg"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/offshoulder-1600.webp",
+                    "alt": "An off-shoulder print top and skirt"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/seated-1600.webp",
+                    "alt": "A model in a wax-print dress and headwrap, seated"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/teal-1600.webp",
+                    "alt": "A wax-print gown in teal and orange"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "measure",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How to measure",
+                "text": "Measure over light clothing with a soft tape. Bust: around the fullest part. Waist: around the narrowest part, usually just above the belly button. Hips: around the fullest part, feet together.\n\nBetween two sizes? Choose the larger in our wrap and shirt dresses, and the smaller in our gowns, which are cut with ease."
+              }
+            },
+            {
+              "id": "sizes",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Our sizes at a glance",
+                "note": "",
+                "items": [
+                  {
+                    "value": "6–24",
+                    "label": "every piece"
+                  },
+                  {
+                    "value": "86–138 cm",
+                    "label": "bust"
+                  },
+                  {
+                    "value": "68–122 cm",
+                    "label": "waist"
+                  },
+                  {
+                    "value": "94–146 cm",
+                    "label": "hips"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop the collection",
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "About the label",
+                "text": "A Nigerian designer, a Johannesburg studio, six seamstresses.",
+                "primaryLabel": "Shop the collection",
+                "primaryHref": "/collection",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Sizes 6 to 24"
+                  },
+                  {
+                    "text": "Free exchanges within 30 days"
+                  },
+                  {
+                    "text": "Made in Johannesburg"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/textile-1600.webp",
+                    "alt": "A model surrounded by colourful textiles"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/headwrap-1600.webp",
+                    "alt": "A blue headwrap with a print dress"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/handbag-1600.webp",
+                    "alt": "A print dress styled with a handbag"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I moved from Lagos to Johannesburg in 2015 with a suitcase of fabric. {{business}} started with dresses for friends; now our pieces are worn at weddings from Soweto to Sandton — and they’re still sewn in the same studio.",
+                "signature": "Folake Adeyemi, designer",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "studio",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the studio",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/textile-1600.webp",
+                    "alt": "A model surrounded by colourful textiles"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/headwrap-1600.webp",
+                    "alt": "A blue headwrap with a print dress"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/kano-1600.webp",
+                    "alt": "A print dress photographed outdoors"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/shades-1600.webp",
+                    "alt": "A bold print with a headwrap and sunglasses"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop the collection",
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "FAQs",
+                "text": "Delivery, exchanges, sizes and care.",
+                "primaryLabel": "Shop the collection",
+                "primaryHref": "/collection",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Sizes 6 to 24"
+                  },
+                  {
+                    "text": "Free exchanges within 30 days"
+                  },
+                  {
+                    "text": "Made in Johannesburg"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/fashion-label/handbag-1600.webp",
+                    "alt": "A print dress styled with a handbag"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/dark-1600.webp",
+                    "alt": "A printed dress against a dark backdrop"
+                  },
+                  {
+                    "src": "/images/templates/fashion-label/pair-1600.webp",
+                    "alt": "Two friends in matching wax-print dresses"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long does delivery take?",
+                    "answer": "Two to four working days."
+                  },
+                  {
+                    "question": "Can I exchange a size?",
+                    "answer": "Free within 30 days."
+                  },
+                  {
+                    "question": "Do you deliver outside South Africa?",
+                    "answer": "To Namibia, Botswana and Eswatini."
+                  },
+                  {
+                    "question": "How do I wash wax print?",
+                    "answer": "Cold, inside out, and dry in the shade."
+                  },
+                  {
+                    "question": "Can I visit the studio?",
+                    "answer": "Thursday to Saturday, 10:00–17:00."
+                  },
+                  {
+                    "question": "Do you sell wholesale?",
+                    "answer": "Yes — ask us for the stockist pack."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
             }
           ]
         }
@@ -294,8 +1012,50 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Shop the collection",
-                "buttonHref": "/shop",
-                "sticky": true
+                "buttonHref": "/collection",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Ask about made to order",
+                "intro": "Tell us what you have in mind — we reply within a day.",
+                "services": [
+                  {
+                    "name": "A dress"
+                  },
+                  {
+                    "name": "Bridal look"
+                  },
+                  {
+                    "name": "Aso ebi"
+                  },
+                  {
+                    "name": "Something else"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Date you need it",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Your size",
+                    "type": "choice",
+                    "choices": "6, 8, 10, 12, 14, 16, 18, 20, 22, 24, Not sure",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -303,8 +1063,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the studio",
-                "intro": "Stockists, press and custom orders.",
+                "heading": "Visit the studio",
+                "intro": "Thursday to Saturday.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -315,11 +1075,265 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Modern African womenswear in wax print and adire, made in small runs in Johannesburg."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Adire House",
+      "place": "Braamfontein",
+      "blocks": {
+        "home:new": {
+          "samples": [
+            {
+              "name": "Ife wrap dress",
+              "price_cents": 145000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/teal-1600.webp"
+            },
+            {
+              "name": "Ayo off-shoulder set",
+              "price_cents": 168000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/offshoulder-1600.webp"
+            },
+            {
+              "name": "Zuri maxi gown",
+              "price_cents": 225000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/mermaid-1600.webp"
+            },
+            {
+              "name": "Ngozi shirt dress",
+              "price_cents": 129000,
+              "compare_at_cents": 159000,
+              "photo": "/images/templates/fashion-label/kano-1600.webp"
+            },
+            {
+              "name": "Amara two-piece",
+              "price_cents": 159000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/seated-1600.webp"
+            },
+            {
+              "name": "Kemi headwrap",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/headwrap-1600.webp"
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "Made to order",
+              "text": "Any style in your size and choice of print.",
+              "image": "/images/templates/fashion-label/mermaid-1600.webp",
+              "imageAlt": "A fitted mermaid gown in wax print",
+              "price": 180000,
+              "linkHref": "/made-to-order"
+            },
+            {
+              "title": "Bridal & aso ebi",
+              "text": "Matching looks for the whole party.",
+              "image": "/images/templates/fashion-label/pair-1600.webp",
+              "imageAlt": "Two friends in matching wax-print dresses",
+              "price": 220000,
+              "linkHref": "/made-to-order"
+            },
+            {
+              "title": "Size guide",
+              "text": "Measure once, shop with confidence.",
+              "image": "/images/templates/fashion-label/offshoulder-1600.webp",
+              "imageAlt": "An off-shoulder print top and skirt",
+              "price": 0,
+              "linkHref": "/size-guide"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The Zuri gown fits like it was made for me — and I’m a size 20.",
+              "name": "Thandeka M.",
+              "detail": "Zuri maxi gown",
+              "rating": 5
+            },
+            {
+              "quote": "Wore the Ife dress to a wedding and was asked about it all night.",
+              "name": "Adaeze O.",
+              "detail": "Ife wrap dress",
+              "rating": 5
+            },
+            {
+              "quote": "Exchanged a size in two days, no questions.",
+              "name": "Refilwe K.",
+              "detail": "Ngozi shirt dress",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "home:promise": {
+          "signature": "Folake Adeyemi, designer"
+        },
+        "collection:all": {
+          "samples": [
+            {
+              "name": "Ife wrap dress",
+              "price_cents": 145000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/teal-1600.webp"
+            },
+            {
+              "name": "Ayo off-shoulder set",
+              "price_cents": 168000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/offshoulder-1600.webp"
+            },
+            {
+              "name": "Zuri maxi gown",
+              "price_cents": 225000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/mermaid-1600.webp"
+            },
+            {
+              "name": "Ngozi shirt dress",
+              "price_cents": 129000,
+              "compare_at_cents": 159000,
+              "photo": "/images/templates/fashion-label/kano-1600.webp"
+            },
+            {
+              "name": "Amara two-piece",
+              "price_cents": 159000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/seated-1600.webp"
+            },
+            {
+              "name": "Kemi headwrap",
+              "price_cents": 29000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/headwrap-1600.webp"
+            },
+            {
+              "name": "Ada evening dress",
+              "price_cents": 195000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/dark-1600.webp"
+            },
+            {
+              "name": "Bisi printed set",
+              "price_cents": 155000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/fashion-label/handbag-1600.webp"
+            }
+          ]
+        },
+        "collection:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "lookbook:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "made-to-order:options": {
+          "items": [
+            {
+              "name": "A dress",
+              "price": 180000,
+              "from": false,
+              "inclusions": "Your style and print\nOne fitting",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask for a quote",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Bridal look",
+              "price": 450000,
+              "from": false,
+              "inclusions": "Gown & headwrap\nTwo fittings",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask for a quote",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Aso ebi, per guest",
+              "price": 140000,
+              "from": false,
+              "inclusions": "Matching print\nFrom ten guests",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask for a quote",
+              "buttonHref": "/contact"
+            }
+          ]
+        },
+        "made-to-order:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "size-guide:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "about:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "faqs:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "contact:contact": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "071 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": ""
+        },
+        "contact:footer": {
+          "address": "Studio 3, 70 Juta Street, Braamfontein",
+          "phone": "011 000 0026",
+          "whatsapp": "071 000 0026",
+          "email": "hello@adirehouse.co.za",
+          "hours": "Studio Thu–Sat 10:00–17:00\nOnline every day"
+        },
+        "home:promo": {
+          "text": "Free delivery in South Africa over R1,500 — and free exchanges within 30 days."
+        }
+      }
+    }
   }
 }

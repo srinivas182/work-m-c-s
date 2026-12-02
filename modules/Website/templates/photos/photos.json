@@ -525,83 +525,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "tailor-made-to-measure",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/5934226/pexels-photo-5934226.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/5934226/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "tailor-made-to-measure",
-    "slot": "fabric",
-    "link": "https://images.pexels.com/photos/38487457/pexels-photo-38487457.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/colorful-african-fabric-display-at-market-stall-38487457/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "tailor-made-to-measure",
-    "slot": "look-1",
-    "link": "https://images.pexels.com/photos/31871810/pexels-photo-31871810.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/portrait-of-woman-in-traditional-nigerian-attire-31871810/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "tailor-made-to-measure",
-    "slot": "look-2",
-    "link": "https://images.pexels.com/photos/7562644/pexels-photo-7562644.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/serious-black-man-wearing-stylish-suit-7562644/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fashion-label",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/19809165/pexels-photo-19809165.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/19809165/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fashion-label",
-    "slot": "look-1",
-    "link": "https://images.pexels.com/photos/38256842/pexels-photo-38256842.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-black-model-in-sequin-dress-in-lagos-studio-38256842/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fashion-label",
-    "slot": "look-2",
-    "link": "https://images.pexels.com/photos/30088728/pexels-photo-30088728.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-woman-in-vibrant-african-dress-portrait-30088728/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fashion-label",
-    "slot": "look-3",
-    "link": "https://images.pexels.com/photos/35633192/pexels-photo-35633192.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/colorful-african-fabrics-displayed-at-market-35633192/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fashion-label",
-    "slot": "studio",
-    "link": "https://images.pexels.com/photos/3965539/pexels-photo-3965539.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/assorted-sewing-patterns-on-hangers-inside-tailor-atelier-3965539/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "alterations-repairs",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6461130/pexels-photo-6461130.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/sewing-machine-close-up-photo-6461130/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "alterations-repairs",
-    "slot": "counter",
-    "link": "https://images.pexels.com/photos/5424922/pexels-photo-5424922.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/clothes-racks-in-a-boutique-5424922/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "farm-produce",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/33786606/pexels-photo-33786606.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -3511,6 +3434,272 @@
     "slot": "pots",
     "link": "https://images.pexels.com/photos/37860993/pexels-photo-37860993.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/37860993/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6765000/pexels-photo-6765000.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6765000/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "measured",
+    "link": "https://images.pexels.com/photos/6765649/pexels-photo-6765649.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6765649/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "brown",
+    "link": "https://images.pexels.com/photos/18327464/pexels-photo-18327464.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18327464/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "columns",
+    "link": "https://images.pexels.com/photos/39696794/pexels-photo-39696794.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39696794/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "teal",
+    "link": "https://images.pexels.com/photos/7562644/pexels-photo-7562644.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7562644/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "crossed",
+    "link": "https://images.pexels.com/photos/4524975/pexels-photo-4524975.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4524975/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "agbada",
+    "link": "https://images.pexels.com/photos/32919054/pexels-photo-32919054.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32919054/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "robe",
+    "link": "https://images.pexels.com/photos/38257670/pexels-photo-38257670.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38257670/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "kaftan",
+    "link": "https://images.pexels.com/photos/33044975/pexels-photo-33044975.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33044975/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "button",
+    "link": "https://images.pexels.com/photos/5264921/pexels-photo-5264921.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5264921/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "jacket",
+    "link": "https://images.pexels.com/photos/6764954/pexels-photo-6764954.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6764954/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "embroidery",
+    "link": "https://images.pexels.com/photos/40785953/pexels-photo-40785953.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/40785953/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "tailor-made-to-measure",
+    "slot": "stitch",
+    "link": "https://images.pexels.com/photos/40841118/pexels-photo-40841118.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/40841118/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "hero-a",
+    "link": "https://images.pexels.com/photos/37550056/pexels-photo-37550056.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37550056/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "hero-b",
+    "link": "https://images.pexels.com/photos/33939066/pexels-photo-33939066.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33939066/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "hero-c",
+    "link": "https://images.pexels.com/photos/32132064/pexels-photo-32132064.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32132064/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "teal",
+    "link": "https://images.pexels.com/photos/34249461/pexels-photo-34249461.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34249461/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "dark",
+    "link": "https://images.pexels.com/photos/37616472/pexels-photo-37616472.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37616472/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "mermaid",
+    "link": "https://images.pexels.com/photos/38171942/pexels-photo-38171942.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38171942/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "shades",
+    "link": "https://images.pexels.com/photos/37514997/pexels-photo-37514997.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37514997/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "textile",
+    "link": "https://images.pexels.com/photos/18330808/pexels-photo-18330808.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18330808/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "pair",
+    "link": "https://images.pexels.com/photos/12477588/pexels-photo-12477588.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12477588/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "seated",
+    "link": "https://images.pexels.com/photos/36467265/pexels-photo-36467265.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36467265/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "offshoulder",
+    "link": "https://images.pexels.com/photos/38600560/pexels-photo-38600560.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38600560/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "kano",
+    "link": "https://images.pexels.com/photos/39650488/pexels-photo-39650488.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39650488/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "handbag",
+    "link": "https://images.pexels.com/photos/32853982/pexels-photo-32853982.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32853982/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fashion-label",
+    "slot": "headwrap",
+    "link": "https://images.pexels.com/photos/20419138/pexels-photo-20419138.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20419138/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/11645426/pexels-photo-11645426.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11645426/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "workshop",
+    "link": "https://images.pexels.com/photos/41123127/pexels-photo-41123127.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/41123127/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "kampala",
+    "link": "https://images.pexels.com/photos/41123123/pexels-photo-41123123.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/41123123/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "market",
+    "link": "https://images.pexels.com/photos/38500516/pexels-photo-38500516.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38500516/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "studio",
+    "link": "https://images.pexels.com/photos/18055678/pexels-photo-18055678.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18055678/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "braids",
+    "link": "https://images.pexels.com/photos/38525006/pexels-photo-38525006.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38525006/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "outdoor",
+    "link": "https://images.pexels.com/photos/39289632/pexels-photo-39289632.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39289632/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "buttons",
+    "link": "https://images.pexels.com/photos/6461156/pexels-photo-6461156.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6461156/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "machine",
+    "link": "https://images.pexels.com/photos/4614250/pexels-photo-4614250.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4614250/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "seam",
+    "link": "https://images.pexels.com/photos/36731276/pexels-photo-36731276.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36731276/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "alterations-repairs",
+    "slot": "hand",
+    "link": "https://images.pexels.com/photos/6358808/pexels-photo-6358808.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6358808/",
     "licence": "Pexels licence"
   }
 ]

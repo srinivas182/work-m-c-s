@@ -29,5 +29,6 @@ return [
         '1.0.0-rc.15' => ['website:install-templates'], // Sprint 45: fitness and health rebuilt in the Signature look
         '1.0.0-rc.16' => ['website:install-templates'], // Sprint 46: hospitality (guesthouse, restaurant, café) rebuilt in the Signature look
         '1.0.0-rc.17' => ['website:install-templates'], // Sprint 47: catering (events, office, home kitchen) rebuilt in the Signature look
+        '1.0.0-rc.18' => ['website:install-templates'], // Sprint 48: tailoring & fashion rebuilt in the Signature look
     ],
 ];

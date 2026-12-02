@@ -28,6 +28,7 @@ const UPGRADED_DESIGNS = [
     'health-dental', 'health-doctor', 'health-physio',
     'hospitality-hotel', 'hospitality-restaurant', 'hospitality-cafe-bakery',
     'catering-events', 'catering-corporate', 'catering-home-kitchen',
+    'tailor-made-to-measure', 'fashion-label', 'alterations-repairs',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */
@@ -59,6 +60,10 @@ it('holds every upgraded design to the standard: pages, home sections, words and
         ->and($definition['sample']['business'] ?? '')->not->toBe('', "{$key}: no example business for previews");
     foreach (['lorem', 'ipsum', 'your business name', 'add your', 'placeholder', 'insert ', 'tbd', 'coming soon'] as $filler) {
         expect(mb_strtolower($json))->not->toContain($filler, "{$key}: filler text “{$filler}”");
+    }
+    foreach ($pages as $p) { // the editor saves a page only when every block id is unique
+        $ids = array_column($p['content']['blocks'], 'id');
+        expect(count($ids))->toBe(count(array_unique($ids)), "{$key}/{$p['key']}: duplicate block ids");
     }
     foreach (array_column($pages, 'key') as $page) {
         expect($page)->not->toBe('book', "{$key}: /book is the booking API on business sites"); // use 'booking'
