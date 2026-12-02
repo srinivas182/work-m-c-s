@@ -30,6 +30,7 @@ const UPGRADED_DESIGNS = [
     'catering-events', 'catering-corporate', 'catering-home-kitchen',
     'tailor-made-to-measure', 'fashion-label', 'alterations-repairs',
     'retail-boutique', 'retail-general-store', 'retail-gifts-homeware',
+    'spaza-corner-shop', 'grocery-fresh-market', 'grocery-wholesale',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

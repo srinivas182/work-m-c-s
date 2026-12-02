@@ -31,5 +31,6 @@ return [
         '1.0.0-rc.17' => ['website:install-templates'], // Sprint 47: catering (events, office, home kitchen) rebuilt in the Signature look
         '1.0.0-rc.18' => ['website:install-templates'], // Sprint 48: tailoring & fashion rebuilt in the Signature look
         '1.0.0-rc.19' => ['website:install-templates'], // Sprint 49: retail (boutique, general dealer, gifts) rebuilt in the Signature look
+        '1.0.0-rc.20' => ['website:install-templates'], // Sprint 50: spaza & grocery (corner shop, fresh market, wholesale) rebuilt in the Signature look
     ],
 ];
