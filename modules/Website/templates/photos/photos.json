@@ -427,55 +427,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "spaza-corner-shop",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/30020992/pexels-photo-30020992.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/nigerian-shopkeeper-in-local-grocery-store-30020992/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "spaza-corner-shop",
-    "slot": "shelves",
-    "link": "https://images.pexels.com/photos/4177709/pexels-photo-4177709.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/4177709/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "grocery-fresh-market",
-    "slot": "produce",
-    "link": "https://images.pexels.com/photos/1093837/pexels-photo-1093837.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/assorted-vegetables-on-crates-1093837/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "grocery-fresh-market",
-    "slot": "stall",
-    "link": "https://images.pexels.com/photos/20432829/pexels-photo-20432829.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/woman-selling-vegetables-on-a-food-market-20432829/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "grocery-fresh-market",
-    "slot": "box",
-    "link": "https://images.pexels.com/photos/6994271/pexels-photo-6994271.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/brown-box-with-green-leafy-vegetables-6994271/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "grocery-wholesale",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/17229385/pexels-photo-17229385.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/forklift-in-warehouse-17229385/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "grocery-wholesale",
-    "slot": "loading",
-    "link": "https://images.pexels.com/photos/34585120/pexels-photo-34585120.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/forklift-operators-loading-pallets-on-truck-34585120/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "beauty-skincare-brand",
     "slot": "ingredients",
     "link": "https://images.pexels.com/photos/11284698/pexels-photo-11284698.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -3903,6 +3854,244 @@
     "slot": "weaver",
     "link": "https://images.pexels.com/photos/33337889/pexels-photo-33337889.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/33337889/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/30019822/pexels-photo-30019822.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30019822/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "owners",
+    "link": "https://images.pexels.com/photos/8475204/pexels-photo-8475204.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8475204/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "door",
+    "link": "https://images.pexels.com/photos/12495827/pexels-photo-12495827.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12495827/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "stall",
+    "link": "https://images.pexels.com/photos/20350113/pexels-photo-20350113.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20350113/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "sweets",
+    "link": "https://images.pexels.com/photos/14933973/pexels-photo-14933973.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14933973/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "shopkeeper",
+    "link": "https://images.pexels.com/photos/14433577/pexels-photo-14433577.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14433577/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "fridge",
+    "link": "https://images.pexels.com/photos/17462108/pexels-photo-17462108.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/17462108/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "veg",
+    "link": "https://images.pexels.com/photos/7657090/pexels-photo-7657090.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7657090/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "basics",
+    "link": "https://images.pexels.com/photos/142520/pexels-photo-142520.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/142520/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "spaza-corner-shop",
+    "slot": "groceries",
+    "link": "https://images.pexels.com/photos/31094094/pexels-photo-31094094.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31094094/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/34523107/pexels-photo-34523107.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34523107/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "peanuts",
+    "link": "https://images.pexels.com/photos/30275077/pexels-photo-30275077.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30275077/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "umbrellas",
+    "link": "https://images.pexels.com/photos/36943007/pexels-photo-36943007.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36943007/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "tomatoes",
+    "link": "https://images.pexels.com/photos/15170758/pexels-photo-15170758.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/15170758/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "busy",
+    "link": "https://images.pexels.com/photos/36943006/pexels-photo-36943006.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36943006/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "traders",
+    "link": "https://images.pexels.com/photos/35726916/pexels-photo-35726916.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35726916/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "crowd",
+    "link": "https://images.pexels.com/photos/36827827/pexels-photo-36827827.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36827827/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "stalls",
+    "link": "https://images.pexels.com/photos/27665470/pexels-photo-27665470.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27665470/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "ilorin",
+    "link": "https://images.pexels.com/photos/11940061/pexels-photo-11940061.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11940061/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "fruit",
+    "link": "https://images.pexels.com/photos/36877904/pexels-photo-36877904.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36877904/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "onions",
+    "link": "https://images.pexels.com/photos/34528396/pexels-photo-34528396.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34528396/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "delivery",
+    "link": "https://images.pexels.com/photos/6994261/pexels-photo-6994261.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6994261/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "crate",
+    "link": "https://images.pexels.com/photos/5503195/pexels-photo-5503195.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5503195/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-fresh-market",
+    "slot": "carrots",
+    "link": "https://images.pexels.com/photos/37408655/pexels-photo-37408655.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37408655/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/4480794/pexels-photo-4480794.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4480794/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "aisle",
+    "link": "https://images.pexels.com/photos/4481329/pexels-photo-4481329.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4481329/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "overhead",
+    "link": "https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4481259/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "forklift",
+    "link": "https://images.pexels.com/photos/4483556/pexels-photo-4483556.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4483556/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "tablet",
+    "link": "https://images.pexels.com/photos/7018647/pexels-photo-7018647.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7018647/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "customer",
+    "link": "https://images.pexels.com/photos/30019730/pexels-photo-30019730.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30019730/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "partners",
+    "link": "https://images.pexels.com/photos/8475203/pexels-photo-8475203.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8475203/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "jack",
+    "link": "https://images.pexels.com/photos/4487382/pexels-photo-4487382.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4487382/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "produce",
+    "link": "https://images.pexels.com/photos/10041323/pexels-photo-10041323.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10041323/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "grocery-wholesale",
+    "slot": "fresh",
+    "link": "https://images.pexels.com/photos/15612248/pexels-photo-15612248.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/15612248/",
     "licence": "Pexels licence"
   }
 ]

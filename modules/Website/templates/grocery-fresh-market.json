@@ -3,28 +3,59 @@
   "key": "grocery-fresh-market",
   "name": "Fresh produce market",
   "position": 2,
-  "description": "Fresh and colourful: fruit, vegetables and the day’s specials, with order-ahead boxes.",
+  "description": "Signature bleed: a fresh produce market — the stalls running to the edge of the screen, what’s in season, veg boxes delivered, bulk for restaurants and spaza shops, and market days.",
   "definition": {
     "branding": {
-      "primary": "#15803D",
-      "secondary": "#F97316",
-      "font_pairing": "editorial",
-      "corners": "soft"
+      "primary": "#2F7D32",
+      "secondary": "#E4572E",
+      "font_pairing": "bakehouse",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Specials",
-          "type": "page",
-          "page": "specials"
-        },
-        {
-          "label": "Order a box",
+          "label": "Veg boxes",
           "type": "page",
           "page": "boxes"
+        },
+        {
+          "label": "In season",
+          "type": "page",
+          "page": "season"
+        },
+        {
+          "label": "Market days",
+          "type": "page",
+          "page": "market"
+        },
+        {
+          "label": "Bulk & trade",
+          "type": "page",
+          "page": "bulk"
+        },
+        {
+          "label": "Our farmers",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "Veg boxes",
+          "type": "page",
+          "page": "boxes"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Fresh produce — fruit and vegetables, weekly boxes",
-        "seo_description": null,
+        "seo_title": "Fresh produce market — veg boxes and bulk fruit and vegetables | {{business}}",
+        "seo_description": "Fruit and vegetables from KwaZulu-Natal farms: market days from 06:00, veg boxes delivered every Friday, and bulk prices for restaurants.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +89,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order a box",
+                "buttonLabel": "Order a veg box",
                 "buttonHref": "/boxes",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Order a box",
+                "linkHref": "/boxes",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -68,50 +112,60 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Fresh from the farm this morning",
-                "text": "Fruit and vegetables bought fresh every day — choose in store, or order a box for the week.",
-                "primaryLabel": "Order a box",
+                "layout": "bleed",
+                "heading": "Picked this week. Sold this morning.",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms — at the market from 06:00, or in a box at your door on Friday.",
+                "primaryLabel": "Order a veg box",
                 "primaryHref": "/boxes",
-                "secondaryLabel": "Today’s specials",
-                "secondaryHref": "/specials",
-                "facts": [],
-                "images": [
+                "secondaryLabel": "What’s in season",
+                "secondaryHref": "/season",
+                "facts": [
                   {
-                    "src": "/images/templates/grocery-fresh-market/produce-1600.webp",
-                    "alt": "Crates of fresh vegetables"
+                    "text": "Market open from 06:00"
                   },
                   {
-                    "src": "/images/templates/grocery-fresh-market/stall-1600.webp",
-                    "alt": "The market stall with customers"
+                    "text": "Veg boxes delivered on Friday"
                   },
                   {
-                    "src": "/images/templates/grocery-fresh-market/box-1600.webp",
-                    "alt": "A box of mixed vegetables"
+                    "text": "Bulk prices for restaurants"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/hero-1600.webp",
+                    "alt": "A customer choosing oranges at the fruit stall"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Fresh produce · Pietermaritzburg"
               }
             },
             {
-              "id": "how",
-              "type": "Steps",
+              "id": "season",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Weekly boxes, simply",
-                "intro": "",
                 "items": [
                   {
-                    "title": "Choose a box",
-                    "text": "Small, family or the big one."
+                    "text": "Avocados"
                   },
                   {
-                    "title": "Order by Thursday",
-                    "text": "On WhatsApp or here."
+                    "text": "Mangoes"
                   },
                   {
-                    "title": "Collect on Saturday",
-                    "text": "Or we deliver nearby."
+                    "text": "Litchis"
+                  },
+                  {
+                    "text": "Butternut"
+                  },
+                  {
+                    "text": "Spinach"
+                  },
+                  {
+                    "text": "Sweet potatoes"
+                  },
+                  {
+                    "text": "Green mealies"
                   }
                 ]
               }
@@ -121,14 +175,14 @@
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Weekly boxes",
-                "intro": "",
+                "heading": "Veg boxes",
+                "intro": "Order by Wednesday 18:00 for Friday delivery in Pietermaritzburg.",
                 "items": [
                   {
                     "name": "Small box",
                     "price": 0,
                     "from": false,
-                    "inclusions": "For one or two: seasonal fruit and veg",
+                    "inclusions": "Feeds two for a week\n8 kinds of veg & fruit",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Order",
@@ -138,17 +192,17 @@
                     "name": "Family box",
                     "price": 0,
                     "from": false,
-                    "inclusions": "For four: the week’s fruit, veg and potatoes",
+                    "inclusions": "Feeds four for a week\n12 kinds of veg & fruit",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Order",
                     "buttonHref": "/boxes"
                   },
                   {
-                    "name": "Big box",
+                    "name": "Fruit box",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Bigger families and spaza owners",
+                    "inclusions": "Seasonal fruit for the week\nFor the lunchboxes",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Order",
@@ -158,123 +212,191 @@
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "promise",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "Today’s specials",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-6"
+                "kicker": "Our promise",
+                "text": "Everything in your box was on a farm less than a week ago. If anything isn’t right, send us a photo and we’ll replace it in the next box.",
+                "signature": "",
+                "linkLabel": "Our farmers",
+                "linkHref": "/about"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "ways",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Why shop with us",
+                "kicker": "Ways to buy",
+                "heading": "At the market, at your door, or by the crate",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "heart",
-                    "title": "Fresh every day",
-                    "text": "We buy at the market each morning."
+                    "title": "Market days",
+                    "text": "Tuesday to Sunday from 06:00.",
+                    "image": "/images/templates/grocery-fresh-market/umbrellas-1600.webp",
+                    "imageAlt": "Produce under colourful umbrellas",
+                    "price": 0,
+                    "linkHref": "/market"
                   },
                   {
-                    "icon": "users",
-                    "title": "Local farmers",
-                    "text": "We buy from small farmers where we can."
+                    "title": "Veg boxes",
+                    "text": "Delivered every Friday.",
+                    "image": "/images/templates/grocery-fresh-market/crate-1600.webp",
+                    "imageAlt": "A wooden crate of fresh vegetables",
+                    "price": 0,
+                    "linkHref": "/boxes"
                   },
                   {
-                    "icon": "check",
-                    "title": "Fair prices",
-                    "text": "Prices on every crate."
+                    "title": "Bulk & trade",
+                    "text": "For restaurants, caterers and spaza shops.",
+                    "image": "/images/templates/grocery-fresh-market/onions-1600.webp",
+                    "imageAlt": "A boy with a basket beside sacks of onions",
+                    "price": 0,
+                    "linkHref": "/bulk"
                   }
                 ]
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
+              "id": "farmers",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Market hours change in winter; check here first."
+                "heading": "From twelve farms, not a warehouse",
+                "text": "We buy from twelve small farms within 100 km — the Mkhizes’ avocados in Richmond, Mr Ndlovu’s spinach in Edendale, Mrs Pillay’s chillies in Camperdown. You’ll find their names on the board at the stall.",
+                "image": "/images/templates/grocery-fresh-market/traders-1600.webp",
+                "imageAlt": "Traders in bright dresses selling produce",
+                "imageSide": "left",
+                "buttonLabel": "Meet our farmers",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "The farmers",
+                "image2": "/images/templates/grocery-fresh-market/carrots-1600.webp",
+                "image2Alt": "A pile of orange and yellow carrots"
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
+              "id": "box",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Find the market",
-                "address": "",
-                "landmark": "",
-                "showMap": true
+                "heading": "How the boxes work",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Order",
+                    "text": "By Wednesday 18:00."
+                  },
+                  {
+                    "title": "We pack",
+                    "text": "Thursday afternoon, from that week’s harvest."
+                  },
+                  {
+                    "title": "Delivered",
+                    "text": "Friday, between 08:00 and 14:00."
+                  },
+                  {
+                    "title": "Skip or pause",
+                    "text": "Any week, on WhatsApp."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "market",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Market mornings",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/busy-1600.webp",
+                    "alt": "A busy morning at the market"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/tomatoes-1600.webp",
+                    "alt": "Fresh tomatoes at a street stall"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/fruit-1600.webp",
+                    "alt": "Baskets of fruit at an outdoor stall"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/crowd-1600.webp",
+                    "alt": "A fruit trader with a crowd behind"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/stalls-1600.webp",
+                    "alt": "Rows of stalls under umbrellas"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/ilorin-1600.webp",
+                    "alt": "A colourful produce stall"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Gallery",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Where do you deliver?",
+                    "answer": "Pietermaritzburg, Hilton and Howick."
+                  },
+                  {
+                    "question": "Can I change what’s in my box?",
+                    "answer": "Swap up to three items on WhatsApp."
+                  },
+                  {
+                    "question": "Do you sell in bulk?",
+                    "answer": "Yes — crates and bags at trade prices."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Delivery, swaps and bulk.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "specials",
-        "title": "Specials",
-        "slug": "specials",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
               "props": {
-                "buttonLabel": "Order a box",
-                "buttonHref": "/boxes",
-                "sticky": true
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
               }
-            },
-            {
-              "id": "intro",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "This week’s specials",
-                "text": "Fresh deals every week — come in early for the best choice."
-              }
-            },
-            {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
-              "props": {
-                "heading": "Specials",
-                "intro": "Prices for this week; while stocks last.",
-                "category": "",
-                "limit": "up-to-12"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
             }
           ]
         }
       },
       {
         "key": "boxes",
-        "title": "Order a box",
+        "title": "Veg boxes",
         "slug": "boxes",
         "is_home": false,
         "seo_title": null,
@@ -287,9 +409,702 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order a box",
+                "buttonLabel": "Order a veg box",
                 "buttonHref": "/boxes",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "Veg boxes",
+                "text": "This week’s harvest, packed on Thursday, at your door on Friday.",
+                "primaryLabel": "Order a veg box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Market open from 06:00"
+                  },
+                  {
+                    "text": "Veg boxes delivered on Friday"
+                  },
+                  {
+                    "text": "Bulk prices for restaurants"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/crate-1600.webp",
+                    "alt": "A wooden crate of fresh vegetables"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "boxes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Choose a box",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Small box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Feeds two\n8 kinds",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Family box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Feeds four\n12 kinds",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Fruit box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Seasonal fruit",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "inbox",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What’s in this week’s family box",
+                "text": "Tomatoes, onions, potatoes, butternut, spinach, carrots, green peppers, cabbage, avocados, bananas, oranges and a surprise from the farm. Swap up to three items on WhatsApp by Wednesday."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "season",
+        "title": "In season",
+        "slug": "season",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a veg box",
+                "buttonHref": "/boxes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "What’s in season",
+                "text": "December in KwaZulu-Natal: litchis, mangoes, green mealies and avocados.",
+                "primaryLabel": "Order a veg box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Market open from 06:00"
+                  },
+                  {
+                    "text": "Veg boxes delivered on Friday"
+                  },
+                  {
+                    "text": "Bulk prices for restaurants"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/fruit-1600.webp",
+                    "alt": "Baskets of fruit at an outdoor stall"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "This week’s prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Avocados",
+                    "description": "Tray of 8",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Mangoes",
+                    "description": "Each",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Litchis",
+                    "description": "1 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Green mealies",
+                    "description": "5 cobs",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Tomatoes",
+                    "description": "1 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Spinach",
+                    "description": "Bunch",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "season",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "At the stall",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/tomatoes-1600.webp",
+                    "alt": "Fresh tomatoes at a street stall"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/carrots-1600.webp",
+                    "alt": "A pile of orange and yellow carrots"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/fruit-1600.webp",
+                    "alt": "Baskets of fruit at an outdoor stall"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/ilorin-1600.webp",
+                    "alt": "A colourful produce stall"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "market",
+        "title": "Market days",
+        "slug": "market",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a veg box",
+                "buttonHref": "/boxes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "Market days",
+                "text": "Tuesday to Sunday on Market Square, from 06:00.",
+                "primaryLabel": "Order a veg box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Market open from 06:00"
+                  },
+                  {
+                    "text": "Veg boxes delivered on Friday"
+                  },
+                  {
+                    "text": "Bulk prices for restaurants"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/umbrellas-1600.webp",
+                    "alt": "Produce under colourful umbrellas"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "early",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Come early",
+                "text": "The best of the day — litchis, avocados, fresh herbs — is usually gone by 09:00. Bring a bag; we sell sturdy market bags for R20 at the till."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Market Square, behind the taxi rank",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "bulk",
+        "title": "Bulk & trade",
+        "slug": "bulk",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a veg box",
+                "buttonHref": "/boxes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "Bulk & trade",
+                "text": "Crates and bags at trade prices for restaurants, caterers and spaza shops.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Market open from 06:00"
+                  },
+                  {
+                    "text": "Veg boxes delivered on Friday"
+                  },
+                  {
+                    "text": "Bulk prices for restaurants"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/onions-1600.webp",
+                    "alt": "A boy with a basket beside sacks of onions"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "trade",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Trade prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Potatoes",
+                    "description": "10 kg pocket",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Onions",
+                    "description": "10 kg pocket",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Tomatoes",
+                    "description": "8 kg crate",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cabbage",
+                    "description": "Bag of 10",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Butternut",
+                    "description": "10 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Spinach",
+                    "description": "10 bunches",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "account",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Trade accounts",
+                "text": "Restaurants and shops can order by 16:00 for delivery the next morning, and pay weekly by EFT. WhatsApp us your business name to open an account."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "Our farmers",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a veg box",
+                "buttonHref": "/boxes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "Our farmers",
+                "text": "Twelve farms within 100 km of Pietermaritzburg.",
+                "primaryLabel": "Order a veg box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Market open from 06:00"
+                  },
+                  {
+                    "text": "Veg boxes delivered on Friday"
+                  },
+                  {
+                    "text": "Bulk prices for restaurants"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/traders-1600.webp",
+                    "alt": "Traders in bright dresses selling produce"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "My father sold vegetables from a bakkie on this square in 1994. We still buy from some of the same families — and now we deliver their harvest to two thousand homes a week.",
+                "signature": "Sanele Mkhize",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "farms",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The market",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/peanuts-1600.webp",
+                    "alt": "Traders selling fruit and peanuts"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/busy-1600.webp",
+                    "alt": "A busy morning at the market"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/stalls-1600.webp",
+                    "alt": "Rows of stalls under umbrellas"
+                  },
+                  {
+                    "src": "/images/templates/grocery-fresh-market/crowd-1600.webp",
+                    "alt": "A fruit trader with a crowd behind"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a veg box",
+                "buttonHref": "/boxes",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "FAQs",
+                "text": "Boxes, delivery, swaps and bulk orders.",
+                "primaryLabel": "Order a veg box",
+                "primaryHref": "/boxes",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Market open from 06:00"
+                  },
+                  {
+                    "text": "Veg boxes delivered on Friday"
+                  },
+                  {
+                    "text": "Bulk prices for restaurants"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-fresh-market/delivery-1600.webp",
+                    "alt": "Delivering a box of vegetables"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Where do you deliver?",
+                    "answer": "Pietermaritzburg, Hilton and Howick."
+                  },
+                  {
+                    "question": "When do orders close?",
+                    "answer": "Wednesday 18:00."
+                  },
+                  {
+                    "question": "Can I pause my box?",
+                    "answer": "Any week, on WhatsApp."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Card, EFT or cash on delivery."
+                  },
+                  {
+                    "question": "Is it organic?",
+                    "answer": "Some farms are; all are spray-free in the last two weeks before harvest."
+                  },
+                  {
+                    "question": "Do you take card at the market?",
+                    "answer": "Yes."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "order",
+        "title": "Order",
+        "slug": "order",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a veg box",
+                "buttonHref": "/boxes",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -298,7 +1113,7 @@
               "version": 1,
               "props": {
                 "heading": "Order a box",
-                "intro": "Choose a box and when to collect.",
+                "intro": "Choose your box — we’ll confirm on WhatsApp.",
                 "services": [
                   {
                     "name": "Small box"
@@ -307,25 +1122,28 @@
                     "name": "Family box"
                   },
                   {
-                    "name": "Big box"
+                    "name": "Fruit box"
+                  },
+                  {
+                    "name": "Bulk order"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Order my box",
+                "submitLabel": "Order",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Collect or deliver?",
-                    "type": "choice",
-                    "choices": "Collect, Deliver nearby",
+                    "label": "Your suburb",
+                    "type": "short",
+                    "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Date",
-                    "type": "date",
+                    "label": "Every week?",
+                    "type": "yesno",
                     "choices": "",
-                    "required": "yes"
+                    "required": "no"
                   }
                 ]
               }
@@ -335,8 +1153,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "WhatsApp us your order any time.",
+                "heading": "Contact the market",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -347,11 +1165,331 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Fruit and vegetables straight from KwaZulu-Natal farms, sold at the market and delivered in boxes across Pietermaritzburg."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Green Valley Fresh Market",
+      "place": "Pietermaritzburg",
+      "blocks": {
+        "home:boxes": {
+          "items": [
+            {
+              "name": "Small box",
+              "price": 22000,
+              "from": false,
+              "inclusions": "Feeds two for a week\n8 kinds of veg & fruit",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            },
+            {
+              "name": "Family box",
+              "price": 36000,
+              "from": false,
+              "inclusions": "Feeds four for a week\n12 kinds of veg & fruit",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            },
+            {
+              "name": "Fruit box",
+              "price": 24000,
+              "from": false,
+              "inclusions": "Seasonal fruit for the week\nFor the lunchboxes",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/boxes"
+            }
+          ]
+        },
+        "home:ways": {
+          "items": [
+            {
+              "title": "Market days",
+              "text": "Tuesday to Sunday from 06:00.",
+              "image": "/images/templates/grocery-fresh-market/umbrellas-1600.webp",
+              "imageAlt": "Produce under colourful umbrellas",
+              "price": 0,
+              "linkHref": "/market"
+            },
+            {
+              "title": "Veg boxes",
+              "text": "Delivered every Friday.",
+              "image": "/images/templates/grocery-fresh-market/crate-1600.webp",
+              "imageAlt": "A wooden crate of fresh vegetables",
+              "price": 22000,
+              "linkHref": "/boxes"
+            },
+            {
+              "title": "Bulk & trade",
+              "text": "For restaurants, caterers and spaza shops.",
+              "image": "/images/templates/grocery-fresh-market/onions-1600.webp",
+              "imageAlt": "A boy with a basket beside sacks of onions",
+              "price": 0,
+              "linkHref": "/bulk"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The tomatoes taste like the ones my grandmother grew.",
+              "name": "Gugu N.",
+              "detail": "Family box",
+              "rating": 5
+            },
+            {
+              "quote": "Our restaurant’s produce bill dropped by a third — and it’s better.",
+              "name": "Chef Vusi",
+              "detail": "Bulk customer",
+              "rating": 5
+            },
+            {
+              "quote": "Friday box, Sunday lunch sorted.",
+              "name": "The Naidoos",
+              "detail": "Every week",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "home:promise": {
+          "signature": "Sanele Mkhize, Green Valley"
+        },
+        "boxes:boxes": {
+          "items": [
+            {
+              "name": "Small box",
+              "price": 22000,
+              "from": false,
+              "inclusions": "Feeds two\n8 kinds",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Family box",
+              "price": 36000,
+              "from": false,
+              "inclusions": "Feeds four\n12 kinds",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Fruit box",
+              "price": 24000,
+              "from": false,
+              "inclusions": "Seasonal fruit",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "boxes:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "season:prices": {
+          "items": [
+            {
+              "name": "Avocados",
+              "description": "Tray of 8",
+              "duration": "",
+              "price": 6000,
+              "from": false
+            },
+            {
+              "name": "Mangoes",
+              "description": "Each",
+              "duration": "",
+              "price": 1200,
+              "from": false
+            },
+            {
+              "name": "Litchis",
+              "description": "1 kg",
+              "duration": "",
+              "price": 7500,
+              "from": false
+            },
+            {
+              "name": "Green mealies",
+              "description": "5 cobs",
+              "duration": "",
+              "price": 3500,
+              "from": false
+            },
+            {
+              "name": "Tomatoes",
+              "description": "1 kg",
+              "duration": "",
+              "price": 2200,
+              "from": false
+            },
+            {
+              "name": "Spinach",
+              "description": "Bunch",
+              "duration": "",
+              "price": 1500,
+              "from": false
+            }
+          ]
+        },
+        "season:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "market:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "06:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "12:00"
+            }
+          ]
+        },
+        "market:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "bulk:trade": {
+          "items": [
+            {
+              "name": "Potatoes",
+              "description": "10 kg pocket",
+              "duration": "",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Onions",
+              "description": "10 kg pocket",
+              "duration": "",
+              "price": 11000,
+              "from": false
+            },
+            {
+              "name": "Tomatoes",
+              "description": "8 kg crate",
+              "duration": "",
+              "price": 14000,
+              "from": false
+            },
+            {
+              "name": "Cabbage",
+              "description": "Bag of 10",
+              "duration": "",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Butternut",
+              "description": "10 kg",
+              "duration": "",
+              "price": 9000,
+              "from": false
+            },
+            {
+              "name": "Spinach",
+              "description": "10 bunches",
+              "duration": "",
+              "price": 11000,
+              "from": false
+            }
+          ]
+        },
+        "bulk:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "about:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "order:contact": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "071 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": ""
+        },
+        "order:footer": {
+          "address": "Market Square, 12 Boshoff Street, Pietermaritzburg",
+          "phone": "033 000 0032",
+          "whatsapp": "071 000 0032",
+          "email": "boxes@greenvalleyfresh.co.za",
+          "hours": "Tue–Sat 06:00–16:00\nSun 07:00–12:00"
+        },
+        "home:promo": {
+          "text": "Avocado season: a tray of eight for R60 this week only."
+        }
+      }
+    }
   }
 }

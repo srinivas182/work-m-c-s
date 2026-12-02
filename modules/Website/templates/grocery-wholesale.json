@@ -3,28 +3,59 @@
   "key": "grocery-wholesale",
   "name": "Wholesale & bulk",
   "position": 3,
-  "description": "Practical and price-led: bulk buying for spaza owners, schools, churches and events.",
+  "description": "Signature impact: a cash-and-carry wholesaler — huge words across the warehouse with the delivery promise, trade prices, spaza and stokvel packs, trade accounts, delivery runs and an order form.",
   "definition": {
     "branding": {
-      "primary": "#1E40AF",
-      "secondary": "#F59E0B",
-      "font_pairing": "technical",
-      "corners": "square"
+      "primary": "#1D4ED8",
+      "secondary": "#F97316",
+      "font_pairing": "office",
+      "corners": "square",
+      "style": "bold"
     },
     "menus": {
       "header": [
+        {
+          "label": "Trade prices",
+          "type": "page",
+          "page": "prices"
+        },
+        {
+          "label": "Spaza shops",
+          "type": "page",
+          "page": "spaza"
+        },
+        {
+          "label": "Stokvel packs",
+          "type": "page",
+          "page": "stokvel"
+        },
         {
           "label": "Delivery",
           "type": "page",
           "page": "delivery"
         },
         {
-          "label": "Order",
+          "label": "Accounts",
           "type": "page",
-          "page": "order"
+          "page": "accounts"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +79,316 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Wholesale groceries — bulk buying for shops, schools and events",
+        "seo_title": "Wholesale groceries — cash-and-carry, delivery and trade accounts | {{business}}",
+        "seo_description": "Wholesale groceries and household goods for spaza shops, stokvels and caterers, with next-day delivery across Limpopo and 30-day trade accounts.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Stokvel packs",
+                "linkHref": "/stokvel",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Stock up. Save more.",
+                "text": "Groceries, cold drinks and household goods at wholesale prices — cash-and-carry in Polokwane, or delivered to your shop on our weekly runs.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "See trade prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Free delivery over R5,000"
+                  },
+                  {
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/hero-1600.webp",
+                    "alt": "Looking down an aisle of stocked racking"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Cash & carry · Polokwane"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Trade prices this week",
+                "intro": "Prices exclude VAT and change weekly; trade customers see live prices on WhatsApp.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Maize meal",
+                    "description": "10 × 5 kg",
+                    "duration": "bale",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Sugar",
+                    "description": "10 × 2.5 kg",
+                    "duration": "bale",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cooking oil",
+                    "description": "6 × 2 L",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cold drinks",
+                    "description": "24 × 440 ml",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bread flour",
+                    "description": "10 × 2.5 kg",
+                    "duration": "bale",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Rice",
+                    "description": "10 × 2 kg",
+                    "duration": "bale",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "customers",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Who we serve",
+                "heading": "Built for people who buy by the bale",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Spaza & corner shops",
+                    "text": "Weekly runs, credit terms and small minimums.",
+                    "image": "/images/templates/grocery-wholesale/customer-1600.webp",
+                    "imageAlt": "A spaza owner who buys from us weekly",
+                    "price": 0,
+                    "linkHref": "/spaza"
+                  },
+                  {
+                    "title": "Stokvels & groups",
+                    "text": "Year-end hampers, packed per member.",
+                    "image": "/images/templates/grocery-wholesale/partners-1600.webp",
+                    "imageAlt": "Two shop owners stocking up",
+                    "price": 0,
+                    "linkHref": "/stokvel"
+                  },
+                  {
+                    "title": "Schools, caterers & NGOs",
+                    "text": "Feeding-scheme and kitchen supplies.",
+                    "image": "/images/templates/grocery-wholesale/produce-1600.webp",
+                    "imageAlt": "Crates of vegetables ready for trade customers",
+                    "price": 0,
+                    "linkHref": "/accounts"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why trade with us",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "truck",
+                    "title": "Delivered next day",
+                    "text": "Order by 14:00, on your door tomorrow."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "30-day accounts",
+                    "text": "For registered businesses."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Full cases, fair splits",
+                    "text": "Mixed cases for small shops."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Good to know"
+              }
+            },
+            {
+              "id": "runs",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Our delivery runs",
+                "text": "Five trucks cover Limpopo every week — Seshego and Mankweng daily, Tzaneen and Lebowakgomo on Tuesdays and Thursdays, Giyani on Fridays. Order by 14:00 the day before.",
+                "image": "/images/templates/grocery-wholesale/overhead-1600.webp",
+                "imageAlt": "The team planning the day’s runs among the pallets",
+                "imageSide": "left",
+                "buttonLabel": "See the run schedule",
+                "buttonHref": "/delivery",
+                "layout": "overlap",
+                "kicker": "Delivery",
+                "image2": "/images/templates/grocery-wholesale/jack-1600.webp",
+                "image2Alt": "Moving a pallet of boxes"
+              }
+            },
+            {
+              "id": "account",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Opening a trade account",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Apply",
+                    "text": "Your shop’s name and an ID or CIPC number."
+                  },
+                  {
+                    "title": "Approved",
+                    "text": "Within a day."
+                  },
+                  {
+                    "title": "Order",
+                    "text": "WhatsApp, phone or in store."
+                  },
+                  {
+                    "title": "Pay",
+                    "text": "Cash, EFT or on 30-day terms."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "We stand behind the small shop. Our prices are the same whether you buy one bale or a truckload — and our team will help you plan your stock for month-end.",
+                "signature": "",
+                "linkLabel": "About us",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Shop owners say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Is there a minimum order?",
+                    "answer": "R1,500 for delivery; none in store."
+                  },
+                  {
+                    "question": "Can I mix a case?",
+                    "answer": "Yes — mixed cases for small shops."
+                  },
+                  {
+                    "question": "Do I need a business to buy?",
+                    "answer": "No — anyone can buy cash-and-carry; accounts are for businesses."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Minimums, mixed cases and accounts.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "apply",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Open your trade account today.",
+                "text": "Approved within a day.",
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "layout": "photo",
+                "kicker": "Trade",
+                "image": "/images/templates/grocery-wholesale/aisle-1600.webp",
+                "imageAlt": "A long aisle of stocked racking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "prices",
+        "title": "Trade prices",
+        "slug": "prices",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -58,9 +398,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a price list",
-                "buttonHref": "/order",
-                "sticky": true
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,87 +409,82 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Buy in bulk. Save every month.",
-                "text": "Maize meal, rice, oil, sugar, cold drinks and cleaning — at wholesale prices for shops, schools and events.",
-                "primaryLabel": "Get a price list",
-                "primaryHref": "/order",
-                "secondaryLabel": "Delivery",
-                "secondaryHref": "/delivery",
+                "layout": "impact",
+                "heading": "Trade prices",
+                "text": "Updated every Monday — live prices on WhatsApp for account holders.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Cash, card or EFT"
+                    "text": "Free delivery over R5,000"
                   },
                   {
-                    "text": "Delivery on orders over a minimum"
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/grocery-wholesale/hero-1600.webp",
-                    "alt": "Pallets of bulk groceries in a warehouse"
+                    "src": "/images/templates/grocery-wholesale/aisle-1600.webp",
+                    "alt": "A long aisle of stocked racking"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
-              "version": 1,
-              "props": {
-                "heading": "Buying with us",
-                "note": "Change these to your own.",
-                "items": [
-                  {
-                    "value": "6 days",
-                    "label": "a week"
-                  },
-                  {
-                    "value": "Same day",
-                    "label": "collection"
-                  },
-                  {
-                    "value": "48 h",
-                    "label": "delivery in our area"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "ranges",
+              "id": "staples",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Ranges",
-                "intro": "Prices change weekly with our suppliers — ask for this week’s list.",
+                "heading": "Staples",
+                "intro": "",
                 "note": "",
                 "items": [
                   {
-                    "name": "Staples",
-                    "description": "Maize meal, rice, flour, sugar, oil",
-                    "duration": "",
+                    "name": "Maize meal",
+                    "description": "10 × 5 kg",
+                    "duration": "bale",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Drinks",
-                    "description": "Cold drinks, juice and water by the case",
-                    "duration": "",
+                    "name": "Sugar",
+                    "description": "10 × 2.5 kg",
+                    "duration": "bale",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Cleaning",
-                    "description": "Soap, bleach, washing powder",
-                    "duration": "",
+                    "name": "Rice",
+                    "description": "10 × 2 kg",
+                    "duration": "bale",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Snacks",
-                    "description": "Chips, sweets and biscuits by the box",
-                    "duration": "",
+                    "name": "Cooking oil",
+                    "description": "6 × 2 L",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bread flour",
+                    "description": "10 × 2.5 kg",
+                    "duration": "bale",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Samp",
+                    "description": "10 × 2 kg",
+                    "duration": "bale",
                     "price": 0,
                     "from": false
                   }
@@ -156,48 +492,296 @@
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "drinks",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Bulk specials",
+                "heading": "Drinks & household",
                 "intro": "",
-                "category": "",
-                "limit": "up-to-6"
-              }
-            },
-            {
-              "id": "brands",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "Brands we stock",
-                "items": []
-              }
-            },
-            {
-              "id": "cta",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Stocking a shop or an event?",
-                "text": "Send your list for a quote, or ask for this week’s price list.",
-                "buttonLabel": "Get a price list",
-                "buttonHref": "/order"
+                "note": "",
+                "items": [
+                  {
+                    "name": "Cold drinks",
+                    "description": "24 × 440 ml",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Juice",
+                    "description": "6 × 2 L",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Washing powder",
+                    "description": "6 × 2 kg",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bath soap",
+                    "description": "48 bars",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Candles",
+                    "description": "10 packs",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Matches",
+                    "description": "100 boxes",
+                    "duration": "case",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "spaza",
+        "title": "For spaza shops",
+        "slug": "spaza",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "For spaza & corner shops",
+                "text": "Weekly delivery runs, mixed cases and help with your month-end stock.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free delivery over R5,000"
+                  },
+                  {
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/customer-1600.webp",
+                    "alt": "A spaza owner who buys from us weekly"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "help",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How we help small shops",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "truck",
+                    "title": "Weekly runs",
+                    "text": "Your area, the same day each week."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Mixed cases",
+                    "text": "Buy what sells in your shop."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Credit terms",
+                    "text": "After three months of trading."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Stock advice",
+                    "text": "What sells at month-end and mid-month."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "starter",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Starter packs for new shops",
+                "text": "Opening a spaza? Our starter pack has the 60 lines that sell in most neighbourhoods, in the right quantities for your first month — with a stock list you can reorder from on WhatsApp."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "stokvel",
+        "title": "Stokvel packs",
+        "slug": "stokvel",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Stokvel & group packs",
+                "text": "December hampers packed per member, delivered on the day you choose.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free delivery over R5,000"
+                  },
+                  {
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/partners-1600.webp",
+                    "alt": "Two shop owners stocking up"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Popular hampers",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Basic hamper",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Maize meal, rice, sugar, oil\nFor a family of four",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Pre-order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Family hamper",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Staples, tins & cleaning\nPacked per member",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Pre-order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Festive hamper",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Everything in Family\nPlus drinks & treats",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Pre-order",
+                    "buttonHref": "/order"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How stokvel orders work",
+                "text": "Send your member list and hamper choice by 15 November. We hold that day’s prices, pack each member’s hamper with their name on it and deliver on your chosen day in December."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
             }
           ]
         }
       },
       {
         "key": "delivery",
-        "title": "Delivery",
+        "title": "Delivery runs",
         "slug": "delivery",
         "is_home": false,
         "seo_title": null,
@@ -210,35 +794,366 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a price list",
-                "buttonHref": "/order",
-                "sticky": true
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "delivery",
-              "type": "ImageText",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Delivered to your door",
-                "text": "Explain your delivery days, areas and the minimum order — and that drivers help offload.",
-                "image": "/images/templates/grocery-wholesale/loading-1600.webp",
-                "imageAlt": "Stock being loaded onto a bakkie",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "layout": "impact",
+                "heading": "Delivery runs",
+                "text": "Five trucks, every week, across Limpopo.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free delivery over R5,000"
+                  },
+                  {
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/overhead-1600.webp",
+                    "alt": "The team planning the day’s runs among the pallets"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
+              "id": "runs",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Delivery areas",
+                "heading": "The weekly schedule",
                 "intro": "",
-                "areas": [],
-                "note": "Outside these areas, ask us about a fee.",
-                "mapQuery": ""
+                "items": [
+                  {
+                    "title": "Daily",
+                    "text": "Polokwane, Seshego and Mankweng."
+                  },
+                  {
+                    "title": "Tuesday & Thursday",
+                    "text": "Tzaneen and Lebowakgomo."
+                  },
+                  {
+                    "title": "Wednesday",
+                    "text": "Mokopane and Lephalale."
+                  },
+                  {
+                    "title": "Friday",
+                    "text": "Giyani and Thohoyandou."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "rules",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Delivery terms",
+                "text": "Order by 14:00 the day before your run. Delivery is free over R5,000, and R250 below that (minimum order R1,500)."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "accounts",
+        "title": "Trade accounts",
+        "slug": "accounts",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Trade accounts",
+                "text": "30-day terms, live prices on WhatsApp and one statement a month.",
+                "primaryLabel": "Apply now",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free delivery over R5,000"
+                  },
+                  {
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/tablet-1600.webp",
+                    "alt": "Our manager checking stock on a tablet"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Apply for a trade account",
+                "intro": "We’ll call you within a day.",
+                "services": [
+                  {
+                    "name": "Spaza or corner shop"
+                  },
+                  {
+                    "name": "Stokvel"
+                  },
+                  {
+                    "name": "School or NGO"
+                  },
+                  {
+                    "name": "Caterer"
+                  },
+                  {
+                    "name": "Other business"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Apply",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Business name",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "ID or CIPC number",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Area",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About us",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "About us",
+                "text": "A family wholesaler in Polokwane since 2004.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free delivery over R5,000"
+                  },
+                  {
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/forklift-1600.webp",
+                    "alt": "Staff discussing an order beside a forklift"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "My father supplied spaza shops from the back of a bakkie. Twenty years later we have a 6,000 m² warehouse, five trucks and 1,400 shops on our books — and we still answer every WhatsApp ourselves.",
+                "signature": "David Maluleke",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "warehouse",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The warehouse",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/hero-1600.webp",
+                    "alt": "Looking down an aisle of stocked racking"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/aisle-1600.webp",
+                    "alt": "A long aisle of stocked racking"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/jack-1600.webp",
+                    "alt": "Moving a pallet of boxes"
+                  },
+                  {
+                    "src": "/images/templates/grocery-wholesale/fresh-1600.webp",
+                    "alt": "Fresh vegetables for resale"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "FAQs",
+                "text": "Minimums, delivery, accounts and payment.",
+                "primaryLabel": "Open a trade account",
+                "primaryHref": "/accounts",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free delivery over R5,000"
+                  },
+                  {
+                    "text": "Next-day runs across Limpopo"
+                  },
+                  {
+                    "text": "30-day trade accounts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/grocery-wholesale/jack-1600.webp",
+                    "alt": "Moving a pallet of boxes"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -249,16 +1164,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do you sell to the public?",
-                    "answer": "Yes — anyone can buy, but prices are for full cases and bags."
+                    "question": "Is there a minimum?",
+                    "answer": "R1,500 for delivery."
                   },
                   {
-                    "question": "Can I open an account?",
-                    "answer": "Registered businesses can apply for 30-day accounts."
+                    "question": "Can anyone buy?",
+                    "answer": "Yes, cash-and-carry."
                   },
                   {
                     "question": "How do I pay?",
-                    "answer": "Cash, card or EFT before delivery."
+                    "answer": "Cash, card, EFT or on account."
+                  },
+                  {
+                    "question": "Do you deliver on Saturdays?",
+                    "answer": "Polokwane only."
+                  },
+                  {
+                    "question": "Can I return stock?",
+                    "answer": "Damaged stock within 48 hours."
+                  },
+                  {
+                    "question": "Do you sell fresh produce?",
+                    "answer": "Potatoes, onions and tomatoes by the pocket."
                   }
                 ]
               }
@@ -267,7 +1194,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
             }
           ]
         }
@@ -287,9 +1217,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a price list",
-                "buttonHref": "/order",
-                "sticky": true
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/accounts",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -297,35 +1228,32 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Get a price list or quote",
-                "intro": "Tell us what you buy each month.",
+                "heading": "Send an order",
+                "intro": "Send your list — we confirm stock, total and delivery day.",
                 "services": [
                   {
-                    "name": "Spaza / shop"
+                    "name": "Delivery"
                   },
                   {
-                    "name": "School"
+                    "name": "Collect at the warehouse"
                   },
                   {
-                    "name": "Church or NGO"
-                  },
-                  {
-                    "name": "Event"
+                    "name": "Stokvel pre-order"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Send",
+                "submitLabel": "Send my order",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Business or organisation",
+                    "label": "Shop or group name",
                     "type": "short",
                     "choices": "",
-                    "required": "no"
+                    "required": "yes"
                   },
                   {
-                    "label": "What do you need?",
+                    "label": "Your list",
                     "type": "long",
                     "choices": "",
                     "required": "yes"
@@ -339,7 +1267,7 @@
               "version": 1,
               "props": {
                 "heading": "Contact the warehouse",
-                "intro": "Call or WhatsApp.",
+                "intro": "WhatsApp for orders and prices.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -352,29 +1280,357 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the warehouse",
-                "address": "",
-                "landmark": "",
-                "showMap": true
+                "note": "Public holidays: please check with us."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Cash-and-carry and delivered wholesale groceries for spaza shops, stokvels, schools and caterers across Limpopo."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ikhaya Wholesale",
+      "place": "Polokwane",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Maize meal",
+              "description": "10 × 5 kg",
+              "duration": "bale",
+              "price": 57900,
+              "from": false
+            },
+            {
+              "name": "Sugar",
+              "description": "10 × 2.5 kg",
+              "duration": "bale",
+              "price": 46900,
+              "from": false
+            },
+            {
+              "name": "Cooking oil",
+              "description": "6 × 2 L",
+              "duration": "case",
+              "price": 37900,
+              "from": false
+            },
+            {
+              "name": "Cold drinks",
+              "description": "24 × 440 ml",
+              "duration": "case",
+              "price": 18900,
+              "from": false
+            },
+            {
+              "name": "Bread flour",
+              "description": "10 × 2.5 kg",
+              "duration": "bale",
+              "price": 38900,
+              "from": false
+            },
+            {
+              "name": "Rice",
+              "description": "10 × 2 kg",
+              "duration": "bale",
+              "price": 39900,
+              "from": false
+            }
+          ]
+        },
+        "home:customers": {
+          "items": [
+            {
+              "title": "Spaza & corner shops",
+              "text": "Weekly runs, credit terms and small minimums.",
+              "image": "/images/templates/grocery-wholesale/customer-1600.webp",
+              "imageAlt": "A spaza owner who buys from us weekly",
+              "price": 0,
+              "linkHref": "/spaza"
+            },
+            {
+              "title": "Stokvels & groups",
+              "text": "Year-end hampers, packed per member.",
+              "image": "/images/templates/grocery-wholesale/partners-1600.webp",
+              "imageAlt": "Two shop owners stocking up",
+              "price": 0,
+              "linkHref": "/stokvel"
+            },
+            {
+              "title": "Schools, caterers & NGOs",
+              "text": "Feeding-scheme and kitchen supplies.",
+              "image": "/images/templates/grocery-wholesale/produce-1600.webp",
+              "imageAlt": "Crates of vegetables ready for trade customers",
+              "price": 0,
+              "linkHref": "/accounts"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Since they started delivering to Mankweng I don’t close the shop on Mondays.",
+              "name": "Mr Mabunda",
+              "detail": "Spaza owner",
+              "rating": 5
+            },
+            {
+              "quote": "Our stokvel’s hampers were packed per member, with names on. Brilliant.",
+              "name": "Mma Ledwaba",
+              "detail": "Stokvel chair",
+              "rating": 5
+            },
+            {
+              "quote": "The 30-day account helped us grow from one shop to two.",
+              "name": "Precious R.",
+              "detail": "Two shops in Seshego",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "home:promise": {
+          "signature": "David Maluleke, managing director"
+        },
+        "prices:staples": {
+          "items": [
+            {
+              "name": "Maize meal",
+              "description": "10 × 5 kg",
+              "duration": "bale",
+              "price": 57900,
+              "from": false
+            },
+            {
+              "name": "Sugar",
+              "description": "10 × 2.5 kg",
+              "duration": "bale",
+              "price": 46900,
+              "from": false
+            },
+            {
+              "name": "Rice",
+              "description": "10 × 2 kg",
+              "duration": "bale",
+              "price": 39900,
+              "from": false
+            },
+            {
+              "name": "Cooking oil",
+              "description": "6 × 2 L",
+              "duration": "case",
+              "price": 37900,
+              "from": false
+            },
+            {
+              "name": "Bread flour",
+              "description": "10 × 2.5 kg",
+              "duration": "bale",
+              "price": 38900,
+              "from": false
+            },
+            {
+              "name": "Samp",
+              "description": "10 × 2 kg",
+              "duration": "bale",
+              "price": 28900,
+              "from": false
+            }
+          ]
+        },
+        "prices:drinks": {
+          "items": [
+            {
+              "name": "Cold drinks",
+              "description": "24 × 440 ml",
+              "duration": "case",
+              "price": 18900,
+              "from": false
+            },
+            {
+              "name": "Juice",
+              "description": "6 × 2 L",
+              "duration": "case",
+              "price": 16500,
+              "from": false
+            },
+            {
+              "name": "Washing powder",
+              "description": "6 × 2 kg",
+              "duration": "case",
+              "price": 45900,
+              "from": false
+            },
+            {
+              "name": "Bath soap",
+              "description": "48 bars",
+              "duration": "case",
+              "price": 29900,
+              "from": false
+            },
+            {
+              "name": "Candles",
+              "description": "10 packs",
+              "duration": "case",
+              "price": 18900,
+              "from": false
+            },
+            {
+              "name": "Matches",
+              "description": "100 boxes",
+              "duration": "case",
+              "price": 7900,
+              "from": false
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "spaza:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "stokvel:packs": {
+          "items": [
+            {
+              "name": "Basic hamper",
+              "price": 85000,
+              "from": false,
+              "inclusions": "Maize meal, rice, sugar, oil\nFor a family of four",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Pre-order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Family hamper",
+              "price": 145000,
+              "from": false,
+              "inclusions": "Staples, tins & cleaning\nPacked per member",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Pre-order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Festive hamper",
+              "price": 210000,
+              "from": false,
+              "inclusions": "Everything in Family\nPlus drinks & treats",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Pre-order",
+              "buttonHref": "/order"
+            }
+          ]
+        },
+        "stokvel:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "delivery:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "accounts:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "about:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "faqs:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "order:contact": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "071 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": ""
+        },
+        "order:hours": {
+          "hours": [
+            {
+              "opens": "06:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:00"
+            },
+            {
+              "opens": "06:30",
+              "closes": "13:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "order:footer": {
+          "address": "22 Nikkel Street, Superbia, Polokwane",
+          "phone": "015 000 0033",
+          "whatsapp": "071 000 0033",
+          "email": "trade@ikhayawholesale.co.za",
+          "hours": "Mon–Fri 06:30–17:00\nSat 06:30–13:00"
+        },
+        "home:promo": {
+          "text": "Stokvel season: pre-order December hampers by 15 November and lock in today’s prices."
+        }
+      }
+    }
   }
 }

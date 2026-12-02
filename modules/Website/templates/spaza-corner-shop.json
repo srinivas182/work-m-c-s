@@ -3,13 +3,14 @@
   "key": "spaza-corner-shop",
   "name": "Corner shop",
   "position": 1,
-  "description": "Friendly and local: what’s in stock, opening hours and airtime at the counter.",
+  "description": "Signature panel: a corner shop — the shopkeeper beside a block of colour, what’s always in stock, this week’s specials, airtime and electricity, WhatsApp orders and delivery round the block.",
   "definition": {
     "branding": {
-      "primary": "#B91C1C",
+      "primary": "#BE185D",
       "secondary": "#FACC15",
       "font_pairing": "friendly",
-      "corners": "round"
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -19,12 +20,42 @@
           "page": "stock"
         },
         {
-          "label": "Order",
+          "label": "Specials",
           "type": "page",
-          "page": "order"
+          "page": "specials"
+        },
+        {
+          "label": "Fresh veg",
+          "type": "page",
+          "page": "fresh"
+        },
+        {
+          "label": "Airtime & services",
+          "type": "page",
+          "page": "services"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "Specials",
+          "type": "page",
+          "page": "specials"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Corner shop — groceries, airtime and electricity",
-        "seo_description": null,
+        "seo_title": "Corner shop, Soweto — groceries, airtime, electricity and WhatsApp orders | {{business}}",
+        "seo_description": "Bread, milk, groceries, airtime and electricity, open 06:00 to 21:00 every day. Order on WhatsApp; free delivery within 1 km.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -60,7 +91,8 @@
               "props": {
                 "buttonLabel": "WhatsApp an order",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,10 +100,9 @@
               "type": "PromotionBanner",
               "version": 1,
               "props": {
-                "text": "Bread and milk delivered fresh every morning",
-                "linkLabel": "Order on WhatsApp",
+                "text": "",
+                "linkLabel": "Order now",
                 "linkHref": "/order",
-                "tone": "brand",
                 "starts": "",
                 "ends": ""
               }
@@ -81,32 +112,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Everything you need, around the corner",
-                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late.",
+                "layout": "panel",
+                "heading": "Everything you run out of, around the corner.",
+                "text": "Bread, milk, airtime, electricity and the groceries you need tonight — open from six till nine, every day, with delivery round the block.",
                 "primaryLabel": "WhatsApp an order",
                 "primaryHref": "/order",
                 "secondaryLabel": "What we stock",
                 "secondaryHref": "/stock",
                 "facts": [
                   {
-                    "text": "Open 06:00–21:00"
+                    "text": "Open 06:00–21:00 daily"
                   },
                   {
-                    "text": "Airtime and electricity"
+                    "text": "Airtime & electricity"
+                  },
+                  {
+                    "text": "Delivery round the block"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/spaza-corner-shop/hero-1600.webp",
-                    "alt": "The shop counter with shelves behind"
+                    "alt": "Our shopkeeper resting his chin on the counter"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Corner shop · Zola, Soweto"
               }
             },
             {
-              "id": "services",
+              "id": "counter",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
@@ -115,45 +150,157 @@
                 "items": [
                   {
                     "icon": "clock",
-                    "title": "Open early and late",
-                    "text": "Before work and after — every day."
+                    "title": "Open early, open late",
+                    "text": "From 06:00 to 21:00, every day."
                   },
                   {
-                    "icon": "star",
-                    "title": "Airtime, data and electricity",
-                    "text": "All networks and prepaid electricity."
+                    "icon": "phone",
+                    "title": "Airtime & data",
+                    "text": "All networks."
                   },
                   {
-                    "icon": "heart",
-                    "title": "Order on WhatsApp",
-                    "text": "Send your list; collect it packed, or ask about delivery nearby."
+                    "icon": "home",
+                    "title": "Prepaid electricity",
+                    "text": "Bring your meter number."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "WhatsApp orders",
+                    "text": "Send your list; we pack it."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Delivery round the block",
+                    "text": "Free within 1 km."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Pay your way",
+                    "text": "Cash, card or SnapScan."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
+              }
+            },
+            {
+              "id": "specials",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "This week’s specials",
+                "intro": "Prices valid this week, while stock lasts.",
+                "category": "",
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Specials",
+                "linkLabel": "Everything we stock",
+                "linkHref": "/stock"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "If we haven’t got it, we’ll get it — usually by tomorrow. And if you’re short at month-end, come and talk to us.",
+                "signature": "",
+                "linkLabel": "About the shop",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "stock",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Always in stock",
+                "heading": "The things you need most",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Bread & milk",
+                    "text": "In fresh every morning by 06:00.",
+                    "image": "/images/templates/spaza-corner-shop/fridge-1600.webp",
+                    "imageAlt": "Sitting by the cold-drinks fridge",
+                    "price": 0,
+                    "linkHref": "/stock"
+                  },
+                  {
+                    "title": "Fresh veg",
+                    "text": "Tomatoes, onions, potatoes and greens.",
+                    "image": "/images/templates/spaza-corner-shop/basics-1600.webp",
+                    "imageAlt": "Corn, beans, peppers and tomatoes",
+                    "price": 0,
+                    "linkHref": "/fresh"
+                  },
+                  {
+                    "title": "Snacks & cold drinks",
+                    "text": "From the fridge, for the walk home.",
+                    "image": "/images/templates/spaza-corner-shop/sweets-1600.webp",
+                    "imageAlt": "Jars of sweets and snacks on the counter",
+                    "price": 0,
+                    "linkHref": "/stock"
                   }
                 ]
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
-              "version": 1,
-              "props": {
-                "heading": "Specials this week",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-6"
-              }
-            },
-            {
-              "id": "stock",
+              "id": "order",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Stocked for the neighbourhood",
-                "text": "Tell people what you always have: fresh bread, cold drinks, maize meal, paraffin, household basics — and anything special you bring in.",
-                "image": "/images/templates/spaza-corner-shop/shelves-1600.webp",
-                "imageAlt": "Shelves stocked with groceries",
+                "heading": "Order on WhatsApp, collect or we deliver",
+                "text": "Send your list on WhatsApp — we’ll pack it, tell you the total and have it ready in fifteen minutes. Within a kilometre, our son brings it to your door for free.",
+                "image": "/images/templates/spaza-corner-shop/owners-1600.webp",
+                "imageAlt": "The two shopkeepers smiling behind the counter",
                 "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/order",
+                "layout": "overlap",
+                "kicker": "WhatsApp",
+                "image2": "/images/templates/spaza-corner-shop/stall-1600.webp",
+                "image2Alt": "A shopkeeper sitting by the fan in the shop"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Neighbours say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you deliver?",
+                    "answer": "Free within a kilometre; R15 further in Zola."
+                  },
+                  {
+                    "question": "Can I pay by card?",
+                    "answer": "Yes — card, cash or SnapScan."
+                  },
+                  {
+                    "question": "Do you sell electricity on Sundays?",
+                    "answer": "Yes, every day until 21:00."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Delivery, payment and hours.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
@@ -161,26 +308,24 @@
               "type": "OpeningHours",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Open every day, including public holidays."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the shop",
-                "address": "",
-                "landmark": "Tell people what the shop is next to — a school, a church or a taxi stop.",
-                "showMap": true
+                "heading": "On Ntshona Street, opposite the school",
+                "note": "Open every day, including public holidays.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/spaza-corner-shop/shopkeeper-1600.webp",
+                "imageAlt": "The shopkeeper among the stock",
+                "linkLabel": "Get directions",
+                "linkHref": "/about"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
             }
           ]
         }
@@ -202,7 +347,41 @@
               "props": {
                 "buttonLabel": "WhatsApp an order",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "panel",
+                "heading": "What we stock",
+                "text": "Bread, milk, staples, cold drinks, household basics — and anything else you ask for.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open 06:00–21:00 daily"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  },
+                  {
+                    "text": "Delivery round the block"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/fridge-1600.webp",
+                    "alt": "Sitting by the cold-drinks fridge"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -210,48 +389,48 @@
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Always in stock",
+                "heading": "Everyday prices",
                 "intro": "",
                 "note": "Prices change with our suppliers; ask in the shop.",
                 "items": [
                   {
-                    "name": "Bread & milk",
-                    "description": "Delivered fresh every morning",
+                    "name": "White bread",
+                    "description": "Loaf",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Maize meal, rice & flour",
-                    "description": "All the main sizes",
+                    "name": "Milk",
+                    "description": "2 L",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Cold drinks & snacks",
-                    "description": "From the fridge",
+                    "name": "Maize meal",
+                    "description": "5 kg",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Household",
-                    "description": "Soap, paraffin, candles, matches",
+                    "name": "Sugar",
+                    "description": "2.5 kg",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Airtime & data",
-                    "description": "All networks",
+                    "name": "Cooking oil",
+                    "description": "2 L",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Prepaid electricity",
-                    "description": "Bring your meter number",
+                    "name": "Paraffin",
+                    "description": "1 L",
                     "duration": "",
                     "price": 0,
                     "from": false
@@ -260,21 +439,480 @@
               }
             },
             {
-              "id": "products",
-              "type": "ProductGrid",
+              "id": "special",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Specials",
-                "intro": "",
-                "category": "",
-                "limit": "up-to-9"
+                "heading": "Special orders",
+                "text": "If we don’t stock it, ask — we go to the cash-and-carry every Tuesday and Friday, and most special orders are on the shelf the next day."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fresh",
+        "title": "Fresh veg",
+        "slug": "fresh",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "panel",
+                "heading": "Fresh veg",
+                "text": "Tomatoes, onions, potatoes, spinach and fruit — in from the market twice a week.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open 06:00–21:00 daily"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  },
+                  {
+                    "text": "Delivery round the block"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/basics-1600.webp",
+                    "alt": "Corn, beans, peppers and tomatoes"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "veg",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Fresh this week",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Tomatoes",
+                    "description": "1 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Onions",
+                    "description": "2 kg bag",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Potatoes",
+                    "description": "2 kg bag",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Spinach",
+                    "description": "Bunch",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bananas",
+                    "description": "1 kg",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Veg pack",
+                    "description": "For a family stew",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fresh",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the shop",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/veg-1600.webp",
+                    "alt": "Fresh vegetables in a box"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/groceries-1600.webp",
+                    "alt": "Fresh carrots and greens"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/basics-1600.webp",
+                    "alt": "Corn, beans, peppers and tomatoes"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/stall-1600.webp",
+                    "alt": "A shopkeeper sitting by the fan in the shop"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "services",
+        "title": "Airtime & services",
+        "slug": "services",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "panel",
+                "heading": "Airtime, data & electricity",
+                "text": "All networks, prepaid electricity and bill payments at the counter.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open 06:00–21:00 daily"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  },
+                  {
+                    "text": "Delivery round the block"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/owners-1600.webp",
+                    "alt": "The two shopkeepers smiling behind the counter"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "services",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "At the counter",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "phone",
+                    "title": "Airtime & data",
+                    "text": "All networks, any amount."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Electricity",
+                    "text": "Eskom and City Power."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Bill payments",
+                    "text": "DStv, accounts and more."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Lotto",
+                    "text": "Tickets until 20:30."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hours",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Service hours",
+                "text": "Airtime and electricity are available every hour the shop is open. Bring your meter number or show it on your phone."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About the shop",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "panel",
+                "heading": "About the shop",
+                "text": "A family shop on Ntshona Street since 2009.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open 06:00–21:00 daily"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  },
+                  {
+                    "text": "Delivery round the block"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/shopkeeper-1600.webp",
+                    "alt": "The shopkeeper among the stock"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I opened the shop in our front room with bread, milk and paraffin. Now we have a proper shop on the corner, my son does the deliveries, and the neighbours’ children who bought sweets from me now bring their own children.",
+                "signature": "Zodwa Khumalo",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "shop",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The shop",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/hero-1600.webp",
+                    "alt": "Our shopkeeper resting his chin on the counter"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/door-1600.webp",
+                    "alt": "Our second shopkeeper arranging stock"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/sweets-1600.webp",
+                    "alt": "Jars of sweets and snacks on the counter"
+                  },
+                  {
+                    "src": "/images/templates/spaza-corner-shop/fridge-1600.webp",
+                    "alt": "Sitting by the cold-drinks fridge"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "panel",
+                "heading": "FAQs",
+                "text": "Delivery, payment, hours and special orders.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open 06:00–21:00 daily"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  },
+                  {
+                    "text": "Delivery round the block"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/door-1600.webp",
+                    "alt": "Our second shopkeeper arranging stock"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you deliver?",
+                    "answer": "Free within 1 km."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Cash, card or SnapScan."
+                  },
+                  {
+                    "question": "Do you open on public holidays?",
+                    "answer": "Every day of the year."
+                  },
+                  {
+                    "question": "Can I order something special?",
+                    "answer": "Yes — usually on the shelf the next day."
+                  },
+                  {
+                    "question": "Do you sell on credit?",
+                    "answer": "Ask us at the counter."
+                  },
+                  {
+                    "question": "Do you sell electricity?",
+                    "answer": "Yes — Eskom and City Power."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
             }
           ]
         }
@@ -296,7 +934,8 @@
               "props": {
                 "buttonLabel": "WhatsApp an order",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -304,8 +943,8 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Send your order",
-                "intro": "Type your list; we’ll confirm the total and when it’s ready.",
+                "heading": "WhatsApp us your list",
+                "intro": "We’ll confirm the total and when it’s ready.",
                 "services": [
                   {
                     "name": "Collect"
@@ -324,6 +963,12 @@
                     "type": "long",
                     "choices": "",
                     "required": "yes"
+                  },
+                  {
+                    "label": "Your street",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
                   }
                 ]
               }
@@ -342,14 +987,413 @@
               }
             },
             {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Opposite the primary school",
+                "showMap": true
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "specials",
+        "title": "Specials",
+        "slug": "specials",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "WhatsApp an order",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "panel",
+                "heading": "This week’s specials",
+                "text": "Month-end deals on the things you buy most.",
+                "primaryLabel": "WhatsApp an order",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Open 06:00–21:00 daily"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  },
+                  {
+                    "text": "Delivery round the block"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/spaza-corner-shop/veg-1600.webp",
+                    "alt": "Fresh vegetables in a box"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "specials",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Specials",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-12",
+                "layout": "feature",
+                "kicker": "Shop"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Bread, milk, airtime, electricity and the groceries you run out of — open early, open late, in Zola, Soweto."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mama Zodwa’s Shop",
+      "place": "Zola",
+      "blocks": {
+        "home:specials": {
+          "samples": [
+            {
+              "name": "Veg pack for a family stew",
+              "price_cents": 4500,
+              "compare_at_cents": 5500,
+              "photo": "/images/templates/spaza-corner-shop/veg-1600.webp"
+            },
+            {
+              "name": "Carrots & greens bundle",
+              "price_cents": 3500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/groceries-1600.webp"
+            },
+            {
+              "name": "Mealies, peppers & tomatoes",
+              "price_cents": 4000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/basics-1600.webp"
+            },
+            {
+              "name": "Sweets mix",
+              "price_cents": 1500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/sweets-1600.webp"
+            }
+          ]
+        },
+        "home:stock": {
+          "items": [
+            {
+              "title": "Bread & milk",
+              "text": "In fresh every morning by 06:00.",
+              "image": "/images/templates/spaza-corner-shop/fridge-1600.webp",
+              "imageAlt": "Sitting by the cold-drinks fridge",
+              "price": 0,
+              "linkHref": "/stock"
+            },
+            {
+              "title": "Fresh veg",
+              "text": "Tomatoes, onions, potatoes and greens.",
+              "image": "/images/templates/spaza-corner-shop/basics-1600.webp",
+              "imageAlt": "Corn, beans, peppers and tomatoes",
+              "price": 0,
+              "linkHref": "/fresh"
+            },
+            {
+              "title": "Snacks & cold drinks",
+              "text": "From the fridge, for the walk home.",
+              "image": "/images/templates/spaza-corner-shop/sweets-1600.webp",
+              "imageAlt": "Jars of sweets and snacks on the counter",
+              "price": 0,
+              "linkHref": "/stock"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I send my list on the way home from work and it’s ready when I get off the taxi.",
+              "name": "Nomsa K.",
+              "detail": "Neighbour",
+              "rating": 5
+            },
+            {
+              "quote": "Electricity at 20:30 on a Sunday — Mama Zodwa saved us.",
+              "name": "Thabo M.",
+              "detail": "Neighbour",
+              "rating": 5
+            },
+            {
+              "quote": "Best kota bread in Zola, warm at six.",
+              "name": "Sipho D.",
+              "detail": "Every morning",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            },
+            {
+              "opens": "06:00",
+              "closes": "21:00"
+            }
+          ],
+          "address": "1245 Ntshona Street\nZola, Soweto"
+        },
+        "home:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "home:promise": {
+          "signature": "Zodwa Khumalo"
+        },
+        "stock:stock": {
+          "items": [
+            {
+              "name": "White bread",
+              "description": "Loaf",
+              "duration": "",
+              "price": 2000,
+              "from": false
+            },
+            {
+              "name": "Milk",
+              "description": "2 L",
+              "duration": "",
+              "price": 3400,
+              "from": false
+            },
+            {
+              "name": "Maize meal",
+              "description": "5 kg",
+              "duration": "",
+              "price": 6500,
+              "from": false
+            },
+            {
+              "name": "Sugar",
+              "description": "2.5 kg",
+              "duration": "",
+              "price": 5200,
+              "from": false
+            },
+            {
+              "name": "Cooking oil",
+              "description": "2 L",
+              "duration": "",
+              "price": 6900,
+              "from": false
+            },
+            {
+              "name": "Paraffin",
+              "description": "1 L",
+              "duration": "",
+              "price": 2800,
+              "from": false
+            }
+          ]
+        },
+        "stock:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "fresh:veg": {
+          "items": [
+            {
+              "name": "Tomatoes",
+              "description": "1 kg",
+              "duration": "",
+              "price": 2200,
+              "from": false
+            },
+            {
+              "name": "Onions",
+              "description": "2 kg bag",
+              "duration": "",
+              "price": 3500,
+              "from": false
+            },
+            {
+              "name": "Potatoes",
+              "description": "2 kg bag",
+              "duration": "",
+              "price": 3900,
+              "from": false
+            },
+            {
+              "name": "Spinach",
+              "description": "Bunch",
+              "duration": "",
+              "price": 1500,
+              "from": false
+            },
+            {
+              "name": "Bananas",
+              "description": "1 kg",
+              "duration": "",
+              "price": 2400,
+              "from": false
+            },
+            {
+              "name": "Veg pack",
+              "description": "For a family stew",
+              "duration": "",
+              "price": 4500,
+              "from": false
+            }
+          ]
+        },
+        "fresh:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "services:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "about:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "faqs:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "order:contact": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "071 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": ""
+        },
+        "order:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "specials:specials": {
+          "samples": [
+            {
+              "name": "Veg pack for a family stew",
+              "price_cents": 4500,
+              "compare_at_cents": 5500,
+              "photo": "/images/templates/spaza-corner-shop/veg-1600.webp"
+            },
+            {
+              "name": "Carrots & greens bundle",
+              "price_cents": 3500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/groceries-1600.webp"
+            },
+            {
+              "name": "Mealies, peppers & tomatoes",
+              "price_cents": 4000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/basics-1600.webp"
+            },
+            {
+              "name": "Sweets mix",
+              "price_cents": 1500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/spaza-corner-shop/sweets-1600.webp"
+            }
+          ]
+        },
+        "specials:footer": {
+          "address": "1245 Ntshona Street, Zola, Soweto",
+          "phone": "011 000 0031",
+          "whatsapp": "071 000 0031",
+          "email": "orders@mamazodwas.co.za",
+          "hours": "Every day 06:00–21:00"
+        },
+        "home:promo": {
+          "text": "Fresh bread and milk in by 06:00 every morning — order on WhatsApp and we’ll put yours aside."
+        }
+      }
+    }
   }
 }

@@ -1292,36 +1292,144 @@
   },
   "spaza-corner-shop": {
     "hero": {
-      "shows": "A friendly shopkeeper at the counter of a local shop",
-      "search": "spaza shop owner counter"
+      "shows": "A friendly face at the counter (portrait)",
+      "search": "young man small shop counter africa"
     },
-    "shelves": {
-      "shows": "Neat, well-stocked shelves of everyday groceries",
-      "search": "grocery shelves stocked"
+    "owners": {
+      "shows": "The people behind the counter (landscape)",
+      "search": "happy store owners aprons grocery"
+    },
+    "door": {
+      "shows": "Arranging the shelves (landscape)",
+      "search": "shopkeeper organizing products store"
+    },
+    "stall": {
+      "shows": "A quiet afternoon (portrait)",
+      "search": "street vendor traditional attire fan"
+    },
+    "sweets": {
+      "shows": "The sweets counter (portrait)",
+      "search": "street vendor candy jars"
+    },
+    "shopkeeper": {
+      "shows": "The shopkeeper (portrait)",
+      "search": "man market stall abuja"
+    },
+    "fridge": {
+      "shows": "Cold drinks (portrait)",
+      "search": "man shop refrigerated display"
+    },
+    "veg": {
+      "shows": "Fresh vegetables (landscape)",
+      "search": "fresh vegetables cardboard box"
+    },
+    "basics": {
+      "shows": "Fresh basics (landscape)",
+      "search": "fresh vegetables corn peppers"
+    },
+    "groceries": {
+      "shows": "Greens and carrots (portrait)",
+      "search": "fresh vegetables carrots greens market"
     }
   },
   "grocery-fresh-market": {
-    "produce": {
-      "shows": "Crates of fresh, colourful fruit and vegetables",
-      "search": "fresh vegetables market Africa"
+    "hero": {
+      "shows": "The fruit stall (portrait)",
+      "search": "woman selecting oranges market stall"
     },
-    "stall": {
-      "shows": "The stall or shop with customers choosing produce",
-      "search": "fruit vegetable market stall"
+    "peanuts": {
+      "shows": "Market traders (portrait)",
+      "search": "street market africa fruit peanuts"
     },
-    "box": {
-      "shows": "A packed box of mixed fruit and vegetables",
-      "search": "vegetable box"
+    "umbrellas": {
+      "shows": "Under the umbrellas (landscape)",
+      "search": "market fresh produce umbrellas africa"
+    },
+    "tomatoes": {
+      "shows": "Tomatoes (landscape)",
+      "search": "street market tomatoes vendors"
+    },
+    "busy": {
+      "shows": "Market morning (landscape)",
+      "search": "bustling african market produce"
+    },
+    "traders": {
+      "shows": "The traders (portrait)",
+      "search": "african market vendors traditional attire produce"
+    },
+    "crowd": {
+      "shows": "A fruit trader (portrait)",
+      "search": "african market fruit vendor crowd"
+    },
+    "stalls": {
+      "shows": "The stalls (landscape)",
+      "search": "african market merchants umbrellas"
+    },
+    "ilorin": {
+      "shows": "A produce stall (portrait)",
+      "search": "colorful market produce nigeria"
+    },
+    "fruit": {
+      "shows": "Fruit display (landscape)",
+      "search": "colorful fruit outdoor market baskets"
+    },
+    "onions": {
+      "shows": "Onions by the sack (portrait)",
+      "search": "boy basket onions market"
+    },
+    "delivery": {
+      "shows": "A veg box delivered (landscape)",
+      "search": "man carrying box vegetables delivery"
+    },
+    "crate": {
+      "shows": "A veg box (landscape)",
+      "search": "fresh vegetables wooden crate"
+    },
+    "carrots": {
+      "shows": "Carrots (landscape)",
+      "search": "carrots market pile"
     }
   },
   "grocery-wholesale": {
     "hero": {
-      "shows": "A warehouse floor with pallets of bulk groceries",
-      "search": "warehouse groceries pallets"
+      "shows": "The warehouse floor (landscape)",
+      "search": "warehouse aisle overhead"
     },
-    "loading": {
-      "shows": "Bulk stock being loaded onto a bakkie or truck",
-      "search": "loading truck goods"
+    "aisle": {
+      "shows": "The aisles (portrait)",
+      "search": "warehouse aisle shelves boxes"
+    },
+    "overhead": {
+      "shows": "Planning the runs (landscape)",
+      "search": "team warehouse pallets"
+    },
+    "forklift": {
+      "shows": "On the floor (landscape)",
+      "search": "workers warehouse forklift above"
+    },
+    "tablet": {
+      "shows": "Stock control (portrait)",
+      "search": "woman warehouse tablet"
+    },
+    "customer": {
+      "shows": "A customer (portrait)",
+      "search": "local shopkeeper abuja market"
+    },
+    "partners": {
+      "shows": "Shop owners (landscape)",
+      "search": "two men aprons grocery store"
+    },
+    "jack": {
+      "shows": "Moving stock (landscape)",
+      "search": "warehouse pallet jack boxes"
+    },
+    "produce": {
+      "shows": "Produce in crates (landscape)",
+      "search": "plastic crates vegetables field"
+    },
+    "fresh": {
+      "shows": "Fresh produce (portrait)",
+      "search": "market fresh vegetables shoppers"
     }
   },
   "beauty-supply-store": {
