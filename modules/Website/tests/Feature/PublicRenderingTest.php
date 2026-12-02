@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use Tests\Support\InteractsWithShards;
 use Wurk\Messaging\Models\WhatsAppConnection;
-use Wurk\Security\Http\Middleware\SecurityHeaders;
+use Wurk\Platform\Support\FileOrigins;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Models\Tenant;
 use Wurk\Website\Models\Page;
@@ -102,7 +102,7 @@ it('re-renders pages with dated content (a promotion with an end date) each nigh
 it('serves the right status for every situation, always with the security headers', function () {
     Process::fake(['*' => Process::result(output: json_encode(['html' => '<h1>Glow live</h1>', 'fonts' => []]))]);
     // Photos are served from WURK's file address, not the business's domain (Sprint 43 fix).
-    $files = implode(' ', SecurityHeaders::fileOrigins());
+    $files = implode(' ', FileOrigins::all());
     expect($files)->toContain(parse_url((string) config('app.url'), PHP_URL_HOST));
     $csp = fn ($r) => $r->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('X-Frame-Options', 'DENY')
         ->assertHeader('Content-Security-Policy', "default-src 'self'; img-src 'self' data: {$files}; media-src 'self' {$files}; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
