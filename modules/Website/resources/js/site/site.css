@@ -356,6 +356,13 @@
   background-size: 28px 28px;
 }
 
+/* Sprint 52: the agency's statement, as large as the screen allows. */
+.wurk-site .s-manifesto {
+  font-size: clamp(2.75rem, 1rem + 6.2vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
 /*
  * Short laptop screens (1366×768, 1440×900): the first screen must hold the heading, the buttons and a photo — the
  * owner's first impression (Sprint 44, found side by side with the leading themes). The display sizes step down.
@@ -390,6 +397,9 @@
   }
   .wurk-site .s-hero-diptych {
     min-height: max(520px, calc(100svh - 10rem));
+  }
+  .wurk-site .s-manifesto {
+    font-size: clamp(2.75rem, 1rem + 4.4vw, 5.5rem);
   }
   .wurk-site .s-hero-runway .s-display-xl {
     font-size: clamp(3rem, 1rem + 4vw, 5rem);

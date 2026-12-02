@@ -3,33 +3,59 @@
   "key": "professional-advisory",
   "name": "Advisory practice",
   "position": 1,
-  "description": "Trusted and established, for accountants, attorneys and advisers.",
+  "description": "Signature arch: a financial advisory practice — an arched photo and a calm promise, planning services, how the first meeting works, fees explained, the advisers, and a meeting to book.",
   "definition": {
     "branding": {
-      "primary": "#14532D",
-      "secondary": "#B45309",
-      "font_pairing": "classic",
-      "corners": "square"
+      "primary": "#1F3A3D",
+      "secondary": "#C8A96A",
+      "font_pairing": "apothecary",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Services",
+          "label": "Retirement",
           "type": "page",
-          "page": "services"
+          "page": "retirement"
         },
         {
-          "label": "About",
+          "label": "Investments",
           "type": "page",
-          "page": "about"
+          "page": "investments"
         },
         {
-          "label": "Contact",
+          "label": "Cover & estate",
           "type": "page",
-          "page": "contact"
+          "page": "estate"
+        },
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
+        },
+        {
+          "label": "How we work",
+          "type": "page",
+          "page": "process"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Independent financial planner — retirement, investments and estate planning | {{business}}",
+        "seo_description": "Independent, fee-based financial planning by CFP® professionals. Retirement, investments, cover and estate planning. First meeting free.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +89,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a consultation",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,90 +100,173 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Clear advice. Careful work.",
-                "text": "Accounting, tax and advisory services for small businesses and individuals.",
-                "primaryLabel": "Book a consultation",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Our services",
-                "secondaryHref": "/services",
-                "facts": [],
-                "images": [
+                "layout": "arch",
+                "heading": "Clear advice. A plan you can live with.",
+                "text": "Independent financial planning for families and business owners — retirement, investments, cover and estate planning, explained in plain language and reviewed every year.",
+                "primaryLabel": "Book a first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How we work",
+                "secondaryHref": "/process",
+                "facts": [
                   {
-                    "src": "/images/templates/professional-advisory/office-1600.webp",
-                    "alt": "An adviser meeting a client in the office"
+                    "text": "Independent — no product quotas"
+                  },
+                  {
+                    "text": "CFP® professionals"
+                  },
+                  {
+                    "text": "First meeting free"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/hero-1600.webp",
+                    "alt": "Our adviser on the phone in her office"
+                  },
+                  {
+                    "src": "/images/templates/professional-advisory/review-1600.webp",
+                    "alt": "Reviewing a plan at the desk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Financial planning · Sandton"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "We’re paid for advice, not for selling products. If the best thing for you is to change nothing, that’s what we’ll tell you.",
+                "signature": "",
+                "linkLabel": "How we’re paid",
+                "linkHref": "/fees"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Services",
+                "heading": "Planning for every stage",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Retirement planning",
+                    "text": "How much, by when, and what to do now.",
+                    "image": "/images/templates/professional-advisory/charts-1600.webp",
+                    "imageAlt": "Working through charts and projections",
+                    "price": 0,
+                    "linkHref": "/retirement"
+                  },
+                  {
+                    "title": "Investments",
+                    "text": "Low-cost, diversified and reviewed every year.",
+                    "image": "/images/templates/professional-advisory/laptop-1600.webp",
+                    "imageAlt": "An adviser working at her laptop",
+                    "price": 0,
+                    "linkHref": "/investments"
+                  },
+                  {
+                    "title": "Cover & estate planning",
+                    "text": "Life, disability, wills and trusts.",
+                    "image": "/images/templates/professional-advisory/couple-1600.webp",
+                    "imageAlt": "An adviser talking through options with a client",
+                    "price": 0,
+                    "linkHref": "/estate"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "first",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Your first meeting is free",
+                "text": "An hour, in our office or online. We’ll listen to what matters to you, look at what you already have, and tell you honestly whether we can help — with no forms to sign and nothing to buy.",
+                "image": "/images/templates/professional-advisory/glasses-1600.webp",
+                "imageAlt": "Our senior adviser smiling in her office",
+                "imageSide": "left",
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "layout": "overlap",
+                "kicker": "Getting started",
+                "image2": "/images/templates/professional-advisory/tablet-1600.webp",
+                "image2Alt": "Showing a client their plan on a tablet"
+              }
+            },
+            {
+              "id": "process",
+              "type": "Steps",
               "version": 1,
               "props": {
                 "heading": "How we work",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "shield",
-                    "title": "Careful and thorough",
-                    "text": "Work you can rely on, done properly the first time."
+                    "title": "Listen",
+                    "text": "A free first meeting."
                   },
                   {
-                    "icon": "users",
-                    "title": "Personal service",
-                    "text": "You deal with the same people who know your affairs."
+                    "title": "Plan",
+                    "text": "A written plan with clear choices."
                   },
                   {
-                    "icon": "calendar",
-                    "title": "On top of deadlines",
-                    "text": "We keep track of what’s due, so you don’t have to."
+                    "title": "Act",
+                    "text": "We implement what you approve."
+                  },
+                  {
+                    "title": "Review",
+                    "text": "Every year, and when life changes."
                   }
                 ]
               }
             },
             {
-              "id": "services",
+              "id": "fees",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
-                "intro": "",
+                "heading": "Fees, upfront",
+                "intro": "Ongoing advice is 0.75% a year on investments we manage, capped — we’ll show you the rand amount before you agree.",
+                "note": "",
                 "items": [
                   {
-                    "name": "Bookkeeping",
-                    "description": "Monthly books and reconciliations",
+                    "name": "First meeting",
+                    "description": "An hour, no obligation.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Tax returns",
-                    "description": "Individuals and companies",
+                    "name": "Financial plan",
+                    "description": "Written plan and presentation.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Advisory",
-                    "description": "Planning and business advice",
+                    "name": "Ongoing advice",
+                    "description": "Per year, on assets we manage.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Estate plan & will",
+                    "description": "Drafted and reviewed.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
                 ],
-                "note": ""
-              }
-            },
-            {
-              "id": "accred",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Registrations",
-                "intro": "Add your professional registrations and memberships.",
-                "items": []
+                "layout": "menu",
+                "kicker": "Fees",
+                "image": "/images/templates/professional-advisory/files-1600.webp",
+                "imageAlt": "An adviser holding a client file"
               }
             },
             {
@@ -164,163 +274,11 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What clients say",
-                "items": []
-              }
-            },
-            {
-              "id": "cta",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Let’s talk",
-                "text": "Book a consultation to discuss what you need.",
-                "buttonLabel": "Book a consultation",
-                "buttonHref": "/contact"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "services",
-        "title": "Services",
-        "slug": "services",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book a consultation",
-                "buttonHref": "/contact",
-                "sticky": true
-              }
-            },
-            {
-              "id": "services",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Services",
-                "intro": "We’ll confirm fees before we start.",
-                "items": [
-                  {
-                    "name": "Bookkeeping",
-                    "description": "Monthly books and reconciliations",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Tax returns",
-                    "description": "Individuals and companies",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Payroll",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Company secretarial",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Advisory",
-                    "description": "Planning and business advice",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "note": ""
-              }
-            },
-            {
-              "id": "quote",
-              "type": "QuoteForm",
-              "version": 1,
-              "props": {
-                "heading": "Request a quote",
-                "intro": "Tell us what you need and we’ll come back to you with a quote.",
-                "services": [
-                  {
-                    "name": "Bookkeeping"
-                  },
-                  {
-                    "name": "Tax returns"
-                  },
-                  {
-                    "name": "Payroll"
-                  },
-                  {
-                    "name": "Advisory"
-                  }
-                ],
-                "detailsLabel": "Tell us about your business or situation",
-                "submitLabel": "Send request"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "about",
-        "title": "About",
-        "slug": "about",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book a consultation",
-                "buttonHref": "/contact",
-                "sticky": true
-              }
-            },
-            {
-              "id": "story",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "About the practice",
-                "text": "Introduce your practice: your experience, the clients you serve and how you work.",
-                "image": "/images/templates/professional-advisory/meeting-1600.webp",
-                "imageAlt": "A client meeting",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
@@ -328,34 +286,56 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Our people",
-                "intro": "",
-                "people": []
+                "heading": "Your advisers",
+                "intro": "Qualified, independent and here for the long run.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
               }
             },
             {
-              "id": "accred",
-              "type": "Accreditations",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Registrations",
-                "intro": "Add your professional registrations and memberships.",
-                "items": []
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are you independent?",
+                    "answer": "Yes — we’re not tied to any product provider and have no sales quotas."
+                  },
+                  {
+                    "question": "Is my money safe with you?",
+                    "answer": "Your investments sit with large regulated platforms in your name, never with us."
+                  },
+                  {
+                    "question": "Are you an authorised FSP?",
+                    "answer": "Yes — our FSP number is on every page and document."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Independence, safety and regulation.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "retirement",
+        "title": "Retirement",
+        "slug": "retirement",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -367,9 +347,660 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a consultation",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Retirement planning",
+                "text": "How much you need, by when, and what to do now.",
+                "primaryLabel": "Book a first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Independent — no product quotas"
+                  },
+                  {
+                    "text": "CFP® professionals"
+                  },
+                  {
+                    "text": "First meeting free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/charts-1600.webp",
+                    "alt": "Working through charts and projections"
+                  },
+                  {
+                    "src": "/images/templates/professional-advisory/meeting-1600.webp",
+                    "alt": "A planning meeting with a client"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your retirement plan",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Where you are",
+                    "text": "Everything you own and owe."
+                  },
+                  {
+                    "title": "Where you’re going",
+                    "text": "The life you want, in rand."
+                  },
+                  {
+                    "title": "The gap",
+                    "text": "What it takes to get there."
+                  },
+                  {
+                    "title": "The plan",
+                    "text": "Contributions, tax and investments."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "two-pot",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "The two-pot system",
+                "text": "Since 2024, part of your retirement contributions can be withdrawn before retirement. We’ll help you decide whether — and when — that makes sense, without undoing your plan."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "investments",
+        "title": "Investments",
+        "slug": "investments",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Investments",
+                "text": "Low-cost, diversified and reviewed every year.",
+                "primaryLabel": "Book a first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Independent — no product quotas"
+                  },
+                  {
+                    "text": "CFP® professionals"
+                  },
+                  {
+                    "text": "First meeting free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/laptop-1600.webp",
+                    "alt": "An adviser working at her laptop"
+                  },
+                  {
+                    "src": "/images/templates/professional-advisory/tablet-1600.webp",
+                    "alt": "Showing a client their plan on a tablet"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "approach",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our approach",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "wallet",
+                    "title": "Low cost",
+                    "text": "Index funds where they make sense."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Diversified",
+                    "text": "Across South Africa and the world."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Reviewed",
+                    "text": "Every year, and when markets move."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Tax-efficient",
+                    "text": "TFSAs, RAs and endowments used well."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "platforms",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Where your money sits",
+                "text": "Your investments are held in your name on large, regulated investment platforms. We give advice and manage the portfolio; we never hold your money."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "estate",
+        "title": "Cover & estate",
+        "slug": "estate",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Cover & estate planning",
+                "text": "Life, disability and illness cover, wills and trusts — so your family is looked after.",
+                "primaryLabel": "Book a first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Independent — no product quotas"
+                  },
+                  {
+                    "text": "CFP® professionals"
+                  },
+                  {
+                    "text": "First meeting free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/couple-1600.webp",
+                    "alt": "An adviser talking through options with a client"
+                  },
+                  {
+                    "src": "/images/templates/professional-advisory/colleagues-1600.webp",
+                    "alt": "Two colleagues discussing a client’s plan"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "estate",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What we plan",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Life cover",
+                    "text": "The right amount, not the most."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Disability & illness",
+                    "text": "Income protection that pays."
+                  },
+                  {
+                    "icon": "pin",
+                    "title": "Wills",
+                    "text": "Drafted and kept safe."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Trusts",
+                    "text": "Where they genuinely help."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "How we’re paid",
+                "text": "Fees you can see, agreed before we start.",
+                "primaryLabel": "Book a first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Independent — no product quotas"
+                  },
+                  {
+                    "text": "CFP® professionals"
+                  },
+                  {
+                    "text": "First meeting free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/files-1600.webp",
+                    "alt": "An adviser holding a client file"
+                  },
+                  {
+                    "src": "/images/templates/professional-advisory/review-1600.webp",
+                    "alt": "Reviewing a plan at the desk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Our fees",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "First meeting",
+                    "description": "No obligation.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Financial plan",
+                    "description": "Once-off.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Estate plan & will",
+                    "description": "Once-off.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Ongoing advice",
+                    "description": "0.75% a year on assets we manage, capped at R45,000.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "commission",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What about commission?",
+                "text": "Where a product pays commission — usually life cover — we tell you the amount upfront, and it’s shown on your plan."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "process",
+        "title": "How we work",
+        "slug": "process",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "How we work",
+                "text": "Listen, plan, act and review — every year.",
+                "primaryLabel": "Book a first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Independent — no product quotas"
+                  },
+                  {
+                    "text": "CFP® professionals"
+                  },
+                  {
+                    "text": "First meeting free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/walk-1600.webp",
+                    "alt": "Two advisers talking in the corridor"
+                  },
+                  {
+                    "src": "/images/templates/professional-advisory/meeting-1600.webp",
+                    "alt": "A planning meeting with a client"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "First meeting",
+                    "text": "Free, an hour."
+                  },
+                  {
+                    "title": "Your plan",
+                    "text": "Written and presented within three weeks."
+                  },
+                  {
+                    "title": "Implementation",
+                    "text": "Only what you approve."
+                  },
+                  {
+                    "title": "Annual review",
+                    "text": "And whenever life changes."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "FAQs",
+                "text": "Independence, fees, safety and regulation.",
+                "primaryLabel": "Book a first meeting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Independent — no product quotas"
+                  },
+                  {
+                    "text": "CFP® professionals"
+                  },
+                  {
+                    "text": "First meeting free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-advisory/manager-1600.webp",
+                    "alt": "Our practice manager with papers in hand"
+                  },
+                  {
+                    "src": "/images/templates/professional-advisory/files-1600.webp",
+                    "alt": "An adviser holding a client file"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are you independent?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "What does it cost?",
+                    "answer": "The first meeting is free; fees are agreed upfront."
+                  },
+                  {
+                    "question": "Where is my money held?",
+                    "answer": "In your name, on regulated platforms."
+                  },
+                  {
+                    "question": "Can you work with my existing products?",
+                    "answer": "Yes — we often keep them."
+                  },
+                  {
+                    "question": "Do you meet online?",
+                    "answer": "Yes, or in Sandton."
+                  },
+                  {
+                    "question": "Are you registered?",
+                    "answer": "An authorised FSP; details on every document."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a first meeting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "book-online",
+              "type": "BookOnline",
+              "version": 1,
+              "props": {
+                "mode": "appointments",
+                "heading": "Book a first meeting",
+                "intro": "An hour, in Sandton or online — free.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
               }
             },
             {
@@ -377,8 +1008,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Call or email us to book a consultation.",
+                "heading": "Contact the practice",
+                "intro": "Prefer to talk first? Call or WhatsApp.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -386,23 +1017,225 @@
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": ""
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mosaic Wealth Advisers",
+      "place": "Sandton",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Retirement planning",
+              "text": "How much, by when, and what to do now.",
+              "image": "/images/templates/professional-advisory/charts-1600.webp",
+              "imageAlt": "Working through charts and projections",
+              "price": 0,
+              "linkHref": "/retirement"
+            },
+            {
+              "title": "Investments",
+              "text": "Low-cost, diversified and reviewed every year.",
+              "image": "/images/templates/professional-advisory/laptop-1600.webp",
+              "imageAlt": "An adviser working at her laptop",
+              "price": 0,
+              "linkHref": "/investments"
+            },
+            {
+              "title": "Cover & estate planning",
+              "text": "Life, disability, wills and trusts.",
+              "image": "/images/templates/professional-advisory/couple-1600.webp",
+              "imageAlt": "An adviser talking through options with a client",
+              "price": 0,
+              "linkHref": "/estate"
+            }
+          ]
+        },
+        "home:fees": {
+          "items": [
+            {
+              "name": "First meeting",
+              "description": "An hour, no obligation.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Financial plan",
+              "description": "Written plan and presentation.",
+              "duration": "",
+              "price": 950000,
+              "from": false
+            },
+            {
+              "name": "Ongoing advice",
+              "description": "Per year, on assets we manage.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Estate plan & will",
+              "description": "Drafted and reviewed.",
+              "duration": "",
+              "price": 450000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "For the first time I know exactly when I can retire, and what it will feel like.",
+              "name": "Lindiwe & Peter",
+              "detail": "Retirement plan",
+              "rating": 5
+            },
+            {
+              "quote": "They told us not to move our investments. Honest advice is rare.",
+              "name": "Rajesh M.",
+              "detail": "Second opinion",
+              "rating": 5
+            },
+            {
+              "quote": "After my husband died they made everything simple.",
+              "name": "Mrs Molefe",
+              "detail": "Estate",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Nandi Khumalo",
+              "role": "CFP®, founder",
+              "bio": "Retirement and business owners.",
+              "photo": "/images/templates/professional-advisory/glasses-1600.webp"
+            },
+            {
+              "name": "Ayanda Mthembu",
+              "role": "CFP®, adviser",
+              "bio": "Young families and investments.",
+              "photo": "/images/templates/professional-advisory/files-1600.webp"
+            },
+            {
+              "name": "Zola Ndaba",
+              "role": "Practice manager",
+              "bio": "Your first call, and every call after.",
+              "photo": "/images/templates/professional-advisory/manager-1600.webp"
+            }
+          ]
+        },
+        "home:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "home:promise": {
+          "signature": "Nandi Khumalo, CFP®"
+        },
+        "retirement:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "investments:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "estate:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "fees:fees": {
+          "items": [
+            {
+              "name": "First meeting",
+              "description": "No obligation.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Financial plan",
+              "description": "Once-off.",
+              "duration": "",
+              "price": 950000,
+              "from": false
+            },
+            {
+              "name": "Estate plan & will",
+              "description": "Once-off.",
+              "duration": "",
+              "price": 450000,
+              "from": false
+            },
+            {
+              "name": "Ongoing advice",
+              "description": "0.75% a year on assets we manage, capped at R45,000.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            }
+          ]
+        },
+        "fees:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "process:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "faqs:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "booking:contact": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "071 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "3rd Floor, 15 Alice Lane, Sandton",
+          "phone": "011 000 0037",
+          "whatsapp": "071 000 0037",
+          "email": "hello@mosaicwealth.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        }
+      }
+    }
   }
 }

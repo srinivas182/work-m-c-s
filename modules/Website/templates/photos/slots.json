@@ -408,19 +408,103 @@
     }
   },
   "professional-advisory": {
-    "meeting": {
-      "shows": "An adviser meeting a client, papers or a laptop on the table",
-      "search": "Black business meeting office"
+    "hero": {
+      "shows": "An adviser at her desk (portrait)",
+      "search": "african woman office phone call"
     },
-    "office": {
-      "shows": "A professional office or team at work",
-      "search": "African professionals office"
+    "review": {
+      "shows": "Planning at the desk (portrait)",
+      "search": "businesswoman paperwork desk"
+    },
+    "laptop": {
+      "shows": "At work (landscape)",
+      "search": "african woman laptop office"
+    },
+    "glasses": {
+      "shows": "A senior adviser (portrait)",
+      "search": "woman eyeglasses smiling office"
+    },
+    "files": {
+      "shows": "Client files (portrait)",
+      "search": "woman holding documents office"
+    },
+    "manager": {
+      "shows": "The practice manager (portrait)",
+      "search": "african woman manager papers"
+    },
+    "tablet": {
+      "shows": "A plan on a tablet (portrait)",
+      "search": "woman tablet office"
+    },
+    "charts": {
+      "shows": "Projections (landscape)",
+      "search": "african businesswoman charts planning"
+    },
+    "walk": {
+      "shows": "The team (portrait)",
+      "search": "professionals corporate attire office"
+    },
+    "meeting": {
+      "shows": "A client meeting (landscape)",
+      "search": "two men business meeting office"
+    },
+    "couple": {
+      "shows": "A client conversation (landscape)",
+      "search": "african man woman professional discussion"
+    },
+    "colleagues": {
+      "shows": "Working together (landscape)",
+      "search": "colleagues business discussion office"
     }
   },
   "professional-agency": {
+    "hero": {
+      "shows": "The studio team (square)",
+      "search": "young professionals blue backdrop"
+    },
+    "brainstorm": {
+      "shows": "A brainstorm (landscape)",
+      "search": "young professionals brainstorming"
+    },
+    "huddle": {
+      "shows": "Team huddle (portrait)",
+      "search": "team huddle motivational"
+    },
     "studio": {
-      "shows": "A creative team working together in a studio",
-      "search": "Black creative team studio"
+      "shows": "The studio (portrait)",
+      "search": "young professionals project office"
+    },
+    "headsets": {
+      "shows": "Campaign launch (landscape)",
+      "search": "team headsets computers office"
+    },
+    "desk": {
+      "shows": "Designers at work (landscape)",
+      "search": "professionals collaborating office"
+    },
+    "table": {
+      "shows": "Strategy (landscape)",
+      "search": "diverse team collaborating project"
+    },
+    "focus": {
+      "shows": "A designer (portrait)",
+      "search": "african woman bantu knots computer"
+    },
+    "braids": {
+      "shows": "A developer (portrait)",
+      "search": "woman purple braids keyboard"
+    },
+    "handshake": {
+      "shows": "A new client (landscape)",
+      "search": "team building exercise office"
+    },
+    "team": {
+      "shows": "Teamwork (landscape)",
+      "search": "coworkers teamwork office"
+    },
+    "four": {
+      "shows": "Reviewing work (landscape)",
+      "search": "four men laptop project"
     }
   },
   "retail-boutique": {
@@ -2461,13 +2545,53 @@
     }
   },
   "professional-consultant": {
-    "hero": {
-      "shows": "The consultant, professional portrait or with a client",
-      "search": "Black businesswoman consultant portrait"
+    "portrait": {
+      "shows": "The coach (portrait)",
+      "search": "woman red dress office reading"
     },
-    "workshop": {
-      "shows": "Running a workshop with a team",
-      "search": "business workshop facilitator Africa"
+    "tablet": {
+      "shows": "Between sessions (portrait)",
+      "search": "woman red dress tablet"
+    },
+    "pink": {
+      "shows": "Preparation (landscape)",
+      "search": "woman pink outfit files office"
+    },
+    "lilac": {
+      "shows": "Writing (portrait)",
+      "search": "woman lilac suit laptop office"
+    },
+    "table": {
+      "shows": "Planning (landscape)",
+      "search": "professional woman business meeting"
+    },
+    "home": {
+      "shows": "Home office (portrait)",
+      "search": "businesswoman laptop home desk"
+    },
+    "group": {
+      "shows": "A workshop (landscape)",
+      "search": "african women professionals laptop"
+    },
+    "duo": {
+      "shows": "A session (landscape)",
+      "search": "two professional women office"
+    },
+    "talk": {
+      "shows": "One-to-one (landscape)",
+      "search": "two women discussing business"
+    },
+    "event": {
+      "shows": "Speaking (portrait)",
+      "search": "professionals corporate event badges"
+    },
+    "scarf": {
+      "shows": "A client win (landscape)",
+      "search": "smiling man scarf colleagues office"
+    },
+    "cheer": {
+      "shows": "Celebration (landscape)",
+      "search": "professionals celebrating office"
     }
   },
   "mechanics-tyres-fitment": {
