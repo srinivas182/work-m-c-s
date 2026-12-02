@@ -41,45 +41,47 @@ function Agenda({
   days: { day: string; classes: TimetableClass[] }[];
 }) {
   return (
-    <ol className="mt-14 border-t border-[var(--s-border)]">
-      {days.map(({ day, classes }) => (
-        <li
-          key={day}
-          className="grid gap-4 border-b border-[var(--s-border)] py-8 lg:grid-cols-[220px_1fr] lg:gap-10"
-        >
-          <h3 className="s-card-title">{day}</h3>
-          <ul className="grid gap-5">
-            {classes.map((c, i) => (
-              <li
-                key={i}
-                className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-5 gap-y-1 sm:grid-cols-[7rem_1fr_auto]"
-              >
-                <span className="s-menu-price">
-                  {c.start}
-                  {c.end && (
-                    <span className="block text-sm font-normal text-[var(--s-fg-muted)]">
-                      to {c.end}
+    <>
+      <ol className="mt-14 border-t border-[var(--s-border)]">
+        {days.map(({ day, classes }) => (
+          <li
+            key={day}
+            className="grid gap-4 border-b border-[var(--s-border)] py-8 lg:grid-cols-[220px_1fr] lg:gap-10"
+          >
+            <h3 className="s-card-title">{day}</h3>
+            <ul className="grid gap-5">
+              {classes.map((c, i) => (
+                <li
+                  key={i}
+                  className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-5 gap-y-1 sm:grid-cols-[7rem_1fr_auto]"
+                >
+                  <span className="s-menu-price">
+                    {c.start}
+                    {c.end && (
+                      <span className="block text-sm font-normal text-[var(--s-fg-muted)]">
+                        to {c.end}
+                      </span>
+                    )}
+                  </span>
+                  <span>
+                    <span className="s-menu-name block">{c.name}</span>
+                    {c.instructor && (
+                      <span className="text-[var(--s-fg-muted)]">with {c.instructor}</span>
+                    )}
+                  </span>
+                  {c.level && (
+                    <span className="col-start-2 w-fit rounded-full border border-[var(--s-border)] px-3 py-1 text-xs font-semibold tracking-wide uppercase sm:col-start-auto">
+                      {c.level}
                     </span>
                   )}
-                </span>
-                <span>
-                  <span className="s-menu-name block">{c.name}</span>
-                  {c.instructor && (
-                    <span className="text-[var(--s-fg-muted)]">with {c.instructor}</span>
-                  )}
-                </span>
-                {c.level && (
-                  <span className="col-start-2 w-fit rounded-full border border-[var(--s-border)] px-3 py-1 text-xs font-semibold tracking-wide uppercase sm:col-start-auto">
-                    {c.level}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
       {p.note && <p className="pt-6 text-[var(--s-fg-muted)]">{p.note}</p>}
-    </ol>
+    </>
   );
 }
 
