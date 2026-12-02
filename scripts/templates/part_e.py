@@ -139,30 +139,7 @@ t.write()
 
 # Events & creative — DJ, sound and entertainment: scripts/templates/events.py (Sprint 60, Signature).
 
-# Transport & logistics — freight and trucking
-t = T('transport-logistics', 'transport-freight', 'Freight & trucking', 3,
-      'Reliable and corporate: long-distance freight, fleet, tracking and quotes.', '#1E3A8A', '#F97316', 'technical', 'square')
-t.button = ('Get a freight quote', '/quote')
-h = t.img('hero', 'A truck on the highway', 'A truck on the open road', 'truck highway South Africa', 'truck')
-f = t.img('fleet', 'The fleet parked at the depot', 'The fleet at the depot', 'truck fleet depot', 'warehouse')
-t.page('home', 'Home', [
-    hero('photo', 'Your load, delivered on time', 'Long-distance and cross-border freight with tracked trucks and drivers you can reach.',
-         ('Get a freight quote', '/quote'), ('Our fleet', '/fleet'), [h], ['Tracked 24/7', 'Cross-border to SADC']),
-    features('services', 'Services', [('star', 'Full loads', 'Tautliners, flatbeds and tippers.'),
-                                      ('pin', 'Cross-border', 'Botswana, Namibia, Zimbabwe, Mozambique and Zambia.'),
-                                      ('shield', 'Insured', 'Goods-in-transit cover on every load.')]),
-    image_text('fleet', 'Our fleet', 'List your trucks and trailers, payloads and how you maintain them.', f, 'right'),
-    steps('how', 'How it works', [('Quote', 'Tell us the load and route.'), ('Load', 'We collect on the agreed day.'), ('Track', 'Updates until delivery.')]),
-    logos('clients', 'Clients'),
-], seo_title='Freight and trucking — long-distance and cross-border')
-t.page('fleet', 'Fleet', [services('fleet', 'Fleet', [('Tautliner', '34 tonnes', ''), ('Flatbed', '30 tonnes', ''), ('Tipper', '30 tonnes', ''), ('8-tonner', 'Local loads', '')]),
-                          accreditations('Compliance', [('RTMS', 'Add if accredited'), ('Insurance', 'Goods-in-transit cover')])])
-t.page('quote', 'Freight quote', [
-    quote('Get a freight quote', 'Tell us about the load.', ['Full load', 'Part load', 'Cross-border', 'Abnormal load'],
-          [('From', 'short', '', 'yes'), ('To', 'short', '', 'yes'), ('Load (type and weight)', 'short', '', 'yes'), ('Date', 'date', '', 'no')],
-          submit='Get my quote'),
-    contact('Contact operations', 'Our control room is open 24 hours.')])
-t.write()
+# Transport — freight & trucking: scripts/templates/transport.py (Sprint 63, Signature).
 
 write_slots()
 print('ok')

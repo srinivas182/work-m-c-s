@@ -56,34 +56,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "transport-couriers-removals",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/4175032/pexels-photo-4175032.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/man-delivering-packages-to-a-person-4175032/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "transport-couriers-removals",
-    "slot": "van",
-    "link": "https://images.pexels.com/photos/12474180/pexels-photo-12474180.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-white-van-on-a-road-12474180/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "transport-shuttles-tours",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/16444293/pexels-photo-16444293.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/people-sitting-in-the-back-of-a-safari-vehicle-on-a-trip-in-a-tropical-rural-place-16444293/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "transport-shuttles-tours",
-    "slot": "vehicle",
-    "link": "https://images.pexels.com/photos/31374505/pexels-photo-31374505.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/minibus-navigating-a-serene-rural-road-bend-31374505/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "barbershop-classic",
     "slot": "cut-1",
     "link": "https://images.pexels.com/photos/39559324/pexels-photo-39559324.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -221,20 +193,6 @@
     "slot": "setup",
     "link": "https://images.pexels.com/photos/35884499/pexels-photo-35884499.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/cozy-spa-massage-table-with-candle-and-decor-35884499/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "transport-freight",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/28264496/pexels-photo-28264496.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-large-semi-truck-driving-down-a-rural-road-28264496/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "transport-freight",
-    "slot": "fleet",
-    "link": "https://images.pexels.com/photos/13961751/pexels-photo-13961751.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/trucks-parked-in-row-13961751/",
     "licence": "Pexels licence"
   },
   {
@@ -6983,6 +6941,279 @@
     "slot": "check",
     "link": "https://images.pexels.com/photos/18530602/pexels-photo-18530602.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/18530602/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "vehicle",
+    "link": "https://images.pexels.com/photos/16444287/pexels-photo-16444287.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444287/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "track",
+    "link": "https://images.pexels.com/photos/16444293/pexels-photo-16444293.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444293/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "giraffe",
+    "link": "https://images.pexels.com/photos/16444294/pexels-photo-16444294.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444294/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "buffalo",
+    "link": "https://images.pexels.com/photos/16444292/pexels-photo-16444292.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444292/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "open",
+    "link": "https://images.pexels.com/photos/16444290/pexels-photo-16444290.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444290/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "road",
+    "link": "https://images.pexels.com/photos/16444291/pexels-photo-16444291.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444291/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "buck",
+    "link": "https://images.pexels.com/photos/16444283/pexels-photo-16444283.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444283/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "herd",
+    "link": "https://images.pexels.com/photos/16444297/pexels-photo-16444297.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444297/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "tall",
+    "link": "https://images.pexels.com/photos/16444296/pexels-photo-16444296.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444296/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "wart",
+    "link": "https://images.pexels.com/photos/16444286/pexels-photo-16444286.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444286/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "bus",
+    "link": "https://images.pexels.com/photos/31374505/pexels-photo-31374505.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31374505/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "rank",
+    "link": "https://images.pexels.com/photos/31374513/pexels-photo-31374513.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31374513/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-shuttles-tours",
+    "slot": "sky",
+    "link": "https://images.pexels.com/photos/16444299/pexels-photo-16444299.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16444299/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "van",
+    "link": "https://images.pexels.com/photos/7464721/pexels-photo-7464721.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464721/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "wave",
+    "link": "https://images.pexels.com/photos/7464723/pexels-photo-7464723.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464723/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "box",
+    "link": "https://images.pexels.com/photos/7464708/pexels-photo-7464708.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464708/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "hold",
+    "link": "https://images.pexels.com/photos/7464702/pexels-photo-7464702.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464702/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "lean",
+    "link": "https://images.pexels.com/photos/7464713/pexels-photo-7464713.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464713/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "check",
+    "link": "https://images.pexels.com/photos/7464734/pexels-photo-7464734.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464734/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/7464727/pexels-photo-7464727.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464727/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "label",
+    "link": "https://images.pexels.com/photos/7464731/pexels-photo-7464731.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464731/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "couch",
+    "link": "https://images.pexels.com/photos/7464722/pexels-photo-7464722.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464722/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "street",
+    "link": "https://images.pexels.com/photos/7464712/pexels-photo-7464712.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464712/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "happy",
+    "link": "https://images.pexels.com/photos/7464736/pexels-photo-7464736.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464736/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "new",
+    "link": "https://images.pexels.com/photos/7464719/pexels-photo-7464719.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464719/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-couriers-removals",
+    "slot": "load",
+    "link": "https://images.pexels.com/photos/7464707/pexels-photo-7464707.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7464707/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "dusk",
+    "link": "https://images.pexels.com/photos/28264500/pexels-photo-28264500.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264500/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "sky",
+    "link": "https://images.pexels.com/photos/28264490/pexels-photo-28264490.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264490/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "lights",
+    "link": "https://images.pexels.com/photos/28264491/pexels-photo-28264491.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264491/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "desert",
+    "link": "https://images.pexels.com/photos/28264499/pexels-photo-28264499.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264499/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "dawn",
+    "link": "https://images.pexels.com/photos/28264501/pexels-photo-28264501.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264501/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "night",
+    "link": "https://images.pexels.com/photos/28264489/pexels-photo-28264489.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264489/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "red",
+    "link": "https://images.pexels.com/photos/28264497/pexels-photo-28264497.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264497/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "glow",
+    "link": "https://images.pexels.com/photos/28264498/pexels-photo-28264498.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264498/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/28264492/pexels-photo-28264492.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264492/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "road",
+    "link": "https://images.pexels.com/photos/28264496/pexels-photo-28264496.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264496/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "hills",
+    "link": "https://images.pexels.com/photos/31374501/pexels-photo-31374501.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31374501/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "yard",
+    "link": "https://images.pexels.com/photos/13961751/pexels-photo-13961751.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13961751/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "transport-freight",
+    "slot": "wide",
+    "link": "https://images.pexels.com/photos/28264504/pexels-photo-28264504.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28264504/",
     "licence": "Pexels licence"
   }
 ]

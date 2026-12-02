@@ -1257,23 +1257,111 @@
     }
   },
   "transport-couriers-removals": {
-    "hero": {
-      "shows": "A driver loading or delivering parcels",
-      "search": "Black delivery driver parcels"
-    },
     "van": {
-      "shows": "A delivery van or truck on the road",
-      "search": "delivery van road"
+      "shows": "The van (landscape)",
+      "search": "mover van window smiling"
+    },
+    "wave": {
+      "shows": "Ready to go (landscape)",
+      "search": "driver van thumbs up"
+    },
+    "box": {
+      "shows": "Careful hands (landscape)",
+      "search": "mover fragile box"
+    },
+    "hold": {
+      "shows": "Packing (landscape)",
+      "search": "mover holding box"
+    },
+    "lean": {
+      "shows": "All packed (landscape)",
+      "search": "mover leaning boxes"
+    },
+    "check": {
+      "shows": "Inventory (landscape)",
+      "search": "mover clipboard inventory"
+    },
+    "team": {
+      "shows": "The team (portrait)",
+      "search": "two movers boxes"
+    },
+    "label": {
+      "shows": "Labelled (landscape)",
+      "search": "box caution label hands"
+    },
+    "couch": {
+      "shows": "Furniture (portrait)",
+      "search": "movers carrying couch"
+    },
+    "street": {
+      "shows": "On the street (landscape)",
+      "search": "mover couch street"
+    },
+    "happy": {
+      "shows": "Happy customers (landscape)",
+      "search": "customer mover box hand"
+    },
+    "new": {
+      "shows": "Moved in (landscape)",
+      "search": "couple unpacking new home"
+    },
+    "load": {
+      "shows": "Loading (landscape)",
+      "search": "loading box van"
     }
   },
   "transport-shuttles-tours": {
-    "hero": {
-      "shows": "Travellers on a tour, a scenic African view",
-      "search": "safari tour vehicle"
-    },
     "vehicle": {
-      "shows": "A clean shuttle or tour vehicle",
-      "search": "shuttle minibus"
+      "shows": "Game drives (landscape)",
+      "search": "safari vehicle bush"
+    },
+    "track": {
+      "shows": "On the track (portrait)",
+      "search": "safari vehicle sandy track"
+    },
+    "giraffe": {
+      "shows": "Wildlife (portrait)",
+      "search": "giraffe african bush"
+    },
+    "buffalo": {
+      "shows": "Wildlife (landscape)",
+      "search": "buffalo african bush"
+    },
+    "open": {
+      "shows": "The bush (landscape)",
+      "search": "safari vehicle grassland"
+    },
+    "road": {
+      "shows": "The road ahead (portrait)",
+      "search": "dirt road acacia"
+    },
+    "buck": {
+      "shows": "Wildlife (landscape)",
+      "search": "waterbuck trees"
+    },
+    "herd": {
+      "shows": "Wildlife (landscape)",
+      "search": "buffalo herd morning"
+    },
+    "tall": {
+      "shows": "Wildlife (landscape)",
+      "search": "giraffe trees landscape"
+    },
+    "wart": {
+      "shows": "Wildlife (landscape)",
+      "search": "warthog grass"
+    },
+    "bus": {
+      "shows": "Transfers (landscape)",
+      "search": "minibus mountain road africa"
+    },
+    "rank": {
+      "shows": "On the road (landscape)",
+      "search": "minibus road hills africa"
+    },
+    "sky": {
+      "shows": "Early starts (landscape)",
+      "search": "sunrise above clouds"
     }
   },
   "barbershop-classic": {
@@ -4155,13 +4243,57 @@
     }
   },
   "transport-freight": {
-    "hero": {
-      "shows": "A truck on the open road",
-      "search": "truck highway South Africa"
+    "dusk": {
+      "shows": "On the road (landscape)",
+      "search": "truck road sunset"
     },
-    "fleet": {
-      "shows": "The fleet at the depot",
-      "search": "truck fleet depot"
+    "sky": {
+      "shows": "Long haul (landscape)",
+      "search": "truck big sky road"
+    },
+    "lights": {
+      "shows": "Night runs (landscape)",
+      "search": "truck lights dusk"
+    },
+    "desert": {
+      "shows": "Cross-border (landscape)",
+      "search": "truck open country"
+    },
+    "dawn": {
+      "shows": "Early starts (landscape)",
+      "search": "truck dawn road"
+    },
+    "night": {
+      "shows": "At night (portrait)",
+      "search": "truck night lights"
+    },
+    "red": {
+      "shows": "Night (portrait)",
+      "search": "truck red lights night"
+    },
+    "glow": {
+      "shows": "Drivers (landscape)",
+      "search": "truck driver night"
+    },
+    "side": {
+      "shows": "Refrigerated (landscape)",
+      "search": "refrigerated truck highway"
+    },
+    "road": {
+      "shows": "The highway (landscape)",
+      "search": "truck highway sun"
+    },
+    "hills": {
+      "shows": "Into Africa (landscape)",
+      "search": "truck mountain road africa"
+    },
+    "yard": {
+      "shows": "The fleet (landscape)",
+      "search": "trucks yard aerial"
+    },
+    "wide": {
+      "shows": "Road trains (landscape)",
+      "search": "road train sunset"
     }
   }
 }
