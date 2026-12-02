@@ -8,7 +8,7 @@ export interface ProductGridProps extends Record<string, unknown> {
   category: string;
   limit: string;
   /**
-   * Sprint 45 (Signature): `shelf` — a row of tall product photos on a tinted plate, swipeable on phones, with a “shop
+   * Sprint 44 (Signature): `shelf` — a row of tall product photos on a tinted plate, swipeable on phones, with a “shop
    * all” link; `feature` — the first product large beside the next four, as the best paid shop themes open a range.
    */
   layout?: 'grid' | 'shelf' | 'feature';
@@ -148,7 +148,12 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
               ))}
             </ul>
           ) : (
-            <ul className="s-shelf -mx-5 mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+            <ul
+              // A swipeable row on phones: keyboard users can focus it and scroll with the arrow keys.
+              tabIndex={0}
+              aria-label={p.heading}
+              className="s-shelf -mx-5 mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
+            >
               {items.slice(0, Math.max(4, items.length >= 8 ? 8 : 4)).map((x) => (
                 <li key={x.id} className="w-[64%] shrink-0 snap-start sm:w-auto">
                   <Tile x={x} editing={site.editing} />
