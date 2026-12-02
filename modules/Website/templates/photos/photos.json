@@ -238,55 +238,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "cleaning-home",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6195198/pexels-photo-6195198.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6195198/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "cleaning-home",
-    "slot": "team",
-    "link": "https://images.pexels.com/photos/6195121/pexels-photo-6195121.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/people-looking-at-the-camera-6195121/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "cleaning-commercial",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/34516670/pexels-photo-34516670.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/34516670/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "cleaning-commercial",
-    "slot": "site",
-    "link": "https://images.pexels.com/photos/34823913/pexels-photo-34823913.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/modern-reception-area-in-office-interior-design-34823913/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "cleaning-specialist",
-    "slot": "carpet",
-    "link": "https://images.pexels.com/photos/4107284/pexels-photo-4107284.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/black-vacuum-cleaner-on-area-rug-4107284/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "cleaning-specialist",
-    "slot": "couch",
-    "link": "https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/cleaner-vacuuming-a-sofa-chair-4401538/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "cleaning-specialist",
-    "slot": "paving",
-    "link": "https://images.pexels.com/photos/5652626/pexels-photo-5652626.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/back-view-of-a-person-pressure-washing-a-house-5652626/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "beauty-skincare-brand",
     "slot": "ingredients",
     "link": "https://images.pexels.com/photos/11284698/pexels-photo-11284698.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -5168,8 +5119,302 @@
   {
     "template": "carwash-mobile",
     "slot": "vacuum",
+    "link": "https://images.pexels.com/photos/4870706/pexels-photo-4870706.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870706/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6195196/pexels-photo-6195196.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195196/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "dust",
+    "link": "https://images.pexels.com/photos/6195194/pexels-photo-6195194.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195194/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "bed",
+    "link": "https://images.pexels.com/photos/6195195/pexels-photo-6195195.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195195/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "wipe",
+    "link": "https://images.pexels.com/photos/6195197/pexels-photo-6195197.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195197/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "table",
+    "link": "https://images.pexels.com/photos/6195198/pexels-photo-6195198.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195198/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "lounge",
+    "link": "https://images.pexels.com/photos/6195199/pexels-photo-6195199.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195199/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "linen",
+    "link": "https://images.pexels.com/photos/6195201/pexels-photo-6195201.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195201/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "gloves",
+    "link": "https://images.pexels.com/photos/6195202/pexels-photo-6195202.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195202/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "kitchen",
+    "link": "https://images.pexels.com/photos/6195206/pexels-photo-6195206.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195206/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "sink",
+    "link": "https://images.pexels.com/photos/6195207/pexels-photo-6195207.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195207/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "pillow",
+    "link": "https://images.pexels.com/photos/6195208/pexels-photo-6195208.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195208/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "bedroom",
+    "link": "https://images.pexels.com/photos/6195209/pexels-photo-6195209.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195209/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "counter",
+    "link": "https://images.pexels.com/photos/6195210/pexels-photo-6195210.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195210/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-home",
+    "slot": "fold",
+    "link": "https://images.pexels.com/photos/6195213/pexels-photo-6195213.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195213/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6195121/pexels-photo-6195121.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195121/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "lead",
+    "link": "https://images.pexels.com/photos/6195115/pexels-photo-6195115.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195115/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "mop",
+    "link": "https://images.pexels.com/photos/6195113/pexels-photo-6195113.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195113/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "window",
+    "link": "https://images.pexels.com/photos/6197121/pexels-photo-6197121.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6197121/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "wipe",
+    "link": "https://images.pexels.com/photos/6197123/pexels-photo-6197123.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6197123/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "kitchen",
+    "link": "https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6197108/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "floor",
+    "link": "https://images.pexels.com/photos/6197110/pexels-photo-6197110.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6197110/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "glass",
+    "link": "https://images.pexels.com/photos/6197113/pexels-photo-6197113.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6197113/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "smile",
+    "link": "https://images.pexels.com/photos/6195132/pexels-photo-6195132.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195132/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "face",
+    "link": "https://images.pexels.com/photos/6197115/pexels-photo-6197115.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6197115/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "vacuum",
+    "link": "https://images.pexels.com/photos/6195129/pexels-photo-6195129.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195129/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "office",
+    "link": "https://images.pexels.com/photos/34823913/pexels-photo-34823913.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34823913/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "board",
+    "link": "https://images.pexels.com/photos/34823914/pexels-photo-34823914.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34823914/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-commercial",
+    "slot": "cart",
+    "link": "https://images.pexels.com/photos/34516664/pexels-photo-34516664.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34516664/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/5233264/pexels-photo-5233264.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5233264/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "seat",
     "link": "https://images.pexels.com/photos/5233285/pexels-photo-5233285.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/5233285/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "stain",
+    "link": "https://images.pexels.com/photos/5233287/pexels-photo-5233287.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5233287/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "couch",
+    "link": "https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4401538/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "couch2",
+    "link": "https://images.pexels.com/photos/4401535/pexels-photo-4401535.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4401535/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "cushion",
+    "link": "https://images.pexels.com/photos/4401537/pexels-photo-4401537.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4401537/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "arm",
+    "link": "https://images.pexels.com/photos/4401536/pexels-photo-4401536.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4401536/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "nozzle",
+    "link": "https://images.pexels.com/photos/4401539/pexels-photo-4401539.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4401539/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "house",
+    "link": "https://images.pexels.com/photos/5652626/pexels-photo-5652626.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5652626/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "spray",
+    "link": "https://images.pexels.com/photos/5652625/pexels-photo-5652625.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5652625/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "vac",
+    "link": "https://images.pexels.com/photos/6195273/pexels-photo-6195273.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195273/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "vac2",
+    "link": "https://images.pexels.com/photos/6195275/pexels-photo-6195275.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195275/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "sanitise",
+    "link": "https://images.pexels.com/photos/6195288/pexels-photo-6195288.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6195288/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "cleaning-specialist",
+    "slot": "hose",
+    "link": "https://images.pexels.com/photos/6197107/pexels-photo-6197107.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6197107/",
     "licence": "Pexels licence"
   }
 ]

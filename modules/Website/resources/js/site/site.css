@@ -367,6 +367,75 @@
  * Short laptop screens (1366×768, 1440×900): the first screen must hold the heading, the buttons and a photo — the
  * owner's first impression (Sprint 44, found side by side with the leading themes). The display sizes step down.
  */
+/* Checklist hero (Sprint 55): the card of what every clean includes; each tick lands in turn. */
+.wurk-site .s-checklist {
+  border-radius: calc(var(--s-radius) + 0.5rem);
+  background: var(--s-bg);
+  color: var(--s-fg);
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wurk-site .s-checklist .s-tick {
+    animation: s-tick 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+    animation-delay: calc(0.5s + var(--i, 0) * 0.35s);
+  }
+}
+@keyframes s-tick {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Reveal hero (Sprint 55): a squeegee line sweeps across; the before sits on its left. Still at half-way when motion is reduced. */
+.wurk-site .s-reveal {
+  --s-cut: 50%;
+}
+.wurk-site .s-reveal-before {
+  clip-path: inset(0 calc(100% - var(--s-cut)) 0 0);
+}
+.wurk-site .s-reveal-dull {
+  filter: grayscale(0.85) sepia(0.35) brightness(0.72) contrast(0.85);
+}
+.wurk-site .s-reveal-line {
+  left: var(--s-cut);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.15),
+    0 0 24px rgb(255 255 255 / 0.6);
+}
+.wurk-site .s-reveal-tag {
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+@property --s-cut {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wurk-site .s-reveal {
+    animation: s-sweep 9s ease-in-out -4.5s infinite alternate; /* starts at the half-way mark */
+  }
+}
+@keyframes s-sweep {
+  0%,
+  12% {
+    --s-cut: 80%;
+  }
+  88%,
+  100% {
+    --s-cut: 20%;
+  }
+}
+
 @media (min-width: 1024px) and (max-height: 920px) {
   .wurk-site .s-display-xl {
     font-size: clamp(3rem, 1rem + 4.4vw, 5.75rem);
@@ -374,7 +443,16 @@
   .wurk-site .s-display-lg {
     font-size: clamp(2.75rem, 1.2rem + 3vw, 4.25rem);
   }
-  .wurk-site :is(.s-hero-ledger, .s-hero-panel, .s-hero-bleed, .s-hero-portrait) .s-display {
+  .wurk-site
+    :is(
+      .s-hero-ledger,
+      .s-hero-panel,
+      .s-hero-bleed,
+      .s-hero-portrait,
+      .s-hero-checklist,
+      .s-hero-reveal
+    )
+    .s-display {
     font-size: clamp(2.5rem, 1.2rem + 2.8vw, 4rem);
   }
   .wurk-site .s-impact {
