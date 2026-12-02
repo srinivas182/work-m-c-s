@@ -557,11 +557,11 @@ export default function Home(props: HomeProps) {
         </h2>
         <div className="mt-9 grid gap-7 md:grid-cols-[1.1fr_1fr]">
           <img
-            {...img('local-market')}
+            {...img('local-business')}
             sizes="(min-width: 768px) 640px, 100vw"
-            alt="A trader selling fresh vegetables at a market stall"
+            alt="A café owner taking an order on her phone"
             loading="lazy"
-            className="min-h-[300px] w-full rounded-[28px] object-cover md:max-h-[460px]"
+            className="min-h-[300px] w-full rounded-[28px] object-cover object-[50%_18%] md:max-h-[460px]"
           />
           <ul className="grid gap-3.5 sm:grid-cols-2">
             {LOCAL.map(([t, d]) => (
