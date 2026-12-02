@@ -127,6 +127,7 @@ const OWN_LOOK = new Set([
   'HeroSlideshow',
   'PromotionBanner',
   'CallToAction',
+  'Marquee',
 ]);
 
 export function blockClass(type: string): string {

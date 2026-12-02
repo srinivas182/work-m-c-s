@@ -141,7 +141,7 @@ it('offers only the business’s own photos, uses the ones the owner picks, and 
         $home = collect(json_decode(Page::query()->where('is_home', true)->sole()->draft, true)['blocks'])->keyBy('type');
         expect($asset->ai_generated)->toBeFalse()
             ->and($home['Hero']['props']['images'][0]['asset'])->toBe($asset->id)
-            ->and($home['Gallery']['props']['images'])->toHaveCount(1)
+            ->and(collect(json_decode(Page::query()->where('is_home', true)->sole()->draft, true)['blocks'])->firstWhere('type', 'Gallery')['props']['images'])->toHaveCount(1) // the work gallery (43: an Instagram strip follows)
             ->and($home['Testimonials']['props']['moreHref'])->toBe('https://maps.google.com/?cid=123');
     });
 });

@@ -1,13 +1,16 @@
-import { photoSrcSet } from './shared';
+import { Kicker, photoSrcSet } from './shared';
 import { ImagePlus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { BlockDefinition, SiteContext, VideoValue } from '../types';
 import { HeroSlideshow, type Photo } from './HeroSlideshow';
 
-export type HeroLayout = 'photo' | 'video' | 'split' | 'collage' | 'slideshow' | 'centered';
+export type HeroLayout =
+  'photo' | 'video' | 'split' | 'collage' | 'slideshow' | 'centered' | 'editorial' | 'arch';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
+  /** A small line above the heading, e.g. "Rosebank · Since 2016" (Signature layouts, Sprint 43). */
+  kicker?: string;
   heading: string;
   text: string;
   primaryLabel: string;
@@ -31,6 +34,8 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   collage: 3,
   slideshow: 5,
   centered: 0,
+  editorial: 1,
+  arch: 2,
 };
 
 function AddPhotos({
@@ -73,6 +78,13 @@ function Copy({
   const muted = onPhoto ? 'text-white/85' : 'text-[var(--s-fg-muted)]';
   return (
     <div className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
+      {p.kicker && (
+        <Kicker
+          className={`mb-5 ${center ? 'justify-center' : ''} ${onPhoto ? 'text-white/85' : 'text-[var(--s-brand-text)]'}`}
+        >
+          {p.kicker}
+        </Kicker>
+      )}
       <h1 className="font-[family-name:var(--s-font-display)] text-[2.5rem] leading-[1.05] font-bold tracking-[-0.02em] text-balance sm:text-6xl">
         {p.heading}
       </h1>
@@ -117,6 +129,172 @@ function Copy({
   );
 }
 
+/** The Signature layouts' buttons: a solid one and a quiet underlined link with an arrow (Sprint 43). */
+function SignatureActions({
+  p,
+  site,
+  onPhoto,
+}: {
+  p: HeroProps;
+  site: SiteContext;
+  onPhoto: boolean;
+}) {
+  return (
+    <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      {p.primaryLabel && (
+        <a
+          href={site.editing ? undefined : p.primaryHref}
+          className={`s-btn inline-flex min-h-13 items-center rounded-[var(--s-radius)] px-8 font-semibold transition-colors ${
+            onPhoto
+              ? 'bg-white text-neutral-950 hover:bg-white/90'
+              : 'bg-[var(--s-brand)] text-[var(--s-on-brand)] hover:brightness-110'
+          }`}
+        >
+          {p.primaryLabel}
+        </a>
+      )}
+      {p.secondaryLabel && (
+        <a
+          href={site.editing ? undefined : p.secondaryHref}
+          className={`s-link-arrow s-btn inline-flex min-h-12 items-center gap-3 font-semibold ${onPhoto ? 'text-white' : 'text-[var(--s-fg)]'}`}
+        >
+          {p.secondaryLabel}
+          <span aria-hidden className="s-arrow">
+            →
+          </span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Signature — full-screen photo (Sprint 43): the photo fills the first screen, the name of the game is the type —
+ * a small kicker, a very large heading — and the practical facts sit along the bottom like a magazine's footer.
+ */
+function Editorial({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-editorial relative isolate flex min-h-[640px] flex-col justify-end overflow-hidden text-white sm:min-h-[min(100svh,980px)]">
+      {photo ? (
+        <img
+          src={photo.src}
+          srcSet={photoSrcSet(photo.src)}
+          sizes="100vw"
+          alt={photo.alt}
+          fetchPriority="high"
+          className="s-kenburns absolute inset-0 -z-20 size-full object-cover object-[center_28%]"
+        />
+      ) : (
+        <AddPhotos
+          count={1}
+          className="absolute inset-4 -z-20 border-white/40 bg-neutral-800 text-white"
+        />
+      )}
+      {/* Two shades: one under the words (contrast ≥ 4.5:1 for white text), one at the top for the menu. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/15 to-black/35"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 via-black/10 to-transparent"
+      />
+      <div className="px-5 pt-44 pb-12 sm:px-8 sm:pb-16">
+        <div className="mx-auto max-w-6xl">
+          <Kicker className="text-white/85">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-6 max-w-5xl text-balance">{p.heading}</h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-white/85 sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto />
+        </div>
+      </div>
+      {p.facts.length > 0 && (
+        <div className="border-t border-white/20 px-5 sm:px-8">
+          <ul
+            className="mx-auto grid max-w-6xl gap-x-10 gap-y-3 py-6 text-[15px] text-white/90 sm:grid-cols-3 sm:text-base"
+            aria-label="Quick facts"
+          >
+            {p.facts.map((f, i) => (
+              <li key={i} className="flex items-baseline gap-3">
+                <span aria-hidden className="s-numeral text-white/60">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {f.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Signature — arched photo (Sprint 43): words on the left on a quiet ground; on the right a tall photo with an arched
+ * top and a second, round photo overlapping it — the shape of a salon mirror.
+ */
+function Arch({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [a, b] = photos;
+  return (
+    <section className="s-hero-arch relative overflow-hidden bg-[var(--s-surface)] px-5 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+          {p.facts.length > 0 && (
+            <ul
+              className="mt-12 grid gap-4 border-t border-[var(--s-border)] pt-8 text-sm text-[var(--s-fg-muted)] sm:grid-cols-3"
+              aria-label="Quick facts"
+            >
+              {p.facts.map((f, i) => (
+                <li key={i} className="grid gap-1">
+                  <span aria-hidden className="s-numeral text-[var(--s-brand-text)]">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="relative mx-auto w-full max-w-[520px] pb-10 lg:pb-0">
+          {a ? (
+            <img
+              src={a.src}
+              srcSet={photoSrcSet(a.src)}
+              sizes="(min-width: 1024px) 40vw, 90vw"
+              alt={a.alt}
+              fetchPriority="high"
+              className="aspect-[4/5.4] w-full rounded-t-[999px] rounded-b-[var(--s-radius)] object-cover shadow-2xl shadow-black/15"
+            />
+          ) : (
+            <AddPhotos count={2} className="aspect-[4/5.4] w-full rounded-t-[999px]" />
+          )}
+          {b && (
+            <img
+              src={b.src}
+              srcSet={photoSrcSet(b.src)}
+              sizes="(min-width: 1024px) 16vw, 40vw"
+              alt={b.alt}
+              loading="lazy"
+              className="absolute bottom-0 -left-4 aspect-square w-[42%] rounded-full border-[6px] border-[var(--s-surface)] object-cover shadow-xl sm:-left-12"
+            />
+          )}
+          <span
+            aria-hidden
+            className="absolute -top-6 -right-6 -z-0 hidden size-40 rounded-full border border-[var(--s-brand)]/40 sm:block"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -140,8 +318,11 @@ export const Hero: BlockDefinition<HeroProps> = {
         { value: 'collage', label: 'Photo collage' },
         { value: 'slideshow', label: 'Slideshow' },
         { value: 'centered', label: 'Text only' },
+        { value: 'editorial', label: 'Signature — full-screen photo' },
+        { value: 'arch', label: 'Signature — arched photo' },
       ],
     },
+    kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
     heading: { kind: 'text', inline: true, label: 'Heading', max: 90 },
     text: { kind: 'text', inline: true, label: 'Text', multiline: true, max: 280 },
     primaryLabel: { kind: 'text', inline: true, label: 'Main button', max: 30 },
@@ -175,6 +356,7 @@ export const Hero: BlockDefinition<HeroProps> = {
   },
   defaults: {
     layout: 'split',
+    kicker: '',
     heading: 'Your business, at its best',
     text: 'Say in one or two sentences what you do and who it’s for.',
     primaryLabel: 'Book now',
@@ -214,6 +396,9 @@ export const Hero: BlockDefinition<HeroProps> = {
         ),
       );
     }
+
+    if (p.layout === 'editorial') return <Editorial p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'arch') return <Arch p={p} site={site} photos={photos} />;
 
     if (p.layout === 'video' && video) {
       return (

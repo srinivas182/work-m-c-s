@@ -42,6 +42,17 @@ export const FONT_PAIRINGS: Record<string, FontPairing> = {
       "'Fraunces Variable', Fraunces, 'Fraunces Fallback', 'Fraunces Fallback Android', 'Fraunces Fallback Times', Georgia, serif",
     body: "'Work Sans Variable', 'Work Sans', 'Work Sans Fallback', 'Work Sans Fallback Android', system-ui, sans-serif",
   },
+  // Sprint 43 (Signature designs): high-contrast fashion serif with a geometric sans, and a couture serif with a calm sans.
+  couture: {
+    display:
+      "'Bodoni Moda Variable', 'Bodoni Moda', 'Bodoni Moda Fallback', 'Bodoni Moda Fallback Android', 'Bodoni Moda Fallback Times', Georgia, serif",
+    body: "'Jost Variable', Jost, 'Jost Fallback', 'Jost Fallback Android', system-ui, sans-serif",
+  },
+  atelier: {
+    display:
+      "'Cormorant Garamond Variable', 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Cormorant Garamond Fallback Android', 'Cormorant Garamond Fallback Times', Georgia, serif",
+    body: "'Manrope Variable', Manrope, 'Manrope Fallback', 'Manrope Fallback Android', system-ui, sans-serif",
+  },
   technical: {
     display:
       "'Space Grotesk Variable', 'Space Grotesk', 'Space Grotesk Fallback', 'Space Grotesk Fallback Android', system-ui, sans-serif",
@@ -61,7 +72,7 @@ export const STYLES: Record<
 > = {
   luxury: {
     label: 'Luxury',
-    description: 'Refined serif type, generous space and deep, quiet bands.',
+    description: 'Refined serif type, warm ivory and sand, generous space.',
     font_pairing: 'elegant',
     corners: 'square',
   },
@@ -100,7 +111,7 @@ const STYLE_VARS: Record<SiteStyle, Record<string, string>> = {
   },
   bold: {
     '--s-section-y': 'clamp(4rem, 8vw, 6.5rem)',
-    '--s-heading-weight': '800',
+    '--s-heading-weight': '700',
     '--s-heading-tracking': '-0.035em',
     '--s-heading-scale': '1.22',
     '--s-btn-case': 'none',
@@ -108,6 +119,55 @@ const STYLE_VARS: Record<SiteStyle, Record<string, string>> = {
     '--s-btn-size': '1.0625rem',
   },
 };
+
+/**
+ * Each look's backgrounds (Sprint 43): a main tone and a second tone, lightly tinted by the site's accent colour (or its
+ * main colour when there is none), so every design has its own ground — and it follows the owner's colours when they
+ * change them. Text keeps the neutral scale's dark steps, so contrast stays above 4.5:1.
+ */
+const GROUNDS: Record<
+  SiteStyle,
+  {
+    bg: [number, string];
+    surface: [number, string];
+    surface2: [number, string];
+    border: [number, string];
+  }
+> = {
+  // Warm ivory and sand.
+  luxury: {
+    bg: [4, '#fbf8f3'],
+    surface: [9, '#f4ede4'],
+    surface2: [14, '#ece3d8'],
+    border: [20, '#ddd2c4'],
+  },
+  // Soft white with a pale wash of the accent (blush for a rose accent).
+  minimal: {
+    bg: [5, '#fdfbfa'],
+    surface: [13, '#f8f3f1'],
+    surface2: [18, '#f1e9e6'],
+    border: [22, '#e4dad6'],
+  },
+  // Bone and stone.
+  bold: {
+    bg: [6, '#f8f5f0'],
+    surface: [12, '#efeae2'],
+    surface2: [17, '#e6dfd4'],
+    border: [24, '#d6cdc0'],
+  },
+};
+
+function grounds(style: SiteStyle): Record<string, string> {
+  const g = GROUNDS[style];
+  const mix = ([pct, base]: [number, string]) =>
+    `color-mix(in oklab, var(--s-tint) ${pct}%, ${base})`;
+  return {
+    '--s-bg': mix(g.bg),
+    '--s-surface': mix(g.surface),
+    '--s-surface-2': mix(g.surface2),
+    '--s-border': mix(g.border),
+  };
+}
 
 /**
  * A site's look as CSS variables, scoped to the site's root element so one
@@ -128,10 +188,13 @@ export function siteTheme(branding: Branding): CSSProperties {
     '--s-surface-2': n[2],
     '--s-border': n[5],
     '--s-fg': n[11],
-    '--s-fg-muted': n[10],
+    // Secondary text sits a step deeper than the neutral scale's, so it keeps 4.5:1 on every tinted ground (Sprint 43:
+    // a bright accent tints the sand more than a cocoa does).
+    '--s-fg-muted': `color-mix(in oklab, ${n[11]} 40%, ${n[10]})`,
     '--s-brand': b[8],
     '--s-on-brand': brand.onSolid,
-    '--s-brand-text': b[10],
+    // Brand-coloured text a touch deeper too, for the same reason (pale or grey brand colours on a tinted ground).
+    '--s-brand-text': `color-mix(in oklab, ${b[10]} 78%, ${n[11]})`,
     '--s-brand-soft': b[2],
     '--s-brand-softer': b[1],
     '--s-accent': accent.scale[8],
@@ -140,6 +203,8 @@ export function siteTheme(branding: Branding): CSSProperties {
     '--s-font-body': fonts.body,
     '--s-radius': RADIUS[branding.corners] ?? RADIUS.soft,
     ...STYLE_VARS[branding.style ?? 'minimal'],
+    '--s-tint': branding.secondary ? accent.scale[8] : b[8],
+    ...grounds(branding.style ?? 'minimal'),
     // The colours of a deep band (Luxury's alternate sections): the dark side of the same palettes, so text on it is
     // as readable as on the light side, whatever colour the owner picks.
     ...inverted(branding),

@@ -21,6 +21,9 @@ export interface TestimonialsProps extends Record<string, unknown> {
    * nothing publicly until confirmed; sections saved before (version 1) were written by their owners and keep showing.
    */
   real?: string;
+  /** Signature (Sprint 43): one large quote, centred, with the others beneath it. */
+  layout?: 'cards' | 'spotlight' | 'band';
+  kicker?: string;
 }
 
 function Stars({ rating }: { rating: number }) {
@@ -67,6 +70,16 @@ export const Testimonials: BlockDefinition<TestimonialsProps> = {
         },
       },
     },
+    layout: {
+      kind: 'select',
+      label: 'Look',
+      options: [
+        { value: 'cards', label: 'Cards' },
+        { value: 'spotlight', label: 'One large quote (Signature)' },
+        { value: 'band', label: 'A bold quote on your brand colour (Signature)' },
+      ],
+    },
+    kicker: { kind: 'text', label: 'Small line above', max: 48 },
     moreLabel: {
       kind: 'text',
       label: 'Link to more reviews (e.g. “Read our reviews on Google”)',
@@ -89,6 +102,8 @@ export const Testimonials: BlockDefinition<TestimonialsProps> = {
     moreLabel: '',
     moreHref: '',
     real: 'not-yet',
+    layout: 'cards',
+    kicker: '',
   },
   // v1 had no confirmation: those sections were the owner's own words, so they stay shown.
   upgrade: (props, from) => (from === 1 ? { ...props, real: 'yes' } : props),
@@ -124,6 +139,94 @@ export const Testimonials: BlockDefinition<TestimonialsProps> = {
           Add a testimonial from a real customer.
         </section>
       ) : null;
+    }
+    if (p.layout === 'band') {
+      return (
+        <section className="bg-[var(--s-brand)] px-5 py-20 text-[var(--s-on-brand)] sm:px-8 sm:py-28">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
+            <div>
+              <SectionTitle className="s-kicker flex items-center gap-3">
+                <span aria-hidden className="h-px w-8 bg-current/60" />
+                {p.kicker || p.heading}
+              </SectionTitle>
+              {unconfirmed && (
+                <p className="mt-6 rounded-[var(--s-radius)] border border-dashed border-current/40 p-3 text-sm">
+                  Hidden on your website until you confirm these are real words from real customers
+                  (in this section’s settings).
+                </p>
+              )}
+              <div className="mt-8 grid gap-1">
+                <span className="s-card-title">{featured.name}</span>
+                {featured.detail && <span className="text-sm">{featured.detail}</span>}
+              </div>
+            </div>
+            <figure>
+              <blockquote className="s-statement text-balance">“{featured.quote}”</blockquote>
+              {rest.length > 0 && (
+                <div className="mt-14 grid gap-8 border-t border-current/25 pt-10 sm:grid-cols-2">
+                  {rest.slice(0, 2).map((t, i) => (
+                    <div key={i} className="grid content-start gap-3">
+                      <p className="text-[17px] leading-relaxed">“{t.quote}”</p>
+                      <p className="text-sm font-semibold">
+                        {t.name}
+                        {t.detail ? ` · ${t.detail}` : ''}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {more}
+            </figure>
+          </div>
+        </section>
+      );
+    }
+    if (p.layout === 'spotlight') {
+      return (
+        <section className="px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-5xl text-center">
+            <SectionTitle className="s-kicker flex items-center justify-center gap-3 text-[var(--s-brand-text)]">
+              <span aria-hidden className="h-px w-8 bg-current/60" />
+              {p.kicker || p.heading}
+              <span aria-hidden className="h-px w-8 bg-current/60" />
+            </SectionTitle>
+            {unconfirmed && (
+              <p className="mx-auto mt-6 max-w-xl rounded-[var(--s-radius)] border border-dashed border-[var(--s-border)] p-3 text-sm text-[var(--s-fg-muted)]">
+                Hidden on your website until you confirm these are real words from real customers
+                (in this section’s settings).
+              </p>
+            )}
+            <figure className="mt-10">
+              <span aria-hidden className="s-quote-mark text-[var(--s-brand)]">
+                “
+              </span>
+              <blockquote className="s-statement -mt-6 text-balance">{featured.quote}</blockquote>
+              <figcaption className="mt-10 grid justify-items-center gap-3">
+                <Stars rating={featured.rating} />
+                <span className="s-kicker text-[var(--s-fg)]">{featured.name}</span>
+                {featured.detail && (
+                  <span className="text-sm text-[var(--s-fg-muted)]">{featured.detail}</span>
+                )}
+              </figcaption>
+            </figure>
+            {rest.length > 0 && (
+              <div className="mt-20 flex flex-wrap justify-center gap-10 border-t border-[var(--s-fg)]/15 pt-12 text-left">
+                {rest.slice(0, 3).map((t, i) => (
+                  <figure key={i} className="grid max-w-xs content-start gap-4">
+                    <Stars rating={t.rating} />
+                    <blockquote className="text-[17px] leading-relaxed">“{t.quote}”</blockquote>
+                    <figcaption className="text-sm">
+                      <span className="font-semibold">{t.name}</span>
+                      {t.detail && <span className="text-[var(--s-fg-muted)]"> · {t.detail}</span>}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+            {more}
+          </div>
+        </section>
+      );
     }
     return (
       <section className="px-5 py-16 sm:px-8 sm:py-24">

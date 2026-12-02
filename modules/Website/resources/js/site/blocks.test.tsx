@@ -32,8 +32,8 @@ const render = (blocks: ContentDocument['blocks'], editing = false) =>
   );
 
 describe('block library', () => {
-  it('has 35 blocks whose types and versions the server accepts', () => {
-    expect(Object.keys(BLOCKS)).toHaveLength(35); // + Latest posts (32), Reviews (25.3b), Book online (8.2), Products (10.1), Form (12.3), Numbers, How it works, Logos, Map and directions, Video (20.2), Property listings (20.4d)
+  it('has 38 blocks whose types and versions the server accepts', () => {
+    expect(Object.keys(BLOCKS)).toHaveLength(38); // + Statement, Moving ribbon, Service cards (43), Latest posts (32), Reviews (25.3b), Book online (8.2), Products (10.1), Form (12.3), Numbers, How it works, Logos, Map and directions, Video (20.2), Property listings (20.4d)
     for (const [type, def] of Object.entries(BLOCKS)) {
       expect(type).toMatch(/^[A-Z][A-Za-z0-9]{1,40}$/);
       expect(def.type).toBe(type);

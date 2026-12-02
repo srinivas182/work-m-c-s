@@ -5,8 +5,8 @@
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');
   size-adjust: 104.9796%;
   ascent-override: 98.8763%;
-  descent-override: 21.1470%;
-  line-gap-override: 0.0000%;
+  descent-override: 21.147%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -15,7 +15,7 @@
   size-adjust: 105.2101%;
   ascent-override: 98.6597%;
   descent-override: 21.1006%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -23,8 +23,8 @@
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');
   size-adjust: 107.1194%;
   ascent-override: 90.4365%;
-  descent-override: 22.5180%;
-  line-gap-override: 0.0000%;
+  descent-override: 22.518%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -33,25 +33,25 @@
   size-adjust: 107.3546%;
   ascent-override: 90.2384%;
   descent-override: 22.4686%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
   font-family: 'Playfair Display Fallback';
   src: local('Georgia');
   size-adjust: 101.3906%;
-  ascent-override: 106.7160%;
+  ascent-override: 106.716%;
   descent-override: 24.7558%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
   font-family: 'Playfair Display Fallback Android';
   src: local('Noto Serif'), local('NotoSerif-Regular');
   size-adjust: 93.9709%;
-  ascent-override: 115.1420%;
+  ascent-override: 115.142%;
   descent-override: 26.7104%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -60,7 +60,7 @@
   size-adjust: 111.2615%;
   ascent-override: 97.2483%;
   descent-override: 22.5595%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -69,7 +69,7 @@
   size-adjust: 93.7639%;
   ascent-override: 109.2105%;
   descent-override: 42.6604%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -78,7 +78,7 @@
   size-adjust: 93.9697%;
   ascent-override: 108.9713%;
   descent-override: 42.5669%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -87,16 +87,16 @@
   size-adjust: 101.3906%;
   ascent-override: 99.7134%;
   descent-override: 34.8159%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
   font-family: 'Nunito Fallback Android';
   src: local('Roboto'), local('Roboto-Regular');
   size-adjust: 101.6132%;
-  ascent-override: 99.4950%;
+  ascent-override: 99.495%;
   descent-override: 34.7396%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -105,16 +105,16 @@
   size-adjust: 101.3906%;
   ascent-override: 99.7134%;
   descent-override: 34.8159%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
   font-family: 'Nunito Sans Fallback Android';
   src: local('Roboto'), local('Roboto-Regular');
   size-adjust: 101.6132%;
-  ascent-override: 99.4950%;
+  ascent-override: 99.495%;
   descent-override: 34.7396%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -123,16 +123,16 @@
   size-adjust: 88.3803%;
   ascent-override: 104.5482%;
   descent-override: 32.4733%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
   font-family: 'Cormorant Garamond Fallback Android';
   src: local('Noto Serif'), local('NotoSerif-Regular');
   size-adjust: 81.9127%;
-  ascent-override: 112.8030%;
+  ascent-override: 112.803%;
   descent-override: 35.0373%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -141,7 +141,7 @@
   size-adjust: 96.9846%;
   ascent-override: 95.2728%;
   descent-override: 29.5923%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -150,7 +150,7 @@
   size-adjust: 97.6894%;
   ascent-override: 101.0345%;
   descent-override: 21.8038%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -158,8 +158,8 @@
   src: local('Roboto'), local('Roboto-Regular');
   size-adjust: 97.9038%;
   ascent-override: 100.8132%;
-  descent-override: 21.7560%;
-  line-gap-override: 0.0000%;
+  descent-override: 21.756%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -168,7 +168,7 @@
   size-adjust: 98.6988%;
   ascent-override: 88.9575%;
   descent-override: 21.2769%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -177,16 +177,16 @@
   size-adjust: 98.9155%;
   ascent-override: 88.7627%;
   descent-override: 21.2302%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
   font-family: 'DM Sans Fallback';
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');
-  size-adjust: 104.5310%;
+  size-adjust: 104.531%;
   ascent-override: 94.9001%;
   descent-override: 29.6563%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -195,7 +195,7 @@
   size-adjust: 104.7605%;
   ascent-override: 94.6922%;
   descent-override: 29.5913%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -204,7 +204,7 @@
   size-adjust: 105.2039%;
   ascent-override: 92.9623%;
   descent-override: 24.2386%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -213,7 +213,7 @@
   size-adjust: 97.5052%;
   ascent-override: 100.3023%;
   descent-override: 26.1525%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -222,7 +222,7 @@
   size-adjust: 115.4462%;
   ascent-override: 84.7148%;
   descent-override: 22.0882%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -231,7 +231,7 @@
   size-adjust: 111.9334%;
   ascent-override: 83.0851%;
   descent-override: 21.7093%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -240,7 +240,7 @@
   size-adjust: 112.1791%;
   ascent-override: 82.9031%;
   descent-override: 21.6618%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -249,7 +249,7 @@
   size-adjust: 109.6903%;
   ascent-override: 89.7072%;
   descent-override: 26.6204%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -258,7 +258,7 @@
   size-adjust: 109.9311%;
   ascent-override: 89.5106%;
   descent-override: 26.5621%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -266,8 +266,8 @@
   src: local('Arial'), local('Helvetica'), local('Liberation Sans');
   size-adjust: 101.1663%;
   ascent-override: 101.3184%;
-  descent-override: 27.1830%;
-  line-gap-override: 0.0000%;
+  descent-override: 27.183%;
+  line-gap-override: 0%;
 }
 
 @font-face {
@@ -276,5 +276,68 @@
   size-adjust: 101.3884%;
   ascent-override: 101.0964%;
   descent-override: 27.1234%;
-  line-gap-override: 0.0000%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda Fallback';
+  src: local('Georgia');
+  size-adjust: 104.0824%;
+  ascent-override: 108.0875%;
+  descent-override: 38.4311%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda Fallback Android';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 96.4657%;
+  ascent-override: 116.6218%;
+  descent-override: 41.4655%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 114.2154%;
+  ascent-override: 98.4981%;
+  descent-override: 35.0216%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Jost Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 96.007%;
+  ascent-override: 111.4502%;
+  descent-override: 39.0596%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Jost Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 96.2178%;
+  ascent-override: 111.2061%;
+  descent-override: 38.9741%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 103.1851%;
+  ascent-override: 103.3095%;
+  descent-override: 29.074%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Manrope Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 103.4116%;
+  ascent-override: 103.0832%;
+  descent-override: 29.0103%;
+  line-gap-override: 0%;
 }

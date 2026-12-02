@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { createElement, type SVGProps } from 'react';
 import type { BlockDefinition } from '../types';
-import { EmptyHint, Heading, Section } from './shared';
+import { EmptyHint, Heading, Section, SignatureHeading } from './shared';
 
 /**
  * Trade icons (Sprint 41), drawn from Lucide's shapes (ISC licence) and kept as plain shape data: 18 Lucide modules
@@ -246,6 +246,9 @@ export interface FeatureGridProps extends Record<string, unknown> {
   heading: string;
   intro: string;
   items: { icon: IconName; title: string; text: string }[];
+  /** Signature (Sprint 43): numbered reasons under hairlines instead of icon tiles. */
+  layout?: 'icons' | 'numbered';
+  kicker?: string;
 }
 
 export const FeatureGrid: BlockDefinition<FeatureGridProps> = {
@@ -256,6 +259,15 @@ export const FeatureGrid: BlockDefinition<FeatureGridProps> = {
   fields: {
     heading: { kind: 'text', inline: true, label: 'Heading', max: 60 },
     intro: { kind: 'text', inline: true, label: 'Introduction', multiline: true, max: 200 },
+    layout: {
+      kind: 'select',
+      label: 'Look',
+      options: [
+        { value: 'icons', label: 'With icons' },
+        { value: 'numbered', label: 'Numbered (Signature)' },
+      ],
+    },
+    kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
     items: {
       kind: 'list',
       label: 'Reasons',
@@ -272,32 +284,56 @@ export const FeatureGrid: BlockDefinition<FeatureGridProps> = {
     },
   },
   isEmpty: (p) => p.items.length === 0,
-  defaults: { heading: 'Why customers choose us', intro: '', items: [] },
-  render: (p, site) => (
-    <Section>
-      <Heading intro={p.intro}>{p.heading}</Heading>
-      {p.items.length === 0 ? (
-        <div className="mt-10">
-          <EmptyHint editing={site.editing}>
-            Add three to six reasons customers choose you.
-          </EmptyHint>
-        </div>
-      ) : (
-        <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {p.items.map((item, i) => {
-            const Icon = ICONS[item.icon] ?? Sparkles;
-            return (
-              <li key={i}>
-                <span className="grid size-12 place-items-center rounded-[var(--s-radius)] bg-[var(--s-brand-soft)] text-[var(--s-brand-text)]">
-                  <Icon className="size-6" aria-hidden />
-                </span>
-                <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
-                <p className="mt-2 leading-relaxed text-[var(--s-fg-muted)]">{item.text}</p>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </Section>
-  ),
+  defaults: {
+    heading: 'Why customers choose us',
+    intro: '',
+    items: [],
+    layout: 'icons',
+    kicker: '',
+  },
+  render: (p, site) =>
+    p.layout === 'numbered' && p.items.length > 0 ? (
+      <Section>
+        <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
+          {p.heading}
+        </SignatureHeading>
+        <ol className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {p.items.map((item, i) => (
+            <li key={i} className="border-t border-[var(--s-fg)]/20 pt-7">
+              <span aria-hidden className="s-numeral text-[var(--s-brand-text)]">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="s-card-title mt-4">{item.title}</h3>
+              <p className="mt-3 leading-relaxed text-[var(--s-fg-muted)]">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    ) : (
+      <Section>
+        <Heading intro={p.intro}>{p.heading}</Heading>
+        {p.items.length === 0 ? (
+          <div className="mt-10">
+            <EmptyHint editing={site.editing}>
+              Add three to six reasons customers choose you.
+            </EmptyHint>
+          </div>
+        ) : (
+          <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {p.items.map((item, i) => {
+              const Icon = ICONS[item.icon] ?? Sparkles;
+              return (
+                <li key={i}>
+                  <span className="grid size-12 place-items-center rounded-[var(--s-radius)] bg-[var(--s-brand-soft)] text-[var(--s-brand-text)]">
+                    <Icon className="size-6" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
+                  <p className="mt-2 leading-relaxed text-[var(--s-fg-muted)]">{item.text}</p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Section>
+    ),
 };

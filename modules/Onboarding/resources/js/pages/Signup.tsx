@@ -159,7 +159,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 /** The three styles of every design (Sprint 20.1). */
 const STYLES: [Style, string, string][] = [
   ['minimal', 'Modern minimal', 'Clean and light'],
-  ['luxury', 'Luxury', 'Refined and deep'],
+  ['luxury', 'Luxury', 'Refined and warm'],
   ['bold', 'Bold', 'Big and confident'],
 ];
 
