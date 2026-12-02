@@ -3,28 +3,64 @@
   "key": "tailor-made-to-measure",
   "name": "Made-to-measure tailor",
   "position": 1,
-  "description": "Crafted and personal: traditional wear, suits and alterations, made for you.",
+  "description": "Signature measure: a bespoke tailor — the fitting steps along a tape measure, suits and traditional wear, wedding parties, fabrics, the process and a fitting to book.",
   "definition": {
     "branding": {
-      "primary": "#312E81",
-      "secondary": "#D97706",
-      "font_pairing": "classic",
-      "corners": "square"
+      "primary": "#1F2A44",
+      "secondary": "#C9A227",
+      "font_pairing": "lodge",
+      "corners": "square",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Our work",
+          "label": "Suits",
           "type": "page",
-          "page": "work"
+          "page": "suits"
+        },
+        {
+          "label": "Traditional",
+          "type": "page",
+          "page": "traditional"
+        },
+        {
+          "label": "Weddings",
+          "type": "page",
+          "page": "weddings"
+        },
+        {
+          "label": "Fabrics",
+          "type": "page",
+          "page": "fabrics"
+        },
+        {
+          "label": "How it works",
+          "type": "page",
+          "page": "process"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "How it works",
+          "type": "page",
+          "page": "process"
+        },
+        {
+          "label": "Fabrics",
+          "type": "page",
+          "page": "fabrics"
         },
         {
           "label": "Book a fitting",
           "type": "page",
-          "page": "fitting"
-        }
-      ],
-      "footer": [
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Tailor — traditional wear, suits and alterations",
-        "seo_description": null,
+        "seo_title": "Bespoke tailor — suits, agbada and wedding wear made to measure | {{business}}",
+        "seo_description": "Made-to-measure suits, agbada, kaftans and wedding wear, cut by hand with two fittings. Book a fitting.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -59,8 +95,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a fitting",
-                "buttonHref": "/fitting",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,121 +105,156 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Made for you, to the centimetre",
-                "text": "Traditional wear, wedding outfits, suits and school uniforms — measured, cut and sewn by hand.",
+                "layout": "measure",
+                "heading": "Cut for you. Nobody else.",
+                "text": "Suits, agbada, kaftans and wedding wear — drafted from your measurements, cut by hand and fitted twice, so it fits the way you stand.",
                 "primaryLabel": "Book a fitting",
-                "primaryHref": "/fitting",
-                "secondaryLabel": "Our work",
-                "secondaryHref": "/work",
-                "facts": [],
+                "primaryHref": "/booking",
+                "secondaryLabel": "See our work",
+                "secondaryHref": "/suits",
+                "facts": [
+                  {
+                    "text": "Measure & choose cloth"
+                  },
+                  {
+                    "text": "Two fittings"
+                  },
+                  {
+                    "text": "Ready in three weeks"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/tailor-made-to-measure/hero-1600.webp",
-                    "alt": "A tailor measuring a client"
+                    "alt": "A client in a three-piece suit seated in the fitting room"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Bespoke tailor · Rosebank"
               }
             },
             {
-              "id": "how",
-              "type": "Steps",
+              "id": "promise",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "From fabric to fitting",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Measure",
-                    "text": "We take your measurements and talk about the look."
-                  },
-                  {
-                    "title": "Choose fabric",
-                    "text": "Bring your own or choose from ours."
-                  },
-                  {
-                    "title": "First fitting",
-                    "text": "We adjust until it fits perfectly."
-                  },
-                  {
-                    "title": "Collect",
-                    "text": "Pressed and ready for your day."
-                  }
-                ]
+                "kicker": "Our promise",
+                "text": "Your pattern is drafted from scratch, never adjusted from a block. If it isn’t right at the second fitting, we fit it again — at no charge, as many times as it takes.",
+                "signature": "",
+                "linkLabel": "How it works",
+                "linkHref": "/process"
               }
             },
             {
               "id": "work",
-              "type": "Gallery",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Recent work",
-                "intro": "",
-                "images": [
+                "kicker": "What we make",
+                "heading": "Suits, traditional wear and everything between",
+                "intro": "Prices are a guide and include two fittings; your quote follows your choice of cloth.",
+                "items": [
                   {
-                    "src": "/images/templates/tailor-made-to-measure/look-1-1600.webp",
-                    "alt": "A made-to-measure traditional outfit"
+                    "title": "Suits",
+                    "text": "Two- and three-piece, in wool, linen and mohair.",
+                    "image": "/images/templates/tailor-made-to-measure/brown-1600.webp",
+                    "imageAlt": "A client in a brown suit and waistcoat",
+                    "price": 0,
+                    "linkHref": "/suits"
                   },
                   {
-                    "src": "/images/templates/tailor-made-to-measure/look-2-1600.webp",
-                    "alt": "A tailored suit"
+                    "title": "Traditional wear",
+                    "text": "Agbada, kaftans, dashikis and isidwaba for men.",
+                    "image": "/images/templates/tailor-made-to-measure/agbada-1600.webp",
+                    "imageAlt": "A client in an embroidered agbada and cap",
+                    "price": 0,
+                    "linkHref": "/traditional"
+                  },
+                  {
+                    "title": "Wedding parties",
+                    "text": "The groom, the groomsmen and the fathers — matched.",
+                    "image": "/images/templates/tailor-made-to-measure/columns-1600.webp",
+                    "imageAlt": "A client in a dark suit beside orange columns",
+                    "price": 0,
+                    "linkHref": "/weddings"
                   }
                 ]
               }
             },
             {
-              "id": "fabric",
+              "id": "fitting",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Fabric for every occasion",
-                "text": "Shweshwe, ankara, kente, lace and suiting — tell people what you keep in stock.",
-                "image": "/images/templates/tailor-made-to-measure/fabric-1600.webp",
-                "imageAlt": "Rolls of colourful African print fabric",
+                "heading": "Two fittings, not one",
+                "text": "The first fitting is in a baste — a loosely sewn shell — so we can move the shoulders, the waist and the length before a single seam is final. The second is the finished garment, pressed and ready for the last adjustments.",
+                "image": "/images/templates/tailor-made-to-measure/measured-1600.webp",
+                "imageAlt": "The tailor measuring a client’s chest",
                 "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "Book a fitting",
+                "buttonHref": "/booking",
+                "layout": "overlap",
+                "kicker": "The process",
+                "image2": "/images/templates/tailor-made-to-measure/jacket-1600.webp",
+                "image2Alt": "A suit jacket on a mannequin with a tape measure"
               }
             },
             {
-              "id": "services",
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "What we make",
-                "intro": "",
+                "heading": "Prices",
+                "intro": "Bring your own cloth and we’ll take R1,500 off a suit.",
                 "note": "",
                 "items": [
                   {
-                    "name": "Traditional wear",
-                    "description": "For weddings, umembeso, lobola and church",
-                    "duration": "2–3 weeks",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Suits",
-                    "description": "Two- or three-piece",
+                    "name": "Two-piece suit",
+                    "description": "Including cloth from our standard range.",
                     "duration": "3 weeks",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Dresses",
-                    "description": "Evening, matric dance and bridesmaids",
-                    "duration": "2–3 weeks",
+                    "name": "Three-piece suit",
+                    "description": "Suit and waistcoat.",
+                    "duration": "3 weeks",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Alterations",
-                    "description": "Hems, taking in, zips",
-                    "duration": "2–5 days",
+                    "name": "Agbada set",
+                    "description": "Three pieces, with embroidery.",
+                    "duration": "3 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Kaftan",
+                    "description": "With trousers.",
+                    "duration": "2 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Shirt",
+                    "description": "From four in the same pattern.",
+                    "duration": "2 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Rush order",
+                    "description": "Ten working days.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "menu",
+                "kicker": "Fees",
+                "image": "/images/templates/tailor-made-to-measure/crossed-1600.webp",
+                "imageAlt": "A client in a navy suit and patterned tie"
               }
             },
             {
@@ -190,23 +262,108 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What customers say",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "recent",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent work",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/teal-1600.webp",
+                    "alt": "A bold teal suit, made to measure"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/robe-1600.webp",
+                    "alt": "An embroidered robe in cream and burgundy"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/kaftan-1600.webp",
+                    "alt": "A client in a green kaftan"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/button-1600.webp",
+                    "alt": "Adjusting a button on a tailored jacket"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/embroidery-1600.webp",
+                    "alt": "Hand embroidery on a traditional garment"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/stitch-1600.webp",
+                    "alt": "Hand-stitching the detail on a white garment"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long does a suit take?",
+                    "answer": "Three weeks from the first measure, with two fittings."
+                  },
+                  {
+                    "question": "Can I bring my own cloth?",
+                    "answer": "Yes — three metres for a suit, and we’ll take R1,500 off."
+                  },
+                  {
+                    "question": "Do you dress wedding parties?",
+                    "answer": "Yes, matched for up to twelve men, in one or two Saturdays."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Timing, cloth and wedding parties.",
+                "linkLabel": "How it works",
+                "linkHref": "/process"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book your first fitting.",
+                "text": "Forty-five minutes, no obligation — bring a suit you like.",
+                "buttonLabel": "Book a fitting",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Fittings",
+                "image": "/images/templates/tailor-made-to-measure/teal-1600.webp",
+                "imageAlt": "A bold teal suit, made to measure"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
             }
           ]
         }
       },
       {
-        "key": "work",
-        "title": "Our work",
-        "slug": "work",
+        "key": "suits",
+        "title": "Suits",
+        "slug": "suits",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -219,53 +376,118 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a fitting",
-                "buttonHref": "/fitting",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "work",
-              "type": "Gallery",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Our work",
-                "intro": "Every piece made to measure.",
-                "images": [
+                "layout": "measure",
+                "heading": "Suits",
+                "text": "Two- and three-piece, single- or double-breasted, in wool, linen and mohair.",
+                "primaryLabel": "Book a fitting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "src": "/images/templates/tailor-made-to-measure/look-1-1600.webp",
-                    "alt": "A made-to-measure traditional outfit"
+                    "text": "Measure & choose cloth"
                   },
                   {
-                    "src": "/images/templates/tailor-made-to-measure/look-2-1600.webp",
-                    "alt": "A tailored suit"
+                    "text": "Two fittings"
+                  },
+                  {
+                    "text": "Ready in three weeks"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/brown-1600.webp",
+                    "alt": "A client in a brown suit and waistcoat"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "choices",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Your choices",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "scissors",
+                    "title": "Cut",
+                    "text": "Single- or double-breasted, notch or peak lapels."
+                  },
+                  {
+                    "icon": "palette",
+                    "title": "Cloth",
+                    "text": "Wool, linen, mohair — 300 swatches."
+                  },
+                  {
+                    "icon": "gem",
+                    "title": "Details",
+                    "text": "Working cuffs, ticket pocket, contrast lining."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Fit",
+                    "text": "Slim, classic or relaxed — your call."
                   }
                 ]
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "suits",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Alterations",
-                "intro": "Before and after.",
-                "layout": "slider",
-                "items": []
+                "heading": "Suits we’ve made",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/brown-1600.webp",
+                    "alt": "A client in a brown suit and waistcoat"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/columns-1600.webp",
+                    "alt": "A client in a dark suit beside orange columns"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/teal-1600.webp",
+                    "alt": "A bold teal suit, made to measure"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/crossed-1600.webp",
+                    "alt": "A client in a navy suit and patterned tie"
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
             }
           ]
         }
       },
       {
-        "key": "fitting",
-        "title": "Book a fitting",
-        "slug": "fitting",
+        "key": "traditional",
+        "title": "Traditional wear",
+        "slug": "traditional",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -278,8 +500,563 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a fitting",
-                "buttonHref": "/fitting",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "Traditional wear",
+                "text": "Agbada, kaftans, dashikis and isidwaba — with embroidery by hand.",
+                "primaryLabel": "Book a fitting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Measure & choose cloth"
+                  },
+                  {
+                    "text": "Two fittings"
+                  },
+                  {
+                    "text": "Ready in three weeks"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/agbada-1600.webp",
+                    "alt": "A client in an embroidered agbada and cap"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "embroidery",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Embroidered by hand",
+                "text": "Necklines and sleeves are embroidered by hand in our workshop, in thread matched or contrasted to your cloth. Allow an extra week for heavy embroidery.",
+                "image": "/images/templates/tailor-made-to-measure/embroidery-1600.webp",
+                "imageAlt": "Hand embroidery on a traditional garment",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "traditional",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent pieces",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/agbada-1600.webp",
+                    "alt": "A client in an embroidered agbada and cap"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/robe-1600.webp",
+                    "alt": "An embroidered robe in cream and burgundy"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/kaftan-1600.webp",
+                    "alt": "A client in a green kaftan"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/stitch-1600.webp",
+                    "alt": "Hand-stitching the detail on a white garment"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "weddings",
+        "title": "Weddings",
+        "slug": "weddings",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a fitting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "Grooms & wedding parties",
+                "text": "The groom, the groomsmen and the fathers — matched, fitted and ready a week early.",
+                "primaryLabel": "Book a fitting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Measure & choose cloth"
+                  },
+                  {
+                    "text": "Two fittings"
+                  },
+                  {
+                    "text": "Ready in three weeks"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/columns-1600.webp",
+                    "alt": "A client in a dark suit beside orange columns"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "party",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Dressing a wedding party",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Consultation",
+                    "text": "Colours, cloth and the look — with the groom."
+                  },
+                  {
+                    "title": "Measure day",
+                    "text": "Everyone measured in one Saturday."
+                  },
+                  {
+                    "title": "Fittings",
+                    "text": "Two fittings, in small groups."
+                  },
+                  {
+                    "title": "Collection",
+                    "text": "A week before the wedding."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Wedding packages",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "The groom",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Suit or agbada\nShirt & tie\nTwo fittings",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a consultation",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Groom & four groomsmen",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Matched suits or traditional wear\nMeasure day",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book a consultation",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Fathers of the couple",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Suit or agbada\nMatched to the party",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a consultation",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fabrics",
+        "title": "Fabrics",
+        "slug": "fabrics",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a fitting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "Fabrics",
+                "text": "Three hundred swatches — or bring your own cloth.",
+                "primaryLabel": "Book a fitting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Measure & choose cloth"
+                  },
+                  {
+                    "text": "Two fittings"
+                  },
+                  {
+                    "text": "Ready in three weeks"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/jacket-1600.webp",
+                    "alt": "A suit jacket on a mannequin with a tape measure"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "cloth",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our cloth",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "Linen",
+                    "text": "Cool for summer weddings."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Wool",
+                    "text": "Super 110s to 150s, all year round."
+                  },
+                  {
+                    "icon": "gem",
+                    "title": "Mohair",
+                    "text": "South African mohair, crisp and light."
+                  },
+                  {
+                    "icon": "palette",
+                    "title": "Damask & lace",
+                    "text": "For traditional wear."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "own",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Bringing your own cloth",
+                "text": "Bring three metres for a suit, four and a half for an agbada. We check it for flaws and shrinkage before we cut — and we’ll take R1,500 off a suit."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "process",
+        "title": "How it works",
+        "slug": "process",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a fitting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "How it works",
+                "text": "Measure, two fittings and collection — three weeks.",
+                "primaryLabel": "Book a fitting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Measure & choose cloth"
+                  },
+                  {
+                    "text": "Two fittings"
+                  },
+                  {
+                    "text": "Ready in three weeks"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/measured-1600.webp",
+                    "alt": "The tailor measuring a client’s chest"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Consultation & measure",
+                    "text": "45 minutes: style, cloth and 30 measurements."
+                  },
+                  {
+                    "title": "Pattern & cut",
+                    "text": "Your pattern drafted by hand."
+                  },
+                  {
+                    "title": "First fitting",
+                    "text": "In a baste, about ten days later."
+                  },
+                  {
+                    "title": "Final fitting & collection",
+                    "text": "Pressed and ready."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "keep",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "We keep your pattern",
+                "text": "Your paper pattern is kept on file, so your next suit or shirt needs only a check of your measurements — and can be ready in two weeks."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a fitting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "About us",
+                "text": "A tailor’s shop in Rosebank since 2010.",
+                "primaryLabel": "Book a fitting",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Measure & choose cloth"
+                  },
+                  {
+                    "text": "Two fittings"
+                  },
+                  {
+                    "text": "Ready in three weeks"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/button-1600.webp",
+                    "alt": "Adjusting a button on a tailored jacket"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I learnt to cut in my uncle’s shop in Kumasi and in Savile Row workrooms in London. In Rosebank we make both — English suits and West African traditional wear — with the same patience.",
+                "signature": "Kofi Asante, master tailor",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "shop",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The workroom",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/jacket-1600.webp",
+                    "alt": "A suit jacket on a mannequin with a tape measure"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/embroidery-1600.webp",
+                    "alt": "Hand embroidery on a traditional garment"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/stitch-1600.webp",
+                    "alt": "Hand-stitching the detail on a white garment"
+                  },
+                  {
+                    "src": "/images/templates/tailor-made-to-measure/measured-1600.webp",
+                    "alt": "The tailor measuring a client’s chest"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book a fitting",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a fitting",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -289,51 +1066,10 @@
               "props": {
                 "mode": "appointments",
                 "heading": "Book a fitting",
-                "intro": "Measurements take about 30 minutes.",
+                "intro": "Choose a consultation or a fitting and a time.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
-              }
-            },
-            {
-              "id": "quote",
-              "type": "QuoteForm",
-              "version": 1,
-              "props": {
-                "heading": "Planning a wedding or group order?",
-                "intro": "Tell us the date and how many outfits.",
-                "services": [
-                  {
-                    "name": "Wedding party"
-                  },
-                  {
-                    "name": "Church group"
-                  },
-                  {
-                    "name": "School uniforms"
-                  },
-                  {
-                    "name": "Corporate"
-                  }
-                ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Ask for a quote",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
-                  {
-                    "label": "Date needed",
-                    "type": "date",
-                    "choices": "",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Number of outfits",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  }
-                ]
               }
             },
             {
@@ -341,8 +1077,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Visit the studio",
-                "intro": "Bring a photo of the look you love.",
+                "heading": "Contact the shop",
+                "intro": "WhatsApp for quick questions.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -354,9 +1090,9 @@
               "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Find the studio",
+                "heading": "Find us",
                 "address": "",
-                "landmark": "",
+                "landmark": "Ground floor, next to the jewellers",
                 "showMap": true
               }
             },
@@ -364,11 +1100,216 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Bespoke suits, agbada, kaftans and wedding wear, cut and sewn by hand in Rosebank — for men who want it to fit."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Asante Bespoke",
+      "place": "Rosebank",
+      "blocks": {
+        "home:work": {
+          "items": [
+            {
+              "title": "Suits",
+              "text": "Two- and three-piece, in wool, linen and mohair.",
+              "image": "/images/templates/tailor-made-to-measure/brown-1600.webp",
+              "imageAlt": "A client in a brown suit and waistcoat",
+              "price": 650000,
+              "linkHref": "/suits"
+            },
+            {
+              "title": "Traditional wear",
+              "text": "Agbada, kaftans, dashikis and isidwaba for men.",
+              "image": "/images/templates/tailor-made-to-measure/agbada-1600.webp",
+              "imageAlt": "A client in an embroidered agbada and cap",
+              "price": 380000,
+              "linkHref": "/traditional"
+            },
+            {
+              "title": "Wedding parties",
+              "text": "The groom, the groomsmen and the fathers — matched.",
+              "image": "/images/templates/tailor-made-to-measure/columns-1600.webp",
+              "imageAlt": "A client in a dark suit beside orange columns",
+              "price": 520000,
+              "linkHref": "/weddings"
+            }
+          ]
+        },
+        "home:prices": {
+          "items": [
+            {
+              "name": "Two-piece suit",
+              "description": "Including cloth from our standard range.",
+              "duration": "3 weeks",
+              "price": 650000,
+              "from": true
+            },
+            {
+              "name": "Three-piece suit",
+              "description": "Suit and waistcoat.",
+              "duration": "3 weeks",
+              "price": 780000,
+              "from": true
+            },
+            {
+              "name": "Agbada set",
+              "description": "Three pieces, with embroidery.",
+              "duration": "3 weeks",
+              "price": 480000,
+              "from": true
+            },
+            {
+              "name": "Kaftan",
+              "description": "With trousers.",
+              "duration": "2 weeks",
+              "price": 260000,
+              "from": true
+            },
+            {
+              "name": "Shirt",
+              "description": "From four in the same pattern.",
+              "duration": "2 weeks",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Rush order",
+              "description": "Ten working days.",
+              "duration": "",
+              "price": 150000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The first suit I’ve owned that actually fits my shoulders. My wife noticed before I said anything.",
+              "name": "Kwame A.",
+              "detail": "Three-piece suit",
+              "rating": 5
+            },
+            {
+              "quote": "Six matching agbadas for my wedding party, all fitted in one Saturday.",
+              "name": "Tunde O.",
+              "detail": "Wedding party",
+              "rating": 5
+            },
+            {
+              "quote": "They remembered my measurements two years later. Second suit in two weeks.",
+              "name": "Lwazi N.",
+              "detail": "Returning client",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        },
+        "home:promise": {
+          "signature": "Kofi Asante, master tailor"
+        },
+        "suits:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        },
+        "traditional:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        },
+        "weddings:packages": {
+          "items": [
+            {
+              "name": "The groom",
+              "price": 750000,
+              "from": false,
+              "inclusions": "Suit or agbada\nShirt & tie\nTwo fittings",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a consultation",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Groom & four groomsmen",
+              "price": 2900000,
+              "from": false,
+              "inclusions": "Matched suits or traditional wear\nMeasure day",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book a consultation",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Fathers of the couple",
+              "price": 620000,
+              "from": false,
+              "inclusions": "Suit or agbada\nMatched to the party",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a consultation",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "weddings:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        },
+        "fabrics:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        },
+        "process:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        },
+        "about:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        },
+        "booking:contact": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "071 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Shop 7, The Firs, Cradock Avenue, Rosebank",
+          "phone": "011 000 0025",
+          "whatsapp": "071 000 0025",
+          "email": "fittings@asantebespoke.co.za",
+          "hours": "Tue–Fri 09:00–18:00\nSat 09:00–14:00"
+        }
+      }
+    }
   }
 }

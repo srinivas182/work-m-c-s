@@ -3,13 +3,14 @@
   "key": "alterations-repairs",
   "name": "Alterations & repairs",
   "position": 3,
-  "description": "Quick and practical: hems, zips, school uniforms and repairs, often same week.",
+  "description": "Signature ledger: an alterations and repairs shop — prices in the first screen, what we fix, same-day express, school uniforms, wedding alterations and a quick quote.",
   "definition": {
     "branding": {
-      "primary": "#0E7490",
-      "secondary": "#F59E0B",
-      "font_pairing": "friendly",
-      "corners": "round"
+      "primary": "#6D28D9",
+      "secondary": "#FACC15",
+      "font_pairing": "market",
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -19,12 +20,47 @@
           "page": "prices"
         },
         {
-          "label": "Get a price",
+          "label": "What we fix",
           "type": "page",
-          "page": "price"
+          "page": "repairs"
+        },
+        {
+          "label": "Express",
+          "type": "page",
+          "page": "express"
+        },
+        {
+          "label": "School uniforms",
+          "type": "page",
+          "page": "school"
+        },
+        {
+          "label": "Weddings",
+          "type": "page",
+          "page": "weddings"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "Prices",
+          "type": "page",
+          "page": "prices"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Contact",
+          "type": "page",
+          "page": "contact"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Clothing alterations and repairs",
-        "seo_description": null,
+        "seo_title": "Clothing alterations and repairs in Durban — hems, zips and wedding dresses",
+        "seo_description": "Hems from R80, zips from R150, school uniforms and wedding dress alterations at  Centre, Durban. Most repairs in two days.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +94,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a price",
-                "buttonHref": "/price",
-                "sticky": true
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,103 +105,253 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Fixed, fitted, done this week",
-                "text": "Hems, zips, taking in, school uniforms and repairs — bring it in, collect it fitted.",
-                "primaryLabel": "Get a price",
-                "primaryHref": "/price",
-                "secondaryLabel": "Prices",
+                "layout": "ledger",
+                "heading": "Fixed fast. Fixed properly.",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — done by two tailors with 40 years between them, most of it in two days.",
+                "primaryLabel": "Get a quick quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "See all prices",
                 "secondaryHref": "/prices",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "facts": [
+                  {
+                    "text": "R80 trouser hems"
+                  },
+                  {
+                    "text": "2 days for most repairs"
+                  },
+                  {
+                    "text": "R150 zips replaced"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/hero-1600.webp",
+                    "alt": "Our tailor smiling at his sewing machine"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Alterations · Musgrave, Durban"
+              }
+            },
+            {
+              "id": "fixes",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Hems"
+                  },
+                  {
+                    "text": "Zips"
+                  },
+                  {
+                    "text": "Take-ins"
+                  },
+                  {
+                    "text": "Let-outs"
+                  },
+                  {
+                    "text": "Sleeves"
+                  },
+                  {
+                    "text": "Buttons"
+                  },
+                  {
+                    "text": "Curtains"
+                  },
+                  {
+                    "text": "Wedding dresses"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Popular prices",
+                "intro": "Prices are for most garments; leather, lined and beaded work are quoted.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Trouser hem",
+                    "description": "Plain or with a turn-up.",
+                    "duration": "2 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Jeans hem",
+                    "description": "Keeping the original hem.",
+                    "duration": "2 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Zip replaced",
+                    "description": "Trousers, skirts and dresses.",
+                    "duration": "2 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Take in a waist",
+                    "description": "Trousers or skirts.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Shorten sleeves",
+                    "description": "Jackets, from.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Express",
+                    "description": "Same day, before 10:00.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
               }
             },
             {
               "id": "services",
-              "type": "ServicesPrices",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Popular jobs",
+                "kicker": "What we fix",
+                "heading": "Everyday clothes, special ones, and the curtains",
                 "intro": "",
-                "note": "",
                 "items": [
                   {
-                    "name": "Hem trousers",
-                    "description": "Normal or invisible hem",
-                    "duration": "2 days",
+                    "title": "Everyday alterations",
+                    "text": "Hems, waists, sleeves and zips.",
+                    "image": "/images/templates/alterations-repairs/workshop-1600.webp",
+                    "imageAlt": "A tailor at work in a colourful workshop",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/repairs"
                   },
                   {
-                    "name": "Replace a zip",
-                    "description": "Trousers, skirts, jackets",
-                    "duration": "2 days",
+                    "title": "School uniforms",
+                    "text": "Let down, let out and patched for another term.",
+                    "image": "/images/templates/alterations-repairs/market-1600.webp",
+                    "imageAlt": "A seamstress sewing bright fabric",
                     "price": 0,
-                    "from": false
+                    "linkHref": "/school"
                   },
                   {
-                    "name": "Take in / let out",
-                    "description": "Waist and seams",
-                    "duration": "3–5 days",
+                    "title": "Wedding & matric dance",
+                    "text": "Bridal and evening gowns, fitted properly.",
+                    "image": "/images/templates/alterations-repairs/studio-1600.webp",
+                    "imageAlt": "A seamstress at a modern sewing machine",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "School uniforms",
-                    "description": "Hems and name tags",
-                    "duration": "2 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Curtains",
-                    "description": "Hem and hooks",
-                    "duration": "1 week",
-                    "price": 0,
-                    "from": false
+                    "linkHref": "/weddings"
                   }
                 ]
               }
             },
             {
-              "id": "ready",
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Bring it in",
+                    "text": "Or send a photo on WhatsApp for a price."
+                  },
+                  {
+                    "title": "We pin it",
+                    "text": "On you, so it’s right."
+                  },
+                  {
+                    "title": "We fix it",
+                    "text": "Most jobs in two days."
+                  },
+                  {
+                    "title": "Collect",
+                    "text": "We WhatsApp when it’s ready."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "express",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Ready when we say",
-                "text": "We tag every item with your name and collection day, and send a message when it’s ready.",
-                "image": "/images/templates/alterations-repairs/counter-1600.webp",
-                "imageAlt": "Clothes on hangers ready for collection",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Need it today?",
+                "text": "Bring it in before 10:00 and collect after 15:00 — for hems, buttons, small tears and zips. Express costs R60 on top of the repair, and we’ll tell you straight away if it can’t be done in time.",
+                "image": "/images/templates/alterations-repairs/kampala-1600.webp",
+                "imageAlt": "Sewing a seam in the workshop",
+                "imageSide": "left",
+                "buttonLabel": "Express repairs",
+                "buttonHref": "/express",
+                "layout": "overlap",
+                "kicker": "Express",
+                "image2": "/images/templates/alterations-repairs/seam-1600.webp",
+                "image2Alt": "Stitching a seam on the machine"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Why bring it to us",
-                "intro": "",
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The tailors",
+                "intro": "Forty years of fixing between them.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "Quick",
-                    "text": "Most jobs in two to five days."
+                    "question": "Do I need an appointment?",
+                    "answer": "Only for wedding and evening dress fittings — otherwise just bring it in."
                   },
                   {
-                    "icon": "check",
-                    "title": "Price first",
-                    "text": "We tell you the price before we start."
+                    "question": "Can you give me a price on WhatsApp?",
+                    "answer": "Yes, send a photo and tell us what you need."
                   },
                   {
-                    "icon": "heart",
-                    "title": "Careful",
-                    "text": "Your clothes are treated like ours."
+                    "question": "What if I’m not happy?",
+                    "answer": "Bring it back within a week and we’ll redo it free."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Appointments, quotes and our promise.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
@@ -172,26 +359,24 @@
               "type": "OpeningHours",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find us",
-                "address": "",
-                "landmark": "",
-                "showMap": true
+                "heading": "Upstairs at Musgrave Centre",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/alterations-repairs/braids-1600.webp",
+                "imageAlt": "A seamstress beside her sewing machine",
+                "linkLabel": "Get directions",
+                "linkHref": "/contact"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
             }
           ]
         }
@@ -211,59 +396,147 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a price",
-                "buttonHref": "/price",
-                "sticky": true
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "Prices",
+                "text": "Fair, fixed prices for most repairs — quoted on WhatsApp for the rest.",
+                "primaryLabel": "Get a quick quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "R80 trouser hems"
+                  },
+                  {
+                    "text": "2 days for most repairs"
+                  },
+                  {
+                    "text": "R150 zips replaced"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/machine-1600.webp",
+                    "alt": "A sewing machine with a tape measure"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "trousers",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Prices",
+                "heading": "Trousers & skirts",
                 "intro": "",
-                "note": "We confirm the price when we see the item.",
+                "note": "",
                 "items": [
                   {
-                    "name": "Hem trousers",
+                    "name": "Hem",
                     "description": "",
                     "duration": "2 days",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Hem dress or skirt",
-                    "description": "",
-                    "duration": "2–3 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Replace a zip",
+                    "name": "Jeans hem (original)",
                     "description": "",
                     "duration": "2 days",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Take in / let out",
+                    "name": "Take in waist",
                     "description": "",
-                    "duration": "3–5 days",
+                    "duration": "3 days",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Patch or repair",
+                    "name": "Let out waist",
+                    "description": "If there’s seam allowance.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Zip",
                     "description": "",
                     "duration": "2 days",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Curtains",
-                    "description": "Per pair",
-                    "duration": "1 week",
+                    "name": "Taper legs",
+                    "description": "",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "jackets",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Jackets, shirts & dresses",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Shorten sleeves",
+                    "description": "Jacket, from.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Take in a shirt",
+                    "description": "",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Dress hem",
+                    "description": "Unlined.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Replace a lining",
+                    "description": "Jacket, from.",
+                    "duration": "5 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Buttons",
+                    "description": "Per button, sewn on.",
+                    "duration": "Same day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Small tear",
+                    "description": "Invisible mend, from.",
+                    "duration": "3 days",
                     "price": 0,
                     "from": false
                   }
@@ -274,15 +547,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
             }
           ]
         }
       },
       {
-        "key": "price",
-        "title": "Get a price",
-        "slug": "price",
+        "key": "repairs",
+        "title": "What we fix",
+        "slug": "repairs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -294,9 +570,600 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a price",
-                "buttonHref": "/price",
-                "sticky": true
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "What we fix",
+                "text": "Clothes, curtains, bags and bedding — if it’s sewn, we can probably fix it.",
+                "primaryLabel": "Get a quick quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "R80 trouser hems"
+                  },
+                  {
+                    "text": "2 days for most repairs"
+                  },
+                  {
+                    "text": "R150 zips replaced"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/workshop-1600.webp",
+                    "alt": "A tailor at work in a colourful workshop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "list",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Everyday work",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "scissors",
+                    "title": "Hems & lengths",
+                    "text": "Trousers, skirts, dresses and curtains."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Zips",
+                    "text": "Trousers, skirts, jackets and bags."
+                  },
+                  {
+                    "icon": "hand",
+                    "title": "Take-ins & let-outs",
+                    "text": "Waists, seats and seams."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Sleeves",
+                    "text": "Shortened at the cuff or shoulder."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Curtains",
+                    "text": "Hemmed, lined and resized."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Mending",
+                    "text": "Tears, holes and worn knees."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "work",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the workshop",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/workshop-1600.webp",
+                    "alt": "A tailor at work in a colourful workshop"
+                  },
+                  {
+                    "src": "/images/templates/alterations-repairs/kampala-1600.webp",
+                    "alt": "Sewing a seam in the workshop"
+                  },
+                  {
+                    "src": "/images/templates/alterations-repairs/buttons-1600.webp",
+                    "alt": "Sewing a button back on"
+                  },
+                  {
+                    "src": "/images/templates/alterations-repairs/hand-1600.webp",
+                    "alt": "Guiding fabric under the needle"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "express",
+        "title": "Express",
+        "slug": "express",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "Express repairs",
+                "text": "In before 10:00, ready after 15:00 — for R60 extra.",
+                "primaryLabel": "Get a quick quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "R80 trouser hems"
+                  },
+                  {
+                    "text": "2 days for most repairs"
+                  },
+                  {
+                    "text": "R150 zips replaced"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/kampala-1600.webp",
+                    "alt": "Sewing a seam in the workshop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "what",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What we can do same day",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "scissors",
+                    "title": "Hems",
+                    "text": "Trousers, skirts and jeans."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Zips",
+                    "text": "Most trousers and skirts."
+                  },
+                  {
+                    "icon": "hand",
+                    "title": "Buttons & small tears",
+                    "text": "While you shop."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Ready after 15:00",
+                    "text": "We WhatsApp you."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "limits",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "When express isn’t possible",
+                "text": "Wedding and evening gowns, linings, leather and jobs that need fitting take longer. We’ll tell you when you bring it in."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "school",
+        "title": "School uniforms",
+        "slug": "school",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "School uniforms",
+                "text": "Let down, let out and patched — another term out of every uniform.",
+                "primaryLabel": "Get a quick quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "R80 trouser hems"
+                  },
+                  {
+                    "text": "2 days for most repairs"
+                  },
+                  {
+                    "text": "R150 zips replaced"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/market-1600.webp",
+                    "alt": "A seamstress sewing bright fabric"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Back-to-school deals",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Let-down pack",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Four trouser or skirt hems",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Bring them in",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Blazer refresh",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Sleeves lengthened\nButtons & badge",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Bring it in",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Name tags",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "20 sewn-in tags",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/contact"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "january",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "January rush",
+                "text": "In the two weeks before schools open, school uniform work takes three days instead of two. Bring them in early in December and we’ll have them ready before the holidays."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "weddings",
+        "title": "Weddings & gowns",
+        "slug": "weddings",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "Wedding & evening gowns",
+                "text": "Bridal, bridesmaids and matric dance — fitted with care.",
+                "primaryLabel": "Get a quick quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "R80 trouser hems"
+                  },
+                  {
+                    "text": "2 days for most repairs"
+                  },
+                  {
+                    "text": "R150 zips replaced"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/studio-1600.webp",
+                    "alt": "A seamstress at a modern sewing machine"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fittings",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Gown fittings",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "First fitting",
+                    "text": "Six weeks before — we pin and plan."
+                  },
+                  {
+                    "title": "Alterations",
+                    "text": "Done by Precious, by hand."
+                  },
+                  {
+                    "title": "Second fitting",
+                    "text": "Three weeks before."
+                  },
+                  {
+                    "title": "Collection",
+                    "text": "Pressed, bagged and ready."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gowns",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Gown alterations",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Hem a gown",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Up to two layers",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a fitting",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Take in & hem",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Bodice and hem\nTwo fittings",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book a fitting",
+                    "buttonHref": "/contact"
+                  },
+                  {
+                    "name": "Bustle",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "For dancing",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a fitting",
+                    "buttonHref": "/contact"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "FAQs",
+                "text": "Appointments, quotes, timing and our promise.",
+                "primaryLabel": "Get a quick quote",
+                "primaryHref": "/contact",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "R80 trouser hems"
+                  },
+                  {
+                    "text": "2 days for most repairs"
+                  },
+                  {
+                    "text": "R150 zips replaced"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/alterations-repairs/braids-1600.webp",
+                    "alt": "A seamstress beside her sewing machine"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need an appointment?",
+                    "answer": "Only for gown fittings."
+                  },
+                  {
+                    "question": "How long do repairs take?",
+                    "answer": "Two days for most."
+                  },
+                  {
+                    "question": "Can I get a price on WhatsApp?",
+                    "answer": "Yes — send a photo."
+                  },
+                  {
+                    "question": "What if I’m not happy?",
+                    "answer": "We redo it free within a week."
+                  },
+                  {
+                    "question": "Do you alter leather?",
+                    "answer": "Small jobs, yes — quoted first."
+                  },
+                  {
+                    "question": "How long do you keep collections?",
+                    "answer": "Three months."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quick quote",
+                "buttonHref": "/contact",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -304,8 +1171,8 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Get a price",
-                "intro": "Send a photo and tell us what you need done.",
+                "heading": "Get a quick quote",
+                "intro": "Send a photo and tell us what you need — we reply within the hour, in shop hours.",
                 "services": [
                   {
                     "name": "Hem"
@@ -314,26 +1181,32 @@
                     "name": "Zip"
                   },
                   {
-                    "name": "Take in / let out"
+                    "name": "Take in or let out"
                   },
                   {
-                    "name": "Repair"
+                    "name": "School uniform"
                   },
                   {
-                    "name": "Uniforms"
+                    "name": "Gown"
                   },
                   {
-                    "name": "Curtains"
+                    "name": "Something else"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Get my price",
+                "submitLabel": "Get my quote",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Photo (optional)",
+                    "label": "A photo of the garment",
                     "type": "file",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "When do you need it?",
+                    "type": "date",
                     "choices": "",
                     "required": "no"
                   }
@@ -345,8 +1218,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Or just bring it in.",
+                "heading": "Visit or WhatsApp",
+                "intro": "Upstairs, next to the pharmacy.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -354,14 +1227,438 @@
               }
             },
             {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Hems, zips, take-ins, school uniforms and wedding dresses — fixed fast and fairly at Musgrave Centre, Durban."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Needle & Thread Repairs",
+      "place": "Musgrave",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Trouser hem",
+              "description": "Plain or with a turn-up.",
+              "duration": "2 days",
+              "price": 8000,
+              "from": false
+            },
+            {
+              "name": "Jeans hem",
+              "description": "Keeping the original hem.",
+              "duration": "2 days",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Zip replaced",
+              "description": "Trousers, skirts and dresses.",
+              "duration": "2 days",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Take in a waist",
+              "description": "Trousers or skirts.",
+              "duration": "3 days",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Shorten sleeves",
+              "description": "Jackets, from.",
+              "duration": "3 days",
+              "price": 22000,
+              "from": true
+            },
+            {
+              "name": "Express",
+              "description": "Same day, before 10:00.",
+              "duration": "",
+              "price": 6000,
+              "from": false
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "Everyday alterations",
+              "text": "Hems, waists, sleeves and zips.",
+              "image": "/images/templates/alterations-repairs/workshop-1600.webp",
+              "imageAlt": "A tailor at work in a colourful workshop",
+              "price": 8000,
+              "linkHref": "/repairs"
+            },
+            {
+              "title": "School uniforms",
+              "text": "Let down, let out and patched for another term.",
+              "image": "/images/templates/alterations-repairs/market-1600.webp",
+              "imageAlt": "A seamstress sewing bright fabric",
+              "price": 6000,
+              "linkHref": "/school"
+            },
+            {
+              "title": "Wedding & matric dance",
+              "text": "Bridal and evening gowns, fitted properly.",
+              "image": "/images/templates/alterations-repairs/studio-1600.webp",
+              "imageAlt": "A seamstress at a modern sewing machine",
+              "price": 45000,
+              "linkHref": "/weddings"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Took in my wedding dress the week before the wedding. Perfect fit and so kind.",
+              "name": "Nokuthula Z.",
+              "detail": "Bridal alteration",
+              "rating": 5
+            },
+            {
+              "quote": "R80 for a hem, ready in two days. Why would I go anywhere else?",
+              "name": "Devan P.",
+              "detail": "Regular",
+              "rating": 5
+            },
+            {
+              "quote": "Four school pairs let down in one go — saved me buying new ones.",
+              "name": "Mrs Naidoo",
+              "detail": "School uniforms",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Joseph Okoro",
+              "role": "Tailor & owner",
+              "bio": "Suits, jackets and anything tricky.",
+              "photo": "/images/templates/alterations-repairs/hero-1600.webp"
+            },
+            {
+              "name": "Precious Mthethwa",
+              "role": "Seamstress",
+              "bio": "Dresses, bridal and curtains.",
+              "photo": "/images/templates/alterations-repairs/braids-1600.webp"
+            },
+            {
+              "name": "Esther Ade",
+              "role": "Seamstress",
+              "bio": "School uniforms and everyday repairs.",
+              "photo": "/images/templates/alterations-repairs/outdoor-1600.webp"
+            }
+          ]
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "14:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ],
+          "address": "Shop 41, Musgrave Centre\nBerea, Durban"
+        },
+        "home:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        },
+        "prices:trousers": {
+          "items": [
+            {
+              "name": "Hem",
+              "description": "",
+              "duration": "2 days",
+              "price": 8000,
+              "from": false
+            },
+            {
+              "name": "Jeans hem (original)",
+              "description": "",
+              "duration": "2 days",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Take in waist",
+              "description": "",
+              "duration": "3 days",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Let out waist",
+              "description": "If there’s seam allowance.",
+              "duration": "3 days",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Zip",
+              "description": "",
+              "duration": "2 days",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Taper legs",
+              "description": "",
+              "duration": "3 days",
+              "price": 18000,
+              "from": false
+            }
+          ]
+        },
+        "prices:jackets": {
+          "items": [
+            {
+              "name": "Shorten sleeves",
+              "description": "Jacket, from.",
+              "duration": "3 days",
+              "price": 22000,
+              "from": true
+            },
+            {
+              "name": "Take in a shirt",
+              "description": "",
+              "duration": "3 days",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Dress hem",
+              "description": "Unlined.",
+              "duration": "3 days",
+              "price": 14000,
+              "from": false
+            },
+            {
+              "name": "Replace a lining",
+              "description": "Jacket, from.",
+              "duration": "5 days",
+              "price": 45000,
+              "from": true
+            },
+            {
+              "name": "Buttons",
+              "description": "Per button, sewn on.",
+              "duration": "Same day",
+              "price": 1000,
+              "from": false
+            },
+            {
+              "name": "Small tear",
+              "description": "Invisible mend, from.",
+              "duration": "3 days",
+              "price": 9000,
+              "from": true
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        },
+        "repairs:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        },
+        "express:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        },
+        "school:packs": {
+          "items": [
+            {
+              "name": "Let-down pack",
+              "price": 26000,
+              "from": false,
+              "inclusions": "Four trouser or skirt hems",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Bring them in",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Blazer refresh",
+              "price": 28000,
+              "from": false,
+              "inclusions": "Sleeves lengthened\nButtons & badge",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Bring it in",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Name tags",
+              "price": 12000,
+              "from": false,
+              "inclusions": "20 sewn-in tags",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/contact"
+            }
+          ]
+        },
+        "school:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        },
+        "weddings:gowns": {
+          "items": [
+            {
+              "name": "Hem a gown",
+              "price": 45000,
+              "from": false,
+              "inclusions": "Up to two layers",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a fitting",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Take in & hem",
+              "price": 95000,
+              "from": false,
+              "inclusions": "Bodice and hem\nTwo fittings",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book a fitting",
+              "buttonHref": "/contact"
+            },
+            {
+              "name": "Bustle",
+              "price": 28000,
+              "from": false,
+              "inclusions": "For dancing",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a fitting",
+              "buttonHref": "/contact"
+            }
+          ]
+        },
+        "weddings:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        },
+        "faqs:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        },
+        "contact:contact": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "071 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": ""
+        },
+        "contact:hours": {
+          "hours": [
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "08:30",
+              "closes": "14:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "contact:footer": {
+          "address": "Shop 41, Musgrave Centre, Berea, Durban",
+          "phone": "031 000 0027",
+          "whatsapp": "071 000 0027",
+          "email": "fix@needleandthread.co.za",
+          "hours": "Mon–Fri 08:30–17:30\nSat 08:30–14:00"
+        }
+      }
+    }
   }
 }
