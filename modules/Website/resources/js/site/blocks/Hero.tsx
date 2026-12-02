@@ -386,7 +386,7 @@ function Bleed({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Ph
           )}
         </div>
       </div>
-      <div className="relative min-h-[60svh] lg:min-h-0">
+      <div className="relative min-h-[60svh] overflow-hidden lg:min-h-0">
         {photo ? (
           <img
             src={photo.src}
