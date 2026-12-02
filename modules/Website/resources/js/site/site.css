@@ -593,3 +593,12 @@
 .wurk-site:has(.s-sig) .s-band > section > .mx-auto > .max-w-3xl:only-child {
   margin-inline: auto;
 }
+
+/* The phone's floating booking button (Header's s-dock) sits over the bottom of the screen: when the keyboard moves
+   to a link near the foot of the page (the footer, the developer credit), the browser scrolls it clear of the button
+   instead of just inside the bottom edge, where the button would hide it (WCAG 2.4.11, focus not obscured). */
+@media (width < 48rem) {
+  html:has(.s-dock) {
+    scroll-padding-bottom: 6.5rem;
+  }
+}
