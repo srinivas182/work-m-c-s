@@ -594,11 +594,11 @@
   margin-inline: auto;
 }
 
-/* The phone's floating booking button (Header's s-dock) sits over the bottom of the screen: when the keyboard moves
-   to a link near the foot of the page (the footer, the developer credit), the browser scrolls it clear of the button
-   instead of just inside the bottom edge, where the button would hide it (WCAG 2.4.11, focus not obscured). */
+/* The phone's floating booking button (Header's s-dock) is fixed over the foot of the screen: the developer credit,
+   drawn after the page with only a little room below it, gets enough room to scroll clear of the button, so the link
+   is never hidden behind it (WCAG 2.4.11, focus not obscured). The credit's style is inline, so this needs !important. */
 @media (width < 48rem) {
-  html:has(.s-dock) {
-    scroll-padding-bottom: 6.5rem;
+  body:has(.s-dock) [data-wurk-credit] {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
   }
 }
