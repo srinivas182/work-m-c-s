@@ -28,14 +28,7 @@ import {
   Scale,
   type LucideIcon,
 } from 'lucide-react';
-import {
-  useEffect,
-  useRef,
-  useState,
-  type Dispatch,
-  type FormEvent,
-  type SetStateAction,
-} from 'react';
+import { useEffect, useState, type Dispatch, type FormEvent, type SetStateAction } from 'react';
 import { rand } from '@/lib/money';
 import { Button } from '@/design-system/components/button';
 import { Field } from '@/design-system/components/field';
@@ -497,7 +490,7 @@ function Business({
       >
         {(control) => (
           <div
-            className={`flex items-center rounded-xl border bg-white ${shown?.available ? 'border-[#1F9D55]' : shown ? 'border-danger-9' : 'border-[#DCD3C4]'}`}
+            className={`flex items-center overflow-hidden rounded-xl border bg-white focus-within:ring-2 focus-within:ring-[#6D4AFF]/25 ${shown?.available ? 'border-[#1F9D55]' : shown ? 'border-danger-9' : 'border-[#DCD3C4]'}`}
           >
             <Input
               {...control}
@@ -508,7 +501,7 @@ function Business({
                 form.setData('handle', handle);
                 setLive((l) => ({ ...l, handle }));
               }}
-              className="h-12 min-w-0 flex-1 border-0 text-base shadow-none focus-visible:ring-0"
+              className="h-12 min-w-0 flex-1 rounded-none border-0 bg-transparent text-base shadow-none outline-none focus-visible:ring-0 focus-visible:outline-none"
               autoCapitalize="none"
               spellCheck={false}
             />
@@ -574,32 +567,46 @@ function Look({
       >
         {designs.map((t) => {
           const selected = form.data.template === t.key;
+          const full = `/templates/${t.key}/preview?style=${form.data.style}&name=${encodeURIComponent(data.business_name || '')}`;
           return (
-            <button
-              key={t.key}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              onClick={() => pick(t.key)}
-              className={`overflow-hidden rounded-2xl border text-left transition ${choice(selected)}`}
-            >
-              <span
-                aria-hidden
-                className="block h-28 bg-cover bg-center"
-                style={{
-                  backgroundColor: t.colour ?? '#5A39D8',
-                  backgroundImage: t.image ? `url(${t.image})` : undefined,
-                }}
-              />
-              <span className="block p-3">
-                <span className="block font-semibold text-[#1A1433]">{t.name}</span>
-                {t.description && (
-                  <span className="block text-[13px] font-normal text-[#1A1433]/70">
-                    {t.description}
-                  </span>
-                )}
-              </span>
-            </button>
+            <div key={t.key} className="grid content-start gap-1.5">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => pick(t.key)}
+                className={`overflow-hidden rounded-2xl border text-left transition ${choice(selected)}`}
+              >
+                <span
+                  aria-hidden
+                  className="block h-36 bg-cover bg-top"
+                  style={{
+                    backgroundColor: t.colour ?? '#5A39D8',
+                    backgroundImage: t.image ? `url(${t.image})` : undefined,
+                  }}
+                />
+                <span className="block p-3">
+                  <span className="block font-semibold text-[#1A1433]">{t.name}</span>
+                  {t.description && (
+                    <span className="block text-[13px] font-normal text-[#1A1433]/70">
+                      {t.description}
+                    </span>
+                  )}
+                </span>
+              </button>
+              <a
+                href={full}
+                target="_blank"
+                rel="noopener"
+                className="text-primary justify-self-start px-1 text-sm font-semibold underline-offset-4 hover:underline"
+              >
+                {__('See the whole design')}
+                <span className="sr-only">
+                  {' '}
+                  {t.name} {__('(opens in a new tab)')}
+                </span>
+              </a>
+            </div>
           );
         })}
       </div>
@@ -816,17 +823,19 @@ function useWide() {
   return wide;
 }
 
-/** Scales a page laid out at a laptop's width down to fit its box, so the preview shows the whole width of the design. */
+/**
+ * Scales a page laid out at a laptop's width down to fit its box, so the preview shows the whole width of the design.
+ * A callback ref: the box appears only once a design is chosen, after the first render.
+ */
 function useFit(width: number) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.4);
+  const [el, ref] = useState<HTMLDivElement | null>(null);
+  const [scale, setScale] = useState(0.35);
   useEffect(() => {
-    const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => entry && setScale(entry.contentRect.width / width));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [width]);
+  }, [el, width]);
   return { ref, scale };
 }
 
@@ -875,6 +884,7 @@ function LivePreview({
               key={src}
               src={src}
               title={__('Preview of your website')}
+              scrolling="no"
               className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
               style={{ width: 1024, height: 520 / scale, transform: `scale(${scale})` }}
             />
@@ -909,13 +919,22 @@ function LivePreview({
 export default function Signup(props: Props) {
   const [editing, setEditing] = useState(false);
   const step = editing ? 'details' : props.step;
-  const [live, setLive] = useState<Live>({
+  const saved: Live = {
     name: props.data.business_name,
     handle: props.data.handle,
     category: props.data.category,
     template: props.data.template,
     style: props.data.style,
-  });
+  };
+  const [live, setLive] = useState<Live>(saved);
+  // Each step's page brings what's saved: the preview follows it, so its address, name and design are always the
+  // owner's (adjusted while rendering, React's pattern for state that follows props).
+  const stamp = [props.step, ...Object.values(saved)].join('|');
+  const [seen, setSeen] = useState(stamp);
+  if (seen !== stamp) {
+    setSeen(stamp);
+    setLive(saved);
+  }
   const { errors, flash } = usePage<{
     errors: Record<string, string>;
     flash?: { warning?: string | null };
