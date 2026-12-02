@@ -99,7 +99,7 @@ t.page('prices', 'Prices', [
         layout='board', kicker='Prices'),
     sig(offers(t, 'prices', 'plans', 'Regular plans', [
         ('Fortnightly', ['Two cleans a month', 'Same cleaner', 'Pause any time'], 840, False, 'Start a plan', '/booking'),
-        ('Weekly', ['Four cleans a month', 'Same cleaner', '10% off every clean'], 1510, True, 'Start a plan', '/booking')]), kicker='Plans'),
+        ('Weekly', ['Four cleans a month', 'Same cleaner', '10% off every clean'], 1510, True, 'Start a plan', '/booking')])),
 ])
 
 t.page('cleaners', 'Our cleaners', [
@@ -363,7 +363,7 @@ t.page('prices', 'Prices', [
         ('Paving, per m²', 'Pressure washed.', '', 25, True), ('Sanitising', 'Per room, fogged.', '30 min', 350, False)]), layout='board', kicker='Prices'),
     sig(offers(t, 'prices', 'combos', 'Combos', [
         ('Lounge refresh', ['3-seater couch', 'Lounge carpet', 'Two scatter cushions'], 1250, True, 'Book it', '/quote'),
-        ('Move-out', ['All carpets', 'Couches and mattresses', 'Agent-ready'], 2400, False, 'Get a quote', '/quote')]), kicker='Save'),
+        ('Move-out', ['All carpets', 'Couches and mattresses', 'Agent-ready'], 2400, False, 'Get a quote', '/quote')])),
 ])
 
 t.page('results', 'Results', [
