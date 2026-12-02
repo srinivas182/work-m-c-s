@@ -25,5 +25,6 @@ return [
         '1.0.0-rc.11' => ['website:install-templates'], // photos that didn't fit their trade replaced in 11 designs
         '1.0.0-rc.12' => ['website:install-templates'], // Sprint 41: the 12 beauty & wellness designs rebuilt, 82 new photos
         '1.0.0-rc.13' => ['website:install-templates'], // Sprint 43: the three salon designs rebuilt in the Signature look, 51 new photos
+        '1.0.0-rc.14' => ['website:install-templates'], // Sprint 44: barbershops, spas and beauty supplies rebuilt in the Signature look
     ],
 ];

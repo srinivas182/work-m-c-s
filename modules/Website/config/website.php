@@ -16,6 +16,9 @@ return [
         // Sprint 43: the Signature designs' pairings — fashion-magazine contrast and a quiet couture serif.
         'couture' => ['label' => 'Couture — Bodoni Moda & Jost', 'display' => 'Bodoni Moda', 'body' => 'Jost'],
         'atelier' => ['label' => 'Atelier — Cormorant Garamond & Manrope', 'display' => 'Cormorant Garamond', 'body' => 'Manrope'],
+        // Sprint 45: a book-face serif with a crisp grotesque (apothecary brands), and a lively grotesque for busy shops.
+        'apothecary' => ['label' => 'Apothecary — Newsreader & Instrument Sans', 'display' => 'Newsreader', 'body' => 'Instrument Sans'],
+        'market' => ['label' => 'Market — Bricolage Grotesque & Figtree', 'display' => 'Bricolage Grotesque', 'body' => 'Figtree'],
     ],
 
     'corner_styles' => ['square', 'soft', 'round'],

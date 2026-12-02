@@ -3,13 +3,14 @@
   "key": "beauty-supply-store",
   "name": "Beauty supply store",
   "position": 1,
-  "description": "Bright and busy: hair, wigs, braiding hair and skin care — shop online, click & collect or visit.",
+  "description": "Signature colour-block: a bright, busy beauty supply store — braiding hair, wigs, hair and skin care, shop by range, bestsellers, click & collect and trade prices.",
   "definition": {
     "branding": {
-      "primary": "#BE185D",
-      "secondary": "#7C3AED",
-      "font_pairing": "modern",
-      "corners": "round"
+      "primary": "#4A1D5C",
+      "secondary": "#F2557A",
+      "font_pairing": "market",
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -100,7 +101,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -120,9 +122,9 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Everything for your hair, skin and nails",
-                "text": "Braiding hair, wigs, oils, tools and skin care at fair prices — shop online or visit us in town.",
+                "layout": "panel",
+                "heading": "Everything for your hair, skin and crown.",
+                "text": "Braiding hair, wigs, oils, tools and skin care at fair prices — shop online, collect in two hours, or visit us in town.",
                 "primaryLabel": "Shop now",
                 "primaryHref": "/shop",
                 "secondaryLabel": "Visit the store",
@@ -132,19 +134,91 @@
                     "text": "Click & collect in 2 hours"
                   },
                   {
-                    "text": "Salon trade prices"
+                    "text": "Trade prices for salons"
                   },
                   {
-                    "text": "WhatsApp orders"
+                    "text": "Order on WhatsApp"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/beauty-supply-store/hero-1600.webp",
-                    "alt": "Shelves of hair and beauty products"
+                    "alt": "A woman with long braids"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Beauty supply · Bloemfontein"
+              }
+            },
+            {
+              "id": "ranges-strip",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Braiding hair"
+                  },
+                  {
+                    "text": "Wigs & bundles"
+                  },
+                  {
+                    "text": "Edge control"
+                  },
+                  {
+                    "text": "Curl creams"
+                  },
+                  {
+                    "text": "Body butters"
+                  },
+                  {
+                    "text": "Bonnets & tools"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ranges",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Shop by range",
+                "heading": "Find it fast",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Braiding hair",
+                    "text": "Every colour, by the pack or the box.",
+                    "image": "/images/templates/beauty-supply-store/look-1600.webp",
+                    "imageAlt": "A close-up of neat box braids",
+                    "price": 0,
+                    "linkHref": "/braiding-hair"
+                  },
+                  {
+                    "title": "Wigs & bundles",
+                    "text": "Lace fronts, closures and human hair.",
+                    "image": "/images/templates/beauty-supply-store/wigs-1600.webp",
+                    "imageAlt": "A customer among wigs on display",
+                    "price": 0,
+                    "linkHref": "/hair-wigs"
+                  },
+                  {
+                    "title": "Hair care",
+                    "text": "Oils, treatments, gels and curl creams.",
+                    "image": "/images/templates/beauty-supply-store/haircare-1600.webp",
+                    "imageAlt": "Hands holding hair care bottles",
+                    "price": 0,
+                    "linkHref": "/shop"
+                  },
+                  {
+                    "title": "Skin & body",
+                    "text": "Body butters, cleansers and sun care.",
+                    "image": "/images/templates/beauty-supply-store/skin-1600.webp",
+                    "imageAlt": "Skin and body care products",
+                    "price": 0,
+                    "linkHref": "/skin-body"
+                  }
+                ]
               }
             },
             {
@@ -155,48 +229,11 @@
                 "heading": "Bestsellers this week",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-6"
-              }
-            },
-            {
-              "id": "ranges",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Shop by range",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "sparkles",
-                    "title": "Braiding hair",
-                    "text": "Every brand and colour, by the pack or the box."
-                  },
-                  {
-                    "icon": "gem",
-                    "title": "Wigs & bundles",
-                    "text": "Lace fronts, closures and human hair."
-                  },
-                  {
-                    "icon": "droplets",
-                    "title": "Hair care",
-                    "text": "Oils, treatments, gels and edge control."
-                  },
-                  {
-                    "icon": "flower",
-                    "title": "Skin & body",
-                    "text": "Body butters, cleansers and sun care."
-                  },
-                  {
-                    "icon": "scissors",
-                    "title": "Tools",
-                    "text": "Combs, bonnets, dryers and straighteners."
-                  },
-                  {
-                    "icon": "users",
-                    "title": "For salons",
-                    "text": "Trade prices for registered salons."
-                  }
-                ]
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Hot right now",
+                "linkLabel": "Shop everything",
+                "linkHref": "/shop"
               }
             },
             {
@@ -204,50 +241,45 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "The biggest braiding hair wall in town",
-                "text": "All the popular brands in every colour from 1B to 613 — buy one pack or a box of 50 at trade prices.",
+                "heading": "The biggest braiding hair wall in Bloem",
+                "text": "All the popular brands in every colour from 1B to 613 — buy one pack or a box of 50 at trade prices. Tell us your style and length, and we’ll count the packs for you.",
                 "image": "/images/templates/beauty-supply-store/braids-1600.webp",
-                "imageAlt": "Packs of braiding hair",
+                "imageAlt": "A woman with braiding hair bundles",
                 "imageSide": "right",
                 "buttonLabel": "Shop braiding hair",
-                "buttonHref": "/braiding-hair"
-              }
-            },
-            {
-              "id": "wigs",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Wigs you can try on",
-                "text": "Lace fronts, closures and glueless wigs — come in and try them on, or ask our team for a video on WhatsApp.",
-                "image": "/images/templates/beauty-supply-store/wigs-1600.webp",
-                "imageAlt": "Wigs on display",
-                "imageSide": "left",
-                "buttonLabel": "Shop wigs",
-                "buttonHref": "/hair-wigs"
+                "buttonHref": "/braiding-hair",
+                "layout": "overlap",
+                "kicker": "Braiding hair",
+                "image2": "/images/templates/beauty-supply-store/p1-1600.webp",
+                "image2Alt": "Braiding hair in colour 1B"
               }
             },
             {
               "id": "how",
-              "type": "Steps",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Click & collect",
+                "heading": "Click & collect, done right",
                 "intro": "",
                 "items": [
                   {
+                    "icon": "phone",
                     "title": "Order online",
                     "text": "Pay by card, EFT or on collection."
                   },
                   {
+                    "icon": "check",
                     "title": "We pack it",
                     "text": "Ready within 2 hours in trading hours."
                   },
                   {
-                    "title": "Collect",
-                    "text": "Skip the queue at the counter."
+                    "icon": "clock",
+                    "title": "Skip the queue",
+                    "text": "Collect at the express counter — or we deliver, free in Bloem over R500."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "How it works"
               }
             },
             {
@@ -257,7 +289,38 @@
               "props": {
                 "heading": "Customers say",
                 "items": [],
-                "real": "not-yet"
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "salons",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Braider or salon? Get trade prices.",
+                "text": "Up to 20% off braiding hair and salon products, free salon delivery and 30-day accounts.",
+                "buttonLabel": "Open a trade account",
+                "buttonHref": "/salons",
+                "kicker": "For salons",
+                "image": "/images/templates/beauty-supply-store/crew-1600.webp",
+                "imageAlt": "Three friends with their favourite hair products"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "In the heart of town",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit us",
+                "image": "/images/templates/beauty-supply-store/window-1600.webp",
+                "imageAlt": "Inside the store",
+                "linkLabel": "Get directions",
+                "linkHref": "/visit"
               }
             },
             {
@@ -279,34 +342,22 @@
                     "question": "Do you have trade prices?",
                     "answer": "Yes, for registered salons and braiders — see our salon page."
                   }
-                ]
-              }
-            },
-            {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": "Public holidays: please check with us."
-              }
-            },
-            {
-              "id": "shop",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Shop online now",
-                "text": "Delivered or ready to collect today.",
-                "buttonLabel": "Shop now",
-                "buttonHref": "/shop"
+                ],
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Delivery, returns and trade prices.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -328,7 +379,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -336,16 +388,22 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "panel",
                 "heading": "Shop",
-                "text": "Order online for delivery or click & collect.",
+                "text": "Order online for delivery or click & collect in two hours.",
                 "primaryLabel": "Visit the store",
                 "primaryHref": "/visit",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-supply-store/counter-1600.webp",
+                    "alt": "Friendly help at the counter"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -356,7 +414,9 @@
                 "heading": "All products",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-12"
+                "limit": "up-to-12",
+                "layout": "shelf",
+                "kicker": "Everything"
               }
             },
             {
@@ -389,7 +449,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -411,7 +474,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -419,7 +483,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "panel",
                 "heading": "Braiding hair",
                 "text": "All the popular brands and colours, by the pack or the box.",
                 "primaryLabel": "Shop braiding hair",
@@ -429,11 +493,12 @@
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/beauty-supply-store/braids-1600.webp",
-                    "alt": "Packs of braiding hair"
+                    "src": "/images/templates/beauty-supply-store/look-1600.webp",
+                    "alt": "A close-up of neat box braids"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -511,15 +576,15 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-supply-store/braids-1600.webp",
-                    "alt": "Packs of braiding hair"
+                    "alt": "A woman with braiding hair bundles"
                   },
                   {
                     "src": "/images/templates/beauty-supply-store/p1-1600.webp",
                     "alt": "Braiding hair in colour 1B"
                   },
                   {
-                    "src": "/images/templates/beauty-supply-store/tools-1600.webp",
-                    "alt": "Hair tools and accessories"
+                    "src": "/images/templates/beauty-supply-store/look-1600.webp",
+                    "alt": "A close-up of neat box braids"
                   }
                 ]
               }
@@ -528,7 +593,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -550,7 +618,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -558,7 +627,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "panel",
                 "heading": "Wigs & hair care",
                 "text": "Lace fronts, closures, bundles and everything to look after them.",
                 "primaryLabel": "Shop wigs",
@@ -569,10 +638,11 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-supply-store/wigs-1600.webp",
-                    "alt": "Wigs on display"
+                    "alt": "A customer among wigs on display"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -584,16 +654,16 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/beauty-supply-store/wigs-1600.webp",
-                    "alt": "Wigs on display"
+                    "src": "/images/templates/beauty-supply-store/wall-1600.webp",
+                    "alt": "Rows of wigs on mannequin heads"
                   },
                   {
                     "src": "/images/templates/beauty-supply-store/p3-1600.webp",
                     "alt": "A lace front wig"
                   },
                   {
-                    "src": "/images/templates/beauty-supply-store/tools-1600.webp",
-                    "alt": "Hair tools and accessories"
+                    "src": "/images/templates/beauty-supply-store/p4-1600.webp",
+                    "alt": "Human hair bundles"
                   },
                   {
                     "src": "/images/templates/beauty-supply-store/p2-1600.webp",
@@ -660,7 +730,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -682,7 +755,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -690,7 +764,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "panel",
                 "heading": "Skin & body care",
                 "text": "Body butters, cleansers, sun care and local brands.",
                 "primaryLabel": "Shop skin care",
@@ -704,7 +778,8 @@
                     "alt": "Skin and body care products"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -715,7 +790,9 @@
                 "heading": "Skin & body favourites",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-6"
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Favourites"
               }
             },
             {
@@ -731,7 +808,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -753,7 +833,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -761,7 +842,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "panel",
                 "heading": "Trade prices for salons and braiders",
                 "text": "Register your salon for trade prices, bulk boxes and monthly accounts.",
                 "primaryLabel": "Apply for a trade account",
@@ -771,11 +852,12 @@
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/beauty-supply-store/counter-1600.webp",
-                    "alt": "Friendly help at the counter"
+                    "src": "/images/templates/beauty-supply-store/crew-1600.webp",
+                    "alt": "Three friends with their favourite hair products"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -840,7 +922,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -862,7 +947,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -870,7 +956,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "panel",
                 "heading": "Visit the store",
                 "text": "In the heart of town, with friendly advice and the biggest braiding hair wall in Bloem.",
                 "primaryLabel": "Get directions",
@@ -880,11 +966,12 @@
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/beauty-supply-store/counter-1600.webp",
-                    "alt": "Friendly help at the counter"
+                    "src": "/images/templates/beauty-supply-store/window-1600.webp",
+                    "alt": "Inside the store"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -929,16 +1016,16 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/beauty-supply-store/hero-1600.webp",
-                    "alt": "Shelves of hair and beauty products"
+                    "src": "/images/templates/beauty-supply-store/counter-1600.webp",
+                    "alt": "Friendly help at the counter"
                   },
                   {
                     "src": "/images/templates/beauty-supply-store/braids-1600.webp",
-                    "alt": "Packs of braiding hair"
+                    "alt": "A woman with braiding hair bundles"
                   },
                   {
                     "src": "/images/templates/beauty-supply-store/wigs-1600.webp",
-                    "alt": "Wigs on display"
+                    "alt": "A customer among wigs on display"
                   },
                   {
                     "src": "/images/templates/beauty-supply-store/skin-1600.webp",
@@ -949,8 +1036,8 @@
                     "alt": "Hair tools and accessories"
                   },
                   {
-                    "src": "/images/templates/beauty-supply-store/counter-1600.webp",
-                    "alt": "Friendly help at the counter"
+                    "src": "/images/templates/beauty-supply-store/wall-1600.webp",
+                    "alt": "Rows of wigs on mannequin heads"
                   }
                 ]
               }
@@ -959,7 +1046,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -981,7 +1071,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -989,7 +1080,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "panel",
                 "heading": "FAQs",
                 "text": "Orders, delivery, returns and trade accounts.",
                 "primaryLabel": "Shop now",
@@ -997,8 +1088,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-supply-store/haircare-1600.webp",
+                    "alt": "Hands holding hair care bottles"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -1039,7 +1136,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Braiding hair, wigs, hair care, tools and skin care — online, click & collect or in store in Bloemfontein."
+              }
             }
           ]
         }
@@ -1049,6 +1149,42 @@
       "business": "Crown Beauty Supplies",
       "place": "Bloemfontein",
       "blocks": {
+        "home:ranges": {
+          "items": [
+            {
+              "title": "Braiding hair",
+              "text": "Every colour, by the pack or the box.",
+              "image": "/images/templates/beauty-supply-store/look-1600.webp",
+              "imageAlt": "A close-up of neat box braids",
+              "price": 4500,
+              "linkHref": "/braiding-hair"
+            },
+            {
+              "title": "Wigs & bundles",
+              "text": "Lace fronts, closures and human hair.",
+              "image": "/images/templates/beauty-supply-store/wigs-1600.webp",
+              "imageAlt": "A customer among wigs on display",
+              "price": 69000,
+              "linkHref": "/hair-wigs"
+            },
+            {
+              "title": "Hair care",
+              "text": "Oils, treatments, gels and curl creams.",
+              "image": "/images/templates/beauty-supply-store/haircare-1600.webp",
+              "imageAlt": "Hands holding hair care bottles",
+              "price": 7500,
+              "linkHref": "/shop"
+            },
+            {
+              "title": "Skin & body",
+              "text": "Body butters, cleansers and sun care.",
+              "image": "/images/templates/beauty-supply-store/skin-1600.webp",
+              "imageAlt": "Skin and body care products",
+              "price": 8900,
+              "linkHref": "/skin-body"
+            }
+          ]
+        },
         "home:bestsellers": {
           "samples": [
             {
@@ -1086,6 +1222,18 @@
               "price_cents": 7500,
               "compare_at_cents": null,
               "photo": "/images/templates/beauty-supply-store/p6-1600.webp"
+            },
+            {
+              "name": "Curl defining cream 250 ml",
+              "price_cents": 13500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-supply-store/p7-1600.webp"
+            },
+            {
+              "name": "Detangling comb & bonnet set",
+              "price_cents": 9900,
+              "compare_at_cents": 12900,
+              "photo": "/images/templates/beauty-supply-store/tools-1600.webp"
             }
           ]
         },
@@ -1142,7 +1290,15 @@
               "opens": "09:00",
               "closes": "13:00"
             }
-          ]
+          ],
+          "address": "45 Maitland Street\nBloemfontein CBD"
+        },
+        "home:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
         },
         "shop:all": {
           "samples": [
@@ -1181,8 +1337,27 @@
               "price_cents": 7500,
               "compare_at_cents": null,
               "photo": "/images/templates/beauty-supply-store/p6-1600.webp"
+            },
+            {
+              "name": "Curl defining cream 250 ml",
+              "price_cents": 13500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-supply-store/p7-1600.webp"
+            },
+            {
+              "name": "Detangling comb & bonnet set",
+              "price_cents": 9900,
+              "compare_at_cents": 12900,
+              "photo": "/images/templates/beauty-supply-store/tools-1600.webp"
             }
           ]
+        },
+        "shop:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
         },
         "braiding-hair:prices": {
           "items": [
@@ -1223,6 +1398,20 @@
             }
           ]
         },
+        "braiding-hair:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
+        },
+        "hair-wigs:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
+        },
         "skin-body:picks": {
           "samples": [
             {
@@ -1242,8 +1431,28 @@
               "price_cents": 7500,
               "compare_at_cents": null,
               "photo": "/images/templates/beauty-supply-store/p6-1600.webp"
+            },
+            {
+              "name": "Curl defining cream 250 ml",
+              "price_cents": 13500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-supply-store/p7-1600.webp"
             }
           ]
+        },
+        "skin-body:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
+        },
+        "salons:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
         },
         "visit:contact": {
           "address": "45 Maitland Street, Bloemfontein CBD",
@@ -1282,6 +1491,20 @@
               "closes": "13:00"
             }
           ]
+        },
+        "visit:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
+        },
+        "faqs:footer": {
+          "address": "45 Maitland Street, Bloemfontein CBD",
+          "phone": "051 000 0010",
+          "whatsapp": "071 000 0010",
+          "instagram": "crownbeautybloem",
+          "hours": "Mon–Fri 08:00–17:30\nSat 08:00–15:00 · Sun 09:00–13:00"
         },
         "home:promo": {
           "text": "Free delivery in Bloemfontein on orders over R500. Click & collect in 2 hours."

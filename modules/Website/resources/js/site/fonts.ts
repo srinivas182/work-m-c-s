@@ -21,3 +21,7 @@ import '@fontsource-variable/ibm-plex-sans';
 import '@fontsource-variable/bodoni-moda';
 import '@fontsource-variable/jost';
 import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/figtree';

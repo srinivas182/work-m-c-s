@@ -878,16 +878,24 @@
   },
   "beauty-supply-store": {
     "hero": {
-      "shows": "A well-stocked beauty supply store",
-      "search": "beauty supply store shelves"
+      "shows": "A confident customer with fresh braids (portrait)",
+      "search": "woman long box braids portrait"
     },
     "braids": {
-      "shows": "Braiding hair packs on display",
-      "search": "braiding hair packs"
+      "shows": "Braiding hair bundles in the store",
+      "search": "braiding hair bundles"
+    },
+    "look": {
+      "shows": "A braided style close-up (portrait)",
+      "search": "box braids woman portrait"
     },
     "wigs": {
       "shows": "Wigs on mannequin heads in the store",
       "search": "wigs display store"
+    },
+    "haircare": {
+      "shows": "Hair care products in hand (portrait)",
+      "search": "hair care products hands"
     },
     "skin": {
       "shows": "Skin and body care products on a shelf",
@@ -900,6 +908,18 @@
     "counter": {
       "shows": "A shop assistant helping a customer",
       "search": "beauty store assistant customer"
+    },
+    "window": {
+      "shows": "The store interior (landscape)",
+      "search": "beauty store interior"
+    },
+    "crew": {
+      "shows": "Happy customers with products (landscape)",
+      "search": "women with hair products smiling"
+    },
+    "wall": {
+      "shows": "A wall of wigs on display (landscape)",
+      "search": "mannequin heads wigs store"
     },
     "p1": {
       "shows": "A product: braiding hair pack",
@@ -924,16 +944,24 @@
     "p6": {
       "shows": "A product: edge control or gel",
       "search": "edge control gel hair"
+    },
+    "p7": {
+      "shows": "A product: curl cream",
+      "search": "curl cream hair product"
     }
   },
   "beauty-skincare-brand": {
     "hero": {
-      "shows": "The brand’s products styled with natural ingredients",
-      "search": "skincare products natural ingredients"
+      "shows": "A joyful, glowing-skin portrait (portrait)",
+      "search": "glowing skin black woman smiling"
+    },
+    "still": {
+      "shows": "The products in amber glass, styled (portrait)",
+      "search": "amber glass skincare bottles"
     },
     "founder": {
-      "shows": "The brand’s founder",
-      "search": "black woman skincare founder"
+      "shows": "The brand’s founder, calm portrait",
+      "search": "black woman founder portrait"
     },
     "ingredients": {
       "shows": "Natural ingredients: oils, nuts, botanicals",
@@ -941,12 +969,16 @@
       "decorative": true
     },
     "routine": {
-      "shows": "Someone applying a serum or moisturiser",
+      "shows": "Someone applying a serum (portrait)",
       "search": "woman applying serum face"
     },
     "lab": {
       "shows": "Small-batch production / filling bottles",
       "search": "skincare small batch making"
+    },
+    "calm": {
+      "shows": "A calm skin-care moment (portrait)",
+      "search": "eye patches skincare black woman"
     },
     "p1": {
       "shows": "A product: face oil bottle",
@@ -964,6 +996,30 @@
       "shows": "A product: body butter",
       "search": "body butter natural"
     },
+    "p5": {
+      "shows": "A product: a routine set",
+      "search": "skincare set amber bottles tray"
+    },
+    "p6": {
+      "shows": "A product: travel minis",
+      "search": "mini skincare jars"
+    },
+    "shelf": {
+      "shows": "A calm still life of the range (landscape)",
+      "search": "skincare bottles jars still life"
+    },
+    "linen": {
+      "shows": "Dropper bottles on fabric",
+      "search": "dropper bottles linen"
+    },
+    "stone": {
+      "shows": "A dark, dramatic product still life",
+      "search": "dark dropper bottle black stones"
+    },
+    "ritual": {
+      "shows": "A warm, dark still life for the closing panel (landscape)",
+      "search": "amber jars dark surface"
+    },
     "sun": {
       "shows": "Someone applying sunscreen outdoors",
       "search": "woman applying sunscreen face"
@@ -975,16 +1031,20 @@
   },
   "beauty-salon-wholesale": {
     "hero": {
-      "shows": "A wholesale warehouse with salon products",
-      "search": "salon products warehouse wholesale"
+      "shows": "A wall of professional colour, someone choosing (landscape)",
+      "search": "hair colour shelves stylist"
     },
     "equipment": {
-      "shows": "Salon furniture and equipment",
-      "search": "salon equipment chairs"
+      "shows": "Salon furniture and equipment installed",
+      "search": "salon backwash chairs interior"
     },
     "colour": {
       "shows": "Professional hair colour products",
-      "search": "professional hair dye tubes"
+      "search": "professional hair dye boxes"
+    },
+    "mixing": {
+      "shows": "A colourist mixing colour (portrait)",
+      "search": "hair colour mixing bowl"
     },
     "nails": {
       "shows": "Gel polish and nail products",
@@ -994,13 +1054,17 @@
       "shows": "Delivery boxes / van being loaded",
       "search": "delivery boxes van loading"
     },
+    "warehouse": {
+      "shows": "The warehouse with shelves of stock",
+      "search": "warehouse shelves boxes workers"
+    },
     "rep": {
       "shows": "A sales representative with a salon owner",
       "search": "sales rep salon owner"
     },
     "training": {
-      "shows": "A training or product demo for stylists",
-      "search": "hairdresser training class"
+      "shows": "A training room for stylists",
+      "search": "hairdresser training room"
     },
     "basin": {
       "shows": "Salon backwash basins installed",
@@ -1013,6 +1077,26 @@
     "station": {
       "shows": "A newly fitted salon interior",
       "search": "modern hair salon interior"
+    },
+    "fitout": {
+      "shows": "A newly fitted salon, styling stations (portrait)",
+      "search": "salon styling station modern"
+    },
+    "kit": {
+      "shows": "Colour tools: bowl, brush, comb",
+      "search": "hair dye bowl brush flat lay"
+    },
+    "gel": {
+      "shows": "A product: gel polish",
+      "search": "gel polish bottles"
+    },
+    "trolley": {
+      "shows": "A product: salon trolley",
+      "search": "salon trolley"
+    },
+    "lounge": {
+      "shows": "A finished salon interior, wide (landscape)",
+      "search": "salon interior lounge"
     }
   },
   "tailor-made-to-measure": {

@@ -341,3 +341,84 @@
   descent-override: 29.0103%;
   line-gap-override: 0%;
 }
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia');
+  size-adjust: 96.1192%;
+  ascent-override: 76.4676%;
+  descent-override: 27.5699%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback Android';
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 89.0852%;
+  ascent-override: 82.5053%;
+  descent-override: 29.7468%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback Times';
+  src: local('Times New Roman'), local('Liberation Serif');
+  size-adjust: 105.4769%;
+  ascent-override: 69.6835%;
+  descent-override: 25.124%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Sans Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 102.7365%;
+  ascent-override: 94.4163%;
+  descent-override: 24.3341%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Sans Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 102.962%;
+  ascent-override: 94.2095%;
+  descent-override: 24.2808%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 105.4283%;
+  ascent-override: 88.2116%;
+  descent-override: 25.6098%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 105.6597%;
+  ascent-override: 88.0184%;
+  descent-override: 25.5537%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Figtree Fallback';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 100.7176%;
+  ascent-override: 94.3231%;
+  descent-override: 24.8219%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Figtree Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 100.9387%;
+  ascent-override: 94.1165%;
+  descent-override: 24.7675%;
+  line-gap-override: 0%;
+}

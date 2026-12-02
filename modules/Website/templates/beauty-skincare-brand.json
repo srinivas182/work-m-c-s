@@ -3,13 +3,14 @@
   "key": "beauty-skincare-brand",
   "name": "Skin care brand",
   "position": 2,
-  "description": "Clean and elegant: a local skin care brand with its story, routines, ingredients, stockists and online shop.",
+  "description": "Signature apothecary: a quiet, ingredient-led skin care brand — a two-photo campaign, a shelf of bestsellers, routines by concern, the story, stockists and the shop.",
   "definition": {
     "branding": {
-      "primary": "#7C2D12",
-      "secondary": "#65A30D",
-      "font_pairing": "elegant",
-      "corners": "soft"
+      "primary": "#36402A",
+      "secondary": "#B7AE6A",
+      "font_pairing": "apothecary",
+      "corners": "square",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -105,39 +106,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "photo",
-                "heading": "Skin care made in South Africa, for South African skin",
-                "text": "Small-batch formulas with marula, rooibos and baobab — gentle, effective and kind to every skin tone.",
-                "primaryLabel": "Shop now",
-                "primaryHref": "/shop",
-                "secondaryLabel": "Find your routine",
-                "secondaryHref": "/routines",
-                "facts": [
-                  {
-                    "text": "Cruelty-free"
-                  },
-                  {
-                    "text": "Free delivery over R600"
-                  },
-                  {
-                    "text": "Made in Pretoria"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/beauty-skincare-brand/hero-1600.webp",
-                    "alt": "Skin care products with marula"
-                  }
-                ],
-                "autoplay": false
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -153,53 +123,128 @@
               }
             },
             {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Skin care made here, for skin like yours.",
+                "text": "Small-batch formulas with marula, rooibos and baobab — gentle, effective and kind to every skin tone.",
+                "primaryLabel": "Shop bestsellers",
+                "primaryHref": "/shop",
+                "secondaryLabel": "Find your routine",
+                "secondaryHref": "/routines",
+                "facts": [
+                  {
+                    "text": "Cruelty-free"
+                  },
+                  {
+                    "text": "Dermatologist-tested"
+                  },
+                  {
+                    "text": "Made in Pretoria"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/hero-1600.webp",
+                    "alt": "A woman with glowing skin, smiling"
+                  },
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/still-1600.webp",
+                    "alt": "Amber glass bottles of face oil and serum"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Small-batch skin care · Pretoria"
+              }
+            },
+            {
+              "id": "ingredients-strip",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Marula oil"
+                  },
+                  {
+                    "text": "Rooibos"
+                  },
+                  {
+                    "text": "Baobab"
+                  },
+                  {
+                    "text": "Kalahari melon"
+                  },
+                  {
+                    "text": "Niacinamide"
+                  },
+                  {
+                    "text": "Zinc oxide"
+                  }
+                ]
+              }
+            },
+            {
               "id": "bestsellers",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "Bestsellers",
+                "heading": "The ones people come back for",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-6"
+                "limit": "up-to-6",
+                "layout": "shelf",
+                "kicker": "Bestsellers",
+                "linkLabel": "Shop all",
+                "linkHref": "/shop"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "promise",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "Why {{business}}",
-                "intro": "",
+                "kicker": "Our promise",
+                "text": "No bleaching agents, no harsh scrubs, no miracle claims — just honest formulas that even out tone slowly and safely, and a sunscreen that disappears on melanin-rich skin.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/story"
+              }
+            },
+            {
+              "id": "concerns",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Shop by concern",
+                "heading": "Start with what your skin needs",
+                "intro": "Three simple routines — each a cleanser, a treatment and a moisturiser.",
                 "items": [
                   {
-                    "icon": "leaf",
-                    "title": "Local ingredients",
-                    "text": "Marula, rooibos, baobab and kalahari melon."
+                    "title": "Glow",
+                    "text": "For dull skin and dark marks.",
+                    "image": "/images/templates/beauty-skincare-brand/routine-1600.webp",
+                    "imageAlt": "A woman applying serum with a dropper",
+                    "price": 0,
+                    "linkHref": "/routines"
                   },
                   {
-                    "icon": "shield",
-                    "title": "Dermatologist-tested",
-                    "text": "Gentle enough for sensitive skin."
+                    "title": "Calm",
+                    "text": "For sensitive, reactive skin.",
+                    "image": "/images/templates/beauty-skincare-brand/calm-1600.webp",
+                    "imageAlt": "Eye patches on calm, rested skin",
+                    "price": 0,
+                    "linkHref": "/routines"
                   },
                   {
-                    "icon": "heart",
-                    "title": "Cruelty-free",
-                    "text": "Never tested on animals."
-                  },
-                  {
-                    "icon": "flower",
-                    "title": "Fragrance-free options",
-                    "text": "For reactive skin."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "For every skin tone",
-                    "text": "Formulated to even tone without bleaching agents."
-                  },
-                  {
-                    "icon": "home",
-                    "title": "Made in small batches",
-                    "text": "Fresh, in Pretoria."
+                    "title": "Clear",
+                    "text": "For oily skin and breakouts.",
+                    "image": "/images/templates/beauty-skincare-brand/shelf-1600.webp",
+                    "imageAlt": "Serums and jars in soft window light",
+                    "price": 0,
+                    "linkHref": "/routines"
                   }
                 ]
               }
@@ -210,12 +255,16 @@
               "version": 1,
               "props": {
                 "heading": "Ingredients from home",
-                "text": "Cold-pressed marula oil from Limpopo, rooibos extract from the Cederberg and baobab from the north. We work directly with community co-ops.",
+                "text": "Cold-pressed marula oil from a women’s co-operative in Limpopo, rooibos from the Cederberg and baobab from the north. We buy directly, pay above market price, and tell you exactly what is in every bottle.\n\nEvery batch is dated, so you always know it’s fresh.",
                 "image": "/images/templates/beauty-skincare-brand/ingredients-1600.webp",
-                "imageAlt": "Natural ingredients",
-                "imageSide": "right",
+                "imageAlt": "Marula nuts and oil with a woman holding the products",
+                "imageSide": "left",
                 "buttonLabel": "Our ingredients",
-                "buttonHref": "/ingredients"
+                "buttonHref": "/ingredients",
+                "layout": "overlap",
+                "kicker": "Made with",
+                "image2": "/images/templates/beauty-skincare-brand/lab-1600.webp",
+                "image2Alt": "A face oil being bottled in small batches"
               }
             },
             {
@@ -223,36 +272,22 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "A simple routine",
+                "heading": "Three steps, morning and night",
                 "intro": "",
                 "items": [
                   {
                     "title": "Cleanse",
-                    "text": "Gentle cream cleanser, morning and night."
+                    "text": "The gentle cream cleanser — never tight, never stripped."
                   },
                   {
                     "title": "Treat",
-                    "text": "Two drops of marula face oil."
+                    "text": "Two drops of marula face oil or a serum for your concern."
                   },
                   {
                     "title": "Protect",
-                    "text": "Day moisturiser with SPF 30."
+                    "text": "Day moisturiser with SPF 30, every morning, whatever the weather."
                   }
                 ]
-              }
-            },
-            {
-              "id": "founder",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Started at a kitchen table",
-                "text": "Lerato started {{business}} in 2019, making face oil for friends with sensitive skin. Today our products are in 40 stores — and still made in small batches.",
-                "image": "/images/templates/beauty-skincare-brand/founder-1600.webp",
-                "imageAlt": "The founder in her studio",
-                "imageSide": "left",
-                "buttonLabel": "Our story",
-                "buttonHref": "/story"
               }
             },
             {
@@ -260,9 +295,50 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Customers say",
+                "heading": "In their words",
                 "items": [],
-                "real": "not-yet"
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "feed",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "@marulaandco",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/linen-1600.webp",
+                    "alt": "Dropper bottles on linen"
+                  },
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/p5-1600.webp",
+                    "alt": "The glow routine set on a wooden tray"
+                  },
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/stone-1600.webp",
+                    "alt": "A dark glass dropper bottle on black stones"
+                  },
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/p3-1600.webp",
+                    "alt": "Day moisturiser in a white jar"
+                  },
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/shelf-1600.webp",
+                    "alt": "Serums and jars in soft window light"
+                  },
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/p1-1600.webp",
+                    "alt": "Marula face oil in an amber dropper bottle"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "On Instagram",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -274,7 +350,7 @@
                 "items": [
                   {
                     "question": "Is it suitable for sensitive skin?",
-                    "answer": "Yes — all products are dermatologist-tested, with fragrance-free options."
+                    "answer": "Yes — every product is dermatologist-tested, and the Calm range is fragrance-free."
                   },
                   {
                     "question": "Where else can I buy?",
@@ -284,7 +360,12 @@
                     "question": "How long does delivery take?",
                     "answer": "2–4 working days; free over R600."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Sensitive skin, stockists and delivery.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
@@ -292,17 +373,24 @@
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Find your glow",
-                "text": "Shop the bestsellers or build your routine.",
+                "heading": "Your skin, looked after properly.",
+                "text": "Start with a bestseller, or let us suggest a routine.",
                 "buttonLabel": "Shop now",
-                "buttonHref": "/shop"
+                "buttonHref": "/shop",
+                "layout": "photo",
+                "kicker": "Shop",
+                "image": "/images/templates/beauty-skincare-brand/ritual-1600.webp",
+                "imageAlt": "Amber jars and bottles on a dark table"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -324,7 +412,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -332,16 +421,22 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Shop",
-                "text": "Free delivery over R600.",
+                "layout": "poster",
+                "heading": "The shop",
+                "text": "Everything we make, in small batches. Free delivery over R600.",
                 "primaryLabel": "Find your routine",
                 "primaryHref": "/routines",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/shelf-1600.webp",
+                    "alt": "Serums and jars in soft window light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -352,14 +447,45 @@
                 "heading": "All products",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-12"
+                "limit": "up-to-12",
+                "layout": "shelf",
+                "kicker": "The range"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Shop with confidence",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "truck",
+                    "title": "Free delivery over R600",
+                    "text": "2–4 working days, countrywide."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Dermatologist-tested",
+                    "text": "Every formula, before launch."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Ask a skin therapist",
+                    "text": "Free advice on WhatsApp."
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -381,7 +507,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -389,7 +516,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "poster",
                 "heading": "Find your routine",
                 "text": "Three simple routines for the most common skin concerns.",
                 "primaryLabel": "Shop routines",
@@ -400,10 +527,11 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-skincare-brand/routine-1600.webp",
-                    "alt": "A woman applying serum"
+                    "alt": "A woman applying serum with a dropper"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -418,11 +546,7 @@
                     "name": "Glow (dull or uneven skin)",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Cream cleanser",
-                      "Marula face oil",
-                      "Day moisturiser SPF 30"
-                    ],
+                    "inclusions": "Cream cleanser\nMarula face oil\nDay moisturiser SPF 30",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Shop set",
@@ -432,11 +556,7 @@
                     "name": "Calm (sensitive skin)",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Fragrance-free cleanser",
-                      "Rooibos calming serum",
-                      "Fragrance-free moisturiser"
-                    ],
+                    "inclusions": "Fragrance-free cleanser\nRooibos calming serum\nFragrance-free moisturiser",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Shop set",
@@ -446,11 +566,7 @@
                     "name": "Clear (oily or breakouts)",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Gel cleanser",
-                      "Baobab balancing serum",
-                      "Light gel moisturiser"
-                    ],
+                    "inclusions": "Gel cleanser\nBaobab balancing serum\nLight gel moisturiser",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Shop set",
@@ -490,7 +606,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -512,7 +631,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -520,9 +640,9 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "poster",
                 "heading": "Our ingredients",
-                "text": "Southern African botanicals, sourced fairly.",
+                "text": "Southern African botanicals, sourced fairly and named plainly.",
                 "primaryLabel": "Shop now",
                 "primaryHref": "/shop",
                 "secondaryLabel": "",
@@ -531,10 +651,11 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-skincare-brand/ingredients-1600.webp",
-                    "alt": "Natural ingredients"
+                    "alt": "Marula nuts and oil with a woman holding the products"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -575,7 +696,9 @@
                     "title": "Zinc oxide",
                     "text": "Mineral sun protection."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "What’s inside"
               }
             },
             {
@@ -586,7 +709,7 @@
                 "heading": "Fair sourcing",
                 "text": "We buy marula oil from a women’s co-operative in Limpopo, paying above market price and funding training.",
                 "image": "/images/templates/beauty-skincare-brand/lab-1600.webp",
-                "imageAlt": "Products being made in small batches",
+                "imageAlt": "A face oil being bottled in small batches",
                 "imageSide": "left",
                 "buttonLabel": "",
                 "buttonHref": ""
@@ -596,7 +719,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -618,7 +744,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -626,7 +753,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "poster",
                 "heading": "Our story",
                 "text": "From a kitchen table in Pretoria to 40 stores.",
                 "primaryLabel": "Shop now",
@@ -637,10 +764,11 @@
                 "images": [
                   {
                     "src": "/images/templates/beauty-skincare-brand/founder-1600.webp",
-                    "alt": "The founder in her studio"
+                    "alt": "Lerato, the founder"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -660,7 +788,7 @@
                 "heading": "Made in small batches",
                 "text": "Every batch is made, filled and labelled by hand, and dated so you know it’s fresh.",
                 "image": "/images/templates/beauty-skincare-brand/lab-1600.webp",
-                "imageAlt": "Products being made in small batches",
+                "imageAlt": "A face oil being bottled in small batches",
                 "imageSide": "right",
                 "buttonLabel": "",
                 "buttonHref": ""
@@ -701,7 +829,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -723,7 +854,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -731,7 +863,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "poster",
                 "heading": "Where to buy",
                 "text": "Find us online and in 40 stores.",
                 "primaryLabel": "Shop online",
@@ -739,8 +871,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/linen-1600.webp",
+                    "alt": "Dropper bottles on linen"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -770,7 +908,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -792,7 +933,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -800,7 +942,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "poster",
                 "heading": "Your skin guide",
                 "text": "Straight answers to the questions we’re asked most.",
                 "primaryLabel": "Find your routine",
@@ -814,7 +956,8 @@
                     "alt": "Even, glowing skin"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -871,7 +1014,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -893,7 +1039,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -901,7 +1048,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "poster",
                 "heading": "FAQs",
                 "text": "Products, orders and delivery.",
                 "primaryLabel": "Shop now",
@@ -909,8 +1056,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-skincare-brand/stone-1600.webp",
+                    "alt": "A dark glass dropper bottle on black stones"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -951,7 +1104,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -973,7 +1129,8 @@
               "props": {
                 "buttonLabel": "Shop now",
                 "buttonHref": "/shop",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1025,7 +1182,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Small-batch skin care with marula, rooibos and baobab — made in Pretoria, for every skin tone."
+              }
             }
           ]
         }
@@ -1038,13 +1198,13 @@
         "home:bestsellers": {
           "samples": [
             {
-              "name": "Marula face oil 30 ml",
+              "name": "Marula face oil · 30 ml",
               "price_cents": 34000,
               "compare_at_cents": null,
               "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
             },
             {
-              "name": "Gentle cream cleanser 150 ml",
+              "name": "Gentle cream cleanser · 150 ml",
               "price_cents": 22000,
               "compare_at_cents": null,
               "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
@@ -1056,22 +1216,62 @@
               "photo": "/images/templates/beauty-skincare-brand/p3-1600.webp"
             },
             {
-              "name": "Whipped body butter 200 ml",
+              "name": "Whipped body butter · 200 ml",
               "price_cents": 26000,
               "compare_at_cents": 30000,
               "photo": "/images/templates/beauty-skincare-brand/p4-1600.webp"
             },
             {
-              "name": "Glow routine set",
+              "name": "The glow routine set",
               "price_cents": 76000,
               "compare_at_cents": 85000,
-              "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
+              "photo": "/images/templates/beauty-skincare-brand/p5-1600.webp"
             },
             {
               "name": "Travel minis",
               "price_cents": 28000,
               "compare_at_cents": null,
-              "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
+              "photo": "/images/templates/beauty-skincare-brand/p6-1600.webp"
+            },
+            {
+              "name": "Rooibos calming serum · 30 ml",
+              "price_cents": 36000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/linen-1600.webp"
+            },
+            {
+              "name": "Baobab balancing serum · 30 ml",
+              "price_cents": 34000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/stone-1600.webp"
+            }
+          ]
+        },
+        "home:concerns": {
+          "items": [
+            {
+              "title": "Glow",
+              "text": "For dull skin and dark marks.",
+              "image": "/images/templates/beauty-skincare-brand/routine-1600.webp",
+              "imageAlt": "A woman applying serum with a dropper",
+              "price": 76000,
+              "linkHref": "/routines"
+            },
+            {
+              "title": "Calm",
+              "text": "For sensitive, reactive skin.",
+              "image": "/images/templates/beauty-skincare-brand/calm-1600.webp",
+              "imageAlt": "Eye patches on calm, rested skin",
+              "price": 79000,
+              "linkHref": "/routines"
+            },
+            {
+              "title": "Clear",
+              "text": "For oily skin and breakouts.",
+              "image": "/images/templates/beauty-skincare-brand/shelf-1600.webp",
+              "imageAlt": "Serums and jars in soft window light",
+              "price": 74000,
+              "linkHref": "/routines"
             }
           ]
         },
@@ -1092,22 +1292,33 @@
             {
               "quote": "Proudly local and genuinely good.",
               "name": "Carmen L.",
-              "detail": "Glow routine set",
+              "detail": "The glow routine set",
               "rating": 5
             }
           ],
           "real": "yes"
         },
+        "home:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
+        },
+        "home:promise": {
+          "signature": "Lerato Mokoena, founder"
+        },
         "shop:all": {
           "samples": [
             {
-              "name": "Marula face oil 30 ml",
+              "name": "Marula face oil · 30 ml",
               "price_cents": 34000,
               "compare_at_cents": null,
               "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
             },
             {
-              "name": "Gentle cream cleanser 150 ml",
+              "name": "Gentle cream cleanser · 150 ml",
               "price_cents": 22000,
               "compare_at_cents": null,
               "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
@@ -1119,24 +1330,44 @@
               "photo": "/images/templates/beauty-skincare-brand/p3-1600.webp"
             },
             {
-              "name": "Whipped body butter 200 ml",
+              "name": "Whipped body butter · 200 ml",
               "price_cents": 26000,
               "compare_at_cents": 30000,
               "photo": "/images/templates/beauty-skincare-brand/p4-1600.webp"
             },
             {
-              "name": "Glow routine set",
+              "name": "The glow routine set",
               "price_cents": 76000,
               "compare_at_cents": 85000,
-              "photo": "/images/templates/beauty-skincare-brand/p1-1600.webp"
+              "photo": "/images/templates/beauty-skincare-brand/p5-1600.webp"
             },
             {
               "name": "Travel minis",
               "price_cents": 28000,
               "compare_at_cents": null,
-              "photo": "/images/templates/beauty-skincare-brand/p2-1600.webp"
+              "photo": "/images/templates/beauty-skincare-brand/p6-1600.webp"
+            },
+            {
+              "name": "Rooibos calming serum · 30 ml",
+              "price_cents": 36000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/linen-1600.webp"
+            },
+            {
+              "name": "Baobab balancing serum · 30 ml",
+              "price_cents": 34000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/beauty-skincare-brand/stone-1600.webp"
             }
           ]
+        },
+        "shop:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
         },
         "routines:sets": {
           "items": [
@@ -1144,11 +1375,7 @@
               "name": "Glow (dull or uneven skin)",
               "price": 76000,
               "from": false,
-              "inclusions": [
-                "Cream cleanser",
-                "Marula face oil",
-                "Day moisturiser SPF 30"
-              ],
+              "inclusions": "Cream cleanser\nMarula face oil\nDay moisturiser SPF 30",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Shop set",
@@ -1158,11 +1385,7 @@
               "name": "Calm (sensitive skin)",
               "price": 79000,
               "from": false,
-              "inclusions": [
-                "Fragrance-free cleanser",
-                "Rooibos calming serum",
-                "Fragrance-free moisturiser"
-              ],
+              "inclusions": "Fragrance-free cleanser\nRooibos calming serum\nFragrance-free moisturiser",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Shop set",
@@ -1172,17 +1395,37 @@
               "name": "Clear (oily or breakouts)",
               "price": 74000,
               "from": false,
-              "inclusions": [
-                "Gel cleanser",
-                "Baobab balancing serum",
-                "Light gel moisturiser"
-              ],
+              "inclusions": "Gel cleanser\nBaobab balancing serum\nLight gel moisturiser",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Shop set",
               "buttonHref": "/shop"
             }
           ]
+        },
+        "routines:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
+        },
+        "ingredients:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
+        },
+        "story:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
         },
         "stockists:areas": {
           "areas": [
@@ -1212,14 +1455,46 @@
             }
           ]
         },
+        "stockists:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
+        },
+        "skin-guide:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
+        },
+        "faqs:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
+        },
         "contact:contact": {
           "address": "Studio: 18 Lynnwood Road, Pretoria",
           "phone": "071 000 0011",
           "whatsapp": "071 000 0011",
           "email": ""
         },
+        "contact:footer": {
+          "address": "Studio: 18 Lynnwood Road, Pretoria",
+          "phone": "012 000 0011",
+          "whatsapp": "071 000 0011",
+          "email": "hello@marulaandco.co.za",
+          "instagram": "marulaandco",
+          "hours": "Orders ship Monday to Friday"
+        },
         "home:promo": {
-          "text": "Free delivery over R600, and a free travel mini with every routine set."
+          "text": "Free delivery over R600 — and a free travel mini with every routine set."
         }
       }
     }

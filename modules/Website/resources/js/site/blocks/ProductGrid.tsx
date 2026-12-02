@@ -1,5 +1,5 @@
 import type { BlockDefinition, ProductSummary } from '../types';
-import { EmptyHint, Heading, Section, photoSrcSet } from './shared';
+import { EmptyHint, Heading, Section, SignatureHeading, photoSrcSet } from './shared';
 import { moneyShort } from '@/i18n';
 
 export interface ProductGridProps extends Record<string, unknown> {
@@ -7,6 +7,14 @@ export interface ProductGridProps extends Record<string, unknown> {
   intro: string;
   category: string;
   limit: string;
+  /**
+   * Sprint 45 (Signature): `shelf` — a row of tall product photos on a tinted plate, swipeable on phones, with a “shop
+   * all” link; `feature` — the first product large beside the next four, as the best paid shop themes open a range.
+   */
+  layout?: 'grid' | 'shelf' | 'feature';
+  kicker?: string;
+  linkLabel?: string;
+  linkHref?: string;
   /** A design's example products, set only by its sample business (Sprint 41) and shown only in previews. */
   samples?: {
     name: string;
@@ -63,13 +71,34 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
     heading: { kind: 'text', inline: true, label: 'Heading', max: 60 },
     intro: { kind: 'text', inline: true, label: 'Introduction', max: 200 },
     category: { kind: 'text', label: 'Only this category (leave empty for all)', max: 80 },
+    layout: {
+      kind: 'select',
+      label: 'Look',
+      options: [
+        { value: 'grid', label: 'Grid' },
+        { value: 'shelf', label: 'A row of tall photos (Signature)' },
+        { value: 'feature', label: 'One large product beside four (Signature)' },
+      ],
+    },
+    kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
+    linkLabel: { kind: 'text', label: 'Link text (e.g. “Shop all”)', max: 40 },
+    linkHref: { kind: 'link', label: 'Link goes to' },
     limit: {
       kind: 'select',
       label: 'How many to show',
       options: [3, 6, 9, 12].map((n) => ({ value: `up-to-${n}`, label: `Up to ${n}` })), // words, not numbers: the editor would coerce "3"
     },
   },
-  defaults: { heading: 'Shop', intro: '', category: '', limit: 'up-to-6' },
+  defaults: {
+    heading: 'Shop',
+    intro: '',
+    category: '',
+    limit: 'up-to-6',
+    layout: 'grid',
+    kicker: '',
+    linkLabel: '',
+    linkHref: '',
+  },
   render: (p, site) => {
     const examples = p.samples?.map((x, i): ProductSummary => ({
       id: `sample-${i}`,
@@ -87,6 +116,50 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
       .filter((x) => !p.category || x.category === p.category)
       .slice(0, Number(p.limit.replace('up-to-', '')) || 6);
     if (items.length === 0 && !site.editing) return null; // nothing to sell yet: hide rather than show an empty box
+    if ((p.layout === 'shelf' || p.layout === 'feature') && items.length > 0) {
+      const link = (p.linkLabel ?? '') !== '' && (
+        <a
+          href={site.editing ? undefined : p.linkHref || '/shop'}
+          className="s-link-arrow inline-flex items-center gap-2 font-semibold text-[var(--s-brand-text)]"
+        >
+          {p.linkLabel}{' '}
+          <span aria-hidden className="s-arrow">
+            →
+          </span>
+        </a>
+      );
+      const feature = p.layout === 'feature' && items.length >= 3;
+      return (
+        <Section>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <SignatureHeading kicker={p.kicker} intro={p.intro}>
+                {p.heading}
+              </SignatureHeading>
+            </div>
+            {link && <div className="hidden sm:block">{link}</div>}
+          </div>
+          {feature ? (
+            <ul className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+              {items.slice(0, 5).map((x, i) => (
+                <li key={x.id} className={i === 0 ? 'col-span-2 lg:row-span-2' : ''}>
+                  <Tile x={x} big={i === 0} editing={site.editing} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="s-shelf -mx-5 mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+              {items.slice(0, Math.max(4, items.length >= 8 ? 8 : 4)).map((x) => (
+                <li key={x.id} className="w-[64%] shrink-0 snap-start sm:w-auto">
+                  <Tile x={x} editing={site.editing} />
+                </li>
+              ))}
+            </ul>
+          )}
+          {link && <div className="mt-10 sm:hidden">{link}</div>}
+        </Section>
+      );
+    }
     return (
       <Section>
         <Heading intro={p.intro}>{p.heading}</Heading>
@@ -142,3 +215,50 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
     );
   },
 };
+
+/** A Signature product tile: the photo on a plate tinted by the brand, a sale or sold-out tag, the name and price. */
+function Tile({ x, big = false, editing }: { x: ProductSummary; big?: boolean; editing: boolean }) {
+  const sale = x.compare_at_cents !== null && x.compare_at_cents > x.price_cents;
+  return (
+    <a href={editing || !x.slug ? undefined : `/shop/${x.slug}`} className="group block">
+      <div
+        className={`s-zoom s-plate relative overflow-hidden rounded-[var(--s-radius)] ${big ? 'aspect-square lg:aspect-[4/5]' : 'aspect-[4/5]'}`}
+      >
+        {x.photo && (
+          <img
+            src={x.photo}
+            srcSet={photoSrcSet(x.photo)}
+            sizes={
+              big
+                ? '(min-width: 1024px) 50vw, 100vw'
+                : '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 64vw'
+            }
+            alt={x.name}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover"
+          />
+        )}
+        {(sale || !x.in_stock) && (
+          <span className="s-tag absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase">
+            {x.in_stock ? 'Sale' : 'Sold out'}
+          </span>
+        )}
+      </div>
+      <div
+        className={`mt-4 grid gap-1 sm:flex sm:items-baseline sm:justify-between sm:gap-4 ${big ? 'lg:mt-5' : ''}`}
+      >
+        <h3 className={`s-product-name ${big ? 'text-xl lg:text-2xl' : ''}`}>{x.name}</h3>
+        <p className="s-menu-price shrink-0 sm:text-right">
+          {x.varies ? 'From ' : ''}
+          {rand(x.price_cents)}
+          {sale && (
+            <s className="ml-2 text-sm text-[var(--s-fg-muted)]">
+              <span className="sr-only">Was </span>
+              {rand(x.compare_at_cents as number)}
+            </s>
+          )}
+        </p>
+      </div>
+    </a>
+  );
+}
