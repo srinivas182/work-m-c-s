@@ -481,7 +481,7 @@ t.write()
 t = T('salon-beauty', 'beauty-makeup-bridal', 'Makeup & bridal beauty', 3,
       'Signature: a romantic, editorial bridal artistry site — full-screen bridal portraits, packages, a trial-to-wedding-day '
       'story and date enquiries.',
-      '#1C1917', '#C2A27C', 'bold', 'round')
+      '#1C1917', '#C9A57A', 'bold', 'round')
 t.branding['style'] = 'bold'
 t.signature = True
 t.footer_layout = 'centered'

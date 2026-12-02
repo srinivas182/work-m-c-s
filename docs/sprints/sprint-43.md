@@ -68,7 +68,17 @@ Every design must pass the gate before it ships, judged as the sub-category's ow
 - **Photos:** 51 new or replaced, checked by eye, with no repeats across the library.
 - **Example-only content:** prices, ratings, reviews, team, addresses, Instagram handles and before-and-after pairs appear only in previews. An owner's site starts without them.
 
-### 43.3 Fixes found along the way
+### 43.3 Each design stands on its own ground
+
+- Every look has its own background trio, tinted by the site's accent colour, or its main colour when there's no accent:
+  - **Luxury:** warm ivory and sand.
+  - **Modern minimal:** a soft white with a pale wash of the accent.
+  - **Bold:** bone and stone.
+- The backgrounds follow the owner's colours when they change them, and text keeps AA contrast.
+- **On the three salons:** braids is ivory and sand, nails is blush-white and pale rose, bridal is bone and stone.
+- A new test fails if two designs in a category share the same style, colours and type, so they'd stand on the same ground.
+
+### 43.4 Fixes found along the way
 
 - Package inclusions were saved as lists, which the Packages block didn't read, so every Sprint 41 package card showed none. The block now reads both forms, and the generator writes text.
 - A team of three now fills three columns instead of leaving a gap.

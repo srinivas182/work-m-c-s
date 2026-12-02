@@ -120,12 +120,54 @@ const STYLE_VARS: Record<SiteStyle, Record<string, string>> = {
   },
 };
 
-const WARM: Record<string, string> = {
-  '--s-bg': 'color-mix(in oklab, var(--s-brand) 3%, #fbf8f3)',
-  '--s-surface': 'color-mix(in oklab, var(--s-brand) 7%, #f4ede4)',
-  '--s-surface-2': 'color-mix(in oklab, var(--s-brand) 12%, #ece3d8)',
-  '--s-border': 'color-mix(in oklab, var(--s-brand) 18%, #ddd2c4)',
+/**
+ * Each look's backgrounds (Sprint 43): a main tone and a second tone, lightly tinted by the site's accent colour (or its
+ * main colour when there is none), so every design has its own ground — and it follows the owner's colours when they
+ * change them. Text keeps the neutral scale's dark steps, so contrast stays above 4.5:1.
+ */
+const GROUNDS: Record<
+  SiteStyle,
+  {
+    bg: [number, string];
+    surface: [number, string];
+    surface2: [number, string];
+    border: [number, string];
+  }
+> = {
+  // Warm ivory and sand.
+  luxury: {
+    bg: [4, '#fbf8f3'],
+    surface: [9, '#f4ede4'],
+    surface2: [14, '#ece3d8'],
+    border: [20, '#ddd2c4'],
+  },
+  // Soft white with a pale wash of the accent (blush for a rose accent).
+  minimal: {
+    bg: [5, '#fdfbfa'],
+    surface: [13, '#f8f3f1'],
+    surface2: [18, '#f1e9e6'],
+    border: [22, '#e4dad6'],
+  },
+  // Bone and stone.
+  bold: {
+    bg: [6, '#f8f5f0'],
+    surface: [12, '#efeae2'],
+    surface2: [17, '#e6dfd4'],
+    border: [24, '#d6cdc0'],
+  },
 };
+
+function grounds(style: SiteStyle): Record<string, string> {
+  const g = GROUNDS[style];
+  const mix = ([pct, base]: [number, string]) =>
+    `color-mix(in oklab, var(--s-tint) ${pct}%, ${base})`;
+  return {
+    '--s-bg': mix(g.bg),
+    '--s-surface': mix(g.surface),
+    '--s-surface-2': mix(g.surface2),
+    '--s-border': mix(g.border),
+  };
+}
 
 /**
  * A site's look as CSS variables, scoped to the site's root element so one
@@ -158,9 +200,8 @@ export function siteTheme(branding: Branding): CSSProperties {
     '--s-font-body': fonts.body,
     '--s-radius': RADIUS[branding.corners] ?? RADIUS.soft,
     ...STYLE_VARS[branding.style ?? 'minimal'],
-    // Luxury (Sprint 43): warm ivory and sand, lightly tinted by the brand — the leading salons' palette — instead of
-    // the cooler neutrals. Text keeps the neutral scale's dark steps, so contrast stays above 4.5:1.
-    ...(branding.style === 'luxury' ? WARM : {}),
+    '--s-tint': branding.secondary ? accent.scale[8] : b[8],
+    ...grounds(branding.style ?? 'minimal'),
     // The colours of a deep band (Luxury's alternate sections): the dark side of the same palettes, so text on it is
     // as readable as on the light side, whatever colour the owner picks.
     ...inverted(branding),

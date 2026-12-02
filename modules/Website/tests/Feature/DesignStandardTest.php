@@ -93,3 +93,21 @@ it('refuses an example business that breaks a page or points at a section that i
         ->and(fn () => TemplateDefinition::validate($definition(['business' => 'Glow', 'blocks' => ['home:nope' => ['heading' => 'x']]])))->toThrow(ValidationException::class)
         ->and(fn () => TemplateDefinition::validate($definition(['business' => 'Glow', 'blocks' => ['home:reviews' => ['heading' => str_repeat('x', (int) config('website.max_document_bytes'))]]])))->toThrow(ValidationException::class);
 });
+
+it('gives every design in a category its own look and ground: never the same style with the same colours (Sprint 43)', function () {
+    $seen = [];
+    foreach (glob(base_path('modules/Website/templates/*.json')) ?: [] as $file) {
+        $t = json_decode((string) file_get_contents($file), true);
+        $b = $t['definition']['branding'];
+        // The backgrounds are tinted by the accent (or the main colour), per style: the pair decides the ground.
+        $ground = ($b['style'] ?? 'minimal').'|'.strtoupper((string) ($b['secondary'] ?? $b['primary']));
+        $look = $ground.'|'.$b['font_pairing'];
+        expect($seen[$t['category']][$look] ?? null)->toBeNull("{$t['key']} looks like ".($seen[$t['category']][$look] ?? ''));
+        $seen[$t['category']][$look] = $t['key'];
+    }
+    foreach (['salon-hair-braids', 'salon-nails-lashes-barbers', 'beauty-makeup-bridal'] as $key) {
+        $b = json_decode((string) file_get_contents(base_path("modules/Website/templates/{$key}.json")), true)['definition']['branding'];
+        $grounds[] = ($b['style'] ?? 'minimal').'|'.strtoupper((string) ($b['secondary'] ?? $b['primary']));
+    }
+    expect(array_unique($grounds))->toHaveCount(3); // the three salon designs stand on three different grounds
+});
