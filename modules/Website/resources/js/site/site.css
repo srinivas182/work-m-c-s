@@ -241,6 +241,33 @@
   transform: scale(1.04);
 }
 
+/* Signature product tiles (Sprint 45): the photo on a plate tinted by the brand, a small tag, the name in the display face. */
+.wurk-site .s-plate {
+  background: color-mix(in oklab, var(--s-brand-softer) 70%, var(--s-surface));
+}
+
+.wurk-site .s-shelf {
+  scrollbar-width: none;
+  contain: paint; /* the swipeable row must never widen the page on phones */
+}
+
+.wurk-site .s-tag {
+  background: var(--s-brand);
+  color: var(--s-on-brand);
+}
+
+.wurk-site .s-product-name {
+  font-family: var(--s-font-display);
+  font-size: 1.125rem;
+  font-weight: var(--s-display-weight, 500);
+  line-height: 1.3;
+}
+
+.wurk-site .s-panel-btn {
+  background: var(--s-on-brand);
+  color: var(--s-brand);
+}
+
 /* The header lying over a full-screen photo: white type, an outlined button, menus that open in the site's colours. */
 .wurk-site .s-header-overlay :is(nav > a, nav > details > summary) {
   color: rgb(255 255 255 / 0.88);
@@ -422,6 +449,6 @@
 }
 
 /* Signature designs (Sprint 43): a single narrow column (questions, hours, terms) sits in the middle, never pinned left. */
-.wurk-site:has(.s-sig) .s-band > section > .mx-auto > .max-w-3xl {
+.wurk-site:has(.s-sig) .s-band > section > .mx-auto > .max-w-3xl:only-child {
   margin-inline: auto;
 }

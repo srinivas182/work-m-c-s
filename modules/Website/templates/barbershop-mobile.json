@@ -3,13 +3,14 @@
   "key": "barbershop-mobile",
   "name": "Mobile barber",
   "position": 3,
-  "description": "Friendly and practical: cuts at home, the office or your event — where we go, packages and booking.",
+  "description": "Signature: bright and practical — the barbershop that comes to you, how it works in three steps, visit types, clear prices, where we go and booking.",
   "definition": {
     "branding": {
       "primary": "#065F46",
       "secondary": "#F59E0B",
-      "font_pairing": "modern",
-      "corners": "soft"
+      "font_pairing": "technical",
+      "corners": "soft",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -100,7 +101,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -108,9 +110,9 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "The barbershop comes to you",
-                "text": "Fresh cuts at home, at the office or before your big day — no queues, no traffic.",
+                "layout": "split",
+                "heading": "The barbershop comes to you.",
+                "text": "Fresh cuts at home, at the office or before your big day — no queues, no traffic, no lost Saturday.",
                 "primaryLabel": "Book a home visit",
                 "primaryHref": "/booking",
                 "secondaryLabel": "Where we go",
@@ -129,10 +131,11 @@
                 "images": [
                   {
                     "src": "/images/templates/barbershop-mobile/hero-1600.webp",
-                    "alt": "A barber cutting hair outdoors"
+                    "alt": "A barber cutting a boy’s hair outdoors in natural light"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Mobile barber · 7 days a week"
               }
             },
             {
@@ -141,19 +144,55 @@
               "version": 1,
               "props": {
                 "heading": "How it works",
-                "intro": "",
+                "intro": "Three steps, and nobody leaves the house.",
                 "items": [
                   {
                     "title": "Book online or on WhatsApp",
-                    "text": "Choose the cuts and a time."
+                    "text": "Choose the cuts, the address and a time."
                   },
                   {
                     "title": "We arrive with everything",
-                    "text": "Chair, cape, clippers, mirror and clean-up kit."
+                    "text": "Chair, cape, clippers, mirror and a clean-up kit."
                   },
                   {
                     "title": "Cut, clean, done",
-                    "text": "We leave the space as we found it."
+                    "text": "We leave the space exactly as we found it."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "visits",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Visits",
+                "heading": "Wherever you need a cut",
+                "intro": "One barber, the whole kit, at your door.",
+                "items": [
+                  {
+                    "title": "At home",
+                    "text": "Busy families, older parents and anyone who’d rather not queue.",
+                    "image": "/images/templates/barbershop-mobile/family-1600.webp",
+                    "imageAlt": "A father and son after their cuts",
+                    "price": 0,
+                    "linkHref": "/home-visits"
+                  },
+                  {
+                    "title": "Weddings & events",
+                    "text": "Grooms, groomsmen and matric boys, fresh for every photo.",
+                    "image": "/images/templates/barbershop-mobile/event-1600.webp",
+                    "imageAlt": "A barber cutting before an event",
+                    "price": 0,
+                    "linkHref": "/events"
+                  },
+                  {
+                    "title": "At the office",
+                    "text": "A monthly barber day that keeps your team sharp.",
+                    "image": "/images/templates/barbershop-mobile/office-1600.webp",
+                    "imageAlt": "A haircut at the office",
+                    "price": 0,
+                    "linkHref": "/plans"
                   }
                 ]
               }
@@ -164,12 +203,12 @@
               "version": 1,
               "props": {
                 "heading": "Home visit prices",
-                "intro": "",
-                "note": "Call-out included within 15 km. Further: R5 per km.",
+                "intro": "No call-out fee within 15 km.",
+                "note": "Further than 15 km: R6 per km. Card, cash, SnapScan or EFT.",
                 "items": [
                   {
                     "name": "Cut at home",
-                    "description": "One person.",
+                    "description": "One person, set-up included.",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
@@ -183,14 +222,21 @@
                   },
                   {
                     "name": "Cut & beard",
-                    "description": "",
+                    "description": "With a hot towel.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Kids’ cut (same visit)",
-                    "description": "",
+                    "description": "Patient and quick.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Senior’s cut",
+                    "description": "Over 65, at home or in care.",
                     "duration": "30 min",
                     "price": 0,
                     "from": false
@@ -202,7 +248,9 @@
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
               }
             },
             {
@@ -210,7 +258,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why book a mobile barber",
+                "heading": "Why families book us",
                 "intro": "",
                 "items": [
                   {
@@ -226,79 +274,26 @@
                   {
                     "icon": "heart",
                     "title": "Kind to older clients",
-                    "text": "Patient cuts for parents and grandparents at home."
+                    "text": "Patient cuts for parents and grandparents at home or in care."
                   },
                   {
                     "icon": "shield",
                     "title": "Hygienic kit",
-                    "text": "Disinfected tools and fresh capes every visit."
+                    "text": "Disinfected tools and a fresh cape for every person."
                   },
                   {
                     "icon": "calendar",
                     "title": "Evenings & weekends",
-                    "text": "Visits from 07:00 to 20:00, seven days."
+                    "text": "Visits from 07:00 to 20:00, seven days a week."
                   },
                   {
                     "icon": "message",
                     "title": "WhatsApp updates",
                     "text": "We tell you when we’re on our way."
                   }
-                ]
-              }
-            },
-            {
-              "id": "work",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Out and about",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/barbershop-mobile/hero-1600.webp",
-                    "alt": "A barber cutting hair outdoors"
-                  },
-                  {
-                    "src": "/images/templates/barbershop-mobile/family-1600.webp",
-                    "alt": "A father and son after their cuts"
-                  },
-                  {
-                    "src": "/images/templates/barbershop-mobile/event-1600.webp",
-                    "alt": "A barber cutting before an event"
-                  },
-                  {
-                    "src": "/images/templates/barbershop-mobile/senior-1600.webp",
-                    "alt": "An older gentleman getting a cut at home"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "events",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Weddings & events",
-                "text": "Groom and groomsmen fresh for photos, matric boys before the dance, or a team before the awards — we bring the barbershop to your venue.",
-                "image": "/images/templates/barbershop-mobile/event-1600.webp",
-                "imageAlt": "A barber cutting before an event",
-                "imageSide": "right",
-                "buttonLabel": "Event packages",
-                "buttonHref": "/events"
-              }
-            },
-            {
-              "id": "office",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Cuts at the office",
-                "text": "A monthly barber day keeps your team sharp and happy. We set up in a meeting room and cut back-to-back.",
-                "image": "/images/templates/barbershop-mobile/office-1600.webp",
-                "imageAlt": "A haircut at the office",
-                "imageSide": "left",
-                "buttonLabel": "Office plans",
-                "buttonHref": "/plans"
+                ],
+                "layout": "numbered",
+                "kicker": "The difference"
               }
             },
             {
@@ -317,7 +312,7 @@
               "version": 1,
               "props": {
                 "heading": "Where we go",
-                "intro": "Johannesburg South and nearby.",
+                "intro": "Johannesburg South and nearby — no call-out fee within 15 km of Mondeor.",
                 "areas": [],
                 "note": "",
                 "mapQuery": ""
@@ -336,11 +331,15 @@
                   },
                   {
                     "question": "Is there a call-out fee?",
-                    "answer": "No, within 15 km. Further away it’s R5 per km."
+                    "answer": "No, within 15 km. Further away it’s R6 per km."
                   },
                   {
                     "question": "Do you come in the evening?",
                     "answer": "Yes, until 20:00, seven days a week."
+                  },
+                  {
+                    "question": "Can you cut someone in a care home?",
+                    "answer": "Yes — we visit care homes and work around wheelchairs and beds."
                   }
                 ]
               }
@@ -350,17 +349,23 @@
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Skip the queue for good",
-                "text": "Book your home visit now.",
+                "heading": "Skip the queue for good.",
+                "text": "Book your home visit now — we’ll WhatsApp you when we’re on our way.",
                 "buttonLabel": "Book a home visit",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-mobile/family-1600.webp",
+                "imageAlt": "A father and son after their cuts"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -382,7 +387,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -490,14 +496,20 @@
                 "heading": "Book a home visit",
                 "text": "Choose a time that suits your family.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-mobile/client-1600.webp",
+                "imageAlt": "A young man getting a fresh cut"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -519,7 +531,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -556,10 +569,7 @@
                     "name": "Groom",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Cut, beard and hot towel",
-                      "At your venue or home"
-                    ],
+                    "inclusions": "Cut, beard and hot towel\nAt your venue or home",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Ask for a quote",
@@ -569,11 +579,7 @@
                     "name": "Groom + 5",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Groom package",
-                      "5 groomsmen cuts",
-                      "Two barbers"
-                    ],
+                    "inclusions": "Groom package\n5 groomsmen cuts\nTwo barbers",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Ask for a quote",
@@ -583,10 +589,7 @@
                     "name": "Matric boys (4+)",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Cuts at one home",
-                      "Line-ups and designs"
-                    ],
+                    "inclusions": "Cuts at one home\nLine-ups and designs",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Ask for a quote",
@@ -603,14 +606,20 @@
                 "heading": "Planning an event?",
                 "text": "Tell us the date, venue and how many heads.",
                 "buttonLabel": "Ask for a quote",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-mobile/client-1600.webp",
+                "imageAlt": "A young man getting a fresh cut"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -632,7 +641,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -669,11 +679,7 @@
                     "name": "Family monthly",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "One visit a month",
-                      "Up to 4 people",
-                      "Priority weekend slots"
-                    ],
+                    "inclusions": "One visit a month\nUp to 4 people\nPriority weekend slots",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Start a plan",
@@ -683,11 +689,7 @@
                     "name": "Office barber day",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "One day a month",
-                      "10–20 cuts",
-                      "Paid by company or staff"
-                    ],
+                    "inclusions": "One day a month\n10–20 cuts\nPaid by company or staff",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Ask about a plan",
@@ -714,7 +716,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -736,7 +741,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -744,7 +750,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "split",
                 "heading": "Where we go",
                 "text": "No call-out fee within 15 km of Mondeor.",
                 "primaryLabel": "Book a home visit",
@@ -752,8 +758,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-mobile/van-1600.webp",
+                    "alt": "The barber setting up for a home visit"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Areas"
               }
             },
             {
@@ -776,14 +788,20 @@
                 "heading": "In our area?",
                 "text": "Book your visit.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-mobile/client-1600.webp",
+                "imageAlt": "A young man getting a fresh cut"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -805,7 +823,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -853,7 +872,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -875,7 +897,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -990,7 +1013,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -1012,7 +1038,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1020,7 +1047,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "split",
                 "heading": "FAQs",
                 "text": "How home visits work.",
                 "primaryLabel": "Book a home visit",
@@ -1028,8 +1055,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-mobile/client-1600.webp",
+                    "alt": "A young man getting a fresh cut"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Questions"
               }
             },
             {
@@ -1070,7 +1103,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -1092,7 +1128,8 @@
               "props": {
                 "buttonLabel": "Book a home visit",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1134,7 +1171,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week."
+              }
             }
           ]
         }
@@ -1144,41 +1184,76 @@
       "business": "Cuts On The Move",
       "place": "Johannesburg South",
       "blocks": {
+        "home:visits": {
+          "items": [
+            {
+              "title": "At home",
+              "text": "Busy families, older parents and anyone who’d rather not queue.",
+              "image": "/images/templates/barbershop-mobile/family-1600.webp",
+              "imageAlt": "A father and son after their cuts",
+              "price": 25000,
+              "linkHref": "/home-visits"
+            },
+            {
+              "title": "Weddings & events",
+              "text": "Grooms, groomsmen and matric boys, fresh for every photo.",
+              "image": "/images/templates/barbershop-mobile/event-1600.webp",
+              "imageAlt": "A barber cutting before an event",
+              "price": 65000,
+              "linkHref": "/events"
+            },
+            {
+              "title": "At the office",
+              "text": "A monthly barber day that keeps your team sharp.",
+              "image": "/images/templates/barbershop-mobile/office-1600.webp",
+              "imageAlt": "A haircut at the office",
+              "price": 16000,
+              "linkHref": "/plans"
+            }
+          ]
+        },
         "home:prices": {
           "items": [
             {
               "name": "Cut at home",
-              "description": "One person.",
+              "description": "One person, set-up included.",
               "duration": "45 min",
-              "price": 25000,
+              "price": 28000,
               "from": false
             },
             {
               "name": "Each extra person",
               "description": "Same visit.",
               "duration": "30 min",
-              "price": 15000,
+              "price": 17000,
               "from": false
             },
             {
               "name": "Cut & beard",
-              "description": "",
+              "description": "With a hot towel.",
               "duration": "1 hr",
-              "price": 32000,
+              "price": 35000,
               "from": false
             },
             {
               "name": "Kids’ cut (same visit)",
-              "description": "",
+              "description": "Patient and quick.",
               "duration": "30 min",
-              "price": 12000,
+              "price": 14000,
+              "from": false
+            },
+            {
+              "name": "Senior’s cut",
+              "description": "Over 65, at home or in care.",
+              "duration": "30 min",
+              "price": 20000,
               "from": false
             },
             {
               "name": "Office visit (5+ people)",
               "description": "Per person.",
               "duration": "30 min",
-              "price": 16000,
+              "price": 18000,
               "from": false
             }
           ]
@@ -1234,6 +1309,13 @@
             }
           ]
         },
+        "home:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
+        },
         "home-visits:prices": {
           "items": [
             {
@@ -1273,16 +1355,20 @@
             }
           ]
         },
+        "home-visits:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
+        },
         "events:packages": {
           "items": [
             {
               "name": "Groom",
               "price": 65000,
               "from": false,
-              "inclusions": [
-                "Cut, beard and hot towel",
-                "At your venue or home"
-              ],
+              "inclusions": "Cut, beard and hot towel\nAt your venue or home",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Ask for a quote",
@@ -1292,11 +1378,7 @@
               "name": "Groom + 5",
               "price": 190000,
               "from": false,
-              "inclusions": [
-                "Groom package",
-                "5 groomsmen cuts",
-                "Two barbers"
-              ],
+              "inclusions": "Groom package\n5 groomsmen cuts\nTwo barbers",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Ask for a quote",
@@ -1306,10 +1388,7 @@
               "name": "Matric boys (4+)",
               "price": 20000,
               "from": false,
-              "inclusions": [
-                "Cuts at one home",
-                "Line-ups and designs"
-              ],
+              "inclusions": "Cuts at one home\nLine-ups and designs",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Ask for a quote",
@@ -1317,17 +1396,20 @@
             }
           ]
         },
+        "events:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
+        },
         "plans:plans": {
           "items": [
             {
               "name": "Family monthly",
               "price": 65000,
               "from": false,
-              "inclusions": [
-                "One visit a month",
-                "Up to 4 people",
-                "Priority weekend slots"
-              ],
+              "inclusions": "One visit a month\nUp to 4 people\nPriority weekend slots",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Start a plan",
@@ -1337,17 +1419,20 @@
               "name": "Office barber day",
               "price": 160000,
               "from": false,
-              "inclusions": [
-                "One day a month",
-                "10–20 cuts",
-                "Paid by company or staff"
-              ],
+              "inclusions": "One day a month\n10–20 cuts\nPaid by company or staff",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Ask about a plan",
               "buttonHref": "/booking"
             }
           ]
+        },
+        "plans:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
         },
         "areas:areas": {
           "areas": [
@@ -1383,6 +1468,13 @@
             }
           ]
         },
+        "areas:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
+        },
         "about:team": {
           "people": [
             {
@@ -1398,6 +1490,27 @@
               "photo": ""
             }
           ]
+        },
+        "about:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
+        },
+        "prepare:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
+        },
+        "faqs:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
         },
         "booking:contact": {
           "address": "Mobile — Johannesburg South",
@@ -1436,6 +1549,13 @@
               "closes": "20:00"
             }
           ]
+        },
+        "booking:footer": {
+          "address": "Mobile across Johannesburg South — based in Mondeor",
+          "phone": "011 000 0006",
+          "whatsapp": "071 000 0006",
+          "instagram": "cutsonthemove",
+          "hours": "Every day 07:00–20:00, by booking"
         }
       }
     }

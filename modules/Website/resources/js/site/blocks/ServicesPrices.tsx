@@ -17,7 +17,7 @@ export interface ServicesPricesProps extends Record<string, unknown> {
   items: ServiceItem[];
   note: string;
   /** Signature (Sprint 43): a printed salon menu beside a tall photo. */
-  layout?: 'list' | 'menu' | 'columns';
+  layout?: 'list' | 'menu' | 'columns' | 'board';
   kicker?: string;
   image?: string;
   imageAlt?: string;
@@ -108,6 +108,50 @@ function Columns({ p }: { p: ServicesPricesProps }) {
   );
 }
 
+/**
+ * Signature — price board (Sprint 43): the painted board of an old shop, on the brand colour — a framed panel, the
+ * heading centred in the display face, names and prices joined by dotted leaders in two columns.
+ */
+function Board({ p }: { p: ServicesPricesProps }) {
+  return (
+    <section id="prices" className="px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl bg-[var(--s-brand)] p-3 text-[var(--s-on-brand)] sm:p-4">
+        <div className="border border-current/40 px-6 py-12 sm:px-14 sm:py-16">
+          <div className="text-center">
+            {p.kicker && <p className="s-kicker">{p.kicker}</p>}
+            <SectionTitle className="s-display mt-4">{p.heading}</SectionTitle>
+            {p.intro && <p className="mx-auto mt-4 max-w-xl text-lg">{p.intro}</p>}
+          </div>
+          <ul className="mt-12 grid gap-x-16 gap-y-6 md:grid-cols-2">
+            {p.items.map((item, i) => (
+              <li key={i}>
+                <div className="flex items-baseline gap-3">
+                  <span className="s-menu-name">{item.name}</span>
+                  <span
+                    aria-hidden
+                    className="min-w-6 flex-1 translate-y-[-0.3em] border-b border-dotted border-current/60"
+                  />
+                  <span className="shrink-0 font-semibold tabular-nums">{price(item)}</span>
+                </div>
+                {(item.description || item.duration) && (
+                  <p className="mt-1 text-[15px]">
+                    {item.description}
+                    {item.description && item.duration ? ' · ' : ''}
+                    {item.duration}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+          {p.note && (
+            <p className="mt-10 border-t border-current/30 pt-5 text-center text-sm">{p.note}</p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
   type: 'ServicesPrices',
   version: 1,
@@ -143,6 +187,7 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
         { value: 'list', label: 'Price list' },
         { value: 'menu', label: 'Menu card with a photo (Signature)' },
         { value: 'columns', label: 'Two columns, clean (Signature)' },
+        { value: 'board', label: 'A shop’s price board, on your brand colour (Signature)' },
       ],
     },
     kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
@@ -165,6 +210,8 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
       <Menu p={p} />
     ) : p.layout === 'columns' ? (
       <Columns p={p} />
+    ) : p.layout === 'board' ? (
+      <Board p={p} />
     ) : (
       <section id="prices" className="px-5 py-16 sm:px-8 sm:py-24">
         {/* Same left edge as the other sections; the list keeps a comfortable reading width. */}

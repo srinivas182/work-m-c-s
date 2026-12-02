@@ -13,7 +13,7 @@ export interface ContentDocument {
   blocks: StoredBlock[];
 }
 
-export type SiteStyle = 'luxury' | 'minimal' | 'bold';
+export type SiteStyle = 'luxury' | 'minimal' | 'bold' | 'dark';
 
 export interface Branding {
   primary: string;

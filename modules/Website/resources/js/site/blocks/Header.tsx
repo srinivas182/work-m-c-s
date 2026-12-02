@@ -135,7 +135,8 @@ export const Header: BlockDefinition<HeaderProps> = {
             {p.buttonLabel && (
               <a
                 href={href(p.buttonHref)}
-                className="s-btn inline-flex min-h-11 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-5 text-sm font-semibold text-[var(--s-on-brand)]"
+                // With the phone dock showing the same button at the bottom, the bar keeps its room for the name.
+                className={`s-btn min-h-11 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-5 text-sm font-semibold text-[var(--s-on-brand)] ${p.mobileBar && !site.editing ? 'hidden md:inline-flex' : 'inline-flex'}`}
               >
                 {p.buttonLabel}
               </a>

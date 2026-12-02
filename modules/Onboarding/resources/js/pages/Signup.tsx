@@ -75,7 +75,7 @@ interface Category {
   templates: Design[];
 }
 
-type Style = 'luxury' | 'minimal' | 'bold';
+type Style = 'luxury' | 'minimal' | 'bold' | 'dark';
 
 interface Props {
   step: 'details' | 'verify' | 'business' | 'template' | 'plan';
@@ -156,11 +156,12 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   scale: Scale,
 };
 
-/** The three styles of every design (Sprint 20.1). */
+/** The looks every design comes in (Sprint 20.1; Dark added in Sprint 43). */
 const STYLES: [Style, string, string][] = [
   ['minimal', 'Modern minimal', 'Clean and light'],
   ['luxury', 'Luxury', 'Refined and warm'],
   ['bold', 'Bold', 'Big and confident'],
+  ['dark', 'Dark', 'Moody and dramatic'],
 ];
 
 const choice = (selected: boolean) =>
@@ -617,7 +618,11 @@ function Look({
       )}
       <fieldset className="grid gap-3">
         <legend className="mb-1 text-sm font-medium">{__('Style')}</legend>
-        <div role="radiogroup" aria-label={__('Style')} className="grid gap-2.5 sm:grid-cols-3">
+        <div
+          role="radiogroup"
+          aria-label={__('Style')}
+          className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {STYLES.map(([key, label, hint]) => (
             <button
               key={key}
