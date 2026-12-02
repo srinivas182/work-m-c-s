@@ -3,28 +3,69 @@
   "key": "fitness-yoga-dance",
   "name": "Yoga, pilates & dance studio",
   "position": 3,
-  "description": "Light and calm: a timetable of classes, intro offer and booking.",
+  "description": "Signature halo: a calm boutique studio — words above three photos, classes as cards, the week’s programme, an intro offer, teachers and booking.",
   "definition": {
     "branding": {
-      "primary": "#6D28D9",
-      "secondary": "#14B8A6",
-      "font_pairing": "clean",
-      "corners": "round"
+      "primary": "#4A3352",
+      "secondary": "#B9A3D0",
+      "font_pairing": "couture",
+      "corners": "round",
+      "style": "luxury"
     },
     "menus": {
       "header": [
+        {
+          "label": "Classes",
+          "type": "page",
+          "page": "classes"
+        },
         {
           "label": "Timetable",
           "type": "page",
           "page": "timetable"
         },
         {
+          "label": "Pricing",
+          "type": "page",
+          "page": "pricing"
+        },
+        {
+          "label": "New students",
+          "type": "page",
+          "page": "new"
+        },
+        {
+          "label": "Teachers",
+          "type": "page",
+          "page": "teachers"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
           "label": "Book",
           "type": "page",
-          "page": "book"
+          "page": "booking"
         }
       ],
       "footer": [
+        {
+          "label": "Timetable",
+          "type": "page",
+          "page": "timetable"
+        },
+        {
+          "label": "New students",
+          "type": "page",
+          "page": "new"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +89,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Yoga, pilates and dance classes",
-        "seo_description": null,
+        "seo_title": "Yoga, reformer pilates and barre studio — {{business}}",
+        "seo_description": "Small yoga, reformer pilates and barre classes. Beginners welcome — three classes for R350.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -59,8 +100,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a class",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,10 +110,9 @@
               "type": "PromotionBanner",
               "version": 1,
               "props": {
-                "text": "New here? Your first week of classes for a special price",
-                "linkLabel": "Book your first class",
-                "linkHref": "/book",
-                "tone": "brand",
+                "text": "",
+                "linkLabel": "Start here",
+                "linkHref": "/new",
                 "starts": "",
                 "ends": ""
               }
@@ -81,81 +122,121 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Move, breathe, feel at home",
-                "text": "Yoga, pilates and dance classes for every body and every level.",
+                "layout": "halo",
+                "heading": "Move well. Breathe deeper.",
+                "text": "Yoga, reformer pilates and barre in small, warm classes at the foot of Kloof Nek — come back to yourself, with teachers who know your name.",
                 "primaryLabel": "Book a class",
-                "primaryHref": "/book",
-                "secondaryLabel": "Timetable",
-                "secondaryHref": "/timetable",
-                "facts": [],
-                "images": [
+                "primaryHref": "/booking",
+                "secondaryLabel": "New students",
+                "secondaryHref": "/new",
+                "facts": [
                   {
-                    "src": "/images/templates/fitness-yoga-dance/hero-1600.webp",
-                    "alt": "A yoga class in a bright studio"
+                    "text": "Max 10 per class"
+                  },
+                  {
+                    "text": "Beginners always welcome"
+                  },
+                  {
+                    "text": "Mats, towels & grip socks provided"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/flow-1600.webp",
+                    "alt": "A yoga class flowing together"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/reformer-1600.webp",
+                    "alt": "A student balancing in a calm studio"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/room-1600.webp",
+                    "alt": "The reformer studio in morning light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Yoga · Pilates · Barre · Gardens"
               }
             },
             {
-              "id": "timetable",
-              "type": "ClassTimetable",
+              "id": "promise",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "This week",
-                "intro": "Book ahead — classes are small.",
-                "note": "",
-                "bookLabel": "Book a class",
-                "bookHref": "/book",
-                "classes": [
+                "kicker": "The studio",
+                "text": "A light-filled room, a teacher who notices, and an hour that belongs to you. Come as you are — we’ll meet you there.",
+                "signature": "",
+                "linkLabel": "Meet the teachers",
+                "linkHref": "/teachers"
+              }
+            },
+            {
+              "id": "classes",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Classes",
+                "heading": "Find your practice",
+                "intro": "Small classes, every level, seven days a week.",
+                "items": [
                   {
-                    "day": "Monday",
-                    "start": "06:00",
-                    "end": "07:00",
-                    "name": "Morning flow yoga",
-                    "instructor": "",
-                    "level": "All levels"
+                    "title": "Yoga",
+                    "text": "Slow flow, vinyasa and yin — breath first.",
+                    "image": "/images/templates/fitness-yoga-dance/yoga-1600.webp",
+                    "imageAlt": "Arms raised in a yoga class",
+                    "price": 0,
+                    "linkHref": "/classes"
                   },
                   {
-                    "day": "Tuesday",
-                    "start": "18:00",
-                    "end": "19:00",
-                    "name": "Mat pilates",
-                    "instructor": "",
-                    "level": "Beginner"
+                    "title": "Reformer pilates",
+                    "text": "Strength and control on the machine.",
+                    "image": "/images/templates/fitness-yoga-dance/pilates-1600.webp",
+                    "imageAlt": "A reformer session",
+                    "price": 0,
+                    "linkHref": "/classes"
                   },
                   {
-                    "day": "Wednesday",
-                    "start": "18:30",
-                    "end": "19:30",
-                    "name": "Afro dance",
-                    "instructor": "",
-                    "level": "All levels"
-                  },
-                  {
-                    "day": "Saturday",
-                    "start": "08:00",
-                    "end": "09:15",
-                    "name": "Slow yoga",
-                    "instructor": "",
-                    "level": "All levels"
+                    "title": "Barre & dance",
+                    "text": "Ballet-inspired strength and joyful movement.",
+                    "image": "/images/templates/fitness-yoga-dance/dance-1600.webp",
+                    "imageAlt": "A dance class in full flow",
+                    "price": 0,
+                    "linkHref": "/classes"
                   }
                 ]
               }
             },
             {
-              "id": "dance",
+              "id": "week",
+              "type": "ClassTimetable",
+              "version": 1,
+              "props": {
+                "heading": "This week",
+                "intro": "Book up to 14 days ahead. Free to cancel until 12 hours before.",
+                "classes": [],
+                "note": "",
+                "bookLabel": "Book a class",
+                "bookHref": "/booking",
+                "layout": "agenda",
+                "kicker": "Timetable"
+              }
+            },
+            {
+              "id": "new",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Classes for every body",
-                "text": "Describe your classes and teachers, and how beginners are looked after.",
-                "image": "/images/templates/fitness-yoga-dance/dance-1600.webp",
-                "imageAlt": "A dance class mid-movement",
+                "heading": "New to the studio?",
+                "text": "Your first fourteen days are about finding what you love. Try a reformer class, a yoga flow and barre — three classes for R350 — and your teacher will help you set up and adjust.\n\nArrive ten minutes early for your first class; grip socks are on us.",
+                "image": "/images/templates/fitness-yoga-dance/mats-1600.webp",
+                "imageAlt": "Mats and blankets ready for class",
                 "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "Start here",
+                "buttonHref": "/new",
+                "layout": "overlap",
+                "kicker": "Intro offer",
+                "image2": "/images/templates/fitness-yoga-dance/calm-1600.webp",
+                "image2Alt": "A class resting in meditation"
               }
             },
             {
@@ -167,36 +248,48 @@
                 "intro": "",
                 "items": [
                   {
-                    "name": "Intro week",
+                    "name": "Intro offer",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Unlimited classes for 7 days",
+                    "inclusions": "3 classes in 14 days\nAny class type",
                     "validUntil": "",
                     "highlight": true,
-                    "buttonLabel": "Start",
-                    "buttonHref": "/book"
+                    "buttonLabel": "Start here",
+                    "buttonHref": "/new"
                   },
                   {
-                    "name": "10-class pass",
+                    "name": "10 classes",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Use within 3 months",
+                    "inclusions": "Valid for 3 months\nYoga, reformer and barre",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Buy",
-                    "buttonHref": "/book"
+                    "buttonHref": "/pricing"
                   },
                   {
-                    "name": "Monthly unlimited",
+                    "name": "Unlimited monthly",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Every class, every week",
+                    "inclusions": "All classes\nPriority booking",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Join",
-                    "buttonHref": "/book"
+                    "buttonHref": "/pricing"
                   }
                 ]
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Your teachers",
+                "intro": "Small classes, real attention.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Teachers"
               }
             },
             {
@@ -204,15 +297,177 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What customers say",
-                "items": []
+                "heading": "Students say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Students"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "I’ve never done pilates. Where do I start?",
+                    "answer": "Reformer Foundations — it teaches the machine and the basics."
+                  },
+                  {
+                    "question": "What should I wear?",
+                    "answer": "Comfortable, fitted clothes. Grip socks for reformer — we’ll lend you a pair."
+                  },
+                  {
+                    "question": "Can I come if I’m pregnant?",
+                    "answer": "Yes, with your doctor’s OK — tell your teacher before class."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Beginners, clothing and pregnancy.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Your mat is waiting.",
+                "text": "Book a class in under a minute.",
+                "buttonLabel": "Book a class",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/fitness-yoga-dance/hall-1600.webp",
+                "imageAlt": "The yoga room with natural light"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "classes",
+        "title": "Classes",
+        "slug": "classes",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a class",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Our classes",
+                "text": "Yoga, reformer pilates, barre and dance — for every body.",
+                "primaryLabel": "Book a class",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/yoga-1600.webp",
+                    "alt": "Arms raised in a yoga class"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/pilates-1600.webp",
+                    "alt": "A reformer session"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/barre-1600.webp",
+                    "alt": "A seated twist on the mat"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "types",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Class guide",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "flower",
+                    "title": "Slow Flow Yoga",
+                    "text": "Gentle sequences linked to the breath. Great for beginners."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Vinyasa",
+                    "text": "A stronger, faster flow for those with some practice."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Yin & Breath",
+                    "text": "Long holds and breathwork to calm the nervous system."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Reformer Foundations",
+                    "text": "Learn the machine and the principles of pilates."
+                  },
+                  {
+                    "icon": "gem",
+                    "title": "Reformer Sculpt",
+                    "text": "A stronger reformer class for regulars."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Barre & Dance",
+                    "text": "Ballet-inspired strength and joyful choreography."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "choose",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Which class should I try first?",
+                "text": "If you’re new to movement or recovering from an injury, start with Reformer Foundations or Slow Flow Yoga — both are slow enough to learn properly. If you want to feel stronger quickly, add Reformer Sculpt after two or three Foundations classes.\n\nBarre and Contemporary Dance are open to everyone; no dance background needed. Yin & Breath pairs beautifully with any of the stronger classes and is the best class for better sleep."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
             }
           ]
         }
@@ -233,87 +488,73 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a class",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "timetable",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Timetable",
+                "text": "Seven days a week, mornings and evenings.",
+                "primaryLabel": "Book a class",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/room-1600.webp",
+                    "alt": "The reformer studio in morning light"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/flow-1600.webp",
+                    "alt": "A yoga class flowing together"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/group-1600.webp",
+                    "alt": "The studio community together"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "week",
               "type": "ClassTimetable",
               "version": 1,
               "props": {
-                "heading": "Timetable",
+                "heading": "The week",
                 "intro": "",
-                "note": "Timetable changes over holidays.",
-                "bookLabel": "Book",
-                "bookHref": "/book",
-                "classes": [
-                  {
-                    "day": "Monday",
-                    "start": "06:00",
-                    "end": "07:00",
-                    "name": "Morning flow yoga",
-                    "instructor": "",
-                    "level": "All levels"
-                  },
-                  {
-                    "day": "Tuesday",
-                    "start": "18:00",
-                    "end": "19:00",
-                    "name": "Mat pilates",
-                    "instructor": "",
-                    "level": "Beginner"
-                  },
-                  {
-                    "day": "Wednesday",
-                    "start": "18:30",
-                    "end": "19:30",
-                    "name": "Afro dance",
-                    "instructor": "",
-                    "level": "All levels"
-                  },
-                  {
-                    "day": "Thursday",
-                    "start": "18:00",
-                    "end": "19:00",
-                    "name": "Power yoga",
-                    "instructor": "",
-                    "level": "Intermediate"
-                  },
-                  {
-                    "day": "Saturday",
-                    "start": "08:00",
-                    "end": "09:15",
-                    "name": "Slow yoga",
-                    "instructor": "",
-                    "level": "All levels"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "team",
-              "type": "Team",
-              "version": 1,
-              "props": {
-                "heading": "Teachers",
-                "intro": "",
-                "people": []
+                "classes": [],
+                "note": "Public holidays: Weekend Flow at 08:00 only.",
+                "bookLabel": "Book a class",
+                "bookHref": "/booking",
+                "layout": "agenda",
+                "kicker": "Timetable"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
             }
           ]
         }
       },
       {
-        "key": "book",
-        "title": "Book",
-        "slug": "book",
+        "key": "pricing",
+        "title": "Pricing",
+        "slug": "pricing",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -326,8 +567,449 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a class",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Pricing",
+                "text": "Passes for every rhythm.",
+                "primaryLabel": "Start here",
+                "primaryHref": "/new",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/mats-1600.webp",
+                    "alt": "Mats and blankets ready for class"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/reformer-1600.webp",
+                    "alt": "A student balancing in a calm studio"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/hall-1600.webp",
+                    "alt": "The yoga room with natural light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "passes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Passes",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Intro offer",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "3 classes in 14 days\nAny class type",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Start here",
+                    "buttonHref": "/new"
+                  },
+                  {
+                    "name": "Single class",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Yoga or barre\nReformer R220",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "10 classes",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Valid for 3 months\nYoga, reformer and barre",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Buy",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Unlimited monthly",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "All classes\nPriority booking",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Join",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Pass questions",
+                "items": [
+                  {
+                    "question": "Can I share a pass?",
+                    "answer": "Class packs can be shared with one other person."
+                  },
+                  {
+                    "question": "Can I freeze my membership?",
+                    "answer": "Yes, for travel or injury, up to six weeks a year."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "new",
+        "title": "New students",
+        "slug": "new",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a class",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "New to the studio",
+                "text": "Three classes for R350 in your first 14 days.",
+                "primaryLabel": "Book your first class",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/roll-1600.webp",
+                    "alt": "Students rolling out their mats"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/calm-1600.webp",
+                    "alt": "A class resting in meditation"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/mats-1600.webp",
+                    "alt": "Mats and blankets ready for class"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "first",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your first class",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book online",
+                    "text": "Choose any class marked Beginner or All levels."
+                  },
+                  {
+                    "title": "Arrive 10 minutes early",
+                    "text": "We’ll show you around and set you up."
+                  },
+                  {
+                    "title": "Tell your teacher",
+                    "text": "About injuries, pregnancy or anything we should know."
+                  },
+                  {
+                    "title": "Enjoy the rest",
+                    "text": "Stay for tea after class."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "expect",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What to expect",
+                "text": "Classes are small — never more than ten people — so your teacher can help you adjust. Reformer classes use spring-loaded machines that support you as you build strength; your teacher will explain every setting.\n\nYoga classes begin and end with a few minutes of stillness. There’s no need to be flexible; flexibility comes with practice."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "teachers",
+        "title": "Teachers",
+        "slug": "teachers",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a class",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Our teachers",
+                "text": "Warm, precise and endlessly curious.",
+                "primaryLabel": "Book a class",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/teacher-1600.webp",
+                    "alt": "A teacher helping a student into a handstand"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/calm-1600.webp",
+                    "alt": "A class resting in meditation"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/barre-1600.webp",
+                    "alt": "A seated twist on the mat"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Meet the team",
+                "intro": "",
+                "people": []
+              }
+            },
+            {
+              "id": "studio",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The studio",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/hall-1600.webp",
+                    "alt": "The yoga room with natural light"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/room-1600.webp",
+                    "alt": "The reformer studio in morning light"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/group-1600.webp",
+                    "alt": "The studio community together"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/dance-1600.webp",
+                    "alt": "A dance class in full flow"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/duo-1600.webp",
+                    "alt": "A side plank by the window"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/mats-1600.webp",
+                    "alt": "Mats and blankets ready for class"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a class",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "FAQs",
+                "text": "Classes, bookings and what to bring.",
+                "primaryLabel": "Book a class",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/roll-1600.webp",
+                    "alt": "Students rolling out their mats"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/flow-1600.webp",
+                    "alt": "A yoga class flowing together"
+                  },
+                  {
+                    "src": "/images/templates/fitness-yoga-dance/room-1600.webp",
+                    "alt": "The reformer studio in morning light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What should I bring?",
+                    "answer": "Water. Mats, towels and grip socks are provided."
+                  },
+                  {
+                    "question": "How do I cancel?",
+                    "answer": "Free until 12 hours before class."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Street parking on Kloof Nek Road and a garage across the road."
+                  },
+                  {
+                    "question": "Do you have showers?",
+                    "answer": "Two, with towels."
+                  },
+                  {
+                    "question": "Can I come if I’m pregnant?",
+                    "answer": "Yes, with your doctor’s OK."
+                  },
+                  {
+                    "question": "Are classes suitable for men?",
+                    "answer": "Absolutely — about a third of our students are men."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a class",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -349,7 +1031,7 @@
               "version": 1,
               "props": {
                 "heading": "Contact the studio",
-                "intro": "Private classes and events: ask us.",
+                "intro": "Questions about classes or private sessions.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -361,9 +1043,9 @@
               "type": "Directions",
               "version": 1,
               "props": {
-                "heading": "Find the studio",
+                "heading": "Find us",
                 "address": "",
-                "landmark": "",
+                "landmark": "Above the bakery, opposite the park",
                 "showMap": true
               }
             },
@@ -371,11 +1053,429 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Yoga, reformer pilates and barre in Gardens, Cape Town — small classes, warm teachers."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Still Point Studio",
+      "place": "Gardens, Cape Town",
+      "blocks": {
+        "home:classes": {
+          "items": [
+            {
+              "title": "Yoga",
+              "text": "Slow flow, vinyasa and yin — breath first.",
+              "image": "/images/templates/fitness-yoga-dance/yoga-1600.webp",
+              "imageAlt": "Arms raised in a yoga class",
+              "price": 16000,
+              "linkHref": "/classes"
+            },
+            {
+              "title": "Reformer pilates",
+              "text": "Strength and control on the machine.",
+              "image": "/images/templates/fitness-yoga-dance/pilates-1600.webp",
+              "imageAlt": "A reformer session",
+              "price": 22000,
+              "linkHref": "/classes"
+            },
+            {
+              "title": "Barre & dance",
+              "text": "Ballet-inspired strength and joyful movement.",
+              "image": "/images/templates/fitness-yoga-dance/dance-1600.webp",
+              "imageAlt": "A dance class in full flow",
+              "price": 16000,
+              "linkHref": "/classes"
+            }
+          ]
+        },
+        "home:week": {
+          "classes": [
+            {
+              "day": "Monday",
+              "start": "06:30",
+              "end": "07:20",
+              "name": "Reformer Foundations",
+              "instructor": "Lara",
+              "level": "Beginner"
+            },
+            {
+              "day": "Monday",
+              "start": "18:00",
+              "end": "19:00",
+              "name": "Slow Flow Yoga",
+              "instructor": "Mpho",
+              "level": "All levels"
+            },
+            {
+              "day": "Tuesday",
+              "start": "07:00",
+              "end": "07:50",
+              "name": "Reformer Sculpt",
+              "instructor": "Lara",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Tuesday",
+              "start": "18:30",
+              "end": "19:20",
+              "name": "Barre",
+              "instructor": "Jess",
+              "level": "All levels"
+            },
+            {
+              "day": "Wednesday",
+              "start": "06:30",
+              "end": "07:30",
+              "name": "Vinyasa",
+              "instructor": "Mpho",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Wednesday",
+              "start": "19:00",
+              "end": "20:00",
+              "name": "Contemporary Dance",
+              "instructor": "Jess",
+              "level": "All levels"
+            },
+            {
+              "day": "Thursday",
+              "start": "07:00",
+              "end": "07:50",
+              "name": "Reformer Foundations",
+              "instructor": "Lara",
+              "level": "Beginner"
+            },
+            {
+              "day": "Thursday",
+              "start": "18:00",
+              "end": "19:15",
+              "name": "Yin & Breath",
+              "instructor": "Mpho",
+              "level": "All levels"
+            },
+            {
+              "day": "Saturday",
+              "start": "08:00",
+              "end": "09:00",
+              "name": "Weekend Flow",
+              "instructor": "Mpho",
+              "level": "All levels"
+            },
+            {
+              "day": "Sunday",
+              "start": "09:00",
+              "end": "09:50",
+              "name": "Reformer Sculpt",
+              "instructor": "Lara",
+              "level": "Intermediate"
+            }
+          ]
+        },
+        "home:passes": {
+          "items": [
+            {
+              "name": "Intro offer",
+              "price": 35000,
+              "from": false,
+              "inclusions": "3 classes in 14 days\nAny class type",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Start here",
+              "buttonHref": "/new"
+            },
+            {
+              "name": "10 classes",
+              "price": 175000,
+              "from": false,
+              "inclusions": "Valid for 3 months\nYoga, reformer and barre",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/pricing"
+            },
+            {
+              "name": "Unlimited monthly",
+              "price": 145000,
+              "from": false,
+              "inclusions": "All classes\nPriority booking",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Join",
+              "buttonHref": "/pricing"
+            }
+          ]
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Lara",
+              "role": "Pilates lead",
+              "bio": "Comprehensive reformer certification; ten years teaching.",
+              "photo": "/images/templates/fitness-yoga-dance/teacher-1600.webp"
+            },
+            {
+              "name": "Mpho",
+              "role": "Yoga teacher",
+              "bio": "500-hour trained; slow flow and yin.",
+              "photo": "/images/templates/fitness-yoga-dance/calm-1600.webp"
+            },
+            {
+              "name": "Jess",
+              "role": "Barre & dance",
+              "bio": "Former company dancer; joyful, precise classes.",
+              "photo": "/images/templates/fitness-yoga-dance/barre-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The calmest hour of my week, and the strongest my back has felt in years.",
+              "name": "Fiona R.",
+              "detail": "Reformer Foundations",
+              "rating": 5
+            },
+            {
+              "quote": "Mpho’s Yin class has fixed my sleep.",
+              "name": "Zinhle M.",
+              "detail": "Yin & Breath",
+              "rating": 5
+            },
+            {
+              "quote": "I came for barre and stayed for the people.",
+              "name": "Carmen D.",
+              "detail": "Barre",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "home:promise": {
+          "signature": "Lara Jacobs, founder"
+        },
+        "classes:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "timetable:week": {
+          "classes": [
+            {
+              "day": "Monday",
+              "start": "06:30",
+              "end": "07:20",
+              "name": "Reformer Foundations",
+              "instructor": "Lara",
+              "level": "Beginner"
+            },
+            {
+              "day": "Monday",
+              "start": "18:00",
+              "end": "19:00",
+              "name": "Slow Flow Yoga",
+              "instructor": "Mpho",
+              "level": "All levels"
+            },
+            {
+              "day": "Tuesday",
+              "start": "07:00",
+              "end": "07:50",
+              "name": "Reformer Sculpt",
+              "instructor": "Lara",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Tuesday",
+              "start": "18:30",
+              "end": "19:20",
+              "name": "Barre",
+              "instructor": "Jess",
+              "level": "All levels"
+            },
+            {
+              "day": "Wednesday",
+              "start": "06:30",
+              "end": "07:30",
+              "name": "Vinyasa",
+              "instructor": "Mpho",
+              "level": "Intermediate"
+            },
+            {
+              "day": "Wednesday",
+              "start": "19:00",
+              "end": "20:00",
+              "name": "Contemporary Dance",
+              "instructor": "Jess",
+              "level": "All levels"
+            },
+            {
+              "day": "Thursday",
+              "start": "07:00",
+              "end": "07:50",
+              "name": "Reformer Foundations",
+              "instructor": "Lara",
+              "level": "Beginner"
+            },
+            {
+              "day": "Thursday",
+              "start": "18:00",
+              "end": "19:15",
+              "name": "Yin & Breath",
+              "instructor": "Mpho",
+              "level": "All levels"
+            },
+            {
+              "day": "Saturday",
+              "start": "08:00",
+              "end": "09:00",
+              "name": "Weekend Flow",
+              "instructor": "Mpho",
+              "level": "All levels"
+            },
+            {
+              "day": "Sunday",
+              "start": "09:00",
+              "end": "09:50",
+              "name": "Reformer Sculpt",
+              "instructor": "Lara",
+              "level": "Intermediate"
+            }
+          ]
+        },
+        "timetable:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "pricing:passes": {
+          "items": [
+            {
+              "name": "Intro offer",
+              "price": 35000,
+              "from": false,
+              "inclusions": "3 classes in 14 days\nAny class type",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Start here",
+              "buttonHref": "/new"
+            },
+            {
+              "name": "Single class",
+              "price": 16000,
+              "from": false,
+              "inclusions": "Yoga or barre\nReformer R220",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "10 classes",
+              "price": 175000,
+              "from": false,
+              "inclusions": "Valid for 3 months\nYoga, reformer and barre",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Buy",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Unlimited monthly",
+              "price": 145000,
+              "from": false,
+              "inclusions": "All classes\nPriority booking",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Join",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "pricing:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "new:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "teachers:team": {
+          "people": [
+            {
+              "name": "Lara",
+              "role": "Founder & pilates lead",
+              "bio": "Comprehensive reformer certification; ten years teaching.",
+              "photo": "/images/templates/fitness-yoga-dance/teacher-1600.webp"
+            },
+            {
+              "name": "Mpho",
+              "role": "Yoga teacher",
+              "bio": "500-hour trained in vinyasa and yin.",
+              "photo": "/images/templates/fitness-yoga-dance/calm-1600.webp"
+            },
+            {
+              "name": "Jess",
+              "role": "Barre & dance",
+              "bio": "Former company dancer.",
+              "photo": "/images/templates/fitness-yoga-dance/barre-1600.webp"
+            }
+          ]
+        },
+        "teachers:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "faqs:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "booking:contact": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "071 000 0015",
+          "whatsapp": "071 000 0015",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "3 Kloof Nek Road, Gardens, Cape Town",
+          "phone": "021 000 0015",
+          "whatsapp": "071 000 0015",
+          "instagram": "stillpointstudio",
+          "hours": "Mon–Fri 06:00–20:00\nSat–Sun 07:30–12:30"
+        },
+        "home:promo": {
+          "text": "New here? Three classes for R350 in your first 14 days."
+        }
+      }
+    }
   }
 }

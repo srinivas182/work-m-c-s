@@ -25,3 +25,4 @@ import '@fontsource-variable/newsreader';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/figtree';
+import '@fontsource-variable/big-shoulders';

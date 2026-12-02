@@ -1,5 +1,5 @@
 import type { BlockDefinition } from '../types';
-import { EmptyHint, Heading, Section } from './shared';
+import { EmptyHint, Heading, Section, SignatureHeading } from './shared';
 
 const DAYS = [
   'Monday',
@@ -27,6 +27,60 @@ export interface ClassTimetableProps extends Record<string, unknown> {
   note: string;
   bookLabel: string;
   bookHref: string;
+  /** Sprint 44 (Signature): `agenda` — the week as a printed programme, a day per row, the times set large. */
+  layout?: 'grid' | 'agenda';
+  kicker?: string;
+}
+
+/** Signature — agenda: each day with classes, its sessions in ruled rows (time, class, teacher, level). */
+function Agenda({
+  p,
+  days,
+}: {
+  p: ClassTimetableProps;
+  days: { day: string; classes: TimetableClass[] }[];
+}) {
+  return (
+    <ol className="mt-14 border-t border-[var(--s-border)]">
+      {days.map(({ day, classes }) => (
+        <li
+          key={day}
+          className="grid gap-4 border-b border-[var(--s-border)] py-8 lg:grid-cols-[220px_1fr] lg:gap-10"
+        >
+          <h3 className="s-card-title">{day}</h3>
+          <ul className="grid gap-5">
+            {classes.map((c, i) => (
+              <li
+                key={i}
+                className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-5 gap-y-1 sm:grid-cols-[7rem_1fr_auto]"
+              >
+                <span className="s-menu-price">
+                  {c.start}
+                  {c.end && (
+                    <span className="block text-sm font-normal text-[var(--s-fg-muted)]">
+                      to {c.end}
+                    </span>
+                  )}
+                </span>
+                <span>
+                  <span className="s-menu-name block">{c.name}</span>
+                  {c.instructor && (
+                    <span className="text-[var(--s-fg-muted)]">with {c.instructor}</span>
+                  )}
+                </span>
+                {c.level && (
+                  <span className="col-start-2 w-fit rounded-full border border-[var(--s-border)] px-3 py-1 text-xs font-semibold tracking-wide uppercase sm:col-start-auto">
+                    {c.level}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+      {p.note && <p className="pt-6 text-[var(--s-fg-muted)]">{p.note}</p>}
+    </ol>
+  );
 }
 
 function ClassCard({ c }: { c: TimetableClass }) {
@@ -79,6 +133,15 @@ export const ClassTimetable: BlockDefinition<ClassTimetableProps> = {
     note: { kind: 'text', inline: true, label: 'Note (e.g. public holiday times)', max: 160 },
     bookLabel: { kind: 'text', label: 'Booking button text', max: 30 }, // panel only: the button is hidden until it has a link
     bookHref: { kind: 'link', label: 'Booking button goes to (leave empty to hide it)' },
+    layout: {
+      kind: 'select',
+      label: 'Look',
+      options: [
+        { value: 'grid', label: 'The week at a glance' },
+        { value: 'agenda', label: 'A printed programme, a day per row (Signature)' },
+      ],
+    },
+    kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
   },
   isEmpty: (p) => p.classes.length === 0,
   defaults: {
@@ -88,6 +151,8 @@ export const ClassTimetable: BlockDefinition<ClassTimetableProps> = {
     note: '',
     bookLabel: 'Book a place',
     bookHref: '',
+    layout: 'grid',
+    kicker: '',
   },
   render: (p, site) => {
     const byDay = DAYS.map((day) => ({
@@ -96,6 +161,24 @@ export const ClassTimetable: BlockDefinition<ClassTimetableProps> = {
         .filter((c) => c.day === day)
         .sort((a, b) => String(a.start).localeCompare(String(b.start))),
     }));
+    if (p.layout === 'agenda' && p.classes.length > 0) {
+      return (
+        <Section>
+          <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
+            {p.heading}
+          </SignatureHeading>
+          <Agenda p={p} days={byDay.filter((d) => d.classes.length > 0)} />
+          {p.bookHref && (
+            <a
+              href={site.editing ? undefined : p.bookHref}
+              className="s-btn mt-10 inline-flex min-h-13 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-8 font-semibold text-[var(--s-on-brand)]"
+            >
+              {p.bookLabel || 'Book a place'}
+            </a>
+          )}
+        </Section>
+      );
+    }
     return (
       <Section tone="surface">
         <Heading intro={p.intro}>{p.heading}</Heading>

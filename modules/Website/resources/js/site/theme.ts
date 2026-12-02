@@ -53,7 +53,7 @@ export const FONT_PAIRINGS: Record<string, FontPairing> = {
       "'Cormorant Garamond Variable', 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Cormorant Garamond Fallback Android', 'Cormorant Garamond Fallback Times', Georgia, serif",
     body: "'Manrope Variable', Manrope, 'Manrope Fallback', 'Manrope Fallback Android', system-ui, sans-serif",
   },
-  // Sprint 45: a book-face serif with a crisp grotesque, and a lively grotesque for busy shops.
+  // Sprint 44: a book-face serif with a crisp grotesque, and a lively grotesque for busy shops.
   apothecary: {
     display:
       "'Newsreader Variable', Newsreader, 'Newsreader Fallback', 'Newsreader Fallback Android', 'Newsreader Fallback Times', Georgia, serif",
@@ -63,6 +63,11 @@ export const FONT_PAIRINGS: Record<string, FontPairing> = {
     display:
       "'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Bricolage Grotesque Fallback', 'Bricolage Grotesque Fallback Android', system-ui, sans-serif",
     body: "'Figtree Variable', Figtree, 'Figtree Fallback', 'Figtree Fallback Android', system-ui, sans-serif",
+  },
+  athletic: {
+    display:
+      "'Big Shoulders Variable', 'Big Shoulders', 'Big Shoulders Fallback', 'Big Shoulders Fallback Android', system-ui, sans-serif",
+    body: "'Inter Variable', Inter, 'Inter Fallback', 'Inter Fallback Android', system-ui, sans-serif",
   },
   technical: {
     display:

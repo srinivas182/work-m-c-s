@@ -1,4 +1,4 @@
-"""Beauty supplies — Signature (Sprint 45): skin care brand, beauty supply store, salon wholesale.
+"""Beauty supplies — Signature (Sprint 44): skin care brand, beauty supply store, salon wholesale.
 
 Three shops, three looks: an apothecary brand on a pale marula ground (Newsreader & Instrument Sans, square corners,
 a two-photo campaign opening); a busy, colourful supply store (Bricolage Grotesque & Figtree, aubergine colour-block
@@ -285,7 +285,7 @@ t.button = ('Open a trade account', '/trade')
 t.sample('ProSalon Wholesale', 'Durban')
 t.footer_contact = dict(address='Unit 4, Springfield Park, Durban', phone='031 000 0012', whatsapp='071 000 0012',
                         email='orders@prosalon.co.za', hours='Mon–Fri 07:30–17:00\nSat 08:00–12:00')
-hero_img = t.img('hero', 'A stylist choosing colour from a wall of stock', 'A wall of professional colour, someone choosing (landscape)', 'hair colour shelves stylist', 'warehouse')
+hero_img = t.img('hero', 'A wall of professional colour stock', 'A wall of professional colour (landscape)', 'hair colour shelves stylist', 'warehouse')
 equipment = t.img('equipment', 'A salon with backwash chairs', 'Salon furniture and equipment installed', 'salon backwash chairs interior', 'armchair')
 colour = t.img('colour', 'Professional hair colour boxes', 'Professional hair colour products', 'professional hair dye boxes', 'palette')
 mixing = t.img('mixing', 'Colour being mixed in a bowl', 'A colourist mixing colour (portrait)', 'hair colour mixing bowl', 'palette')

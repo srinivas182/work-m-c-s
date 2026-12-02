@@ -3,20 +3,31 @@
   "key": "fitness-personal-trainer",
   "name": "Personal trainer",
   "position": 2,
-  "description": "Bold and personal, for trainers and coaches — in person and online.",
+  "description": "Signature portrait: a bold personal coach — a portrait with your results, ways to train, a clear process, online coaching, real-feeling results and a free first call.",
   "definition": {
     "branding": {
-      "primary": "#0F766E",
-      "secondary": "#F59E0B",
-      "font_pairing": "bold",
-      "corners": "soft"
+      "primary": "#1D3FBF",
+      "secondary": "#FF6A3D",
+      "font_pairing": "technical",
+      "corners": "soft",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "Training",
+          "label": "Ways to train",
           "type": "page",
-          "page": "training"
+          "page": "coaching"
+        },
+        {
+          "label": "Online",
+          "type": "page",
+          "page": "online"
+        },
+        {
+          "label": "Results",
+          "type": "page",
+          "page": "results"
         },
         {
           "label": "About",
@@ -24,12 +35,32 @@
           "page": "about"
         },
         {
-          "label": "Contact",
+          "label": "FAQs",
           "type": "page",
-          "page": "contact"
+          "page": "faqs"
+        },
+        {
+          "label": "Free call",
+          "type": "page",
+          "page": "consult"
         }
       ],
       "footer": [
+        {
+          "label": "Ways to train",
+          "type": "page",
+          "page": "coaching"
+        },
+        {
+          "label": "Food & habits",
+          "type": "page",
+          "page": "nutrition"
+        },
+        {
+          "label": "Free call",
+          "type": "page",
+          "page": "consult"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Personal trainer and online — strength and fat loss | {{business}}",
+        "seo_description": "One-to-one, small group and online coaching. Free 20-minute call to plan your start.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +94,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,91 +105,213 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Your goals. Your plan. Real results.",
-                "text": "One-to-one training in person or online, built around you.",
-                "primaryLabel": "Book a session",
-                "primaryHref": "/contact",
-                "secondaryLabel": "How it works",
-                "secondaryHref": "/training",
-                "facts": [],
+                "layout": "portrait",
+                "heading": "Get strong. Feel confident. Keep it for life.",
+                "text": "One-to-one and online coaching for busy people — a plan that fits your week, coaching that fixes your form, and someone in your corner.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/consult",
+                "secondaryLabel": "Ways to train",
+                "secondaryHref": "/coaching",
+                "facts": [
+                  {
+                    "text": "300+ clients coached"
+                  },
+                  {
+                    "text": "8 years coaching"
+                  },
+                  {
+                    "text": "4.9 average rating"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/fitness-personal-trainer/portrait-1600.webp",
-                    "alt": "A personal trainer in the gym"
+                    "alt": "{{business}} in the gym"
+                  },
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/greet-1600.webp",
+                    "alt": "A coach greeting a new client"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Personal trainer · Sandton & online"
               }
             },
             {
-              "id": "how",
-              "type": "FeatureGrid",
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "My promise",
+                "text": "No shouting, no crash diets, no shame. Just a plan you can actually follow — and the coaching to make it work.",
+                "signature": "",
+                "linkLabel": "My story",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "ways",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Ways to train",
+                "heading": "Coaching that fits your life",
+                "intro": "Every option starts with a free 20-minute call.",
+                "items": [
+                  {
+                    "title": "One-to-one",
+                    "text": "At the studio or your home, 45 or 60 minutes.",
+                    "image": "/images/templates/fitness-personal-trainer/one-to-one-1600.webp",
+                    "imageAlt": "Coaching a client through a dumbbell lift",
+                    "price": 0,
+                    "linkHref": "/coaching"
+                  },
+                  {
+                    "title": "Small group",
+                    "text": "Two to four friends, one coach, shared cost.",
+                    "image": "/images/templates/fitness-personal-trainer/outdoor-1600.webp",
+                    "imageAlt": "A client with a medicine ball, mid-session",
+                    "price": 0,
+                    "linkHref": "/coaching"
+                  },
+                  {
+                    "title": "Online coaching",
+                    "text": "Your plan in an app, weekly check-ins.",
+                    "image": "/images/templates/fitness-personal-trainer/online-1600.webp",
+                    "imageAlt": "Training at home with an online plan",
+                    "price": 0,
+                    "linkHref": "/online"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "process",
+              "type": "Steps",
               "version": 1,
               "props": {
                 "heading": "How it works",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "check",
-                    "title": "A plan for you",
-                    "text": "We start with your goals and build from there."
+                    "title": "Free call",
+                    "text": "We talk goals, history and what’s worked before."
                   },
                   {
-                    "icon": "calendar",
-                    "title": "Sessions that fit",
-                    "text": "In person, outdoors or online."
+                    "title": "Assessment",
+                    "text": "Movement, strength and a starting point."
                   },
                   {
-                    "icon": "star",
-                    "title": "Progress you can see",
-                    "text": "We track what matters to you."
+                    "title": "Your plan",
+                    "text": "Training and simple nutrition habits that fit your week."
+                  },
+                  {
+                    "title": "Check in",
+                    "text": "Weekly, so progress never stalls."
                   }
                 ]
               }
             },
             {
-              "id": "training",
-              "type": "ServicesPrices",
+              "id": "method",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Training",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "First session",
-                    "description": "Goals, assessment and a plan",
-                    "duration": "60 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "One-to-one session",
-                    "description": "",
-                    "duration": "60 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Online coaching",
-                    "description": "Plans and check-ins",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "note": ""
+                "heading": "Strength first, always",
+                "text": "Almost every goal — fat loss, energy, a stronger back, a better golf swing — gets easier when you get stronger. I build every plan around four or five big movements done well, then add conditioning and mobility.\n\nYou’ll always know why you’re doing an exercise, and what “good” looks like.",
+                "image": "/images/templates/fitness-personal-trainer/form-1600.webp",
+                "imageAlt": "A client focused between sets",
+                "imageSide": "left",
+                "buttonLabel": "How I coach",
+                "buttonHref": "/coaching",
+                "layout": "overlap",
+                "kicker": "The method",
+                "image2": "/images/templates/fitness-personal-trainer/support-1600.webp",
+                "image2Alt": "Spotting a client’s dumbbell press"
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "results",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Client results",
+                "heading": "What clients get",
                 "intro": "",
-                "layout": "side-by-side",
-                "items": []
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Stronger in 8 weeks",
+                    "text": "Most clients add 20% to their main lifts."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Less back pain",
+                    "text": "Core and hip work in every plan."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Three hours a week",
+                    "text": "Plans built around real diaries."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Food without rules",
+                    "text": "Habits, not meal plans you’ll quit."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Form you can trust",
+                    "text": "Video feedback between sessions."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "A coach on WhatsApp",
+                    "text": "Questions answered within a day."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Results"
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Packages",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Starter",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Assessment\n4 one-to-one sessions\nYour first plan",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a call",
+                    "buttonHref": "/consult"
+                  },
+                  {
+                    "name": "Transform 12",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "12 weeks\n2 sessions a week\nNutrition habits coaching\nWeekly check-ins",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book a call",
+                    "buttonHref": "/consult"
+                  },
+                  {
+                    "name": "Online",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Plan in the app\nVideo form checks\nWeekly check-in call",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a call",
+                    "buttonHref": "/online"
+                  }
+                ]
               }
             },
             {
@@ -166,33 +320,69 @@
               "version": 1,
               "props": {
                 "heading": "Client stories",
-                "items": []
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Clients"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "I’ve never trained before. Is that OK?",
+                    "answer": "Most of my clients hadn’t. We start where you are."
+                  },
+                  {
+                    "question": "Do you come to my home?",
+                    "answer": "Yes, in Sandton, Bryanston and Rosebank — I bring the kit."
+                  },
+                  {
+                    "question": "Will I get a meal plan?",
+                    "answer": "You’ll get simple habits and recipes rather than a strict plan."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Beginners, home sessions and food.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "consult",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Ready to start?",
-                "text": "Book your first session.",
-                "buttonLabel": "Book a session",
-                "buttonHref": "/contact"
+                "heading": "Your first step is a free call.",
+                "text": "20 minutes, no pressure — just a plan for where to start.",
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/consult",
+                "kicker": "Start",
+                "image": "/images/templates/fitness-personal-trainer/cta-1600.webp",
+                "imageAlt": "A strong finish to a session"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
             }
           ]
         }
       },
       {
-        "key": "training",
-        "title": "Training",
-        "slug": "training",
+        "key": "coaching",
+        "title": "Ways to train",
+        "slug": "coaching",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -204,66 +394,332 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "training",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Ways to train",
+                "text": "At the studio, at home, outdoors or online.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/consult",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/one-to-one-1600.webp",
+                    "alt": "Coaching a client through a dumbbell lift"
+                  },
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/plan-1600.webp",
+                    "alt": "Helping a client up after a set"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Training",
+                "heading": "Prices",
                 "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "name": "First session",
-                    "description": "Goals, assessment and a plan",
+                    "name": "One-to-one — 60 min",
+                    "description": "At the studio or your home.",
                     "duration": "60 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "One-to-one session",
+                    "name": "One-to-one — 45 min",
                     "description": "",
-                    "duration": "60 min",
+                    "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Partner session",
-                    "description": "Train with a friend",
-                    "duration": "60 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Online coaching",
-                    "description": "Plans and check-ins",
+                    "name": "Pack of 10 sessions",
+                    "description": "Valid for 3 months.",
                     "duration": "",
                     "price": 0,
                     "from": false
+                  },
+                  {
+                    "name": "Small group — per person",
+                    "description": "Two to four people.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Assessment",
+                    "description": "Movement screen, strength tests and a plan.",
+                    "duration": "75 min",
+                    "price": 0,
+                    "from": false
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "which",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Session packages",
-                "intro": "",
-                "items": []
+                "heading": "Which option is right for me?",
+                "text": "If you’re new to training, recovering from an injury or want the fastest progress, start one-to-one: two sessions a week for the first eight weeks. If you train well on your own but want a plan and accountability, online coaching gives you both at a lower price.\n\nSmall group sessions are ideal for friends or couples with similar goals — the energy is great and the cost is shared."
+              }
+            },
+            {
+              "id": "outdoor",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Small-group sessions",
+                "text": "Train with two or three friends: one coach, shared cost and plenty of energy — at the studio, or outdoors in Delta Park when the weather is kind.",
+                "image": "/images/templates/fitness-personal-trainer/outdoor-1600.webp",
+                "imageAlt": "A client with a medicine ball, mid-session",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "online",
+        "title": "Online coaching",
+        "slug": "online",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Online coaching",
+                "text": "Your plan in an app, video form checks and a weekly call.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/consult",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/online-1600.webp",
+                    "alt": "Training at home with an online plan"
+                  },
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/couple-1600.webp",
+                    "alt": "A side plank at home, following an online plan"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How online coaching works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Free call",
+                    "text": "Goals, equipment and schedule."
+                  },
+                  {
+                    "title": "Your programme",
+                    "text": "In the app, with videos for every exercise."
+                  },
+                  {
+                    "title": "Train & film",
+                    "text": "Send clips for form feedback."
+                  },
+                  {
+                    "title": "Weekly check-in",
+                    "text": "A 15-minute call to adjust the plan."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "included",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What’s included",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "phone",
+                    "title": "Training app",
+                    "text": "Workouts, videos and progress charts."
+                  },
+                  {
+                    "icon": "camera",
+                    "title": "Form checks",
+                    "text": "Feedback on your videos within 24 hours."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "WhatsApp support",
+                    "text": "Questions answered within a day."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Weekly call",
+                    "text": "15 minutes to review and adjust."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "home-gym",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "No gym? No problem",
+                "text": "Plans can use a full gym, a pair of dumbbells, or just your body weight and a resistance band.",
+                "image": "/images/templates/fitness-personal-trainer/couple-1600.webp",
+                "imageAlt": "A side plank at home, following an online plan",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "nutrition",
+        "title": "Food & habits",
+        "slug": "nutrition",
+        "is_home": false,
+        "seo_title": "Nutrition habits for training — no strict diets",
+        "seo_description": "Five simple food habits that make training work, and how to meal prep in an hour.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Food without rules",
+                "text": "Simple habits that make training pay off.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/consult",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/meals-1600.webp",
+                    "alt": "Simple meal prep in containers"
+                  },
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/plan-1600.webp",
+                    "alt": "Helping a client up after a set"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "habits",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Five habits that matter more than any diet",
+                "text": "Eat protein at every meal — a palm-sized portion of meat, fish, eggs, beans or yoghurt. Fill half your plate with vegetables. Drink water before coffee. Prepare two or three lunches on a Sunday. And sleep seven hours on most nights.\n\nI don’t hand out strict meal plans because almost nobody follows them for long. Instead, we add one habit at a time and track how it’s going in your weekly check-in."
+              }
+            },
+            {
+              "id": "prep",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Sunday meal prep",
+                "text": "An hour on Sunday saves money and decisions all week: a tray of roast vegetables, a pot of rice or beans, and a protein for three lunches.",
+                "image": "/images/templates/fitness-personal-trainer/meals-1600.webp",
+                "imageAlt": "Simple meal prep in containers",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
             }
           ]
         }
@@ -283,48 +739,109 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Hi, I’m Kagiso",
+                "text": "Personal trainer since 2018, helping busy people get strong.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/consult",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/portrait-1600.webp",
+                    "alt": "{{business}} in the gym"
+                  },
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/form-1600.webp",
+                    "alt": "A client focused between sets"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
               "id": "story",
-              "type": "ImageText",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "About me",
-                "text": "Tell clients about your background, your qualifications and how you train people.",
-                "image": "/images/templates/fitness-personal-trainer/session-1600.webp",
-                "imageAlt": "A training session",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "My story",
+                "text": "I started training to fix a bad back from years of desk work. A good coach changed everything — and I decided that’s what I wanted to be. Since 2018 I’ve coached more than 300 people, from first-timers to marathon runners.\n\nI believe in strength training for everyone, simple food habits and never making anyone feel out of place in a gym."
               }
             },
             {
-              "id": "accred",
+              "id": "accreditations",
               "type": "Accreditations",
               "version": 1,
               "props": {
                 "heading": "Qualifications",
-                "intro": "Add your qualifications and registrations.",
-                "items": []
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Registered with REPSSA",
+                    "logo": "",
+                    "detail": "Personal trainer, level 5"
+                  },
+                  {
+                    "name": "Strength & conditioning certificate",
+                    "logo": "",
+                    "detail": ""
+                  },
+                  {
+                    "name": "Pre- and post-natal training",
+                    "logo": "",
+                    "detail": ""
+                  },
+                  {
+                    "name": "First aid & CPR",
+                    "logo": "",
+                    "detail": "Renewed every two years"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "approach",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Coaching, not cheering",
+                "text": "You’ll get clear instructions, honest feedback and a plan that adapts — not just someone counting reps.",
+                "image": "/images/templates/fitness-personal-trainer/support-1600.webp",
+                "imageAlt": "Spotting a client’s dumbbell press",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "results",
+        "title": "Results",
+        "slug": "results",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -336,9 +853,201 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a session",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Client results",
+                "text": "Real people, real diaries, steady progress.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/consult",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/greet-1600.webp",
+                    "alt": "A coach greeting a new client"
+                  },
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/support-1600.webp",
+                    "alt": "Spotting a client’s dumbbell press"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Client stories",
+                "items": [],
+                "real": "not-yet"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "By the numbers",
+                "note": "",
+                "items": [
+                  {
+                    "value": "300+",
+                    "label": "clients coached"
+                  },
+                  {
+                    "value": "20%",
+                    "label": "average strength gain in 8 weeks"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average rating"
+                  },
+                  {
+                    "value": "8",
+                    "label": "years coaching"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "FAQs",
+                "text": "Training, booking and payment.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/consult",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/plan-1600.webp",
+                    "alt": "Helping a client up after a set"
+                  },
+                  {
+                    "src": "/images/templates/fitness-personal-trainer/one-to-one-1600.webp",
+                    "alt": "Coaching a client through a dumbbell lift"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "I’ve never trained. Is that OK?",
+                    "answer": "Yes — we start where you are."
+                  },
+                  {
+                    "question": "Do you come to my home?",
+                    "answer": "In Sandton, Bryanston and Rosebank."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "EFT or card, per pack or monthly."
+                  },
+                  {
+                    "question": "What if I miss a session?",
+                    "answer": "Free to move with 24 hours’ notice."
+                  },
+                  {
+                    "question": "Do you train women during pregnancy?",
+                    "answer": "Yes — I’m qualified in pre- and post-natal training."
+                  },
+                  {
+                    "question": "Can I train with a friend?",
+                    "answer": "Yes, in small group sessions."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "consult",
+        "title": "Free call",
+        "slug": "consult",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free call",
+                "buttonHref": "/consult",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -346,8 +1055,9 @@
               "type": "BookOnline",
               "version": 1,
               "props": {
-                "heading": "Book online",
-                "intro": "Choose a service and a time that suits you.",
+                "mode": "appointments",
+                "heading": "Book a free 20-minute call",
+                "intro": "Choose a time that suits you.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -358,8 +1068,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Get in touch",
-                "intro": "Message me to book your first session.",
+                "heading": "Or message me",
+                "intro": "I reply within a day.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -370,11 +1080,238 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "One-to-one and online coaching for strength, fat loss and confidence — in Sandton, at home or anywhere."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Coach Kagiso",
+      "place": "Sandton",
+      "blocks": {
+        "home:ways": {
+          "items": [
+            {
+              "title": "One-to-one",
+              "text": "At the studio or your home, 45 or 60 minutes.",
+              "image": "/images/templates/fitness-personal-trainer/one-to-one-1600.webp",
+              "imageAlt": "Coaching a client through a dumbbell lift",
+              "price": 45000,
+              "linkHref": "/coaching"
+            },
+            {
+              "title": "Small group",
+              "text": "Two to four friends, one coach, shared cost.",
+              "image": "/images/templates/fitness-personal-trainer/outdoor-1600.webp",
+              "imageAlt": "A client with a medicine ball, mid-session",
+              "price": 22000,
+              "linkHref": "/coaching"
+            },
+            {
+              "title": "Online coaching",
+              "text": "Your plan in an app, weekly check-ins.",
+              "image": "/images/templates/fitness-personal-trainer/online-1600.webp",
+              "imageAlt": "Training at home with an online plan",
+              "price": 120000,
+              "linkHref": "/online"
+            }
+          ]
+        },
+        "home:packages": {
+          "items": [
+            {
+              "name": "Starter",
+              "price": 169000,
+              "from": false,
+              "inclusions": "Assessment\n4 one-to-one sessions\nYour first plan",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/consult"
+            },
+            {
+              "name": "Transform 12",
+              "price": 960000,
+              "from": false,
+              "inclusions": "12 weeks\n2 sessions a week\nNutrition habits coaching\nWeekly check-ins",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/consult"
+            },
+            {
+              "name": "Online",
+              "price": 120000,
+              "from": false,
+              "inclusions": "Plan in the app\nVideo form checks\nWeekly check-in call",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/online"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Down 11 kg in five months and I can do push-ups from the floor for the first time in my life.",
+              "name": "Naledi K.",
+              "detail": "Transform 12",
+              "rating": 5
+            },
+            {
+              "quote": "Kagiso fixed my squat and my back pain in the same month.",
+              "name": "Johan P.",
+              "detail": "One-to-one",
+              "rating": 5
+            },
+            {
+              "quote": "Online coaching that actually feels personal.",
+              "name": "Amina S.",
+              "detail": "Online coaching",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        },
+        "home:promise": {
+          "signature": "Kagiso Ndlovu, personal trainer"
+        },
+        "coaching:prices": {
+          "items": [
+            {
+              "name": "One-to-one — 60 min",
+              "description": "At the studio or your home.",
+              "duration": "60 min",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "One-to-one — 45 min",
+              "description": "",
+              "duration": "45 min",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Pack of 10 sessions",
+              "description": "Valid for 3 months.",
+              "duration": "",
+              "price": 420000,
+              "from": false
+            },
+            {
+              "name": "Small group — per person",
+              "description": "Two to four people.",
+              "duration": "60 min",
+              "price": 22000,
+              "from": false
+            },
+            {
+              "name": "Assessment",
+              "description": "Movement screen, strength tests and a plan.",
+              "duration": "75 min",
+              "price": 55000,
+              "from": false
+            }
+          ]
+        },
+        "coaching:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        },
+        "online:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        },
+        "nutrition:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        },
+        "about:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        },
+        "results:reviews": {
+          "items": [
+            {
+              "quote": "Down 11 kg in five months and I can do push-ups from the floor.",
+              "name": "Naledi K.",
+              "detail": "Transform 12",
+              "rating": 5
+            },
+            {
+              "quote": "Fixed my squat and my back pain in the same month.",
+              "name": "Johan P.",
+              "detail": "One-to-one",
+              "rating": 5
+            },
+            {
+              "quote": "Online coaching that actually feels personal.",
+              "name": "Amina S.",
+              "detail": "Online coaching",
+              "rating": 5
+            },
+            {
+              "quote": "At 58 I’m stronger than I was at 40.",
+              "name": "Brenda L.",
+              "detail": "Small group",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "results:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        },
+        "consult:contact": {
+          "address": "Sandton Fitness Studio, 9 Rivonia Road",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "email": ""
+        },
+        "consult:footer": {
+          "address": "Training at Sandton Fitness Studio, 9 Rivonia Road — or at your home",
+          "phone": "071 000 0014",
+          "whatsapp": "071 000 0014",
+          "instagram": "coachkagiso",
+          "hours": "Mon–Fri 05:30–19:30\nSat 07:00–12:00"
+        }
+      }
+    }
   }
 }

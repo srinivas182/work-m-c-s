@@ -12,7 +12,8 @@ import { gzipSync } from 'node:zlib';
 
 const FIRST_LOAD_KB = 225; // a ceiling that only comes down (target 170)
 const PAGE_KB = 60;
-const HEAVY = { 'Website/resources/js/pages/Editor.tsx': 200, 'Website/resources/js/pages/Branding.tsx': 80, 'Platform/resources/js/pages/DesignSystem.tsx': 80, 'Website/resources/js/pages/Preview.tsx': 40, 'Website/resources/js/pages/TemplatePreview.tsx': 40 };
+const HEAVY = { 'Website/resources/js/pages/Editor.tsx': 210, 'Website/resources/js/pages/Branding.tsx': 80, 'Platform/resources/js/pages/DesignSystem.tsx': 80, 'Website/resources/js/pages/Preview.tsx': 44, 'Website/resources/js/pages/TemplatePreview.tsx': 44 };
+// Sprint 44–45: +10 KB / +4 KB for the Signature design library (14 hero layouts, product shelves, the class programme) that every preview renders.
 
 const manifest = JSON.parse(readFileSync('public/build/manifest.json', 'utf8'));
 const size = new Map();

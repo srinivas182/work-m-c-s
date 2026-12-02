@@ -131,7 +131,7 @@
                 "images": [
                   {
                     "src": "/images/templates/spa-wellness-practitioner/breath-1600.webp",
-                    "alt": "A guided breathing session"
+                    "alt": "A client meditating at home"
                   }
                 ],
                 "autoplay": false,
@@ -507,7 +507,7 @@
                 "heading": "Breathwork",
                 "text": "Simple techniques to calm your nervous system, practised together and taken home. Available online.",
                 "image": "/images/templates/spa-wellness-practitioner/breath-1600.webp",
-                "imageAlt": "A guided breathing session",
+                "imageAlt": "A client meditating at home",
                 "imageSide": "right",
                 "buttonLabel": "",
                 "buttonHref": ""

@@ -91,69 +91,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "fitness-gym-studio",
-    "slot": "class",
-    "link": "https://images.pexels.com/photos/8769176/pexels-photo-8769176.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/8769176/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fitness-gym-studio",
-    "slot": "floor",
-    "link": "https://images.pexels.com/photos/17227607/pexels-photo-17227607.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/empty-interior-of-gym-17227607/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fitness-gym-studio",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6998798/pexels-photo-6998798.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/african-american-sportsman-wearing-gloves-while-training-with-dumbbells-in-gym-6998798/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fitness-personal-trainer",
-    "slot": "portrait",
-    "link": "https://images.pexels.com/photos/33832204/pexels-photo-33832204.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/confident-woman-in-gym-exercise-pose-33832204/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fitness-personal-trainer",
-    "slot": "session",
-    "link": "https://images.pexels.com/photos/6456303/pexels-photo-6456303.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/black-coach-reaching-hand-to-woman-6456303/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "health-dental",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/16903641/pexels-photo-16903641.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/16903641/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "health-dental",
-    "slot": "room",
-    "link": "https://images.pexels.com/photos/3881161/pexels-photo-3881161.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/smiling-young-ethnic-female-patient-sitting-in-dental-chair-in-modern-clinic-3881161/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "health-doctor",
-    "slot": "consult",
-    "link": "https://images.pexels.com/photos/7578808/pexels-photo-7578808.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-medical-practitioner-showing-a-patient-paper-7578808/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "health-doctor",
-    "slot": "practice",
-    "link": "https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/modern-medical-reception-area-interior-design-33812025/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "hospitality-hotel",
     "slot": "garden",
     "link": "https://images.pexels.com/photos/5029310/pexels-photo-5029310.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -331,8 +268,8 @@
   {
     "template": "spa-day-spa",
     "slot": "treat-1",
-    "link": "https://images.pexels.com/photos/13899862/pexels-photo-13899862.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/woman-getting-a-beauty-treatment-13899862/",
+    "link": "https://images.pexels.com/photos/37229309/pexels-photo-37229309.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37229309/",
     "licence": "Pexels licence"
   },
   {
@@ -352,8 +289,8 @@
   {
     "template": "spa-wellness-practitioner",
     "slot": "portrait",
-    "link": "https://images.pexels.com/photos/8032744/pexels-photo-8032744.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/woman-in-black-activewear-meditating-indoors-8032744/",
+    "link": "https://images.pexels.com/photos/5085560/pexels-photo-5085560.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5085560/",
     "licence": "Pexels licence"
   },
   {
@@ -1176,20 +1113,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "health-physio",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/14797757/pexels-photo-14797757.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/14797757/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "health-physio",
-    "slot": "rehab",
-    "link": "https://images.pexels.com/photos/20860607/pexels-photo-20860607.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/20860607/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "spa-mobile-massage",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/6628649/pexels-photo-6628649.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -1215,20 +1138,6 @@
     "slot": "maker",
     "link": "https://images.pexels.com/photos/31964014/pexels-photo-31964014.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/traditional-basket-weaving-in-daura-nigeria-31964014/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fitness-yoga-dance",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/3775566/pexels-photo-3775566.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/group-of-women-doing-exercise-inside-the-building-3775566/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "fitness-yoga-dance",
-    "slot": "dance",
-    "link": "https://images.pexels.com/photos/5936039/pexels-photo-5936039.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/group-of-people-in-a-fitness-class-5936039/",
     "licence": "Pexels licence"
   },
   {
@@ -1479,8 +1388,8 @@
   {
     "template": "beauty-salon-wholesale",
     "slot": "retail",
-    "link": "https://images.pexels.com/photos/3992871/pexels-photo-3992871.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/3992871/",
+    "link": "https://images.pexels.com/photos/3993124/pexels-photo-3993124.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3993124/",
     "licence": "Pexels licence"
   },
   {
@@ -1619,8 +1528,8 @@
   {
     "template": "spa-day-spa",
     "slot": "couple",
-    "link": "https://images.pexels.com/photos/7365434/pexels-photo-7365434.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7365434/",
+    "link": "https://images.pexels.com/photos/37229317/pexels-photo-37229317.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37229317/",
     "licence": "Pexels licence"
   },
   {
@@ -1640,8 +1549,8 @@
   {
     "template": "spa-mobile-massage",
     "slot": "bridal",
-    "link": "https://images.pexels.com/photos/18120174/pexels-photo-18120174.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/18120174/",
+    "link": "https://images.pexels.com/photos/37229306/pexels-photo-37229306.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37229306/",
     "licence": "Pexels licence"
   },
   {
@@ -1703,15 +1612,15 @@
   {
     "template": "spa-wellness-practitioner",
     "slot": "breath",
-    "link": "https://images.pexels.com/photos/8436678/pexels-photo-8436678.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/8436678/",
+    "link": "https://images.pexels.com/photos/8032744/pexels-photo-8032744.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8032744/",
     "licence": "Pexels licence"
   },
   {
     "template": "spa-wellness-practitioner",
     "slot": "consult",
-    "link": "https://images.pexels.com/photos/3958375/pexels-photo-3958375.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/3958375/",
+    "link": "https://images.pexels.com/photos/5699451/pexels-photo-5699451.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5699451/",
     "licence": "Pexels licence"
   },
   {
@@ -2508,8 +2417,8 @@
   {
     "template": "beauty-salon-wholesale",
     "slot": "hero",
-    "link": "https://images.pexels.com/photos/3993125/pexels-photo-3993125.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/3993125/",
+    "link": "https://images.pexels.com/photos/3992871/pexels-photo-3992871.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3992871/",
     "licence": "Pexels licence"
   },
   {
@@ -2594,6 +2503,524 @@
     "slot": "lounge",
     "link": "https://images.pexels.com/photos/7750128/pexels-photo-7750128.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/7750128/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/4753995/pexels-photo-4753995.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4753995/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "strength",
+    "link": "https://images.pexels.com/photos/9958668/pexels-photo-9958668.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9958668/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "hiit",
+    "link": "https://images.pexels.com/photos/6388456/pexels-photo-6388456.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6388456/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "boxing",
+    "link": "https://images.pexels.com/photos/4761790/pexels-photo-4761790.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4761790/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "ride",
+    "link": "https://images.pexels.com/photos/6389503/pexels-photo-6389503.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6389503/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "crew",
+    "link": "https://images.pexels.com/photos/34043569/pexels-photo-34043569.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34043569/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "floor",
+    "link": "https://images.pexels.com/photos/6388373/pexels-photo-6388373.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6388373/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "push",
+    "link": "https://images.pexels.com/photos/6388382/pexels-photo-6388382.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6388382/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "rope",
+    "link": "https://images.pexels.com/photos/6388366/pexels-photo-6388366.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6388366/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "class",
+    "link": "https://images.pexels.com/photos/3775603/pexels-photo-3775603.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3775603/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "coach-1",
+    "link": "https://images.pexels.com/photos/6388460/pexels-photo-6388460.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6388460/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "coach-2",
+    "link": "https://images.pexels.com/photos/6388454/pexels-photo-6388454.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6388454/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "bag",
+    "link": "https://images.pexels.com/photos/9669473/pexels-photo-9669473.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9669473/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-gym-studio",
+    "slot": "weights",
+    "link": "https://images.pexels.com/photos/14289784/pexels-photo-14289784.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14289784/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "portrait",
+    "link": "https://images.pexels.com/photos/8612469/pexels-photo-8612469.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8612469/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "greet",
+    "link": "https://images.pexels.com/photos/6740314/pexels-photo-6740314.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6740314/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "one-to-one",
+    "link": "https://images.pexels.com/photos/6455911/pexels-photo-6455911.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6455911/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "outdoor",
+    "link": "https://images.pexels.com/photos/6455796/pexels-photo-6455796.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6455796/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "online",
+    "link": "https://images.pexels.com/photos/6496107/pexels-photo-6496107.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6496107/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "plan",
+    "link": "https://images.pexels.com/photos/6456303/pexels-photo-6456303.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6456303/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "form",
+    "link": "https://images.pexels.com/photos/33832201/pexels-photo-33832201.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33832201/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "support",
+    "link": "https://images.pexels.com/photos/6455906/pexels-photo-6455906.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6455906/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "meals",
+    "link": "https://images.pexels.com/photos/30635714/pexels-photo-30635714.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30635714/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "couple",
+    "link": "https://images.pexels.com/photos/6303478/pexels-photo-6303478.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6303478/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-personal-trainer",
+    "slot": "cta",
+    "link": "https://images.pexels.com/photos/33832204/pexels-photo-33832204.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33832204/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "flow",
+    "link": "https://images.pexels.com/photos/8436610/pexels-photo-8436610.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8436610/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "reformer",
+    "link": "https://images.pexels.com/photos/7480045/pexels-photo-7480045.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7480045/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/25599832/pexels-photo-25599832.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/25599832/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "yoga",
+    "link": "https://images.pexels.com/photos/8436587/pexels-photo-8436587.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8436587/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "pilates",
+    "link": "https://images.pexels.com/photos/18136885/pexels-photo-18136885.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18136885/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "barre",
+    "link": "https://images.pexels.com/photos/6303460/pexels-photo-6303460.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6303460/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "calm",
+    "link": "https://images.pexels.com/photos/8436691/pexels-photo-8436691.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8436691/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "teacher",
+    "link": "https://images.pexels.com/photos/29490926/pexels-photo-29490926.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29490926/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "mats",
+    "link": "https://images.pexels.com/photos/38470685/pexels-photo-38470685.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38470685/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "dance",
+    "link": "https://images.pexels.com/photos/39205165/pexels-photo-39205165.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39205165/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "group",
+    "link": "https://images.pexels.com/photos/8437076/pexels-photo-8437076.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8437076/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "hall",
+    "link": "https://images.pexels.com/photos/35215411/pexels-photo-35215411.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35215411/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "duo",
+    "link": "https://images.pexels.com/photos/6303463/pexels-photo-6303463.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6303463/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "fitness-yoga-dance",
+    "slot": "roll",
+    "link": "https://images.pexels.com/photos/8436574/pexels-photo-8436574.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8436574/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/3881161/pexels-photo-3881161.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3881161/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "mirror",
+    "link": "https://images.pexels.com/photos/3845744/pexels-photo-3845744.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3845744/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/5622242/pexels-photo-5622242.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5622242/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "dentist",
+    "link": "https://images.pexels.com/photos/19596247/pexels-photo-19596247.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19596247/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "checkup",
+    "link": "https://images.pexels.com/photos/16903641/pexels-photo-16903641.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16903641/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "whitening",
+    "link": "https://images.pexels.com/photos/6627703/pexels-photo-6627703.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6627703/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "family",
+    "link": "https://images.pexels.com/photos/5622248/pexels-photo-5622248.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5622248/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "care",
+    "link": "https://images.pexels.com/photos/3881296/pexels-photo-3881296.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3881296/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/3845729/pexels-photo-3845729.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3845729/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "model",
+    "link": "https://images.pexels.com/photos/4269365/pexels-photo-4269365.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4269365/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "tools",
+    "link": "https://images.pexels.com/photos/6627725/pexels-photo-6627725.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6627725/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-dental",
+    "slot": "calm",
+    "link": "https://images.pexels.com/photos/5430213/pexels-photo-5430213.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5430213/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/30677597/pexels-photo-30677597.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30677597/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "dr-1",
+    "link": "https://images.pexels.com/photos/7580257/pexels-photo-7580257.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7580257/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "bp",
+    "link": "https://images.pexels.com/photos/5721671/pexels-photo-5721671.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5721671/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "child",
+    "link": "https://images.pexels.com/photos/19963130/pexels-photo-19963130.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19963130/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "consult",
+    "link": "https://images.pexels.com/photos/7578798/pexels-photo-7578798.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7578798/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "chart",
+    "link": "https://images.pexels.com/photos/7578797/pexels-photo-7578797.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7578797/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "tablet",
+    "link": "https://images.pexels.com/photos/19957215/pexels-photo-19957215.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19957215/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "senior",
+    "link": "https://images.pexels.com/photos/6303645/pexels-photo-6303645.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6303645/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "script",
+    "link": "https://images.pexels.com/photos/7195122/pexels-photo-7195122.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7195122/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "desk",
+    "link": "https://images.pexels.com/photos/5452195/pexels-photo-5452195.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5452195/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-doctor",
+    "slot": "coat",
+    "link": "https://images.pexels.com/photos/7578800/pexels-photo-7578800.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7578800/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/14797757/pexels-photo-14797757.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14797757/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "stretch",
+    "link": "https://images.pexels.com/photos/5473215/pexels-photo-5473215.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5473215/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "knee",
+    "link": "https://images.pexels.com/photos/20860603/pexels-photo-20860603.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20860603/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "shoulder",
+    "link": "https://images.pexels.com/photos/5473182/pexels-photo-5473182.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5473182/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "back",
+    "link": "https://images.pexels.com/photos/5473179/pexels-photo-5473179.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5473179/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "tape",
+    "link": "https://images.pexels.com/photos/7339492/pexels-photo-7339492.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7339492/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "rehab",
+    "link": "https://images.pexels.com/photos/7339489/pexels-photo-7339489.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7339489/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "field",
+    "link": "https://images.pexels.com/photos/20860607/pexels-photo-20860607.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20860607/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "coach",
+    "link": "https://images.pexels.com/photos/4506074/pexels-photo-4506074.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4506074/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/37719628/pexels-photo-37719628.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37719628/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "arm",
+    "link": "https://images.pexels.com/photos/30483052/pexels-photo-30483052.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30483052/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "health-physio",
+    "slot": "taped",
+    "link": "https://images.pexels.com/photos/5794053/pexels-photo-5794053.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5794053/",
     "licence": "Pexels licence"
   }
 ]
