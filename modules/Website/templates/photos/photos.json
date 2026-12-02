@@ -322,62 +322,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "school-primary",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/28593054/pexels-photo-28593054.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/young-african-students-in-classroom-setting-28593054/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "school-primary",
-    "slot": "playground",
-    "link": "https://images.pexels.com/photos/29440634/pexels-photo-29440634.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/children-playing-soccer-in-rural-african-village-29440634/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "school-primary",
-    "slot": "reading",
-    "link": "https://images.pexels.com/photos/5905919/pexels-photo-5905919.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/black-teacher-with-kids-in-modern-classroom-5905919/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "school-high",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/34162710/pexels-photo-34162710.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/smiling-schoolchildren-in-uniform-share-a-moment-34162710/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "school-high",
-    "slot": "lab",
-    "link": "https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/2280549/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "school-high",
-    "slot": "matric",
-    "link": "https://images.pexels.com/photos/10604063/pexels-photo-10604063.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/people-in-black-academic-dress-10604063/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "skills-academy",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/31820972/pexels-photo-31820972.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/african-classroom-training-session-with-uniformed-students-31820972/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "skills-academy",
-    "slot": "class",
-    "link": "https://images.pexels.com/photos/5940713/pexels-photo-5940713.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/attentive-young-black-groupmates-using-laptop-while-preparing-for-exams-with-anonymous-teacher-5940713/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "funeral-home",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/7317671/pexels-photo-7317671.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -5863,6 +5807,300 @@
     "slot": "proud",
     "link": "https://images.pexels.com/photos/9518039/pexels-photo-9518039.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/9518039/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "hands",
+    "link": "https://images.pexels.com/photos/5905923/pexels-photo-5905923.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905923/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "teacher",
+    "link": "https://images.pexels.com/photos/5905919/pexels-photo-5905919.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905919/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "help",
+    "link": "https://images.pexels.com/photos/5905920/pexels-photo-5905920.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905920/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "desk",
+    "link": "https://images.pexels.com/photos/5905921/pexels-photo-5905921.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905921/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "board",
+    "link": "https://images.pexels.com/photos/5905925/pexels-photo-5905925.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905925/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "maths",
+    "link": "https://images.pexels.com/photos/5905470/pexels-photo-5905470.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905470/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "listen",
+    "link": "https://images.pexels.com/photos/5905471/pexels-photo-5905471.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905471/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "write",
+    "link": "https://images.pexels.com/photos/5905473/pexels-photo-5905473.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905473/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "friends",
+    "link": "https://images.pexels.com/photos/5905482/pexels-photo-5905482.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905482/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "work",
+    "link": "https://images.pexels.com/photos/5905486/pexels-photo-5905486.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905486/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "class",
+    "link": "https://images.pexels.com/photos/28593055/pexels-photo-28593055.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593055/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "smile",
+    "link": "https://images.pexels.com/photos/28593054/pexels-photo-28593054.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593054/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "field",
+    "link": "https://images.pexels.com/photos/29440634/pexels-photo-29440634.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29440634/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-primary",
+    "slot": "play",
+    "link": "https://images.pexels.com/photos/29440636/pexels-photo-29440636.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29440636/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/34162710/pexels-photo-34162710.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162710/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "row",
+    "link": "https://images.pexels.com/photos/34162709/pexels-photo-34162709.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162709/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "bags",
+    "link": "https://images.pexels.com/photos/34162711/pexels-photo-34162711.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162711/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "desks",
+    "link": "https://images.pexels.com/photos/34162712/pexels-photo-34162712.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162712/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "class",
+    "link": "https://images.pexels.com/photos/34162713/pexels-photo-34162713.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162713/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "study",
+    "link": "https://images.pexels.com/photos/34162714/pexels-photo-34162714.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162714/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "focus",
+    "link": "https://images.pexels.com/photos/34162715/pexels-photo-34162715.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162715/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "hall",
+    "link": "https://images.pexels.com/photos/34162716/pexels-photo-34162716.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162716/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "crowd",
+    "link": "https://images.pexels.com/photos/34162719/pexels-photo-34162719.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162719/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/34162718/pexels-photo-34162718.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162718/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "grads",
+    "link": "https://images.pexels.com/photos/10604068/pexels-photo-10604068.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10604068/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "capped",
+    "link": "https://images.pexels.com/photos/10604063/pexels-photo-10604063.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10604063/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "speech",
+    "link": "https://images.pexels.com/photos/10604066/pexels-photo-10604066.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10604066/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "school-high",
+    "slot": "ceremony",
+    "link": "https://images.pexels.com/photos/10604062/pexels-photo-10604062.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10604062/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/31820975/pexels-photo-31820975.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820975/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/31820970/pexels-photo-31820970.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820970/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "talk",
+    "link": "https://images.pexels.com/photos/31820971/pexels-photo-31820971.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820971/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "class",
+    "link": "https://images.pexels.com/photos/31820972/pexels-photo-31820972.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820972/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "desk",
+    "link": "https://images.pexels.com/photos/31820974/pexels-photo-31820974.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820974/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "explain",
+    "link": "https://images.pexels.com/photos/31820978/pexels-photo-31820978.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820978/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "mic",
+    "link": "https://images.pexels.com/photos/31820976/pexels-photo-31820976.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820976/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "books",
+    "link": "https://images.pexels.com/photos/31820977/pexels-photo-31820977.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31820977/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "lead",
+    "link": "https://images.pexels.com/photos/5940710/pexels-photo-5940710.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5940710/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "laptop",
+    "link": "https://images.pexels.com/photos/5940704/pexels-photo-5940704.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5940704/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "coder",
+    "link": "https://images.pexels.com/photos/5940708/pexels-photo-5940708.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5940708/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "pair",
+    "link": "https://images.pexels.com/photos/5940713/pexels-photo-5940713.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5940713/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "proud",
+    "link": "https://images.pexels.com/photos/5940722/pexels-photo-5940722.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5940722/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "skills-academy",
+    "slot": "study",
+    "link": "https://images.pexels.com/photos/5940715/pexels-photo-5940715.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5940715/",
     "licence": "Pexels licence"
   }
 ]
