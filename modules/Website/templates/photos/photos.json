@@ -728,41 +728,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "law-firm",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/1181406/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
-    "slot": "office",
-    "link": "https://images.pexels.com/photos/7534174/pexels-photo-7534174.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-contemporary-boardroom-in-office-7534174/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "accounting-practice",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/8296970/pexels-photo-8296970.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-person-examining-documents-8296970/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "accounting-practice",
-    "slot": "desk",
-    "link": "https://images.pexels.com/photos/7109316/pexels-photo-7109316.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-laptop-showing-graphs-7109316/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "business-services",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/5648033/pexels-photo-5648033.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/crop-black-male-executive-writing-on-paper-sheet-near-laptop-5648033/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "spa-mobile-massage",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/6628649/pexels-photo-6628649.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -4540,6 +4505,237 @@
     "slot": "cheer",
     "link": "https://images.pexels.com/photos/7793999/pexels-photo-7793999.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/7793999/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6077961/pexels-photo-6077961.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6077961/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "desk",
+    "link": "https://images.pexels.com/photos/8111888/pexels-photo-8111888.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8111888/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "documents",
+    "link": "https://images.pexels.com/photos/8729948/pexels-photo-8729948.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8729948/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "court",
+    "link": "https://images.pexels.com/photos/34817109/pexels-photo-34817109.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34817109/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "robe",
+    "link": "https://images.pexels.com/photos/34078756/pexels-photo-34078756.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34078756/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "partners",
+    "link": "https://images.pexels.com/photos/5668806/pexels-photo-5668806.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5668806/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "phone",
+    "link": "https://images.pexels.com/photos/5668791/pexels-photo-5668791.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5668791/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "flag",
+    "link": "https://images.pexels.com/photos/7841442/pexels-photo-7841442.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7841442/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "deal",
+    "link": "https://images.pexels.com/photos/7875867/pexels-photo-7875867.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7875867/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "scales",
+    "link": "https://images.pexels.com/photos/6077861/pexels-photo-6077861.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6077861/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "statue",
+    "link": "https://images.pexels.com/photos/7876148/pexels-photo-7876148.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7876148/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "pipe",
+    "link": "https://images.pexels.com/photos/7781900/pexels-photo-7781900.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7781900/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/7821702/pexels-photo-7821702.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7821702/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "calc",
+    "link": "https://images.pexels.com/photos/7821716/pexels-photo-7821716.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7821716/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "review",
+    "link": "https://images.pexels.com/photos/7821714/pexels-photo-7821714.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7821714/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "home",
+    "link": "https://images.pexels.com/photos/6694964/pexels-photo-6694964.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6694964/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "budget",
+    "link": "https://images.pexels.com/photos/7491011/pexels-photo-7491011.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7491011/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "woman",
+    "link": "https://images.pexels.com/photos/8297145/pexels-photo-8297145.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8297145/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "phone",
+    "link": "https://images.pexels.com/photos/6694868/pexels-photo-6694868.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6694868/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "suit",
+    "link": "https://images.pexels.com/photos/7821715/pexels-photo-7821715.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7821715/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "magnify",
+    "link": "https://images.pexels.com/photos/7821677/pexels-photo-7821677.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7821677/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "accounting-practice",
+    "slot": "plaid",
+    "link": "https://images.pexels.com/photos/6693652/pexels-photo-6693652.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6693652/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6693656/pexels-photo-6693656.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6693656/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "tablet",
+    "link": "https://images.pexels.com/photos/6694919/pexels-photo-6694919.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6694919/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "young",
+    "link": "https://images.pexels.com/photos/8297218/pexels-photo-8297218.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8297218/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "calc",
+    "link": "https://images.pexels.com/photos/8297351/pexels-photo-8297351.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8297351/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "caller",
+    "link": "https://images.pexels.com/photos/6693640/pexels-photo-6693640.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6693640/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "laptop",
+    "link": "https://images.pexels.com/photos/7821710/pexels-photo-7821710.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7821710/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "dakar",
+    "link": "https://images.pexels.com/photos/12179670/pexels-photo-12179670.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12179670/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "street",
+    "link": "https://images.pexels.com/photos/12179674/pexels-photo-12179674.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12179674/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "outdoors",
+    "link": "https://images.pexels.com/photos/13801544/pexels-photo-13801544.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13801544/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "cafe",
+    "link": "https://images.pexels.com/photos/3874040/pexels-photo-3874040.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3874040/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "business-services",
+    "slot": "lagos",
+    "link": "https://images.pexels.com/photos/30690402/pexels-photo-30690402.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30690402/",
     "licence": "Pexels licence"
   }
 ]

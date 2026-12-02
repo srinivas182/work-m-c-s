@@ -34,5 +34,6 @@ return [
         '1.0.0-rc.20' => ['website:install-templates'], // Sprint 50: spaza & grocery (corner shop, fresh market, wholesale) rebuilt in the Signature look
         '1.0.0-rc.21' => ['website:install-templates'], // Sprint 51: trades & home (builder, home services, solar) rebuilt in the Signature look
         '1.0.0-rc.22' => ['website:install-templates'], // Sprint 52: professional services (advisory, agency, coach) rebuilt in the Signature look
+        '1.0.0-rc.23' => ['website:install-templates'], // Sprint 53: legal & accounting (law firm, accountants, registrations) rebuilt in the Signature look
     ],
 ];

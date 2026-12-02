@@ -3,28 +3,54 @@
   "key": "business-services",
   "name": "Business registration & compliance",
   "position": 3,
-  "description": "Fast and friendly: company registration, B-BBEE, tax and compliance for new businesses.",
+  "description": "Signature ticket: a business registration service — an order ticket with the price, time and what’s included, company registration, tax and B-BBEE, tender-ready packs, annual returns and an order form.",
   "definition": {
     "branding": {
-      "primary": "#6D28D9",
-      "secondary": "#F59E0B",
+      "primary": "#DC2626",
+      "secondary": "#1F2937",
       "font_pairing": "friendly",
-      "corners": "round"
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "Prices",
+          "label": "Services & prices",
           "type": "page",
-          "page": "prices"
+          "page": "services"
         },
+        {
+          "label": "Tender-ready",
+          "type": "page",
+          "page": "tender"
+        },
+        {
+          "label": "Compliance plan",
+          "type": "page",
+          "page": "compliance"
+        },
+        {
+          "label": "Guides",
+          "type": "page",
+          "page": "guides"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        }
+      ],
+      "footer": [
         {
           "label": "Start",
           "type": "page",
           "page": "start"
-        }
-      ],
-      "footer": [
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Company registration, B-BBEE and compliance services",
-        "seo_description": null,
+        "seo_title": "Company registration online — CIPC, tax, B-BBEE and tender packs",
+        "seo_description": "Register a company in 48 hours for R1,450 all-in, plus tax numbers, B-BBEE affidavits, CSD and annual returns. Online, with real support.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +84,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Start my business",
+                "buttonLabel": "Register my company",
                 "buttonHref": "/start",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "See the pack",
+                "linkHref": "/tender",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -68,16 +107,124 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Register your business this week",
-                "text": "Company registration, tax numbers, B-BBEE certificates and bank-ready documents — done for you, explained simply.",
-                "primaryLabel": "Start my business",
+                "layout": "ticket",
+                "heading": "Your company, registered by Friday.",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online at fixed prices, with a real person on WhatsApp the whole way.",
+                "primaryLabel": "Register my company",
                 "primaryHref": "/start",
-                "secondaryLabel": "Prices",
-                "secondaryHref": "/prices",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "secondaryLabel": "All services & prices",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "Company registered in 48 hours"
+                  },
+                  {
+                    "text": "R1,450 all-in, CIPC fees included"
+                  },
+                  {
+                    "text": "Online — no office visit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/hero-1600.webp",
+                    "alt": "A new business owner reviewing her documents"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Business registration · online"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Fixed prices",
+                "intro": "Prices include CIPC and government fees.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Company registration (Pty) Ltd",
+                    "description": "Name, MOI, shares and certificate.",
+                    "duration": "48 h",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Income tax & VAT registration",
+                    "description": "With SARS eFiling.",
+                    "duration": "3–5 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "B-BBEE affidavit",
+                    "description": "EME or QSE, commissioned.",
+                    "duration": "Same day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "CSD registration",
+                    "description": "Central Supplier Database.",
+                    "duration": "2 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Annual return",
+                    "description": "CIPC, per year.",
+                    "duration": "Same day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Director change",
+                    "description": "CoR39 filing.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "packs",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Popular packs",
+                "heading": "Everything for your next step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Start-up pack",
+                    "text": "Company, tax number and bank letter.",
+                    "image": "/images/templates/business-services/lagos-1600.webp",
+                    "imageAlt": "Two founders smiling at their laptops",
+                    "price": 0,
+                    "linkHref": "/start"
+                  },
+                  {
+                    "title": "Tender-ready pack",
+                    "text": "Company, tax, B-BBEE and CSD.",
+                    "image": "/images/templates/business-services/calc-1600.webp",
+                    "imageAlt": "Working out the numbers for a tender",
+                    "price": 0,
+                    "linkHref": "/tender"
+                  },
+                  {
+                    "title": "Compliance plan",
+                    "text": "Annual returns, B-BBEE and tax, every year.",
+                    "image": "/images/templates/business-services/laptop-1600.webp",
+                    "imageAlt": "Completing an application online",
+                    "price": 0,
+                    "linkHref": "/compliance"
+                  }
+                ]
               }
             },
             {
@@ -89,117 +236,79 @@
                 "intro": "",
                 "items": [
                   {
-                    "title": "Tell us about your business",
-                    "text": "Name ideas, directors and what you’ll do."
+                    "title": "Order online",
+                    "text": "Five minutes, from your phone."
                   },
                   {
-                    "title": "We register",
-                    "text": "CIPC, SARS and the paperwork."
+                    "title": "Send your ID",
+                    "text": "A clear photo is enough."
                   },
                   {
-                    "title": "You’re ready",
-                    "text": "Documents to open a bank account and tender."
+                    "title": "We file",
+                    "text": "With CIPC, SARS and CSD."
+                  },
+                  {
+                    "title": "Done",
+                    "text": "Documents in your inbox and WhatsApp."
                   }
                 ]
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Popular services",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Company registration",
-                    "description": "CIPC, with share certificates",
-                    "duration": "1–5 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Name reservation",
-                    "description": "Up to four names",
-                    "duration": "1–2 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "B-BBEE affidavit",
-                    "description": "EME and QSE",
-                    "duration": "Same day",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Tax and VAT registration",
-                    "description": "SARS",
-                    "duration": "1–2 weeks",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "CSD registration",
-                    "description": "Central Supplier Database, for tenders",
-                    "duration": "1–2 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Annual returns",
-                    "description": "CIPC, to stay compliant",
-                    "duration": "1 day",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "done-for-you",
+              "id": "real",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Done for you, explained simply",
-                "text": "Introduce the people who help: what they’ve registered, the languages they speak, and how quickly they answer.",
-                "image": "/images/templates/business-services/hero-1600.webp",
-                "imageAlt": "A young entrepreneur signing documents",
-                "imageSide": "right",
-                "buttonLabel": "Start my business",
-                "buttonHref": "/start"
+                "heading": "Real people, not a portal",
+                "text": "Every order has a named consultant who WhatsApps you when each step is done — and answers when you’re unsure which option is right for your business.",
+                "image": "/images/templates/business-services/young-1600.webp",
+                "imageAlt": "A young entrepreneur working through her paperwork",
+                "imageSide": "left",
+                "buttonLabel": "Talk to a consultant",
+                "buttonHref": "/start",
+                "layout": "overlap",
+                "kicker": "Support",
+                "image2": "/images/templates/business-services/tablet-1600.webp",
+                "image2Alt": "Checking registration documents on a tablet"
               }
             },
             {
-              "id": "bundles",
-              "type": "Packages",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Bundles",
-                "intro": "",
+                "heading": "Since 2016",
+                "note": "",
                 "items": [
                   {
-                    "name": "Starter",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Company registration, tax number and B-BBEE affidavit",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Start",
-                    "buttonHref": "/start"
+                    "value": "18,000+",
+                    "label": "companies registered"
                   },
                   {
-                    "name": "Tender-ready",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Starter, plus CSD, tax clearance and a company profile",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Start",
-                    "buttonHref": "/start"
+                    "value": "48 h",
+                    "label": "average registration"
+                  },
+                  {
+                    "value": "4.8",
+                    "label": "Google rating"
+                  },
+                  {
+                    "value": "9",
+                    "label": "provinces served"
                   }
                 ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
@@ -210,42 +319,56 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Can I do this from home?",
-                    "answer": "Yes — send documents on WhatsApp or email."
+                    "question": "Do I need to visit an office?",
+                    "answer": "No — everything is online."
                   },
                   {
-                    "question": "What do I need?",
-                    "answer": "Certified IDs of directors and proof of address."
+                    "question": "What do you need from me?",
+                    "answer": "Your ID and up to four company names."
                   },
                   {
-                    "question": "How fast is it?",
-                    "answer": "Most companies are registered within a week."
+                    "question": "Are CIPC fees included?",
+                    "answer": "Yes, every price is all-in."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Visits, documents and fees.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
-              "id": "reviews",
-              "type": "Testimonials",
+              "id": "go",
+              "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "What business owners say",
-                "items": []
+                "heading": "Ready to make it official?",
+                "text": "Order in five minutes — registered in 48 hours.",
+                "buttonLabel": "Register my company",
+                "buttonHref": "/start",
+                "layout": "photo",
+                "kicker": "Start",
+                "image": "/images/templates/business-services/outdoors-1600.webp",
+                "imageAlt": "Two founders comparing notes on their phones"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
             }
           ]
         }
       },
       {
-        "key": "prices",
-        "title": "Prices",
-        "slug": "prices",
+        "key": "services",
+        "title": "Services & prices",
+        "slug": "services",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -257,31 +380,126 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Start my business",
+                "buttonLabel": "Register my company",
                 "buttonHref": "/start",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Services & prices",
+                "text": "Fixed, all-in prices — CIPC and government fees included.",
+                "primaryLabel": "Register my company",
+                "primaryHref": "/start",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Company registered in 48 hours"
+                  },
+                  {
+                    "text": "R1,450 all-in, CIPC fees included"
+                  },
+                  {
+                    "text": "Online — no office visit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/laptop-1600.webp",
+                    "alt": "Completing an application online"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "cipc",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Prices",
+                "heading": "CIPC",
                 "intro": "",
-                "note": "Government fees are included unless we say otherwise.",
+                "note": "",
                 "items": [
                   {
                     "name": "Company registration",
                     "description": "",
-                    "duration": "1–5 days",
+                    "duration": "48 h",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Name reservation",
                     "description": "",
-                    "duration": "1–2 days",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Annual return",
+                    "description": "",
+                    "duration": "Same day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Director change",
+                    "description": "",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Address change",
+                    "description": "",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Deregistration",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "sars",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "SARS & B-BBEE",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Income tax registration",
+                    "description": "",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "VAT registration",
+                    "description": "",
+                    "duration": "3–5 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "PAYE & UIF",
+                    "description": "",
+                    "duration": "5 days",
                     "price": 0,
                     "from": false
                   },
@@ -293,21 +511,7 @@
                     "from": false
                   },
                   {
-                    "name": "Tax and VAT registration",
-                    "description": "",
-                    "duration": "1–2 weeks",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "CSD registration",
-                    "description": "",
-                    "duration": "1–2 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Annual returns",
+                    "name": "Tax clearance (TCS pin)",
                     "description": "",
                     "duration": "1 day",
                     "price": 0,
@@ -320,7 +524,419 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "tender",
+        "title": "Tender-ready pack",
+        "slug": "tender",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register my company",
+                "buttonHref": "/start",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Tender-ready pack",
+                "text": "Everything government and big buyers ask for, in one pack.",
+                "primaryLabel": "Register my company",
+                "primaryHref": "/start",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Company registered in 48 hours"
+                  },
+                  {
+                    "text": "R1,450 all-in, CIPC fees included"
+                  },
+                  {
+                    "text": "Online — no office visit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/calc-1600.webp",
+                    "alt": "Working out the numbers for a tender"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Packs",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Start-up",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Company\nTax number\nBank letter",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/start"
+                  },
+                  {
+                    "name": "Tender-ready",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Company & tax\nB-BBEE affidavit\nCSD registration",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/start"
+                  },
+                  {
+                    "name": "Tender-ready plus",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Everything in Tender-ready\nCOIDA & UIF\nCompany profile",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/start"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "compliance",
+        "title": "Compliance plan",
+        "slug": "compliance",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register my company",
+                "buttonHref": "/start",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Compliance plan",
+                "text": "Annual returns, B-BBEE and tax reminders — handled every year.",
+                "primaryLabel": "Register my company",
+                "primaryHref": "/start",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Company registered in 48 hours"
+                  },
+                  {
+                    "text": "R1,450 all-in, CIPC fees included"
+                  },
+                  {
+                    "text": "Online — no office visit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/street-1600.webp",
+                    "alt": "Two partners checking their new registration on a phone"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plan",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Included",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "calendar",
+                    "title": "Annual returns",
+                    "text": "Filed before they’re due."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "B-BBEE",
+                    "text": "A new affidavit every year."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Tax compliance",
+                    "text": "TCS pin kept active."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Reminders",
+                    "text": "A month before anything is due."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register my company",
+                "buttonHref": "/start",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "About us",
+                "text": "Helping South Africans start businesses since 2016.",
+                "primaryLabel": "Register my company",
+                "primaryHref": "/start",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Company registered in 48 hours"
+                  },
+                  {
+                    "text": "R1,450 all-in, CIPC fees included"
+                  },
+                  {
+                    "text": "Online — no office visit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/lagos-1600.webp",
+                    "alt": "Two founders smiling at their laptops"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We started QuickStart after spending three weeks — and three trips to an office — registering our own first company. Now it takes 48 hours, and nobody has to leave home.",
+                "signature": "Zinhle & Tumi, founders",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "clients",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Our customers",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/dakar-1600.webp",
+                    "alt": "A business owner taking a call outdoors"
+                  },
+                  {
+                    "src": "/images/templates/business-services/cafe-1600.webp",
+                    "alt": "An entrepreneur working from a café"
+                  },
+                  {
+                    "src": "/images/templates/business-services/caller-1600.webp",
+                    "alt": "A client on the phone with our team"
+                  },
+                  {
+                    "src": "/images/templates/business-services/outdoors-1600.webp",
+                    "alt": "Two founders comparing notes on their phones"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register my company",
+                "buttonHref": "/start",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "FAQs",
+                "text": "Documents, timing, fees and support.",
+                "primaryLabel": "Register my company",
+                "primaryHref": "/start",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Company registered in 48 hours"
+                  },
+                  {
+                    "text": "R1,450 all-in, CIPC fees included"
+                  },
+                  {
+                    "text": "Online — no office visit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/caller-1600.webp",
+                    "alt": "A client on the phone with our team"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need to visit an office?",
+                    "answer": "No."
+                  },
+                  {
+                    "question": "How long does registration take?",
+                    "answer": "48 hours, usually."
+                  },
+                  {
+                    "question": "Are government fees included?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "Can foreigners register a company?",
+                    "answer": "Yes, with a passport."
+                  },
+                  {
+                    "question": "Do you open bank accounts?",
+                    "answer": "We provide the letter banks need."
+                  },
+                  {
+                    "question": "What if my name is rejected?",
+                    "answer": "We resubmit free with your next choice."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
             }
           ]
         }
@@ -340,33 +956,50 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Start my business",
+                "buttonLabel": "Register my company",
                 "buttonHref": "/start",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "form",
-              "type": "Form",
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "purpose": "enquiry",
-                "heading": "Start my business",
-                "intro": "Tell us what you need; we’ll call you to get going.",
-                "detailsLabel": "Anything else?",
+                "heading": "Register my company",
+                "intro": "Tell us what you need — we’ll WhatsApp you within an hour.",
+                "services": [
+                  {
+                    "name": "Company registration"
+                  },
+                  {
+                    "name": "Start-up pack"
+                  },
+                  {
+                    "name": "Tender-ready pack"
+                  },
+                  {
+                    "name": "Compliance plan"
+                  },
+                  {
+                    "name": "Something else"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
                 "submitLabel": "Get started",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "What do you need?",
-                    "type": "choice",
-                    "choices": "Register a company, B-BBEE, Tax, Tender-ready bundle, Not sure",
-                    "required": "yes"
+                    "label": "Up to four company name ideas",
+                    "type": "long",
+                    "choices": "",
+                    "required": "no"
                   },
                   {
-                    "label": "Name ideas (optional)",
-                    "type": "short",
+                    "label": "A photo of your ID",
+                    "type": "file",
                     "choices": "",
                     "required": "no"
                   }
@@ -378,7 +1011,7 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
+                "heading": "Talk to a consultant",
                 "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
@@ -390,11 +1023,385 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "guides",
+        "title": "Guides",
+        "slug": "guides",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register my company",
+                "buttonHref": "/start",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Guides",
+                "text": "Plain-language guides to running a compliant business.",
+                "primaryLabel": "Register my company",
+                "primaryHref": "/start",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Company registered in 48 hours"
+                  },
+                  {
+                    "text": "R1,450 all-in, CIPC fees included"
+                  },
+                  {
+                    "text": "Online — no office visit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/business-services/dakar-1600.webp",
+                    "alt": "A business owner taking a call outdoors"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "pty",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Sole trader or (Pty) Ltd?",
+                "text": "A sole trader is simplest — you trade in your own name and pay personal tax. A private company costs a little more to run but protects your personal assets and is what most tenders and big customers require."
+              }
+            },
+            {
+              "id": "vat",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "When do I need to register for VAT?",
+                "text": "You must register once your turnover passes R1 million in twelve months. You may register voluntarily from R50,000 — useful if most of your customers are VAT-registered businesses."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Company registration, tax numbers, B-BBEE affidavits and tender-ready packs — done online, fast, at fixed prices."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "QuickStart Business Services",
+      "place": "Johannesburg",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Company registration (Pty) Ltd",
+              "description": "Name, MOI, shares and certificate.",
+              "duration": "48 h",
+              "price": 145000,
+              "from": false
+            },
+            {
+              "name": "Income tax & VAT registration",
+              "description": "With SARS eFiling.",
+              "duration": "3–5 days",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "B-BBEE affidavit",
+              "description": "EME or QSE, commissioned.",
+              "duration": "Same day",
+              "price": 35000,
+              "from": false
+            },
+            {
+              "name": "CSD registration",
+              "description": "Central Supplier Database.",
+              "duration": "2 days",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Annual return",
+              "description": "CIPC, per year.",
+              "duration": "Same day",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Director change",
+              "description": "CoR39 filing.",
+              "duration": "3 days",
+              "price": 85000,
+              "from": false
+            }
+          ]
+        },
+        "home:packs": {
+          "items": [
+            {
+              "title": "Start-up pack",
+              "text": "Company, tax number and bank letter.",
+              "image": "/images/templates/business-services/lagos-1600.webp",
+              "imageAlt": "Two founders smiling at their laptops",
+              "price": 225000,
+              "linkHref": "/start"
+            },
+            {
+              "title": "Tender-ready pack",
+              "text": "Company, tax, B-BBEE and CSD.",
+              "image": "/images/templates/business-services/calc-1600.webp",
+              "imageAlt": "Working out the numbers for a tender",
+              "price": 345000,
+              "linkHref": "/tender"
+            },
+            {
+              "title": "Compliance plan",
+              "text": "Annual returns, B-BBEE and tax, every year.",
+              "image": "/images/templates/business-services/laptop-1600.webp",
+              "imageAlt": "Completing an application online",
+              "price": 19500,
+              "linkHref": "/compliance"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Registered on Monday, tax number on Thursday, first invoice out on Friday.",
+              "name": "Sizwe M.",
+              "detail": "Start-up pack",
+              "rating": 5
+            },
+            {
+              "quote": "Our tender pack was perfect — we won the contract.",
+              "name": "Precious N.",
+              "detail": "Tender-ready pack",
+              "rating": 5
+            },
+            {
+              "quote": "They remind us every year before anything is due.",
+              "name": "Mr Pillay",
+              "detail": "Compliance plan",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "services:cipc": {
+          "items": [
+            {
+              "name": "Company registration",
+              "description": "",
+              "duration": "48 h",
+              "price": 145000,
+              "from": false
+            },
+            {
+              "name": "Name reservation",
+              "description": "",
+              "duration": "1 day",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Annual return",
+              "description": "",
+              "duration": "Same day",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Director change",
+              "description": "",
+              "duration": "3 days",
+              "price": 85000,
+              "from": false
+            },
+            {
+              "name": "Address change",
+              "description": "",
+              "duration": "3 days",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Deregistration",
+              "description": "",
+              "duration": "",
+              "price": 95000,
+              "from": false
+            }
+          ]
+        },
+        "services:sars": {
+          "items": [
+            {
+              "name": "Income tax registration",
+              "description": "",
+              "duration": "3 days",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "VAT registration",
+              "description": "",
+              "duration": "3–5 days",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "PAYE & UIF",
+              "description": "",
+              "duration": "5 days",
+              "price": 85000,
+              "from": false
+            },
+            {
+              "name": "B-BBEE affidavit",
+              "description": "",
+              "duration": "Same day",
+              "price": 35000,
+              "from": false
+            },
+            {
+              "name": "Tax clearance (TCS pin)",
+              "description": "",
+              "duration": "1 day",
+              "price": 45000,
+              "from": false
+            }
+          ]
+        },
+        "services:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "tender:packs": {
+          "items": [
+            {
+              "name": "Start-up",
+              "price": 225000,
+              "from": false,
+              "inclusions": "Company\nTax number\nBank letter",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/start"
+            },
+            {
+              "name": "Tender-ready",
+              "price": 345000,
+              "from": false,
+              "inclusions": "Company & tax\nB-BBEE affidavit\nCSD registration",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/start"
+            },
+            {
+              "name": "Tender-ready plus",
+              "price": 495000,
+              "from": false,
+              "inclusions": "Everything in Tender-ready\nCOIDA & UIF\nCompany profile",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/start"
+            }
+          ]
+        },
+        "tender:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "compliance:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "about:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "faqs:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "start:contact": {
+          "address": "16 Commissioner Street, Johannesburg",
+          "phone": "071 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": ""
+        },
+        "start:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "guides:footer": {
+          "address": "Online, with an office at 16 Commissioner Street, Johannesburg",
+          "phone": "010 000 0042",
+          "whatsapp": "071 000 0042",
+          "email": "help@quickstartbiz.co.za",
+          "hours": "Mon–Fri 08:00–18:00\nSat 09:00–13:00"
+        },
+        "home:promo": {
+          "text": "Tender season: our Tender-Ready Pack (company, tax, B-BBEE, CSD) is R3,450 this month."
+        }
+      }
+    }
   }
 }

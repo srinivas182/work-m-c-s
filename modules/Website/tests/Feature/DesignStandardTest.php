@@ -33,6 +33,7 @@ const UPGRADED_DESIGNS = [
     'spaza-corner-shop', 'grocery-fresh-market', 'grocery-wholesale',
     'trades-builder-renovations', 'trades-home-services', 'trades-solar-electrical',
     'professional-advisory', 'professional-agency', 'professional-consultant',
+    'law-firm', 'accounting-practice', 'business-services',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

@@ -3,28 +3,59 @@
   "key": "accounting-practice",
   "name": "Accounting & tax practice",
   "position": 2,
-  "description": "Calm and organised: monthly accounting, tax and payroll, with packages and SARS registration.",
+  "description": "Signature practice: an accounting and tax practice — a practice card of fixed monthly fees, tax returns, bookkeeping and payroll, SARS deadlines, the accountants and an onboarding call.",
   "definition": {
     "branding": {
-      "primary": "#0C4A6E",
-      "secondary": "#16A34A",
+      "primary": "#047857",
+      "secondary": "#334155",
       "font_pairing": "modern",
-      "corners": "soft"
+      "corners": "soft",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Packages",
+          "label": "Tax returns",
           "type": "page",
-          "page": "packages"
+          "page": "tax"
         },
         {
-          "label": "Get a quote",
+          "label": "Bookkeeping & payroll",
           "type": "page",
-          "page": "quote"
+          "page": "bookkeeping"
+        },
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
+        },
+        {
+          "label": "Switching",
+          "type": "page",
+          "page": "switch"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Accounting and tax practice for small businesses",
-        "seo_description": null,
+        "seo_title": "Accountants in Pretoria — tax returns, bookkeeping and payroll at fixed fees",
+        "seo_description": "Fixed monthly fees for small-business bookkeeping, payroll and tax, and fixed prices for personal tax returns. SAIPA and SAIT registered.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +89,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book a call",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -68,69 +112,32 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Your books, done. Your tax, sorted.",
-                "text": "Monthly accounting, tax returns, payroll and advice for small businesses and individuals.",
-                "primaryLabel": "Get a quote",
-                "primaryHref": "/quote",
-                "secondaryLabel": "Packages",
-                "secondaryHref": "/packages",
+                "layout": "practice",
+                "heading": "Tax, books and SARS — off your plate.",
+                "text": "Fixed monthly fees for small businesses and fixed prices for personal tax — with an accountant you can WhatsApp and no surprise invoices.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Our fees",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Registered tax practitioners"
+                    "text": "Personal tax returns from R650"
                   },
                   {
-                    "text": "Fixed monthly fees"
+                    "text": "Monthly bookkeeping from R1,850"
+                  },
+                  {
+                    "text": "SARS & CIPC handled for you"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/accounting-practice/hero-1600.webp",
-                    "alt": "An accountant reviewing reports with a business owner"
+                    "alt": "Our accountant working through a client’s books"
                   }
                 ],
-                "autoplay": false
-              }
-            },
-            {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Monthly packages",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "Starter",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Bookkeeping, VAT and an annual return for small businesses",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
-                  },
-                  {
-                    "name": "Growth",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Monthly management accounts, payroll and tax planning",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
-                  },
-                  {
-                    "name": "Individuals",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Personal tax returns and SARS queries",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
-                  }
-                ]
+                "autoplay": false,
+                "kicker": "Accountants · Hatfield, Pretoria"
               }
             },
             {
@@ -142,21 +149,608 @@
                 "intro": "",
                 "items": [
                   {
-                    "icon": "check",
-                    "title": "Accounting",
-                    "text": "Monthly books and annual financial statements."
+                    "icon": "calendar",
+                    "title": "Tax returns",
+                    "text": "Personal, company and provisional."
                   },
                   {
-                    "icon": "calendar",
-                    "title": "Tax",
-                    "text": "Income tax, VAT, PAYE and provisional tax."
+                    "icon": "check",
+                    "title": "Bookkeeping",
+                    "text": "Monthly, in Xero or Sage."
                   },
                   {
                     "icon": "users",
                     "title": "Payroll",
-                    "text": "Payslips, UIF, SDL and EMP201s."
+                    "text": "Payslips, PAYE, UIF and SDL."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "SARS disputes",
+                    "text": "Audits, objections and penalties."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Annual financials",
+                    "text": "Compiled or independently reviewed."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "CIPC & compliance",
+                    "text": "Annual returns and changes."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Fixed monthly fees",
+                "intro": "Fees include VAT. No hourly billing, no surprises.",
+                "items": [
+                  {
+                    "name": "Sole trader",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Bookkeeping\nTax returns\nProvisional tax",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a free call",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Small company",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Bookkeeping & VAT\nPayroll up to 10 staff\nAnnual financials & tax",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book a free call",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Growing business",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Everything in Small company\nManagement accounts\nQuarterly review",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a free call",
+                    "buttonHref": "/booking"
                   }
                 ]
+              }
+            },
+            {
+              "id": "switch",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Switching accountants is easy",
+                "text": "We contact your previous accountant, collect your records and take over your SARS and CIPC profiles — usually within two weeks. You don’t have to have an awkward conversation.",
+                "image": "/images/templates/accounting-practice/woman-1600.webp",
+                "imageAlt": "Our tax practitioner at her desk",
+                "imageSide": "left",
+                "buttonLabel": "How switching works",
+                "buttonHref": "/switch",
+                "layout": "overlap",
+                "kicker": "Switching",
+                "image2": "/images/templates/accounting-practice/review-1600.webp",
+                "image2Alt": "Two accountants reviewing a file"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "You’ll never pay a SARS penalty because of us. If you do, we pay it.",
+                "signature": "",
+                "linkLabel": "About us",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2012",
+                "note": "",
+                "items": [
+                  {
+                    "value": "650+",
+                    "label": "clients"
+                  },
+                  {
+                    "value": "R0",
+                    "label": "penalties on our watch"
+                  },
+                  {
+                    "value": "48 h",
+                    "label": "average reply on tax questions"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Your accountants",
+                "intro": "SAIPA and SAIT registered.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do you work with businesses outside Pretoria?",
+                    "answer": "Yes — most of our clients never visit the office."
+                  },
+                  {
+                    "question": "Which software do you use?",
+                    "answer": "Xero and Sage; we’ll move you if needed."
+                  },
+                  {
+                    "question": "Can you help with SARS debt?",
+                    "answer": "Yes — payment arrangements and penalty remissions."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Location, software and SARS debt.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "tax",
+        "title": "Tax returns",
+        "slug": "tax",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Tax returns",
+                "text": "Personal, provisional and company tax — filed on time, every time.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Personal tax returns from R650"
+                  },
+                  {
+                    "text": "Monthly bookkeeping from R1,850"
+                  },
+                  {
+                    "text": "SARS & CIPC handled for you"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/accounting-practice/home-1600.webp",
+                    "alt": "Working through expenses at a home desk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Ledger & Co."
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Tax prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Personal tax return",
+                    "description": "Salary and one other income.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Personal, with rental income",
+                    "description": "",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Provisional tax",
+                    "description": "Per submission.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Company tax return",
+                    "description": "With financials, from.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Late returns",
+                    "description": "Per year outstanding, from.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "deadlines",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Key SARS deadlines",
+                "text": "Personal returns: July to October (January for provisional taxpayers). Provisional tax: end of August and end of February. Company returns: twelve months after year-end. We remind you a month before each."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "bookkeeping",
+        "title": "Bookkeeping & payroll",
+        "slug": "bookkeeping",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Bookkeeping & payroll",
+                "text": "Monthly books, VAT and payroll — done by the 10th.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Personal tax returns from R650"
+                  },
+                  {
+                    "text": "Monthly bookkeeping from R1,850"
+                  },
+                  {
+                    "text": "SARS & CIPC handled for you"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/accounting-practice/plaid-1600.webp",
+                    "alt": "Our bookkeeper reconciling the month"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Ledger & Co."
+              }
+            },
+            {
+              "id": "month",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your month with us",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Send",
+                    "text": "Bank statements and slips by the 3rd."
+                  },
+                  {
+                    "title": "We reconcile",
+                    "text": "In Xero or Sage."
+                  },
+                  {
+                    "title": "VAT & payroll",
+                    "text": "Submitted on time."
+                  },
+                  {
+                    "title": "Report",
+                    "text": "A one-page summary by the 10th."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "payroll",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Payroll",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Payroll",
+                    "description": "Per employee, per month.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "EMP201 & EMP501",
+                    "description": "Included.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "UIF & COIDA",
+                    "description": "Registrations, from.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Our fees",
+                "text": "Fixed monthly fees and fixed prices — no hourly billing.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Personal tax returns from R650"
+                  },
+                  {
+                    "text": "Monthly bookkeeping from R1,850"
+                  },
+                  {
+                    "text": "SARS & CIPC handled for you"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/accounting-practice/calc-1600.webp",
+                    "alt": "Checking figures with a calculator"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Ledger & Co."
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Monthly plans",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Sole trader",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Books\nTax",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a call",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Small company",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Books, VAT, payroll\nFinancials & tax",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book a call",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Growing business",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Management accounts\nQuarterly review",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a call",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "switch",
+        "title": "Switching",
+        "slug": "switch",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Switching accountants",
+                "text": "We do the awkward bits — usually within two weeks.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Personal tax returns from R650"
+                  },
+                  {
+                    "text": "Monthly bookkeeping from R1,850"
+                  },
+                  {
+                    "text": "SARS & CIPC handled for you"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/accounting-practice/review-1600.webp",
+                    "alt": "Two accountants reviewing a file"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Ledger & Co."
               }
             },
             {
@@ -164,36 +758,104 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Switching to us",
+                "heading": "How switching works",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Talk to us",
-                    "text": "A free first meeting."
+                    "title": "Sign up",
+                    "text": "A short call and an engagement letter."
                   },
                   {
-                    "title": "Hand over",
-                    "text": "We collect your records from your old accountant."
+                    "title": "We contact your old accountant",
+                    "text": "Professionally and politely."
                   },
                   {
-                    "title": "Relax",
-                    "text": "Deadlines and returns handled, every month."
+                    "title": "Profiles",
+                    "text": "SARS and CIPC transferred to us."
+                  },
+                  {
+                    "title": "Clean start",
+                    "text": "A catch-up review of your books."
                   }
                 ]
               }
             },
             {
-              "id": "desk",
-              "type": "ImageText",
+              "id": "footer",
+              "type": "Footer",
               "version": 1,
               "props": {
-                "heading": "Reports you understand",
-                "text": "Explain the software you use and how clients see their numbers each month.",
-                "image": "/images/templates/accounting-practice/desk-1600.webp",
-                "imageAlt": "A tidy desk with a laptop and reports",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "About us",
+                "text": "A team of nine accountants in Hatfield since 2012.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Personal tax returns from R650"
+                  },
+                  {
+                    "text": "Monthly bookkeeping from R1,850"
+                  },
+                  {
+                    "text": "SARS & CIPC handled for you"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/accounting-practice/suit-1600.webp",
+                    "alt": "A senior accountant at his laptop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Ledger & Co."
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I trained at a big firm and watched small businesses get the least attention. So we built a practice just for them — fixed fees, plain language and an accountant who picks up.",
+                "signature": "Kagiso Molefe",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -205,9 +867,14 @@
                 "intro": "",
                 "items": [
                   {
-                    "name": "SAIPA / SAICA",
+                    "name": "SAIPA",
                     "logo": "",
-                    "detail": "Add your professional body"
+                    "detail": "Professional Accountants (SA)"
+                  },
+                  {
+                    "name": "SAIT",
+                    "logo": "",
+                    "detail": "Registered tax practitioners"
                   },
                   {
                     "name": "SARS",
@@ -218,18 +885,48 @@
               }
             },
             {
+              "id": "office",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The office",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/accounting-practice/phone-1600.webp",
+                    "alt": "Answering a client call between files"
+                  },
+                  {
+                    "src": "/images/templates/accounting-practice/magnify-1600.webp",
+                    "alt": "Checking a document closely"
+                  },
+                  {
+                    "src": "/images/templates/accounting-practice/budget-1600.webp",
+                    "alt": "Budgeting with a calculator and notepad"
+                  },
+                  {
+                    "src": "/images/templates/accounting-practice/review-1600.webp",
+                    "alt": "Two accountants reviewing a file"
+                  }
+                ]
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
             }
           ]
         }
       },
       {
-        "key": "packages",
-        "title": "Packages",
-        "slug": "packages",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -241,90 +938,43 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Packages",
-                "intro": "Fixed monthly fees, agreed up front.",
-                "items": [
+                "layout": "practice",
+                "heading": "FAQs",
+                "text": "Fees, software, SARS and switching.",
+                "primaryLabel": "Book a free call",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "name": "Starter",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Bookkeeping, VAT, annual return",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
+                    "text": "Personal tax returns from R650"
                   },
                   {
-                    "name": "Growth",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Management accounts, payroll, tax planning",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
+                    "text": "Monthly bookkeeping from R1,850"
                   },
                   {
-                    "name": "Individuals",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Personal tax",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
+                    "text": "SARS & CIPC handled for you"
                   }
-                ]
-              }
-            },
-            {
-              "id": "once-off",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Once-off services",
-                "intro": "",
-                "note": "",
-                "items": [
+                ],
+                "images": [
                   {
-                    "name": "Company registration",
-                    "description": "CIPC",
-                    "duration": "1–2 weeks",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Tax clearance (TCS)",
-                    "description": "SARS",
-                    "duration": "1 week",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "B-BBEE affidavit",
-                    "description": "EME and QSE",
-                    "duration": "2 days",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Annual financial statements",
-                    "description": "",
-                    "duration": "2–4 weeks",
-                    "price": 0,
-                    "from": false
+                    "src": "/images/templates/accounting-practice/magnify-1600.webp",
+                    "alt": "Checking a document closely"
                   }
-                ]
+                ],
+                "autoplay": false,
+                "kicker": "Ledger & Co."
               }
             },
             {
@@ -335,12 +985,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Can you sort out my SARS problems?",
-                    "answer": "Yes — overdue returns, penalties and payment arrangements."
+                    "question": "What’s included in the monthly fee?",
+                    "answer": "Everything on your plan — no extras."
                   },
                   {
-                    "question": "Do you work with clients outside our town?",
-                    "answer": "Yes, online."
+                    "question": "Do you charge for calls?",
+                    "answer": "Never."
+                  },
+                  {
+                    "question": "Which software?",
+                    "answer": "Xero and Sage."
+                  },
+                  {
+                    "question": "Can you help with SARS debt?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "Do I have to visit?",
+                    "answer": "No."
+                  },
+                  {
+                    "question": "How do I send documents?",
+                    "answer": "Email, WhatsApp or our portal."
                   }
                 ]
               }
@@ -349,15 +1015,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
             }
           ]
         }
       },
       {
-        "key": "quote",
-        "title": "Get a quote",
-        "slug": "quote",
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -369,59 +1038,23 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a free call",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "quote",
-              "type": "QuoteForm",
+              "id": "book-online",
+              "type": "BookOnline",
               "version": 1,
               "props": {
-                "heading": "Get a quote",
-                "intro": "Tell us about your business.",
-                "services": [
-                  {
-                    "name": "Bookkeeping"
-                  },
-                  {
-                    "name": "Tax"
-                  },
-                  {
-                    "name": "Payroll"
-                  },
-                  {
-                    "name": "Company registration"
-                  },
-                  {
-                    "name": "Personal tax"
-                  }
-                ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Get my quote",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
-                  {
-                    "label": "Business type",
-                    "type": "choice",
-                    "choices": "Sole proprietor, Company, NPO, Individual",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Employees",
-                    "type": "short",
-                    "choices": "",
-                    "required": "no"
-                  },
-                  {
-                    "label": "VAT registered?",
-                    "type": "yesno",
-                    "choices": "",
-                    "required": "no"
-                  }
-                ]
+                "mode": "appointments",
+                "heading": "Book a free call",
+                "intro": "Twenty minutes with an accountant — no obligation.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
               }
             },
             {
@@ -429,8 +1062,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Office hours: Monday to Friday, 08:00–17:00.",
+                "heading": "Contact the practice",
+                "intro": "WhatsApp for quick tax questions.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -441,11 +1074,265 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Tax returns, bookkeeping, payroll and annual financials for individuals and small businesses in Pretoria — at fixed monthly fees."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ledger & Co. Accountants",
+      "place": "Hatfield",
+      "blocks": {
+        "home:plans": {
+          "items": [
+            {
+              "name": "Sole trader",
+              "price": 185000,
+              "from": false,
+              "inclusions": "Bookkeeping\nTax returns\nProvisional tax",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a free call",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Small company",
+              "price": 420000,
+              "from": false,
+              "inclusions": "Bookkeeping & VAT\nPayroll up to 10 staff\nAnnual financials & tax",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book a free call",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Growing business",
+              "price": 780000,
+              "from": false,
+              "inclusions": "Everything in Small company\nManagement accounts\nQuarterly review",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a free call",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "They sorted four years of late returns and got me a refund. I could cry.",
+              "name": "Lerato M.",
+              "detail": "Personal tax",
+              "rating": 5
+            },
+            {
+              "quote": "Fixed fee, fast answers, and they actually understand small businesses.",
+              "name": "Pieter V.",
+              "detail": "Small company",
+              "rating": 5
+            },
+            {
+              "quote": "Our payroll runs itself now.",
+              "name": "Naledi K.",
+              "detail": "Growing business",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Kagiso Molefe",
+              "role": "Professional accountant (SA)",
+              "bio": "Small companies and VAT.",
+              "photo": "/images/templates/accounting-practice/suit-1600.webp"
+            },
+            {
+              "name": "Refilwe Nkosi",
+              "role": "Tax practitioner",
+              "bio": "Personal tax and SARS disputes.",
+              "photo": "/images/templates/accounting-practice/woman-1600.webp"
+            },
+            {
+              "name": "Busi Zungu",
+              "role": "Senior bookkeeper",
+              "bio": "Monthly books and payroll.",
+              "photo": "/images/templates/accounting-practice/plaid-1600.webp"
+            }
+          ]
+        },
+        "home:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "home:promise": {
+          "signature": "Kagiso Molefe, Professional Accountant (SA)"
+        },
+        "tax:prices": {
+          "items": [
+            {
+              "name": "Personal tax return",
+              "description": "Salary and one other income.",
+              "duration": "",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Personal, with rental income",
+              "description": "",
+              "duration": "",
+              "price": 125000,
+              "from": false
+            },
+            {
+              "name": "Provisional tax",
+              "description": "Per submission.",
+              "duration": "",
+              "price": 85000,
+              "from": false
+            },
+            {
+              "name": "Company tax return",
+              "description": "With financials, from.",
+              "duration": "",
+              "price": 350000,
+              "from": true
+            },
+            {
+              "name": "Late returns",
+              "description": "Per year outstanding, from.",
+              "duration": "",
+              "price": 65000,
+              "from": true
+            }
+          ]
+        },
+        "tax:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "bookkeeping:payroll": {
+          "items": [
+            {
+              "name": "Payroll",
+              "description": "Per employee, per month.",
+              "duration": "",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "EMP201 & EMP501",
+              "description": "Included.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "UIF & COIDA",
+              "description": "Registrations, from.",
+              "duration": "",
+              "price": 65000,
+              "from": true
+            }
+          ]
+        },
+        "bookkeeping:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "fees:plans": {
+          "items": [
+            {
+              "name": "Sole trader",
+              "price": 185000,
+              "from": false,
+              "inclusions": "Books\nTax",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Small company",
+              "price": 420000,
+              "from": false,
+              "inclusions": "Books, VAT, payroll\nFinancials & tax",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Growing business",
+              "price": 780000,
+              "from": false,
+              "inclusions": "Management accounts\nQuarterly review",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a call",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "fees:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "switch:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "about:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "booking:contact": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "071 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "1st Floor, 1101 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0041",
+          "whatsapp": "071 000 0041",
+          "email": "hello@ledgerandco.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nTax season: Sat 09:00–12:00"
+        },
+        "home:promo": {
+          "text": "Provisional tax is due on 28 February — send us your figures by the 15th."
+        }
+      }
+    }
   }
 }
