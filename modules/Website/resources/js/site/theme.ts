@@ -82,6 +82,12 @@ export const STYLES: Record<
     font_pairing: 'clean',
     corners: 'soft',
   },
+  dark: {
+    label: 'Dark',
+    description: 'A moody dark ground, light type and one vivid accent (Sprint 43).',
+    font_pairing: 'bold',
+    corners: 'soft',
+  },
   bold: {
     label: 'Bold',
     description: 'Big, confident type and solid colour bands.',
@@ -91,6 +97,15 @@ export const STYLES: Record<
 };
 
 const STYLE_VARS: Record<SiteStyle, Record<string, string>> = {
+  dark: {
+    '--s-section-y': 'clamp(4.5rem, 9vw, 7.5rem)',
+    '--s-heading-weight': '600',
+    '--s-heading-tracking': '-0.02em',
+    '--s-heading-scale': '1.1',
+    '--s-btn-case': 'uppercase',
+    '--s-btn-tracking': '0.08em',
+    '--s-btn-size': '0.875rem',
+  },
   luxury: {
     '--s-section-y': 'clamp(5rem, 10vw, 8.5rem)',
     '--s-heading-weight': '500',
@@ -140,6 +155,13 @@ const GROUNDS: Record<
     surface: [9, '#f4ede4'],
     surface2: [14, '#ece3d8'],
     border: [20, '#ddd2c4'],
+  },
+  // Charcoal with a breath of the accent (Sprint 43): the dark ground's main and second tones.
+  dark: {
+    bg: [6, '#0d0d0f'],
+    surface: [10, '#16161a'],
+    surface2: [14, '#1f1f24'],
+    border: [22, '#2c2c33'],
   },
   // Soft white with a pale wash of the accent (blush for a rose accent).
   minimal: {
@@ -202,10 +224,30 @@ export function siteTheme(branding: Branding): CSSProperties {
     ...STYLE_VARS[branding.style ?? 'minimal'],
     '--s-tint': branding.secondary ? accent.scale[8] : b[8],
     ...grounds(branding.style ?? 'minimal'),
+    // Dark (Sprint 43): the whole site takes the dark side of the same palettes — the engine's dark pairs keep every
+    // text and button readable — on its own charcoal ground.
+    ...(branding.style === 'dark' ? darkSide(branding) : {}),
     // The colours of a deep band (Luxury's alternate sections): the dark side of the same palettes, so text on it is
     // as readable as on the light side, whatever colour the owner picks.
     ...inverted(branding),
   } as CSSProperties;
+}
+
+function darkSide(branding: Branding): Record<string, string> {
+  const inv = inverted(branding);
+  const pick = (k: string) => inv[`--s-inv-${k}`] ?? '';
+  return {
+    '--s-fg': pick('fg'),
+    '--s-fg-muted': pick('fg-muted'),
+    '--s-brand': pick('brand'),
+    '--s-on-brand': pick('on-brand'),
+    '--s-brand-text': pick('brand-text'),
+    '--s-brand-soft': pick('brand-soft'),
+    '--s-brand-softer': pick('brand-softer'),
+    '--s-accent': pick('accent'),
+    '--s-on-accent': pick('on-accent'),
+    ...grounds('dark'),
+  };
 }
 
 function inverted(branding: Branding): Record<string, string> {

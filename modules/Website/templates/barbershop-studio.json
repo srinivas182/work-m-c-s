@@ -3,13 +3,14 @@
   "key": "barbershop-studio",
   "name": "Street-style studio",
   "position": 2,
-  "description": "Bold and current: fades, designs and colour, the barbers’ work, prices and online booking.",
+  "description": "Signature Dark: a moody, after-hours fade studio — a full-screen first shot, the work up front, a clean price list, the barbers and online booking.",
   "definition": {
     "branding": {
-      "primary": "#111827",
+      "primary": "#0E7490",
       "secondary": "#22D3EE",
       "font_pairing": "bold",
-      "corners": "round"
+      "corners": "soft",
+      "style": "dark"
     },
     "menus": {
       "header": [
@@ -89,7 +90,7 @@
         "slug": "home",
         "is_home": true,
         "seo_title": "Barber — fades, designs, twists, colour | {{business}}",
-        "seo_description": "Skin fades from R180, hair designs, twists and colour. Open until 20:00. Book your barber online.",
+        "seo_description": "Skin fades, hair designs, twists and colour. Open until 20:00. Book your barber online.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -100,7 +101,21 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book now",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -108,9 +123,9 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Fresh cuts. Sharp lines. No waiting.",
-                "text": "Fades, designs, twists and colour by barbers who live for the detail.",
+                "layout": "editorial",
+                "heading": "Sharp lines. Late nights.",
+                "text": "Fades, designs, twists and colour by barbers who live for the detail — open until 20:00.",
                 "primaryLabel": "Book now",
                 "primaryHref": "/booking",
                 "secondaryLabel": "See the work",
@@ -123,41 +138,45 @@
                     "text": "Book your barber online"
                   },
                   {
-                    "text": "Students: R20 off Mon–Wed"
+                    "text": "Students R20 off, Mon–Wed"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/barbershop-studio/hero-1600.webp",
-                    "alt": "A barber finishing a sharp fade"
+                    "alt": "Clippers tracing a sharp fade, close up"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}} · Braamfontein"
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
+              "id": "ribbon",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "",
-                "note": "",
                 "items": [
                   {
-                    "value": "15k+",
-                    "label": "cuts a year"
+                    "text": "Skin fades"
                   },
                   {
-                    "value": "6",
-                    "label": "barbers"
+                    "text": "Tapers"
                   },
                   {
-                    "value": "4.9★",
-                    "label": "Google rating"
+                    "text": "Designs"
                   },
                   {
-                    "value": "20:00",
-                    "label": "closing time"
+                    "text": "Sponge twists"
+                  },
+                  {
+                    "text": "Bleach & colour"
+                  },
+                  {
+                    "text": "Beards"
+                  },
+                  {
+                    "text": "Line-ups"
                   }
                 ]
               }
@@ -168,11 +187,11 @@
               "version": 1,
               "props": {
                 "heading": "The work",
-                "intro": "Follow us for daily cuts.",
+                "intro": "Fresh off the chair, every day. Tap a photo to see it full screen.",
                 "images": [
                   {
-                    "src": "/images/templates/barbershop-studio/work-1-1600.webp",
-                    "alt": "A skin fade with a hard part"
+                    "src": "/images/templates/barbershop-studio/mono-1600.webp",
+                    "alt": "A textured crop with a skin fade, in black and white"
                   },
                   {
                     "src": "/images/templates/barbershop-studio/design-1600.webp",
@@ -187,14 +206,16 @@
                     "alt": "Bleached and coloured hair"
                   },
                   {
-                    "src": "/images/templates/barbershop-studio/work-3-1600.webp",
-                    "alt": "A client after his cut"
+                    "src": "/images/templates/barbershop-studio/back-1600.webp",
+                    "alt": "A fresh fade from behind"
                   },
                   {
-                    "src": "/images/templates/barbershop-studio/work-4-1600.webp",
-                    "alt": "The studio at work"
+                    "src": "/images/templates/barbershop-studio/work-1-1600.webp",
+                    "alt": "A skin fade with a hard part"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Portfolio"
               }
             },
             {
@@ -203,8 +224,8 @@
               "version": 1,
               "props": {
                 "heading": "Prices",
-                "intro": "",
-                "note": "",
+                "intro": "Every cut includes a hot towel and styling.",
+                "note": "Students: R20 off Monday to Wednesday with a valid student card.",
                 "items": [
                   {
                     "name": "Skin fade",
@@ -215,14 +236,14 @@
                   },
                   {
                     "name": "Taper / drop fade",
-                    "description": "",
+                    "description": "Clean, natural blend.",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Fade & beard",
-                    "description": "",
+                    "description": "Fade, beard shape and line-up.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
@@ -242,68 +263,63 @@
                     "from": false
                   },
                   {
-                    "name": "Colour (bleach & tone)",
-                    "description": "Short hair.",
+                    "name": "Bleach & tone",
+                    "description": "Short hair, bond-protected.",
                     "duration": "1.5 hrs",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "columns",
+                "kicker": "The menu"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "services",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Why {{business}}",
-                "intro": "",
+                "kicker": "What we do",
+                "heading": "Three things we’re known for",
+                "intro": "Show us a photo on WhatsApp before you come, and your barber will tell you what works.",
                 "items": [
                   {
-                    "icon": "scissors",
-                    "title": "Detail-obsessed",
-                    "text": "Clean blends, crisp lines and a cut that grows out right."
+                    "title": "Fades & tapers",
+                    "text": "Clean blends and crisp lines that grow out right.",
+                    "image": "/images/templates/barbershop-studio/blend-1600.webp",
+                    "imageAlt": "Clippers blending a fade",
+                    "price": 0,
+                    "linkHref": "/prices"
                   },
                   {
-                    "icon": "clock",
-                    "title": "On time",
-                    "text": "Book online and skip the queue."
+                    "title": "Designs & colour",
+                    "text": "Hard parts, freehand patterns, bleach and bold colour.",
+                    "image": "/images/templates/barbershop-studio/design-1600.webp",
+                    "imageAlt": "A hair design cut into a fade",
+                    "price": 0,
+                    "linkHref": "/designs"
                   },
                   {
-                    "icon": "message",
-                    "title": "Send a photo",
-                    "text": "WhatsApp us the look you want before you come."
-                  },
-                  {
-                    "icon": "palette",
-                    "title": "Colour & designs",
-                    "text": "Patterns, parts, bleach and bold colour."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Clean & sharp",
-                    "text": "Disinfected tools and fresh blades every time."
-                  },
-                  {
-                    "icon": "award",
-                    "title": "Trained barbers",
-                    "text": "Every barber trained in our studio academy."
+                    "title": "The academy",
+                    "text": "Six-week barbering courses and fade masterclasses.",
+                    "image": "/images/templates/barbershop-studio/class-1600.webp",
+                    "imageAlt": "A barber guiding a trainee",
+                    "price": 0,
+                    "linkHref": "/academy"
                   }
                 ]
               }
             },
             {
-              "id": "designs",
-              "type": "ImageText",
+              "id": "team",
+              "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Designs that turn heads",
-                "text": "From a simple hard part to a full pattern — show us a photo and your barber will tell you if it suits your hair and how long it will last.",
-                "image": "/images/templates/barbershop-studio/design-1600.webp",
-                "imageAlt": "A hair design cut into a fade",
-                "imageSide": "right",
-                "buttonLabel": "See designs & colour",
-                "buttonHref": "/designs"
+                "heading": "The barbers",
+                "intro": "Six barbers, each with their own style. Pick yours when you book.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "The crew"
               }
             },
             {
@@ -313,19 +329,48 @@
               "props": {
                 "heading": "What clients say",
                 "items": [],
-                "real": "not-yet"
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Word on the street"
               }
             },
             {
-              "id": "promo",
-              "type": "PromotionBanner",
+              "id": "insta",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "text": "",
-                "linkLabel": "Book now",
-                "linkHref": "/booking",
-                "starts": "",
-                "ends": ""
+                "heading": "On the gram",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-studio/back-1600.webp",
+                    "alt": "A fresh fade from behind"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/design-1600.webp",
+                    "alt": "A hair design cut into a fade"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/work-1-1600.webp",
+                    "alt": "A skin fade with a hard part"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/twists-1600.webp",
+                    "alt": "Sponge twists on top"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/blend-1600.webp",
+                    "alt": "Clippers blending a fade"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/mono-1600.webp",
+                    "alt": "A textured crop with a skin fade, in black and white"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "@fadelab.jhb",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -351,7 +396,12 @@
                     "question": "How do you keep things clean?",
                     "answer": "Clippers are disinfected between every client, with a fresh neck strip and towel every time."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "FAQs",
+                "intro": "Walk-ins, booking, designs and colour.",
+                "linkLabel": "Message us on WhatsApp",
+                "linkHref": "/booking"
               }
             },
             {
@@ -359,17 +409,24 @@
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Your barber is waiting",
-                "text": "Book in a minute.",
+                "heading": "Your barber is waiting.",
+                "text": "Book in a minute — or slide into our WhatsApp with a photo of the cut you want.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "After hours",
+                "image": "/images/templates/barbershop-studio/neon-1600.webp",
+                "imageAlt": "The studio after dark, lit by neon"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -391,7 +448,9 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -399,16 +458,22 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "The work",
+                "layout": "editorial",
+                "heading": "The work.",
                 "text": "Every cut here was done in our studio.",
                 "primaryLabel": "Book this look",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-studio/back-1600.webp",
+                    "alt": "A fresh fade from behind"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Portfolio"
               }
             },
             {
@@ -424,18 +489,28 @@
                     "alt": "A skin fade with a hard part"
                   },
                   {
-                    "src": "/images/templates/barbershop-studio/work-3-1600.webp",
-                    "alt": "A client after his cut"
+                    "src": "/images/templates/barbershop-studio/back-1600.webp",
+                    "alt": "A fresh fade from behind"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/blend-1600.webp",
+                    "alt": "Clippers blending a fade"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/mono-1600.webp",
+                    "alt": "A textured crop with a skin fade, in black and white"
                   },
                   {
                     "src": "/images/templates/barbershop-studio/hero-1600.webp",
-                    "alt": "A barber finishing a sharp fade"
+                    "alt": "Clippers tracing a sharp fade, close up"
                   },
                   {
-                    "src": "/images/templates/barbershop-studio/work-4-1600.webp",
-                    "alt": "The studio at work"
+                    "src": "/images/templates/barbershop-studio/crop-1600.webp",
+                    "alt": "A barber shaping a textured crop"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Fades"
               }
             },
             {
@@ -461,8 +536,18 @@
                   {
                     "src": "/images/templates/barbershop-studio/work-2-1600.webp",
                     "alt": "Barber tools on the station"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/work-3-1600.webp",
+                    "alt": "A client after his cut"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/work-4-1600.webp",
+                    "alt": "The studio at work"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Designs"
               }
             },
             {
@@ -474,18 +559,32 @@
                 "intro": "",
                 "images": [
                   {
+                    "src": "/images/templates/barbershop-studio/neon-1600.webp",
+                    "alt": "The studio after dark, lit by neon"
+                  },
+                  {
                     "src": "/images/templates/barbershop-studio/class-1600.webp",
                     "alt": "A barber guiding a trainee"
                   },
                   {
-                    "src": "/images/templates/barbershop-studio/hero-1600.webp",
-                    "alt": "A barber finishing a sharp fade"
-                  },
-                  {
                     "src": "/images/templates/barbershop-studio/work-4-1600.webp",
                     "alt": "The studio at work"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/work-2-1600.webp",
+                    "alt": "Barber tools on the station"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/blend-1600.webp",
+                    "alt": "Clippers blending a fade"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-studio/crop-1600.webp",
+                    "alt": "A barber shaping a textured crop"
                   }
-                ]
+                ],
+                "layout": "strip",
+                "kicker": "The studio"
               }
             },
             {
@@ -496,14 +595,21 @@
                 "heading": "Saw something you like?",
                 "text": "Screenshot it and show your barber.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-studio/neon-1600.webp",
+                "imageAlt": "The studio after dark, lit by neon"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -525,7 +631,9 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -533,16 +641,22 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Prices",
+                "layout": "editorial",
+                "heading": "Prices.",
                 "text": "Every cut includes a hot towel and styling.",
                 "primaryLabel": "Book now",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-studio/blend-1600.webp",
+                    "alt": "Clippers blending a fade"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "The menu"
               }
             },
             {
@@ -596,7 +710,9 @@
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "columns",
+                "kicker": "Cuts"
               }
             },
             {
@@ -629,7 +745,9 @@
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "columns",
+                "kicker": "Beards"
               }
             },
             {
@@ -676,7 +794,9 @@
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "columns",
+                "kicker": "Extras"
               }
             },
             {
@@ -687,14 +807,21 @@
                 "heading": "Ready?",
                 "text": "Choose your barber and time.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-studio/neon-1600.webp",
+                "imageAlt": "The studio after dark, lit by neon"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -716,7 +843,9 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -724,8 +853,8 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Designs & colour",
+                "layout": "editorial",
+                "heading": "Designs & colour.",
                 "text": "Patterns, parts, twists and bold colour.",
                 "primaryLabel": "Book a design",
                 "primaryHref": "/booking",
@@ -734,11 +863,12 @@
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/barbershop-studio/colour-1600.webp",
-                    "alt": "Bleached and coloured hair"
+                    "src": "/images/templates/barbershop-studio/design-1600.webp",
+                    "alt": "A hair design cut into a fade"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Designs & colour"
               }
             },
             {
@@ -822,14 +952,21 @@
                 "heading": "Try something new",
                 "text": "Show us a photo when you book.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-studio/neon-1600.webp",
+                "imageAlt": "The studio after dark, lit by neon"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -851,7 +988,9 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -859,8 +998,8 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "The barbers",
+                "layout": "editorial",
+                "heading": "The barbers.",
                 "text": "Six barbers, each with their own style.",
                 "primaryLabel": "Book your barber",
                 "primaryHref": "/booking",
@@ -869,11 +1008,12 @@
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/barbershop-studio/work-4-1600.webp",
-                    "alt": "The studio at work"
+                    "src": "/images/templates/barbershop-studio/neon-1600.webp",
+                    "alt": "The studio after dark, lit by neon"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "The crew"
               }
             },
             {
@@ -904,14 +1044,21 @@
                 "heading": "Book your barber",
                 "text": "Online, in a minute.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-studio/neon-1600.webp",
+                "imageAlt": "The studio after dark, lit by neon"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -933,7 +1080,9 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -941,8 +1090,8 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Learn to cut",
+                "layout": "editorial",
+                "heading": "Learn to cut.",
                 "text": "Six-week barbering courses for beginners and refreshers for working barbers.",
                 "primaryLabel": "Ask about the next intake",
                 "primaryHref": "/booking",
@@ -955,7 +1104,8 @@
                     "alt": "A barber guiding a trainee"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Academy"
               }
             },
             {
@@ -970,12 +1120,7 @@
                     "name": "Beginner barbering",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "6 weeks, Saturdays",
-                      "Clippers, fades, line-ups",
-                      "Your own starter kit",
-                      "Certificate"
-                    ],
+                    "inclusions": "6 weeks, Saturdays\nClippers, fades, line-ups\nYour own starter kit\nCertificate",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Ask about dates",
@@ -985,11 +1130,7 @@
                     "name": "Fade masterclass",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "One day",
-                      "Skin fades and blending",
-                      "For working barbers"
-                    ],
+                    "inclusions": "One day\nSkin fades and blending\nFor working barbers",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Ask about dates",
@@ -1011,7 +1152,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -1033,7 +1177,8 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1138,14 +1283,21 @@
                 "heading": "Due for a touch-up?",
                 "text": "Book your barber online.",
                 "buttonLabel": "Book now",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-studio/neon-1600.webp",
+                "imageAlt": "The studio after dark, lit by neon"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -1167,7 +1319,9 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
               }
             },
             {
@@ -1175,16 +1329,22 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "FAQs",
+                "layout": "editorial",
+                "heading": "FAQs.",
                 "text": "Walk-ins, booking, designs and colour.",
                 "primaryLabel": "Book now",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-studio/mono-1600.webp",
+                    "alt": "A textured crop with a skin fade, in black and white"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Questions"
               }
             },
             {
@@ -1229,7 +1389,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -1251,7 +1414,8 @@
               "props": {
                 "buttonLabel": "Book now",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1293,7 +1457,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Fades, designs, twists and colour. Open late, six days a week."
+              }
             }
           ]
         }
@@ -1309,43 +1476,93 @@
               "name": "Skin fade",
               "description": "With line-up and hot towel.",
               "duration": "45 min",
-              "price": 18000,
+              "price": 20000,
               "from": false
             },
             {
               "name": "Taper / drop fade",
-              "description": "",
+              "description": "Clean, natural blend.",
               "duration": "45 min",
-              "price": 17000,
+              "price": 19000,
               "from": false
             },
             {
               "name": "Fade & beard",
-              "description": "",
+              "description": "Fade, beard shape and line-up.",
               "duration": "1 hr",
-              "price": 24000,
+              "price": 27000,
               "from": false
             },
             {
               "name": "Hair design",
               "description": "Added to any cut, from.",
               "duration": "20 min",
-              "price": 5000,
+              "price": 6000,
               "from": true
             },
             {
               "name": "Sponge twists / curls",
               "description": "Cut plus twists.",
               "duration": "1 hr",
-              "price": 25000,
+              "price": 28000,
               "from": false
             },
             {
-              "name": "Colour (bleach & tone)",
-              "description": "Short hair.",
+              "name": "Bleach & tone",
+              "description": "Short hair, bond-protected.",
               "duration": "1.5 hrs",
-              "price": 45000,
+              "price": 52000,
               "from": false
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "Fades & tapers",
+              "text": "Clean blends and crisp lines that grow out right.",
+              "image": "/images/templates/barbershop-studio/blend-1600.webp",
+              "imageAlt": "Clippers blending a fade",
+              "price": 19000,
+              "linkHref": "/prices"
+            },
+            {
+              "title": "Designs & colour",
+              "text": "Hard parts, freehand patterns, bleach and bold colour.",
+              "image": "/images/templates/barbershop-studio/design-1600.webp",
+              "imageAlt": "A hair design cut into a fade",
+              "price": 6000,
+              "linkHref": "/designs"
+            },
+            {
+              "title": "The academy",
+              "text": "Six-week barbering courses and fade masterclasses.",
+              "image": "/images/templates/barbershop-studio/class-1600.webp",
+              "imageAlt": "A barber guiding a trainee",
+              "price": 150000,
+              "linkHref": "/academy"
+            }
+          ]
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Tumi “Blendz”",
+              "role": "Head barber",
+              "bio": "Skin fades and designs.",
+              "photo": "/images/templates/barbershop-studio/mono-1600.webp"
+            },
+            {
+              "name": "Kagiso",
+              "role": "Barber",
+              "bio": "Twists, curls and tapers.",
+              "photo": "/images/templates/barbershop-studio/crop-1600.webp"
+            },
+            {
+              "name": "Junior",
+              "role": "Barber",
+              "bio": "Colour and bleach.",
+              "photo": "/images/templates/barbershop-studio/colour-1600.webp"
             }
           ]
         },
@@ -1371,6 +1588,24 @@
             }
           ],
           "real": "yes"
+        },
+        "home:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
+        },
+        "home:insta": {
+          "linkLabel": "Follow @fadelab.jhb on Instagram",
+          "linkHref": "https://instagram.com/fadelab.jhb"
+        },
+        "work:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
         },
         "prices:cuts": {
           "items": [
@@ -1482,6 +1717,20 @@
             }
           ]
         },
+        "prices:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
+        },
+        "designs:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
+        },
         "barbers:team": {
           "people": [
             {
@@ -1521,18 +1770,20 @@
           ],
           "real": "yes"
         },
+        "barbers:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
+        },
         "academy:courses": {
           "items": [
             {
               "name": "Beginner barbering",
               "price": 650000,
               "from": false,
-              "inclusions": [
-                "6 weeks, Saturdays",
-                "Clippers, fades, line-ups",
-                "Your own starter kit",
-                "Certificate"
-              ],
+              "inclusions": "6 weeks, Saturdays\nClippers, fades, line-ups\nYour own starter kit\nCertificate",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Ask about dates",
@@ -1542,17 +1793,34 @@
               "name": "Fade masterclass",
               "price": 150000,
               "from": false,
-              "inclusions": [
-                "One day",
-                "Skin fades and blending",
-                "For working barbers"
-              ],
+              "inclusions": "One day\nSkin fades and blending\nFor working barbers",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Ask about dates",
               "buttonHref": "/booking"
             }
           ]
+        },
+        "academy:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
+        },
+        "fade-care:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
+        },
+        "faqs:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
         },
         "booking:contact": {
           "address": "12 Juta Street, Braamfontein, Johannesburg",
@@ -1591,6 +1859,13 @@
               "closes": "16:00"
             }
           ]
+        },
+        "booking:footer": {
+          "address": "12 Juta Street, Braamfontein, Johannesburg",
+          "phone": "011 000 0005",
+          "whatsapp": "071 000 0005",
+          "instagram": "fadelab.jhb",
+          "hours": "Mon–Sat 09:00–20:00\nSun 10:00–16:00"
         },
         "home:promo": {
           "text": "Students: R20 off any cut Monday to Wednesday with your student card."

@@ -435,20 +435,6 @@
   },
   {
     "template": "barbershop-classic",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/7697661/pexels-photo-7697661.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/mature-black-man-getting-haircut-in-barbershop-7697661/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "barbershop-classic",
-    "slot": "chair",
-    "link": "https://images.pexels.com/photos/3993308/pexels-photo-3993308.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/black-leather-barber-chair-in-front-of-mirror-3993308/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "barbershop-classic",
     "slot": "cut-1",
     "link": "https://images.pexels.com/photos/39559324/pexels-photo-39559324.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/modern-fade-haircut-with-sharp-beard-style-39559324/",
@@ -466,13 +452,6 @@
     "slot": "cut-3",
     "link": "https://images.pexels.com/photos/18491010/pexels-photo-18491010.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/smiling-young-black-man-with-dreadlocks-posing-in-studio-18491010/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "barbershop-studio",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/10989588/pexels-photo-10989588.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-man-having-a-haircut-10989588/",
     "licence": "Pexels licence"
   },
   {
@@ -501,13 +480,6 @@
     "slot": "work-4",
     "link": "https://images.pexels.com/photos/7697271/pexels-photo-7697271.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/man-in-orange-shirt-sitting-on-chair-7697271/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "barbershop-mobile",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/7697280/pexels-photo-7697280.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/person-cutting-a-man-s-hair-using-scissors-7697280/",
     "licence": "Pexels licence"
   },
   {
@@ -1443,13 +1415,6 @@
   },
   {
     "template": "barbershop-classic",
-    "slot": "shave",
-    "link": "https://images.pexels.com/photos/6007400/pexels-photo-6007400.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6007400/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "barbershop-classic",
     "slot": "tools",
     "link": "https://images.pexels.com/photos/7697712/pexels-photo-7697712.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/7697712/",
@@ -2286,6 +2251,125 @@
     "slot": "hero",
     "link": "https://images.pexels.com/photos/24554127/pexels-photo-24554127.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/24554127/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/37764947/pexels-photo-37764947.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37764947/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "chair",
+    "link": "https://images.pexels.com/photos/12339159/pexels-photo-12339159.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12339159/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "shave",
+    "link": "https://images.pexels.com/photos/18189178/pexels-photo-18189178.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18189178/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "razor",
+    "link": "https://images.pexels.com/photos/10775082/pexels-photo-10775082.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10775082/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "elder",
+    "link": "https://images.pexels.com/photos/14034429/pexels-photo-14034429.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14034429/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "green",
+    "link": "https://images.pexels.com/photos/27405444/pexels-photo-27405444.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27405444/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "mono",
+    "link": "https://images.pexels.com/photos/9491366/pexels-photo-9491366.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9491366/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-classic",
+    "slot": "cta",
+    "link": "https://images.pexels.com/photos/30668154/pexels-photo-30668154.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30668154/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-studio",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/18503633/pexels-photo-18503633.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18503633/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-studio",
+    "slot": "mono",
+    "link": "https://images.pexels.com/photos/17928570/pexels-photo-17928570.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/17928570/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-studio",
+    "slot": "neon",
+    "link": "https://images.pexels.com/photos/17027433/pexels-photo-17027433.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/17027433/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-studio",
+    "slot": "back",
+    "link": "https://images.pexels.com/photos/6487911/pexels-photo-6487911.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6487911/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-studio",
+    "slot": "blend",
+    "link": "https://images.pexels.com/photos/18503604/pexels-photo-18503604.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18503604/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-studio",
+    "slot": "crop",
+    "link": "https://images.pexels.com/photos/39559305/pexels-photo-39559305.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39559305/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-mobile",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/37836122/pexels-photo-37836122.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37836122/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-mobile",
+    "slot": "kidcut",
+    "link": "https://images.pexels.com/photos/19664871/pexels-photo-19664871.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19664871/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "barbershop-mobile",
+    "slot": "client",
+    "link": "https://images.pexels.com/photos/27467943/pexels-photo-27467943.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27467943/",
     "licence": "Pexels licence"
   }
 ]

@@ -522,12 +522,12 @@
   },
   "barbershop-classic": {
     "hero": {
-      "shows": "A barber giving a classic cut in a traditional shop",
-      "search": "barber classic haircut"
+      "shows": "A classic barbershop interior, wide (landscape): chairs, mirrors, floor",
+      "search": "vintage barbershop interior chairs"
     },
     "chair": {
-      "shows": "The barbershop interior: chairs and mirrors",
-      "search": "barbershop interior chairs"
+      "shows": "A classic barber chair, close",
+      "search": "vintage barber chair"
     },
     "cut-1": {
       "shows": "A finished classic cut",
@@ -542,8 +542,12 @@
       "search": "beard trim barber"
     },
     "shave": {
-      "shows": "A straight-razor hot towel shave",
-      "search": "hot towel shave barber"
+      "shows": "A straight-razor shave in a classic shop",
+      "search": "traditional barber shave razor"
+    },
+    "razor": {
+      "shows": "A razor line-up close-up, black and white",
+      "search": "barber razor hairline black and white"
     },
     "kid": {
       "shows": "A child getting a haircut",
@@ -560,12 +564,28 @@
     "barber": {
       "shows": "A barber, portrait at his chair",
       "search": "black barber portrait"
+    },
+    "elder": {
+      "shows": "An older barber in his classic shop",
+      "search": "old barber classic shop"
+    },
+    "green": {
+      "shows": "A classic barbershop corner with green walls",
+      "search": "barbershop green walls vintage"
+    },
+    "mono": {
+      "shows": "A black-and-white barber chair, heritage feel",
+      "search": "black and white barber chair"
+    },
+    "cta": {
+      "shows": "A warm, busy classic barbershop scene (landscape)",
+      "search": "classic barbershop barber at work"
     }
   },
   "barbershop-studio": {
     "hero": {
-      "shows": "A barber finishing a fade in a modern studio",
-      "search": "barber fade studio modern"
+      "shows": "A close-up of a fade being cut (landscape, moody light)",
+      "search": "barber fade clippers close up"
     },
     "work-1": {
       "shows": "A finished skin fade, close-up",
@@ -599,6 +619,26 @@
       "shows": "A barber teaching students",
       "search": "barber training class"
     },
+    "mono": {
+      "shows": "A black-and-white portrait of a fresh cut",
+      "search": "black and white fade haircut portrait"
+    },
+    "neon": {
+      "shows": "The barbershop at night, neon light",
+      "search": "barbershop neon night"
+    },
+    "back": {
+      "shows": "A fade from behind, close",
+      "search": "fade haircut back of head"
+    },
+    "blend": {
+      "shows": "Clippers blending, close-up",
+      "search": "clippers blending fade"
+    },
+    "crop": {
+      "shows": "A barber cutting a textured crop",
+      "search": "barber textured crop"
+    },
     "care": {
       "shows": "A client checking his cut in the mirror",
       "search": "man looking mirror barbershop haircut"
@@ -610,8 +650,8 @@
   },
   "barbershop-mobile": {
     "hero": {
-      "shows": "A barber cutting a client’s hair at home or outdoors",
-      "search": "mobile barber haircut home"
+      "shows": "A barber cutting hair outdoors or at a client’s home, natural light",
+      "search": "barber haircut outdoors natural light"
     },
     "event": {
       "shows": "A barber cutting hair at an event or wedding prep",
@@ -637,6 +677,14 @@
     "senior": {
       "shows": "An elderly man getting a haircut at home",
       "search": "elderly man haircut home"
+    },
+    "kidcut": {
+      "shows": "A child getting a haircut, bright and calm",
+      "search": "child haircut barber bright"
+    },
+    "client": {
+      "shows": "A client getting a fresh cut, bright light",
+      "search": "young man haircut bright"
     },
     "groom": {
       "shows": "A groom getting a haircut or touch-up on his wedding day",

@@ -3,13 +3,14 @@
   "key": "barbershop-classic",
   "name": "Classic barbershop",
   "position": 1,
-  "description": "Traditional and trusted: cuts, hot towel shaves and beards, the barbers, and walk-ins or booking.",
+  "description": "Signature: a heritage gentlemen’s barbershop — poster-style first screen, a painted price board, the shave ritual, the barbers and walk-ins or booking.",
   "definition": {
     "branding": {
-      "primary": "#7C2D12",
-      "secondary": "#CA8A04",
+      "primary": "#1F3D2B",
+      "secondary": "#B8893B",
       "font_pairing": "classic",
-      "corners": "square"
+      "corners": "square",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -95,7 +96,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -103,12 +105,12 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "poster",
                 "heading": "Proper haircuts. Proper shaves.",
                 "text": "A traditional barbershop where you’re greeted by name, cut with care and out the door on time.",
                 "primaryLabel": "Book a cut",
                 "primaryHref": "/booking",
-                "secondaryLabel": "See prices",
+                "secondaryLabel": "See the price board",
                 "secondaryHref": "/prices",
                 "facts": [
                   {
@@ -124,37 +126,11 @@
                 "images": [
                   {
                     "src": "/images/templates/barbershop-classic/hero-1600.webp",
-                    "alt": "A barber giving a classic cut"
+                    "alt": "A heritage barbershop: green leather chairs on a checkered floor"
                   }
                 ],
-                "autoplay": false
-              }
-            },
-            {
-              "id": "numbers",
-              "type": "Stats",
-              "version": 1,
-              "props": {
-                "heading": "",
-                "note": "",
-                "items": [
-                  {
-                    "value": "22 years",
-                    "label": "in Hatfield"
-                  },
-                  {
-                    "value": "4",
-                    "label": "barbers"
-                  },
-                  {
-                    "value": "4.9★",
-                    "label": "600+ reviews"
-                  },
-                  {
-                    "value": "7:30",
-                    "label": "opening time"
-                  }
-                ]
+                "autoplay": false,
+                "kicker": "Est. 2003 · Hatfield"
               }
             },
             {
@@ -162,9 +138,9 @@
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "The cuts",
+                "heading": "The price board",
                 "intro": "",
-                "note": "Pensioners: R90 cuts every Tuesday.",
+                "note": "Pensioners: R90 cuts every Tuesday. Card, cash and SnapScan.",
                 "items": [
                   {
                     "name": "Classic cut",
@@ -175,14 +151,14 @@
                   },
                   {
                     "name": "Skin fade",
-                    "description": "With line-up.",
+                    "description": "With a razor line-up.",
                     "duration": "45 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Cut & beard",
-                    "description": "Cut plus beard shape and line-up.",
+                    "description": "Cut, beard shape and line-up.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
@@ -203,67 +179,69 @@
                   },
                   {
                     "name": "Boys’ cut (under 12)",
-                    "description": "",
+                    "description": "Patient, with a lollipop.",
                     "duration": "30 min",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Cuts · Shaves · Beards"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "story",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Why gentlemen keep coming back",
-                "intro": "",
+                "heading": "Three generations in the same chairs",
+                "text": "Oom Piet opened the shop in 2003 with two chairs and a promise: a proper cut, a fair price and your name remembered. Fathers bring their sons, and some of those sons now bring theirs.\n\nThe leather chairs, the hot towels and the Saturday rugby haven’t changed. The booking has — you can now book your barber online in under a minute.",
+                "image": "/images/templates/barbershop-classic/elder-1600.webp",
+                "imageAlt": "The founder in his shop",
+                "imageSide": "left",
+                "buttonLabel": "Meet the barbers",
+                "buttonHref": "/barbers",
+                "layout": "overlap",
+                "kicker": "Since 2003",
+                "image2": "/images/templates/barbershop-classic/mono-1600.webp",
+                "image2Alt": "A leather barber chair in black and white"
+              }
+            },
+            {
+              "id": "ritual",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "The hot towel shave ritual",
+                "intro": "Forty quiet minutes that might be the best part of your week.",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "On time",
-                    "text": "Book a slot and you’re in the chair when you arrive."
+                    "title": "Hot towel",
+                    "text": "Softens the beard and opens the pores."
                   },
                   {
-                    "icon": "scissors",
-                    "title": "Craft, not speed",
-                    "text": "Scissor work, razor lines and a finish that grows out well."
+                    "title": "Oil & lather",
+                    "text": "Pre-shave oil, then a rich lather brushed in."
                   },
                   {
-                    "icon": "shield",
-                    "title": "Spotless tools",
-                    "text": "Clippers disinfected and a fresh towel for every client."
+                    "title": "Straight razor",
+                    "text": "Two careful passes, with the grain then across."
                   },
                   {
-                    "icon": "users",
-                    "title": "Three generations",
-                    "text": "Fathers, sons and grandsons — some since 2003."
-                  },
-                  {
-                    "icon": "message",
-                    "title": "WhatsApp booking",
-                    "text": "Book, move or cancel your slot by message."
-                  },
-                  {
-                    "icon": "wallet",
-                    "title": "Fair prices",
-                    "text": "No upselling — just the cut you asked for."
+                    "title": "Cold towel & balm",
+                    "text": "Closes the pores and calms the skin."
                   }
                 ]
               }
             },
             {
-              "id": "shave",
-              "type": "ImageText",
+              "id": "team",
+              "type": "Team",
               "version": 1,
               "props": {
-                "heading": "The hot towel shave",
-                "text": "Hot towels, pre-shave oil, a straight razor and a cold towel to finish. Twenty quiet minutes that might be the best part of your week.",
-                "image": "/images/templates/barbershop-classic/shave-1600.webp",
-                "imageAlt": "A hot towel shave",
-                "imageSide": "right",
-                "buttonLabel": "Book a shave",
-                "buttonHref": "/booking"
+                "heading": "The barbers",
+                "intro": "Choose your barber when you book, or take the first chair free.",
+                "people": []
               }
             },
             {
@@ -272,8 +250,12 @@
               "version": 1,
               "props": {
                 "heading": "From our chairs",
-                "intro": "",
+                "intro": "Every photo is a client of ours.",
                 "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/shave-1600.webp",
+                    "alt": "A traditional straight-razor shave"
+                  },
                   {
                     "src": "/images/templates/barbershop-classic/cut-1-1600.webp",
                     "alt": "A sharp side part"
@@ -283,22 +265,20 @@
                     "alt": "A clean fade"
                   },
                   {
+                    "src": "/images/templates/barbershop-classic/razor-1600.webp",
+                    "alt": "A razor tracing a hairline, in black and white"
+                  },
+                  {
                     "src": "/images/templates/barbershop-classic/cut-3-1600.webp",
                     "alt": "A neat beard shape"
                   },
                   {
-                    "src": "/images/templates/barbershop-classic/shave-1600.webp",
-                    "alt": "A hot towel shave"
-                  },
-                  {
-                    "src": "/images/templates/barbershop-classic/kid-1600.webp",
-                    "alt": "A boy getting a haircut"
-                  },
-                  {
                     "src": "/images/templates/barbershop-classic/chair-1600.webp",
-                    "alt": "Barber chairs and mirrors"
+                    "alt": "A vintage barber chair with copper trim"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "The work"
               }
             },
             {
@@ -308,30 +288,9 @@
               "props": {
                 "heading": "What our clients say",
                 "items": [],
-                "real": "not-yet"
-              }
-            },
-            {
-              "id": "how",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "Walk in or book",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Book online or walk in",
-                    "text": "Booking guarantees your time; walk-ins are served in order."
-                  },
-                  {
-                    "title": "Choose your barber",
-                    "text": "Or the first available."
-                  },
-                  {
-                    "title": "Sit back",
-                    "text": "Cut, shave, hot towel — and a coffee if you like."
-                  }
-                ]
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Regulars"
               }
             },
             {
@@ -339,7 +298,7 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Good to know",
                 "items": [
                   {
                     "question": "Do you take walk-ins?",
@@ -357,7 +316,12 @@
                     "question": "How do you keep things clean?",
                     "answer": "Clippers are disinfected between every client, with a fresh neck strip and towel every time."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Walk-ins, booking, kids and payment.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
@@ -365,8 +329,14 @@
               "type": "OpeningHours",
               "version": 1,
               "props": {
-                "heading": "Opening hours",
-                "note": "Public holidays: please check with us."
+                "heading": "On the corner since 2003",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit the shop",
+                "image": "/images/templates/barbershop-classic/green-1600.webp",
+                "imageAlt": "Leather chairs against deep green walls",
+                "linkLabel": "Get directions",
+                "linkHref": "/booking"
               }
             },
             {
@@ -375,16 +345,23 @@
               "version": 1,
               "props": {
                 "heading": "Due for a cut?",
-                "text": "Book your barber and time in under a minute.",
+                "text": "Book your barber and time in under a minute — or simply walk in.",
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "The chair is ready",
+                "image": "/images/templates/barbershop-classic/cta-1600.webp",
+                "imageAlt": "A barber at work in a warmly lit shop"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -406,7 +383,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -414,16 +392,22 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Prices",
+                "layout": "poster",
+                "heading": "The price board",
                 "text": "Clear prices, no surprises. All cuts include a wash and style.",
                 "primaryLabel": "Book a cut",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/tools-1600.webp",
+                    "alt": "Combs, clippers and razors"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Prices"
               }
             },
             {
@@ -484,7 +468,9 @@
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Cuts"
               }
             },
             {
@@ -575,14 +561,21 @@
                 "heading": "Ready?",
                 "text": "Choose your barber and time.",
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-classic/cta-1600.webp",
+                "imageAlt": "A barber at work in a warmly lit shop"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -604,7 +597,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -612,7 +606,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "poster",
                 "heading": "Shaves & beards",
                 "text": "Straight razors, hot towels and beard shapes that suit your face.",
                 "primaryLabel": "Book a shave",
@@ -623,10 +617,11 @@
                 "images": [
                   {
                     "src": "/images/templates/barbershop-classic/shave-1600.webp",
-                    "alt": "A hot towel shave"
+                    "alt": "A traditional straight-razor shave"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "The ritual"
               }
             },
             {
@@ -667,7 +662,11 @@
                 "imageAlt": "A neat beard shape",
                 "imageSide": "left",
                 "buttonLabel": "Book a beard trim",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "overlap",
+                "kicker": "Beards",
+                "image2": "/images/templates/barbershop-classic/oil-1600.webp",
+                "image2Alt": "Beard oil being applied"
               }
             },
             {
@@ -727,14 +726,21 @@
                 "heading": "Treat yourself",
                 "text": "A hot towel shave is 40 minutes well spent.",
                 "buttonLabel": "Book a shave",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book a shave",
+                "image": "/images/templates/barbershop-classic/razor-1600.webp",
+                "imageAlt": "A razor tracing a hairline, in black and white"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -756,7 +762,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -764,7 +771,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "poster",
                 "heading": "Meet the barbers",
                 "text": "Four barbers, 60 years of experience between them.",
                 "primaryLabel": "Book with your barber",
@@ -774,11 +781,12 @@
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/barbershop-classic/barber-1600.webp",
-                    "alt": "A barber at his chair"
+                    "src": "/images/templates/barbershop-classic/green-1600.webp",
+                    "alt": "Leather chairs against deep green walls"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "The team"
               }
             },
             {
@@ -799,10 +807,14 @@
                 "heading": "Our shop",
                 "text": "Leather chairs, a proper wash basin, coffee on the go and the rugby on Saturdays. It’s been the same corner shop since 2003 — just with online booking now.",
                 "image": "/images/templates/barbershop-classic/chair-1600.webp",
-                "imageAlt": "Barber chairs and mirrors",
+                "imageAlt": "A vintage barber chair with copper trim",
                 "imageSide": "right",
                 "buttonLabel": "",
-                "buttonHref": ""
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "The shop",
+                "image2": "/images/templates/barbershop-classic/mono-1600.webp",
+                "image2Alt": "A leather barber chair in black and white"
               }
             },
             {
@@ -813,14 +825,21 @@
                 "heading": "Book your barber",
                 "text": "Online, in under a minute.",
                 "buttonLabel": "Book a cut",
-                "buttonHref": "/booking"
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-classic/cta-1600.webp",
+                "imageAlt": "A barber at work in a warmly lit shop"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -842,7 +861,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -850,7 +870,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
+                "layout": "arch",
                 "heading": "Kids’ cuts without the tears",
                 "text": "Patient barbers, a booster seat and a lollipop at the end.",
                 "primaryLabel": "Book a kids’ cut",
@@ -862,9 +882,14 @@
                   {
                     "src": "/images/templates/barbershop-classic/kid-1600.webp",
                     "alt": "A boy getting a haircut"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/cut-1-1600.webp",
+                    "alt": "A sharp side part"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Kids & school cuts"
               }
             },
             {
@@ -931,7 +956,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -953,7 +981,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -961,7 +990,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "poster",
                 "heading": "Our work",
                 "text": "Cuts, fades, beards and shaves from our chairs.",
                 "primaryLabel": "Book a cut",
@@ -969,8 +998,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/chair-1600.webp",
+                    "alt": "A vintage barber chair with copper trim"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Gallery"
               }
             },
             {
@@ -995,7 +1030,11 @@
                   },
                   {
                     "src": "/images/templates/barbershop-classic/shave-1600.webp",
-                    "alt": "A hot towel shave"
+                    "alt": "A traditional straight-razor shave"
+                  },
+                  {
+                    "src": "/images/templates/barbershop-classic/razor-1600.webp",
+                    "alt": "A razor tracing a hairline, in black and white"
                   },
                   {
                     "src": "/images/templates/barbershop-classic/kid-1600.webp",
@@ -1006,21 +1045,41 @@
                     "alt": "Combs, clippers and razors"
                   },
                   {
-                    "src": "/images/templates/barbershop-classic/chair-1600.webp",
-                    "alt": "Barber chairs and mirrors"
+                    "src": "/images/templates/barbershop-classic/mono-1600.webp",
+                    "alt": "A leather barber chair in black and white"
                   },
                   {
-                    "src": "/images/templates/barbershop-classic/hero-1600.webp",
-                    "alt": "A barber giving a classic cut"
+                    "src": "/images/templates/barbershop-classic/green-1600.webp",
+                    "alt": "Leather chairs against deep green walls"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "The work"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Like what you see?",
+                "text": "Book your barber online.",
+                "buttonLabel": "Book a cut",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/barbershop-classic/cta-1600.webp",
+                "imageAlt": "A barber at work in a warmly lit shop"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -1042,7 +1101,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1050,7 +1110,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
+                "layout": "poster",
                 "heading": "Questions",
                 "text": "Walk-ins, booking, kids and payment.",
                 "primaryLabel": "Book a cut",
@@ -1058,8 +1118,14 @@
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [],
-                "images": [],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/barbershop-classic/mono-1600.webp",
+                    "alt": "A leather barber chair in black and white"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "FAQs"
               }
             },
             {
@@ -1104,7 +1170,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -1126,7 +1195,8 @@
               "props": {
                 "buttonLabel": "Book a cut",
                 "buttonHref": "/booking",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -1179,7 +1249,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome."
+              }
             }
           ]
         }
@@ -1195,43 +1268,71 @@
               "name": "Classic cut",
               "description": "Scissor or clipper, wash and style.",
               "duration": "40 min",
-              "price": 16000,
+              "price": 18000,
               "from": false
             },
             {
               "name": "Skin fade",
-              "description": "With line-up.",
+              "description": "With a razor line-up.",
               "duration": "45 min",
-              "price": 17000,
+              "price": 19000,
               "from": false
             },
             {
               "name": "Cut & beard",
-              "description": "Cut plus beard shape and line-up.",
+              "description": "Cut, beard shape and line-up.",
               "duration": "1 hr",
-              "price": 23000,
+              "price": 26000,
               "from": false
             },
             {
               "name": "Hot towel shave",
               "description": "Straight razor, hot towels, balm.",
               "duration": "40 min",
-              "price": 18000,
+              "price": 21000,
               "from": false
             },
             {
               "name": "Beard trim & shape",
               "description": "Clippers, scissors and razor line.",
               "duration": "25 min",
-              "price": 10000,
+              "price": 12000,
               "from": false
             },
             {
               "name": "Boys’ cut (under 12)",
-              "description": "",
+              "description": "Patient, with a lollipop.",
               "duration": "30 min",
-              "price": 11000,
+              "price": 13000,
               "from": false
+            }
+          ]
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Oom Piet",
+              "role": "Founder",
+              "bio": "Classic scissor cuts since 1998.",
+              "photo": "/images/templates/barbershop-classic/elder-1600.webp"
+            },
+            {
+              "name": "Sello",
+              "role": "Senior barber",
+              "bio": "Fades, tapers and razor lines.",
+              "photo": "/images/templates/barbershop-classic/barber-1600.webp"
+            },
+            {
+              "name": "Mandla",
+              "role": "Barber",
+              "bio": "Beards and hot towel shaves.",
+              "photo": ""
+            },
+            {
+              "name": "Ruan",
+              "role": "Barber",
+              "bio": "Long hair, styling and kids.",
+              "photo": ""
             }
           ]
         },
@@ -1240,7 +1341,7 @@
             {
               "quote": "Been coming since varsity. Twenty years later, still the best cut in Pretoria.",
               "name": "Johan P.",
-              "detail": "Classic cut",
+              "detail": "Classic cut, since 2004",
               "rating": 5
             },
             {
@@ -1288,7 +1389,15 @@
               "opens": "",
               "closes": ""
             }
-          ]
+          ],
+          "address": "Shop 3, Hatfield Square\nBurnett Street, Pretoria"
+        },
+        "home:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
         },
         "prices:cuts": {
           "items": [
@@ -1407,6 +1516,20 @@
             }
           ]
         },
+        "prices:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
+        },
+        "shaves:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
+        },
         "barbers:team": {
           "people": [
             {
@@ -1434,6 +1557,13 @@
               "photo": ""
             }
           ]
+        },
+        "barbers:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
         },
         "kids:prices": {
           "items": [
@@ -1466,6 +1596,27 @@
               "from": false
             }
           ]
+        },
+        "kids:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
+        },
+        "gallery:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
+        },
+        "faqs:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
         },
         "booking:contact": {
           "address": "Shop 3, Hatfield Square, Pretoria",
@@ -1504,6 +1655,13 @@
               "closes": ""
             }
           ]
+        },
+        "booking:footer": {
+          "address": "Shop 3, Hatfield Square, Burnett Street, Pretoria",
+          "phone": "012 000 0004",
+          "whatsapp": "071 000 0004",
+          "instagram": "gentlemenschair",
+          "hours": "Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed"
         }
       }
     }

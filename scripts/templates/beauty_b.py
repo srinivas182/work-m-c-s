@@ -10,83 +10,100 @@ BARBER_FAQ = [
     ('Can I book my favourite barber?', 'Yes — choose your barber when you book online.'),
 ]
 
-# ───────────────────────── Classic barbershop ─────────────────────────
+# ───────────────────────── Classic barbershop — Signature (Sprint 44) ─────────────────────────
 t = T('barbershop', 'barbershop-classic', 'Classic barbershop', 1,
-      'Traditional and trusted: cuts, hot towel shaves and beards, the barbers, and walk-ins or booking.',
-      '#7C2D12', '#CA8A04', 'classic', 'square')
+      'Signature: a heritage gentlemen’s barbershop — poster-style first screen, a painted price board, the shave ritual, '
+      'the barbers and walk-ins or booking.',
+      '#1F3D2B', '#B8893B', 'classic', 'square')
+t.branding['style'] = 'luxury'
+t.signature = True
+t.footer_text = 'Proper haircuts and hot towel shaves on the same corner since 2003. Walk-ins welcome.'
 t.button = ('Book a cut', '/booking')
 t.sample('The Gentlemen’s Chair', 'Hatfield, Pretoria')
-hero_img = t.img('hero', 'A barber giving a classic cut', 'A barber giving a classic cut in a traditional shop', 'barber classic haircut', 'scissors')
-chair = t.img('chair', 'Barber chairs and mirrors', 'The barbershop interior: chairs and mirrors', 'barbershop interior chairs', 'armchair')
+t.footer_contact = dict(address='Shop 3, Hatfield Square, Burnett Street, Pretoria', phone='012 000 0004', whatsapp='071 000 0004',
+                        instagram='gentlemenschair', hours='Mon–Fri 07:30–18:00\nSat 07:00–15:00 · Sun closed')
+hero_img = t.img('hero', 'A heritage barbershop: green leather chairs on a checkered floor', 'A classic barbershop interior, wide (landscape): chairs, mirrors, floor', 'vintage barbershop interior chairs', 'scissors')
+chair = t.img('chair', 'A vintage barber chair with copper trim', 'A classic barber chair, close', 'vintage barber chair', 'armchair')
 c1 = t.img('cut-1', 'A sharp side part', 'A finished classic cut', 'mens haircut side part', 'scissors')
 c2 = t.img('cut-2', 'A clean fade', 'A finished fade', 'black man fade haircut', 'scissors')
 c3 = t.img('cut-3', 'A neat beard shape', 'A finished beard shape', 'beard trim barber', 'scissors')
-shave = t.img('shave', 'A hot towel shave', 'A straight-razor hot towel shave', 'hot towel shave barber', 'droplets')
+shave = t.img('shave', 'A traditional straight-razor shave', 'A straight-razor shave in a classic shop', 'traditional barber shave razor', 'droplets')
+razor = t.img('razor', 'A razor tracing a hairline, in black and white', 'A razor line-up close-up, black and white', 'barber razor hairline black and white', 'scissors')
 kid = t.img('kid', 'A boy getting a haircut', 'A child getting a haircut', 'boy haircut barbershop', 'smile')
 tools = t.img('tools', 'Combs, clippers and razors', 'Barber tools laid out', 'barber tools clippers razor', 'scissors')
 oil = t.img('oil', 'Beard oil being applied', 'Beard oil or balm being applied', 'beard oil man', 'droplets')
 barber = t.img('barber', 'A barber at his chair', 'A barber, portrait at his chair', 'black barber portrait', 'user')
+elder = t.img('elder', 'The founder in his shop', 'An older barber in his classic shop', 'old barber classic shop', 'user')
+green = t.img('green', 'Leather chairs against deep green walls', 'A classic barbershop corner with green walls', 'barbershop green walls vintage', 'store')
+mono = t.img('mono', 'A leather barber chair in black and white', 'A black-and-white barber chair, heritage feel', 'black and white barber chair', 'armchair')
+cta_img = t.img('cta', 'A barber at work in a warmly lit shop', 'A warm, busy classic barbershop scene (landscape)', 'classic barbershop barber at work', 'scissors')
 
 t.page('home', 'Home', [
-    hero('split', 'Proper haircuts. Proper shaves.', 'A traditional barbershop where you’re greeted by name, cut with care and out the door on time.', ('Book a cut', '/booking'), ('See prices', '/prices'), [hero_img],
-         facts=('Walk-ins welcome', 'Open from 07:30', 'Pensioners R90 on Tuesdays')),
-    facts_bar('numbers', '', [('22 years', 'in Hatfield'), ('4', 'barbers'), ('4.9★', '600+ reviews'), ('7:30', 'opening time')]),
-    priced(t, 'home', 'prices', 'The cuts', [
-        ('Classic cut', 'Scissor or clipper, wash and style.', '40 min', 160),
-        ('Skin fade', 'With line-up.', '45 min', 170),
-        ('Cut & beard', 'Cut plus beard shape and line-up.', '1 hr', 230),
-        ('Hot towel shave', 'Straight razor, hot towels, balm.', '40 min', 180),
-        ('Beard trim & shape', 'Clippers, scissors and razor line.', '25 min', 100),
-        ('Boys’ cut (under 12)', '', '30 min', 110),
-    ], note='Pensioners: R90 cuts every Tuesday.'),
-    features('why', 'Why gentlemen keep coming back', [
-        ('clock', 'On time', 'Book a slot and you’re in the chair when you arrive.'),
-        ('scissors', 'Craft, not speed', 'Scissor work, razor lines and a finish that grows out well.'),
-        ('shield', 'Spotless tools', 'Clippers disinfected and a fresh towel for every client.'),
-        ('users', 'Three generations', 'Fathers, sons and grandsons — some since 2003.'),
-        ('message', 'WhatsApp booking', 'Book, move or cancel your slot by message.'),
-        ('wallet', 'Fair prices', 'No upselling — just the cut you asked for.'),
+    sig(hero('poster', 'Proper haircuts. Proper shaves.',
+             'A traditional barbershop where you’re greeted by name, cut with care and out the door on time.',
+             ('Book a cut', '/booking'), ('See the price board', '/prices'), [hero_img],
+             facts=('Walk-ins welcome', 'Open from 07:30', 'Pensioners R90 on Tuesdays')),
+        kicker='Est. 2003 · Hatfield'),
+    sig(priced(t, 'home', 'prices', 'The price board', [
+        ('Classic cut', 'Scissor or clipper, wash and style.', '40 min', 180),
+        ('Skin fade', 'With a razor line-up.', '45 min', 190),
+        ('Cut & beard', 'Cut, beard shape and line-up.', '1 hr', 260),
+        ('Hot towel shave', 'Straight razor, hot towels, balm.', '40 min', 210),
+        ('Beard trim & shape', 'Clippers, scissors and razor line.', '25 min', 120),
+        ('Boys’ cut (under 12)', 'Patient, with a lollipop.', '30 min', 130),
+    ], note='Pensioners: R90 cuts every Tuesday. Card, cash and SnapScan.'),
+        layout='board', kicker='Cuts · Shaves · Beards'),
+    sig(image_text('story', 'Three generations in the same chairs', 'Oom Piet opened the shop in 2003 with two chairs and a promise: a proper cut, a fair price and your name remembered. Fathers bring their sons, and some of those sons now bring theirs.\n\nThe leather chairs, the hot towels and the Saturday rugby haven’t changed. The booking has — you can now book your barber online in under a minute.', elder, side='left', button=('Meet the barbers', '/barbers')),
+        layout='overlap', kicker='Since 2003', image2=mono['src'], image2Alt=mono['alt']),
+    steps('ritual', 'The hot towel shave ritual', [
+        ('Hot towel', 'Softens the beard and opens the pores.'),
+        ('Oil & lather', 'Pre-shave oil, then a rich lather brushed in.'),
+        ('Straight razor', 'Two careful passes, with the grain then across.'),
+        ('Cold towel & balm', 'Closes the pores and calms the skin.'),
+    ], intro='Forty quiet minutes that might be the best part of your week.'),
+    crew(t, 'home', 'The barbers', 'Choose your barber when you book, or take the first chair free.', [
+        ('Oom Piet', 'Founder', 'Classic scissor cuts since 1998.', 'elder'),
+        ('Sello', 'Senior barber', 'Fades, tapers and razor lines.', 'barber'),
+        ('Mandla', 'Barber', 'Beards and hot towel shaves.', ''),
+        ('Ruan', 'Barber', 'Long hair, styling and kids.', ''),
     ]),
-    image_text('shave', 'The hot towel shave', 'Hot towels, pre-shave oil, a straight razor and a cold towel to finish. Twenty quiet minutes that might be the best part of your week.', shave, button=('Book a shave', '/booking')),
-    gallery('work', 'From our chairs', [c1, c2, c3, shave, kid, chair]),
-    said(t, 'home', 'What our clients say', [
-        ('Been coming since varsity. Twenty years later, still the best cut in Pretoria.', 'Johan P.', 'Classic cut', 5),
+    sig(gallery('work', 'From our chairs', [shave, c1, c2, razor, c3, chair], intro='Every photo is a client of ours.'),
+        layout='editorial', kicker='The work'),
+    sig(said(t, 'home', 'What our clients say', [
+        ('Been coming since varsity. Twenty years later, still the best cut in Pretoria.', 'Johan P.', 'Classic cut, since 2004', 5),
         ('The hot towel shave is a proper treat. Booked online, no waiting.', 'Thabo M.', 'Hot towel shave', 5),
         ('Patient with my little boy’s first haircut. We’ll be back every month.', 'Lindiwe K.', 'Boys’ cut', 5),
-    ]),
-    steps('how', 'Walk in or book', [
-        ('Book online or walk in', 'Booking guarantees your time; walk-ins are served in order.'),
-        ('Choose your barber', 'Or the first available.'),
-        ('Sit back', 'Cut, shave, hot towel — and a coffee if you like.'),
-    ]),
-    faq('faq', 'Questions', BARBER_FAQ[:4]),
-    open_hours(t, 'home', [('07:30', '18:00')] * 5 + [('07:00', '15:00'), ('', '')]),
-    cta('book', 'Due for a cut?', 'Book your barber and time in under a minute.', 'Book a cut', '/booking'),
+    ]), layout='band', kicker='Regulars'),
+    sig(faq('faq', 'Good to know', BARBER_FAQ[:4]), layout='split', kicker='Questions', intro='Walk-ins, booking, kids and payment.', linkLabel='All questions', linkHref='/faqs'),
+    sig(open_hours(t, 'home', [('07:30', '18:00')] * 5 + [('07:00', '15:00'), ('', '')]), layout='visit', kicker='Visit the shop', heading='On the corner since 2003', image=green['src'], imageAlt=green['alt'], linkLabel='Get directions', linkHref='/booking'),
+    sig(cta('book', 'Due for a cut?', 'Book your barber and time in under a minute — or simply walk in.', 'Book a cut', '/booking'),
+        layout='photo', kicker='The chair is ready', image=cta_img['src'], imageAlt=cta_img['alt']),
 ], seo_title='Traditional barbershop in Hatfield, Pretoria', seo_description='Classic cuts, fades, beard trims and hot towel shaves. Walk-ins welcome, open from 07:30.')
+t.sb('home', 'hours', address='Shop 3, Hatfield Square\nBurnett Street, Pretoria')
 
 t.page('prices', 'Prices', [
-    hero('centered', 'Prices', 'Clear prices, no surprises. All cuts include a wash and style.', ('Book a cut', '/booking')),
-    priced(t, 'prices', 'cuts', 'Haircuts', [
+    sig(hero('poster', 'The price board', 'Clear prices, no surprises. All cuts include a wash and style.', ('Book a cut', '/booking'), images=[tools]), kicker='Prices'),
+    sig(priced(t, 'prices', 'cuts', 'Haircuts', [
         ('Classic cut', 'Scissor or clipper.', '40 min', 160), ('Skin fade', '', '45 min', 170), ('Taper', '', '40 min', 150),
         ('Buzz cut', 'One guard all over.', '20 min', 100), ('Long hair cut & style', '', '50 min', 200), ('Boys’ cut (under 12)', '', '30 min', 110),
-        ('Pensioners (Tuesdays)', '', '30 min', 90)]),
+        ('Pensioners (Tuesdays)', '', '30 min', 90)]), layout='board', kicker='Cuts'),
     priced(t, 'prices', 'beards', 'Shaves & beards', [
         ('Hot towel shave', '', '40 min', 180), ('Beard trim & shape', '', '25 min', 100), ('Beard line-up', '', '15 min', 70),
         ('Cut & beard', '', '1 hr', 230), ('Cut & hot towel shave', '', '1.25 hrs', 300)]),
     priced(t, 'prices', 'extras', 'Extras', [
         ('Eyebrow tidy', '', '5 min', 30), ('Hot towel face treat', '', '10 min', 60), ('Grey blending', '', '20 min', 150)]),
-    cta('book', 'Ready?', 'Choose your barber and time.', 'Book a cut', '/booking'),
+    sig(cta('book', 'Ready?', 'Choose your barber and time.', 'Book a cut', '/booking'), layout='photo', kicker='Book', image=cta_img['src'], imageAlt=cta_img['alt']),
 ], seo_title='Barbershop prices — cuts, shaves and beards', seo_description='Classic cut R160, skin fade R170, cut & beard R230, hot towel shave R180.')
 
 t.page('shaves', 'Shaves & beards', [
-    hero('split', 'Shaves & beards', 'Straight razors, hot towels and beard shapes that suit your face.', ('Book a shave', '/booking'), images=[shave]),
+    sig(hero('poster', 'Shaves & beards', 'Straight razors, hot towels and beard shapes that suit your face.', ('Book a shave', '/booking'), images=[shave]), kicker='The ritual'),
     steps('ritual', 'The shave ritual', [
         ('Hot towel', 'Softens the beard and opens the pores.'),
         ('Oil & lather', 'Pre-shave oil, then a rich lather brushed in.'),
         ('Straight razor', 'Two careful passes, with the grain then across.'),
         ('Cold towel & balm', 'Closes the pores and calms the skin.'),
     ]),
-    image_text('beard', 'Beard shaping', 'We shape to your jaw and cheekbones, line up with a razor and finish with oil. Growing it out? We’ll keep it tidy through the awkward stage.', c3, side='left', button=('Book a beard trim', '/booking')),
+    sig(image_text('beard', 'Beard shaping', 'We shape to your jaw and cheekbones, line up with a razor and finish with oil. Growing it out? We’ll keep it tidy through the awkward stage.', c3, side='left', button=('Book a beard trim', '/booking')), layout='overlap', kicker='Beards', image2=oil['src'], image2Alt=oil['alt']),
     faq('faq', 'Shave questions', [
         ('I have sensitive skin — can I have a razor shave?', 'Yes. Tell us, and we use a sensitive-skin lather and a single pass.'),
         ('How often should I trim my beard?', 'Every two to three weeks keeps the shape.'),
@@ -95,23 +112,23 @@ t.page('shaves', 'Shaves & beards', [
     ]),
     image_text('oil', 'Beard care between visits', 'Wash your beard two or three times a week, then work in a few drops of oil while it’s damp. Brush it into shape and trim only the stray hairs — leave the outline to us.', oil, button=('Book a beard trim', '/booking')),
     text('tips', 'Shaving at home, the barber’s way', 'Shave after a warm shower when the hair is soft. Use a proper shaving cream rather than soap, lather with a brush to lift the hairs, and always shave with the grain first. Rinse with cold water and finish with an alcohol-free balm.\n\nIf you get razor bumps — common with curly beard hair — try a single-blade razor, never stretch the skin, and leave a little length rather than shaving to the skin. Book a hot towel shave every few weeks to reset your skin.'),
-    cta('book', 'Treat yourself', 'A hot towel shave is 40 minutes well spent.', 'Book a shave', '/booking'),
+    sig(cta('book', 'Treat yourself', 'A hot towel shave is 40 minutes well spent.', 'Book a shave', '/booking'), layout='photo', kicker='Book a shave', image=razor['src'], imageAlt=razor['alt']),
 ])
 
 t.page('barbers', 'The barbers', [
-    hero('split', 'Meet the barbers', 'Four barbers, 60 years of experience between them.', ('Book with your barber', '/booking'), images=[barber]),
+    sig(hero('poster', 'Meet the barbers', 'Four barbers, 60 years of experience between them.', ('Book with your barber', '/booking'), images=[green]), kicker='The team'),
     crew(t, 'barbers', 'The team', 'Choose your barber when you book.', [
         ('Oom Piet', 'Founder', 'Classic scissor cuts since 1998.', ''),
         ('Sello', 'Senior barber', 'Fades, tapers and razor lines.', ''),
         ('Mandla', 'Barber', 'Beards and hot towel shaves.', ''),
         ('Ruan', 'Barber', 'Long hair, styling and kids.', ''),
     ]),
-    image_text('shop', 'Our shop', 'Leather chairs, a proper wash basin, coffee on the go and the rugby on Saturdays. It’s been the same corner shop since 2003 — just with online booking now.', chair),
-    cta('book', 'Book your barber', 'Online, in under a minute.', 'Book a cut', '/booking'),
+    sig(image_text('shop', 'Our shop', 'Leather chairs, a proper wash basin, coffee on the go and the rugby on Saturdays. It’s been the same corner shop since 2003 — just with online booking now.', chair), layout='overlap', kicker='The shop', image2=mono['src'], image2Alt=mono['alt']),
+    sig(cta('book', 'Book your barber', 'Online, in under a minute.', 'Book a cut', '/booking'), layout='photo', kicker='Book', image=cta_img['src'], imageAlt=cta_img['alt']),
 ])
 
 t.page('kids', 'Kids & school cuts', [
-    hero('split', 'Kids’ cuts without the tears', 'Patient barbers, a booster seat and a lollipop at the end.', ('Book a kids’ cut', '/booking'), images=[kid]),
+    sig(hero('arch', 'Kids’ cuts without the tears', 'Patient barbers, a booster seat and a lollipop at the end.', ('Book a kids’ cut', '/booking'), images=[kid, c1]), kicker='Kids & school cuts'),
     priced(t, 'kids', 'prices', 'Kids’ prices', [
         ('First haircut', 'With a certificate and a lock of hair.', '30 min', 120),
         ('Boys’ cut (under 12)', '', '30 min', 110),
@@ -123,12 +140,13 @@ t.page('kids', 'Kids & school cuts', [
 ])
 
 t.page('gallery', 'Gallery', [
-    hero('centered', 'Our work', 'Cuts, fades, beards and shaves from our chairs.', ('Book a cut', '/booking')),
-    gallery('all', 'Recent cuts', [c1, c2, c3, shave, kid, tools, chair, hero_img]),
+    sig(hero('poster', 'Our work', 'Cuts, fades, beards and shaves from our chairs.', ('Book a cut', '/booking'), images=[chair]), kicker='Gallery'),
+    sig(gallery('all', 'Recent cuts', [c1, c2, c3, shave, razor, kid, tools, mono, green]), layout='editorial', kicker='The work'),
+    sig(cta('book', 'Like what you see?', 'Book your barber online.', 'Book a cut', '/booking'), layout='photo', kicker='Book', image=cta_img['src'], imageAlt=cta_img['alt']),
 ])
 
 t.page('faqs', 'FAQs', [
-    hero('centered', 'Questions', 'Walk-ins, booking, kids and payment.', ('Book a cut', '/booking')),
+    sig(hero('poster', 'Questions', 'Walk-ins, booking, kids and payment.', ('Book a cut', '/booking'), images=[mono]), kicker='FAQs'),
     faq('faq', 'Good to know', BARBER_FAQ + [('Is there parking?', 'Street parking in front of the shop and in the centre behind us.')]),
 ])
 
@@ -142,13 +160,20 @@ menu_items(t, [('Prices', 'prices'), ('Shaves & beards', 'shaves'), ('Kids', 'ki
 footer_links(t, [('Prices', 'prices'), ('Book', 'booking')])
 t.write()
 
-# ───────────────────────── Street-style studio ─────────────────────────
+# ───────────────────────── Street-style studio — Signature Dark (Sprint 44) ─────────────────────────
 t = T('barbershop', 'barbershop-studio', 'Street-style studio', 2,
-      'Bold and current: fades, designs and colour, the barbers’ work, prices and online booking.',
-      '#111827', '#22D3EE', 'bold', 'round')
+      'Signature Dark: a moody, after-hours fade studio — a full-screen first shot, the work up front, a clean price list, '
+      'the barbers and online booking.',
+      '#0E7490', '#22D3EE', 'bold', 'soft')
+t.branding['style'] = 'dark'
+t.signature = True
+t.footer_layout = 'columns'
+t.footer_text = 'Fades, designs, twists and colour. Open late, six days a week.'
 t.button = ('Book now', '/booking')
 t.sample('Fade Lab', 'Braamfontein')
-hero_img = t.img('hero', 'A barber finishing a sharp fade', 'A barber finishing a fade in a modern studio', 'barber fade studio modern', 'scissors')
+t.footer_contact = dict(address='12 Juta Street, Braamfontein, Johannesburg', phone='011 000 0005', whatsapp='071 000 0005',
+                        instagram='fadelab.jhb', hours='Mon–Sat 09:00–20:00\nSun 10:00–16:00')
+hero_img = t.img('hero', 'Clippers tracing a sharp fade, close up', 'A close-up of a fade being cut (landscape, moody light)', 'barber fade clippers close up', 'scissors')
 w1 = t.img('work-1', 'A skin fade with a hard part', 'A finished skin fade, close-up', 'skin fade haircut close up', 'scissors')
 w2 = t.img('work-2', 'Barber tools on the station', 'Barber tools, studio detail', 'barber scissors wall', 'scissors')
 w3 = t.img('work-3', 'A client after his cut', 'A happy client after his cut', 'black man haircut barbershop smile', 'smile')
@@ -157,61 +182,74 @@ design = t.img('design', 'A hair design cut into a fade', 'A hair design / patte
 colour = t.img('colour', 'Bleached and coloured hair', 'A coloured or bleached short haircut', 'men dyed hair blonde', 'palette')
 twists = t.img('twists', 'Sponge twists on top', 'Twists or sponge curls with a taper', 'twists haircut men', 'sparkles')
 class_img = t.img('class', 'A barber guiding a trainee', 'A barber teaching students', 'barber training class', 'graduation-cap')
+mono = t.img('mono', 'A textured crop with a skin fade, in black and white', 'A black-and-white portrait of a fresh cut', 'black and white fade haircut portrait', 'scissors')
+neon = t.img('neon', 'The studio after dark, lit by neon', 'The barbershop at night, neon light', 'barbershop neon night', 'store')
+back = t.img('back', 'A fresh fade from behind', 'A fade from behind, close', 'fade haircut back of head', 'scissors')
+blend = t.img('blend', 'Clippers blending a fade', 'Clippers blending, close-up', 'clippers blending fade', 'scissors')
+crop = t.img('crop', 'A barber shaping a textured crop', 'A barber cutting a textured crop', 'barber textured crop', 'scissors')
 
 t.page('home', 'Home', [
-    hero('photo', 'Fresh cuts. Sharp lines. No waiting.', 'Fades, designs, twists and colour by barbers who live for the detail.', ('Book now', '/booking'), ('See the work', '/work'), [hero_img],
-         facts=('Open until 20:00', 'Book your barber online', 'Students: R20 off Mon–Wed')),
-    facts_bar('numbers', '', [('15k+', 'cuts a year'), ('6', 'barbers'), ('4.9★', 'Google rating'), ('20:00', 'closing time')]),
-    gallery('work', 'The work', [w1, design, twists, colour, w3, w4], intro='Follow us for daily cuts.'),
-    priced(t, 'home', 'prices', 'Prices', [
-        ('Skin fade', 'With line-up and hot towel.', '45 min', 180),
-        ('Taper / drop fade', '', '45 min', 170),
-        ('Fade & beard', '', '1 hr', 240),
-        ('Hair design', 'Added to any cut, from.', '20 min', 50, True),
-        ('Sponge twists / curls', 'Cut plus twists.', '1 hr', 250),
-        ('Colour (bleach & tone)', 'Short hair.', '1.5 hrs', 450),
-    ]),
-    features('why', 'Why Fade Lab', [
-        ('scissors', 'Detail-obsessed', 'Clean blends, crisp lines and a cut that grows out right.'),
-        ('clock', 'On time', 'Book online and skip the queue.'),
-        ('message', 'Send a photo', 'WhatsApp us the look you want before you come.'),
-        ('palette', 'Colour & designs', 'Patterns, parts, bleach and bold colour.'),
-        ('shield', 'Clean & sharp', 'Disinfected tools and fresh blades every time.'),
-        ('award', 'Trained barbers', 'Every barber trained in our studio academy.'),
-    ]),
-    image_text('designs', 'Designs that turn heads', 'From a simple hard part to a full pattern — show us a photo and your barber will tell you if it suits your hair and how long it will last.', design, button=('See designs & colour', '/designs')),
-    said(t, 'home', 'What clients say', [
+    promo('promo', 'Students: R20 off any cut Monday to Wednesday with your student card.', 'Book now', '/booking'),
+    sig(hero('editorial', 'Sharp lines. Late nights.', 'Fades, designs, twists and colour by barbers who live for the detail — open until 20:00.',
+             ('Book now', '/booking'), ('See the work', '/work'), [hero_img],
+             facts=('Open until 20:00', 'Book your barber online', 'Students R20 off, Mon–Wed')),
+        kicker='Fade Lab · Braamfontein'),
+    marquee('ribbon', ['Skin fades', 'Tapers', 'Designs', 'Sponge twists', 'Bleach & colour', 'Beards', 'Line-ups']),
+    sig(gallery('work', 'The work', [mono, design, twists, colour, back, w1], intro='Fresh off the chair, every day. Tap a photo to see it full screen.'),
+        layout='editorial', kicker='Portfolio'),
+    sig(priced(t, 'home', 'prices', 'Prices', [
+        ('Skin fade', 'With line-up and hot towel.', '45 min', 200),
+        ('Taper / drop fade', 'Clean, natural blend.', '45 min', 190),
+        ('Fade & beard', 'Fade, beard shape and line-up.', '1 hr', 270),
+        ('Hair design', 'Added to any cut, from.', '20 min', 60, True),
+        ('Sponge twists / curls', 'Cut plus twists.', '1 hr', 280),
+        ('Bleach & tone', 'Short hair, bond-protected.', '1.5 hrs', 520),
+    ], intro='Every cut includes a hot towel and styling.', note='Students: R20 off Monday to Wednesday with a valid student card.'),
+        layout='columns', kicker='The menu'),
+    cards(t, 'home', 'services', 'What we do', 'Three things we’re known for', [
+        ('Fades & tapers', 'Clean blends and crisp lines that grow out right.', blend, 190, '/prices'),
+        ('Designs & colour', 'Hard parts, freehand patterns, bleach and bold colour.', design, 60, '/designs'),
+        ('The academy', 'Six-week barbering courses and fade masterclasses.', class_img, 1500, '/academy'),
+    ], intro='Show us a photo on WhatsApp before you come, and your barber will tell you what works.'),
+    sig(crew(t, 'home', 'The barbers', 'Six barbers, each with their own style. Pick yours when you book.', [
+        ('Tumi “Blendz”', 'Head barber', 'Skin fades and designs.', 'mono'),
+        ('Kagiso', 'Barber', 'Twists, curls and tapers.', 'crop'),
+        ('Junior', 'Barber', 'Colour and bleach.', 'colour'),
+    ]), layout='portraits', kicker='The crew'),
+    sig(said(t, 'home', 'What clients say', [
         ('Cleanest fade in Joburg and they’re open late. My barber knows my cut by heart now.', 'Kamo D.', 'Skin fade', 5),
         ('Got a design for my birthday — everyone asked where I got it done.', 'Lebo M.', 'Hair design', 5),
         ('Student discount, quick service, great music. What more do you want?', 'Neo T.', 'Taper', 5),
-    ]),
-    promo('promo', 'Students: R20 off any cut Monday to Wednesday with your student card.', 'Book now', '/booking'),
-    faq('faq', 'Quick answers', BARBER_FAQ[:4]),
-    cta('book', 'Your barber is waiting', 'Book in a minute.', 'Book now', '/booking'),
-], seo_title='Barber in Braamfontein — fades, designs, twists, colour', seo_description='Skin fades from R180, hair designs, twists and colour. Open until 20:00. Book your barber online.')
+    ]), layout='spotlight', kicker='Word on the street'),
+    sig(gallery('insta', 'On the gram', [back, design, w1, twists, blend, mono]), layout='strip', kicker='@fadelab.jhb', linkLabel='', linkHref=''),
+    sig(faq('faq', 'Quick answers', BARBER_FAQ[:4]), layout='split', kicker='FAQs', intro='Walk-ins, booking, designs and colour.', linkLabel='Message us on WhatsApp', linkHref='/booking'),
+    sig(cta('book', 'Your barber is waiting.', 'Book in a minute — or slide into our WhatsApp with a photo of the cut you want.', 'Book now', '/booking'),
+        layout='photo', kicker='After hours', image=neon['src'], imageAlt=neon['alt']),
+], seo_title='Barber in Braamfontein — fades, designs, twists, colour', seo_description='Skin fades, hair designs, twists and colour. Open until 20:00. Book your barber online.')
+t.sb('home', 'insta', linkLabel='Follow @fadelab.jhb on Instagram', linkHref='https://instagram.com/fadelab.jhb')
 
 t.page('work', 'The work', [
-    hero('centered', 'The work', 'Every cut here was done in our studio.', ('Book this look', '/booking')),
-    gallery('fades', 'Fades & tapers', [w1, w3, hero_img, w4]),
-    gallery('more', 'Designs, twists & colour', [design, twists, colour, w2]),
-    gallery('studio', 'In the studio', [class_img, hero_img, w4]),
-    cta('book', 'Saw something you like?', 'Screenshot it and show your barber.', 'Book now', '/booking'),
+    sig(hero('editorial', 'The work.', 'Every cut here was done in our studio.', ('Book this look', '/booking'), images=[back]), kicker='Portfolio'),
+    sig(gallery('fades', 'Fades & tapers', [w1, back, blend, mono, hero_img, crop]), layout='editorial', kicker='Fades'),
+    sig(gallery('more', 'Designs, twists & colour', [design, twists, colour, w2, w3, w4]), layout='editorial', kicker='Designs'),
+    sig(gallery('studio', 'In the studio', [neon, class_img, w4, w2, blend, crop]), layout='strip', kicker='The studio'),
+    sig(cta('book', 'Saw something you like?', 'Screenshot it and show your barber.', 'Book now', '/booking'), layout='photo', kicker='Book', image=neon['src'], imageAlt=neon['alt']),
 ])
 
 t.page('prices', 'Prices', [
-    hero('centered', 'Prices', 'Every cut includes a hot towel and styling.', ('Book now', '/booking')),
-    priced(t, 'prices', 'cuts', 'Cuts', [
+    sig(hero('editorial', 'Prices.', 'Every cut includes a hot towel and styling.', ('Book now', '/booking'), images=[blend]), kicker='The menu'),
+    sig(priced(t, 'prices', 'cuts', 'Cuts', [
         ('Skin fade', '', '45 min', 180), ('Taper / drop fade', '', '45 min', 170), ('Buzz & line-up', '', '25 min', 110),
-        ('Scissor cut', '', '45 min', 190), ('Kids’ cut (under 12)', '', '30 min', 120), ('Student cut (Mon–Wed)', 'With student card.', '45 min', 150)]),
-    priced(t, 'prices', 'beard', 'Beards', [('Beard line-up', '', '15 min', 80), ('Beard shape & hot towel', '', '30 min', 120), ('Fade & beard', '', '1 hr', 240)]),
-    priced(t, 'prices', 'extras', 'Designs, twists & colour', [
+        ('Scissor cut', '', '45 min', 190), ('Kids’ cut (under 12)', '', '30 min', 120), ('Student cut (Mon–Wed)', 'With student card.', '45 min', 150)]), layout='columns', kicker='Cuts'),
+    sig(priced(t, 'prices', 'beard', 'Beards', [('Beard line-up', '', '15 min', 80), ('Beard shape & hot towel', '', '30 min', 120), ('Fade & beard', '', '1 hr', 240)]), layout='columns', kicker='Beards'),
+    sig(priced(t, 'prices', 'extras', 'Designs, twists & colour', [
         ('Hair design', 'From.', '20 min', 50, True), ('Sponge twists', 'Cut plus twists.', '1 hr', 250), ('Black dye / enhancement', '', '20 min', 100),
-        ('Bleach & tone', 'Short hair.', '1.5 hrs', 450), ('Colour design', 'From.', '2 hrs', 600, True)]),
-    cta('book', 'Ready?', 'Choose your barber and time.', 'Book now', '/booking'),
+        ('Bleach & tone', 'Short hair.', '1.5 hrs', 450), ('Colour design', 'From.', '2 hrs', 600, True)]), layout='columns', kicker='Extras'),
+    sig(cta('book', 'Ready?', 'Choose your barber and time.', 'Book now', '/booking'), layout='photo', kicker='Book', image=neon['src'], imageAlt=neon['alt']),
 ])
 
 t.page('designs', 'Designs & colour', [
-    hero('split', 'Designs & colour', 'Patterns, parts, twists and bold colour.', ('Book a design', '/booking'), images=[colour]),
+    sig(hero('editorial', 'Designs & colour.', 'Patterns, parts, twists and bold colour.', ('Book a design', '/booking'), images=[design]), kicker='Designs & colour'),
     features('options', 'What we do', [
         ('sparkles', 'Hard parts & lines', 'A crisp razor part to sharpen any fade.'),
         ('sparkles', 'Patterns', 'Freehand designs, from simple to full pieces.'),
@@ -225,20 +263,20 @@ t.page('designs', 'Designs & colour', [
         ('Will bleach damage my hair?', 'We use a bond protector and lift slowly. Short hair grows out fast if you change your mind.'),
         ('How long does a design last?', 'About one to two weeks before it softens.'),
     ]),
-    cta('book', 'Try something new', 'Show us a photo when you book.', 'Book now', '/booking'),
+    sig(cta('book', 'Try something new', 'Show us a photo when you book.', 'Book now', '/booking'), layout='photo', kicker='Book', image=neon['src'], imageAlt=neon['alt']),
 ])
 
 t.page('barbers', 'Barbers', [
-    hero('split', 'The barbers', 'Six barbers, each with their own style.', ('Book your barber', '/booking'), images=[w4]),
+    sig(hero('editorial', 'The barbers.', 'Six barbers, each with their own style.', ('Book your barber', '/booking'), images=[neon]), kicker='The crew'),
     crew(t, 'barbers', 'Meet the team', 'Pick your barber when you book.', [
         ('Tumi “Blendz”', 'Head barber', 'Skin fades and designs.', ''), ('Kagiso', 'Barber', 'Twists, curls and tapers.', ''),
         ('Junior', 'Barber', 'Colour and bleach.', ''), ('Musa', 'Barber', 'Beards and line-ups.', '')]),
     said(t, 'barbers', 'Shout-outs', [('Tumi has kept my fade sharp for three years.', 'Andile R.', 'Skin fade', 5)]),
-    cta('book', 'Book your barber', 'Online, in a minute.', 'Book now', '/booking'),
+    sig(cta('book', 'Book your barber', 'Online, in a minute.', 'Book now', '/booking'), layout='photo', kicker='Book', image=neon['src'], imageAlt=neon['alt']),
 ])
 
 t.page('academy', 'Barber academy', [
-    hero('split', 'Learn to cut', 'Six-week barbering courses for beginners and refreshers for working barbers.', ('Ask about the next intake', '/booking'), images=[class_img]),
+    sig(hero('editorial', 'Learn to cut.', 'Six-week barbering courses for beginners and refreshers for working barbers.', ('Ask about the next intake', '/booking'), images=[class_img]), kicker='Academy'),
     offers(t, 'academy', 'courses', 'Courses', [
         ('Beginner barbering', ['6 weeks, Saturdays', 'Clippers, fades, line-ups', 'Your own starter kit', 'Certificate'], 6500, True, 'Ask about dates', '/booking'),
         ('Fade masterclass', ['One day', 'Skin fades and blending', 'For working barbers'], 1500, False, 'Ask about dates', '/booking'),
@@ -263,10 +301,10 @@ t.page('fade-care', 'Fade care guide', [
         ('Should I use oil on my scalp?', 'A few drops of a light oil, a few times a week, is enough. Heavy grease clogs the scalp.'),
         ('What helps waves form?', 'Short hair, a firm brush, a durag at night and patience — it takes four to six weeks.'),
     ]),
-    cta('book', 'Due for a touch-up?', 'Book your barber online.', 'Book now', '/booking'),
+    sig(cta('book', 'Due for a touch-up?', 'Book your barber online.', 'Book now', '/booking'), layout='photo', kicker='Book', image=neon['src'], imageAlt=neon['alt']),
 ], seo_title='Fade care guide — keep your cut sharp', seo_description='How long a fade lasts, daily habits, waves and line-ups, from our barbers.', menu=False)
 t.page('faqs', 'FAQs', [
-    hero('centered', 'FAQs', 'Walk-ins, booking, designs and colour.', ('Book now', '/booking')),
+    sig(hero('editorial', 'FAQs.', 'Walk-ins, booking, designs and colour.', ('Book now', '/booking'), images=[mono]), kicker='Questions'),
     faq('faq', 'Questions', BARBER_FAQ + [('Do you have a student discount?', 'R20 off any cut Monday to Wednesday with your student card.')]),
 ])
 
@@ -279,58 +317,75 @@ menu_items(t, [('The work', 'work'), ('Prices', 'prices'), ('Designs & colour', 
 footer_links(t, [('Prices', 'prices'), ('Fade care guide', 'fade-care'), ('Book', 'booking')])
 t.write()
 
-# ───────────────────────── Mobile barber ─────────────────────────
+# ───────────────────────── Mobile barber — Signature (Sprint 44) ─────────────────────────
 t = T('barbershop', 'barbershop-mobile', 'Mobile barber', 3,
-      'Friendly and practical: cuts at home, the office or your event — where we go, packages and booking.',
-      '#065F46', '#F59E0B', 'modern', 'soft')
+      'Signature: bright and practical — the barbershop that comes to you, how it works in three steps, visit types, '
+      'clear prices, where we go and booking.',
+      '#065F46', '#F59E0B', 'technical', 'soft')
+t.branding['style'] = 'minimal'
+t.signature = True
+t.footer_layout = 'centered'
+t.footer_text = 'Haircuts at home, at the office and before the big day — across Johannesburg South, seven days a week.'
 t.button = ('Book a home visit', '/booking')
 t.sample('Cuts On The Move', 'Johannesburg South')
-hero_img = t.img('hero', 'A barber cutting hair outdoors', 'A barber cutting a client’s hair at home or outdoors', 'mobile barber haircut home', 'scissors')
+t.footer_contact = dict(address='Mobile across Johannesburg South — based in Mondeor', phone='011 000 0006', whatsapp='071 000 0006',
+                        instagram='cutsonthemove', hours='Every day 07:00–20:00, by booking')
+hero_img = t.img('hero', 'A barber cutting a boy’s hair outdoors in natural light', 'A barber cutting hair outdoors or at a client’s home, natural light', 'barber haircut outdoors natural light', 'scissors')
 event = t.img('event', 'A barber cutting before an event', 'A barber cutting hair at an event or wedding prep', 'barber outdoors haircut', 'party-popper')
 kit = t.img('kit', 'The mobile barber kit', 'A mobile barber’s kit: clippers, cape, mirror', 'barber clippers kit', 'briefcase', decorative=True)
 office = t.img('office', 'A haircut at the office', 'A haircut set up in an office', 'haircut at office', 'building-2')
 family = t.img('family', 'A father and son after their cuts', 'Father and son, fresh cuts at home', 'father son haircut', 'users')
 van = t.img('van', 'The barber setting up for a home visit', 'A mobile barber arriving with his kit bag', 'barber with bag arriving home visit', 'car')
 senior = t.img('senior', 'An older gentleman getting a cut at home', 'An elderly man getting a haircut at home', 'elderly man haircut home', 'heart')
+kidcut = t.img('kidcut', 'A child having his hair cut, calm and smiling', 'A child getting a haircut, bright and calm', 'child haircut barber bright', 'smile')
+client = t.img('client', 'A young man getting a fresh cut', 'A client getting a fresh cut, bright light', 'young man haircut bright', 'scissors')
 
 t.page('home', 'Home', [
-    hero('photo', 'The barbershop comes to you', 'Fresh cuts at home, at the office or before your big day — no queues, no traffic.', ('Book a home visit', '/booking'), ('Where we go', '/areas'), [hero_img],
-         facts=('Joburg South & surrounds', 'Evenings & weekends', 'Family discounts')),
+    sig(hero('split', 'The barbershop comes to you.', 'Fresh cuts at home, at the office or before your big day — no queues, no traffic, no lost Saturday.',
+             ('Book a home visit', '/booking'), ('Where we go', '/areas'), [hero_img],
+             facts=('Joburg South & surrounds', 'Evenings & weekends', 'Family discounts')),
+        kicker='Mobile barber · 7 days a week'),
     steps('how', 'How it works', [
-        ('Book online or on WhatsApp', 'Choose the cuts and a time.'),
-        ('We arrive with everything', 'Chair, cape, clippers, mirror and clean-up kit.'),
-        ('Cut, clean, done', 'We leave the space as we found it.'),
-    ]),
-    priced(t, 'home', 'prices', 'Home visit prices', [
-        ('Cut at home', 'One person.', '45 min', 250),
-        ('Each extra person', 'Same visit.', '30 min', 150),
-        ('Cut & beard', '', '1 hr', 320),
-        ('Kids’ cut (same visit)', '', '30 min', 120),
-        ('Office visit (5+ people)', 'Per person.', '30 min', 160),
-    ], note='Call-out included within 15 km. Further: R5 per km.'),
-    features('why', 'Why book a mobile barber', [
+        ('Book online or on WhatsApp', 'Choose the cuts, the address and a time.'),
+        ('We arrive with everything', 'Chair, cape, clippers, mirror and a clean-up kit.'),
+        ('Cut, clean, done', 'We leave the space exactly as we found it.'),
+    ], intro='Three steps, and nobody leaves the house.'),
+    cards(t, 'home', 'visits', 'Visits', 'Wherever you need a cut', [
+        ('At home', 'Busy families, older parents and anyone who’d rather not queue.', family, 250, '/home-visits'),
+        ('Weddings & events', 'Grooms, groomsmen and matric boys, fresh for every photo.', event, 650, '/events'),
+        ('At the office', 'A monthly barber day that keeps your team sharp.', office, 160, '/plans'),
+    ], intro='One barber, the whole kit, at your door.'),
+    sig(priced(t, 'home', 'prices', 'Home visit prices', [
+        ('Cut at home', 'One person, set-up included.', '45 min', 280),
+        ('Each extra person', 'Same visit.', '30 min', 170),
+        ('Cut & beard', 'With a hot towel.', '1 hr', 350),
+        ('Kids’ cut (same visit)', 'Patient and quick.', '30 min', 140),
+        ('Senior’s cut', 'Over 65, at home or in care.', '30 min', 200),
+        ('Office visit (5+ people)', 'Per person.', '30 min', 180),
+    ], intro='No call-out fee within 15 km.', note='Further than 15 km: R6 per km. Card, cash, SnapScan or EFT.'),
+        layout='columns', kicker='Prices'),
+    sig(features('why', 'Why families book us', [
         ('clock', 'Save hours', 'No driving, no queue, no Saturday lost.'),
         ('users', 'The whole family', 'Everyone cut in one visit, at family prices.'),
-        ('heart', 'Kind to older clients', 'Patient cuts for parents and grandparents at home.'),
-        ('shield', 'Hygienic kit', 'Disinfected tools and fresh capes every visit.'),
-        ('calendar', 'Evenings & weekends', 'Visits from 07:00 to 20:00, seven days.'),
+        ('heart', 'Kind to older clients', 'Patient cuts for parents and grandparents at home or in care.'),
+        ('shield', 'Hygienic kit', 'Disinfected tools and a fresh cape for every person.'),
+        ('calendar', 'Evenings & weekends', 'Visits from 07:00 to 20:00, seven days a week.'),
         ('message', 'WhatsApp updates', 'We tell you when we’re on our way.'),
-    ]),
-    gallery('work', 'Out and about', [hero_img, family, event, senior]),
-    image_text('events', 'Weddings & events', 'Groom and groomsmen fresh for photos, matric boys before the dance, or a team before the awards — we bring the barbershop to your venue.', event, button=('Event packages', '/events')),
-    image_text('office', 'Cuts at the office', 'A monthly barber day keeps your team sharp and happy. We set up in a meeting room and cut back-to-back.', office, side='left', button=('Office plans', '/plans')),
+    ]), layout='numbered', kicker='The difference'),
     said(t, 'home', 'Happy clients', [
         ('My dad can’t get to a barber anymore. They’re so patient with him.', 'Naledi P.', 'Home visit', 5),
         ('Four boys cut in an hour on a Sunday. Life-changing.', 'Trevor M.', 'Family visit', 5),
         ('The groomsmen looked sharp in every photo.', 'Sizwe & Thandi', 'Wedding', 5),
     ]),
-    where(t, 'home', 'Where we go', 'Johannesburg South and nearby.', ['Mondeor', 'Glenvista', 'Alberton', 'Mulbarton', 'Ridgeway', 'Soweto', 'Meyersdal', 'Bassonia']),
+    where(t, 'home', 'Where we go', 'Johannesburg South and nearby — no call-out fee within 15 km of Mondeor.', ['Mondeor', 'Glenvista', 'Alberton', 'Mulbarton', 'Ridgeway', 'Soweto', 'Meyersdal', 'Bassonia']),
     faq('faq', 'Questions', [
         ('What do I need to provide?', 'Just a chair-sized space near a plug. We bring everything else and clean up.'),
-        ('Is there a call-out fee?', 'No, within 15 km. Further away it’s R5 per km.'),
+        ('Is there a call-out fee?', 'No, within 15 km. Further away it’s R6 per km.'),
         ('Do you come in the evening?', 'Yes, until 20:00, seven days a week.'),
+        ('Can you cut someone in a care home?', 'Yes — we visit care homes and work around wheelchairs and beds.'),
     ]),
-    cta('book', 'Skip the queue for good', 'Book your home visit now.', 'Book a home visit', '/booking'),
+    sig(cta('book', 'Skip the queue for good.', 'Book your home visit now — we’ll WhatsApp you when we’re on our way.', 'Book a home visit', '/booking'),
+        kicker='Book', image=family['src'], imageAlt=family['alt']),
 ], seo_title='Mobile barber in Johannesburg South', seo_description='Haircuts at home, the office or your event. Family discounts, evenings and weekends.')
 
 t.page('home-visits', 'Home visits', [
@@ -340,7 +395,7 @@ t.page('home-visits', 'Home visits', [
         ('Senior’s cut', 'Over 65.', '30 min', 180), ('Beard trim', '', '20 min', 100)]),
     image_text('seniors', 'Caring for older clients', 'We’re patient, gentle and happy to work around a wheelchair or bed. Many of our clients are parents and grandparents who can’t easily get to a barbershop.', senior),
     image_text('arrive', 'On time, with everything we need', 'We arrive with a cape, clippers, a mirror, a dust sheet and a hand vacuum, set up in about ten minutes and leave the room as we found it. You’ll get a WhatsApp when we’re on our way.', van, side='left'),
-    cta('book', 'Book a home visit', 'Choose a time that suits your family.', 'Book now', '/booking'),
+    sig(cta('book', 'Book a home visit', 'Choose a time that suits your family.', 'Book now', '/booking'), kicker='Book', image=client['src'], imageAlt=client['alt']),
 ])
 
 t.page('events', 'Weddings & events', [
@@ -350,7 +405,7 @@ t.page('events', 'Weddings & events', [
         ('Groom + 5', ['Groom package', '5 groomsmen cuts', 'Two barbers'], 1900, True, 'Ask for a quote', '/booking'),
         ('Matric boys (4+)', ['Cuts at one home', 'Line-ups and designs'], 200, False, 'Ask for a quote', '/booking'),
     ], intro='Prices per package; matric per person.'),
-    cta('quote', 'Planning an event?', 'Tell us the date, venue and how many heads.', 'Ask for a quote', '/booking'),
+    sig(cta('quote', 'Planning an event?', 'Tell us the date, venue and how many heads.', 'Ask for a quote', '/booking'), kicker='Book', image=client['src'], imageAlt=client['alt']),
 ])
 
 t.page('plans', 'Office & family plans', [
@@ -363,9 +418,9 @@ t.page('plans', 'Office & family plans', [
 ])
 
 t.page('areas', 'Where we go', [
-    hero('centered', 'Where we go', 'No call-out fee within 15 km of Mondeor.', ('Book a home visit', '/booking')),
+    sig(hero('split', 'Where we go', 'No call-out fee within 15 km of Mondeor.', ('Book a home visit', '/booking'), images=[van]), kicker='Areas'),
     where(t, 'areas', 'Areas we cover', 'Further? Ask us — R5 per km beyond 15 km.', ['Mondeor', 'Glenvista', 'Alberton', 'Mulbarton', 'Ridgeway', 'Soweto', 'Meyersdal', 'Bassonia', 'Turffontein', 'Linmeyer']),
-    cta('book', 'In our area?', 'Book your visit.', 'Book now', '/booking'),
+    sig(cta('book', 'In our area?', 'Book your visit.', 'Book now', '/booking'), kicker='Book', image=client['src'], imageAlt=client['alt']),
 ])
 
 t.page('about', 'About', [
@@ -395,7 +450,7 @@ t.page('prepare', 'Before your visit', [
     ]),
 ], seo_title='Preparing for your mobile barber visit', seo_description='Where to set up, how long it takes and what we bring.', menu=False)
 t.page('faqs', 'FAQs', [
-    hero('centered', 'FAQs', 'How home visits work.', ('Book a home visit', '/booking')),
+    sig(hero('split', 'FAQs', 'How home visits work.', ('Book a home visit', '/booking'), images=[client]), kicker='Questions'),
     faq('faq', 'Questions', [
         ('What do I need to provide?', 'A small space near a plug. We bring the rest.'),
         ('Is there a call-out fee?', 'No, within 15 km.'),

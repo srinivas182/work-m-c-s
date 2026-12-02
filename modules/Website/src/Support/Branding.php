@@ -17,14 +17,15 @@ use Wurk\Tenancy\Contracts\TenantContext;
  */
 final class Branding
 {
-    /** One design, three looks (Sprint 20.1): luxury, modern minimal, bold. */
-    public const STYLES = ['luxury', 'minimal', 'bold'];
+    /** One design, four looks (Sprint 20.1; Dark added in Sprint 43): luxury, modern minimal, bold, dark. */
+    public const STYLES = ['luxury', 'minimal', 'bold', 'dark'];
 
     /** What choosing a style sets (the owner may change fonts and corners after); the same as STYLES in site/theme.ts. */
     public const STYLE_PRESETS = [
         'luxury' => ['font_pairing' => 'elegant', 'corners' => 'square'],
         'minimal' => ['font_pairing' => 'clean', 'corners' => 'soft'],
         'bold' => ['font_pairing' => 'bold', 'corners' => 'round'],
+        'dark' => ['font_pairing' => 'bold', 'corners' => 'soft'],
     ];
 
     /** @return array{primary: string, secondary: string|null, font_pairing: string, corners: string, style: string, logo: string|null, favicon: string|null} */

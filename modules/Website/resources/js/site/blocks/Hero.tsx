@@ -5,7 +5,15 @@ import type { BlockDefinition, SiteContext, VideoValue } from '../types';
 import { HeroSlideshow, type Photo } from './HeroSlideshow';
 
 export type HeroLayout =
-  'photo' | 'video' | 'split' | 'collage' | 'slideshow' | 'centered' | 'editorial' | 'arch';
+  | 'photo'
+  | 'video'
+  | 'split'
+  | 'collage'
+  | 'slideshow'
+  | 'centered'
+  | 'editorial'
+  | 'arch'
+  | 'poster';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -36,6 +44,7 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   centered: 0,
   editorial: 1,
   arch: 2,
+  poster: 1,
 };
 
 function AddPhotos({
@@ -295,6 +304,53 @@ function Arch({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Ph
   );
 }
 
+/**
+ * Signature — poster (Sprint 43): a heritage shop sign — kicker, a very large centred heading and one line, the buttons,
+ * then a wide framed photo, with the practical facts set in a row beneath it like the small print on a poster.
+ */
+function Poster({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-poster px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24">
+      <div className="mx-auto max-w-6xl text-center">
+        <Kicker className="justify-center text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+        <h1 className="s-display s-display-xl mx-auto mt-6 max-w-5xl text-balance">{p.heading}</h1>
+        <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+          {p.text}
+        </p>
+        <div className="flex justify-center">
+          <SignatureActions p={p} site={site} onPhoto={false} />
+        </div>
+        <div className="mt-14 border border-[var(--s-border)] p-2 sm:p-3">
+          {photo ? (
+            <img
+              src={photo.src}
+              srcSet={photoSrcSet(photo.src)}
+              sizes="(min-width: 1152px) 1120px, 100vw"
+              alt={photo.alt}
+              fetchPriority="high"
+              className="aspect-[4/3] w-full object-cover sm:aspect-[21/9]"
+            />
+          ) : (
+            <AddPhotos count={1} className="aspect-[21/9] w-full" />
+          )}
+        </div>
+        {p.facts.length > 0 && (
+          <ul
+            className="mt-8 grid gap-4 text-sm text-[var(--s-fg-muted)] sm:grid-cols-3 sm:divide-x sm:divide-[var(--s-border)]"
+            aria-label="Quick facts"
+          >
+            {p.facts.map((f, i) => (
+              <li key={i} className="s-kicker px-4">
+                {f.text}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
 const frame = (children: ReactNode) => (
   <section className="px-5 py-16 sm:px-8 sm:py-24">
     <div className="mx-auto max-w-6xl">{children}</div>
@@ -320,6 +376,7 @@ export const Hero: BlockDefinition<HeroProps> = {
         { value: 'centered', label: 'Text only' },
         { value: 'editorial', label: 'Signature — full-screen photo' },
         { value: 'arch', label: 'Signature — arched photo' },
+        { value: 'poster', label: 'Signature — poster: words above a wide photo' },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -399,6 +456,7 @@ export const Hero: BlockDefinition<HeroProps> = {
 
     if (p.layout === 'editorial') return <Editorial p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'arch') return <Arch p={p} site={site} photos={photos} />;
+    if (p.layout === 'poster') return <Poster p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

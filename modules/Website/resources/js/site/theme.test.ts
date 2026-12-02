@@ -28,7 +28,7 @@ describe('font fallbacks (no layout shift when a web font arrives late)', () => 
 
 describe('styles (Sprint 20.1)', () => {
   const vars = (
-    style: 'luxury' | 'minimal' | 'bold',
+    style: 'luxury' | 'minimal' | 'bold' | 'dark',
     primary = '#9D174D',
     secondary: string | null = '#D97706',
   ) =>
@@ -44,9 +44,11 @@ describe('styles (Sprint 20.1)', () => {
 
   it('gives each style its own type, spacing and buttons, and its pairing has fallbacks', () => {
     expect(
-      new Set((['luxury', 'minimal', 'bold'] as const).map((s) => vars(s)['--s-heading-weight'])),
-    ).toHaveProperty('size', 3);
-    for (const style of ['luxury', 'minimal', 'bold'] as const) {
+      new Set(
+        (['luxury', 'minimal', 'bold', 'dark'] as const).map((s) => vars(s)['--s-heading-weight']),
+      ),
+    ).toHaveProperty('size', 4);
+    for (const style of ['luxury', 'minimal', 'bold', 'dark'] as const) {
       expect(FONT_PAIRINGS[STYLES[style].font_pairing], style).toBeDefined();
       expect(vars(style)['--s-section-y']).toMatch(/^clamp\(/);
     }
@@ -62,6 +64,18 @@ describe('styles (Sprint 20.1)', () => {
       expect(c('--s-inv-fg-muted', '--s-inv-bg')).toBeGreaterThanOrEqual(4.5);
       expect(c('--s-inv-brand-text', '--s-inv-bg')).toBeGreaterThanOrEqual(4.5);
       expect(c('--s-inv-on-brand', '--s-inv-brand')).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it.each(['#9D174D', '#FFEB3B', '#00BFA5', '#111111', '#E53935', '#9E9E9E', '#6D4AFF', '#0D47A1'])(
+    'keeps text and buttons readable on the Dark ground with %s (Sprint 43)',
+    (primary) => {
+      const v = vars('dark', primary, '#22D3EE') as Record<string, string>;
+      const c = (a: string, b: string) => contrast(v[a] ?? '', v[b] ?? '');
+      expect(c('--s-fg', '--s-inv-bg')).toBeGreaterThanOrEqual(4.5);
+      expect(c('--s-fg-muted', '--s-inv-bg')).toBeGreaterThanOrEqual(4.5);
+      expect(c('--s-on-brand', '--s-brand')).toBeGreaterThanOrEqual(4.5);
+      expect(v['--s-bg']).toContain('#0d0d0f');
     },
   );
 });
