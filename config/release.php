@@ -40,5 +40,6 @@ return [
         '1.0.0-rc.26' => ['website:install-templates'], // Sprint 56: real estate (agency, new development, rentals & management) rebuilt in the Signature look
         '1.0.0-rc.27' => ['website:install-templates'], // Sprint 57: education & training (tutor, early learning, driving school) rebuilt in the Signature look
         '1.0.0-rc.28' => ['website:install-templates'], // Sprint 58: schools (primary, high school, skills academy) rebuilt in the Signature look
+        '1.0.0-rc.29' => ['website:install-templates'], // Sprint 59: church & NGO (community church, charity, youth ministry) rebuilt in the Signature look
     ],
 ];

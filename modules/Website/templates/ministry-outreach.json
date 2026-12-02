@@ -3,13 +3,14 @@
   "key": "ministry-outreach",
   "name": "Ministry & outreach",
   "position": 3,
-  "description": "Bold and energetic: a ministry, youth movement or outreach with events and media.",
+  "description": "Signature feast: a youth ministry — the worship night across the screen with “join us for…” chips, events, outreach, media, a team and ways to get involved.",
   "definition": {
     "branding": {
-      "primary": "#B91C1C",
-      "secondary": "#1F2937",
-      "font_pairing": "bold",
-      "corners": "round"
+      "primary": "#BE185D",
+      "secondary": "#FDE047",
+      "font_pairing": "athletic",
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
@@ -19,12 +20,37 @@
           "page": "events"
         },
         {
-          "label": "Get involved",
+          "label": "Outreach",
           "type": "page",
-          "page": "connect"
+          "page": "outreach"
+        },
+        {
+          "label": "Media",
+          "type": "page",
+          "page": "media"
+        },
+        {
+          "label": "Team",
+          "type": "page",
+          "page": "team"
+        },
+        {
+          "label": "Give",
+          "type": "page",
+          "page": "give"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Get involved",
+          "type": "page",
+          "page": "get-involved"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Ministry and outreach — events, media and community",
-        "seo_description": null,
+        "seo_title": "Youth ministry — Ignite | {{business}}",
+        "seo_description": "Ignite is a youth ministry: Friday worship nights, Saturday street outreach, small groups and a family for young people aged 16 to 30.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -59,21 +85,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get involved",
-                "buttonHref": "/connect",
-                "sticky": true
-              }
-            },
-            {
-              "id": "promo",
-              "type": "PromotionBanner",
-              "version": 1,
-              "props": {
-                "text": "Youth conference this winter — registration opens soon",
-                "linkLabel": "Find out more",
-                "linkHref": "/events",
-                "tone": "dark",
-                "starts": "",
-                "ends": ""
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -81,34 +95,75 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "Faith that moves",
-                "text": "Worship, teaching and outreach that takes the message to the streets.",
+                "layout": "feast",
+                "heading": "Ignite",
+                "text": "A youth ministry for Durban — loud Friday worship nights, Saturday outreach on the streets and a family for young people figuring life out.",
                 "primaryLabel": "Get involved",
-                "primaryHref": "/connect",
-                "secondaryLabel": "Events",
+                "primaryHref": "/get-involved",
+                "secondaryLabel": "This month",
                 "secondaryHref": "/events",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "facts": [
+                  {
+                    "text": "Friday worship"
+                  },
+                  {
+                    "text": "Saturday outreach"
+                  },
+                  {
+                    "text": "Small groups"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/hands-1600.webp",
+                    "alt": "Hands raised at a worship night"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/glow-1600.webp",
+                    "alt": "A worshipper in the glow of the stage"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/arms-1600.webp",
+                    "alt": "Arms raised in worship"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Youth ministry · Durban",
+                "factsLabel": "Join us for…"
               }
             },
             {
-              "id": "video",
-              "type": "Video",
+              "id": "words",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Watch",
-                "text": "Messages, worship and stories from our outreach.",
-                "video": {
-                  "src": "",
-                  "poster": ""
-                },
-                "description": "Highlights from our latest event"
+                "items": [
+                  {
+                    "text": "Worship"
+                  },
+                  {
+                    "text": "Outreach"
+                  },
+                  {
+                    "text": "Family"
+                  },
+                  {
+                    "text": "Hope"
+                  },
+                  {
+                    "text": "Purpose"
+                  },
+                  {
+                    "text": "Prayer"
+                  },
+                  {
+                    "text": "Durban"
+                  }
+                ]
               }
             },
             {
-              "id": "weekly",
+              "id": "rhythm",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
@@ -116,19 +171,57 @@
                 "intro": "",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "Friday 18:00",
-                    "text": "Youth night"
+                    "icon": "star",
+                    "title": "Friday worship",
+                    "text": "18:30 at The Warehouse — music, a message and pizza."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Saturday 09:00",
-                    "text": "Street outreach"
+                    "icon": "heart",
+                    "title": "Saturday outreach",
+                    "text": "09:00 — food packs, prayer and soccer in the CBD."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Sunday 14:00",
-                    "text": "Worship gathering"
+                    "icon": "users",
+                    "title": "Small groups",
+                    "text": "Midweek, in homes and on campuses."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Rhythm"
+              }
+            },
+            {
+              "id": "ways",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Get involved",
+                "heading": "There’s a place for you",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Worship team",
+                    "text": "Musicians, singers, sound and lights.",
+                    "image": "/images/templates/ministry-outreach/stage-1600.webp",
+                    "imageAlt": "The worship band on stage under coloured lights",
+                    "price": 0,
+                    "linkHref": "/get-involved"
+                  },
+                  {
+                    "title": "Outreach team",
+                    "text": "Saturday mornings on the streets.",
+                    "image": "/images/templates/ministry-outreach/team-1600.webp",
+                    "imageAlt": "Outreach volunteers in high-vis vests",
+                    "price": 0,
+                    "linkHref": "/outreach"
+                  },
+                  {
+                    "title": "Media team",
+                    "text": "Photos, video and socials.",
+                    "image": "/images/templates/ministry-outreach/lights-1600.webp",
+                    "imageAlt": "The crowd under blue and gold lights",
+                    "price": 0,
+                    "linkHref": "/media"
                   }
                 ]
               }
@@ -138,41 +231,147 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Out in the community",
-                "text": "Describe your outreach: where you go, what you do and how people can join.",
-                "image": "/images/templates/ministry-outreach/outreach-1600.webp",
-                "imageAlt": "Volunteers handing out food parcels",
-                "imageSide": "right",
-                "buttonLabel": "Join the team",
-                "buttonHref": "/connect"
+                "heading": "Faith that goes out the door",
+                "text": "Every Saturday our outreach team hands out 300 food packs, prays with anyone who asks and runs a soccer game for street kids. Many of our leaders first came to Ignite because someone met them there.",
+                "image": "/images/templates/ministry-outreach/give-1600.webp",
+                "imageAlt": "A volunteer giving a child a food pack",
+                "imageSide": "left",
+                "buttonLabel": "Outreach",
+                "buttonHref": "/outreach",
+                "layout": "overlap",
+                "kicker": "Outreach",
+                "image2": "/images/templates/ministry-outreach/kids-1600.webp",
+                "image2Alt": "A volunteer with children and water packs"
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Leaders",
-                "intro": "",
-                "people": []
+                "heading": "This year",
+                "note": "",
+                "items": [
+                  {
+                    "value": "400+",
+                    "label": "young people on a Friday"
+                  },
+                  {
+                    "value": "300",
+                    "label": "food packs every Saturday"
+                  },
+                  {
+                    "value": "48",
+                    "label": "volunteers"
+                  },
+                  {
+                    "value": "22",
+                    "label": "small groups"
+                  }
+                ]
               }
             },
             {
-              "id": "give",
+              "id": "nights",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Friday nights",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/stage-1600.webp",
+                    "alt": "The worship band on stage under coloured lights"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/lights-1600.webp",
+                    "alt": "The crowd under blue and gold lights"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/seats-1600.webp",
+                    "alt": "Young people filling the hall"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/arms-1600.webp",
+                    "alt": "Arms raised in worship"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/glow-1600.webp",
+                    "alt": "A worshipper in the glow of the stage"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/hands-1600.webp",
+                    "alt": "Hands raised at a worship night"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Worship nights",
+                "linkLabel": "Watch",
+                "linkHref": "/media"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Young people say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Stories"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How old do I have to be?",
+                    "answer": "Ignite is for ages 16 to 30; our Spark nights are for 12 to 15."
+                  },
+                  {
+                    "question": "Do I need to belong to a church?",
+                    "answer": "No — come as you are. We’ll help you find a church home if you want one."
+                  },
+                  {
+                    "question": "Is there transport?",
+                    "answer": "Our minibus does a pick-up loop from the taxi rank at 18:00 on Fridays."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Ages, church and transport.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "join",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Fuel the mission",
-                "text": "Every gift sends us further.",
-                "buttonLabel": "Give",
-                "buttonHref": "/connect"
+                "heading": "This Friday, 18:30. Bring a friend.",
+                "text": "The Warehouse, 21 Florence Nzama Street.",
+                "buttonLabel": "Get involved",
+                "buttonHref": "/get-involved",
+                "layout": "photo",
+                "kicker": "Friday",
+                "image": "/images/templates/ministry-outreach/seats-1600.webp",
+                "imageAlt": "Young people filling the hall"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
             }
           ]
         }
@@ -193,33 +392,76 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get involved",
-                "buttonHref": "/connect",
-                "sticky": true
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "events",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Upcoming events",
-                "text": "List conferences, camps and outreaches with dates, venues and how to register."
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Event questions",
-                "items": [
+                "layout": "feast",
+                "heading": "This month",
+                "text": "Worship nights, outreach and a camp.",
+                "primaryLabel": "Get involved",
+                "primaryHref": "/get-involved",
+                "secondaryLabel": "This month",
+                "secondaryHref": "/events",
+                "facts": [
                   {
-                    "question": "Is there a cost?",
-                    "answer": "Say whether events are free or the registration fee."
+                    "text": "Friday worship"
                   },
                   {
-                    "question": "Can I bring my youth group?",
-                    "answer": "Yes — register as a group so we can plan."
+                    "text": "Saturday outreach"
+                  },
+                  {
+                    "text": "Small groups"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/lights-1600.webp",
+                    "alt": "The crowd under blue and gold lights"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/stage-1600.webp",
+                    "alt": "The worship band on stage under coloured lights"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/seats-1600.webp",
+                    "alt": "Young people filling the hall"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Join us for…"
+              }
+            },
+            {
+              "id": "dates",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Coming up",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Fri 6th",
+                    "text": "Worship night — guest band."
+                  },
+                  {
+                    "title": "Sat 14th",
+                    "text": "Outreach & soccer day."
+                  },
+                  {
+                    "title": "Fri 20th",
+                    "text": "Night of prayer."
+                  },
+                  {
+                    "title": "27–29th",
+                    "text": "Ignite camp, Drakensberg."
                   }
                 ]
               }
@@ -228,15 +470,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
             }
           ]
         }
       },
       {
-        "key": "connect",
-        "title": "Get involved",
-        "slug": "connect",
+        "key": "outreach",
+        "title": "Outreach",
+        "slug": "outreach",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -249,28 +494,572 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get involved",
-                "buttonHref": "/connect",
-                "sticky": true
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "form",
-              "type": "Form",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Outreach",
+                "text": "Food packs, prayer and soccer — every Saturday.",
+                "primaryLabel": "Get involved",
+                "primaryHref": "/get-involved",
+                "secondaryLabel": "This month",
+                "secondaryHref": "/events",
+                "facts": [
+                  {
+                    "text": "Friday worship"
+                  },
+                  {
+                    "text": "Saturday outreach"
+                  },
+                  {
+                    "text": "Small groups"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/give-1600.webp",
+                    "alt": "A volunteer giving a child a food pack"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/help-1600.webp",
+                    "alt": "A volunteer helping a child from a canoe"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/boxes-1600.webp",
+                    "alt": "Delivering boxes by canoe"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Join us for…"
+              }
+            },
+            {
+              "id": "what",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "purpose": "interest",
+                "heading": "What we do",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "gift",
+                    "title": "Food packs",
+                    "text": "300 every Saturday, packed on Friday night."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Prayer",
+                    "text": "For anyone who asks."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Soccer",
+                    "text": "A game for street kids, and a meal after."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Outreach"
+              }
+            },
+            {
+              "id": "saturday",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Saturdays",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/give-1600.webp",
+                    "alt": "A volunteer giving a child a food pack"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/team-1600.webp",
+                    "alt": "Outreach volunteers in high-vis vests"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/kids-1600.webp",
+                    "alt": "A volunteer with children and water packs"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/help-1600.webp",
+                    "alt": "A volunteer helping a child from a canoe"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/shirt-1600.webp",
+                    "alt": "A volunteer with a group of children"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/dock-1600.webp",
+                    "alt": "A volunteer resting on the boardwalk"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "media",
+        "title": "Media",
+        "slug": "media",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get involved",
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Watch & listen",
+                "text": "Friday messages and worship sets.",
+                "primaryLabel": "Get involved",
+                "primaryHref": "/get-involved",
+                "secondaryLabel": "This month",
+                "secondaryHref": "/events",
+                "facts": [
+                  {
+                    "text": "Friday worship"
+                  },
+                  {
+                    "text": "Saturday outreach"
+                  },
+                  {
+                    "text": "Small groups"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/glow-1600.webp",
+                    "alt": "A worshipper in the glow of the stage"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/arms-1600.webp",
+                    "alt": "Arms raised in worship"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/hands-1600.webp",
+                    "alt": "Hands raised at a worship night"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Join us for…"
+              }
+            },
+            {
+              "id": "messages",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Messages",
+                "text": "Every Friday message is online by Sunday — on our YouTube channel and as a podcast. This month’s series is “Unashamed”, through the book of Romans."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "team",
+        "title": "Team",
+        "slug": "team",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get involved",
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "The team",
+                "text": "Leaders who were once the new kid on a Friday.",
+                "primaryLabel": "Get involved",
+                "primaryHref": "/get-involved",
+                "secondaryLabel": "This month",
+                "secondaryHref": "/events",
+                "facts": [
+                  {
+                    "text": "Friday worship"
+                  },
+                  {
+                    "text": "Saturday outreach"
+                  },
+                  {
+                    "text": "Small groups"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/pray-1600.webp",
+                    "alt": "A young man praying with hands together"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/team-1600.webp",
+                    "alt": "Outreach volunteers in high-vis vests"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/shirt-1600.webp",
+                    "alt": "A volunteer with a group of children"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Join us for…"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Leaders",
+                "intro": "Volunteers and two full-time staff.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "People"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "give",
+        "title": "Give",
+        "slug": "give",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get involved",
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Give",
+                "text": "Food packs, camp bursaries and a minibus that keeps running.",
+                "primaryLabel": "Get involved",
+                "primaryHref": "/get-involved",
+                "secondaryLabel": "This month",
+                "secondaryHref": "/events",
+                "facts": [
+                  {
+                    "text": "Friday worship"
+                  },
+                  {
+                    "text": "Saturday outreach"
+                  },
+                  {
+                    "text": "Small groups"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/kids-1600.webp",
+                    "alt": "A volunteer with children and water packs"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/give-1600.webp",
+                    "alt": "A volunteer giving a child a food pack"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/boxes-1600.webp",
+                    "alt": "Delivering boxes by canoe"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Join us for…"
+              }
+            },
+            {
+              "id": "ways",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Ways to give",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "wallet",
+                    "title": "EFT",
+                    "text": "Use “Ignite” and your name as the reference."
+                  },
+                  {
+                    "icon": "phone",
+                    "title": "SnapScan",
+                    "text": "On the screen every Friday."
+                  },
+                  {
+                    "icon": "gift",
+                    "title": "Food packs",
+                    "text": "Drop off tinned food on Fridays."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Giving"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get involved",
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "FAQs",
+                "text": "Ages, transport, safety and parents.",
+                "primaryLabel": "Get involved",
+                "primaryHref": "/get-involved",
+                "secondaryLabel": "This month",
+                "secondaryHref": "/events",
+                "facts": [
+                  {
+                    "text": "Friday worship"
+                  },
+                  {
+                    "text": "Saturday outreach"
+                  },
+                  {
+                    "text": "Small groups"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ministry-outreach/seats-1600.webp",
+                    "alt": "Young people filling the hall"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/lights-1600.webp",
+                    "alt": "The crowd under blue and gold lights"
+                  },
+                  {
+                    "src": "/images/templates/ministry-outreach/stage-1600.webp",
+                    "alt": "The worship band on stage under coloured lights"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Join us for…"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What ages?",
+                    "answer": "16 to 30; Spark for 12 to 15."
+                  },
+                  {
+                    "question": "Is it safe?",
+                    "answer": "Yes — trained leaders, security and a sign-out for under-18s."
+                  },
+                  {
+                    "question": "Can parents visit?",
+                    "answer": "Any Friday."
+                  },
+                  {
+                    "question": "Is there transport?",
+                    "answer": "A pick-up loop at 18:00."
+                  },
+                  {
+                    "question": "Does it cost anything?",
+                    "answer": "No."
+                  },
+                  {
+                    "question": "Do I need to be a Christian?",
+                    "answer": "No."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "get-involved",
+        "title": "Get involved",
+        "slug": "get-involved",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get involved",
+                "buttonHref": "/get-involved",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
                 "heading": "Get involved",
-                "intro": "Volunteer, partner or join a team.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Send",
+                "intro": "Tell us where you’d like to start — we’ll WhatsApp you before Friday.",
+                "services": [
+                  {
+                    "name": "Friday worship"
+                  },
+                  {
+                    "name": "Saturday outreach"
+                  },
+                  {
+                    "name": "Small groups"
+                  },
+                  {
+                    "name": "Worship team"
+                  },
+                  {
+                    "name": "Media team"
+                  }
+                ],
+                "detailsLabel": "Anything you’d like us to know?",
+                "submitLabel": "Count me in",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "I’d like to",
-                    "type": "choice",
-                    "choices": "Volunteer, Join the worship team, Partner or give, Invite you to speak",
-                    "required": "yes"
+                    "label": "Your age",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Suburb",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
                   }
                 ]
               }
@@ -280,8 +1069,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Bookings and partnerships.",
+                "heading": "Find us",
+                "intro": "Fridays at 18:30.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -292,11 +1081,155 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Ignite is a youth ministry in Durban — Friday worship nights, street outreach on Saturdays and a family for young people who are figuring life out."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ignite Youth Ministry",
+      "place": "Durban",
+      "blocks": {
+        "home:ways": {
+          "items": [
+            {
+              "title": "Worship team",
+              "text": "Musicians, singers, sound and lights.",
+              "image": "/images/templates/ministry-outreach/stage-1600.webp",
+              "imageAlt": "The worship band on stage under coloured lights",
+              "price": 0,
+              "linkHref": "/get-involved"
+            },
+            {
+              "title": "Outreach team",
+              "text": "Saturday mornings on the streets.",
+              "image": "/images/templates/ministry-outreach/team-1600.webp",
+              "imageAlt": "Outreach volunteers in high-vis vests",
+              "price": 0,
+              "linkHref": "/outreach"
+            },
+            {
+              "title": "Media team",
+              "text": "Photos, video and socials.",
+              "image": "/images/templates/ministry-outreach/lights-1600.webp",
+              "imageAlt": "The crowd under blue and gold lights",
+              "price": 0,
+              "linkHref": "/media"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I walked in alone on a Friday. Now I lead a small group.",
+              "name": "Sbu N.",
+              "detail": "22, Umlazi",
+              "rating": 5
+            },
+            {
+              "quote": "Outreach on Saturdays gave me a reason to get up.",
+              "name": "Ayanda M.",
+              "detail": "19, Chatsworth",
+              "rating": 5
+            },
+            {
+              "quote": "This is the first place I felt I could ask hard questions about God.",
+              "name": "Priya R.",
+              "detail": "24, Berea",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        },
+        "events:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        },
+        "outreach:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        },
+        "media:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        },
+        "team:team": {
+          "people": [
+            {
+              "name": "Pastor Lwazi Dube",
+              "role": "Youth pastor",
+              "bio": "Started Ignite in 2016 with twelve teenagers.",
+              "photo": "/images/templates/ministry-outreach/pray-1600.webp"
+            },
+            {
+              "name": "Nomvula Khumalo",
+              "role": "Outreach lead",
+              "bio": "Runs Saturday mornings.",
+              "photo": "/images/templates/ministry-outreach/team-1600.webp"
+            },
+            {
+              "name": "Kevin Naidoo",
+              "role": "Worship leader",
+              "bio": "Guitar, vocals and very loud drums.",
+              "photo": "/images/templates/ministry-outreach/stage-1600.webp"
+            }
+          ]
+        },
+        "team:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        },
+        "give:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        },
+        "faqs:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        },
+        "get-involved:contact": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "079 100 0059",
+          "whatsapp": "079 100 0059",
+          "email": ""
+        },
+        "get-involved:footer": {
+          "address": "The Warehouse, 21 Florence Nzama Street, Durban",
+          "phone": "031 000 0059",
+          "whatsapp": "079 100 0059",
+          "email": "hello@ignitedbn.org",
+          "hours": "Friday worship 18:30\nSaturday outreach 09:00"
+        }
+      }
+    }
   }
 }

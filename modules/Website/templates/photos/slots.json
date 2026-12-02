@@ -2455,41 +2455,173 @@
     }
   },
   "church-community": {
-    "hero": {
-      "shows": "The congregation worshipping together on a Sunday",
-      "search": "African church congregation worship"
-    },
     "choir": {
-      "shows": "The choir or worship team singing",
-      "search": "African church choir"
+      "shows": "The choir (landscape)",
+      "search": "black gospel choir church light"
     },
-    "kids": {
-      "shows": "Children’s ministry: children in Sunday school with a teacher",
-      "search": "Sunday school children Africa"
+    "sing": {
+      "shows": "Worship (landscape)",
+      "search": "black choir singing joy"
+    },
+    "aisle": {
+      "shows": "The aisle (portrait)",
+      "search": "choir walking church aisle"
+    },
+    "light": {
+      "shows": "Morning light (portrait)",
+      "search": "church window sunlight"
+    },
+    "nave": {
+      "shows": "The church (landscape)",
+      "search": "church interior choir front"
+    },
+    "dance": {
+      "shows": "Celebration (landscape)",
+      "search": "choir dancing church"
+    },
+    "window": {
+      "shows": "The windows (portrait)",
+      "search": "church tall window light"
+    },
+    "altar": {
+      "shows": "Before the service (landscape)",
+      "search": "empty church altar"
+    },
+    "group": {
+      "shows": "The choir (portrait)",
+      "search": "choir rose window church"
+    },
+    "clap": {
+      "shows": "Praise (portrait)",
+      "search": "choir clapping singing"
+    },
+    "youth": {
+      "shows": "Youth (portrait)",
+      "search": "young choir smiling church"
+    },
+    "steps": {
+      "shows": "Joy (portrait)",
+      "search": "choir dancing steps church"
+    },
+    "pray": {
+      "shows": "Prayer (portrait)",
+      "search": "black man praying"
+    },
+    "young": {
+      "shows": "Young adults (portrait)",
+      "search": "young black man portrait wall"
     }
   },
   "ngo-impact": {
-    "hero": {
-      "shows": "Volunteers working with people in the community (with consent)",
-      "search": "NGO volunteers community Africa"
+    "line": {
+      "shows": "Our learners (landscape)",
+      "search": "african school children uniform line"
     },
-    "programme": {
-      "shows": "A programme in action: a food garden, feeding scheme or class",
-      "search": "community garden Africa"
+    "crowd": {
+      "shows": "At school (portrait)",
+      "search": "african children uniform crowd"
     },
-    "volunteers": {
-      "shows": "A group of volunteers ready to work",
-      "search": "volunteers group smiling"
+    "girls": {
+      "shows": "Smiles (landscape)",
+      "search": "african schoolgirls smiling"
+    },
+    "boat": {
+      "shows": "Water community (landscape)",
+      "search": "children canoe stilt village"
+    },
+    "fence": {
+      "shows": "Curious minds (landscape)",
+      "search": "african children wooden fence"
+    },
+    "stilts": {
+      "shows": "The community (landscape)",
+      "search": "stilt houses lagoon canoe"
+    },
+    "snacks": {
+      "shows": "School meals (landscape)",
+      "search": "african children holding snacks"
+    },
+    "smile": {
+      "shows": "Joy (landscape)",
+      "search": "african boy laughing window"
+    },
+    "stairs": {
+      "shows": "Our school (landscape)",
+      "search": "african children stairs wooden"
+    },
+    "health": {
+      "shows": "Girls’ health (landscape)",
+      "search": "african schoolgirls campaign signs"
+    },
+    "group": {
+      "shows": "Campaign day (portrait)",
+      "search": "african schoolgirls group outdoors"
+    },
+    "class": {
+      "shows": "In class (landscape)",
+      "search": "african students classroom signs"
+    },
+    "farm": {
+      "shows": "Food gardens (landscape)",
+      "search": "women harvesting garden"
     }
   },
   "ministry-outreach": {
-    "hero": {
-      "shows": "A youth event or crusade: people worshipping under stage lights",
-      "search": "youth worship concert Africa"
+    "hands": {
+      "shows": "Worship night (landscape)",
+      "search": "worship hands raised concert"
     },
-    "outreach": {
-      "shows": "An outreach: volunteers handing out food parcels or blankets",
-      "search": "outreach food parcels volunteers"
+    "stage": {
+      "shows": "The stage (landscape)",
+      "search": "worship stage lights crowd"
+    },
+    "lights": {
+      "shows": "The crowd (landscape)",
+      "search": "concert crowd lights hands"
+    },
+    "arms": {
+      "shows": "Worship (landscape)",
+      "search": "worship arms raised"
+    },
+    "glow": {
+      "shows": "Worship (landscape)",
+      "search": "worship night glow"
+    },
+    "seats": {
+      "shows": "The hall (landscape)",
+      "search": "church hall crowd stage screen"
+    },
+    "pray": {
+      "shows": "Prayer (portrait)",
+      "search": "black man praying hands"
+    },
+    "give": {
+      "shows": "Outreach (landscape)",
+      "search": "volunteer child food pack africa"
+    },
+    "team": {
+      "shows": "The team (landscape)",
+      "search": "volunteers masks vests africa"
+    },
+    "boxes": {
+      "shows": "Deliveries (landscape)",
+      "search": "boy canoe boxes"
+    },
+    "kids": {
+      "shows": "With children (landscape)",
+      "search": "volunteer children water africa"
+    },
+    "help": {
+      "shows": "Helping hands (landscape)",
+      "search": "man helping child canoe"
+    },
+    "shirt": {
+      "shows": "Volunteers (landscape)",
+      "search": "volunteer shirt children africa"
+    },
+    "dock": {
+      "shows": "After outreach (landscape)",
+      "search": "man sitting boardwalk"
     }
   },
   "school-primary": {

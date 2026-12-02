@@ -40,6 +40,7 @@ const UPGRADED_DESIGNS = [
     'estate-agency', 'property-development', 'rentals-management',
     'education-tutor', 'education-early-learning', 'education-driving-school',
     'school-primary', 'school-high', 'skills-academy',
+    'church-community', 'ngo-impact', 'ministry-outreach',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */
