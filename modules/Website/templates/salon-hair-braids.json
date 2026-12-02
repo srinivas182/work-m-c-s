@@ -186,36 +186,6 @@
               }
             },
             {
-              "id": "ribbon",
-              "type": "Marquee",
-              "version": 1,
-              "props": {
-                "items": [
-                  {
-                    "text": "Knotless braids"
-                  },
-                  {
-                    "text": "Box braids"
-                  },
-                  {
-                    "text": "Fulani"
-                  },
-                  {
-                    "text": "Locs"
-                  },
-                  {
-                    "text": "Silk press"
-                  },
-                  {
-                    "text": "Colour"
-                  },
-                  {
-                    "text": "Bridal"
-                  }
-                ]
-              }
-            },
-            {
               "id": "services",
               "type": "ServiceCards",
               "version": 1,
@@ -1596,11 +1566,7 @@
                     "name": "Bride",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Trial styling session",
-                      "Wedding-day styling",
-                      "Pins, flowers or accessories fitted"
-                    ],
+                    "inclusions": "Trial styling session\nWedding-day styling\nPins, flowers or accessories fitted",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Enquire",
@@ -1610,11 +1576,7 @@
                     "name": "Bride & party",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Bride package",
-                      "Styling for up to four bridesmaids",
-                      "A stylist at your venue"
-                    ],
+                    "inclusions": "Bride package\nStyling for up to four bridesmaids\nA stylist at your venue",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Enquire",
@@ -1624,11 +1586,7 @@
                     "name": "Mother of the bride",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Consultation",
-                      "Elegant updo or set",
-                      "Touch-up kit"
-                    ],
+                    "inclusions": "Consultation\nElegant updo or set\nTouch-up kit",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Enquire",
@@ -2337,11 +2295,7 @@
               "name": "Bride",
               "price": 240000,
               "from": false,
-              "inclusions": [
-                "Trial styling session",
-                "Wedding-day styling",
-                "Pins, flowers or accessories fitted"
-              ],
+              "inclusions": "Trial styling session\nWedding-day styling\nPins, flowers or accessories fitted",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Enquire",
@@ -2351,11 +2305,7 @@
               "name": "Bride & party",
               "price": 520000,
               "from": false,
-              "inclusions": [
-                "Bride package",
-                "Styling for up to four bridesmaids",
-                "A stylist at your venue"
-              ],
+              "inclusions": "Bride package\nStyling for up to four bridesmaids\nA stylist at your venue",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Enquire",
@@ -2365,11 +2315,7 @@
               "name": "Mother of the bride",
               "price": 85000,
               "from": false,
-              "inclusions": [
-                "Consultation",
-                "Elegant updo or set",
-                "Touch-up kit"
-              ],
+              "inclusions": "Consultation\nElegant updo or set\nTouch-up kit",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Enquire",

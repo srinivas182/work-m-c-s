@@ -73,7 +73,6 @@ t.page('home', 'Home', [
              facts=('Premium braiding hair included', 'R150 deposit, off your total', 'Open Saturdays from 07:00')),
         kicker='Braids · Locs · Natural hair'),
     stmt,
-    marquee('ribbon', ['Knotless braids', 'Box braids', 'Fulani', 'Locs', 'Silk press', 'Colour', 'Bridal']),
     cards(t, 'home', 'services', 'Services', 'Choose your look', [
         ('Braids & knotless', 'Knotless, boho, box, Fulani and stitch braids, with premium hair included.', w1, 700, '/braids'),
         ('Locs & natural hair', 'Starter locs, retwists, twists, treatments and silk presses.', w4, 320, '/natural-hair'),
@@ -273,6 +272,7 @@ t = T('salon-beauty', 'salon-nails-lashes-barbers', 'Nails, lashes & barbers', 2
 t.branding['style'] = 'minimal'
 t.signature = True
 t.footer_text = 'Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays.'
+t.footer_layout = 'columns'
 t.button = ('Book now', '/booking')
 t.sample('Atelier Nineteen', 'Sandton')
 t.footer_contact = dict(address='First floor, 19 Fredman Drive, Sandton', phone='011 000 0002', whatsapp='071 000 0002',
@@ -316,44 +316,38 @@ t.page('home', 'Home', [
              ('Book an appointment', '/booking'), ('View the menu', '/prices'), [ha, hb],
              facts=('Open until 20:00 Thu & Fri', 'Medical-grade hygiene', 'Grooming walk-ins welcome')),
         kicker='Nails · Lashes · Grooming'),
-    marquee('ribbon', ['Gel & BIAB', 'Sculpted sets', 'Nail art', 'Lash extensions', 'Lash lifts', 'Brows', 'Fades', 'Hot towel shaves']),
-    statement('promise', 'The atelier way', 'Small details, done slowly: the shape of a nail, the weight of a lash, the line of a fade. That is the whole of what we do.',
-              link=('Meet the artists', '/team')),
     cards(t, 'home', 'studios', 'What we do', 'Three studios under one roof', [
         ('The nail bar', 'Gel, BIAB, sculpted sets, fine-line art and pedicures.', w1, 280, '/nails'),
         ('The lash room', 'Classic, hybrid and volume sets, lifts and brows, in a private room.', lashes, 450, '/lashes'),
         ('The grooming bar', 'Fades, tapers, beard work and hot towel shaves. Walk-ins welcome.', groom, 180, '/barber'),
     ], intro='Book one, or book a friend into the chair beside you.'),
-    sig(priced(t, 'home', 'popular', 'The menu', [
+    before_after('In the chair, and the finish', 'Every set starts with a consultation and ends with a check in the mirror together.', layout='side-by-side'),
+    sig(priced(t, 'home', 'popular', 'Most booked', [
         ('Gel overlay — hands', 'Shaped, buffed and finished in gel colour.', '45 min', 280),
         ('BIAB — builder gel', 'Strength for natural nails, in nude or colour.', '1 hr', 380),
         ('Sculpted full set', 'Any shape and length, one colour.', '1.5 hrs', 480),
         ('Classic lashes — full set', 'One extension per natural lash.', '1.5 hrs', 550),
         ('Lash lift & tint', 'Lasts six to eight weeks.', '1 hr', 450),
+        ('Brow lamination', 'Includes tint and shape.', '45 min', 450),
         ('Skin fade & beard', 'With hot towel and line-up.', '1 hr', 260),
+        ('Pedicure with gel', 'Soak, scrub, cuticles and gel.', '1 hr', 380),
     ], intro='Our most-booked services. Every price includes VAT.', note='Nail art from R20 a nail. Removal of another studio’s work from R100.'),
-        layout='menu', kicker='Most booked', image=menu_img['src'], imageAlt=menu_img['alt']),
+        layout='columns', kicker='Prices'),
     sig(image_text('studio', 'A lunch-hour escape, or the night before', 'Twelve light-filled stations, a private lash room and a grooming bar — with artists who keep to time. Slip in for a gel refill at lunch, or a full set before the weekend: we’re open until 20:00 on Thursdays and Fridays.\n\nEvery tool is sterilised between clients, files are single-use, and your station is cleaned in front of you.', studio, side='right', button=('See the full menu', '/prices')),
         layout='overlap', kicker='The studio', image2=detail['src'], image2Alt=detail['alt']),
-    sig(gallery('work', 'Fresh this week', [w1, acrylic, lashes, art, fade, cta_img], intro='Every set, lash and cut here is our own work, photographed in the studio.'),
-        layout='editorial', kicker='Portfolio'),
-    sig(crew(t, 'home', 'The artists', 'Book with a favourite artist, or choose the first available.', [
+    crew(t, 'home', 'The artists', 'Book with a favourite artist, or choose the first available.', [
         ('Naledi Khumalo', 'Nail artist', 'Sculpted sets and fine-line art that people stop you in the street to ask about.', 'artist-1'),
         ('Jade Pillay', 'Lash artist', 'Volume sets that still look like you — never heavy, never clumpy.', 'artist-2'),
         ('Kabelo Mokoena', 'Head barber', 'Skin fades, beard design and the hottest towel in Sandton.', 'artist-3'),
-    ]), layout='portraits', kicker='The hands behind the finish'),
-    sig(said(t, 'home', 'Our clients', [
+    ]),
+    said(t, 'home', 'What clients say', [
         ('My gel lasted three weeks without a single chip, and the studio is the calmest hour of my week.', 'Refilwe T.', 'Gel overlay', 5),
         ('Lashes done in ninety minutes and they look completely natural — exactly what I asked for.', 'Megan V.', 'Classic lashes', 5),
         ('Cleanest fade in Sandton, and they’re open late. Easy decision.', 'Sipho N.', 'Skin fade', 5),
-    ]), layout='spotlight', kicker='Kind words'),
-    before_after('In the chair, and the finish', 'Every set starts with a consultation and ends with a check in the mirror together.', layout='side-by-side'),
-    sig(cta('vouchers', 'A gift they’ll actually use', 'Vouchers for any amount or any treatment, sent by WhatsApp or email in a minute.', 'Buy a gift voucher', '/booking'), kicker='Gift vouchers', image=art['src'], imageAlt=art['alt']),
-    sig(gallery('insta', 'Fresh on our Instagram', [w1, acrylic, art, lashes, fade, detail]), layout='strip', kicker='@ the atelier', linkLabel='', linkHref=''),
+    ]),
     sig(faq('faq', 'Before your appointment', faqs[:4]), layout='split', kicker='Questions', intro='Deposits, walk-ins and aftercare, answered.', linkLabel='See all questions', linkHref='/faqs'),
-    sig(open_hours(t, 'home', week), layout='visit', kicker='Visit us', heading='Find the atelier', image=studio['src'], imageAlt=studio['alt'], linkLabel='Get directions', linkHref='/booking'),
-    sig(cta('book', 'Your next set is a tap away.', 'Book online in a minute, or message us on WhatsApp.', 'Book an appointment', '/booking'),
-        layout='photo', kicker='Appointments', image=cta_img['src'], imageAlt=cta_img['alt']),
+    sig(cta('book', 'Your next set is a tap away.', 'Book online in a minute, or buy a gift voucher for someone who deserves one.', 'Book an appointment', '/booking'),
+        kicker='Appointments & vouchers', image=art['src'], imageAlt=art['alt']),
 ], seo_title='Nails, lashes and barber in Sandton', seo_description='Gel, BIAB, sculpted sets, lash extensions, brows and fades. Book online, open late Thursday and Friday.')
 
 t.page('nails', 'Nails', [
@@ -479,8 +473,6 @@ t.page('booking', 'Book', [
 ], seo_title='Book nails, lashes or a cut', seo_description='Choose your service, artist and time online.', menu=False)
 ba = lambda b, a, cap: {'before': b['src'], 'beforeAlt': b['alt'], 'after': a['src'], 'afterAlt': a['alt'], 'caption': cap}
 t.sb('home', 'ba', items=[ba(c1, w1, 'Gel overlay with fine-line art'), ba(c2, lashes, 'Classic lash set')])
-t.sb('home', 'hours', address='First floor, 19 Fredman Drive\nSandton')
-t.sb('home', 'insta', linkLabel='Follow @atelier.nineteen on Instagram', linkHref='https://instagram.com/atelier.nineteen')
 menu_items(t, [('Nails', 'nails'), ('Lashes & brows', 'lashes'), ('Grooming', 'barber'), ('Menu', 'prices'), ('Artists', 'team'), ('FAQs', 'faqs'), ('Book', 'booking')])
 footer_links(t, [('The menu', 'prices'), ('Nails', 'nails'), ('Lashes & brows', 'lashes'), ('Grooming', 'barber'), ('Book', 'booking')])
 t.write()
@@ -492,6 +484,7 @@ t = T('salon-beauty', 'beauty-makeup-bridal', 'Makeup & bridal beauty', 3,
       '#1C1917', '#C2A27C', 'bold', 'round')
 t.branding['style'] = 'bold'
 t.signature = True
+t.footer_layout = 'centered'
 t.footer_text = 'Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance.'
 t.button = ('Check my date', '/contact')
 t.sample('Nala Bridal Artistry', 'Umhlanga')
@@ -526,26 +519,32 @@ bride_faq = [
 
 t.page('home', 'Home', [
     promo('promo', 'Now booking 2027 weddings — a few spring Saturdays are still open.', 'Check my date', '/contact'),
-    sig(hero('editorial', 'You, on your most beautiful day.',
+    sig(hero('collage', 'You, on your most beautiful day.',
              'Bridal, matric and event makeup that lasts from the first photo to the last dance — at your home, hotel or venue.',
-             ('Check my date', '/contact'), ('View packages', '/packages'), [h],
+             ('Check my date', '/contact'), ('View packages', '/packages'), [l1, l2, veil],
              facts=('Trials included with bridal', 'Long-wear, photo-ready skin', 'We come to you')),
         kicker='Bridal & event makeup artistry'),
-    statement('promise', 'The Nala philosophy', 'Makeup should make you feel more like yourself, not less — flawless on camera, comfortable all day, and right for every skin tone.',
-              link=('Meet the artist', '/about')),
-    sig(gallery('portfolio', 'Recent brides & looks', [l1, veil, l2, bride2, pearls, l3], intro='Real brides and clients, photographed on the day.'),
-        layout='editorial', kicker='Portfolio'),
     marquee('ribbon', ['Bridal', 'Traditional weddings', 'Umembeso', 'Matric dance', 'Engagements', 'Shoots', 'Lessons']),
-    cards(t, 'home', 'services', 'Services', 'Makeup for every big moment', [
-        ('Bridal', 'Trials, wedding-day makeup and touch-ups that survive tears, hugs and dancing.', l1, 4200, '/bridal'),
-        ('Matric dance', 'Glam that photographs beautifully, done at home before the car arrives.', l3, 1200, '/matric'),
-        ('Events & shoots', 'Engagements, graduations, birthdays and brand shoots.', l2, 950, '/events'),
-    ], intro='From your first trial to your last touch-up — at your home, hotel or venue.'),
+    sig(gallery('portfolio', 'The lookbook', [bride2, pearls, h, l3, glow, menu_img], intro='Real brides and clients, photographed on the day.'),
+        layout='editorial', kicker='Recent brides & looks'),
+    sig(features('services', 'Makeup for every big moment', [
+        ('gem', 'Bridal', 'Trials, wedding-day makeup and touch-ups that survive tears, hugs and dancing.'),
+        ('sparkles', 'Traditional & two-look weddings', 'Umembeso, white wedding and reception — looks that change with your outfits.'),
+        ('users', 'Bridal parties', 'Moms, bridesmaids and flower girls, all on the same calm timeline.'),
+        ('sparkles', 'Matric dance', 'Glam that photographs beautifully, done at home before the car arrives.'),
+        ('camera', 'Shoots & events', 'Engagement, graduation, birthday and brand shoots.'),
+        ('graduation-cap', 'Lessons', 'One-on-one lessons to master your everyday and evening looks.'),
+    ], intro='From your first trial to your last touch-up.'), layout='numbered', kicker='Services'),
     offers(t, 'home', 'packages', 'Most-loved packages', [
         ('Bridal glam', ['Trial session', 'Wedding-day makeup', 'Lashes included', 'Touch-up kit'], 4200, True, 'Check my date', '/contact'),
         ('Matric dance', ['Full glam at home', 'Lashes included', 'Set for 12+ hours'], 1200, False, 'Book', '/contact'),
         ('Event or shoot', ['Soft or full glam', 'Lashes included'], 950, False, 'Book', '/contact'),
     ], intro='Travel within 30 km included.'),
+    sig(said(t, 'home', 'Brides and clients', [
+        ('I cried three times and my makeup didn’t move. Nala is worth every cent — and she made the morning the calmest part of the day.', 'Ayanda N.', 'Bride, December', 5),
+        ('She made all eight bridesmaids look like themselves, just better — and finished early.', 'Zama K.', 'Bridal party', 5),
+        ('My daughter felt like a star at her matric dance. It lasted all night.', 'Mrs Govender', 'Matric dance', 5),
+    ]), layout='band', kicker='Love notes'),
     sig(image_text('artist', 'Hello, I’m Nala', 'I’ve been doing makeup for nine years — more than 300 brides, countless matric dances and shoots for local brands. I specialise in skin that looks like skin: flawless on camera, comfortable all day, and right for every skin tone.\n\nOn your wedding morning I arrive early, set up by the window and keep the room calm — so the only thing you need to think about is the day ahead.', artist, side='left', button=('More about me', '/about')),
         layout='overlap', kicker='The artist', image2=prep['src'], image2Alt=prep['alt']),
     steps('how', 'From enquiry to “I do”', [
@@ -554,14 +553,9 @@ t.page('home', 'Home', [
         ('Secure it with 50%', 'Your date is reserved for you.'),
         ('Trial, then the day', 'We perfect your look, then I arrive early on the morning.'),
     ]),
-    sig(said(t, 'home', 'Brides and clients', [
-        ('I cried three times and my makeup didn’t move. Nala is worth every cent — and she made the morning the calmest part of the day.', 'Ayanda N.', 'Bride, December', 5),
-        ('She made all eight bridesmaids look like themselves, just better — and finished early.', 'Zama K.', 'Bridal party', 5),
-        ('My daughter felt like a star at her matric dance. It lasted all night.', 'Mrs Govender', 'Matric dance', 5),
-    ]), layout='spotlight', kicker='Love notes'),
     before_after('The morning, and the moment', 'From a calm, hydrated base to a finish that lasts through every photo.', layout='side-by-side'),
     sig(gallery('insta', 'Fresh on our Instagram', [l2, pearls, veil, bride2, glow, l3]), layout='strip', kicker='@ nala.bridal', linkLabel='', linkHref=''),
-    sig(faq('faq', 'Questions brides ask', bride_faq[:4]), layout='split', kicker='Questions', intro='Booking, trials, travel and products.', linkLabel='See all questions', linkHref='/faqs'),
+    faq('faq', 'Questions brides ask', bride_faq[:4]),
     sig(cta('date', 'Is your date still free?', 'Wedding-season Saturdays go quickly — check yours now.', 'Check my date', '/contact'),
         layout='photo', kicker='Enquiries', image=cta_img['src'], imageAlt=cta_img['alt']),
 ], seo_title='Bridal and matric dance makeup artist in Umhlanga', seo_description='Wedding, traditional, matric dance and event makeup at your home or venue. Trials, lashes and touch-up kits included.')

@@ -13,6 +13,7 @@ Before any design ships, new or reworked, it must pass this gate. Otherwise it i
    - the best **free** Wix, Squarespace and WordPress themes.
 
    Check colour and shades, type, spacing rhythm, section and image alignment, and image composition. **It must be better, not equal.** Features, booking and content do not count in this step.
+
 3. **Phone first.** Most customers see the design on a phone. It must look premium at 390 px before desktop is judged.
 4. **Record what wins and what still loses** in the sprint doc, with screenshots. Fix what loses, and only then release.
 5. **Go sub-category by sub-category,** with three designs per sub-category, each the best of its kind. Don't spread thin across all industries.
@@ -20,6 +21,7 @@ Before any design ships, new or reworked, it must pass this gate. Otherwise it i
 6. **Every design is unique in every aspect:** layout and section order, hero, colour, type, photography style and the look of each section. Visitors comparing two WURK sites must never feel they are the same template with different content. Within a sub-category, the three designs must differ in structure, not only in colour and font; across sub-categories no two designs share a home-page composition.
 
 Things that make a page read as a template fail the gate:
+
 - alternating "zebra" section backgrounds;
 - near-black bands on light pages;
 - sections pinned to the left with an empty right half;
@@ -34,6 +36,7 @@ Things that make a page read as a template fail the gate:
 Every WURK design must meet this bar before release, measured against the premium templates of Squarespace, Wix, WordPress (Astra, Kadence, Elementor kits) and Shopify. The bar applies in each of the three styles (Luxury, Modern minimal, Bold) and in any colour an owner chooses.
 
 Each line says how it's checked:
+
 - **[auto]:** a test or CI gate fails if it isn't met.
 - **[review]:** checked by a person before release, using the checklist at the end.
 
@@ -99,9 +102,9 @@ Each line says how it's checked:
 
 ## Release checklist (per design)
 
-| Check | How |
-|---|---|
-| Structure, first screen, copy | Read every page in the template preview, in each style |
-| Photos | Admin → Templates → Demo photos: no stand-ins left, credits recorded |
-| Phone | Preview at 360 px; the main button is on the first screen |
-| Automated gates | CI green: accessibility, contrast, phone width, performance |
+| Check                         | How                                                                  |
+| ----------------------------- | -------------------------------------------------------------------- |
+| Structure, first screen, copy | Read every page in the template preview, in each style               |
+| Photos                        | Admin → Templates → Demo photos: no stand-ins left, credits recorded |
+| Phone                         | Preview at 360 px; the main button is on the first screen            |
+| Automated gates               | CI green: accessibility, contrast, phone width, performance          |

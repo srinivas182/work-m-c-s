@@ -1663,7 +1663,76 @@ export function videoPlay(root: HTMLElement): void {
   });
 }
 
+/**
+ * Gallery photos open full screen (Sprint 43), mirroring the Gallery block's Lightbox: a modal viewer with previous,
+ * next and close buttons, arrow keys and Escape; focus returns to the photo that opened it.
+ */
+export function lightbox(root: HTMLElement): void {
+  const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-lb-item]')];
+  if (links.length === 0) return;
+  links.forEach((link, start) =>
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      let index = start;
+      const box = document.createElement('div');
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.className = 's-lightbox fixed inset-0 z-50 grid place-items-center bg-black/90 p-4';
+      const img = document.createElement('img');
+      img.className = 'max-h-[86vh] max-w-full rounded-[var(--s-radius)] object-contain';
+      const caption = document.createElement('p');
+      caption.className = 'absolute inset-x-4 bottom-4 text-center text-sm text-white/80';
+      const button = (label: string, text: string, cls: string, onClick: () => void) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `s-lb-btn absolute ${cls}`;
+        b.setAttribute('aria-label', label);
+        b.textContent = text;
+        b.addEventListener('click', onClick);
+        return b;
+      };
+      const show = () => {
+        const link = links[index];
+        if (!link) return;
+        const photo = link.querySelector('img');
+        img.src = link.href;
+        img.alt = photo?.alt ?? '';
+        caption.textContent = photo?.alt ?? '';
+        box.setAttribute('aria-label', `Photo ${index + 1} of ${links.length}`);
+      };
+      const close = () => {
+        document.removeEventListener('keydown', onKey);
+        box.remove();
+        links[index]?.focus();
+      };
+      const move = (by: number) => {
+        index = (index + by + links.length) % links.length;
+        show();
+      };
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') move(1);
+        if (e.key === 'ArrowLeft') move(-1);
+      };
+      const closeButton = button('Close', '✕', 'top-4 right-4', close);
+      box.append(img, caption, closeButton);
+      if (links.length > 1) {
+        box.append(
+          button('Previous photo', '←', 'top-1/2 left-3 -translate-y-1/2', () => move(-1)),
+          button('Next photo', '→', 'top-1/2 right-3 -translate-y-1/2', () => move(1)),
+        );
+      }
+      box.addEventListener('click', (e) => e.target === box && close());
+      document.addEventListener('keydown', onKey);
+      show();
+      (root.closest('.wurk-site') ?? document.body).append(box);
+      closeButton.focus();
+    }),
+  );
+}
+
 const ISLANDS: Record<string, (root: HTMLElement) => void> = {
+  lightbox,
   'before-after': beforeAfter,
   map,
   'hero-video': heroVideo,

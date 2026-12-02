@@ -165,51 +165,6 @@
               }
             },
             {
-              "id": "ribbon",
-              "type": "Marquee",
-              "version": 1,
-              "props": {
-                "items": [
-                  {
-                    "text": "Gel & BIAB"
-                  },
-                  {
-                    "text": "Sculpted sets"
-                  },
-                  {
-                    "text": "Nail art"
-                  },
-                  {
-                    "text": "Lash extensions"
-                  },
-                  {
-                    "text": "Lash lifts"
-                  },
-                  {
-                    "text": "Brows"
-                  },
-                  {
-                    "text": "Fades"
-                  },
-                  {
-                    "text": "Hot towel shaves"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "promise",
-              "type": "Statement",
-              "version": 1,
-              "props": {
-                "kicker": "The atelier way",
-                "text": "Small details, done slowly: the shape of a nail, the weight of a lash, the line of a fade. That is the whole of what we do.",
-                "signature": "",
-                "linkLabel": "Meet the artists",
-                "linkHref": "/team"
-              }
-            },
-            {
               "id": "studios",
               "type": "ServiceCards",
               "version": 1,
@@ -246,11 +201,22 @@
               }
             },
             {
+              "id": "ba",
+              "type": "BeforeAfter",
+              "version": 1,
+              "props": {
+                "heading": "In the chair, and the finish",
+                "intro": "Every set starts with a consultation and ends with a check in the mirror together.",
+                "layout": "side-by-side",
+                "items": []
+              }
+            },
+            {
               "id": "popular",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "The menu",
+                "heading": "Most booked",
                 "intro": "Our most-booked services. Every price includes VAT.",
                 "note": "Nail art from R20 a nail. Removal of another studio’s work from R100.",
                 "items": [
@@ -290,17 +256,29 @@
                     "from": false
                   },
                   {
+                    "name": "Brow lamination",
+                    "description": "Includes tint and shape.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
                     "name": "Skin fade & beard",
                     "description": "With hot towel and line-up.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
+                  },
+                  {
+                    "name": "Pedicure with gel",
+                    "description": "Soak, scrub, cuticles and gel.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
                   }
                 ],
-                "layout": "menu",
-                "kicker": "Most booked",
-                "image": "/images/templates/salon-nails-lashes-barbers/menu-1600.webp",
-                "imageAlt": "A hand with almond nude nails and a gold ring"
+                "layout": "columns",
+                "kicker": "Prices"
               }
             },
             {
@@ -322,52 +300,13 @@
               }
             },
             {
-              "id": "work",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Fresh this week",
-                "intro": "Every set, lash and cut here is our own work, photographed in the studio.",
-                "images": [
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/work-1-1600.webp",
-                    "alt": "Nude nails with fine floral art"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/acrylic-1600.webp",
-                    "alt": "Sculpted pink nails with a gold ring"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/lashes-1600.webp",
-                    "alt": "Finished volume lashes, in black and white"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/art-1600.webp",
-                    "alt": "Nails and fresh flowers on a white table"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/fade-1600.webp",
-                    "alt": "A clean fade from behind"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/cta-1600.webp",
-                    "alt": "Hands with rings and a dark manicure on black"
-                  }
-                ],
-                "layout": "editorial",
-                "kicker": "Portfolio"
-              }
-            },
-            {
               "id": "team",
               "type": "Team",
               "version": 1,
               "props": {
                 "heading": "The artists",
                 "intro": "Book with a favourite artist, or choose the first available.",
-                "people": [],
-                "layout": "portraits",
-                "kicker": "The hands behind the finish"
+                "people": []
               }
             },
             {
@@ -375,75 +314,9 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Our clients",
+                "heading": "What clients say",
                 "items": [],
-                "real": "not-yet",
-                "layout": "spotlight",
-                "kicker": "Kind words"
-              }
-            },
-            {
-              "id": "ba",
-              "type": "BeforeAfter",
-              "version": 1,
-              "props": {
-                "heading": "In the chair, and the finish",
-                "intro": "Every set starts with a consultation and ends with a check in the mirror together.",
-                "layout": "side-by-side",
-                "items": []
-              }
-            },
-            {
-              "id": "vouchers",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "A gift they’ll actually use",
-                "text": "Vouchers for any amount or any treatment, sent by WhatsApp or email in a minute.",
-                "buttonLabel": "Buy a gift voucher",
-                "buttonHref": "/booking",
-                "kicker": "Gift vouchers",
-                "image": "/images/templates/salon-nails-lashes-barbers/art-1600.webp",
-                "imageAlt": "Nails and fresh flowers on a white table"
-              }
-            },
-            {
-              "id": "insta",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Fresh on our Instagram",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/work-1-1600.webp",
-                    "alt": "Nude nails with fine floral art"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/acrylic-1600.webp",
-                    "alt": "Sculpted pink nails with a gold ring"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/art-1600.webp",
-                    "alt": "Nails and fresh flowers on a white table"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/lashes-1600.webp",
-                    "alt": "Finished volume lashes, in black and white"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/fade-1600.webp",
-                    "alt": "A clean fade from behind"
-                  },
-                  {
-                    "src": "/images/templates/salon-nails-lashes-barbers/detail-1600.webp",
-                    "alt": "Two hands with soft nude nails on white linen"
-                  }
-                ],
-                "layout": "strip",
-                "kicker": "@ the atelier",
-                "linkLabel": "",
-                "linkHref": ""
+                "real": "not-yet"
               }
             },
             {
@@ -478,33 +351,17 @@
               }
             },
             {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Find the atelier",
-                "note": "Public holidays: please check with us.",
-                "layout": "visit",
-                "kicker": "Visit us",
-                "image": "/images/templates/salon-nails-lashes-barbers/studio-1600.webp",
-                "imageAlt": "The studio’s pale reception with a velvet sofa",
-                "linkLabel": "Get directions",
-                "linkHref": "/booking"
-              }
-            },
-            {
               "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
                 "heading": "Your next set is a tap away.",
-                "text": "Book online in a minute, or message us on WhatsApp.",
+                "text": "Book online in a minute, or buy a gift voucher for someone who deserves one.",
                 "buttonLabel": "Book an appointment",
                 "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "Appointments",
-                "image": "/images/templates/salon-nails-lashes-barbers/cta-1600.webp",
-                "imageAlt": "Hands with rings and a dark manicure on black"
+                "kicker": "Appointments & vouchers",
+                "image": "/images/templates/salon-nails-lashes-barbers/art-1600.webp",
+                "imageAlt": "Nails and fresh flowers on a white table"
               }
             },
             {
@@ -512,7 +369,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -744,7 +601,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -951,7 +808,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -1102,7 +959,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -1337,7 +1194,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -1464,7 +1321,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -1581,7 +1438,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -1660,7 +1517,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "columns",
                 "text": "Nails, lashes and grooming, finished by hand. Open late on Thursdays and Fridays."
               }
             }
@@ -1738,10 +1595,24 @@
               "from": false
             },
             {
+              "name": "Brow lamination",
+              "description": "Includes tint and shape.",
+              "duration": "45 min",
+              "price": 45000,
+              "from": false
+            },
+            {
               "name": "Skin fade & beard",
               "description": "With hot towel and line-up.",
               "duration": "1 hr",
               "price": 26000,
+              "from": false
+            },
+            {
+              "name": "Pedicure with gel",
+              "description": "Soak, scrub, cuticles and gel.",
+              "duration": "1 hr",
+              "price": 38000,
               "from": false
             }
           ]
@@ -1790,39 +1661,6 @@
             }
           ],
           "real": "yes"
-        },
-        "home:hours": {
-          "hours": [
-            {
-              "opens": "09:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "20:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "20:00"
-            },
-            {
-              "opens": "08:00",
-              "closes": "17:00"
-            },
-            {
-              "opens": "10:00",
-              "closes": "15:00"
-            }
-          ],
-          "address": "First floor, 19 Fredman Drive\nSandton"
         },
         "home:footer": {
           "address": "First floor, 19 Fredman Drive, Sandton",
@@ -2293,10 +2131,6 @@
               "caption": "Classic lash set"
             }
           ]
-        },
-        "home:insta": {
-          "linkLabel": "Follow @atelier.nineteen on Instagram",
-          "linkHref": "https://instagram.com/atelier.nineteen"
         },
         "home:promo": {
           "text": "Midweek ritual: a complimentary hand massage with every gel set on Tuesdays and Wednesdays."

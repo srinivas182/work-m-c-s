@@ -86,7 +86,9 @@ export const Team: BlockDefinition<TeamProps> = {
             <EmptyHint editing={site.editing}>Add the people customers will meet.</EmptyHint>
           </div>
         ) : (
-          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ul
+            className={`mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 ${p.people.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}
+          >
             {p.people.map((m, i) => (
               <li key={i}>
                 {m.photo ? (

@@ -22,7 +22,7 @@ export interface TestimonialsProps extends Record<string, unknown> {
    */
   real?: string;
   /** Signature (Sprint 43): one large quote, centred, with the others beneath it. */
-  layout?: 'cards' | 'spotlight';
+  layout?: 'cards' | 'spotlight' | 'band';
   kicker?: string;
 }
 
@@ -76,6 +76,7 @@ export const Testimonials: BlockDefinition<TestimonialsProps> = {
       options: [
         { value: 'cards', label: 'Cards' },
         { value: 'spotlight', label: 'One large quote (Signature)' },
+        { value: 'band', label: 'A bold quote on your brand colour (Signature)' },
       ],
     },
     kicker: { kind: 'text', label: 'Small line above', max: 48 },
@@ -138,6 +139,47 @@ export const Testimonials: BlockDefinition<TestimonialsProps> = {
           Add a testimonial from a real customer.
         </section>
       ) : null;
+    }
+    if (p.layout === 'band') {
+      return (
+        <section className="bg-[var(--s-brand)] px-5 py-20 text-[var(--s-on-brand)] sm:px-8 sm:py-28">
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
+            <div>
+              <SectionTitle className="s-kicker flex items-center gap-3">
+                <span aria-hidden className="h-px w-8 bg-current/60" />
+                {p.kicker || p.heading}
+              </SectionTitle>
+              {unconfirmed && (
+                <p className="mt-6 rounded-[var(--s-radius)] border border-dashed border-current/40 p-3 text-sm">
+                  Hidden on your website until you confirm these are real words from real customers
+                  (in this section’s settings).
+                </p>
+              )}
+              <div className="mt-8 grid gap-1">
+                <span className="s-card-title">{featured.name}</span>
+                {featured.detail && <span className="text-sm">{featured.detail}</span>}
+              </div>
+            </div>
+            <figure>
+              <blockquote className="s-statement text-balance">“{featured.quote}”</blockquote>
+              {rest.length > 0 && (
+                <div className="mt-14 grid gap-8 border-t border-current/25 pt-10 sm:grid-cols-2">
+                  {rest.slice(0, 2).map((t, i) => (
+                    <div key={i} className="grid content-start gap-3">
+                      <p className="text-[17px] leading-relaxed">“{t.quote}”</p>
+                      <p className="text-sm font-semibold">
+                        {t.name}
+                        {t.detail ? ` · ${t.detail}` : ''}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {more}
+            </figure>
+          </div>
+        </section>
+      );
     }
     if (p.layout === 'spotlight') {
       return (

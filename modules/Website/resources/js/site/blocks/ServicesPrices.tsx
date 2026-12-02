@@ -17,7 +17,7 @@ export interface ServicesPricesProps extends Record<string, unknown> {
   items: ServiceItem[];
   note: string;
   /** Signature (Sprint 43): a printed salon menu beside a tall photo. */
-  layout?: 'list' | 'menu';
+  layout?: 'list' | 'menu' | 'columns';
   kicker?: string;
   image?: string;
   imageAlt?: string;
@@ -77,6 +77,37 @@ function Menu({ p }: { p: ServicesPricesProps }) {
   );
 }
 
+/** Signature, clean (Sprint 43): heading beside its introduction, then the list in two balanced columns. */
+function Columns({ p }: { p: ServicesPricesProps }) {
+  return (
+    <section id="prices" className="px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl">
+        <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
+          {p.heading}
+        </SignatureHeading>
+        <ul className="mt-12 grid gap-x-16 md:grid-cols-2">
+          {p.items.map((item, i) => (
+            <li key={i} className="grid gap-1 border-t border-[var(--s-border)] py-5">
+              <div className="flex items-baseline justify-between gap-6">
+                <span className="font-semibold">{item.name}</span>
+                <span className="s-menu-price shrink-0">{price(item)}</span>
+              </div>
+              {(item.description || item.duration) && (
+                <p className="text-[15px] text-[var(--s-fg-muted)]">
+                  {item.description}
+                  {item.description && item.duration ? ' · ' : ''}
+                  {item.duration}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+        {p.note && <p className="mt-6 text-sm text-[var(--s-fg-muted)]">{p.note}</p>}
+      </div>
+    </section>
+  );
+}
+
 export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
   type: 'ServicesPrices',
   version: 1,
@@ -111,6 +142,7 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
       options: [
         { value: 'list', label: 'Price list' },
         { value: 'menu', label: 'Menu card with a photo (Signature)' },
+        { value: 'columns', label: 'Two columns, clean (Signature)' },
       ],
     },
     kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
@@ -131,6 +163,8 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
   render: (p) =>
     p.layout === 'menu' ? (
       <Menu p={p} />
+    ) : p.layout === 'columns' ? (
+      <Columns p={p} />
     ) : (
       <section id="prices" className="px-5 py-16 sm:px-8 sm:py-24">
         {/* Same left edge as the other sections; the list keeps a comfortable reading width. */}

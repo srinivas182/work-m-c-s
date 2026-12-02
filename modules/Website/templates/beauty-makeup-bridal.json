@@ -107,8 +107,7 @@
                 "buttonLabel": "Check my date",
                 "buttonHref": "/contact",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -128,7 +127,7 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
+                "layout": "collage",
                 "heading": "You, on your most beautiful day.",
                 "text": "Bridal, matric and event makeup that lasts from the first photo to the last dance — at your home, hotel or venue.",
                 "primaryLabel": "Check my date",
@@ -148,61 +147,20 @@
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/beauty-makeup-bridal/hero-1600.webp",
-                    "alt": "A bride having her eye makeup applied before the ceremony"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "Bridal & event makeup artistry"
-              }
-            },
-            {
-              "id": "promise",
-              "type": "Statement",
-              "version": 1,
-              "props": {
-                "kicker": "The Nala philosophy",
-                "text": "Makeup should make you feel more like yourself, not less — flawless on camera, comfortable all day, and right for every skin tone.",
-                "signature": "",
-                "linkLabel": "Meet the artist",
-                "linkHref": "/about"
-              }
-            },
-            {
-              "id": "portfolio",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Recent brides & looks",
-                "intro": "Real brides and clients, photographed on the day.",
-                "images": [
-                  {
                     "src": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
                     "alt": "A bride in a beaded gown, softly lit"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
-                    "alt": "A bride under a pearl-dotted veil, in black and white"
                   },
                   {
                     "src": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
                     "alt": "Soft glam with gold earrings"
                   },
                   {
-                    "src": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
-                    "alt": "A bride in a lace gown in a golden room"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
-                    "alt": "Glam makeup with a pearl choker"
-                  },
-                  {
-                    "src": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
-                    "alt": "Evening glam with a deep lip"
+                    "src": "/images/templates/beauty-makeup-bridal/veil-1600.webp",
+                    "alt": "A bride under a pearl-dotted veil, in black and white"
                   }
                 ],
-                "layout": "editorial",
-                "kicker": "Portfolio"
+                "autoplay": false,
+                "kicker": "Bridal & event makeup artistry"
               }
             },
             {
@@ -236,39 +194,83 @@
               }
             },
             {
-              "id": "services",
-              "type": "ServiceCards",
+              "id": "portfolio",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "kicker": "Services",
+                "heading": "The lookbook",
+                "intro": "Real brides and clients, photographed on the day.",
+                "images": [
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/bride-2-1600.webp",
+                    "alt": "A bride in a lace gown in a golden room"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/pearls-1600.webp",
+                    "alt": "Glam makeup with a pearl choker"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/hero-1600.webp",
+                    "alt": "A bride having her eye makeup applied before the ceremony"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
+                    "alt": "Evening glam with a deep lip"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/glow-1600.webp",
+                    "alt": "Glowing skin in warm light"
+                  },
+                  {
+                    "src": "/images/templates/beauty-makeup-bridal/menu-1600.webp",
+                    "alt": "A bride holding white roses against a dark wall"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Recent brides & looks"
+              }
+            },
+            {
+              "id": "services",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
                 "heading": "Makeup for every big moment",
-                "intro": "From your first trial to your last touch-up — at your home, hotel or venue.",
+                "intro": "From your first trial to your last touch-up.",
                 "items": [
                   {
+                    "icon": "gem",
                     "title": "Bridal",
-                    "text": "Trials, wedding-day makeup and touch-ups that survive tears, hugs and dancing.",
-                    "image": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
-                    "imageAlt": "A bride in a beaded gown, softly lit",
-                    "price": 0,
-                    "linkHref": "/bridal"
+                    "text": "Trials, wedding-day makeup and touch-ups that survive tears, hugs and dancing."
                   },
                   {
+                    "icon": "sparkles",
+                    "title": "Traditional & two-look weddings",
+                    "text": "Umembeso, white wedding and reception — looks that change with your outfits."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Bridal parties",
+                    "text": "Moms, bridesmaids and flower girls, all on the same calm timeline."
+                  },
+                  {
+                    "icon": "sparkles",
                     "title": "Matric dance",
-                    "text": "Glam that photographs beautifully, done at home before the car arrives.",
-                    "image": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
-                    "imageAlt": "Evening glam with a deep lip",
-                    "price": 0,
-                    "linkHref": "/matric"
+                    "text": "Glam that photographs beautifully, done at home before the car arrives."
                   },
                   {
-                    "title": "Events & shoots",
-                    "text": "Engagements, graduations, birthdays and brand shoots.",
-                    "image": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
-                    "imageAlt": "Soft glam with gold earrings",
-                    "price": 0,
-                    "linkHref": "/events"
+                    "icon": "camera",
+                    "title": "Shoots & events",
+                    "text": "Engagement, graduation, birthday and brand shoots."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Lessons",
+                    "text": "One-on-one lessons to master your everyday and evening looks."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
               }
             },
             {
@@ -283,12 +285,7 @@
                     "name": "Bridal glam",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Trial session",
-                      "Wedding-day makeup",
-                      "Lashes included",
-                      "Touch-up kit"
-                    ],
+                    "inclusions": "Trial session\nWedding-day makeup\nLashes included\nTouch-up kit",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Check my date",
@@ -298,11 +295,7 @@
                     "name": "Matric dance",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Full glam at home",
-                      "Lashes included",
-                      "Set for 12+ hours"
-                    ],
+                    "inclusions": "Full glam at home\nLashes included\nSet for 12+ hours",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
@@ -312,16 +305,25 @@
                     "name": "Event or shoot",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Soft or full glam",
-                      "Lashes included"
-                    ],
+                    "inclusions": "Soft or full glam\nLashes included",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
                     "buttonHref": "/contact"
                   }
                 ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Brides and clients",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Love notes"
               }
             },
             {
@@ -367,18 +369,6 @@
                     "text": "We perfect your look, then I arrive early on the morning."
                   }
                 ]
-              }
-            },
-            {
-              "id": "reviews",
-              "type": "Testimonials",
-              "version": 1,
-              "props": {
-                "heading": "Brides and clients",
-                "items": [],
-                "real": "not-yet",
-                "layout": "spotlight",
-                "kicker": "Love notes"
               }
             },
             {
@@ -454,12 +444,7 @@
                     "question": "What products do you use?",
                     "answer": "Professional, long-wear brands with shades for every skin tone. Tell us about allergies and we’ll patch test."
                   }
-                ],
-                "layout": "split",
-                "kicker": "Questions",
-                "intro": "Booking, trials, travel and products.",
-                "linkLabel": "See all questions",
-                "linkHref": "/faqs"
+                ]
               }
             },
             {
@@ -482,7 +467,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -556,12 +541,7 @@
                     "name": "Bride",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Trial session",
-                      "Wedding-day makeup",
-                      "Lashes",
-                      "Touch-up kit"
-                    ],
+                    "inclusions": "Trial session\nWedding-day makeup\nLashes\nTouch-up kit",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Check my date",
@@ -571,11 +551,7 @@
                     "name": "Bride + 3",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Bride package",
-                      "Makeup for three bridesmaids or moms",
-                      "Lashes for all"
-                    ],
+                    "inclusions": "Bride package\nMakeup for three bridesmaids or moms\nLashes for all",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Check my date",
@@ -585,10 +561,7 @@
                     "name": "Two-look wedding",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Ceremony and reception looks",
-                      "A second artist on request"
-                    ],
+                    "inclusions": "Ceremony and reception looks\nA second artist on request",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Check my date",
@@ -698,7 +671,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -832,7 +805,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -976,7 +949,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -1043,12 +1016,7 @@
                     "name": "Bride",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Trial",
-                      "Wedding-day makeup",
-                      "Lashes",
-                      "Touch-up kit"
-                    ],
+                    "inclusions": "Trial\nWedding-day makeup\nLashes\nTouch-up kit",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Check my date",
@@ -1058,10 +1026,7 @@
                     "name": "Bride + 3",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Bride package",
-                      "Three extra faces"
-                    ],
+                    "inclusions": "Bride package\nThree extra faces",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Check my date",
@@ -1071,10 +1036,7 @@
                     "name": "Matric dance",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Full glam at home",
-                      "Lashes"
-                    ],
+                    "inclusions": "Full glam at home\nLashes",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
@@ -1084,10 +1046,7 @@
                     "name": "Event glam",
                     "price": 0,
                     "from": false,
-                    "inclusions": [
-                      "Soft or full glam",
-                      "Lashes"
-                    ],
+                    "inclusions": "Soft or full glam\nLashes",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
@@ -1125,7 +1084,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -1258,7 +1217,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -1391,7 +1350,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -1508,7 +1467,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -1607,7 +1566,7 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
+                "layout": "centered",
                 "text": "Bridal, matric and event makeup — at your home, hotel or venue. Skin that looks like skin, from the first photo to the last dance."
               }
             }
@@ -1619,46 +1578,13 @@
       "business": "Nala Bridal Artistry",
       "place": "Umhlanga",
       "blocks": {
-        "home:services": {
-          "items": [
-            {
-              "title": "Bridal",
-              "text": "Trials, wedding-day makeup and touch-ups that survive tears, hugs and dancing.",
-              "image": "/images/templates/beauty-makeup-bridal/look-1-1600.webp",
-              "imageAlt": "A bride in a beaded gown, softly lit",
-              "price": 420000,
-              "linkHref": "/bridal"
-            },
-            {
-              "title": "Matric dance",
-              "text": "Glam that photographs beautifully, done at home before the car arrives.",
-              "image": "/images/templates/beauty-makeup-bridal/look-3-1600.webp",
-              "imageAlt": "Evening glam with a deep lip",
-              "price": 120000,
-              "linkHref": "/matric"
-            },
-            {
-              "title": "Events & shoots",
-              "text": "Engagements, graduations, birthdays and brand shoots.",
-              "image": "/images/templates/beauty-makeup-bridal/look-2-1600.webp",
-              "imageAlt": "Soft glam with gold earrings",
-              "price": 95000,
-              "linkHref": "/events"
-            }
-          ]
-        },
         "home:packages": {
           "items": [
             {
               "name": "Bridal glam",
               "price": 420000,
               "from": false,
-              "inclusions": [
-                "Trial session",
-                "Wedding-day makeup",
-                "Lashes included",
-                "Touch-up kit"
-              ],
+              "inclusions": "Trial session\nWedding-day makeup\nLashes included\nTouch-up kit",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Check my date",
@@ -1668,11 +1594,7 @@
               "name": "Matric dance",
               "price": 120000,
               "from": false,
-              "inclusions": [
-                "Full glam at home",
-                "Lashes included",
-                "Set for 12+ hours"
-              ],
+              "inclusions": "Full glam at home\nLashes included\nSet for 12+ hours",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Book",
@@ -1682,10 +1604,7 @@
               "name": "Event or shoot",
               "price": 95000,
               "from": false,
-              "inclusions": [
-                "Soft or full glam",
-                "Lashes included"
-              ],
+              "inclusions": "Soft or full glam\nLashes included",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Book",
@@ -1730,12 +1649,7 @@
               "name": "Bride",
               "price": 420000,
               "from": false,
-              "inclusions": [
-                "Trial session",
-                "Wedding-day makeup",
-                "Lashes",
-                "Touch-up kit"
-              ],
+              "inclusions": "Trial session\nWedding-day makeup\nLashes\nTouch-up kit",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Check my date",
@@ -1745,11 +1659,7 @@
               "name": "Bride + 3",
               "price": 690000,
               "from": false,
-              "inclusions": [
-                "Bride package",
-                "Makeup for three bridesmaids or moms",
-                "Lashes for all"
-              ],
+              "inclusions": "Bride package\nMakeup for three bridesmaids or moms\nLashes for all",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Check my date",
@@ -1759,10 +1669,7 @@
               "name": "Two-look wedding",
               "price": 560000,
               "from": false,
-              "inclusions": [
-                "Ceremony and reception looks",
-                "A second artist on request"
-              ],
+              "inclusions": "Ceremony and reception looks\nA second artist on request",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Check my date",
@@ -1864,12 +1771,7 @@
               "name": "Bride",
               "price": 420000,
               "from": false,
-              "inclusions": [
-                "Trial",
-                "Wedding-day makeup",
-                "Lashes",
-                "Touch-up kit"
-              ],
+              "inclusions": "Trial\nWedding-day makeup\nLashes\nTouch-up kit",
               "validUntil": "",
               "highlight": true,
               "buttonLabel": "Check my date",
@@ -1879,10 +1781,7 @@
               "name": "Bride + 3",
               "price": 690000,
               "from": false,
-              "inclusions": [
-                "Bride package",
-                "Three extra faces"
-              ],
+              "inclusions": "Bride package\nThree extra faces",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Check my date",
@@ -1892,10 +1791,7 @@
               "name": "Matric dance",
               "price": 120000,
               "from": false,
-              "inclusions": [
-                "Full glam at home",
-                "Lashes"
-              ],
+              "inclusions": "Full glam at home\nLashes",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Book",
@@ -1905,10 +1801,7 @@
               "name": "Event glam",
               "price": 95000,
               "from": false,
-              "inclusions": [
-                "Soft or full glam",
-                "Lashes"
-              ],
+              "inclusions": "Soft or full glam\nLashes",
               "validUntil": "",
               "highlight": false,
               "buttonLabel": "Book",

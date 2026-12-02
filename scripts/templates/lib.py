@@ -47,7 +47,7 @@ class T:
         # Sprint 43 (Signature): the header lies over a full-screen first photo; the footer ends in the name, large.
         first = next((b for b in blocks if b['type'] != 'PromotionBanner'), None)
         if getattr(self, 'signature', False):
-            footer['props'].update(layout='signature', text=getattr(self, 'footer_text', ''))
+            footer['props'].update(layout=getattr(self, 'footer_layout', 'signature'), text=getattr(self, 'footer_text', ''))
             header['props']['mobileBar'] = True
             if getattr(self, 'footer_contact', None):  # the example's address and numbers: previews only
                 self.sb(key, 'footer', **self.footer_contact)
@@ -130,7 +130,7 @@ def stats(id, heading, items, note=''):
 
 def packages(id, heading, items, intro=''):
     return blk(id, 'Packages', heading=heading, intro=intro, items=[
-        {'name': n, 'price': 0, 'from': False, 'inclusions': inc, 'validUntil': '', 'highlight': hi, 'buttonLabel': b, 'buttonHref': h}
+        {'name': n, 'price': 0, 'from': False, 'inclusions': '\n'.join(inc), 'validUntil': '', 'highlight': hi, 'buttonLabel': b, 'buttonHref': h}
         for n, inc, hi, b, h in items])
 
 
@@ -313,7 +313,7 @@ def priced(t, page, id, heading, rows, intro='', note=''):
 def offers(t, page, id, heading, rows, intro=''):
     """Packages: (name, [inclusions], rand, highlight, button, href)."""
     b = packages(id, heading, [(n, inc, hi, bl, bh) for n, inc, r, hi, bl, bh in rows], intro=intro)
-    t.sb(page, id, items=[{'name': n, 'price': int(r * 100), 'from': False, 'inclusions': inc, 'validUntil': '', 'highlight': hi,
+    t.sb(page, id, items=[{'name': n, 'price': int(r * 100), 'from': False, 'inclusions': '\n'.join(inc), 'validUntil': '', 'highlight': hi,
                            'buttonLabel': bl, 'buttonHref': bh} for n, inc, r, hi, bl, bh in rows])
     return b
 

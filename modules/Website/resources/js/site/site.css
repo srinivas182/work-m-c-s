@@ -375,7 +375,7 @@
  * Signature designs (Sprint 43, marked by their footer): one calm background instead of alternating "zebra" bands —
  * the striping is what makes a page read as a template. A few sections get the quiet second tone on purpose.
  */
-.wurk-site:has(.s-footer-signature)
+.wurk-site:has(.s-sig)
   :is(
     .s-band:nth-child(even of .s-band),
     [data-puck-component]:nth-child(even of :has(> .s-band)) > .s-band
@@ -386,7 +386,7 @@
   border-block: 0;
 }
 
-.wurk-site:has(.s-footer-signature)
+.wurk-site:has(.s-sig)
   :is(
     [data-block='ServicesPrices'],
     [data-block='Testimonials'],
@@ -408,9 +408,20 @@
 }
 
 /* Signature designs (Sprint 43): every section heading speaks in the same display voice, older sections included. */
-.wurk-site:has(.s-footer-signature) .s-band :is(h1, h2):not(.s-display, .s-kicker, .s-card-title) {
+.wurk-site:has(.s-sig) .s-band :is(h1, h2):not(.s-display, .s-kicker, .s-card-title) {
   font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
   font-weight: var(--s-display-weight, 500);
   letter-spacing: -0.015em;
   line-height: 1.08;
+}
+
+/* The centred footer (Sprint 43): the darkest step of the site's own palette, light type. */
+.wurk-site .s-footer-centered {
+  background: var(--s-inv-bg);
+  color: var(--s-inv-fg);
+}
+
+/* Signature designs (Sprint 43): a single narrow column (questions, hours, terms) sits in the middle, never pinned left. */
+.wurk-site:has(.s-sig) .s-band > section > .mx-auto > .max-w-3xl {
+  margin-inline: auto;
 }

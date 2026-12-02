@@ -85,7 +85,9 @@ export const Packages: BlockDefinition<PackagesProps> = {
                       .split('\n')
                       .map((l) => l.trim())
                       .filter(Boolean)
-                  : [];
+                  : Array.isArray(item.inclusions) // designs saved before Sprint 43 kept them as a list
+                    ? (item.inclusions as unknown[]).map(String).filter(Boolean)
+                    : [];
               return (
                 <article
                   key={i}
