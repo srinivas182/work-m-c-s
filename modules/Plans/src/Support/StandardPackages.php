@@ -24,17 +24,18 @@ final class StandardPackages
     {
         $base = ['type' => 'self_managed', 'visibility' => 'public', 'multi_branch' => false, 'max_branches' => 1, 'referral_max_levels' => 7,
             'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'trial_days' => 14, 'staff_limit' => 0, 'custom_domain' => true];
-        $everyone = ['website', 'bookings', 'chatbot', 'ai-assistant', 'crm', 'money', 'reviews', 'customer-portal', 'reports'];
-        $grow = [...$everyone, 'shop', 'loyalty', 'referrals', 'marketing'];
+        // Sprint 67, the agreed table: Start is complete for one business; Grow sells more and markets; Pro runs a team and branches.
+        $everyone = ['website', 'bookings', 'chatbot', 'missed-calls', 'ai-assistant', 'crm', 'money', 'reviews', 'customer-portal', 'reports', 'referrals'];
+        $grow = [...$everyone, 'shop', 'shipping', 'loyalty', 'memberships', 'marketing', 'social', 'phone-bookings', 'whatsapp-commands', 'owner-summary', 'ai-posts'];
 
         return array_values(array_map(fn (array $p) => [...$base, ...$p], [
-            ['key' => 'start', 'name' => 'Start', 'description' => 'Your website, online bookings, customers, invoices, reviews and WURK AI.', 'display_order' => 10,
-                'monthly_price_cents' => 26000, 'yearly_price_cents' => 260000, 'storage_mb' => 2048, 'monthly_credits' => 50, 'modules' => $everyone],
-            ['key' => 'grow', 'name' => 'Grow', 'description' => 'Everything in Start, plus an online shop, loyalty cards, referrals and campaigns.', 'display_order' => 20,
-                'monthly_price_cents' => 60783, 'yearly_price_cents' => 607826, 'storage_mb' => 10240, 'monthly_credits' => 200, 'modules' => $grow],
-            ['key' => 'pro', 'name' => 'Pro', 'description' => 'Everything in Grow, for up to 5 branches, with staff shifts and the most AI credits.', 'display_order' => 30,
+            ['key' => 'start', 'name' => 'Start', 'description' => 'Your website and domain, online bookings, WURK AI, customers and leads, invoices, reviews and referrals.', 'display_order' => 10,
+                'monthly_price_cents' => 26000, 'yearly_price_cents' => 260000, 'storage_mb' => 2048, 'monthly_credits' => 50, 'modules' => $everyone, 'referral_max_levels' => 1],
+            ['key' => 'grow', 'name' => 'Grow', 'description' => 'Everything in Start, plus an online shop, loyalty, memberships, campaigns and social media.', 'display_order' => 20,
+                'monthly_price_cents' => 60783, 'yearly_price_cents' => 607826, 'storage_mb' => 10240, 'monthly_credits' => 200, 'modules' => $grow, 'referral_max_levels' => 3],
+            ['key' => 'pro', 'name' => 'Pro', 'description' => 'Everything in Grow, for up to 5 branches, with staff shifts and payslips, patient records and the most AI credits.', 'display_order' => 30,
                 'monthly_price_cents' => 130348, 'yearly_price_cents' => 1303478, 'storage_mb' => 51200, 'monthly_credits' => 600,
-                'modules' => [...$grow, 'multi-branch', 'shifts'], 'multi_branch' => true, 'max_branches' => 5],
+                'modules' => [...$grow, 'multi-branch', 'shifts', 'patient-records'], 'multi_branch' => true, 'max_branches' => 5, 'referral_max_levels' => 7],
         ]));
     }
 

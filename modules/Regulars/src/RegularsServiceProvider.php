@@ -46,6 +46,6 @@ final class RegularsServiceProvider extends ModuleServiceProvider
      */
     public function menu(): array
     {
-        return [['label' => 'Memberships & vouchers', 'route' => 'tenant.regulars', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'regulars.manage', 'entitlement' => 'loyalty', 'order' => 452]];
+        return [['label' => 'Memberships & vouchers', 'route' => 'tenant.regulars', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'regulars.manage', 'entitlement' => 'memberships', 'order' => 452]];
     }
 }

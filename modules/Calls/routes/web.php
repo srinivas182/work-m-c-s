@@ -13,7 +13,7 @@ Route::domain((string) config('wurk.domains.app'))->withoutMiddleware(['web'])->
 
 // Customers → Missed calls (Sprint 35).
 Route::tenant(function (): void {
-    Route::middleware(['entitled:chatbot', 'permission:calls.manage'])->prefix('calls')->name('tenant.calls')->group(function (): void {
+    Route::middleware(['entitled:missed-calls', 'permission:calls.manage'])->prefix('calls')->name('tenant.calls')->group(function (): void {
         Route::get('/', [CallsController::class, 'show']);
         Route::put('/', [CallsController::class, 'save'])->name('.save');
         Route::post('/{call}/handled', [CallsController::class, 'handled'])->whereUlid('call')->name('.handled');

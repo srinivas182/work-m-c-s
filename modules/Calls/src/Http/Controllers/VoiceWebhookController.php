@@ -12,6 +12,7 @@ use Wurk\Calls\Models\Call;
 use Wurk\Calls\Models\CallNumber;
 use Wurk\Calls\Support\MissedCalls;
 use Wurk\Messaging\Contracts\ProviderCredentials;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 
@@ -31,7 +32,8 @@ final readonly class VoiceWebhookController
         $session = mb_substr((string) $request->input('sessionId'), 0, 120);
         $number = CallNumber::query()->find($to);
         $tenant = $number?->tenant_id === null ? null : $tenants->find($number->tenant_id);
-        if ($tenant === null || $session === '') {
+        // Not in the business's package (Sprint 67: Missed calls is its own switch): the number answers as unused.
+        if ($tenant === null || $session === '' || ! app(Entitlements::class)->entitled($tenant->tenantId(), 'missed-calls')) {
             return $this->xml('<Response><Say>This number is not in use. Goodbye.</Say></Response>');
         }
         $caller = preg_replace('/[^\d+]/', '', (string) $request->input('callerNumber')) ?: null;

@@ -188,7 +188,8 @@ final readonly class Assistant implements AskWurk
 
     public function canInstruct(string $identityId): bool
     {
-        return $this->settings()['enabled'] && $this->gate->forUser($this->person($identityId))->allows(self::WHATSAPP_PERMISSION);
+        return $this->settings()['enabled'] && $this->entitlements->entitled($this->context->id(), 'whatsapp-commands') // Sprint 67: its own switch
+            && $this->gate->forUser($this->person($identityId))->allows(self::WHATSAPP_PERMISSION);
     }
 
     public function instruct(string $identityId, string $message, string $language): array

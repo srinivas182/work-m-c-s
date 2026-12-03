@@ -23,7 +23,7 @@ final class CallsServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
-            ['label' => 'Missed calls', 'route' => 'tenant.calls', 'icon' => 'phone', 'section' => 'Customers', 'permission' => 'calls.manage', 'entitlement' => 'chatbot', 'order' => 438],
+            ['label' => 'Missed calls', 'route' => 'tenant.calls', 'icon' => 'phone', 'section' => 'Customers', 'permission' => 'calls.manage', 'entitlement' => 'missed-calls', 'order' => 438],
             ['label' => 'Call numbers', 'route' => 'admin.call-numbers', 'icon' => 'phone', 'section' => 'Platform', 'permission' => 'calls.numbers', 'order' => 62],
         ];
     }

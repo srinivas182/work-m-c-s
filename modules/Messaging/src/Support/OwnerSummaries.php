@@ -14,6 +14,7 @@ use Wurk\Identity\Contracts\PeopleDirectory;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\ProviderCredentials;
 use Wurk\Messaging\Drivers\WhatsApp\MetaCloudWhatsApp;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\OwnerDigestRefused;
 use Wurk\Platform\Money\Money;
@@ -105,6 +106,9 @@ final readonly class OwnerSummaries
         $phone = $this->people->verifiedPhone($identityId);
         if ($phone === null || ! $this->isOwner($identityId)) {
             return false; // only an owner, and only to a number they've proved is theirs
+        }
+        if (! app(Entitlements::class)->entitled($this->context->id(), 'owner-summary')) {
+            return false; // not in the business's package (Sprint 67)
         }
         $tenant = $this->context->current();
         $today = CarbonImmutable::now($tenant->timezone())->startOfDay();

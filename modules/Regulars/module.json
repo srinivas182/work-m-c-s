@@ -4,7 +4,7 @@
     "version": "0.1.0",
     "description": "Regular income (Sprint 36): gift vouchers, monthly memberships and packs of sessions, sold on the business's website and paid into its own PayFast or Yoco account; renewals by payment link; redeemed and ticked off in the back office.",
     "core": false,
-    "entitlement": "loyalty",
+    "entitlement": "memberships",
     "depends_on": [
         "platform",
         "tenancy",

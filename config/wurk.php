@@ -142,7 +142,7 @@ return [
         'crm' => ['name' => 'CRM & leads', 'sprint' => 10],
         'chatbot' => ['name' => 'Website chatbot', 'sprint' => 10],
         'referrals' => ['name' => 'Customer referral programme', 'sprint' => 11],
-        'marketing' => ['name' => 'Campaigns & offers', 'sprint' => 13],
+        'marketing' => ['name' => 'Campaigns & coupons', 'sprint' => 13],
         'reports' => ['name' => 'Reports', 'sprint' => 13],
         'ai-assistant' => ['name' => 'WURK AI', 'sprint' => 6],
         // Sprint 28.2: built modules that were on for everyone can now be switched per package and per business.
@@ -151,6 +151,16 @@ return [
         'money' => ['name' => 'Invoices, expenses & cash-up', 'sprint' => 23],
         'shifts' => ['name' => 'Staff shifts & earnings', 'sprint' => 26],
         'customer-portal' => ['name' => 'Customer accounts', 'sprint' => 13],
+        // Sprint 67: features that came with another module, now switched on their own (see the split migration).
+        'missed-calls' => ['name' => 'Missed calls → WhatsApp', 'sprint' => 35],
+        'whatsapp-commands' => ['name' => 'Tell WURK what to do on WhatsApp', 'sprint' => 26],
+        'owner-summary' => ['name' => 'Evening WhatsApp summary', 'sprint' => 21],
+        'phone-bookings' => ['name' => 'Bookings by phone (USSD)', 'sprint' => 25],
+        'patient-records' => ['name' => 'Patient records', 'sprint' => 9],
+        'memberships' => ['name' => 'Memberships, vouchers & session packs', 'sprint' => 36],
+        'social' => ['name' => 'Social media calendar', 'sprint' => 33],
+        'shipping' => ['name' => 'Shipping', 'sprint' => 11],
+        'ai-posts' => ['name' => 'Blog posts written by AI', 'sprint' => 32],
     ],
 
     // Trials (Sprint 30): the defaults until WURK's staff choose in Admin → Billing settings. A card at the start (when

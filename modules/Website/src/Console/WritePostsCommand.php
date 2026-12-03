@@ -12,6 +12,7 @@ use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 use Wurk\Website\Ai\PostWriter;
+use Wurk\Website\Http\Controllers\PostsController;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\Site;
 use Wurk\Website\Support\Pages;
@@ -35,7 +36,7 @@ final class WritePostsCommand extends Command
                 try {
                     $written += (int) $context->run($tenant, function () use ($tenant): int {
                         $writer = app(PostWriter::class);
-                        if (! Site::query()->whereKey($tenant->tenantId())->exists() || ! $writer->settings()['weekly']
+                        if (! Site::query()->whereKey($tenant->tenantId())->exists() || ! $writer->settings()['weekly'] || ! PostsController::aiIncluded()
                             || Page::query()->where('kind', 'post')->whereNull('published_version_id')->exists()) {
                             return 0;
                         }

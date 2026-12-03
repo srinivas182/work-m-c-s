@@ -1,6 +1,7 @@
 {
     "name": "Reach",
     "key": "reach",
+    "entitlement": "phone-bookings",
     "version": "0.1.0",
     "description": "Customers without smartphones or data: booking by USSD on any phone (one WURK code, a short number per business), and by SMS (Sprint 25.2).",
     "core": false,

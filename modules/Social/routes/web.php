@@ -7,7 +7,7 @@ use Wurk\Social\Http\Controllers\SocialController;
 
 // Customers → Social media (Sprint 33).
 Route::tenant(function (): void {
-    Route::middleware(['entitled:marketing', 'permission:social.manage'])->prefix('social')->name('tenant.social')->group(function (): void {
+    Route::middleware(['entitled:social', 'permission:social.manage'])->prefix('social')->name('tenant.social')->group(function (): void {
         Route::get('/', [SocialController::class, 'show']);
         Route::get('/connect', [SocialController::class, 'connect'])->name('.connect');
         Route::post('/choose', [SocialController::class, 'choose'])->name('.choose');
