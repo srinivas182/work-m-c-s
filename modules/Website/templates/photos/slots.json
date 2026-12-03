@@ -1289,36 +1289,176 @@
   },
   "cleaning-home": {
     "hero": {
-      "shows": "A friendly cleaner at work in a bright, tidy kitchen",
-      "search": "African cleaner kitchen cleaning"
+      "shows": "A cleaner at work (portrait)",
+      "search": "black woman cleaning table gloves"
     },
-    "team": {
-      "shows": "The cleaning team in uniform, smiling, with their kit",
-      "search": "cleaning team uniform"
+    "dust": {
+      "shows": "Dusting (landscape)",
+      "search": "woman dusting table living room"
+    },
+    "bed": {
+      "shows": "Beds made (portrait)",
+      "search": "woman making bed"
+    },
+    "wipe": {
+      "shows": "Surfaces (portrait)",
+      "search": "woman wiping surface gloves"
+    },
+    "table": {
+      "shows": "The lounge (landscape)",
+      "search": "woman cleaning table lounge"
+    },
+    "lounge": {
+      "shows": "The lounge (landscape)",
+      "search": "woman cleaning living room"
+    },
+    "linen": {
+      "shows": "Bedrooms (landscape)",
+      "search": "woman smoothing bed linen"
+    },
+    "gloves": {
+      "shows": "Dishes (portrait)",
+      "search": "washing glasses sink gloves"
+    },
+    "kitchen": {
+      "shows": "The kitchen (landscape)",
+      "search": "woman washing dishes smiling"
+    },
+    "sink": {
+      "shows": "Sink and tap (landscape)",
+      "search": "woman cleaning kitchen sink"
+    },
+    "pillow": {
+      "shows": "Pillows (portrait)",
+      "search": "woman fixing pillows bed"
+    },
+    "bedroom": {
+      "shows": "The bedroom (portrait)",
+      "search": "woman arranging pillows bedroom"
+    },
+    "counter": {
+      "shows": "Counters (portrait)",
+      "search": "woman cleaning kitchen counter"
+    },
+    "fold": {
+      "shows": "Finishing touches (landscape)",
+      "search": "woman making bed bright room"
     }
   },
   "cleaning-commercial": {
     "hero": {
-      "shows": "Uniformed cleaners working in a modern office",
-      "search": "office cleaning staff"
+      "shows": "The crew (landscape)",
+      "search": "cleaning crew uniform team"
     },
-    "site": {
-      "shows": "A spotless reception or open-plan office",
-      "search": "clean modern office reception"
+    "lead": {
+      "shows": "A supervisor (portrait)",
+      "search": "black man cleaner uniform mop"
+    },
+    "mop": {
+      "shows": "Floors (landscape)",
+      "search": "cleaner mopping office floor"
+    },
+    "window": {
+      "shows": "Glass (portrait)",
+      "search": "cleaner washing office window"
+    },
+    "wipe": {
+      "shows": "Squeegee (portrait)",
+      "search": "cleaner squeegee glass"
+    },
+    "kitchen": {
+      "shows": "Kitchens (landscape)",
+      "search": "cleaning team office kitchen"
+    },
+    "floor": {
+      "shows": "Floor care (portrait)",
+      "search": "cleaner mop office window"
+    },
+    "glass": {
+      "shows": "Partitions (portrait)",
+      "search": "cleaner glass partition"
+    },
+    "smile": {
+      "shows": "Our people (portrait)",
+      "search": "smiling black woman cleaner mop"
+    },
+    "face": {
+      "shows": "Our people (portrait)",
+      "search": "black woman cleaner portrait"
+    },
+    "vacuum": {
+      "shows": "Vacuuming (landscape)",
+      "search": "cleaning crew vacuum"
+    },
+    "office": {
+      "shows": "An office we clean (landscape)",
+      "search": "modern office interior"
+    },
+    "board": {
+      "shows": "A boardroom (landscape)",
+      "search": "boardroom interior"
+    },
+    "cart": {
+      "shows": "Equipment (portrait)",
+      "search": "janitor cleaning cart"
     }
   },
   "cleaning-specialist": {
-    "carpet": {
-      "shows": "A carpet or rug being steam-cleaned, with a clear clean stripe",
-      "search": "carpet steam cleaning"
+    "hero": {
+      "shows": "Carpet extraction (landscape)",
+      "search": "carpet cleaning extraction"
+    },
+    "seat": {
+      "shows": "Upholstery (landscape)",
+      "search": "upholstery extraction cleaning"
+    },
+    "stain": {
+      "shows": "A stain (landscape)",
+      "search": "stained fabric seat"
     },
     "couch": {
-      "shows": "A couch or mattress being deep-cleaned",
-      "search": "upholstery cleaning sofa"
+      "shows": "Couches (landscape)",
+      "search": "vacuuming couch crevice"
     },
-    "paving": {
-      "shows": "Paving or a driveway being pressure-washed, half done",
-      "search": "pressure washing driveway"
+    "couch2": {
+      "shows": "Couches (landscape)",
+      "search": "cleaning grey couch"
+    },
+    "cushion": {
+      "shows": "Cushions (landscape)",
+      "search": "vacuum cushion couch"
+    },
+    "arm": {
+      "shows": "Arms and seams (landscape)",
+      "search": "vacuum couch arm"
+    },
+    "nozzle": {
+      "shows": "The tool (landscape)",
+      "search": "upholstery tool couch"
+    },
+    "house": {
+      "shows": "Walls (portrait)",
+      "search": "pressure washing house wall"
+    },
+    "spray": {
+      "shows": "Pressure washing (portrait)",
+      "search": "pressure washer spray"
+    },
+    "vac": {
+      "shows": "Carpets (landscape)",
+      "search": "vacuuming carpet lounge"
+    },
+    "vac2": {
+      "shows": "Carpets (landscape)",
+      "search": "cleaner vacuum carpet living room"
+    },
+    "sanitise": {
+      "shows": "Sanitising (landscape)",
+      "search": "disinfection protective suits room"
+    },
+    "hose": {
+      "shows": "Equipment (portrait)",
+      "search": "vacuum hose close up"
     }
   },
   "carwash-drive-in": {
@@ -1483,8 +1623,8 @@
       "search": "clean car driveway"
     },
     "vacuum": {
-      "shows": "The vacuum (landscape)",
-      "search": "vacuum car seat"
+      "shows": "Inside the glass (landscape)",
+      "search": "cleaning car windscreen inside"
     }
   },
   "catering-events": {

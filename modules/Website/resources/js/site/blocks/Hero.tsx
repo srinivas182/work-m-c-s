@@ -1,6 +1,6 @@
 import { Kicker, photoSrcSet } from './shared';
-import { ImagePlus } from 'lucide-react';
-import { useId, type ReactNode } from 'react';
+import { Check, ImagePlus } from 'lucide-react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import type { BlockDefinition, SiteContext, VideoValue } from '../types';
 import { HeroSlideshow, type Photo } from './HeroSlideshow';
 
@@ -33,7 +33,9 @@ export type HeroLayout =
   | 'runway'
   | 'measure'
   | 'blueprint'
-  | 'manifesto';
+  | 'manifesto'
+  | 'checklist'
+  | 'reveal';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -47,7 +49,10 @@ export interface HeroProps extends Record<string, unknown> {
   secondaryHref: string;
   /** Practical facts a local customer looks for first, e.g. "Open today until 18:00". */
   facts: { text: string }[];
-  /** Sprint 49: the line above the chooser's links (default “Where does it hurt?”), e.g. “Shop by aisle”. */
+  /**
+   * Sprint 49: the line above the chooser's links (default “Where does it hurt?”), e.g. “Shop by aisle”; Sprint 55: the
+   * title of the checklist card (default “Every clean includes”).
+   */
   factsLabel?: string;
   /** Up to 5; how many are used depends on the layout. */
   images: Photo[];
@@ -87,6 +92,8 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   measure: 1,
   blueprint: 1,
   manifesto: 1,
+  checklist: 1,
+  reveal: 2,
 };
 
 function AddPhotos({
@@ -1577,6 +1584,130 @@ function Blueprint({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?
 }
 
 /**
+ * Signature — checklist (Sprint 55): the home cleaner's opening — words on the left; on the right a tall photo with a
+ * card of what every visit includes, each line ticked off in turn, the way the best cleaning brands sell certainty.
+ */
+function Checklist({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-checklist overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+        </div>
+        <div className="relative isolate mx-auto w-full max-w-[520px] pb-40 sm:pb-0">
+          {heroImg(
+            photo,
+            'aspect-[4/5] w-full rounded-[calc(var(--s-radius)*2+0.5rem)] object-cover lg:aspect-[5/6]',
+            '(min-width: 1024px) 42vw, 92vw',
+          )}
+          <span
+            aria-hidden
+            className="absolute -top-4 -right-4 -z-10 size-2/3 rounded-[calc(var(--s-radius)*2+0.5rem)] bg-[var(--s-brand-soft)]"
+          />
+          {p.facts.length > 0 && (
+            <div className="s-checklist absolute right-4 bottom-0 left-4 sm:right-auto sm:bottom-8 sm:-left-12 sm:w-80">
+              <p className="s-kicker text-[var(--s-brand-text)]">
+                {p.factsLabel || 'Every clean includes'}
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {p.facts.map((f, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-3"
+                    style={{ '--i': i } as CSSProperties}
+                  >
+                    <span
+                      aria-hidden
+                      className="s-tick mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[var(--s-brand)] text-[var(--s-on-brand)]"
+                    >
+                      <Check className="size-3.5" strokeWidth={3} />
+                    </span>
+                    <span className="font-medium">{f.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — reveal (Sprint 55): the specialist cleaner's opening — results first. A wide photo where a squeegee line
+ * sweeps slowly across, the “before” on one side and the “after” on the other (with one photo, the before is the same
+ * photo, dulled); the words sit beside it. Still at the half-way mark when motion is reduced.
+ */
+function Reveal({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [after, before] = photos;
+  const labelled = Boolean(before);
+  return (
+    <section className="s-hero-reveal overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <SignatureActions p={p} site={site} onPhoto={false} />
+          {p.facts.length > 0 && (
+            <ul
+              className="mt-8 grid gap-2 text-sm font-semibold sm:grid-cols-3"
+              aria-label="Quick facts"
+            >
+              {p.facts.map((f, i) => (
+                <li key={i} className="border-l-2 border-[var(--s-brand)] pl-3">
+                  {f.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        {after ? (
+          <figure className="s-reveal relative overflow-hidden rounded-[var(--s-radius)]">
+            <img
+              src={after.src}
+              srcSet={photoSrcSet(after.src)}
+              sizes="(min-width: 1024px) 56vw, 92vw"
+              alt={after.alt}
+              fetchPriority="high"
+              className="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
+            />
+            <img
+              src={(before ?? after).src}
+              srcSet={photoSrcSet((before ?? after).src)}
+              sizes="(min-width: 1024px) 56vw, 92vw"
+              alt={before ? before.alt : ''}
+              aria-hidden={before ? undefined : true}
+              className={`s-reveal-before absolute inset-0 size-full object-cover ${before ? '' : 's-reveal-dull'}`}
+            />
+            <span aria-hidden className="s-reveal-line absolute inset-y-0" />
+            {labelled && (
+              <>
+                <span className="s-reveal-tag absolute top-4 left-4">Before</span>
+                <span className="s-reveal-tag absolute top-4 right-4">After</span>
+              </>
+            )}
+          </figure>
+        ) : (
+          <AddPhotos
+            count={2}
+            className="aspect-[4/3] w-full rounded-[var(--s-radius)] lg:aspect-[5/4]"
+          />
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
  * Signature — manifesto (Sprint 52): the agency's opening — one statement set as large as the screen allows, its last
  * words in the brand colour, a round photo of the team tucked into the corner and the facts as a line of tags beneath,
  * the way the studios on Awwwards open.
@@ -1683,6 +1814,8 @@ export const Hero: BlockDefinition<HeroProps> = {
           value: 'manifesto',
           label: 'Signature — one statement as large as the screen, a round photo',
         },
+        { value: 'checklist', label: 'Signature — words beside a photo with a ticked checklist' },
+        { value: 'reveal', label: 'Signature — before and after, swept by a squeegee line' },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -1692,7 +1825,11 @@ export const Hero: BlockDefinition<HeroProps> = {
     primaryHref: { kind: 'link', label: 'Main button link' },
     secondaryLabel: { kind: 'text', inline: true, label: 'Second link', max: 30 },
     secondaryHref: { kind: 'link', label: 'Second link goes to' },
-    factsLabel: { kind: 'text', label: 'Line above the links (chooser layout)', max: 40 },
+    factsLabel: {
+      kind: 'text',
+      label: 'Line above the links (chooser) or the checklist title',
+      max: 40,
+    },
     facts: {
       kind: 'list',
       label: 'Quick facts',
@@ -1784,6 +1921,8 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'measure') return <Measure p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'blueprint') return <Blueprint p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'manifesto') return <Manifesto p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'checklist') return <Checklist p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'reveal') return <Reveal p={p} site={site} photos={photos} />;
 
     if (p.layout === 'video' && video) {
       return (

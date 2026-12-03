@@ -3,28 +3,59 @@
   "key": "cleaning-specialist",
   "name": "Carpet, upholstery & pressure washing",
   "position": 3,
-  "description": "Results-first, for carpet, couch, mattress and pressure-washing specialists.",
+  "description": "Signature reveal: a carpet, couch and pressure-washing specialist — results first, a squeegee line sweeping the before and after; carpets, couches, mattresses and rugs, paving and walls, prices and a quote from photos.",
   "definition": {
     "branding": {
-      "primary": "#7C3AED",
-      "secondary": "#22C55E",
-      "font_pairing": "technical",
-      "corners": "soft"
+      "primary": "#5B21B6",
+      "secondary": "#34D399",
+      "font_pairing": "bold",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
+        {
+          "label": "Carpets",
+          "type": "page",
+          "page": "carpets"
+        },
+        {
+          "label": "Couches",
+          "type": "page",
+          "page": "upholstery"
+        },
+        {
+          "label": "Paving & walls",
+          "type": "page",
+          "page": "pressure-washing"
+        },
         {
           "label": "Prices",
           "type": "page",
           "page": "prices"
         },
         {
-          "label": "Book a clean",
+          "label": "Results",
           "type": "page",
-          "page": "quote"
+          "page": "results"
         }
       ],
       "footer": [
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Quote",
+          "type": "page",
+          "page": "quote"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Carpet, couch and mattress cleaning, pressure washing",
-        "seo_description": null,
+        "seo_title": "Carpet, couch and paving cleaning — {{business}}",
+        "seo_description": "Hot-water extraction for carpets, couches, mattresses and rugs, and pressure washing for paving and walls. Quotes from photos, dry in hours.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +89,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a clean",
+                "buttonLabel": "Get a quote from photos",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,118 +100,214 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Like new again",
-                "text": "Carpets, couches, mattresses and paving — deep-cleaned, dried fast, and priced before we start.",
-                "primaryLabel": "Book a clean",
+                "layout": "reveal",
+                "heading": "See the difference.",
+                "text": "Hot-water extraction for carpets, couches, mattresses and rugs, and pressure washing for paving and walls — the dirt you didn’t know was there, gone.",
+                "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",
-                "secondaryLabel": "Prices",
+                "secondaryLabel": "See prices",
                 "secondaryHref": "/prices",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/cleaning-specialist/carpet-1600.webp",
-                    "alt": "A carpet being steam-cleaned"
+                    "text": "Dry in 4–6 hours"
                   },
                   {
-                    "src": "/images/templates/cleaning-specialist/couch-1600.webp",
-                    "alt": "A couch being cleaned"
+                    "text": "Pet-safe products"
                   },
                   {
-                    "src": "/images/templates/cleaning-specialist/paving-1600.webp",
-                    "alt": "Paving being pressure-washed"
+                    "text": "Quotes from photos"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/hero-1600.webp",
+                    "alt": "A carpet half-cleaned, the clean stripe showing"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Deep cleaning · Pretoria East"
               }
             },
             {
-              "id": "ba",
-              "type": "BeforeAfter",
+              "id": "things",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "See the difference",
-                "intro": "Real jobs, same day.",
-                "layout": "slider",
-                "items": []
-              }
-            },
-            {
-              "id": "services",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "What we clean",
-                "intro": "",
-                "note": "",
                 "items": [
                   {
-                    "name": "Carpets",
-                    "description": "Hot-water extraction, fast drying",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Carpets"
                   },
                   {
-                    "name": "Couches & chairs",
-                    "description": "Fabric and leather",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Couches"
                   },
                   {
-                    "name": "Mattresses",
-                    "description": "Dust mites, stains and odours",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Mattresses"
                   },
                   {
-                    "name": "Rugs",
-                    "description": "At your home or at our plant",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Rugs"
                   },
                   {
-                    "name": "Paving & driveways",
-                    "description": "Pressure washing and sealing",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Car seats"
                   },
                   {
-                    "name": "Car interiors",
-                    "description": "Seats, carpets and roof lining",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Paving"
+                  },
+                  {
+                    "text": "Walls"
+                  },
+                  {
+                    "text": "Pool surrounds"
                   }
                 ]
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "prices",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Why it works",
+                "heading": "Popular prices",
+                "intro": "Call-out free in Pretoria East for jobs over R600.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "3-seater couch",
+                    "description": "Fabric, extracted and deodorised.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Carpet, per room",
+                    "description": "Up to 16 m², hot-water extraction.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Double mattress",
+                    "description": "Both sides, sanitised.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Paving, per m²",
+                    "description": "Pressure washed and sanded.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "What we clean",
+                "heading": "Inside and out",
                 "intro": "",
                 "items": [
                   {
+                    "title": "Carpets & rugs",
+                    "text": "Hot-water extraction, stains treated.",
+                    "image": "/images/templates/cleaning-specialist/vac-1600.webp",
+                    "imageAlt": "Vacuuming the lounge carpet before extraction",
+                    "price": 0,
+                    "linkHref": "/carpets"
+                  },
+                  {
+                    "title": "Couches & mattresses",
+                    "text": "Fabric and leather, dry the same day.",
+                    "image": "/images/templates/cleaning-specialist/couch-1600.webp",
+                    "imageAlt": "Vacuuming a green couch with a crevice tool",
+                    "price": 0,
+                    "linkHref": "/upholstery"
+                  },
+                  {
+                    "title": "Paving & walls",
+                    "text": "Pressure washing, moss and oil removed.",
+                    "image": "/images/templates/cleaning-specialist/house-1600.webp",
+                    "imageAlt": "Pressure washing the walls of a house",
+                    "price": 0,
+                    "linkHref": "/pressure-washing"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why extraction works",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "droplets",
+                    "title": "Hot water",
+                    "text": "Lifts dirt from deep in the fibres."
+                  },
+                  {
                     "icon": "sparkles",
-                    "title": "Machines, not shortcuts",
-                    "text": "Truck-mounted and portable extraction for deep cleans."
+                    "title": "Powerful suction",
+                    "text": "Pulls it — and most of the water — straight out."
                   },
                   {
-                    "icon": "heart",
-                    "title": "Safe for children and pets",
-                    "text": "Products we’re happy to use in our own homes."
+                    "icon": "leaf",
+                    "title": "Safe products",
+                    "text": "Pet- and child-safe, no sticky residue."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "The method"
+              }
+            },
+            {
+              "id": "stains",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Stains we see every week",
+                "text": "Red wine, coffee, pet accidents, muddy paws, kids’ juice and that mystery mark under the couch. Most come out completely; for the rest we’ll tell you honestly before we start what to expect.",
+                "image": "/images/templates/cleaning-specialist/seat-1600.webp",
+                "imageAlt": "Extracting dirt from a fabric seat",
+                "imageSide": "left",
+                "buttonLabel": "Couches & mattresses",
+                "buttonHref": "/upholstery",
+                "layout": "overlap",
+                "kicker": "Stains",
+                "image2": "/images/templates/cleaning-specialist/stain-1600.webp",
+                "image2Alt": "A stained fabric seat before cleaning"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2016",
+                "note": "",
+                "items": [
+                  {
+                    "value": "12,000+",
+                    "label": "couches and carpets cleaned"
                   },
                   {
-                    "icon": "clock",
-                    "title": "Dry in hours",
-                    "text": "Most carpets are dry the same day."
+                    "value": "4–6 hrs",
+                    "label": "drying time"
+                  },
+                  {
+                    "value": "2",
+                    "label": "fully equipped vans"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
                   }
                 ]
               }
@@ -189,26 +317,494 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What customers say",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "results",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent jobs",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/couch2-1600.webp",
+                    "alt": "Cleaning a grey couch by hand"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/cushion-1600.webp",
+                    "alt": "Vacuuming a scatter cushion"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/vac2-1600.webp",
+                    "alt": "Our technician working across a carpet"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/spray-1600.webp",
+                    "alt": "The pressure washer in action"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/arm-1600.webp",
+                    "alt": "Cleaning the arm of a couch"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/nozzle-1600.webp",
+                    "alt": "The upholstery tool on a grey couch"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Results",
+                "linkLabel": "More results",
+                "linkHref": "/results"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long until I can use the couch?",
+                    "answer": "Usually four to six hours — open a window and it’s quicker."
+                  },
+                  {
+                    "question": "Will every stain come out?",
+                    "answer": "Most do. We test first and tell you honestly before we start."
+                  },
+                  {
+                    "question": "Is pressure washing safe for my paving?",
+                    "answer": "Yes — we adjust the pressure for the surface and re-sand the joints."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Drying, stains and paving.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "quote",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Get a price today",
-                "text": "Send photos on WhatsApp for a fast quote.",
-                "buttonLabel": "Book a clean",
-                "buttonHref": "/quote"
+                "heading": "Send us photos — get a price in minutes.",
+                "text": "Of the couch, carpet or paving, with rough sizes.",
+                "buttonLabel": "Get a quote from photos",
+                "buttonHref": "/quote",
+                "layout": "photo",
+                "kicker": "Quote",
+                "image": "/images/templates/cleaning-specialist/cushion-1600.webp",
+                "imageAlt": "Vacuuming a scatter cushion"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "carpets",
+        "title": "Carpets & rugs",
+        "slug": "carpets",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote from photos",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "reveal",
+                "heading": "Carpets & rugs",
+                "text": "Hot-water extraction that reaches the base of the pile.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Dry in 4–6 hours"
+                  },
+                  {
+                    "text": "Pet-safe products"
+                  },
+                  {
+                    "text": "Quotes from photos"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/vac-1600.webp",
+                    "alt": "Vacuuming the lounge carpet before extraction"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "carpet",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How we clean a carpet",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Vacuum",
+                    "text": "Loose dirt and grit out first."
+                  },
+                  {
+                    "title": "Pre-treat",
+                    "text": "Stains and traffic lanes."
+                  },
+                  {
+                    "title": "Extract",
+                    "text": "Hot water in, dirt and water out."
+                  },
+                  {
+                    "title": "Groom",
+                    "text": "The pile brushed up to dry evenly."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Carpet prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Room up to 16 m²",
+                    "description": "Hot-water extraction.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Lounge & dining",
+                    "description": "Open-plan, up to 35 m².",
+                    "duration": "1.5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Rug, per m²",
+                    "description": "Collected and returned in 3 days.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Stairs, per step",
+                    "description": "Extracted and groomed.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "upholstery",
+        "title": "Couches & mattresses",
+        "slug": "upholstery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote from photos",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "reveal",
+                "heading": "Couches & mattresses",
+                "text": "Fabric and leather couches, mattresses, headboards and car seats.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Dry in 4–6 hours"
+                  },
+                  {
+                    "text": "Pet-safe products"
+                  },
+                  {
+                    "text": "Quotes from photos"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/couch-1600.webp",
+                    "alt": "Vacuuming a green couch with a crevice tool"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Upholstery prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "2-seater couch",
+                    "description": "Fabric.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "3-seater couch",
+                    "description": "Fabric.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "L-shaped couch",
+                    "description": "Fabric.",
+                    "duration": "1.5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Leather couch",
+                    "description": "Cleaned and conditioned.",
+                    "duration": "1.5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Double mattress",
+                    "description": "Both sides, sanitised.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Car seats",
+                    "description": "Five seats and carpets.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "mattress",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Why clean a mattress?",
+                "text": "A mattress collects skin, sweat and dust mites for years. Extraction and a sanitising rinse remove most of it — good news for anyone with allergies — and it’s dry by bedtime."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "pressure-washing",
+        "title": "Pressure washing",
+        "slug": "pressure-washing",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote from photos",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "reveal",
+                "heading": "Pressure washing",
+                "text": "Paving, driveways, walls, roofs and pool surrounds.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Dry in 4–6 hours"
+                  },
+                  {
+                    "text": "Pet-safe products"
+                  },
+                  {
+                    "text": "Quotes from photos"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/house-1600.webp",
+                    "alt": "Pressure washing the walls of a house"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Pressure washing prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Paving & driveways",
+                    "description": "Per m², re-sanded.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Boundary walls",
+                    "description": "Per metre, one side.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Pool surrounds",
+                    "description": "Including coping.",
+                    "duration": "3 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Roof wash",
+                    "description": "Tiles, moss treated.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "sealer",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Sealing after washing",
+                "text": "Clean paving soaks up oil and stains again quickly. A clear sealer applied after washing keeps it looking good for two to three years.",
+                "image": "/images/templates/cleaning-specialist/spray-1600.webp",
+                "imageAlt": "The pressure washer in action",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "Add-on",
+                "image2": "/images/templates/cleaning-specialist/hose-1600.webp",
+                "image2Alt": "A close-up of the vacuum hose at work"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
             }
           ]
         }
@@ -228,94 +824,409 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a clean",
+                "buttonLabel": "Get a quote from photos",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "reveal",
+                "heading": "Prices",
+                "text": "Fixed prices for the things we clean most.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Dry in 4–6 hours"
+                  },
+                  {
+                    "text": "Pet-safe products"
+                  },
+                  {
+                    "text": "Quotes from photos"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/nozzle-1600.webp",
+                    "alt": "The upholstery tool on a grey couch"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Prices",
+                "heading": "Price list",
                 "intro": "",
-                "note": "Stains like red wine or ink may need extra treatment; we tell you first.",
+                "note": "",
                 "items": [
                   {
-                    "name": "Carpet, per room",
-                    "description": "Up to 16 m²",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
                     "name": "3-seater couch",
-                    "description": "Fabric",
+                    "description": "Fabric.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Carpet, per room",
+                    "description": "Up to 16 m².",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Double mattress",
+                    "description": "Both sides.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Rug, per m²",
+                    "description": "Collected and returned.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Mattress",
-                    "description": "Single to king",
+                    "name": "Paving, per m²",
+                    "description": "Pressure washed.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Rug",
-                    "description": "Per square metre",
-                    "duration": "",
+                    "name": "Sanitising",
+                    "description": "Per room, fogged.",
+                    "duration": "30 min",
                     "price": 0,
                     "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "combos",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Combos",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Lounge refresh",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "3-seater couch\nLounge carpet\nTwo scatter cushions",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book it",
+                    "buttonHref": "/quote"
                   },
                   {
-                    "name": "Paving",
-                    "description": "Per square metre",
-                    "duration": "",
+                    "name": "Move-out",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Car interior",
-                    "description": "Sedan or SUV",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "from": false,
+                    "inclusions": "All carpets\nCouches and mattresses\nAgent-ready",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/quote"
                   }
                 ]
               }
             },
             {
-              "id": "bundles",
-              "type": "Packages",
+              "id": "footer",
+              "type": "Footer",
               "version": 1,
               "props": {
-                "heading": "Bundles",
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "results",
+        "title": "Results",
+        "slug": "results",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote from photos",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "reveal",
+                "heading": "Results",
+                "text": "Couches, carpets and paving from the last few weeks.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Dry in 4–6 hours"
+                  },
+                  {
+                    "text": "Pet-safe products"
+                  },
+                  {
+                    "text": "Quotes from photos"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/couch2-1600.webp",
+                    "alt": "Cleaning a grey couch by hand"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "results",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent jobs",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/couch-1600.webp",
+                    "alt": "Vacuuming a green couch with a crevice tool"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/couch2-1600.webp",
+                    "alt": "Cleaning a grey couch by hand"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/cushion-1600.webp",
+                    "alt": "Vacuuming a scatter cushion"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/arm-1600.webp",
+                    "alt": "Cleaning the arm of a couch"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/vac-1600.webp",
+                    "alt": "Vacuuming the lounge carpet before extraction"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/vac2-1600.webp",
+                    "alt": "Our technician working across a carpet"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/house-1600.webp",
+                    "alt": "Pressure washing the walls of a house"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-specialist/spray-1600.webp",
+                    "alt": "The pressure washer in action"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote from photos",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "reveal",
+                "heading": "About Revive",
+                "text": "A Pretoria East family business with two vans and a lot of patience for stains.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Dry in 4–6 hours"
+                  },
+                  {
+                    "text": "Pet-safe products"
+                  },
+                  {
+                    "text": "Quotes from photos"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/sanitise-1600.webp",
+                    "alt": "Sanitising a room in protective suits"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I bought my first extraction machine after a cleaner ruined our couch. I wanted to do it properly — the right heat, the right products, and honesty about what will and won’t come out.",
+                "signature": "Johannes Mahlangu, owner",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Trained",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Moving out",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "All carpets and the oven cleaned for your deposit",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/quote"
+                    "name": "IICRC-trained",
+                    "logo": "",
+                    "detail": "Carpet and upholstery cleaning"
                   },
                   {
-                    "name": "Allergy care",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Mattresses and couches, every 6 months",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/quote"
+                    "name": "Pet-safe",
+                    "logo": "",
+                    "detail": "Products safe for children and pets"
+                  },
+                  {
+                    "name": "Insured",
+                    "logo": "",
+                    "detail": "Public liability cover"
                   }
                 ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote from photos",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "reveal",
+                "heading": "FAQs",
+                "text": "Drying, stains, pets and paving.",
+                "primaryLabel": "Get a quote from photos",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Dry in 4–6 hours"
+                  },
+                  {
+                    "text": "Pet-safe products"
+                  },
+                  {
+                    "text": "Quotes from photos"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-specialist/stain-1600.webp",
+                    "alt": "A stained fabric seat before cleaning"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -326,12 +1237,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "How long until I can use the carpet?",
-                    "answer": "Usually 2–6 hours, depending on the weather and airflow."
+                    "question": "How long does drying take?",
+                    "answer": "Four to six hours for most fabrics."
                   },
                   {
-                    "question": "Will every stain come out?",
-                    "answer": "Most do. We test first and tell you honestly what to expect."
+                    "question": "Will all stains come out?",
+                    "answer": "Most — we test first."
+                  },
+                  {
+                    "question": "Are your products safe for pets?",
+                    "answer": "Yes, and for children."
+                  },
+                  {
+                    "question": "Do you clean leather?",
+                    "answer": "Yes, cleaned and conditioned."
+                  },
+                  {
+                    "question": "Do you need water or power?",
+                    "answer": "Power only; our vans carry water."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Card, EFT or SnapScan on the day."
                   }
                 ]
               }
@@ -340,14 +1267,17 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
             }
           ]
         }
       },
       {
         "key": "quote",
-        "title": "Book a clean",
+        "title": "Quote",
         "slug": "quote",
         "is_home": false,
         "seo_title": null,
@@ -360,9 +1290,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a clean",
+                "buttonLabel": "Get a quote from photos",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -370,8 +1301,8 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Book a clean",
-                "intro": "Tell us what needs cleaning; add photos if you can.",
+                "heading": "Get a quote from photos",
+                "intro": "Send photos and rough sizes — we reply with a price in minutes.",
                 "services": [
                   {
                     "name": "Carpets"
@@ -386,25 +1317,37 @@
                     "name": "Rugs"
                   },
                   {
-                    "name": "Paving"
+                    "name": "Paving or walls"
                   },
                   {
-                    "name": "Car interior"
+                    "name": "Combo"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Get my price",
+                "detailsLabel": "Any stains we should know about?",
+                "submitLabel": "Get my quote",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Photos (optional)",
+                    "label": "Suburb",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Photos",
                     "type": "file",
                     "choices": "",
                     "required": "no"
                   },
                   {
-                    "label": "Preferred date",
+                    "label": "Rough size (seats, rooms or m²)",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Preferred day",
                     "type": "date",
                     "choices": "",
                     "required": "no"
@@ -413,24 +1356,12 @@
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
-              "version": 1,
-              "props": {
-                "heading": "Areas we cover",
-                "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
-              }
-            },
-            {
               "id": "contact",
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "WhatsApp photos for the fastest quote.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp photos for the fastest price.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -441,11 +1372,352 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Carpets, couches, mattresses, rugs, paving and walls — deep-cleaned in Pretoria East with hot-water extraction and pressure washing, dry in hours."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Revive Deep Cleaning",
+      "place": "Pretoria East",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "3-seater couch",
+              "description": "Fabric, extracted and deodorised.",
+              "duration": "1 hr",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Carpet, per room",
+              "description": "Up to 16 m², hot-water extraction.",
+              "duration": "45 min",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Double mattress",
+              "description": "Both sides, sanitised.",
+              "duration": "45 min",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Paving, per m²",
+              "description": "Pressure washed and sanded.",
+              "duration": "",
+              "price": 2500,
+              "from": true
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "Carpets & rugs",
+              "text": "Hot-water extraction, stains treated.",
+              "image": "/images/templates/cleaning-specialist/vac-1600.webp",
+              "imageAlt": "Vacuuming the lounge carpet before extraction",
+              "price": 38000,
+              "linkHref": "/carpets"
+            },
+            {
+              "title": "Couches & mattresses",
+              "text": "Fabric and leather, dry the same day.",
+              "image": "/images/templates/cleaning-specialist/couch-1600.webp",
+              "imageAlt": "Vacuuming a green couch with a crevice tool",
+              "price": 45000,
+              "linkHref": "/upholstery"
+            },
+            {
+              "title": "Paving & walls",
+              "text": "Pressure washing, moss and oil removed.",
+              "image": "/images/templates/cleaning-specialist/house-1600.webp",
+              "imageAlt": "Pressure washing the walls of a house",
+              "price": 2500,
+              "linkHref": "/pressure-washing"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Our cream couch looked new again — even the dog’s corner.",
+              "name": "Michelle V.",
+              "detail": "Couch, Faerie Glen",
+              "rating": 5
+            },
+            {
+              "quote": "The paving looks like the day it was laid. The neighbours asked for their number.",
+              "name": "Sipho D.",
+              "detail": "Paving, Moreleta Park",
+              "rating": 5
+            },
+            {
+              "quote": "They sent a price from my photos in ten minutes and arrived the next morning.",
+              "name": "Karabo L.",
+              "detail": "Carpets, Garsfontein",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "carpets:prices": {
+          "items": [
+            {
+              "name": "Room up to 16 m²",
+              "description": "Hot-water extraction.",
+              "duration": "45 min",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Lounge & dining",
+              "description": "Open-plan, up to 35 m².",
+              "duration": "1.5 hrs",
+              "price": 75000,
+              "from": false
+            },
+            {
+              "name": "Rug, per m²",
+              "description": "Collected and returned in 3 days.",
+              "duration": "",
+              "price": 9000,
+              "from": false
+            },
+            {
+              "name": "Stairs, per step",
+              "description": "Extracted and groomed.",
+              "duration": "",
+              "price": 3500,
+              "from": false
+            }
+          ]
+        },
+        "carpets:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "upholstery:prices": {
+          "items": [
+            {
+              "name": "2-seater couch",
+              "description": "Fabric.",
+              "duration": "45 min",
+              "price": 48000,
+              "from": false
+            },
+            {
+              "name": "3-seater couch",
+              "description": "Fabric.",
+              "duration": "1 hr",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "L-shaped couch",
+              "description": "Fabric.",
+              "duration": "1.5 hrs",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "Leather couch",
+              "description": "Cleaned and conditioned.",
+              "duration": "1.5 hrs",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Double mattress",
+              "description": "Both sides, sanitised.",
+              "duration": "45 min",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Car seats",
+              "description": "Five seats and carpets.",
+              "duration": "2 hrs",
+              "price": 75000,
+              "from": false
+            }
+          ]
+        },
+        "upholstery:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "pressure-washing:prices": {
+          "items": [
+            {
+              "name": "Paving & driveways",
+              "description": "Per m², re-sanded.",
+              "duration": "",
+              "price": 2500,
+              "from": true
+            },
+            {
+              "name": "Boundary walls",
+              "description": "Per metre, one side.",
+              "duration": "",
+              "price": 3500,
+              "from": true
+            },
+            {
+              "name": "Pool surrounds",
+              "description": "Including coping.",
+              "duration": "3 hrs",
+              "price": 120000,
+              "from": true
+            },
+            {
+              "name": "Roof wash",
+              "description": "Tiles, moss treated.",
+              "duration": "1 day",
+              "price": 450000,
+              "from": true
+            }
+          ]
+        },
+        "pressure-washing:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "prices:prices": {
+          "items": [
+            {
+              "name": "3-seater couch",
+              "description": "Fabric.",
+              "duration": "1 hr",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Carpet, per room",
+              "description": "Up to 16 m².",
+              "duration": "45 min",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Double mattress",
+              "description": "Both sides.",
+              "duration": "45 min",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Rug, per m²",
+              "description": "Collected and returned.",
+              "duration": "",
+              "price": 9000,
+              "from": false
+            },
+            {
+              "name": "Paving, per m²",
+              "description": "Pressure washed.",
+              "duration": "",
+              "price": 2500,
+              "from": true
+            },
+            {
+              "name": "Sanitising",
+              "description": "Per room, fogged.",
+              "duration": "30 min",
+              "price": 35000,
+              "from": false
+            }
+          ]
+        },
+        "prices:combos": {
+          "items": [
+            {
+              "name": "Lounge refresh",
+              "price": 125000,
+              "from": false,
+              "inclusions": "3-seater couch\nLounge carpet\nTwo scatter cushions",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book it",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Move-out",
+              "price": 240000,
+              "from": false,
+              "inclusions": "All carpets\nCouches and mattresses\nAgent-ready",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "results:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "about:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "faqs:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        },
+        "quote:contact": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "079 200 0055",
+          "whatsapp": "079 200 0055",
+          "email": ""
+        },
+        "quote:footer": {
+          "address": "Serving Pretoria East, Centurion and Midrand",
+          "phone": "012 000 0055",
+          "whatsapp": "079 200 0055",
+          "email": "quotes@revivedeepcleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:30"
+        }
+      }
+    }
   }
 }

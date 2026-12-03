@@ -3,13 +3,14 @@
   "key": "cleaning-home",
   "name": "Home cleaning",
   "position": 1,
-  "description": "Bright and trustworthy, for regular, deep and move-in or move-out cleans.",
+  "description": "Signature checklist: a home cleaner — what every clean includes, ticked off beside the opening photo, prices by number of bedrooms, regular, deep and move-out cleans, how cleaners are vetted and a booking form.",
   "definition": {
     "branding": {
-      "primary": "#0369A1",
-      "secondary": "#10B981",
+      "primary": "#0F766E",
+      "secondary": "#FDE68A",
       "font_pairing": "friendly",
-      "corners": "round"
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
@@ -19,12 +20,37 @@
           "page": "services"
         },
         {
-          "label": "Get a quote",
+          "label": "Prices",
           "type": "page",
-          "page": "quote"
+          "page": "prices"
+        },
+        {
+          "label": "Our cleaners",
+          "type": "page",
+          "page": "cleaners"
+        },
+        {
+          "label": "Areas",
+          "type": "page",
+          "page": "areas"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Home cleaning — regular, deep and move-out cleans",
-        "seo_description": null,
+        "seo_title": "Home cleaning and Durbanville — {{business}}",
+        "seo_description": "Vetted, insured home cleaners, Durbanville and the Northern Suburbs: regular, deep and move-out cleans from R420, with a 24-hour re-clean guarantee.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,68 +95,178 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Come home to a clean house",
-                "text": "Vetted, trained cleaners for regular cleans, deep cleans and moving day — booked in minutes.",
-                "primaryLabel": "Get a quote",
-                "primaryHref": "/quote",
-                "secondaryLabel": "Our cleans",
-                "secondaryHref": "/services",
+                "layout": "checklist",
+                "heading": "Come home to clean.",
+                "text": "Vetted, insured cleaners who arrive on time with their own products — weekly, every two weeks or once-off, from R420 a visit.",
+                "primaryLabel": "Book a clean",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
                 "facts": [
                   {
-                    "text": "Vetted and trained"
+                    "text": "Kitchen wiped top to bottom"
                   },
                   {
-                    "text": "We bring the products"
+                    "text": "Bathrooms scrubbed and shined"
+                  },
+                  {
+                    "text": "Floors vacuumed and mopped"
+                  },
+                  {
+                    "text": "Beds made, linen changed"
+                  },
+                  {
+                    "text": "Dusting, bins and windowsills"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/cleaning-home/hero-1600.webp",
-                    "alt": "A cleaner wiping a kitchen counter"
+                    "alt": "Our cleaner wiping down a glass table in gloves"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Home cleaning · Bellville",
+                "factsLabel": "Every regular clean includes"
               }
             },
             {
-              "id": "services",
+              "id": "areas",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Bellville"
+                  },
+                  {
+                    "text": "Durbanville"
+                  },
+                  {
+                    "text": "Brackenfell"
+                  },
+                  {
+                    "text": "Parow"
+                  },
+                  {
+                    "text": "Goodwood"
+                  },
+                  {
+                    "text": "Kuils River"
+                  },
+                  {
+                    "text": "Edgemead"
+                  },
+                  {
+                    "text": "Tygervalley"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Our cleans",
-                "intro": "",
+                "heading": "Prices",
+                "intro": "Products and equipment included. Weekly clients save 10%.",
                 "note": "",
                 "items": [
                   {
-                    "name": "Regular clean",
-                    "description": "Weekly or every two weeks: floors, bathrooms, kitchen, dusting",
-                    "duration": "4–6 hrs",
+                    "name": "1–2 bedrooms",
+                    "description": "Regular clean, about 4 hours.",
+                    "duration": "4 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "3 bedrooms",
+                    "description": "Regular clean, about 5 hours.",
+                    "duration": "5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "4+ bedrooms",
+                    "description": "Regular clean, about 6 hours.",
+                    "duration": "6 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Deep clean",
-                    "description": "Inside cupboards, ovens, windows and the corners",
+                    "description": "Inside cupboards, oven, fridge and windows.",
                     "duration": "1 day",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Move-in / move-out",
-                    "description": "Empty home, top to bottom, ready for the keys",
-                    "duration": "1 day",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Ironing",
-                    "description": "Washed clothes ironed and folded",
-                    "duration": "2–4 hrs",
                     "price": 0,
                     "from": false
                   }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Our cleans",
+                "heading": "The right clean for your home",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Regular cleans",
+                    "text": "Weekly or fortnightly, same cleaner every time.",
+                    "image": "/images/templates/cleaning-home/dust-1600.webp",
+                    "imageAlt": "Dusting a table in a bright living room",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Deep cleans",
+                    "text": "Ovens, fridges, cupboards and grout.",
+                    "image": "/images/templates/cleaning-home/sink-1600.webp",
+                    "imageAlt": "Cleaning the kitchen sink and tap",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Move-in & move-out",
+                    "text": "Deposit-back cleans for tenants and landlords.",
+                    "image": "/images/templates/cleaning-home/lounge-1600.webp",
+                    "imageAlt": "Finishing the lounge, cushions straightened",
+                    "price": 0,
+                    "linkHref": "/services"
+                  }
                 ]
+              }
+            },
+            {
+              "id": "trust",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Peace of mind",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Vetted & insured",
+                    "text": "ID, references and a criminal check for every cleaner."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "The same cleaner",
+                    "text": "Someone who knows your home and how you like it."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Re-clean guarantee",
+                    "text": "Missed something? We come back within 24 hours."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why Ukhanyo"
               }
             },
             {
@@ -141,58 +278,67 @@
                 "intro": "",
                 "items": [
                   {
-                    "title": "Ask for a quote",
-                    "text": "Tell us the size of your home and the clean you need."
+                    "title": "Book",
+                    "text": "Online or on WhatsApp, in two minutes."
                   },
                   {
-                    "title": "Pick a day",
-                    "text": "We confirm the time and who is coming."
+                    "title": "Confirm",
+                    "text": "We send your cleaner’s name and photo."
                   },
                   {
-                    "title": "Relax",
-                    "text": "Your cleaner arrives with products and equipment."
+                    "title": "Clean",
+                    "text": "They bring everything; you don’t need to be home."
+                  },
+                  {
+                    "title": "Rate",
+                    "text": "Tell us how it went — every visit."
                   }
                 ]
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Why families trust us",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "shield",
-                    "title": "Vetted cleaners",
-                    "text": "References and background checks for everyone we send."
-                  },
-                  {
-                    "icon": "users",
-                    "title": "Same cleaner",
-                    "text": "For regular cleans, the same person each time where possible."
-                  },
-                  {
-                    "icon": "check",
-                    "title": "Happy or we return",
-                    "text": "Missed something? Tell us within 24 hours and we come back."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "team",
+              "id": "cleaners",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "People you’ll be glad to let in",
-                "text": "Introduce your team: how you train them, how long they’ve been with you, and how you look after them.",
-                "image": "/images/templates/cleaning-home/team-1600.webp",
-                "imageAlt": "The cleaning team in uniform",
+                "heading": "Cleaners we’re proud of",
+                "text": "Every cleaner is interviewed, ID-checked, reference-checked and trained by us for two weeks before their first home. They’re employed by us — paid above minimum wage, registered for UIF and covered by our insurance.",
+                "image": "/images/templates/cleaning-home/kitchen-1600.webp",
+                "imageAlt": "Smiling while washing up in the kitchen",
                 "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "How we vet",
+                "buttonHref": "/cleaners",
+                "layout": "overlap",
+                "kicker": "Our cleaners",
+                "image2": "/images/templates/cleaning-home/gloves-1600.webp",
+                "image2Alt": "Rinsing glasses at the sink"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2018",
+                "note": "",
+                "items": [
+                  {
+                    "value": "25,000+",
+                    "label": "homes cleaned"
+                  },
+                  {
+                    "value": "38",
+                    "label": "cleaners on the team"
+                  },
+                  {
+                    "value": "24 hrs",
+                    "label": "re-clean guarantee"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
               }
             },
             {
@@ -200,26 +346,63 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What families say",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need to be home?",
+                    "answer": "No — many clients leave a key or a gate code. Your cleaner checks in and out on WhatsApp."
+                  },
+                  {
+                    "question": "Do you bring products?",
+                    "answer": "Yes, eco-friendly products and all equipment, including a vacuum."
+                  },
+                  {
+                    "question": "What if something breaks?",
+                    "answer": "Tell us within 48 hours; our insurance covers accidental damage."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Keys, products and breakages.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Book your first clean",
-                "text": "Get a price in a few minutes.",
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote"
+                "heading": "Book your first clean.",
+                "text": "Choose a day — we confirm your cleaner on WhatsApp.",
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Booking",
+                "image": "/images/templates/cleaning-home/fold-1600.webp",
+                "imageAlt": "Straightening the duvet in a bright bedroom"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
             }
           ]
         }
@@ -239,131 +422,105 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Cleans and prices",
-                "intro": "",
-                "note": "Prices depend on the size of your home; we confirm before we book.",
-                "items": [
+                "layout": "checklist",
+                "heading": "Regular, deep & move-out cleans",
+                "text": "Weekly upkeep, a spring clean or a deposit-back clean.",
+                "primaryLabel": "Book a clean",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
                   {
-                    "name": "Regular clean",
-                    "description": "Up to 3 bedrooms",
-                    "duration": "4–6 hrs",
-                    "price": 0,
-                    "from": false
+                    "text": "Kitchen wiped top to bottom"
                   },
                   {
-                    "name": "Regular clean, larger home",
-                    "description": "4 bedrooms or more",
-                    "duration": "6–8 hrs",
-                    "price": 0,
-                    "from": false
+                    "text": "Bathrooms scrubbed and shined"
                   },
                   {
-                    "name": "Deep clean",
-                    "description": "Inside cupboards, oven, windows",
-                    "duration": "1 day",
-                    "price": 0,
-                    "from": false
+                    "text": "Floors vacuumed and mopped"
                   },
                   {
-                    "name": "Move-in / move-out",
-                    "description": "Empty home",
-                    "duration": "1 day",
-                    "price": 0,
-                    "from": false
+                    "text": "Beds made, linen changed"
                   },
                   {
-                    "name": "Windows",
-                    "description": "Inside and out, ground floor",
-                    "duration": "2–3 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Ironing",
-                    "description": "Per basket",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
+                    "text": "Dusting, bins and windowsills"
                   }
-                ]
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-home/dust-1600.webp",
+                    "alt": "Dusting a table in a bright living room"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Every regular clean includes"
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "types",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Regular plans",
+                "heading": "Three kinds of clean",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Weekly",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "The same day each week, the same cleaner",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
+                    "icon": "calendar",
+                    "title": "Regular",
+                    "text": "Weekly or fortnightly, the same cleaner each time."
                   },
                   {
-                    "name": "Every two weeks",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "A fresh home twice a month",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
+                    "icon": "sparkles",
+                    "title": "Deep",
+                    "text": "Inside the oven, fridge and cupboards; grout and skirting."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Move-in & move-out",
+                    "text": "Empty homes, cleaned to an agent’s inspection list."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Cleans"
               }
             },
             {
-              "id": "faq",
-              "type": "Faq",
+              "id": "deep",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Questions",
-                "items": [
-                  {
-                    "question": "Do I need to be home?",
-                    "answer": "No. Many clients leave a key or a gate code with us."
-                  },
-                  {
-                    "question": "Do you bring products?",
-                    "answer": "Yes, and equipment. Tell us if you prefer your own products."
-                  },
-                  {
-                    "question": "Are your cleaners insured?",
-                    "answer": "Tell clients here how you cover damage or breakages."
-                  }
-                ]
+                "heading": "What a deep clean adds",
+                "text": "Everything in a regular clean, plus the oven and extractor, inside the fridge and microwave, inside kitchen cupboards, tile grout, skirting boards, light switches, inside windows and sliding-door tracks. Most homes take a full day with two cleaners."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
             }
           ]
         }
       },
       {
-        "key": "quote",
-        "title": "Get a quote",
-        "slug": "quote",
+        "key": "prices",
+        "title": "Prices",
+        "slug": "prices",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -375,9 +532,594 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "checklist",
+                "heading": "Prices",
+                "text": "Fixed prices by number of bedrooms — products included.",
+                "primaryLabel": "Book a clean",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Kitchen wiped top to bottom"
+                  },
+                  {
+                    "text": "Bathrooms scrubbed and shined"
+                  },
+                  {
+                    "text": "Floors vacuumed and mopped"
+                  },
+                  {
+                    "text": "Beds made, linen changed"
+                  },
+                  {
+                    "text": "Dusting, bins and windowsills"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-home/table-1600.webp",
+                    "alt": "Cleaning the dining table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Every regular clean includes"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Price list",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "1–2 bedrooms",
+                    "description": "Regular clean.",
+                    "duration": "4 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "3 bedrooms",
+                    "description": "Regular clean.",
+                    "duration": "5 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "4+ bedrooms",
+                    "description": "Regular clean.",
+                    "duration": "6 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Deep clean",
+                    "description": "Two cleaners, a full day.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Move-out clean",
+                    "description": "Empty home, agent’s checklist.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Ironing",
+                    "description": "Added to any clean, per hour.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Regular plans",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Fortnightly",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Two cleans a month\nSame cleaner\nPause any time",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Start a plan",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Weekly",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Four cleans a month\nSame cleaner\n10% off every clean",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Start a plan",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "cleaners",
+        "title": "Our cleaners",
+        "slug": "cleaners",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "checklist",
+                "heading": "Our cleaners",
+                "text": "Employed, vetted, trained and insured — never a stranger from an app.",
+                "primaryLabel": "Book a clean",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Kitchen wiped top to bottom"
+                  },
+                  {
+                    "text": "Bathrooms scrubbed and shined"
+                  },
+                  {
+                    "text": "Floors vacuumed and mopped"
+                  },
+                  {
+                    "text": "Beds made, linen changed"
+                  },
+                  {
+                    "text": "Dusting, bins and windowsills"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-home/kitchen-1600.webp",
+                    "alt": "Smiling while washing up in the kitchen"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Every regular clean includes"
+              }
+            },
+            {
+              "id": "vetting",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How we vet",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Interview",
+                    "text": "In person, with two references called."
+                  },
+                  {
+                    "title": "Checks",
+                    "text": "ID verified and a criminal record check."
+                  },
+                  {
+                    "title": "Training",
+                    "text": "Two weeks with a senior cleaner."
+                  },
+                  {
+                    "title": "Reviews",
+                    "text": "Every visit rated by the client."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Some of the team",
+                "intro": "Most of our cleaners have been with us for over three years.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "People"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "areas",
+        "title": "Areas",
+        "slug": "areas",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "checklist",
+                "heading": "Where we clean",
+                "text": "The Northern Suburbs of Cape Town.",
+                "primaryLabel": "Book a clean",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Kitchen wiped top to bottom"
+                  },
+                  {
+                    "text": "Bathrooms scrubbed and shined"
+                  },
+                  {
+                    "text": "Floors vacuumed and mopped"
+                  },
+                  {
+                    "text": "Beds made, linen changed"
+                  },
+                  {
+                    "text": "Dusting, bins and windowsills"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-home/lounge-1600.webp",
+                    "alt": "Finishing the lounge, cushions straightened"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Every regular clean includes"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Areas we cover",
+                "intro": "No travel fee in these suburbs.",
+                "areas": [],
+                "note": "Elsewhere? Ask us — a small travel fee may apply.",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "checklist",
+                "heading": "About Ukhanyo",
+                "text": "Ukhanyo means “light” — the feeling of walking into a clean home.",
+                "primaryLabel": "Book a clean",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Kitchen wiped top to bottom"
+                  },
+                  {
+                    "text": "Bathrooms scrubbed and shined"
+                  },
+                  {
+                    "text": "Floors vacuumed and mopped"
+                  },
+                  {
+                    "text": "Beds made, linen changed"
+                  },
+                  {
+                    "text": "Dusting, bins and windowsills"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-home/fold-1600.webp",
+                    "alt": "Straightening the duvet in a bright bedroom"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Every regular clean includes"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I cleaned homes for eight years before starting Ukhanyo. I wanted cleaners to be employed properly and clients to have someone they could trust with their keys — so that’s what we built.",
+                "signature": "Zanele Mbeki, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "homes",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Clean homes",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-home/dust-1600.webp",
+                    "alt": "Dusting a table in a bright living room"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-home/bed-1600.webp",
+                    "alt": "Making a bed with fresh linen"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-home/linen-1600.webp",
+                    "alt": "Smoothing fresh linen on the bed"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-home/sink-1600.webp",
+                    "alt": "Cleaning the kitchen sink and tap"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-home/pillow-1600.webp",
+                    "alt": "Plumping the pillows"
+                  },
+                  {
+                    "src": "/images/templates/cleaning-home/counter-1600.webp",
+                    "alt": "Wiping the kitchen counter"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "checklist",
+                "heading": "FAQs",
+                "text": "Keys, products, pets and payments.",
+                "primaryLabel": "Book a clean",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Kitchen wiped top to bottom"
+                  },
+                  {
+                    "text": "Bathrooms scrubbed and shined"
+                  },
+                  {
+                    "text": "Floors vacuumed and mopped"
+                  },
+                  {
+                    "text": "Beds made, linen changed"
+                  },
+                  {
+                    "text": "Dusting, bins and windowsills"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/cleaning-home/wipe-1600.webp",
+                    "alt": "Wiping a surface with a yellow glove"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Every regular clean includes"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need to be home?",
+                    "answer": "No — leave a key or a gate code."
+                  },
+                  {
+                    "question": "Do you bring products?",
+                    "answer": "Yes, and all equipment."
+                  },
+                  {
+                    "question": "Do you clean with pets at home?",
+                    "answer": "Yes — just tell us about them."
+                  },
+                  {
+                    "question": "What if something breaks?",
+                    "answer": "Our insurance covers accidental damage."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Card or EFT after each clean, or monthly for plans."
+                  },
+                  {
+                    "question": "Can I cancel?",
+                    "answer": "Free up to 24 hours before."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a clean",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -385,8 +1127,8 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Get a quote",
-                "intro": "A few details and we’ll send a price.",
+                "heading": "Book a clean",
+                "intro": "Tell us about your home — we confirm your cleaner on WhatsApp.",
                 "services": [
                   {
                     "name": "Regular clean"
@@ -395,35 +1137,41 @@
                     "name": "Deep clean"
                   },
                   {
-                    "name": "Move-in / move-out"
+                    "name": "Move-in or move-out"
                   },
                   {
-                    "name": "Ironing"
+                    "name": "Weekly plan"
                   },
                   {
-                    "name": "Windows"
+                    "name": "Fortnightly plan"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Get my price",
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "Book my clean",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
+                    "label": "Suburb",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
                     "label": "Bedrooms",
                     "type": "choice",
-                    "choices": "1, 2, 3, 4, 5 or more",
+                    "choices": "1–2, 3, 4+",
                     "required": "yes"
                   },
                   {
-                    "label": "Bathrooms",
-                    "type": "choice",
-                    "choices": "1, 2, 3, 4 or more",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Preferred date",
+                    "label": "Preferred day",
                     "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Any pets?",
+                    "type": "yesno",
                     "choices": "",
                     "required": "no"
                   }
@@ -431,24 +1179,12 @@
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
-              "version": 1,
-              "props": {
-                "heading": "Areas we clean",
-                "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
-              }
-            },
-            {
               "id": "contact",
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Questions? WhatsApp us.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -459,11 +1195,291 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Regular, deep and move-out cleans across Bellville, Durbanville and the Northern Suburbs — vetted cleaners, our own products, and a re-clean if anything’s missed."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ukhanyo Home Cleaning",
+      "place": "Bellville",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "1–2 bedrooms",
+              "description": "Regular clean, about 4 hours.",
+              "duration": "4 hrs",
+              "price": 42000,
+              "from": false
+            },
+            {
+              "name": "3 bedrooms",
+              "description": "Regular clean, about 5 hours.",
+              "duration": "5 hrs",
+              "price": 52000,
+              "from": false
+            },
+            {
+              "name": "4+ bedrooms",
+              "description": "Regular clean, about 6 hours.",
+              "duration": "6 hrs",
+              "price": 65000,
+              "from": true
+            },
+            {
+              "name": "Deep clean",
+              "description": "Inside cupboards, oven, fridge and windows.",
+              "duration": "1 day",
+              "price": 145000,
+              "from": true
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "Regular cleans",
+              "text": "Weekly or fortnightly, same cleaner every time.",
+              "image": "/images/templates/cleaning-home/dust-1600.webp",
+              "imageAlt": "Dusting a table in a bright living room",
+              "price": 42000,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Deep cleans",
+              "text": "Ovens, fridges, cupboards and grout.",
+              "image": "/images/templates/cleaning-home/sink-1600.webp",
+              "imageAlt": "Cleaning the kitchen sink and tap",
+              "price": 145000,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Move-in & move-out",
+              "text": "Deposit-back cleans for tenants and landlords.",
+              "image": "/images/templates/cleaning-home/lounge-1600.webp",
+              "imageAlt": "Finishing the lounge, cushions straightened",
+              "price": 165000,
+              "linkHref": "/services"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Thandeka has cleaned for us every Tuesday for three years. She knows our home better than we do.",
+              "name": "The Jacobs family",
+              "detail": "Durbanville",
+              "rating": 5
+            },
+            {
+              "quote": "Our move-out clean got the full deposit back. The agent was impressed.",
+              "name": "Ruan P.",
+              "detail": "Move-out, Bellville",
+              "rating": 5
+            },
+            {
+              "quote": "Booking on WhatsApp takes a minute and they never miss a week.",
+              "name": "Ayanda N.",
+              "detail": "Brackenfell",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        },
+        "services:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        },
+        "prices:prices": {
+          "items": [
+            {
+              "name": "1–2 bedrooms",
+              "description": "Regular clean.",
+              "duration": "4 hrs",
+              "price": 42000,
+              "from": false
+            },
+            {
+              "name": "3 bedrooms",
+              "description": "Regular clean.",
+              "duration": "5 hrs",
+              "price": 52000,
+              "from": false
+            },
+            {
+              "name": "4+ bedrooms",
+              "description": "Regular clean.",
+              "duration": "6 hrs",
+              "price": 65000,
+              "from": true
+            },
+            {
+              "name": "Deep clean",
+              "description": "Two cleaners, a full day.",
+              "duration": "1 day",
+              "price": 145000,
+              "from": true
+            },
+            {
+              "name": "Move-out clean",
+              "description": "Empty home, agent’s checklist.",
+              "duration": "1 day",
+              "price": 165000,
+              "from": true
+            },
+            {
+              "name": "Ironing",
+              "description": "Added to any clean, per hour.",
+              "duration": "1 hr",
+              "price": 9000,
+              "from": false
+            }
+          ]
+        },
+        "prices:plans": {
+          "items": [
+            {
+              "name": "Fortnightly",
+              "price": 84000,
+              "from": false,
+              "inclusions": "Two cleans a month\nSame cleaner\nPause any time",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Start a plan",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Weekly",
+              "price": 151000,
+              "from": false,
+              "inclusions": "Four cleans a month\nSame cleaner\n10% off every clean",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Start a plan",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        },
+        "cleaners:team": {
+          "people": [
+            {
+              "name": "Thandeka M.",
+              "role": "Senior cleaner",
+              "bio": "Trains every new cleaner.",
+              "photo": "/images/templates/cleaning-home/hero-1600.webp"
+            },
+            {
+              "name": "Nomsa K.",
+              "role": "Deep-clean lead",
+              "bio": "Ovens are her speciality.",
+              "photo": "/images/templates/cleaning-home/kitchen-1600.webp"
+            },
+            {
+              "name": "Lindiwe S.",
+              "role": "Regular cleans",
+              "bio": "Durbanville and Edgemead.",
+              "photo": "/images/templates/cleaning-home/bedroom-1600.webp"
+            }
+          ]
+        },
+        "cleaners:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        },
+        "areas:areas": {
+          "areas": [
+            {
+              "name": "Bellville"
+            },
+            {
+              "name": "Durbanville"
+            },
+            {
+              "name": "Brackenfell"
+            },
+            {
+              "name": "Parow"
+            },
+            {
+              "name": "Goodwood"
+            },
+            {
+              "name": "Kuils River"
+            },
+            {
+              "name": "Edgemead"
+            },
+            {
+              "name": "Tygervalley"
+            },
+            {
+              "name": "Plattekloof"
+            },
+            {
+              "name": "Welgemoed"
+            }
+          ]
+        },
+        "areas:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        },
+        "about:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        },
+        "faqs:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        },
+        "booking:contact": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "079 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Serving Bellville, Durbanville and the Northern Suburbs",
+          "phone": "021 000 0055",
+          "whatsapp": "079 000 0055",
+          "email": "hello@ukhanyocleaning.co.za",
+          "hours": "Mon–Sat 07:30–17:00"
+        }
+      }
+    }
   }
 }

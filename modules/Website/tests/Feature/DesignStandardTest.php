@@ -36,6 +36,7 @@ const UPGRADED_DESIGNS = [
     'law-firm', 'accounting-practice', 'business-services',
     'mechanics-workshop', 'mechanics-panel-auto-electrical', 'mechanics-tyres-fitment',
     'carwash-drive-in', 'carwash-detailing', 'carwash-mobile',
+    'cleaning-home', 'cleaning-commercial', 'cleaning-specialist',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */
