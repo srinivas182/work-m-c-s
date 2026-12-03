@@ -14,6 +14,7 @@ return [
     'every' => [
         'permissions:sync',
         'packages:install-defaults', // Sprint 66: Start, Grow and Pro on a new installation; nothing once any package exists
+        'directory:samples --if-empty', // Sprint 67: sample businesses on a new server's directory, once; HQ removes them in Admin
     ],
     'once' => [
         '0.14.0' => ['crm:link-existing'],

@@ -116,3 +116,32 @@ it('lets the owner set their area or leave the directory', function () {
     expect(Listing::query()->findOrFail($this->glow->id)->visible)->toBeFalse();
     $this->get('https://'.config('wurk.domains.root').'/b/glow-salon')->assertNotFound();
 });
+
+it('closes the whole directory with HQ’s switch: pages, menu link and sitemap — listings are kept', function () {
+    app(Directory::class)->refreshAll();
+    $root = 'http://'.config('wurk.domains.root');
+    $this->get($root.'/find')->assertOk()->assertInertia(fn (Assert $p) => $p->where('directoryOn', true));
+    $admin = $this->staffWithRole('super-admin');
+    $this->actingAs($admin)->get($this->admin('/directory'))->assertOk()->assertInertia(fn (Assert $p) => $p->component('Marketing::Admin/Directory')->where('on', true)->where('listed', 2));
+
+    $this->actingAs($admin)->put($this->admin('/directory'), ['on' => false])->assertSessionHas('status');
+    auth()->logout();
+    $this->get($root.'/find')->assertNotFound();
+    $this->get($root.'/b/glow-salon')->assertNotFound();
+    $this->get($root.'/pricing')->assertInertia(fn (Assert $p) => $p->where('directoryOn', false));
+    $this->get($root.'/sitemap.xml')->assertDontSee('/find')->assertSee('/guides');
+    expect(Listing::query()->where('visible', true)->count())->toBe(2);
+});
+
+it('marks a sample business as one: no phone numbers, no structured data, not indexed, not in the sitemap', function () {
+    $sample = $this->createTenant('sample-corner-shop', name: 'Corner Fresh Spaza');
+    directoryFacts(['category' => 'spaza-grocery', 'sample-corner-shop' => ['name' => 'Corner Fresh Spaza', 'about' => 'Fresh bread every morning.',
+        'address' => 'Tembisa', 'phone' => '011 000 0000', 'whatsapp' => '082 000 0000', 'services' => []]]);
+    app(Directory::class)->refresh(app(TenantDirectory::class)->findByHandle('sample-corner-shop'));
+    $root = 'http://'.config('wurk.domains.root');
+
+    $this->get($root.'/b/sample-corner-shop')->assertOk()->assertHeader('X-Robots-Tag', 'noindex')
+        ->assertInertia(fn (Assert $p) => $p->where('listing.sample', true)->where('listing.phone', null)->where('listing.whatsapp', null));
+    $this->get($root.'/sitemap.xml')->assertDontSee('sample-corner-shop');
+    expect($sample)->not->toBeNull();
+});

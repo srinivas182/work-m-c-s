@@ -561,6 +561,36 @@ export default function Home(props: HomeProps) {
           26 industries. Each one set up the way that business really works.
         </h2>
         <Industries photos={props.industryPhotos} />
+        {props.directoryOn && (
+          <form
+            action="/find"
+            role="search"
+            aria-label="Find a local business"
+            className="mt-10 flex flex-wrap items-center gap-3 rounded-[22px] bg-[#1A1433] p-5 text-white sm:p-6"
+          >
+            <p className="font-display min-w-56 flex-1 text-xl font-bold">
+              Looking for a local business?
+              <span className="block text-[15px] font-normal text-white/75">
+                Find salons, mechanics, tutors and more near you — free.
+              </span>
+            </p>
+            <label className="sr-only" htmlFor="find-q">
+              What are you looking for?
+            </label>
+            <input
+              id="find-q"
+              name="q"
+              placeholder="e.g. braids, plumber, crèche"
+              className="min-h-12 min-w-0 flex-1 rounded-full bg-white px-5 text-[15px] text-[#1A1433] placeholder:text-[#6B6584]"
+            />
+            <button
+              type="submit"
+              className="min-h-12 rounded-full bg-[#FFB020] px-6 text-[15px] font-bold text-[#1A1433] hover:bg-[#FFC24D]"
+            >
+              Find a business
+            </button>
+          </form>
+        )}
       </section>
 
       <section
@@ -577,6 +607,16 @@ export default function Home(props: HomeProps) {
         >
           Stop juggling WhatsApp groups, notebooks and five different apps.
         </h2>
+        <p className="mt-3 max-w-2xl text-[17px] text-[#4D4766]">
+          Get found, get booked, sell more, keep customers coming back, and run your money and your
+          team — over 75 features, each set up for your trade.{' '}
+          <a
+            href="/pricing#compare"
+            className="font-semibold text-[#5A39D8] underline underline-offset-4"
+          >
+            See everything in each package
+          </a>
+        </p>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           <div className="grid content-center gap-3 rounded-[22px] bg-[#5A39D8] p-7 text-white md:col-span-2">
             <p className="font-display max-w-xl text-[26px] leading-tight font-extrabold">

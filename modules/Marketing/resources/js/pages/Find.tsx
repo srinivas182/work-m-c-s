@@ -14,6 +14,8 @@ interface Card {
   reviews: number;
   from: number | null;
   next: string | null;
+  /** A sample business on a new server (Sprint 67), shown as one. */
+  sample?: boolean;
 }
 
 interface Props extends SiteProps {
@@ -115,6 +117,11 @@ export default function Find(props: Props) {
                   <a href={`/b/${c.handle}`} className="hover:underline">
                     {c.name}
                   </a>
+                  {c.sample && (
+                    <span className="ml-2 inline-block rounded-full bg-[#FFF1D6] px-2 py-0.5 align-middle text-xs font-bold text-[#7A4A00]">
+                      Sample
+                    </span>
+                  )}
                 </h2>
                 <p className="text-sm text-[#4D4766]">
                   {[c.trade, c.area].filter(Boolean).join(' · ')}

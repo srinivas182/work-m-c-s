@@ -6,10 +6,14 @@ namespace Wurk\Marketing;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
+use Wurk\Marketing\Console\DirectorySamplesCommand;
 use Wurk\Marketing\Console\RefreshDirectoryCommand;
 use Wurk\Marketing\Console\WriteGuidesCommand;
 use Wurk\Marketing\Contracts\NearbyPrices;
+use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Sales\ContactWurkTool;
+use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndexNowPings;
 use Wurk\Marketing\Support\ListingPrices;
@@ -17,7 +21,9 @@ use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\SalesTools;
 use Wurk\Platform\Contracts\SearchPings;
+use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Events\TenantProvisioned;
 
 final class MarketingServiceProvider extends ModuleServiceProvider
@@ -41,6 +47,7 @@ final class MarketingServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Marketing site', 'route' => 'admin.site', 'icon' => 'globe', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 58],
+            ['label' => 'Business directory', 'route' => 'admin.directory', 'icon' => 'map-pin', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59],
             ['label' => 'Directory listing', 'route' => 'tenant.listing', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 106], // 34
             ['label' => 'Guides', 'route' => 'admin.guides', 'icon' => 'book-open', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 32
         ];
@@ -55,10 +62,27 @@ final class MarketingServiceProvider extends ModuleServiceProvider
             $s->command('marketing:directory-refresh')->dailyAt('02:40')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 34
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class]);
+            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class, DirectorySamplesCommand::class]);
         }
         // WURK's sales assistant (19.5) hands over to WURK through the contact form.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(ContactWurkTool::class));
+        // Today (Sprint 67): the owner's free directory listing — live, or what it still needs.
+        $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('directory', 900, function (string $identityId): ?array {
+            if (! app(Directories::class)->businessesOn() || ! Gate::allows('website.edit')) {
+                return null;
+            }
+            $l = Listing::query()->find(app(TenantContext::class)->id());
+            if ($l === null || ! $l->listed) {
+                return null; // switched off by the owner: not nagged about it
+            }
+            $root = (string) config('wurk.domains.root');
+
+            return ['title' => __('Your directory listing'), 'link' => ['label' => __('Manage'), 'url' => route('tenant.listing')],
+                'items' => [['id' => 'listing', 'title' => $l->visible ? __('Live: :site/b/:handle', ['site' => $root, 'handle' => $l->handle]) : __('Not showing yet'),
+                    'detail' => $l->visible ? __('People searching on :site/find can find you, call you and book — free.', ['site' => $root])
+                        : __('It shows once your website is published.'),
+                    'time' => null, 'badge' => $l->visible ? __('Free') : null, 'url' => $l->visible ? 'https://'.$root.'/b/'.$l->handle : route('tenant.listing'), 'actions' => []]]];
+        }));
         // 28.1: a business signed up by someone who saw one of the home page's headlines counts for that headline.
         Event::listen(TenantProvisioned::class, function (): void {
             $request = request();

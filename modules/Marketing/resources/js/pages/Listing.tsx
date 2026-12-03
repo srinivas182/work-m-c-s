@@ -18,6 +18,8 @@ interface Props extends SiteProps {
     rating: number | null;
     reviews: number;
     services: { name: string; price: number; from: boolean }[];
+    /** Sprint 67: a sample business on a new server. */
+    sample?: boolean;
   };
 }
 
@@ -52,6 +54,11 @@ export default function Listing(props: Props) {
           />
         )}
         <h1 className="font-display mt-6 text-4xl font-extrabold tracking-[-0.03em]">{l.name}</h1>
+        {l.sample && (
+          <p className="mt-2 w-fit rounded-full bg-[#FFF1D6] px-3 py-1 text-sm font-semibold text-[#7A4A00]">
+            Sample business — shown to give you an idea of the directory
+          </p>
+        )}
         <p className="mt-2 text-[#4D4766]">
           {[l.tradeName, l.area].filter(Boolean).join(' · ')}
           {l.rating !== null &&
