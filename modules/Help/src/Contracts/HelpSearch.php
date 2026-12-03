@@ -16,4 +16,7 @@ interface HelpSearch
 
     /** Count a how-to question nothing answered (by its words only, as unanswered searches are), so WURK writes it next. */
     public function missed(string $question): void;
+
+    /** Sprint 70: how many articles are published (WURK's website links to the help centre only once it has some). */
+    public function publishedCount(): int;
 }

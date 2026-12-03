@@ -102,7 +102,7 @@ it('writes structured data, the canonical address and ownership codes into the p
 it('shows each visitor one headline, counts the visit, and keeps it in a cookie the sign-up address can read (28.1)', function () {
     sellStart();
     $first = $this->get(rootUrl('/'))->assertOk()->assertInertia(fn (Assert $p) => $p->component('Marketing::Home')
-        ->has('faq', 6)->where('foundingLeft', 1000)->where('whatsapp', null)->where('helpUrl', 'https://'.config('wurk.domains.help').'/'));
+        ->has('faq', 6)->where('foundingLeft', 1000)->where('whatsapp', null)->where('helpUrl', null)); // 70: no help centre link until it has articles
     $cookie = collect($first->headers->getCookies())->first(fn ($c) => $c->getName() === HeadlineTest::COOKIE);
     expect($cookie)->not->toBeNull()->and($cookie->getDomain())->toBe('.'.config('wurk.domains.root'))->and($cookie->getValue())->toBeIn(['a', 'b']);
 

@@ -155,12 +155,12 @@ export function Site({
   influencersOn = false,
 }: SiteProps & { title?: string; description: string; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
+  // Sprint 70: the two directories by names that invite people in; help and questions live in the footer.
   const nav = [
     { href: '/#features', label: 'Features' },
     { href: '/pricing', label: 'Pricing' },
-    { href: '/faq', label: 'Questions' },
-    ...(directoryOn ? [{ href: '/find', label: 'Find a business' }] : []),
-    ...(helpUrl ? [{ href: helpUrl, label: 'Help' }] : []),
+    ...(directoryOn ? [{ href: '/find', label: 'Shop Local' }] : []),
+    ...(influencersOn ? [{ href: '/influencers', label: 'Creators' }] : []),
   ];
   return (
     // Always light (Sprint 18.5a): the marketing design is light-only.
@@ -323,21 +323,21 @@ export function Site({
               Pricing
             </Link>
             <Link href="/faq" className="hover:text-[#1A1433]">
-              Questions
+              Help &amp; questions
             </Link>
             {helpUrl && (
               <a href={helpUrl} className="hover:text-[#1A1433]">
-                Help centre
+                Step-by-step guides
               </a>
             )}
             {directoryOn && (
               <Link href="/find" className="hover:text-[#1A1433]">
-                Find a local business
+                Shop Local
               </Link>
             )}
             {influencersOn && (
               <Link href="/influencers" className="hover:text-[#1A1433]">
-                Local influencers
+                Creators
               </Link>
             )}
             <Link href="/contact" className="hover:text-[#1A1433]">
