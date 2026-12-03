@@ -3,13 +3,14 @@
   "key": "security-guarding",
   "name": "Guarding services",
   "position": 2,
-  "description": "Corporate and disciplined: guarding for sites, events and estates, with clear contracts.",
+  "description": "Signature portrait: a guarding company — two portraits of officers on duty, guarding for sites, estates and events, how officers are trained and supervised, compliance documents and a site assessment.",
   "definition": {
     "branding": {
       "primary": "#1E3A8A",
-      "secondary": "#F59E0B",
-      "font_pairing": "modern",
-      "corners": "soft"
+      "secondary": "#EAB308",
+      "font_pairing": "office",
+      "corners": "soft",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -19,12 +20,37 @@
           "page": "services"
         },
         {
-          "label": "Risk assessment",
+          "label": "Estates",
           "type": "page",
-          "page": "quote"
+          "page": "estates"
+        },
+        {
+          "label": "Events",
+          "type": "page",
+          "page": "events"
+        },
+        {
+          "label": "Our people",
+          "type": "page",
+          "page": "people"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Site assessment",
+          "type": "page",
+          "page": "assessment"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Security guarding for sites, estates and events",
-        "seo_description": null,
+        "seo_title": "Security guarding and KZN — {{business}}",
+        "seo_description": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal: PSIRA-graded officers, supervised every shift, with daily reports and full compliance.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Request a risk assessment",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,84 +95,227 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Trained officers. Accountable service.",
-                "text": "Guarding for offices, construction sites, estates, schools and events — supervised around the clock.",
-                "primaryLabel": "Request a risk assessment",
-                "primaryHref": "/quote",
-                "secondaryLabel": "Services",
+                "layout": "portrait",
+                "heading": "Disciplined. Visible. On time.",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — trained, graded officers, supervised every shift, with a report you can read every morning.",
+                "primaryLabel": "Book a site assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Our services",
                 "secondaryHref": "/services",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/security-guarding/hero-1600.webp",
-                    "alt": "A uniformed security officer at a site entrance"
+                    "text": "PSIRA-graded officers"
+                  },
+                  {
+                    "text": "A supervisor visits every shift"
+                  },
+                  {
+                    "text": "Site assessment within 48 hours"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/lead-1600.webp",
+                    "alt": "A senior officer on duty, smiling"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/post-1600.webp",
+                    "alt": "An officer at his post"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Guarding · Durban"
               }
             },
             {
               "id": "sectors",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Residential estates"
+                  },
+                  {
+                    "text": "Office parks"
+                  },
+                  {
+                    "text": "Construction sites"
+                  },
+                  {
+                    "text": "Schools"
+                  },
+                  {
+                    "text": "Retail"
+                  },
+                  {
+                    "text": "Events"
+                  },
+                  {
+                    "text": "Warehouses"
+                  },
+                  {
+                    "text": "Hospitals"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Services",
+                "heading": "Guarding for every site",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Estates & complexes",
+                    "text": "Access control, patrols and visitor logs.",
+                    "image": "/images/templates/security-guarding/hand-1600.webp",
+                    "imageAlt": "An officer at the gate",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Business & industrial",
+                    "text": "Gatehouses, stock protection and searches.",
+                    "image": "/images/templates/security-guarding/look-1600.webp",
+                    "imageAlt": "An officer watching the entrance",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Events",
+                    "text": "Crowd control, access and VIP protection.",
+                    "image": "/images/templates/security-guarding/event-1600.webp",
+                    "imageAlt": "An event officer in a high-vis vest watching the crowd",
+                    "price": 0,
+                    "linkHref": "/events"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "standard",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Who we protect",
+                "heading": "The Ubhaqa standard",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "star",
-                    "title": "Commercial",
-                    "text": "Offices, retail and warehouses."
-                  },
-                  {
-                    "icon": "pin",
-                    "title": "Construction",
-                    "text": "Sites, plant and materials."
+                    "icon": "award",
+                    "title": "Graded and trained",
+                    "text": "PSIRA grades C to A, plus our own training."
                   },
                   {
                     "icon": "users",
-                    "title": "Events",
-                    "text": "Access control and crowd management."
+                    "title": "Supervised",
+                    "text": "A supervisor visits every site, every shift."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Reported",
+                    "text": "An electronic patrol report every morning."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Standards"
               }
             },
             {
-              "id": "how",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "How we start",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Risk assessment",
-                    "text": "We visit and assess the site."
-                  },
-                  {
-                    "title": "Proposal",
-                    "text": "Officers, shifts and costs in writing."
-                  },
-                  {
-                    "title": "Deployment",
-                    "text": "Officers briefed and supervised from day one."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "events",
+              "id": "training",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Events and crowds",
-                "text": "Describe your event security: access control, crowd management and first aid.",
-                "image": "/images/templates/security-guarding/events-1600.webp",
-                "imageAlt": "Security staff at an event",
+                "heading": "Officers we’re proud of",
+                "text": "Every officer is PSIRA-registered, vetted, trained in first aid and fire-fighting, and paid on time. Many have been with us for more than five years — so the faces at your gate stay the same.",
+                "image": "/images/templates/security-guarding/proud-1600.webp",
+                "imageAlt": "An officer standing proud in uniform",
                 "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "Our people",
+                "buttonHref": "/people",
+                "layout": "overlap",
+                "kicker": "Our people",
+                "image2": "/images/templates/security-guarding/radio-1600.webp",
+                "image2Alt": "An officer checking in on the radio"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Today",
+                "note": "",
+                "items": [
+                  {
+                    "value": "850",
+                    "label": "officers"
+                  },
+                  {
+                    "value": "120",
+                    "label": "sites guarded"
+                  },
+                  {
+                    "value": "96%",
+                    "label": "contracts renewed"
+                  },
+                  {
+                    "value": "Level 1",
+                    "label": "B-BBEE contributor"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "duty",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "On duty",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/patrol-1600.webp",
+                    "alt": "Two officers on a foot patrol"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/duo-1600.webp",
+                    "alt": "A supervisor with an officer"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/side-1600.webp",
+                    "alt": "An officer smiling at a colleague"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/talk-1600.webp",
+                    "alt": "An officer giving directions"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/crowd-1600.webp",
+                    "alt": "A crowd at an outdoor event"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/close-1600.webp",
+                    "alt": "An officer’s uniform and radio"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "On duty"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
@@ -159,35 +329,76 @@
                   {
                     "name": "PSIRA",
                     "logo": "",
-                    "detail": "Company and officers registered"
-                  },
-                  {
-                    "name": "COIDA & UIF",
-                    "logo": "",
-                    "detail": "All staff registered"
+                    "detail": "Registered provider"
                   },
                   {
                     "name": "B-BBEE",
                     "logo": "",
-                    "detail": "Add your level"
+                    "detail": "Level 1 contributor"
+                  },
+                  {
+                    "name": "COIDA",
+                    "logo": "",
+                    "detail": "Letter of good standing"
+                  },
+                  {
+                    "name": "UIF",
+                    "logo": "",
+                    "detail": "Registered"
                   }
                 ]
               }
             },
             {
-              "id": "clients",
-              "type": "Logos",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Clients",
-                "items": []
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How is a guarding contract priced?",
+                    "answer": "Per officer per shift, by grade — after a free site assessment."
+                  },
+                  {
+                    "question": "What if an officer doesn’t arrive?",
+                    "answer": "A relief officer is sent within an hour, at no extra cost."
+                  },
+                  {
+                    "question": "Can you take over our current guards?",
+                    "answer": "Yes, in line with section 197 of the Labour Relations Act."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Pricing, relief and takeovers.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "assess",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book a free site assessment.",
+                "text": "A written proposal within five working days.",
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "layout": "photo",
+                "kicker": "Assessment",
+                "image": "/images/templates/security-guarding/patrol-1600.webp",
+                "imageAlt": "Two officers on a foot patrol"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
             }
           ]
         }
@@ -207,89 +418,135 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Request a risk assessment",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Our services",
+                "text": "Estates, business sites and construction.",
+                "primaryLabel": "Book a site assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Our services",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "PSIRA-graded officers"
+                  },
+                  {
+                    "text": "A supervisor visits every shift"
+                  },
+                  {
+                    "text": "Site assessment within 48 hours"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/hand-1600.webp",
+                    "alt": "An officer at the gate"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/look-1600.webp",
+                    "alt": "An officer watching the entrance"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "serv",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
                 "heading": "Services",
                 "intro": "",
-                "note": "Quoted per site after a risk assessment.",
                 "items": [
                   {
-                    "name": "Static guarding",
-                    "description": "Day and night shifts",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "home",
+                    "title": "Access control",
+                    "text": "Visitor logs, ID scanning and gate management."
                   },
                   {
-                    "name": "Access control",
-                    "description": "Gates, visitors and vehicles",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "eye",
+                    "title": "Patrols",
+                    "text": "Foot and vehicle patrols with electronic checkpoints."
                   },
                   {
-                    "name": "Patrols",
-                    "description": "On foot or vehicle",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Event security",
-                    "description": "Per event",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Supervision",
-                    "description": "Site checks and reports",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "shield",
+                    "title": "Asset protection",
+                    "text": "Gatehouses, stock counts and searches."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
               }
             },
             {
-              "id": "faq",
-              "type": "Faq",
+              "id": "rates",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Guide rates",
+                "intro": "",
+                "note": "",
                 "items": [
                   {
-                    "question": "Are officers armed?",
-                    "answer": "Say which grades and whether armed officers are available."
+                    "name": "Grade C officer",
+                    "description": "Per 12-hour shift.",
+                    "duration": "12 hrs",
+                    "price": 0,
+                    "from": false
                   },
                   {
-                    "question": "How do you supervise?",
-                    "answer": "Explain patrol checks, reports and supervisors."
+                    "name": "Grade B officer",
+                    "description": "Per 12-hour shift, supervisor.",
+                    "duration": "12 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Event officer",
+                    "description": "Per 8-hour event shift.",
+                    "duration": "8 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Armed officer",
+                    "description": "Per 12-hour shift.",
+                    "duration": "12 hrs",
+                    "price": 0,
+                    "from": false
                   }
-                ]
+                ],
+                "layout": "columns",
+                "kicker": "Rates"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
             }
           ]
         }
       },
       {
-        "key": "quote",
-        "title": "Risk assessment",
-        "slug": "quote",
+        "key": "estates",
+        "title": "Estates",
+        "slug": "estates",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -301,9 +558,524 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Request a risk assessment",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Estates & complexes",
+                "text": "Access control, patrols and residents who feel safe.",
+                "primaryLabel": "Book a site assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Our services",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "PSIRA-graded officers"
+                  },
+                  {
+                    "text": "A supervisor visits every shift"
+                  },
+                  {
+                    "text": "Site assessment within 48 hours"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/patrol-1600.webp",
+                    "alt": "Two officers on a foot patrol"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/hand-1600.webp",
+                    "alt": "An officer at the gate"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "estate",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "An estate contract",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Assessment",
+                    "text": "Gates, perimeter and blind spots."
+                  },
+                  {
+                    "title": "Plan",
+                    "text": "Officers, shifts and patrol routes."
+                  },
+                  {
+                    "title": "Handover",
+                    "text": "Introductions to the HOA and residents."
+                  },
+                  {
+                    "title": "Monthly review",
+                    "text": "Incidents, trends and improvements."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "visitors",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Visitor management",
+                "text": "Our officers log every visitor and contractor on a tablet, scan driver’s licences where the estate allows it, and share a daily access report with the managing agent."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "events",
+        "title": "Events",
+        "slug": "events",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Event security",
+                "text": "Concerts, festivals, conferences and weddings.",
+                "primaryLabel": "Book a site assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Our services",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "PSIRA-graded officers"
+                  },
+                  {
+                    "text": "A supervisor visits every shift"
+                  },
+                  {
+                    "text": "Site assessment within 48 hours"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/event-1600.webp",
+                    "alt": "An event officer in a high-vis vest watching the crowd"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/side-1600.webp",
+                    "alt": "An officer smiling at a colleague"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "ev",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Event services",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "users",
+                    "title": "Crowd control",
+                    "text": "Trained stewards and response teams."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Access control",
+                    "text": "Ticket checks, searches and accreditation."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "VIP protection",
+                    "text": "Close protection for artists and guests."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Events"
+              }
+            },
+            {
+              "id": "events",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Events",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/event-1600.webp",
+                    "alt": "An event officer in a high-vis vest watching the crowd"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/crowd-1600.webp",
+                    "alt": "A crowd at an outdoor event"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/barrier-1600.webp",
+                    "alt": "A barrier at an event entrance"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/talk-1600.webp",
+                    "alt": "An officer giving directions"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "people",
+        "title": "Our people",
+        "slug": "people",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "Our people",
+                "text": "Trained, graded, supervised — and paid on time.",
+                "primaryLabel": "Book a site assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Our services",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "PSIRA-graded officers"
+                  },
+                  {
+                    "text": "A supervisor visits every shift"
+                  },
+                  {
+                    "text": "Site assessment within 48 hours"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/proud-1600.webp",
+                    "alt": "An officer standing proud in uniform"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/radio-1600.webp",
+                    "alt": "An officer checking in on the radio"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "train",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Every officer’s training",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "PSIRA grade",
+                    "text": "Grades C to A."
+                  },
+                  {
+                    "title": "First aid & fire",
+                    "text": "Level 1, refreshed yearly."
+                  },
+                  {
+                    "title": "Site induction",
+                    "text": "Your rules, your risks."
+                  },
+                  {
+                    "title": "Monthly drills",
+                    "text": "Response and emergency drills."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "About Ubhaqa",
+                "text": "“Ubhaqa” means the torch. We’ve lit the way since 2005.",
+                "primaryLabel": "Book a site assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Our services",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "PSIRA-graded officers"
+                  },
+                  {
+                    "text": "A supervisor visits every shift"
+                  },
+                  {
+                    "text": "Site assessment within 48 hours"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/duo-1600.webp",
+                    "alt": "A supervisor with an officer"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/lead-1600.webp",
+                    "alt": "A senior officer on duty, smiling"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I started as a Grade E officer at a Durban warehouse. Now I run 850 officers — and I still visit sites at night, because that’s where the job is done.",
+                "signature": "Sibusiso Mthembu, managing director",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "portrait",
+                "heading": "FAQs",
+                "text": "Contracts, grades, relief and compliance.",
+                "primaryLabel": "Book a site assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Our services",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "PSIRA-graded officers"
+                  },
+                  {
+                    "text": "A supervisor visits every shift"
+                  },
+                  {
+                    "text": "Site assessment within 48 hours"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-guarding/close-1600.webp",
+                    "alt": "An officer’s uniform and radio"
+                  },
+                  {
+                    "src": "/images/templates/security-guarding/talk-1600.webp",
+                    "alt": "An officer giving directions"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Pricing?",
+                    "answer": "Per officer per shift, by grade."
+                  },
+                  {
+                    "question": "Relief officers?",
+                    "answer": "Within an hour."
+                  },
+                  {
+                    "question": "Takeovers?",
+                    "answer": "Yes, section 197."
+                  },
+                  {
+                    "question": "Compliance documents?",
+                    "answer": "PSIRA, B-BBEE, COIDA, UIF and insurance."
+                  },
+                  {
+                    "question": "Reports?",
+                    "answer": "Every morning, electronically."
+                  },
+                  {
+                    "question": "Contract length?",
+                    "answer": "Usually 12 months."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "assessment",
+        "title": "Site assessment",
+        "slug": "assessment",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a site assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -311,32 +1083,32 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Request a risk assessment",
-                "intro": "Tell us about the site.",
+                "heading": "Book a free site assessment",
+                "intro": "Tell us about the site — we’ll visit within 48 hours.",
                 "services": [
                   {
-                    "name": "Office"
+                    "name": "Residential estate"
                   },
                   {
-                    "name": "Construction"
+                    "name": "Office or business"
                   },
                   {
-                    "name": "Estate"
-                  },
-                  {
-                    "name": "School"
+                    "name": "Construction site"
                   },
                   {
                     "name": "Event"
+                  },
+                  {
+                    "name": "Other"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Request",
+                "submitLabel": "Book my assessment",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Company",
+                    "label": "Company or estate name",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
@@ -348,7 +1120,7 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Officers needed (if known)",
+                    "label": "Officers you think you need",
                     "type": "short",
                     "choices": "",
                     "required": "no"
@@ -361,8 +1133,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Our operations desk.",
+                "heading": "Talk to us",
+                "intro": "Operations 24/7.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -373,11 +1145,165 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Guarding for estates, offices, construction sites and events across KwaZulu-Natal — PSIRA-graded officers, supervised every shift, with every compliance document you need."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ubhaqa Guarding Services",
+      "place": "Durban",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Estates & complexes",
+              "text": "Access control, patrols and visitor logs.",
+              "image": "/images/templates/security-guarding/hand-1600.webp",
+              "imageAlt": "An officer at the gate",
+              "price": 0,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Business & industrial",
+              "text": "Gatehouses, stock protection and searches.",
+              "image": "/images/templates/security-guarding/look-1600.webp",
+              "imageAlt": "An officer watching the entrance",
+              "price": 0,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Events",
+              "text": "Crowd control, access and VIP protection.",
+              "image": "/images/templates/security-guarding/event-1600.webp",
+              "imageAlt": "An event officer in a high-vis vest watching the crowd",
+              "price": 0,
+              "linkHref": "/events"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Six years at our estate, and residents know every officer by name.",
+              "name": "Estate manager",
+              "detail": "Residential estate, Umhlanga",
+              "rating": 5
+            },
+            {
+              "quote": "The morning report means I know exactly what happened overnight.",
+              "name": "Site manager",
+              "detail": "Construction site, Cornubia",
+              "rating": 5
+            },
+            {
+              "quote": "Forty thousand fans and not one incident at the gates.",
+              "name": "Events manager",
+              "detail": "Stadium concert",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "services:rates": {
+          "items": [
+            {
+              "name": "Grade C officer",
+              "description": "Per 12-hour shift.",
+              "duration": "12 hrs",
+              "price": 115000,
+              "from": true
+            },
+            {
+              "name": "Grade B officer",
+              "description": "Per 12-hour shift, supervisor.",
+              "duration": "12 hrs",
+              "price": 145000,
+              "from": true
+            },
+            {
+              "name": "Event officer",
+              "description": "Per 8-hour event shift.",
+              "duration": "8 hrs",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Armed officer",
+              "description": "Per 12-hour shift.",
+              "duration": "12 hrs",
+              "price": 195000,
+              "from": true
+            }
+          ]
+        },
+        "services:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "estates:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "events:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "people:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "about:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "faqs:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "assessment:contact": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "077 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": ""
+        },
+        "assessment:footer": {
+          "address": "22 Mahatma Gandhi Road, Durban",
+          "phone": "031 000 0062",
+          "whatsapp": "077 000 0062",
+          "email": "contracts@ubhaqa.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 08:00–17:00"
+        }
+      }
+    }
   }
 }

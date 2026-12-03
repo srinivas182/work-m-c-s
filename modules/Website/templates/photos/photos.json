@@ -210,55 +210,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "security-armed-response",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/18530600/pexels-photo-18530600.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/18530600/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "security-armed-response",
-    "slot": "control",
-    "link": "https://images.pexels.com/photos/30481728/pexels-photo-30481728.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/security-control-room-with-diverse-team-monitoring-30481728/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "security-guarding",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/7714715/pexels-photo-7714715.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7714715/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "security-guarding",
-    "slot": "events",
-    "link": "https://images.pexels.com/photos/34585117/pexels-photo-34585117.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/security-guard-overseeing-outdoor-event-crowd-34585117/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "security-installations",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/5966513/pexels-photo-5966513.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/modern-equipment-for-video-surveillance-on-wall-5966513/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "security-installations",
-    "slot": "fence",
-    "link": "https://images.pexels.com/photos/5889553/pexels-photo-5889553.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/abstract-background-of-geometric-wall-with-barbed-wire-5889553/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "security-installations",
-    "slot": "app",
-    "link": "https://images.pexels.com/photos/24346971/pexels-photo-24346971.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/home-monitoring-security-24346971/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "spa-mobile-massage",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/6628649/pexels-photo-6628649.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -6766,6 +6717,272 @@
     "slot": "stones",
     "link": "https://images.pexels.com/photos/7317662/pexels-photo-7317662.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/7317662/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/30481728/pexels-photo-30481728.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30481728/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "wall",
+    "link": "https://images.pexels.com/photos/30481734/pexels-photo-30481734.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30481734/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "night",
+    "link": "https://images.pexels.com/photos/30481735/pexels-photo-30481735.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30481735/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "desk",
+    "link": "https://images.pexels.com/photos/30481731/pexels-photo-30481731.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30481731/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "drone",
+    "link": "https://images.pexels.com/photos/34585122/pexels-photo-34585122.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585122/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "drone2",
+    "link": "https://images.pexels.com/photos/34585127/pexels-photo-34585127.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585127/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "pilot",
+    "link": "https://images.pexels.com/photos/34585109/pexels-photo-34585109.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585109/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "remote",
+    "link": "https://images.pexels.com/photos/34585125/pexels-photo-34585125.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585125/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "pair",
+    "link": "https://images.pexels.com/photos/7714685/pexels-photo-7714685.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714685/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/7714726/pexels-photo-7714726.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714726/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "walk",
+    "link": "https://images.pexels.com/photos/7714736/pexels-photo-7714736.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714736/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "two",
+    "link": "https://images.pexels.com/photos/7714691/pexels-photo-7714691.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714691/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-armed-response",
+    "slot": "brief",
+    "link": "https://images.pexels.com/photos/7714699/pexels-photo-7714699.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714699/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "lead",
+    "link": "https://images.pexels.com/photos/7714697/pexels-photo-7714697.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714697/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "post",
+    "link": "https://images.pexels.com/photos/7714709/pexels-photo-7714709.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714709/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "radio",
+    "link": "https://images.pexels.com/photos/7714703/pexels-photo-7714703.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714703/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "proud",
+    "link": "https://images.pexels.com/photos/7714708/pexels-photo-7714708.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714708/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "look",
+    "link": "https://images.pexels.com/photos/7714714/pexels-photo-7714714.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714714/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/7714715/pexels-photo-7714715.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714715/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "talk",
+    "link": "https://images.pexels.com/photos/7714694/pexels-photo-7714694.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714694/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "hand",
+    "link": "https://images.pexels.com/photos/7714716/pexels-photo-7714716.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714716/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "close",
+    "link": "https://images.pexels.com/photos/7714702/pexels-photo-7714702.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714702/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "patrol",
+    "link": "https://images.pexels.com/photos/7714707/pexels-photo-7714707.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714707/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "duo",
+    "link": "https://images.pexels.com/photos/7714740/pexels-photo-7714740.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7714740/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "event",
+    "link": "https://images.pexels.com/photos/34585117/pexels-photo-34585117.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585117/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "crowd",
+    "link": "https://images.pexels.com/photos/34585110/pexels-photo-34585110.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585110/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-guarding",
+    "slot": "barrier",
+    "link": "https://images.pexels.com/photos/34585140/pexels-photo-34585140.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585140/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "dome",
+    "link": "https://images.pexels.com/photos/430203/pexels-photo-430203.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/430203/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "smart",
+    "link": "https://images.pexels.com/photos/24346971/pexels-photo-24346971.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/24346971/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "wall",
+    "link": "https://images.pexels.com/photos/430208/pexels-photo-430208.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/430208/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "fence",
+    "link": "https://images.pexels.com/photos/4977524/pexels-photo-4977524.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4977524/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "cable",
+    "link": "https://images.pexels.com/photos/30481736/pexels-photo-30481736.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30481736/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "ladder",
+    "link": "https://images.pexels.com/photos/30481732/pexels-photo-30481732.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30481732/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "plan",
+    "link": "https://images.pexels.com/photos/30481729/pexels-photo-30481729.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30481729/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "tablet",
+    "link": "https://images.pexels.com/photos/34585112/pexels-photo-34585112.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34585112/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "home",
+    "link": "https://images.pexels.com/photos/7587884/pexels-photo-7587884.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587884/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "night",
+    "link": "https://images.pexels.com/photos/24346942/pexels-photo-24346942.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/24346942/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "security-installations",
+    "slot": "check",
+    "link": "https://images.pexels.com/photos/18530602/pexels-photo-18530602.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18530602/",
     "licence": "Pexels licence"
   }
 ]

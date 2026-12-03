@@ -3,28 +3,54 @@
   "key": "security-armed-response",
   "name": "Armed response",
   "position": 1,
-  "description": "Strong and reassuring: response times, coverage, monitoring and sign-up.",
+  "description": "Signature job card: an armed-response company — response time, coverage and price on a card beside the photo, monitoring, patrols and panic buttons, coverage areas, packages and sign-up.",
   "definition": {
     "branding": {
-      "primary": "#111827",
-      "secondary": "#DC2626",
-      "font_pairing": "bold",
-      "corners": "square"
+      "primary": "#B91C1C",
+      "secondary": "#F87171",
+      "font_pairing": "technical",
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
+        {
+          "label": "Monitoring",
+          "type": "page",
+          "page": "monitoring"
+        },
+        {
+          "label": "Patrols",
+          "type": "page",
+          "page": "patrols"
+        },
         {
           "label": "Coverage",
           "type": "page",
           "page": "coverage"
         },
         {
-          "label": "Get a quote",
+          "label": "Business",
           "type": "page",
-          "page": "quote"
+          "page": "business"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Sign up",
+          "type": "page",
+          "page": "sign-up"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Armed response and alarm monitoring",
-        "seo_description": null,
+        "seo_title": "Armed response and Midrand — {{business}}",
+        "seo_description": "Armed response, 24-hour monitoring and drone-assisted patrols and Midrand. Average response under eight minutes, from R399 a month. PSIRA registered.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -59,8 +85,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get protected",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,16 +95,19 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "When the alarm goes, we’re on our way",
-                "text": "Armed response, 24-hour monitoring and patrols for homes and businesses.",
+                "layout": "ledger",
+                "heading": "When the alarm goes, we go.",
+                "text": "Armed response, 24-hour monitoring and drone-assisted night patrols across Centurion and Midrand — with an average response under eight minutes and a control room that never sleeps.",
                 "primaryLabel": "Get protected",
-                "primaryHref": "/quote",
-                "secondaryLabel": "Areas we cover",
+                "primaryHref": "/sign-up",
+                "secondaryLabel": "Coverage areas",
                 "secondaryHref": "/coverage",
                 "facts": [
                   {
-                    "text": "24-hour control room"
+                    "text": "Average response under 8 minutes"
+                  },
+                  {
+                    "text": "Monitoring and response from R399 a month"
                   },
                   {
                     "text": "PSIRA registered"
@@ -85,11 +115,114 @@
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/security-armed-response/hero-1600.webp",
-                    "alt": "An armed response vehicle on patrol at night"
+                    "src": "/images/templates/security-armed-response/room-1600.webp",
+                    "alt": "Our controller watching the screens in the control room"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Armed response · Centurion"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Centurion"
+                  },
+                  {
+                    "text": "Midrand"
+                  },
+                  {
+                    "text": "Irene"
+                  },
+                  {
+                    "text": "Rooihuiskraal"
+                  },
+                  {
+                    "text": "Wierdapark"
+                  },
+                  {
+                    "text": "Eldoraigne"
+                  },
+                  {
+                    "text": "Midstream"
+                  },
+                  {
+                    "text": "Olievenhoutbosch"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "packages",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Packages",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Response",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Armed response to your alarm\n24-hour monitoring\nFree panic button on the app",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Sign up",
+                    "buttonHref": "/sign-up"
+                  },
+                  {
+                    "name": "Response & patrols",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Everything in Response\nNightly drive-by patrols\nHoliday house checks",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Sign up",
+                    "buttonHref": "/sign-up"
+                  },
+                  {
+                    "name": "Complete",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Response and patrols\nAlarm system on contract\nBattery backup for load-shedding",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Sign up",
+                    "buttonHref": "/sign-up"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why Sentinel",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "Under 8 minutes",
+                    "text": "Our average response, published every month."
+                  },
+                  {
+                    "icon": "eye",
+                    "title": "Drone patrols",
+                    "text": "Night patrols from the air in high-risk areas."
+                  },
+                  {
+                    "icon": "phone",
+                    "title": "Panic on your phone",
+                    "text": "One tap brings a car, at home or on your street."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
               }
             },
             {
@@ -101,42 +234,20 @@
                 "intro": "",
                 "items": [
                   {
-                    "title": "We see it",
-                    "text": "The control room receives the signal instantly."
+                    "title": "Signal",
+                    "text": "The control room sees it in seconds."
                   },
                   {
-                    "title": "We call you",
-                    "text": "To check if it’s a false alarm."
+                    "title": "Call",
+                    "text": "We phone you to check."
                   },
                   {
-                    "title": "We respond",
-                    "text": "An armed officer is dispatched to your property."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "services",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Services",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "shield",
-                    "title": "Armed response",
-                    "text": "Officers dispatched the moment your alarm triggers."
+                    "title": "Dispatch",
+                    "text": "The nearest car is sent — whether or not you answer."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Monitoring",
-                    "text": "Alarms, panic buttons and cameras watched 24/7."
-                  },
-                  {
-                    "icon": "pin",
-                    "title": "Patrols",
-                    "text": "Regular, visible patrols in your area."
+                    "title": "Report",
+                    "text": "An incident report on WhatsApp."
                   }
                 ]
               }
@@ -146,52 +257,362 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Our control room",
-                "text": "Describe your control room, staff and backup power, so clients know who is watching.",
-                "image": "/images/templates/security-armed-response/control-1600.webp",
-                "imageAlt": "Operators in a control room",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "A control room that never sleeps",
+                "text": "Trained controllers watch every signal, every camera and every patrol car on a live map. When your alarm triggers, they see it within seconds — and stay on the line until an officer is at your gate.",
+                "image": "/images/templates/security-armed-response/desk-1600.webp",
+                "imageAlt": "A controller on the radio at his desk",
+                "imageSide": "left",
+                "buttonLabel": "Monitoring",
+                "buttonHref": "/monitoring",
+                "layout": "overlap",
+                "kicker": "Monitoring",
+                "image2": "/images/templates/security-armed-response/wall-1600.webp",
+                "image2Alt": "The video wall in the control room"
               }
             },
             {
-              "id": "accreditations",
-              "type": "Accreditations",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Registered and compliant",
-                "intro": "",
+                "heading": "Last month",
+                "note": "Response times from our control-room logs.",
                 "items": [
                   {
-                    "name": "PSIRA",
-                    "logo": "",
-                    "detail": "Add your registration number"
+                    "value": "7 min 40 s",
+                    "label": "average response"
                   },
                   {
-                    "name": "Insurance",
-                    "logo": "",
-                    "detail": "Public liability cover"
+                    "value": "3,200",
+                    "label": "homes and businesses"
+                  },
+                  {
+                    "value": "22",
+                    "label": "response vehicles"
+                  },
+                  {
+                    "value": "4.8",
+                    "label": "average Google rating"
                   }
                 ]
               }
             },
             {
-              "id": "cta",
+              "id": "team",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "On duty",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/team-1600.webp",
+                    "alt": "Three officers ready for the shift"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/pair-1600.webp",
+                    "alt": "Two response officers on the radio"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/walk-1600.webp",
+                    "alt": "Officers on a foot patrol"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/drone-1600.webp",
+                    "alt": "A patrol drone in a clear sky"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/night-1600.webp",
+                    "alt": "The control room on a night shift"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/brief-1600.webp",
+                    "alt": "A briefing before the night shift"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "The team",
+                "linkLabel": "Patrols",
+                "linkHref": "/patrols"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need an alarm system?",
+                    "answer": "Yes, for response — we can install one, or link your existing system."
+                  },
+                  {
+                    "question": "What happens during load-shedding?",
+                    "answer": "Your alarm runs on its battery; our control room runs on generators and inverters."
+                  },
+                  {
+                    "question": "Is there a contract?",
+                    "answer": "Month to month for response; 24 months if we install the alarm."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Alarms, power and contracts.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "protect",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Sign up today",
-                "text": "Ask about installation and monthly fees.",
-                "buttonLabel": "Get a quote",
-                "buttonHref": "/quote"
+                "heading": "Protected by tonight.",
+                "text": "Sign up online — we link your alarm the same day.",
+                "buttonLabel": "Get protected",
+                "buttonHref": "/sign-up",
+                "layout": "photo",
+                "kicker": "Sign up",
+                "image": "/images/templates/security-armed-response/night-1600.webp",
+                "imageAlt": "The control room on a night shift"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "monitoring",
+        "title": "Monitoring",
+        "slug": "monitoring",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get protected",
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "24-hour monitoring",
+                "text": "Every alarm, camera and panic signal — watched by people.",
+                "primaryLabel": "Get protected",
+                "primaryHref": "/sign-up",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Average response under 8 minutes"
+                  },
+                  {
+                    "text": "Monitoring and response from R399 a month"
+                  },
+                  {
+                    "text": "PSIRA registered"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/wall-1600.webp",
+                    "alt": "The video wall in the control room"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "what",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What we watch",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Alarms",
+                    "text": "Zones, tampering and low-battery signals."
+                  },
+                  {
+                    "icon": "eye",
+                    "title": "Cameras",
+                    "text": "Off-site video monitoring with AI alerts."
+                  },
+                  {
+                    "icon": "phone",
+                    "title": "Panic buttons",
+                    "text": "On the app, a keyring or a wall button."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Monitoring"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "patrols",
+        "title": "Patrols",
+        "slug": "patrols",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get protected",
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "Patrols",
+                "text": "Drive-by patrols every night, and drones over high-risk areas.",
+                "primaryLabel": "Get protected",
+                "primaryHref": "/sign-up",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Average response under 8 minutes"
+                  },
+                  {
+                    "text": "Monitoring and response from R399 a month"
+                  },
+                  {
+                    "text": "PSIRA registered"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/drone-1600.webp",
+                    "alt": "A patrol drone in a clear sky"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "patrol",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Patrols",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "car",
+                    "title": "Vehicle patrols",
+                    "text": "Nightly drive-bys, logged by GPS."
+                  },
+                  {
+                    "icon": "eye",
+                    "title": "Drone patrols",
+                    "text": "Thermal cameras over parks and open veld."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Holiday checks",
+                    "text": "Daily checks while you’re away."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Patrols"
+              }
+            },
+            {
+              "id": "air",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Drone patrols",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/drone-1600.webp",
+                    "alt": "A patrol drone in a clear sky"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/drone2-1600.webp",
+                    "alt": "A patrol drone overhead"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/pilot-1600.webp",
+                    "alt": "A pilot checking the drone before take-off"
+                  },
+                  {
+                    "src": "/images/templates/security-armed-response/remote-1600.webp",
+                    "alt": "Flying the patrol drone"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
             }
           ]
         }
@@ -212,8 +633,42 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get protected",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "Coverage areas",
+                "text": "Centurion, Midrand and surrounds.",
+                "primaryLabel": "Get protected",
+                "primaryHref": "/sign-up",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Average response under 8 minutes"
+                  },
+                  {
+                    "text": "Monitoring and response from R399 a month"
+                  },
+                  {
+                    "text": "PSIRA registered"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/team-1600.webp",
+                    "alt": "Three officers ready for the shift"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -221,57 +676,29 @@
               "type": "ServiceAreas",
               "version": 1,
               "props": {
-                "heading": "Areas we cover",
-                "intro": "",
+                "heading": "Where we respond",
+                "intro": "Average response under eight minutes in these suburbs.",
                 "areas": [],
-                "note": "Not covered yet? Ask us — we may be expanding.",
+                "note": "Not on the list? Ask — we’re growing every month.",
                 "mapQuery": ""
-              }
-            },
-            {
-              "id": "plans",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Plans",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "Home",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Monitoring and response",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
-                  },
-                  {
-                    "name": "Business",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Monitoring, response and patrols",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/quote"
-                  }
-                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
             }
           ]
         }
       },
       {
-        "key": "quote",
-        "title": "Get a quote",
-        "slug": "quote",
+        "key": "business",
+        "title": "Business",
+        "slug": "business",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -284,8 +711,310 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get protected",
-                "buttonHref": "/quote",
-                "sticky": true
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "For business",
+                "text": "Response, monitoring and patrols for shops, offices and estates.",
+                "primaryLabel": "Get protected",
+                "primaryHref": "/sign-up",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Average response under 8 minutes"
+                  },
+                  {
+                    "text": "Monitoring and response from R399 a month"
+                  },
+                  {
+                    "text": "PSIRA registered"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/pair-1600.webp",
+                    "alt": "Two response officers on the radio"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Business plans",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Shop",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Response and monitoring\nOpening and closing reports\nPanic buttons for staff",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/sign-up"
+                  },
+                  {
+                    "name": "Office park",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Response and patrols\nCCTV monitoring\nMonthly risk report",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Get a quote",
+                    "buttonHref": "/sign-up"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get protected",
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "About Sentinel",
+                "text": "A Centurion company, protecting neighbours since 2010.",
+                "primaryLabel": "Get protected",
+                "primaryHref": "/sign-up",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Average response under 8 minutes"
+                  },
+                  {
+                    "text": "Monitoring and response from R399 a month"
+                  },
+                  {
+                    "text": "PSIRA registered"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/brief-1600.webp",
+                    "alt": "A briefing before the night shift"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I spent fifteen years in the police before starting Sentinel with two cars and a control room in my garage. Our rule is simple: get there fast, and tell the client exactly what happened.",
+                "signature": "Johannes Molefe, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "PSIRA",
+                    "logo": "",
+                    "detail": "Registered security service provider"
+                  },
+                  {
+                    "name": "SAIDSA",
+                    "logo": "",
+                    "detail": "Alarm installers member"
+                  },
+                  {
+                    "name": "Insured",
+                    "logo": "",
+                    "detail": "Public liability cover"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get protected",
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "FAQs",
+                "text": "Alarms, response, power and contracts.",
+                "primaryLabel": "Get protected",
+                "primaryHref": "/sign-up",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Average response under 8 minutes"
+                  },
+                  {
+                    "text": "Monitoring and response from R399 a month"
+                  },
+                  {
+                    "text": "PSIRA registered"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/security-armed-response/two-1600.webp",
+                    "alt": "Two officers on duty"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Need an alarm?",
+                    "answer": "Yes — we can install one."
+                  },
+                  {
+                    "question": "Load-shedding?",
+                    "answer": "Alarm batteries and our generators."
+                  },
+                  {
+                    "question": "Contract?",
+                    "answer": "Month to month for response."
+                  },
+                  {
+                    "question": "Response time?",
+                    "answer": "Under eight minutes on average."
+                  },
+                  {
+                    "question": "Panic button?",
+                    "answer": "Free on the app."
+                  },
+                  {
+                    "question": "PSIRA?",
+                    "answer": "Yes, every officer."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "sign-up",
+        "title": "Sign up",
+        "slug": "sign-up",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get protected",
+                "buttonHref": "/sign-up",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -293,37 +1022,43 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Get a quote",
-                "intro": "Tell us about the property.",
+                "heading": "Get protected",
+                "intro": "Tell us about your property — we’ll link your alarm the same day.",
                 "services": [
                   {
-                    "name": "Home"
+                    "name": "Response"
+                  },
+                  {
+                    "name": "Response & patrols"
+                  },
+                  {
+                    "name": "Complete"
                   },
                   {
                     "name": "Business"
-                  },
-                  {
-                    "name": "Estate or complex"
-                  },
-                  {
-                    "name": "Farm"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Get my quote",
+                "submitLabel": "Sign me up",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Suburb / area",
+                    "label": "Address",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Existing alarm?",
+                    "label": "Do you have an alarm system?",
                     "type": "yesno",
                     "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Property type",
+                    "type": "choice",
+                    "choices": "House, Townhouse, Business, Estate",
                     "required": "no"
                   }
                 ]
@@ -334,8 +1069,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Emergencies: use your panic button or call the control room.",
+                "heading": "Talk to us",
+                "intro": "Control room 24/7.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -346,11 +1081,197 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Armed response, 24-hour monitoring and drone-assisted patrols across Centurion and Midrand — PSIRA-registered, with an average response under eight minutes."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Sentinel Response",
+      "place": "Centurion",
+      "blocks": {
+        "home:packages": {
+          "items": [
+            {
+              "name": "Response",
+              "price": 39900,
+              "from": false,
+              "inclusions": "Armed response to your alarm\n24-hour monitoring\nFree panic button on the app",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Sign up",
+              "buttonHref": "/sign-up"
+            },
+            {
+              "name": "Response & patrols",
+              "price": 54900,
+              "from": false,
+              "inclusions": "Everything in Response\nNightly drive-by patrols\nHoliday house checks",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Sign up",
+              "buttonHref": "/sign-up"
+            },
+            {
+              "name": "Complete",
+              "price": 79900,
+              "from": false,
+              "inclusions": "Response and patrols\nAlarm system on contract\nBattery backup for load-shedding",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Sign up",
+              "buttonHref": "/sign-up"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The alarm went at 2 a.m. — a car was at the gate in six minutes.",
+              "name": "Mrs Pretorius",
+              "detail": "Rooihuiskraal",
+              "rating": 5
+            },
+            {
+              "quote": "The panic button on the app is the reason I feel safe walking the dog.",
+              "name": "Lerato M.",
+              "detail": "Midstream",
+              "rating": 5
+            },
+            {
+              "quote": "They send the incident report on WhatsApp before I’ve even made coffee.",
+              "name": "Mr Naidoo",
+              "detail": "Eldoraigne",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "monitoring:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "patrols:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "coverage:areas": {
+          "areas": [
+            {
+              "name": "Centurion"
+            },
+            {
+              "name": "Midrand"
+            },
+            {
+              "name": "Irene"
+            },
+            {
+              "name": "Rooihuiskraal"
+            },
+            {
+              "name": "Wierdapark"
+            },
+            {
+              "name": "Eldoraigne"
+            },
+            {
+              "name": "Midstream"
+            },
+            {
+              "name": "Olievenhoutbosch"
+            },
+            {
+              "name": "Highveld"
+            },
+            {
+              "name": "Lyttelton"
+            }
+          ]
+        },
+        "coverage:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "business:plans": {
+          "items": [
+            {
+              "name": "Shop",
+              "price": 69900,
+              "from": false,
+              "inclusions": "Response and monitoring\nOpening and closing reports\nPanic buttons for staff",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/sign-up"
+            },
+            {
+              "name": "Office park",
+              "price": 0,
+              "from": false,
+              "inclusions": "Response and patrols\nCCTV monitoring\nMonthly risk report",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Get a quote",
+              "buttonHref": "/sign-up"
+            }
+          ]
+        },
+        "business:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "about:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "faqs:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        },
+        "sign-up:contact": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "076 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": ""
+        },
+        "sign-up:footer": {
+          "address": "Unit 3, 18 Jean Avenue, Centurion",
+          "phone": "012 000 0062",
+          "whatsapp": "076 000 0062",
+          "email": "control@sentinelresponse.co.za",
+          "hours": "Control room 24/7\nOffice Mon–Fri 08:00–17:00"
+        }
+      }
+    }
   }
 }

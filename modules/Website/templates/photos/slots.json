@@ -3050,37 +3050,161 @@
     }
   },
   "security-armed-response": {
-    "hero": {
-      "shows": "A branded response vehicle on patrol",
-      "search": "security patrol vehicle night"
+    "room": {
+      "shows": "The control room (landscape)",
+      "search": "security control room screens"
     },
-    "control": {
-      "shows": "Operators monitoring screens in a control room",
-      "search": "security control room operators"
+    "wall": {
+      "shows": "Monitoring (landscape)",
+      "search": "control room video wall"
+    },
+    "night": {
+      "shows": "Night shift (landscape)",
+      "search": "control room night shift"
+    },
+    "desk": {
+      "shows": "Controllers (landscape)",
+      "search": "controller radio desk"
+    },
+    "drone": {
+      "shows": "Drone patrols (landscape)",
+      "search": "drone flying blue sky"
+    },
+    "drone2": {
+      "shows": "In the air (landscape)",
+      "search": "drone overhead sky"
+    },
+    "pilot": {
+      "shows": "Pre-flight (landscape)",
+      "search": "drone controller hands table"
+    },
+    "remote": {
+      "shows": "The pilot (landscape)",
+      "search": "drone remote controller hands"
+    },
+    "pair": {
+      "shows": "Response officers (landscape)",
+      "search": "security officers radio"
+    },
+    "team": {
+      "shows": "The team (landscape)",
+      "search": "security officers team"
+    },
+    "walk": {
+      "shows": "Foot patrols (landscape)",
+      "search": "security officers walking patrol"
+    },
+    "two": {
+      "shows": "On duty (portrait)",
+      "search": "two security officers"
+    },
+    "brief": {
+      "shows": "Briefing (portrait)",
+      "search": "security officers briefing"
     }
   },
   "security-guarding": {
-    "hero": {
-      "shows": "A uniformed guard at an access point",
-      "search": "security guard uniform Africa"
+    "lead": {
+      "shows": "A senior officer (portrait)",
+      "search": "black security officer smiling"
     },
-    "events": {
-      "shows": "Security staff managing an event crowd",
-      "search": "event security staff"
+    "post": {
+      "shows": "On post (portrait)",
+      "search": "security officer standing post"
+    },
+    "radio": {
+      "shows": "Radio check (portrait)",
+      "search": "security officer radio shoulder"
+    },
+    "proud": {
+      "shows": "Uniform (portrait)",
+      "search": "security officer uniform proud"
+    },
+    "look": {
+      "shows": "Watchful (landscape)",
+      "search": "security officer watching"
+    },
+    "side": {
+      "shows": "Teamwork (portrait)",
+      "search": "security officer smiling side"
+    },
+    "talk": {
+      "shows": "Helping visitors (portrait)",
+      "search": "security officer explaining"
+    },
+    "hand": {
+      "shows": "At the gate (portrait)",
+      "search": "security officer hand chest"
+    },
+    "close": {
+      "shows": "Equipment (portrait)",
+      "search": "security uniform radio close"
+    },
+    "patrol": {
+      "shows": "Foot patrols (landscape)",
+      "search": "two security officers walking"
+    },
+    "duo": {
+      "shows": "Supervision (landscape)",
+      "search": "two security officers standing"
+    },
+    "event": {
+      "shows": "Events (portrait)",
+      "search": "security vest event crowd"
+    },
+    "crowd": {
+      "shows": "Crowd management (landscape)",
+      "search": "crowd outdoor event"
+    },
+    "barrier": {
+      "shows": "Access control (landscape)",
+      "search": "barrier event entrance"
     }
   },
   "security-installations": {
-    "hero": {
-      "shows": "A technician installing a security camera",
-      "search": "technician installing CCTV camera"
+    "dome": {
+      "shows": "Commercial sites (landscape)",
+      "search": "modern office building facade"
+    },
+    "smart": {
+      "shows": "Smart home (landscape)",
+      "search": "smart home camera phone sensors"
+    },
+    "wall": {
+      "shows": "Outdoor cameras (landscape)",
+      "search": "security cameras outside wall"
     },
     "fence": {
-      "shows": "Electric fencing installed on a boundary wall",
-      "search": "electric fence wall"
+      "shows": "Fencing (landscape)",
+      "search": "security fence barbed wire"
     },
-    "app": {
-      "shows": "Live camera view on a phone app",
-      "search": "CCTV phone app view"
+    "cable": {
+      "shows": "Installation (landscape)",
+      "search": "technician cable van"
+    },
+    "ladder": {
+      "shows": "On site (landscape)",
+      "search": "technician ladder installation"
+    },
+    "plan": {
+      "shows": "Design (landscape)",
+      "search": "technicians planning whiteboard"
+    },
+    "tablet": {
+      "shows": "Control (portrait)",
+      "search": "tablet stand control"
+    },
+    "home": {
+      "shows": "A home we protect (landscape)",
+      "search": "modern house walkway"
+    },
+    "night": {
+      "shows": "At night (portrait)",
+      "search": "building night lights"
+    },
+    "check": {
+      "shows": "Testing (landscape)",
+      "search": "technician tablet check"
     }
   },
   "estate-agency": {
