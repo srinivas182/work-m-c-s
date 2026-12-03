@@ -30,7 +30,9 @@ export default function InfluencerPlans({ plans }: { plans: Plan[] }) {
         <PageHeader
           eyebrow={__('Influencers')}
           title={__('Influencer plans')}
-          description={__('Not shown on the website: influencers see and pay for these in their own back office. A price change applies from their next payment.')}
+          description={__(
+            'Not shown on the website: influencers see and pay for these in their own back office. A price change applies from their next payment.',
+          )}
           actions={
             <Link href="/influencers" className="text-link text-sm underline">
               {__('All influencers')}
@@ -64,34 +66,61 @@ function PlanForm({ plan }: { plan: Plan }) {
           className="grid gap-4"
           onSubmit={(e) => {
             e.preventDefault();
-            form
-              .transform((d) => ({ ...d, monthly_cents: Math.round(Number(d.price) * 100) || 0 }));
+            form.transform((d) => ({
+              ...d,
+              monthly_cents: Math.round(Number(d.price) * 100) || 0,
+            }));
             form.put(`/influencers/plans/${plan.key}`, { preserveScroll: true });
           }}
         >
           <div className="grid gap-3 sm:grid-cols-4">
             <Field label={__('Name')} error={form.errors.name}>
-              <Input value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
+              <Input
+                value={form.data.name}
+                onChange={(e) => form.setData('name', e.target.value)}
+              />
             </Field>
             <Field label={__('Rand a month (VAT incl.)')} error={form.errors.monthly_cents}>
-              <Input inputMode="decimal" disabled={plan.key === 'free'} value={form.data.price} onChange={(e) => form.setData('price', e.target.value)} />
+              <Input
+                inputMode="decimal"
+                disabled={plan.key === 'free'}
+                value={form.data.price}
+                onChange={(e) => form.setData('price', e.target.value)}
+              />
             </Field>
             <Field label={__('Businesses at once (0 = unlimited)')} error={form.errors.businesses}>
-              <Input inputMode="numeric" value={String(form.data.businesses)} onChange={(e) => form.setData('businesses', Number(e.target.value) || 0)} />
+              <Input
+                inputMode="numeric"
+                value={String(form.data.businesses)}
+                onChange={(e) => form.setData('businesses', Number(e.target.value) || 0)}
+              />
             </Field>
             <Field label={__('Samples (0 = unlimited)')} error={form.errors.samples}>
-              <Input inputMode="numeric" value={String(form.data.samples)} onChange={(e) => form.setData('samples', Number(e.target.value) || 0)} />
+              <Input
+                inputMode="numeric"
+                value={String(form.data.samples)}
+                onChange={(e) => form.setData('samples', Number(e.target.value) || 0)}
+              />
             </Field>
           </div>
           <div className="flex flex-wrap gap-4">
             {flags.map(([k, label]) => (
               <label key={k} className="flex items-center gap-2 text-sm">
-                <Switch checked={Boolean(form.data[k])} disabled={k === 'active' && plan.key === 'free'} onCheckedChange={(v) => form.setData(k, v as never)} />
+                <Switch
+                  checked={Boolean(form.data[k])}
+                  disabled={k === 'active' && plan.key === 'free'}
+                  onCheckedChange={(v) => form.setData(k, v as never)}
+                />
                 {label}
               </label>
             ))}
           </div>
-          <Button type="submit" className="justify-self-start" variant="secondary" loading={form.processing}>
+          <Button
+            type="submit"
+            className="justify-self-start"
+            variant="secondary"
+            loading={form.processing}
+          >
             {__('Save :name', { name: plan.name })}
           </Button>
         </form>

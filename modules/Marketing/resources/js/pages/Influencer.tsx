@@ -3,7 +3,9 @@ import { InfluencerAvatar } from '../components/InfluencerAvatar';
 import { NICHE_NAMES, PLATFORM_NAMES, followers, type PublicInfluencer } from '../influencers';
 
 /** One influencer's public profile (Sprint 69). No phone, email or bank details: businesses ask through WURK. */
-export default function Influencer(props: SiteProps & { influencer: PublicInfluencer; appUrl: string }) {
+export default function Influencer(
+  props: SiteProps & { influencer: PublicInfluencer; appUrl: string },
+) {
   const i = props.influencer;
   return (
     <Site
@@ -32,7 +34,10 @@ export default function Influencer(props: SiteProps & { influencer: PublicInflue
                 </span>
               )}
               {i.niches.map((n) => (
-                <span key={n} className="rounded-full bg-[#F1EEFB] px-2 py-0.5 text-xs font-semibold">
+                <span
+                  key={n}
+                  className="rounded-full bg-[#F1EEFB] px-2 py-0.5 text-xs font-semibold"
+                >
                   {NICHE_NAMES[n] ?? n}
                 </span>
               ))}
@@ -40,9 +45,7 @@ export default function Influencer(props: SiteProps & { influencer: PublicInflue
           </div>
         </header>
         {i.bio && <p className="mt-6 text-lg">{i.bio}</p>}
-        <h2 className="mt-8 text-xl font-bold">
-          {followers(i.followers)} followers
-        </h2>
+        <h2 className="mt-8 text-xl font-bold">{followers(i.followers)} followers</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {i.platforms.map((p) => (
             <li
@@ -51,7 +54,12 @@ export default function Influencer(props: SiteProps & { influencer: PublicInflue
             >
               <span className="font-semibold">
                 {p.url && !i.sample ? (
-                  <a href={p.url} rel="nofollow noopener" target="_blank" className="hover:underline">
+                  <a
+                    href={p.url}
+                    rel="nofollow noopener"
+                    target="_blank"
+                    className="hover:underline"
+                  >
                     {PLATFORM_NAMES[p.platform] ?? p.platform}
                   </a>
                 ) : (
@@ -72,7 +80,12 @@ export default function Influencer(props: SiteProps & { influencer: PublicInflue
             <ul className="mt-3 grid gap-2">
               {i.samples.map((s) => (
                 <li key={s.url}>
-                  <a href={s.url} rel="nofollow noopener" target="_blank" className="text-[#5A39D8] underline">
+                  <a
+                    href={s.url}
+                    rel="nofollow noopener"
+                    target="_blank"
+                    className="text-[#5A39D8] underline"
+                  >
                     {s.caption || s.url}
                   </a>
                 </li>
@@ -81,7 +94,9 @@ export default function Influencer(props: SiteProps & { influencer: PublicInflue
           </>
         )}
         <aside className="mt-10 rounded-2xl bg-[#1A1433] p-6 text-white">
-          <h2 className="text-xl font-bold">Want {i.name.split(' ')[0]} to promote your business?</h2>
+          <h2 className="text-xl font-bold">
+            Want {i.name.split(' ')[0]} to promote your business?
+          </h2>
           <p className="mt-2 text-white/80">
             Businesses on WURK Grow and Pro send a request from Marketing → Influencers, with what
             they’ll earn per sale. WURK tracks every customer they bring.
@@ -93,7 +108,10 @@ export default function Influencer(props: SiteProps & { influencer: PublicInflue
             >
               Sign in to ask
             </a>
-            <a href={props.signupUrl} className="rounded-full px-5 py-2 font-semibold ring-1 ring-white/40">
+            <a
+              href={props.signupUrl}
+              className="rounded-full px-5 py-2 font-semibold ring-1 ring-white/40"
+            >
               Start free
             </a>
           </p>

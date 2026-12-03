@@ -4,7 +4,15 @@ import { Button } from '@/design-system/components/button';
 import { __ } from '@/i18n';
 
 /** The influencer's back office layout at my.wurkafrica.com/creator (Sprint 69). */
-export function CreatorLayout({ title, signedIn = false, children }: { title: string; signedIn?: boolean; children: ReactNode }) {
+export function CreatorLayout({
+  title,
+  signedIn = false,
+  children,
+}: {
+  title: string;
+  signedIn?: boolean;
+  children: ReactNode;
+}) {
   const status = (usePage().props.flash as { status?: string | null } | undefined)?.status;
   return (
     <div className="bg-bg text-fg min-h-screen">

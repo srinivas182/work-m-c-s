@@ -1,11 +1,6 @@
 import { Site, type SiteProps } from '../components/Site';
 import { InfluencerAvatar } from '../components/InfluencerAvatar';
-import {
-  NICHE_NAMES,
-  PLATFORM_NAMES,
-  followers,
-  type PublicInfluencer,
-} from '../influencers';
+import { NICHE_NAMES, PLATFORM_NAMES, followers, type PublicInfluencer } from '../influencers';
 
 interface Props extends SiteProps {
   city: string;
@@ -136,7 +131,10 @@ export default function Influencers(props: Props) {
                   </span>
                 )}
                 {i.niches.slice(0, 3).map((n) => (
-                  <span key={n} className="rounded-full bg-[#F1EEFB] px-2 py-0.5 text-xs font-semibold">
+                  <span
+                    key={n}
+                    className="rounded-full bg-[#F1EEFB] px-2 py-0.5 text-xs font-semibold"
+                  >
                     {NICHE_NAMES[n] ?? n}
                   </span>
                 ))}

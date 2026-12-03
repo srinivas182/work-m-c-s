@@ -12,7 +12,9 @@ export default function CreatorSignIn({ sent }: { sent: string | null }) {
   return (
     <CreatorLayout title={__('Sign in')}>
       <p className="text-fg-muted text-sm">
-        {__('For influencers in the WURK directory: complete your profile, answer businesses and see what you earn with each.')}
+        {__(
+          'For influencers in the WURK directory: complete your profile, answer businesses and see what you earn with each.',
+        )}
       </p>
       {!sent ? (
         <form
@@ -24,7 +26,11 @@ export default function CreatorSignIn({ sent }: { sent: string | null }) {
           }}
         >
           <Field label={__('Phone number or email')} error={ask.errors.contact}>
-            <Input autoComplete="username" value={ask.data.contact} onChange={(e) => ask.setData('contact', e.target.value)} />
+            <Input
+              autoComplete="username"
+              value={ask.data.contact}
+              onChange={(e) => ask.setData('contact', e.target.value)}
+            />
           </Field>
           <Button type="submit" className="justify-self-start" loading={ask.processing}>
             {__('Send me a code')}
@@ -40,14 +46,21 @@ export default function CreatorSignIn({ sent }: { sent: string | null }) {
           }}
         >
           <Field label={__('The code we sent to :to', { to: sent })} error={verify.errors.code}>
-            <Input inputMode="numeric" autoComplete="one-time-code" value={verify.data.code} onChange={(e) => verify.setData('code', e.target.value)} />
+            <Input
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              value={verify.data.code}
+              onChange={(e) => verify.setData('code', e.target.value)}
+            />
           </Field>
           <Button type="submit" className="justify-self-start" loading={verify.processing}>
             {__('Sign in')}
           </Button>
         </form>
       )}
-      <p className="text-fg-muted text-sm">{__('Not listed yet? Ask WURK to add you — a business can also suggest you.')}</p>
+      <p className="text-fg-muted text-sm">
+        {__('Not listed yet? Ask WURK to add you — a business can also suggest you.')}
+      </p>
     </CreatorLayout>
   );
 }

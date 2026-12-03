@@ -2,7 +2,13 @@ import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/design-system/components/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/design-system/components/card';
 import { PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input, Textarea } from '@/design-system/components/input';
@@ -18,11 +24,21 @@ interface Props {
   niche: string | null;
   niches: string[];
   influencers: Found[];
-  requests: { id: string; influencer: string; status: string; rate_bp: number | null; new_customer_cents: number | null; at: string }[];
+  requests: {
+    id: string;
+    influencer: string;
+    status: string;
+    rate_bp: number | null;
+    new_customer_cents: number | null;
+    at: string;
+  }[];
   partnersUrl: string;
 }
 
-const STATUS: Record<string, { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' | 'info' }> = {
+const STATUS: Record<
+  string,
+  { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' | 'info' }
+> = {
   sent: { label: 'Waiting for them', tone: 'info' },
   accepted: { label: 'Promoting you', tone: 'success' },
   declined: { label: 'Declined', tone: 'neutral' },
@@ -35,14 +51,20 @@ export default function TenantInfluencers(props: Props) {
   const [asking, setAsking] = useState<string | null>(null);
   const [suggest, setSuggest] = useState(false);
   const search = (city: string, niche: string | null) =>
-    router.get(window.location.pathname, { city, ...(niche ? { niche } : {}) }, { preserveState: true, preserveScroll: true });
+    router.get(
+      window.location.pathname,
+      { city, ...(niche ? { niche } : {}) },
+      { preserveState: true, preserveScroll: true },
+    );
   return (
     <AppShell title={__('Influencers')}>
       <Head title={__('Influencers')} />
       <div className="grid gap-6">
         <PageHeader
           title={__('Influencers')}
-          description={__('Local creators approved by WURK. Ask one to promote you and choose what they earn — they’re paid only from sales they bring. Once they accept they’re one of your partners.')}
+          description={__(
+            'Local creators approved by WURK. Ask one to promote you and choose what they earn — they’re paid only from sales they bring. Once they accept they’re one of your partners.',
+          )}
           actions={
             <Link href={props.partnersUrl} className="text-link text-sm font-semibold underline">
               {__('Your partners')}
@@ -60,10 +82,22 @@ export default function TenantInfluencers(props: Props) {
                   <li key={r.id} className="flex flex-wrap items-center justify-between gap-2">
                     <span>
                       <span className="font-medium">{r.influencer}</span>{' '}
-                      <Badge tone={STATUS[r.status]?.tone ?? 'neutral'}>{__(STATUS[r.status]?.label ?? r.status)}</Badge>
+                      <Badge tone={STATUS[r.status]?.tone ?? 'neutral'}>
+                        {__(STATUS[r.status]?.label ?? r.status)}
+                      </Badge>
                     </span>
                     {(r.status === 'sent' || r.status === 'accepted') && (
-                      <Button size="sm" variant="ghost" onClick={() => router.post(`${window.location.pathname}/requests/${r.id}/withdraw`, {}, { preserveScroll: true })}>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() =>
+                          router.post(
+                            `${window.location.pathname}/requests/${r.id}/withdraw`,
+                            {},
+                            { preserveScroll: true },
+                          )
+                        }
+                      >
                         {r.status === 'sent' ? __('Withdraw') : __('End')}
                       </Button>
                     )}
@@ -86,7 +120,11 @@ export default function TenantInfluencers(props: Props) {
           </Field>
           <label className="grid gap-2 text-sm font-medium">
             {__('Posts about')}
-            <select name="niche" defaultValue={props.niche ?? ''} className="border-border bg-surface h-10 rounded-md border px-2">
+            <select
+              name="niche"
+              defaultValue={props.niche ?? ''}
+              className="border-border bg-surface h-10 rounded-md border px-2"
+            >
               <option value="">{__('Anything')}</option>
               {props.niches.map((n) => (
                 <option key={n} value={n}>
@@ -102,9 +140,17 @@ export default function TenantInfluencers(props: Props) {
         {props.influencers.length === 0 ? (
           <Card>
             <CardContent className="grid gap-3 pt-6">
-              <p>{props.city ? __('No influencers in :town yet.', { town: props.city }) : __('No influencers yet.')}</p>
+              <p>
+                {props.city
+                  ? __('No influencers in :town yet.', { town: props.city })
+                  : __('No influencers yet.')}
+              </p>
               {props.city && (
-                <Button variant="secondary" className="justify-self-start" onClick={() => search('', props.niche)}>
+                <Button
+                  variant="secondary"
+                  className="justify-self-start"
+                  onClick={() => search('', props.niche)}
+                >
                   {__('Show everywhere')}
                 </Button>
               )}
@@ -113,22 +159,41 @@ export default function TenantInfluencers(props: Props) {
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
             {props.influencers.map((i) => (
-              <li key={i.id} className="border-border bg-surface grid content-start gap-3 rounded-xl border p-4">
+              <li
+                key={i.id}
+                className="border-border bg-surface grid content-start gap-3 rounded-xl border p-4"
+              >
                 <div className="flex items-center gap-3">
                   <InfluencerAvatar name={i.name} photo={i.photo} size="md" />
                   <div>
                     <p className="font-semibold">
                       {i.name}
-                      {i.sample && <Badge className="ml-2" tone="warning">{__('Sample')}</Badge>}
-                      {i.verified && <Badge className="ml-2" tone="success">{__('Verified')}</Badge>}
+                      {i.sample && (
+                        <Badge className="ml-2" tone="warning">
+                          {__('Sample')}
+                        </Badge>
+                      )}
+                      {i.verified && (
+                        <Badge className="ml-2" tone="success">
+                          {__('Verified')}
+                        </Badge>
+                      )}
                     </p>
-                    <p className="text-fg-muted text-sm">{[i.suburb, i.city].filter(Boolean).join(', ')}</p>
+                    <p className="text-fg-muted text-sm">
+                      {[i.suburb, i.city].filter(Boolean).join(', ')}
+                    </p>
                   </div>
                 </div>
                 {i.bio && <p className="text-sm">{i.bio}</p>}
                 <p className="text-sm">
-                  <span className="font-semibold">{followers(i.followers)}</span> {__('followers')} ·{' '}
-                  {i.platforms.map((p) => `${PLATFORM_NAMES[p.platform] ?? p.platform} ${followers(p.followers)}`).join(', ')}
+                  <span className="font-semibold">{followers(i.followers)}</span> {__('followers')}{' '}
+                  ·{' '}
+                  {i.platforms
+                    .map(
+                      (p) =>
+                        `${PLATFORM_NAMES[p.platform] ?? p.platform} ${followers(p.followers)}`,
+                    )
+                    .join(', ')}
                 </p>
                 <p className="flex flex-wrap gap-1">
                   {i.niches.map((n) => (
@@ -154,9 +219,21 @@ export default function TenantInfluencers(props: Props) {
         <Card>
           <CardHeader>
             <CardTitle>{__('Know someone who isn’t listed?')}</CardTitle>
-            <CardDescription>{__('Suggest them: WURK checks their profile and invites them. Once approved, they show here.')}</CardDescription>
+            <CardDescription>
+              {__(
+                'Suggest them: WURK checks their profile and invites them. Once approved, they show here.',
+              )}
+            </CardDescription>
           </CardHeader>
-          <CardContent>{suggest ? <SuggestForm onDone={() => setSuggest(false)} /> : <Button variant="secondary" onClick={() => setSuggest(true)}>{__('Suggest an influencer')}</Button>}</CardContent>
+          <CardContent>
+            {suggest ? (
+              <SuggestForm onDone={() => setSuggest(false)} />
+            ) : (
+              <Button variant="secondary" onClick={() => setSuggest(true)}>
+                {__('Suggest an influencer')}
+              </Button>
+            )}
+          </CardContent>
         </Card>
       </div>
     </AppShell>
@@ -165,7 +242,10 @@ export default function TenantInfluencers(props: Props) {
 
 function AskForm({ influencer, onDone }: { influencer: Found; onDone: () => void }) {
   const form = useForm({
-    message: __('Hi :name, we’d love you to promote :business to your followers. You’ll earn from every sale you bring.', { name: influencer.name.split(' ')[0] ?? influencer.name, business: __('our business') }),
+    message: __(
+      'Hi :name, we’d love you to promote :business to your followers. You’ll earn from every sale you bring.',
+      { name: influencer.name.split(' ')[0] ?? influencer.name, business: __('our business') },
+    ),
     percent: '10',
     new_customer: '',
   });
@@ -174,22 +254,41 @@ function AskForm({ influencer, onDone }: { influencer: Found; onDone: () => void
       className="grid gap-3"
       onSubmit={(e) => {
         e.preventDefault();
-        form.post(`${window.location.pathname}/${influencer.id}/ask`, { preserveScroll: true, onSuccess: onDone });
+        form.post(`${window.location.pathname}/${influencer.id}/ask`, {
+          preserveScroll: true,
+          onSuccess: onDone,
+        });
       }}
     >
       <Field label={__('Your message')} error={form.errors.message}>
-        <Textarea rows={3} value={form.data.message} onChange={(e) => form.setData('message', e.target.value)} />
+        <Textarea
+          rows={3}
+          value={form.data.message}
+          onChange={(e) => form.setData('message', e.target.value)}
+        />
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={__('% of each sale they bring')} error={form.errors.percent}>
-          <Input inputMode="decimal" value={form.data.percent} onChange={(e) => form.setData('percent', e.target.value)} />
+          <Input
+            inputMode="decimal"
+            value={form.data.percent}
+            onChange={(e) => form.setData('percent', e.target.value)}
+          />
         </Field>
         <Field label={__('Plus, per new customer (R, optional)')} error={form.errors.new_customer}>
-          <Input inputMode="decimal" value={form.data.new_customer} onChange={(e) => form.setData('new_customer', e.target.value)} />
+          <Input
+            inputMode="decimal"
+            value={form.data.new_customer}
+            onChange={(e) => form.setData('new_customer', e.target.value)}
+          />
         </Field>
       </div>
       {form.data.new_customer && Number(form.data.new_customer) > 0 && (
-        <p className="text-fg-muted text-sm">{__('They also get :r the first time each new customer buys.', { r: zar(Math.round(Number(form.data.new_customer) * 100)) })}</p>
+        <p className="text-fg-muted text-sm">
+          {__('They also get :r the first time each new customer buys.', {
+            r: zar(Math.round(Number(form.data.new_customer) * 100)),
+          })}
+        </p>
       )}
       <div className="flex gap-2">
         <Button type="submit" loading={form.processing}>
@@ -210,7 +309,10 @@ function SuggestForm({ onDone }: { onDone: () => void }) {
       className="grid gap-3"
       onSubmit={(e) => {
         e.preventDefault();
-        form.post(`${window.location.pathname}/nominate`, { preserveScroll: true, onSuccess: onDone });
+        form.post(`${window.location.pathname}/nominate`, {
+          preserveScroll: true,
+          onSuccess: onDone,
+        });
       }}
     >
       <div className="grid gap-3 sm:grid-cols-2">
@@ -218,7 +320,10 @@ function SuggestForm({ onDone }: { onDone: () => void }) {
           <Input value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
         </Field>
         <Field label={__('Their phone or email')} error={form.errors.contact}>
-          <Input value={form.data.contact} onChange={(e) => form.setData('contact', e.target.value)} />
+          <Input
+            value={form.data.contact}
+            onChange={(e) => form.setData('contact', e.target.value)}
+          />
         </Field>
       </div>
       <Field label={__('Links to their profiles')} error={form.errors.links}>
