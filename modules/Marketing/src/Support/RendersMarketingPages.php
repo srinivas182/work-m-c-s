@@ -21,7 +21,8 @@ trait RendersMarketingPages
         $digits = $site['whatsapp'] === null ? null : preg_replace('/\D/', '', $site['whatsapp']);
 
         return Inertia::render($component, [...$props, 'moduleNames' => $modules, 'signupUrl' => 'https://'.config('wurk.domains.app').'/signup',
-            'signInUrl' => 'https://'.config('wurk.domains.app').'/sign-in', 'helpUrl' => 'https://'.config('wurk.domains.help').'/', 'whatsapp' => $digits])
+            'signInUrl' => 'https://'.config('wurk.domains.app').'/sign-in', 'helpUrl' => 'https://'.config('wurk.domains.help').'/', 'whatsapp' => $digits,
+            'directoryOn' => app(Directories::class)->businessesOn()]) // 67: "Find a business" in the menu only while it's open
             ->withViewData([
                 // Server-written into <head> (app.blade.php), so search engines see it with or without JavaScript.
                 'seo' => [

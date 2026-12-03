@@ -34,7 +34,8 @@ final readonly class EloquentCatalog implements Catalog
                     'trial_days' => (int) $v?->trial_days, 'staff_limit' => (int) $v?->staff_limit,
                     'multi_branch' => (bool) $v?->multi_branch, 'max_branches' => (int) $v?->max_branches,
                     'custom_domain' => (bool) $v?->custom_domain, 'monthly_credits' => (int) $v?->monthly_credits,
-                    'modules' => $v === null ? [] : $v->modules,
+                    'storage_mb' => (int) $v?->storage_mb, 'referral_max_levels' => (int) $v?->referral_max_levels, // 67: the pricing table
+                    'modules' => $v === null ? [] : array_values(array_diff($v->modules, app(PlatformModules::class)->off())), // 67: switched-off modules aren't offered
                 ];
             })->all());
     }

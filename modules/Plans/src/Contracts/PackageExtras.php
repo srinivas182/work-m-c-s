@@ -17,7 +17,7 @@ interface PackageExtras
     public const ADDONS = ['shop' => 12087, 'loyalty' => 6000, 'marketing' => 8609, 'referrals' => 6000, 'multi-branch' => 17304, 'shifts' => 8609];
 
     /** While paused: the website, its chatbot and the customers it brings in. */
-    public const PAUSED_MODULES = ['website', 'chatbot', 'crm'];
+    public const PAUSED_MODULES = ['website', 'chatbot', 'crm', 'missed-calls'];
 
     public const MAX_PAUSE_MONTHS = 3;
 

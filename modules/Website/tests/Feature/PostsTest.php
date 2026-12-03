@@ -29,7 +29,7 @@ beforeEach(function () {
     $this->glow = $this->createTenant('glow-salon', name: 'Glow Salon');
     $package = app(PackageCatalog::class)->create(['key' => 'start', 'name' => 'Start', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 26000, 'yearly_price_cents' => 260000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 0, 'multi_branch' => false, 'max_branches' => 1,
-        'custom_domain' => true, 'monthly_credits' => 0, 'referral_max_levels' => 7, 'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'ai-assistant']], null);
+        'custom_domain' => true, 'monthly_credits' => 0, 'referral_max_levels' => 7, 'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'ai-assistant', 'ai-posts']], null);
     app(Catalog::class)->subscribe($this->glow->id, $package->id, 'monthly', allowTrial: true);
     app(Entitlements::class)->flush();
     $this->owner = $this->person();

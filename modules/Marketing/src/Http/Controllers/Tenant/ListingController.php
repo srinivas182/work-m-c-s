@@ -10,6 +10,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Marketing\Models\Listing;
+use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\Directory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -26,6 +27,8 @@ final readonly class ListingController
             'listing' => ['name' => $l->name, 'summary' => $l->summary, 'suburb' => $l->suburb, 'city' => $l->city, 'listed' => $l->listed, 'visible' => $l->visible,
                 'services' => count($l->services ?? []), 'reviews' => $l->reviews, 'trade' => $l->trade, 'bookable' => $l->bookable],
             'url' => 'https://'.config('wurk.domains.root').'/b/'.$l->handle,
+            'rootDomain' => (string) config('wurk.domains.root'),
+            'directoryOn' => app(Directories::class)->businessesOn(), // 67: before WURK opens it, the listing waits
             'missing' => array_values(array_filter([
                 $l->summary === null ? 'a few words about the business (your home page’s main text)' : null,
                 $l->services === [] ? 'your services and prices' : null,

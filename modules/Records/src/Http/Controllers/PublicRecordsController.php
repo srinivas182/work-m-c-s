@@ -114,7 +114,7 @@ final class PublicRecordsController
     private function within(string $handle, Closure $fn): mixed
     {
         $tenant = $this->tenants->findByHandle($handle);
-        if ($tenant === null || ! $tenant->isActive() || ! $this->entitlements->entitled($tenant->tenantId(), 'bookings')) {
+        if ($tenant === null || ! $tenant->isActive() || ! $this->entitlements->entitled($tenant->tenantId(), 'patient-records')) {
             abort(404);
         }
 

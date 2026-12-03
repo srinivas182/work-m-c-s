@@ -34,6 +34,6 @@ final class ReachServiceProvider extends ModuleServiceProvider
      */
     public function menu(): array
     {
-        return [['label' => 'Bookings by phone', 'route' => 'tenant.reach.settings', 'icon' => 'phone', 'section' => 'Settings', 'permission' => 'reach.manage', 'order' => 835]];
+        return [['label' => 'Bookings by phone', 'route' => 'tenant.reach.settings', 'icon' => 'phone', 'section' => 'Settings', 'permission' => 'reach.manage', 'entitlement' => 'phone-bookings', 'order' => 835]];
     }
 }

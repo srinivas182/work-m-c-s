@@ -20,7 +20,7 @@ Route::domain((string) config('wurk.domains.app'))
 
 // Settings → Bookings by phone (25.2b).
 Route::tenant(function (): void {
-    Route::middleware(['permission:reach.manage'])->prefix('settings/reach')->name('tenant.reach.')->group(function (): void {
+    Route::middleware(['entitled:phone-bookings', 'permission:reach.manage'])->prefix('settings/reach')->name('tenant.reach.')->group(function (): void {
         Route::get('/', [ReachSettingsController::class, 'index'])->name('settings');
         Route::put('/', [ReachSettingsController::class, 'update'])->name('update');
         Route::get('/card', [ReachSettingsController::class, 'card'])->name('card');

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
+use Wurk\Marketing\Http\Controllers\Admin\DirectoryController as AdminDirectoryController;
 use Wurk\Marketing\Http\Controllers\Admin\GuidesController;
 use Wurk\Marketing\Http\Controllers\Admin\SiteController;
 use Wurk\Marketing\Http\Controllers\DirectoryController;
@@ -44,6 +45,14 @@ foreach (array_unique(array_filter([(string) config('wurk.domains.app'), (string
 Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff', 'permission:site.manage'])->prefix('site')->name('admin.site')->group(function (): void {
     Route::get('/', [SiteController::class, 'show']);
     Route::put('/', [SiteController::class, 'update'])->name('.update');
+});
+
+// Admin → Business directory (Sprint 67): open or close it; sample businesses for a new server.
+Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff', 'permission:site.manage'])->prefix('directory')->name('admin.directory')->group(function (): void {
+    Route::get('/', [AdminDirectoryController::class, 'show']);
+    Route::put('/', [AdminDirectoryController::class, 'update'])->name('.update');
+    Route::post('/samples', [AdminDirectoryController::class, 'addSamples'])->name('.samples');
+    Route::delete('/samples', [AdminDirectoryController::class, 'removeSamples'])->name('.samples.remove');
 });
 
 // Admin → Guides (Sprint 32).

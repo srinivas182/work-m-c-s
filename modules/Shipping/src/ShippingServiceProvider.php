@@ -32,7 +32,7 @@ final class ShippingServiceProvider extends ModuleServiceProvider
 
     public function menu(): array
     {
-        return [['label' => 'Shipping', 'route' => 'tenant.shipping', 'icon' => 'truck', 'section' => 'Settings', 'permission' => 'shipping.manage', 'entitlement' => 'shop', 'order' => 845]];
+        return [['label' => 'Shipping', 'route' => 'tenant.shipping', 'icon' => 'truck', 'section' => 'Settings', 'permission' => 'shipping.manage', 'entitlement' => 'shipping', 'order' => 845]];
     }
 
     public function permissions(): array

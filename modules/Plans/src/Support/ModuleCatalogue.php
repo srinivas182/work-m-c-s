@@ -14,17 +14,18 @@ final readonly class ModuleCatalogue
 {
     public function __construct(private ModuleRegistry $modules) {}
 
-    /** @return array<string, array{name: string, installed: bool}> */
+    /** @return array<string, array{name: string, installed: bool, about: string}> */
     public function all(): array
     {
         $catalogue = [];
         foreach ((array) config('wurk.modules', []) as $key => $module) {
-            $catalogue[(string) $key] = ['name' => (string) ($module['name'] ?? $key), 'installed' => false];
+            $catalogue[(string) $key] = ['name' => (string) ($module['name'] ?? $key), 'installed' => false, 'about' => (string) ($module['about'] ?? '')];
         }
 
         foreach ($this->modules->all() as $manifest) {
             if ($manifest->entitlement !== null) {
-                $catalogue[$manifest->entitlement] = ['name' => $catalogue[$manifest->entitlement]['name'] ?? $manifest->name, 'installed' => true];
+                $catalogue[$manifest->entitlement] = ['name' => $catalogue[$manifest->entitlement]['name'] ?? $manifest->name, 'installed' => true,
+                    'about' => ($catalogue[$manifest->entitlement]['about'] ?? '') !== '' ? $catalogue[$manifest->entitlement]['about'] : (string) $manifest->description];
             }
         }
 

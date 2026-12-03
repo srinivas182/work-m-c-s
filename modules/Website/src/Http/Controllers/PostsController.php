@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Ai\Contracts\AiUnavailable;
+use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Ai\PostWriter;
 use Wurk\Website\Models\Page;
 
@@ -21,7 +23,8 @@ final readonly class PostsController
     {
         $ideas = [];
         $ideasError = null;
-        if ($request->boolean('ideas')) {
+        $ai = self::aiIncluded();
+        if ($ai && $request->boolean('ideas')) {
             try {
                 $ideas = $this->writer->ideas();
             } catch (AiUnavailable) {
@@ -36,11 +39,15 @@ final readonly class PostsController
             'settings' => $this->writer->settings(),
             'ideas' => $ideas,
             'ideasError' => $ideasError,
+            'aiIncluded' => $ai, // Sprint 67: posts written by WURK AI are their own switch (Grow and Pro)
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        if (! self::aiIncluded()) {
+            return back()->with('warning', 'Posts written by WURK AI aren’t in your package. You can still write your own posts.');
+        }
         $topic = (string) $request->validate(['topic' => ['required', 'string', 'min:8', 'max:200']], ['topic.min' => 'Say a bit more about what the post is about.'])['topic'];
         try {
             $page = $this->writer->write($topic, (string) $request->user()?->getAuthIdentifier());
@@ -56,9 +63,18 @@ final readonly class PostsController
 
     public function settings(Request $request): RedirectResponse
     {
+        if (! self::aiIncluded()) {
+            return back()->with('warning', 'Weekly posts by WURK AI aren’t in your package.');
+        }
         $d = $request->validate(['weekly' => ['required', 'boolean'], 'auto_publish' => ['required', 'boolean']]);
         $this->writer->saveSettings(['weekly' => (bool) $d['weekly'], 'auto_publish' => (bool) $d['weekly'] && (bool) $d['auto_publish']], (string) $request->user()?->getAuthIdentifier());
 
         return back()->with('status', ! $d['weekly'] ? 'Saved. No weekly posts.' : ($d['auto_publish'] ? 'Saved. A new post publishes itself every week.' : 'Saved. Every Monday a new post waits for you to check.'));
+    }
+
+    /** Whether posts written by WURK AI are in the business's package (Sprint 67). */
+    public static function aiIncluded(): bool
+    {
+        return app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'ai-posts');
     }
 }

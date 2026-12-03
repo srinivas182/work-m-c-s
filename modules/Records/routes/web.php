@@ -16,7 +16,7 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'
     });
 
 Route::tenant(function (): void {
-    Route::middleware(['permission:records.view', 'entitled:bookings'])->prefix('records')->name('tenant.records')->group(function (): void {
+    Route::middleware(['permission:records.view', 'entitled:patient-records'])->prefix('records')->name('tenant.records')->group(function (): void {
         Route::get('/', [RecordsController::class, 'index']);
         Route::post('/', [RecordsController::class, 'store'])->name('.store');
         Route::get('/{patient}', [RecordsController::class, 'show'])->name('.show');

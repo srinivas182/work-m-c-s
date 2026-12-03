@@ -21,12 +21,14 @@ interface Props {
   settings: { weekly: boolean; auto_publish: boolean };
   ideas: string[];
   ideasError: string | null;
+  /** Posts written by WURK AI are in the package (Sprint 67: Grow and Pro). */
+  aiIncluded?: boolean;
 }
 
 const base = () => '/' + window.location.pathname.split('/')[1] + '/website';
 
 /** Website → Posts (Sprint 32). */
-export default function Posts({ posts, settings, ideas, ideasError }: Props) {
+export default function Posts({ posts, settings, ideas, ideasError, aiIncluded = true }: Props) {
   const write = useForm({ topic: '' });
   const s = useForm(settings);
   return (
@@ -39,96 +41,124 @@ export default function Posts({ posts, settings, ideas, ideasError }: Props) {
             'Helpful posts bring people to your website from Google and give customers a reason to come back. WURK AI writes a draft from what you sell; you check it, change anything and publish. Add a “Latest posts” section to any page to show them.',
           )}
         />
-        <Card>
-          <CardHeader>
-            <CardTitle>{__('Write a post')}</CardTitle>
-            <CardDescription>
-              {__('Uses WURK Credits. Nothing is published until you say so.')}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-3">
-            <form
-              className="grid gap-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                write.post(`${base()}/posts`);
-              }}
-            >
-              <Field label={__('What should it be about?')} error={write.errors.topic}>
-                <Input
-                  value={write.data.topic}
-                  placeholder={__('e.g. How to make your braids last longer')}
-                  onChange={(e) => write.setData('topic', e.target.value)}
-                />
-              </Field>
-              <div className="flex flex-wrap gap-2">
-                <Button type="submit" loading={write.processing}>
-                  {__('Write it')}
-                </Button>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() =>
-                    router.get(`${base()}/posts`, { ideas: 1 }, { preserveScroll: true })
-                  }
+        {aiIncluded ? (
+          <>
+            <Card>
+              <CardHeader>
+                <CardTitle>{__('Write a post')}</CardTitle>
+                <CardDescription>
+                  {__('Uses WURK Credits. Nothing is published until you say so.')}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-3">
+                <form
+                  className="grid gap-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    write.post(`${base()}/posts`);
+                  }}
                 >
-                  {__('Suggest ideas')}
-                </Button>
-              </div>
-            </form>
-            {ideasError && <p className="text-warning-11 text-sm">{ideasError}</p>}
-            {ideas.length > 0 && (
-              <ul className="grid gap-1 text-sm">
-                {ideas.map((idea) => (
-                  <li key={idea}>
-                    <button
+                  <Field label={__('What should it be about?')} error={write.errors.topic}>
+                    <Input
+                      value={write.data.topic}
+                      placeholder={__('e.g. How to make your braids last longer')}
+                      onChange={(e) => write.setData('topic', e.target.value)}
+                    />
+                  </Field>
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="submit" loading={write.processing}>
+                      {__('Write it')}
+                    </Button>
+                    <Button
                       type="button"
-                      className="text-link text-left underline"
-                      onClick={() => write.setData('topic', idea)}
+                      variant="secondary"
+                      onClick={() =>
+                        router.get(`${base()}/posts`, { ideas: 1 }, { preserveScroll: true })
+                      }
                     >
-                      {idea}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>{__('A new post every week')}</CardTitle>
-            <CardDescription>
-              {__(
-                'Every Monday WURK AI writes the next post for you to check. Once you trust them, let them publish themselves.',
-              )}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form
-              className="grid gap-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                s.put(`${base()}/posts/settings`, { preserveScroll: true });
-              }}
-            >
-              <label className="flex items-center gap-2 text-sm">
-                <Switch checked={s.data.weekly} onCheckedChange={(v) => s.setData('weekly', v)} />
-                {__('Write a post for me every week')}
-              </label>
-              <label className="flex items-center gap-2 text-sm">
-                <Switch
-                  checked={s.data.auto_publish}
-                  disabled={!s.data.weekly}
-                  onCheckedChange={(v) => s.setData('auto_publish', v)}
-                />
-                {__('Publish them without asking me')}
-              </label>
-              <Button type="submit" variant="secondary" className="w-fit" loading={s.processing}>
-                {__('Save')}
+                      {__('Suggest ideas')}
+                    </Button>
+                  </div>
+                </form>
+                {ideasError && <p className="text-warning-11 text-sm">{ideasError}</p>}
+                {ideas.length > 0 && (
+                  <ul className="grid gap-1 text-sm">
+                    {ideas.map((idea) => (
+                      <li key={idea}>
+                        <button
+                          type="button"
+                          className="text-link text-left underline"
+                          onClick={() => write.setData('topic', idea)}
+                        >
+                          {idea}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>{__('A new post every week')}</CardTitle>
+                <CardDescription>
+                  {__(
+                    'Every Monday WURK AI writes the next post for you to check. Once you trust them, let them publish themselves.',
+                  )}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form
+                  className="grid gap-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    s.put(`${base()}/posts/settings`, { preserveScroll: true });
+                  }}
+                >
+                  <label className="flex items-center gap-2 text-sm">
+                    <Switch
+                      checked={s.data.weekly}
+                      onCheckedChange={(v) => s.setData('weekly', v)}
+                    />
+                    {__('Write a post for me every week')}
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <Switch
+                      checked={s.data.auto_publish}
+                      disabled={!s.data.weekly}
+                      onCheckedChange={(v) => s.setData('auto_publish', v)}
+                    />
+                    {__('Publish them without asking me')}
+                  </label>
+                  <Button
+                    type="submit"
+                    variant="secondary"
+                    className="w-fit"
+                    loading={s.processing}
+                  >
+                    {__('Save')}
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Posts written for you')}</CardTitle>
+              <CardDescription>
+                {__(
+                  'With Grow or Pro, WURK AI writes a post from what you sell every week — you check it and publish. Fresh posts bring people to your website from Google.',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild variant="secondary" className="w-fit">
+                <a href={`${base()}/settings/billing`}>{__('See packages')}</a>
               </Button>
-            </form>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        )}
         {posts.length === 0 ? (
           <EmptyState
             icon={Newspaper}

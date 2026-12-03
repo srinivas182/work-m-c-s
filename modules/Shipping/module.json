@@ -1,6 +1,7 @@
 {
     "name": "Shipping",
     "key": "shipping",
+    "entitlement": "shipping",
     "version": "0.1.0",
     "description": "Couriers through the business's own accounts: Bob Go (live rates, shipments, tracking) and Pargo (pickup points). Per business or per branch; test or live.",
     "core": false,

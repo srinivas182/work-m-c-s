@@ -56,6 +56,7 @@ use Wurk\Website\Console\WritePostsCommand;
 use Wurk\Website\Contracts\CatalogChanged;
 use Wurk\Website\Contracts\MediaLibrary;
 use Wurk\Website\Contracts\ProductCatalog;
+use Wurk\Website\Contracts\SampleSites;
 use Wurk\Website\Contracts\SiteAudience;
 use Wurk\Website\Contracts\SiteLaunches;
 use Wurk\Website\Contracts\SiteTemplates;
@@ -70,6 +71,7 @@ use Wurk\Website\Models\SiteAsset;
 use Wurk\Website\Setup\WebsiteSetupStep;
 use Wurk\Website\Support\Branding;
 use Wurk\Website\Support\ChatBot;
+use Wurk\Website\Support\DesignSampleSites;
 use Wurk\Website\Support\DomainNotices;
 use Wurk\Website\Support\EloquentSiteTemplates;
 use Wurk\Website\Support\LaunchChecklist;
@@ -113,6 +115,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->app->scoped(SiteTemplates::class, EloquentSiteTemplates::class);
         $this->app->bind(SiteLaunches::class, SiteLaunchLookup::class); // 23.4
         $this->app->bind(SiteAudience::class, SiteVisits::class); // 66: visitors while the website is paused
+        $this->app->bind(SampleSites::class, DesignSampleSites::class); // 67: the directory's sample businesses
     }
 
     /**

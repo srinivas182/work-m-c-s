@@ -31,10 +31,13 @@ interface Props {
   };
   url: string;
   missing: string[];
+  rootDomain: string;
+  /** Sprint 67: WURK has opened the directory to the public. */
+  directoryOn?: boolean;
 }
 
 /** Website → Directory listing (Sprint 34). */
-export default function Listing({ listing, url, missing }: Props) {
+export default function Listing({ listing, url, missing, rootDomain, directoryOn = true }: Props) {
   const form = useForm({
     listed: listing.listed,
     suburb: listing.suburb ?? '',
@@ -47,9 +50,17 @@ export default function Listing({ listing, url, missing }: Props) {
         <PageHeader
           title={__('Directory listing')}
           description={__(
-            'People looking for a business like yours on wurk.co.za/find see your listing for free — no commission, and nobody pays to be first. It shows what your website already says: your services and prices, how to reach you, and your reviews.',
+            'People looking for a business like yours on :site/find see your listing for free — no commission, and nobody pays to be first. It shows what your website already says: your services and prices, how to reach you, and your reviews.',
+            { site: rootDomain },
           )}
         />
+        {!directoryOn && (
+          <p role="status" className="bg-sunken rounded-xl p-4 text-sm">
+            {__(
+              'The directory opens to the public soon. Your listing is ready and will show as soon as it does.',
+            )}
+          </p>
+        )}
         <Card>
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-2">

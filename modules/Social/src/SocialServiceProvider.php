@@ -30,6 +30,6 @@ final class SocialServiceProvider extends ModuleServiceProvider
      */
     public function menu(): array
     {
-        return [['label' => 'Social media', 'route' => 'tenant.social', 'icon' => 'calendar', 'section' => 'Customers', 'permission' => 'social.manage', 'entitlement' => 'marketing', 'order' => 445]];
+        return [['label' => 'Social media', 'route' => 'tenant.social', 'icon' => 'calendar', 'section' => 'Customers', 'permission' => 'social.manage', 'entitlement' => 'social', 'order' => 445]];
     }
 }

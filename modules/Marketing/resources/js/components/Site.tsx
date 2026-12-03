@@ -12,6 +12,8 @@ export interface SiteProps {
   /** WURK's WhatsApp number (Admin → Marketing site), digits with country code; null hides the WhatsApp links. */
   whatsapp?: string | null;
   moduleNames: Record<string, string>;
+  /** Sprint 67: the business directory is open (HQ's switch), so "Find a business" is in the menu. */
+  directoryOn?: boolean;
 }
 
 /** The warm palette approved on 1 Dec 2026 (Sprint 28.1). */
@@ -147,12 +149,14 @@ export function Site({
   signInUrl,
   helpUrl,
   whatsapp,
+  directoryOn = false,
 }: SiteProps & { title?: string; description: string; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const nav = [
     { href: '/#features', label: 'Features' },
     { href: '/pricing', label: 'Pricing' },
     { href: '/faq', label: 'Questions' },
+    ...(directoryOn ? [{ href: '/find', label: 'Find a business' }] : []),
     ...(helpUrl ? [{ href: helpUrl, label: 'Help' }] : []),
   ];
   return (
@@ -322,6 +326,11 @@ export function Site({
               <a href={helpUrl} className="hover:text-[#1A1433]">
                 Help centre
               </a>
+            )}
+            {directoryOn && (
+              <Link href="/find" className="hover:text-[#1A1433]">
+                Find a local business
+              </Link>
             )}
             <Link href="/contact" className="hover:text-[#1A1433]">
               Contact

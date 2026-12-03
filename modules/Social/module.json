@@ -4,7 +4,7 @@
     "version": "0.1.0",
     "description": "Social media calendar (Sprint 33): the owner's tone and goals become a month of posts written by WURK AI, with photos from their website; the owner approves, and WURK publishes them to their Facebook Page and Instagram on time.",
     "core": false,
-    "entitlement": "marketing",
+    "entitlement": "social",
     "depends_on": [
         "platform",
         "tenancy",

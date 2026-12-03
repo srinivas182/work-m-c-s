@@ -37,7 +37,7 @@ final class RecordsServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
-            ['label' => 'Patient records', 'route' => 'tenant.records', 'icon' => 'file-lock', 'section' => 'Bookings', 'permission' => 'records.view', 'entitlement' => 'bookings', 'order' => 260],
+            ['label' => 'Patient records', 'route' => 'tenant.records', 'icon' => 'file-lock', 'section' => 'Bookings', 'permission' => 'records.view', 'entitlement' => 'patient-records', 'order' => 260],
         ];
     }
 

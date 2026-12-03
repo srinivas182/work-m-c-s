@@ -122,7 +122,7 @@ final class UssdMenu
             return Screen::ask("No business has that number.\nEnter the business's number:");
         }
         $on = $this->channel === 'sms' ? $number->sms_on : $number->ussd_on;
-        if (! $on || ! $this->entitlements->entitled($tenant->tenantId(), 'bookings')) {
+        if (! $on || ! $this->entitlements->entitled($tenant->tenantId(), 'bookings') || ! $this->entitlements->entitled($tenant->tenantId(), 'phone-bookings')) {
             return $this->finish($session, $tenant->displayName().' doesn’t take bookings by '.($this->channel === 'sms' ? 'SMS' : 'USSD').'. Please call them.');
         }
         $session->forceFill(['tenant_id' => $tenant->tenantId()]);

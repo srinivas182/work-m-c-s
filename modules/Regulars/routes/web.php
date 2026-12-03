@@ -19,7 +19,7 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'
 
 // Customers → Memberships & vouchers (Sprint 36).
 Route::tenant(function (): void {
-    Route::middleware(['entitled:loyalty', 'permission:regulars.manage'])->prefix('regulars')->name('tenant.regulars')->group(function (): void {
+    Route::middleware(['entitled:memberships', 'permission:regulars.manage'])->prefix('regulars')->name('tenant.regulars')->group(function (): void {
         Route::get('/', [RegularsController::class, 'show']);
         Route::put('/settings', [RegularsController::class, 'saveSettings'])->name('.settings');
         Route::post('/plans', [RegularsController::class, 'savePlan'])->name('.plans.store');

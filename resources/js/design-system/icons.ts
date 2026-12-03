@@ -1,4 +1,5 @@
 import {
+  Blocks,
   Newspaper,
   Link2,
   Bell,
@@ -94,6 +95,7 @@ export const icons: Record<string, LucideIcon> = {
   'layout-dashboard': LayoutDashboard,
   megaphone: Megaphone,
   package: Package,
+  blocks: Blocks,
   'message-circle': MessageCircle,
   'book-open': BookOpen,
   trash: Trash2,
