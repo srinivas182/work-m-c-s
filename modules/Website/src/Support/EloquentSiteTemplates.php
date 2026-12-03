@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Website\Support;
 
+use Wurk\Platform\Contracts\StarterBookings;
 use Wurk\Website\Contracts\SiteTemplates;
 use Wurk\Website\Models\Page;
 
@@ -30,6 +31,17 @@ final readonly class EloquentSiteTemplates implements SiteTemplates
     public function apply(string $templateKey, ?string $style = null): void
     {
         $this->builder->apply($templateKey, $style);
+        // 70: the design's sample services and hours become the business's starting booking setup (only for a business
+        // that takes bookings and has none yet); never stops the website being built.
+        $published = $this->templates->published($templateKey);
+        if ($published !== null && app()->bound(StarterBookings::class)) {
+            try {
+                $setup = TemplateBooking::for($published['template'], (array) $published['definition']);
+                app(StarterBookings::class)->seed(['mode' => $setup['mode'], 'services' => $setup['services'], 'hours' => $setup['hours']]);
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
     }
 
     public function publishAll(string $note): void

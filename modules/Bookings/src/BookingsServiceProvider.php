@@ -53,6 +53,7 @@ use Wurk\Bookings\Support\BookingsNextOpening;
 use Wurk\Bookings\Support\Deposits;
 use Wurk\Bookings\Support\HealthPractice;
 use Wurk\Bookings\Support\MessageWording;
+use Wurk\Bookings\Support\TemplateStarterBookings;
 use Wurk\Bookings\Today\MyBookings;
 use Wurk\Bookings\WhatsApp\ReminderButtons;
 use Wurk\Crm\Contracts\ContactBook;
@@ -72,6 +73,7 @@ use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
+use Wurk\Platform\Contracts\StarterBookings;
 use Wurk\Platform\Contracts\TeamHours;
 use Wurk\Platform\Contracts\TeamTakings;
 use Wurk\Platform\Contracts\TodayList;
@@ -110,6 +112,7 @@ final class BookingsServiceProvider extends ModuleServiceProvider
             }
         });
         $this->app->bind(HealthPracticeStatus::class, HealthPractice::class);
+        $this->app->bind(StarterBookings::class, TemplateStarterBookings::class); // 70: from the design
     }
 
     protected function bootModule(): void

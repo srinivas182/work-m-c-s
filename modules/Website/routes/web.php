@@ -143,6 +143,7 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::get('/{template}/preview', [TemplatesController::class, 'preview'])->name('.preview');
     Route::get('/{template}/versions', [TemplatesController::class, 'versions'])->name('.versions');
     Route::post('/{template}/versions/{version}/restore', [TemplatesController::class, 'restoreVersion'])->name('.versions.restore');
+    Route::put('/{template}/booking', [TemplatesController::class, 'saveBooking'])->name('.booking'); // 70: sample booking setup
     Route::get('/{template}/photos', [TemplatesController::class, 'photos'])->name('.photos');
     Route::post('/{template}/photos', [TemplatesController::class, 'uploadPhoto'])->middleware('throttle:60,1,template-photos')->name('.photos.store');
     Route::post('/{template}/demo-photos/{slot}', [TemplatePhotosController::class, 'store'])->middleware('throttle:30,1,template-demo-photos')->name('.demo-photos.store');

@@ -7,12 +7,13 @@ namespace Wurk\Website\Http\Controllers;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Wurk\Website\Support\TemplateBooking;
 use Wurk\Website\Support\Templates;
 
 /**
  * Booking in a template preview (Sprint 70). The preview runs the same booking steps a customer sees on a live site
- * (appointments, tables, classes), against this stand-in: the services and team come from the template's example
- * business, the times are a sample week, and the last step answers "this is a preview — no booking was made". Nothing
+ * (appointments, tables, classes), against this stand-in: the design's sample booking setup (TemplateBooking, HQ
+ * edits it) and its example team, times within its sample opening hours, and the last step answers "this is a preview — no booking was made". Nothing
  * is stored, nobody is messaged.
  */
 final class TemplatePreviewBookingController
@@ -25,23 +26,21 @@ final class TemplatePreviewBookingController
 
     public function services(string $template): JsonResponse
     {
-        return new JsonResponse(['timezone' => self::ZONE, 'branches' => [], 'health' => null, 'services' => $this->sampleServices($this->sample($template))]);
+        return new JsonResponse(['timezone' => self::ZONE, 'branches' => [], 'health' => null, 'services' => $this->sampleServices($template)]);
     }
 
     public function times(Request $request, string $template): JsonResponse
     {
-        $this->sample($template);
         $date = (string) $request->validate(['date' => ['required', 'date_format:Y-m-d']])['date'];
 
-        return new JsonResponse(['date' => $date, 'times' => self::slots($date)]);
+        return new JsonResponse(['date' => $date, 'times' => self::slots($date, $this->setup($template)['hours'])]);
     }
 
     public function book(Request $request, string $template): JsonResponse
     {
-        $sample = $this->sample($template);
         $d = $request->validate(['service' => ['required', 'string', 'max:40'], 'starts_at' => ['required', 'date'], 'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:40'], 'consent' => ['accepted']]);
-        $service = collect($this->sampleServices($sample))->firstWhere('id', $d['service']);
+        $service = collect($this->sampleServices($template))->firstWhere('id', $d['service']);
 
         return new JsonResponse(['booked' => true, 'preview' => true, 'service' => $service['name'] ?? 'Your booking',
             'when' => self::when((string) $d['starts_at']).'. '.self::PREVIEW], 201);
@@ -49,15 +48,14 @@ final class TemplatePreviewBookingController
 
     public function tableTimes(Request $request, string $template): JsonResponse
     {
-        $this->sample($template);
         $date = (string) $request->validate(['date' => ['required', 'date_format:Y-m-d']])['date'];
 
-        return new JsonResponse(['date' => $date, 'max_party' => 8, 'times' => self::slots($date, 17, 21, 30)]);
+        return new JsonResponse(['date' => $date, 'max_party' => 8, 'times' => self::slots($date, $this->setup($template)['hours'], 30)]);
     }
 
     public function reserve(Request $request, string $template): JsonResponse
     {
-        $this->sample($template);
+        $this->setup($template);
         $d = $request->validate(['starts_at' => ['required', 'date'], 'party' => ['required', 'integer', 'min:1', 'max:20'], 'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:40'], 'consent' => ['accepted']]);
 
@@ -67,7 +65,7 @@ final class TemplatePreviewBookingController
 
     public function classes(string $template): JsonResponse
     {
-        $services = $this->sampleServices($this->sample($template));
+        $services = $this->sampleServices($template);
         $start = CarbonImmutable::now(self::ZONE)->addDay()->setTime(18, 0);
         $classes = [];
         foreach (array_slice($services, 0, 4) as $i => $s) {
@@ -81,47 +79,43 @@ final class TemplatePreviewBookingController
 
     public function joinClass(Request $request, string $template, string $class): JsonResponse
     {
-        $this->sample($template);
+        $this->setup($template);
         $request->validate(['name' => ['required', 'string', 'max:120'], 'phone' => ['required', 'string', 'max:40'], 'consent' => ['accepted']]);
 
         return new JsonResponse(['booked' => true, 'preview' => true, 'service' => 'Your class', 'when' => self::PREVIEW], 201);
     }
 
-    /** @return array<string, mixed> the template's example business (published templates only) */
-    private function sample(string $template): array
+    /**
+     * The design's sample booking setup (published designs only).
+     *
+     * @return array{mode: string, services: list<array{name: string, minutes: int, price_cents: int, description: string|null}>, hours: list<array{opens: string, closes: string}>, edited: bool, team: list<string>}
+     */
+    private function setup(string $template): array
     {
         $published = $this->templates->published($template) ?? abort(404);
+        $definition = (array) $published['definition'];
+        $team = [];
+        foreach ((array) ($definition['sample']['blocks'] ?? []) as $block) {
+            if ($team === [] && isset($block['people']) && is_array($block['people'])) {
+                $team = array_values(array_map(fn ($p) => (string) ($p['name'] ?? 'Team member'), array_slice($block['people'], 0, 4)));
+            }
+        }
 
-        return (array) ($published['definition']['sample'] ?? []);
+        return [...TemplateBooking::for($published['template'], $definition), 'team' => $team];
     }
 
     /**
-     * The example business's price list as bookable services (its first list with prices), else three general ones.
+     * As the live booking steps expect them.
      *
-     * @param  array<string, mixed>  $sample
      * @return list<array{id: string, name: string, description: string|null, duration: int, price_cents: int, location: string, at: list<mixed>, members: list<array{id: string, name: string, registration: null}>}>
      */
-    private function sampleServices(array $sample): array
+    private function sampleServices(string $template): array
     {
-        $items = [];
-        $people = [];
-        foreach ((array) ($sample['blocks'] ?? []) as $block) {
-            if ($items === [] && isset($block['items']) && is_array($block['items']) && isset($block['items'][0]['price'], $block['items'][0]['name'])) {
-                $items = array_slice($block['items'], 0, 8);
-            }
-            if ($people === [] && isset($block['people']) && is_array($block['people'])) {
-                $people = array_slice($block['people'], 0, 4);
-            }
-        }
-        if ($items === []) {
-            $items = [['name' => 'Consultation', 'duration' => '30 min', 'price' => 0], ['name' => 'Standard appointment', 'duration' => '1 hr', 'price' => 45000],
-                ['name' => 'Follow-up', 'duration' => '30 min', 'price' => 25000]];
-        }
-        $members = array_values(array_map(fn (array $p, int $i) => ['id' => 'm'.($i + 1), 'name' => (string) ($p['name'] ?? 'Team member'), 'registration' => null], $people, array_keys($people)));
+        $setup = $this->setup($template);
+        $members = array_map(fn (string $name, int $i) => ['id' => 'm'.($i + 1), 'name' => $name, 'registration' => null], $setup['team'], array_keys($setup['team']));
 
-        return array_values(array_map(fn (array $it, int $i) => ['id' => 's'.($i + 1), 'name' => mb_substr((string) $it['name'], 0, 80),
-            'description' => isset($it['description']) ? (string) $it['description'] : null, 'duration' => self::minutes((string) ($it['duration'] ?? '')),
-            'price_cents' => (int) ($it['price'] ?? 0), 'location' => 'here', 'at' => [], 'members' => $members], $items, array_keys($items)));
+        return array_values(array_map(fn (array $s, int $i) => ['id' => 's'.($i + 1), 'name' => $s['name'], 'description' => $s['description'], 'duration' => $s['minutes'],
+            'price_cents' => $s['price_cents'], 'location' => 'here', 'at' => [], 'members' => $members], $setup['services'], array_keys($setup['services'])));
     }
 
     /** "40 min", "1 hr", "1 hr 30 min", "1½ hrs" → minutes (45 when it doesn't say). */
@@ -135,17 +129,24 @@ final class TemplatePreviewBookingController
         return $total > 0 ? min($total, 480) : 45;
     }
 
-    /** @return list<array{starts_at: string, label: string}> a sample day: closed on Sundays, none in the past */
-    public static function slots(string $date, int $from = 8, int $to = 18, int $every = 60): array
+    /**
+     * A sample day within the design's opening hours: none on a closed day or in the past, and a few taken.
+     *
+     * @param  list<array{opens: string, closes: string}>  $hours  Monday to Sunday
+     * @return list<array{starts_at: string, label: string}>
+     */
+    public static function slots(string $date, array $hours, int $every = 60): array
     {
         $day = CarbonImmutable::createFromFormat('Y-m-d', $date, self::ZONE);
-        if ($day === null || $day->isSunday()) {
+        $open = $day === null ? null : TemplateBooking::dayHours(['hours' => $hours], $day->dayOfWeekIso - 1);
+        if ($day === null || $open === null) {
             return [];
         }
+        [$from, $to] = $open;
         $out = [];
         $now = CarbonImmutable::now(self::ZONE);
-        for ($t = $day->setTime($from, 0); $t->hour < $to || ($t->hour === $to && $t->minute === 0); $t = $t->addMinutes($every)) {
-            if ($t->isAfter($now) && ($t->hour * 7 + $t->minute) % 3 !== 1) { // a few taken, as on a real day
+        for ($t = $day->setTime($from, 0); $t->lt($day->setTime($to, 0)); $t = $t->addMinutes($every)) {
+            if ($t->isAfter($now) && ($t->hour * 7 + $t->minute) % 3 !== 1) {
                 $out[] = ['starts_at' => $t->utc()->toIso8601String(), 'label' => $t->format('H:i')];
             }
         }
