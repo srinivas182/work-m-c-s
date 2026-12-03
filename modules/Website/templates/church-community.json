@@ -3,25 +3,41 @@
   "key": "church-community",
   "name": "Community church",
   "position": 1,
-  "description": "Warm and welcoming: service times, “new here?”, ministries and giving.",
+  "description": "Signature arch: a community church — the choir in morning light under an arch, service times, “new here?”, ministries for every age, sermons, giving by EFT and card, and prayer requests.",
   "definition": {
     "branding": {
-      "primary": "#4C1D95",
-      "secondary": "#F59E0B",
-      "font_pairing": "classic",
-      "corners": "soft"
+      "primary": "#1E1B4B",
+      "secondary": "#D4A017",
+      "font_pairing": "elegant",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "About us",
+          "label": "About",
           "type": "page",
           "page": "about"
         },
         {
-          "label": "Plan your visit",
+          "label": "Ministries",
           "type": "page",
-          "page": "visit"
+          "page": "ministries"
+        },
+        {
+          "label": "Sermons",
+          "type": "page",
+          "page": "sermons"
+        },
+        {
+          "label": "Events",
+          "type": "page",
+          "page": "events"
+        },
+        {
+          "label": "Prayer",
+          "type": "page",
+          "page": "prayer"
         },
         {
           "label": "Give",
@@ -30,6 +46,16 @@
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Plan your visit",
+          "type": "page",
+          "page": "visit"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Community church — service times and ministries",
-        "seo_description": null,
+        "seo_title": "Church — {{business}}",
+        "seo_description": "A welcoming community church: Sunday services at 08:00 and 10:30, kids church, youth, home groups and prayer. Plan your first visit.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -65,7 +91,8 @@
               "props": {
                 "buttonLabel": "Plan your visit",
                 "buttonHref": "/visit",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,32 +100,52 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "You belong here",
-                "text": "A church family that worships, prays and serves our community together. Come as you are.",
+                "layout": "arch",
+                "heading": "You belong here.",
+                "text": "A family of believers in Soshanguve — come as you are, sing with us, and find people who’ll pray for you by name.",
                 "primaryLabel": "Plan your visit",
                 "primaryHref": "/visit",
-                "secondaryLabel": "Service times",
-                "secondaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
                 "facts": [
                   {
-                    "text": "Sundays 09:00"
+                    "text": "Sundays 08:00 & 10:30"
                   },
                   {
-                    "text": "Everyone welcome"
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/church-community/hero-1600.webp",
-                    "alt": "A congregation worshipping together"
+                    "src": "/images/templates/church-community/choir-1600.webp",
+                    "alt": "The choir singing in morning light"
+                  },
+                  {
+                    "src": "/images/templates/church-community/light-1600.webp",
+                    "alt": "Sunlight through the church windows"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Community church · Soshanguve"
               }
             },
             {
-              "id": "services",
+              "id": "welcome",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Welcome",
+                "text": "“Come to me, all you who are weary and burdened, and I will give you rest.” Whatever brings you here — joy, grief, questions or curiosity — there’s a seat for you.",
+                "signature": "Matthew 11:28",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "times",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
@@ -106,116 +153,207 @@
                 "intro": "",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "Sunday 09:00",
-                    "text": "Main service, with children’s church"
+                    "icon": "calendar",
+                    "title": "Sunday services",
+                    "text": "08:00 (English) and 10:30 (Setswana and English), with tea after both."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Wednesday 18:30",
-                    "text": "Prayer and Bible study"
+                    "icon": "smile",
+                    "title": "Kids church",
+                    "text": "Ages 3 to 12, during the 10:30 service — safe, fun and Bible-based."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Friday 18:00",
-                    "text": "Youth"
+                    "icon": "heart",
+                    "title": "Wednesday prayer",
+                    "text": "18:30 in the hall, and on WhatsApp for those who can’t come."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Service times"
+              }
+            },
+            {
+              "id": "ministries",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Ministries",
+                "heading": "A place for everyone",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Children",
+                    "text": "Sunday school and holiday clubs.",
+                    "image": "/images/templates/church-community/youth-1600.webp",
+                    "imageAlt": "The youth choir smiling after the service",
+                    "price": 0,
+                    "linkHref": "/ministries"
+                  },
+                  {
+                    "title": "Youth",
+                    "text": "Friday nights for teens and young adults.",
+                    "image": "/images/templates/church-community/young-1600.webp",
+                    "imageAlt": "A young member of the congregation",
+                    "price": 0,
+                    "linkHref": "/ministries"
+                  },
+                  {
+                    "title": "Home groups",
+                    "text": "Twelve groups across Soshanguve.",
+                    "image": "/images/templates/church-community/group-1600.webp",
+                    "imageAlt": "The choir together under the rose window",
+                    "price": 0,
+                    "linkHref": "/ministries"
                   }
                 ]
               }
             },
             {
               "id": "new",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "New here?",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Come as you are",
-                    "text": "No dress code; just come."
-                  },
-                  {
-                    "title": "We’ll meet you",
-                    "text": "Our welcome team will show you around."
-                  },
-                  {
-                    "title": "Stay for tea",
-                    "text": "Meet people after the service."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "ministries",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Ministries",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "users",
-                    "title": "Youth",
-                    "text": "Fridays — games, worship and real talk."
-                  },
-                  {
-                    "icon": "heart",
-                    "title": "Women and men",
-                    "text": "Fellowship and support groups."
-                  },
-                  {
-                    "icon": "star",
-                    "title": "Children",
-                    "text": "Safe, fun Sunday school for every age."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "choir",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Worship",
-                "text": "Tell people about your worship, your choir and the languages you worship in.",
-                "image": "/images/templates/church-community/choir-1600.webp",
-                "imageAlt": "The choir singing",
+                "heading": "New here?",
+                "text": "Someone at the door will welcome you, show you where the children go and find you a seat. There’s no dress code and nothing you need to know. Stay for tea afterwards and meet the pastor.",
+                "image": "/images/templates/church-community/aisle-1600.webp",
+                "imageAlt": "The choir walking down the aisle",
                 "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "Plan your visit",
+                "buttonHref": "/visit",
+                "layout": "overlap",
+                "kicker": "Your first Sunday",
+                "image2": "/images/templates/church-community/altar-1600.webp",
+                "image2Alt": "The quiet church before a service"
               }
             },
             {
-              "id": "video",
-              "type": "Video",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "A message from our pastor",
-                "text": "A short welcome or part of last Sunday’s message.",
-                "video": {
-                  "src": "",
-                  "poster": ""
-                },
-                "description": "Our pastor welcoming visitors"
+                "heading": "Our church family",
+                "note": "",
+                "items": [
+                  {
+                    "value": "1987",
+                    "label": "founded"
+                  },
+                  {
+                    "value": "650",
+                    "label": "people on a Sunday"
+                  },
+                  {
+                    "value": "12",
+                    "label": "home groups"
+                  },
+                  {
+                    "value": "3,000",
+                    "label": "meals served each year"
+                  }
+                ]
               }
             },
             {
-              "id": "give",
+              "id": "sundays",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Sundays at Grace",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/sing-1600.webp",
+                    "alt": "Choir members singing with joy"
+                  },
+                  {
+                    "src": "/images/templates/church-community/dance-1600.webp",
+                    "alt": "The choir dancing as they sing"
+                  },
+                  {
+                    "src": "/images/templates/church-community/nave-1600.webp",
+                    "alt": "The church from the back, the choir at the front"
+                  },
+                  {
+                    "src": "/images/templates/church-community/clap-1600.webp",
+                    "alt": "Clapping and singing together"
+                  },
+                  {
+                    "src": "/images/templates/church-community/steps-1600.webp",
+                    "alt": "The choir stepping out in song"
+                  },
+                  {
+                    "src": "/images/templates/church-community/window-1600.webp",
+                    "alt": "Light streaming through a tall window"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Worship",
+                "linkLabel": "Sermons",
+                "linkHref": "/sermons"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Our people say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Stories"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What should I wear?",
+                    "answer": "Whatever you’re comfortable in — some dress up, many don’t."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Yes, behind the church, with marshals on Sundays."
+                  },
+                  {
+                    "question": "Which language are services in?",
+                    "answer": "08:00 is in English; 10:30 is in Setswana and English."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Dress, parking and language.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "visit",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Partner with us",
-                "text": "Your giving supports our ministries and community outreach.",
-                "buttonLabel": "Give",
-                "buttonHref": "/give"
+                "heading": "We’d love to meet you this Sunday.",
+                "text": "Tell us you’re coming and someone will look out for you.",
+                "buttonLabel": "Plan your visit",
+                "buttonHref": "/visit",
+                "layout": "photo",
+                "kicker": "Visit",
+                "image": "/images/templates/church-community/nave-1600.webp",
+                "imageAlt": "The church from the back, the choir at the front"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
             }
           ]
         }
@@ -237,55 +375,103 @@
               "props": {
                 "buttonLabel": "Plan your visit",
                 "buttonHref": "/visit",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "beliefs",
-              "type": "Text",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "About us",
+                "text": "A church in Soshanguve since 1987.",
+                "primaryLabel": "Plan your visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
+                "facts": [
+                  {
+                    "text": "Sundays 08:00 & 10:30"
+                  },
+                  {
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/group-1600.webp",
+                    "alt": "The choir together under the rose window"
+                  },
+                  {
+                    "src": "/images/templates/church-community/window-1600.webp",
+                    "alt": "Light streaming through a tall window"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We started as eight families meeting in a classroom. Today we’re 650 people from every part of Soshanguve — still a family, still meeting to worship, learn and serve our neighbours.",
+                "signature": "Pastor Daniel Mokoena",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "believe",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
                 "heading": "What we believe",
-                "text": "Share your statement of faith in a few short paragraphs."
-              }
-            },
-            {
-              "id": "team",
-              "type": "Team",
-              "version": 1,
-              "props": {
-                "heading": "Our leaders",
-                "intro": "Pastors, elders and ministry leaders.",
-                "people": []
-              }
-            },
-            {
-              "id": "kids",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "For the whole family",
-                "text": "Describe children’s and youth ministries and how you keep children safe.",
-                "image": "/images/templates/church-community/kids-1600.webp",
-                "imageAlt": "Children in Sunday school",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Grace",
+                    "text": "God’s love is a gift, not a reward."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Family",
+                    "text": "No one should walk alone."
+                  },
+                  {
+                    "icon": "hand",
+                    "title": "Service",
+                    "text": "Faith shows in how we treat our neighbours."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Beliefs"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
             }
           ]
         }
       },
       {
-        "key": "visit",
-        "title": "Plan your visit",
-        "slug": "visit",
+        "key": "ministries",
+        "title": "Ministries",
+        "slug": "ministries",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -299,64 +485,205 @@
               "props": {
                 "buttonLabel": "Plan your visit",
                 "buttonHref": "/visit",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Ministries",
+                "text": "For children, youth, families and seniors.",
+                "primaryLabel": "Plan your visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
+                "facts": [
+                  {
+                    "text": "Sundays 08:00 & 10:30"
+                  },
+                  {
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/youth-1600.webp",
+                    "alt": "The youth choir smiling after the service"
+                  },
+                  {
+                    "src": "/images/templates/church-community/clap-1600.webp",
+                    "alt": "Clapping and singing together"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "ages",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Service times",
+                "heading": "For every age",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "Sunday 09:00",
-                    "text": "Main service"
+                    "icon": "smile",
+                    "title": "Children",
+                    "text": "Sunday school, holiday clubs and a children’s choir."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Wednesday 18:30",
-                    "text": "Prayer and Bible study"
+                    "icon": "star",
+                    "title": "Youth",
+                    "text": "Friday nights, camps and mentoring."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Friday 18:00",
-                    "text": "Youth"
+                    "icon": "users",
+                    "title": "Home groups",
+                    "text": "Twelve groups meeting in homes during the week."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Ministries"
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
+              "id": "serve",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Find us",
-                "address": "",
-                "landmark": "Tell visitors where to park or which entrance to use.",
-                "showMap": true
-              }
-            },
-            {
-              "id": "form",
-              "type": "Form",
-              "version": 1,
-              "props": {
-                "purpose": "enquiry",
-                "heading": "Get in touch",
-                "intro": "Questions, prayer or a visit from the pastor — we’re here.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Send",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
+                "heading": "Serving our community",
+                "intro": "",
+                "items": [
                   {
-                    "label": "How can we help?",
-                    "type": "choice",
-                    "choices": "I’m planning a visit, Prayer, Pastoral visit, Wedding or baptism, Other",
-                    "required": "yes"
+                    "icon": "heart",
+                    "title": "Soup kitchen",
+                    "text": "Every Saturday at 12:00 in the hall."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Visits",
+                    "text": "To the sick, the elderly and new mothers."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Bursaries",
+                    "text": "For learners from our community going to college."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Outreach"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "sermons",
+        "title": "Sermons",
+        "slug": "sermons",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Plan your visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Sermons",
+                "text": "Watch or listen to Sunday’s message.",
+                "primaryLabel": "Plan your visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
+                "facts": [
+                  {
+                    "text": "Sundays 08:00 & 10:30"
+                  },
+                  {
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/sing-1600.webp",
+                    "alt": "Choir members singing with joy"
+                  },
+                  {
+                    "src": "/images/templates/church-community/light-1600.webp",
+                    "alt": "Sunlight through the church windows"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "series",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "This month: “Hope for tired people”",
+                "text": "A four-week series through the Psalms of lament — for anyone carrying grief, worry or exhaustion. Each sermon is online by Monday morning, with questions for home groups."
+              }
+            },
+            {
+              "id": "moments",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Moments from Sundays",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/dance-1600.webp",
+                    "alt": "The choir dancing as they sing"
+                  },
+                  {
+                    "src": "/images/templates/church-community/steps-1600.webp",
+                    "alt": "The choir stepping out in song"
+                  },
+                  {
+                    "src": "/images/templates/church-community/nave-1600.webp",
+                    "alt": "The church from the back, the choir at the front"
+                  },
+                  {
+                    "src": "/images/templates/church-community/clap-1600.webp",
+                    "alt": "Clapping and singing together"
                   }
                 ]
               }
@@ -365,7 +692,107 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "events",
+        "title": "Events",
+        "slug": "events",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Plan your visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Events",
+                "text": "What’s happening at Grace this month.",
+                "primaryLabel": "Plan your visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
+                "facts": [
+                  {
+                    "text": "Sundays 08:00 & 10:30"
+                  },
+                  {
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/dance-1600.webp",
+                    "alt": "The choir dancing as they sing"
+                  },
+                  {
+                    "src": "/images/templates/church-community/altar-1600.webp",
+                    "alt": "The quiet church before a service"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "month",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Coming up",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Sat 7th",
+                    "text": "Men’s breakfast, 07:30."
+                  },
+                  {
+                    "title": "Sun 15th",
+                    "text": "Baptism Sunday, both services."
+                  },
+                  {
+                    "title": "Fri 20th",
+                    "text": "Youth worship night, 18:30."
+                  },
+                  {
+                    "title": "Sat 28th",
+                    "text": "Community clean-up, 08:00."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
             }
           ]
         }
@@ -387,32 +814,191 @@
               "props": {
                 "buttonLabel": "Plan your visit",
                 "buttonHref": "/visit",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "give",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Give",
+                "text": "Your giving feeds families, funds bursaries and keeps our doors open.",
+                "primaryLabel": "Plan your visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
+                "facts": [
+                  {
+                    "text": "Sundays 08:00 & 10:30"
+                  },
+                  {
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/window-1600.webp",
+                    "alt": "Light streaming through a tall window"
+                  },
+                  {
+                    "src": "/images/templates/church-community/pray-1600.webp",
+                    "alt": "A man praying with his eyes closed"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "ways",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Ways to give",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "wallet",
+                    "title": "EFT",
+                    "text": "Use your name as the reference."
+                  },
+                  {
+                    "icon": "phone",
+                    "title": "SnapScan",
+                    "text": "Scan the code at the door or on Sunday’s slides."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Tax receipts",
+                    "text": "Section 18A receipts for gifts to our community fund."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Giving"
+              }
+            },
+            {
+              "id": "bank",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Give",
-                "text": "Thank you for giving. Add your bank details or giving options here (EFT, SnapScan, cash on Sunday), and what giving supports."
+                "heading": "Banking details",
+                "text": "{{business}} · FNB · Cheque account · details on request from the office, so they can’t be copied by scammers. We will never ask you to pay into a personal account."
               }
             },
             {
-              "id": "faq",
-              "type": "Faq",
+              "id": "footer",
+              "type": "Footer",
               "version": 1,
               "props": {
-                "heading": "Questions about giving",
-                "items": [
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "prayer",
+        "title": "Prayer",
+        "slug": "prayer",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Plan your visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Ask for prayer",
+                "text": "Our prayer team prays for every request within 24 hours.",
+                "primaryLabel": "Plan your visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
+                "facts": [
                   {
-                    "question": "Can I get a receipt?",
-                    "answer": "Say whether you issue receipts and Section 18A certificates (if registered)."
+                    "text": "Sundays 08:00 & 10:30"
                   },
                   {
-                    "question": "Can I give once-off?",
-                    "answer": "Yes — any amount, any time."
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/pray-1600.webp",
+                    "alt": "A man praying with his eyes closed"
+                  },
+                  {
+                    "src": "/images/templates/church-community/window-1600.webp",
+                    "alt": "Light streaming through a tall window"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Send a prayer request",
+                "intro": "Only our prayer team sees this. Tell us as much or as little as you like.",
+                "services": [
+                  {
+                    "name": "Health"
+                  },
+                  {
+                    "name": "Family"
+                  },
+                  {
+                    "name": "Work"
+                  },
+                  {
+                    "name": "Grief"
+                  },
+                  {
+                    "name": "Thanksgiving"
+                  },
+                  {
+                    "name": "Other"
+                  }
+                ],
+                "detailsLabel": "How can we pray for you?",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Would you like someone to call you?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
                   }
                 ]
               }
@@ -421,11 +1007,339 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Plan your visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "FAQs",
+                "text": "Visiting, children, language and giving.",
+                "primaryLabel": "Plan your visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Watch a sermon",
+                "secondaryHref": "/sermons",
+                "facts": [
+                  {
+                    "text": "Sundays 08:00 & 10:30"
+                  },
+                  {
+                    "text": "Kids church at 10:30"
+                  },
+                  {
+                    "text": "Wednesday prayer 18:30"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/church-community/aisle-1600.webp",
+                    "alt": "The choir walking down the aisle"
+                  },
+                  {
+                    "src": "/images/templates/church-community/light-1600.webp",
+                    "alt": "Sunlight through the church windows"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What should I wear?",
+                    "answer": "Whatever is comfortable."
+                  },
+                  {
+                    "question": "Where do children go?",
+                    "answer": "Kids church during the 10:30 service."
+                  },
+                  {
+                    "question": "Which language?",
+                    "answer": "English at 08:00; Setswana and English at 10:30."
+                  },
+                  {
+                    "question": "Can I get married here?",
+                    "answer": "Yes — talk to the office about pre-marriage classes."
+                  },
+                  {
+                    "question": "Do I have to give?",
+                    "answer": "No. Giving is between you and God."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Yes, behind the church."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Plan your visit",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Plan your visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Plan your visit",
+                "intro": "Tell us you’re coming — someone will meet you at the door.",
+                "services": [
+                  {
+                    "name": "08:00 service"
+                  },
+                  {
+                    "name": "10:30 service"
+                  },
+                  {
+                    "name": "Wednesday prayer"
+                  }
+                ],
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "I’m coming",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "How many in your group?",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Children coming (ages)?",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "intro": "Opposite the Block H taxi rank.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Opposite the Block H taxi rank.",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A family of believers in Soshanguve — Sunday services at 08:00 and 10:30, home groups across the township, and a welcome for everyone."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Grace Fellowship Church",
+      "place": "Soshanguve",
+      "blocks": {
+        "home:ministries": {
+          "items": [
+            {
+              "title": "Children",
+              "text": "Sunday school and holiday clubs.",
+              "image": "/images/templates/church-community/youth-1600.webp",
+              "imageAlt": "The youth choir smiling after the service",
+              "price": 0,
+              "linkHref": "/ministries"
+            },
+            {
+              "title": "Youth",
+              "text": "Friday nights for teens and young adults.",
+              "image": "/images/templates/church-community/young-1600.webp",
+              "imageAlt": "A young member of the congregation",
+              "price": 0,
+              "linkHref": "/ministries"
+            },
+            {
+              "title": "Home groups",
+              "text": "Twelve groups across Soshanguve.",
+              "image": "/images/templates/church-community/group-1600.webp",
+              "imageAlt": "The choir together under the rose window",
+              "price": 0,
+              "linkHref": "/ministries"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I came after my mother passed. Three years later, this is my family.",
+              "name": "Lerato M.",
+              "detail": "Member since 2023",
+              "rating": 5
+            },
+            {
+              "quote": "My children can’t wait for kids church on Sundays.",
+              "name": "Thabo & Ntombi",
+              "detail": "Parents",
+              "rating": 5
+            },
+            {
+              "quote": "The home group prayed with me through my job loss — and helped me find work.",
+              "name": "Sipho K.",
+              "detail": "Home group member",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "about:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "ministries:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "sermons:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "events:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "give:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "prayer:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "faqs:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        },
+        "visit:contact": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "079 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": ""
+        },
+        "visit:footer": {
+          "address": "Block H, 1 Church Street, Soshanguve",
+          "phone": "012 000 0059",
+          "whatsapp": "079 000 0059",
+          "email": "office@gracefellowship.org.za",
+          "hours": "Sundays 08:00 & 10:30\nOffice Tue–Fri 09:00–15:00"
+        }
+      }
+    }
   }
 }

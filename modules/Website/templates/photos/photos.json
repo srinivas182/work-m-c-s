@@ -266,62 +266,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "church-community",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/7520355/pexels-photo-7520355.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/choir-singing-and-dancing-inside-the-church-7520355/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "church-community",
-    "slot": "choir",
-    "link": "https://images.pexels.com/photos/7520369/pexels-photo-7520369.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/choir-singing-inside-the-church-7520369/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "church-community",
-    "slot": "kids",
-    "link": "https://images.pexels.com/photos/8535169/pexels-photo-8535169.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-woman-teaching-children-to-read-book-8535169/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "ngo-impact",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6647178/pexels-photo-6647178.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/love-people-africa-travel-6647178/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "ngo-impact",
-    "slot": "programme",
-    "link": "https://images.pexels.com/photos/5529760/pexels-photo-5529760.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/crop-ethnic-women-harvesting-vegetables-in-green-garden-5529760/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "ngo-impact",
-    "slot": "volunteers",
-    "link": "https://images.pexels.com/photos/6647119/pexels-photo-6647119.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/food-love-africa-travel-6647119/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "ministry-outreach",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/35555152/pexels-photo-35555152.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/crowd-engaging-in-live-worship-event-indoors-35555152/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "ministry-outreach",
-    "slot": "outreach",
-    "link": "https://images.pexels.com/photos/6646778/pexels-photo-6646778.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/food-love-africa-travel-6646778/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "funeral-home",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/7317671/pexels-photo-7317671.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -6101,6 +6045,293 @@
     "slot": "study",
     "link": "https://images.pexels.com/photos/5940715/pexels-photo-5940715.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/5940715/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "choir",
+    "link": "https://images.pexels.com/photos/7520355/pexels-photo-7520355.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520355/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "sing",
+    "link": "https://images.pexels.com/photos/7520351/pexels-photo-7520351.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520351/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "aisle",
+    "link": "https://images.pexels.com/photos/7520357/pexels-photo-7520357.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520357/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "light",
+    "link": "https://images.pexels.com/photos/7520353/pexels-photo-7520353.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520353/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "nave",
+    "link": "https://images.pexels.com/photos/7520354/pexels-photo-7520354.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520354/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "dance",
+    "link": "https://images.pexels.com/photos/7520358/pexels-photo-7520358.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520358/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "window",
+    "link": "https://images.pexels.com/photos/7520359/pexels-photo-7520359.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520359/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "altar",
+    "link": "https://images.pexels.com/photos/7520352/pexels-photo-7520352.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520352/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "group",
+    "link": "https://images.pexels.com/photos/7520368/pexels-photo-7520368.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520368/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "clap",
+    "link": "https://images.pexels.com/photos/7520371/pexels-photo-7520371.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520371/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "youth",
+    "link": "https://images.pexels.com/photos/7520367/pexels-photo-7520367.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520367/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "steps",
+    "link": "https://images.pexels.com/photos/7520369/pexels-photo-7520369.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520369/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "pray",
+    "link": "https://images.pexels.com/photos/18449764/pexels-photo-18449764.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449764/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "church-community",
+    "slot": "young",
+    "link": "https://images.pexels.com/photos/7520372/pexels-photo-7520372.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7520372/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "line",
+    "link": "https://images.pexels.com/photos/18449718/pexels-photo-18449718.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449718/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "crowd",
+    "link": "https://images.pexels.com/photos/18449717/pexels-photo-18449717.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449717/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "girls",
+    "link": "https://images.pexels.com/photos/18449719/pexels-photo-18449719.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449719/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "boat",
+    "link": "https://images.pexels.com/photos/39436617/pexels-photo-39436617.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39436617/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "fence",
+    "link": "https://images.pexels.com/photos/39436616/pexels-photo-39436616.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39436616/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "stilts",
+    "link": "https://images.pexels.com/photos/18449720/pexels-photo-18449720.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449720/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "snacks",
+    "link": "https://images.pexels.com/photos/39436618/pexels-photo-39436618.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39436618/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "smile",
+    "link": "https://images.pexels.com/photos/39436619/pexels-photo-39436619.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39436619/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "stairs",
+    "link": "https://images.pexels.com/photos/39436620/pexels-photo-39436620.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39436620/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "health",
+    "link": "https://images.pexels.com/photos/34162722/pexels-photo-34162722.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162722/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "group",
+    "link": "https://images.pexels.com/photos/34162721/pexels-photo-34162721.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162721/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "class",
+    "link": "https://images.pexels.com/photos/34162720/pexels-photo-34162720.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34162720/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ngo-impact",
+    "slot": "farm",
+    "link": "https://images.pexels.com/photos/5529764/pexels-photo-5529764.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5529764/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "hands",
+    "link": "https://images.pexels.com/photos/35555154/pexels-photo-35555154.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35555154/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "stage",
+    "link": "https://images.pexels.com/photos/35555142/pexels-photo-35555142.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35555142/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "lights",
+    "link": "https://images.pexels.com/photos/35555153/pexels-photo-35555153.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35555153/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "arms",
+    "link": "https://images.pexels.com/photos/35555156/pexels-photo-35555156.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35555156/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "glow",
+    "link": "https://images.pexels.com/photos/35555155/pexels-photo-35555155.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35555155/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "seats",
+    "link": "https://images.pexels.com/photos/35555152/pexels-photo-35555152.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35555152/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "pray",
+    "link": "https://images.pexels.com/photos/18449765/pexels-photo-18449765.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449765/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "give",
+    "link": "https://images.pexels.com/photos/39436614/pexels-photo-39436614.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39436614/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/39436615/pexels-photo-39436615.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39436615/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "boxes",
+    "link": "https://images.pexels.com/photos/18449713/pexels-photo-18449713.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449713/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "kids",
+    "link": "https://images.pexels.com/photos/18449714/pexels-photo-18449714.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449714/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "help",
+    "link": "https://images.pexels.com/photos/18449715/pexels-photo-18449715.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449715/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "shirt",
+    "link": "https://images.pexels.com/photos/18449721/pexels-photo-18449721.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449721/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "ministry-outreach",
+    "slot": "dock",
+    "link": "https://images.pexels.com/photos/18449716/pexels-photo-18449716.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18449716/",
     "licence": "Pexels licence"
   }
 ]

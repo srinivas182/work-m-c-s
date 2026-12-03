@@ -3,33 +3,59 @@
   "key": "ngo-impact",
   "name": "Charity & NGO",
   "position": 2,
-  "description": "Clear and credible: programmes, impact stories, partners, volunteering and donations.",
+  "description": "Signature manifesto: a charity — one sentence as large as the screen allows, programmes, impact with sources, stories, partners, volunteering and giving with tax receipts.",
   "definition": {
     "branding": {
-      "primary": "#0F766E",
+      "primary": "#0C4A6E",
       "secondary": "#F97316",
-      "font_pairing": "modern",
-      "corners": "round"
+      "font_pairing": "editorial",
+      "corners": "square",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Our work",
+          "label": "Programmes",
           "type": "page",
-          "page": "work"
+          "page": "programmes"
+        },
+        {
+          "label": "Impact",
+          "type": "page",
+          "page": "impact"
+        },
+        {
+          "label": "Stories",
+          "type": "page",
+          "page": "stories"
+        },
+        {
+          "label": "Volunteer",
+          "type": "page",
+          "page": "volunteer"
+        },
+        {
+          "label": "Partners",
+          "type": "page",
+          "page": "partners"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Donate",
           "type": "page",
           "page": "donate"
         },
-        {
-          "label": "Volunteer",
-          "type": "page",
-          "page": "volunteer"
-        }
-      ],
-      "footer": [
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Charity and NGO — programmes, impact and donations",
-        "seo_description": null,
+        "seo_title": "Children’s education charity — {{business}}",
+        "seo_description": "{{business}} runs canoe school-runs, school meals and girls’ health clubs for children in the water communities of . Audited, local and transparent.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -65,7 +91,8 @@
               "props": {
                 "buttonLabel": "Donate",
                 "buttonHref": "/donate",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,61 +100,113 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Change that lasts, one family at a time",
-                "text": "Tell people in one sentence who you help, where, and how.",
+                "layout": "manifesto",
+                "heading": "Every child on the water deserves a way to school.",
+                "text": "In the floating communities of Lagos lagoon, we run canoe school-runs, school meals and girls’ health clubs — so children can learn, eat and stay in school.",
                 "primaryLabel": "Donate",
                 "primaryHref": "/donate",
-                "secondaryLabel": "Our work",
-                "secondaryHref": "/work",
-                "facts": [],
-                "images": [
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
                   {
-                    "src": "/images/templates/ngo-impact/hero-1600.webp",
-                    "alt": "Volunteers working with children in the community"
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/line-1600.webp",
+                    "alt": "Children in school uniform lining up for class"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}} · Lagos"
               }
             },
             {
-              "id": "programmes",
-              "type": "FeatureGrid",
+              "id": "impact",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Our programmes",
-                "intro": "Replace these with your own programmes.",
+                "heading": "Last year",
+                "note": "Figures from our audited 2025 annual report.",
                 "items": [
                   {
-                    "icon": "heart",
-                    "title": "Feeding",
-                    "text": "Meals for children after school."
+                    "value": "1,240",
+                    "label": "children taken to school by canoe every day"
                   },
                   {
-                    "icon": "star",
-                    "title": "Education",
-                    "text": "Homework clubs and bursaries."
+                    "value": "186,000",
+                    "label": "school meals served"
                   },
                   {
-                    "icon": "users",
-                    "title": "Skills",
-                    "text": "Training that leads to work."
+                    "value": "640",
+                    "label": "girls in health clubs"
+                  },
+                  {
+                    "value": "92%",
+                    "label": "of every gift spent on programmes"
                   }
                 ]
               }
             },
             {
-              "id": "programme",
+              "id": "programmes",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "What we do",
+                "heading": "Three programmes, one goal",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Canoe school-run",
+                    "text": "Safe boats and life jackets, morning and afternoon.",
+                    "image": "/images/templates/ngo-impact/boat-1600.webp",
+                    "imageAlt": "Children at the water’s edge by a canoe",
+                    "price": 0,
+                    "linkHref": "/programmes"
+                  },
+                  {
+                    "title": "School meals",
+                    "text": "A hot lunch for every learner, every school day.",
+                    "image": "/images/templates/ngo-impact/snacks-1600.webp",
+                    "imageAlt": "Children holding their lunch packs",
+                    "price": 0,
+                    "linkHref": "/programmes"
+                  },
+                  {
+                    "title": "Girls’ health clubs",
+                    "text": "Pads, health education and mentors.",
+                    "image": "/images/templates/ngo-impact/health-1600.webp",
+                    "imageAlt": "Girls holding signs for a health campaign",
+                    "price": 0,
+                    "linkHref": "/programmes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "story",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Where your money goes",
-                "text": "Explain simply what a donation pays for, and how you report on it.",
-                "image": "/images/templates/ngo-impact/programme-1600.webp",
-                "imageAlt": "A community food garden",
+                "heading": "Aisha’s story",
+                "text": "Aisha used to miss a week of school every month. Since joining a girls’ health club she hasn’t missed a day — and this year she was elected class captain. Her mother now volunteers on the meals team.",
+                "image": "/images/templates/ngo-impact/girls-1600.webp",
+                "imageAlt": "Two girls smiling in their uniforms",
                 "imageSide": "right",
-                "buttonLabel": "Donate",
-                "buttonHref": "/donate"
+                "buttonLabel": "More stories",
+                "buttonHref": "/stories",
+                "layout": "overlap",
+                "kicker": "Stories",
+                "image2": "/images/templates/ngo-impact/group-1600.webp",
+                "image2Alt": "A group of girls in uniform at a campaign day"
               }
             },
             {
@@ -135,220 +214,484 @@
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Ways to give",
+                "heading": "Give",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Once-off",
+                    "name": "₦5,000 a month",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Any amount, any time",
+                    "inclusions": "A term of school meals for one child\nA thank-you update each term",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Donate",
+                    "buttonLabel": "Give monthly",
                     "buttonHref": "/donate"
                   },
                   {
-                    "name": "Monthly",
+                    "name": "₦15,000 a month",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Regular giving lets us plan ahead",
+                    "inclusions": "A canoe seat and life jacket for a year\nPhotos from the school-run",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Give monthly",
                     "buttonHref": "/donate"
                   },
                   {
-                    "name": "Corporate",
+                    "name": "Once-off gift",
                     "price": 0,
                     "from": false,
-                    "inclusions": "CSI and employee giving",
+                    "inclusions": "Any amount, any time\nA receipt for your records",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Talk to us",
+                    "buttonLabel": "Give once",
                     "buttonHref": "/donate"
                   }
                 ]
               }
             },
             {
-              "id": "partners",
-              "type": "Logos",
+              "id": "trust",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Our partners and funders",
-                "items": []
-              }
-            },
-            {
-              "id": "volunteer",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Volunteer with us",
-                "text": "Tell people how they can give their time and skills.",
-                "image": "/images/templates/ngo-impact/volunteers-1600.webp",
-                "imageAlt": "A group of volunteers",
-                "imageSide": "left",
-                "buttonLabel": "Volunteer",
-                "buttonHref": "/volunteer"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "work",
-        "title": "Our work",
-        "slug": "work",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Donate",
-                "buttonHref": "/donate",
-                "sticky": true
-              }
-            },
-            {
-              "id": "mission",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Our mission",
-                "text": "Your mission, where you work, and who you serve."
-              }
-            },
-            {
-              "id": "stories",
-              "type": "Portfolio",
-              "version": 1,
-              "props": {
-                "heading": "Stories",
-                "intro": "Real stories, shared with permission.",
-                "projects": []
-              }
-            },
-            {
-              "id": "accreditations",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Registered and accountable",
+                "heading": "Where your money goes",
                 "intro": "",
                 "items": [
                   {
-                    "name": "NPO number",
-                    "logo": "",
-                    "detail": "Add your NPO registration"
+                    "icon": "check",
+                    "title": "Audited",
+                    "text": "Independent audit every year, published in full."
                   },
                   {
-                    "name": "PBO / Section 18A",
-                    "logo": "",
-                    "detail": "If donations are tax-deductible"
+                    "icon": "eye",
+                    "title": "Transparent",
+                    "text": "Programme costs and salaries on our website."
                   },
                   {
-                    "name": "Annual report",
-                    "logo": "",
-                    "detail": "Link to your latest report"
+                    "icon": "users",
+                    "title": "Led locally",
+                    "text": "Our staff and volunteers live in the communities we serve."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Trust"
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "field",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Our team and board",
+                "heading": "In the field",
                 "intro": "",
-                "people": []
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/crowd-1600.webp",
+                    "alt": "A crowd of children at the school door"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/fence-1600.webp",
+                    "alt": "Children looking over a wooden fence"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/stilts-1600.webp",
+                    "alt": "Homes on stilts above the lagoon"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/smile-1600.webp",
+                    "alt": "A boy laughing through a window"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/stairs-1600.webp",
+                    "alt": "Children on the stairs of their school"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/class-1600.webp",
+                    "alt": "Learners in class holding health signs"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Photos"
               }
             },
             {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "donate",
-        "title": "Donate",
-        "slug": "donate",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "buttonLabel": "Donate",
-                "buttonHref": "/donate",
-                "sticky": true
+                "heading": "Partners say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Voices"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are you a registered charity?",
+                    "answer": "Yes — registered with the Corporate Affairs Commission as an incorporated trustee, with audited accounts each year."
+                  },
+                  {
+                    "question": "Can I visit a programme?",
+                    "answer": "Yes, on our monthly partner visits — with safeguarding rules for photos."
+                  },
+                  {
+                    "question": "Can my company partner with you?",
+                    "answer": "Yes — sponsor a canoe, a school’s meals or a health club."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Registration, visits and partnerships.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
               "id": "donate",
-              "type": "Text",
+              "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Donate",
-                "text": "Add your banking details or online giving link, and say whether you issue Section 18A tax certificates."
-              }
-            },
-            {
-              "id": "form",
-              "type": "Form",
-              "version": 1,
-              "props": {
-                "purpose": "interest",
-                "heading": "Corporate and monthly giving",
-                "intro": "Leave your details and we’ll be in touch.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Send",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
-                  {
-                    "label": "Organisation (if any)",
-                    "type": "short",
-                    "choices": "",
-                    "required": "no"
-                  },
-                  {
-                    "label": "How would you like to give?",
-                    "type": "choice",
-                    "choices": "Monthly, Once-off, Corporate / CSI",
-                    "required": "yes"
-                  }
-                ]
+                "heading": "Keep a child in school this year.",
+                "text": "₦15,000 a month gives a child a safe seat to school.",
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "layout": "photo",
+                "kicker": "Give",
+                "image": "/images/templates/ngo-impact/stairs-1600.webp",
+                "imageAlt": "Children on the stairs of their school"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "programmes",
+        "title": "Programmes",
+        "slug": "programmes",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "What we do, and why it works.",
+                "text": "Transport, food and health — the three things that keep children out of school.",
+                "primaryLabel": "Donate",
+                "primaryHref": "/donate",
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
+                  {
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/boat-1600.webp",
+                    "alt": "Children at the water’s edge by a canoe"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "progs",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Programmes",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "truck",
+                    "title": "Canoe school-run",
+                    "text": "Twelve boats, trained boatmen and life jackets for every child."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "School meals",
+                    "text": "A hot lunch cooked by mothers from the community."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Girls’ health clubs",
+                    "text": "Pads, health lessons and a mentor for every girl."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Programmes"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How we choose",
+                "text": "Every programme starts with the community: we ask parents and teachers what keeps children at home, test a small fix for a term, measure attendance, and only grow what works."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "impact",
+        "title": "Impact",
+        "slug": "impact",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Counting what matters.",
+                "text": "Attendance, meals and girls in school — measured every term.",
+                "primaryLabel": "Donate",
+                "primaryHref": "/donate",
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
+                  {
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/class-1600.webp",
+                    "alt": "Learners in class holding health signs"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "2025 results",
+                "note": "From our audited 2025 annual report; attendance from school registers.",
+                "items": [
+                  {
+                    "value": "91%",
+                    "label": "average school attendance (up from 62%)"
+                  },
+                  {
+                    "value": "186,000",
+                    "label": "meals"
+                  },
+                  {
+                    "value": "640",
+                    "label": "girls in health clubs"
+                  },
+                  {
+                    "value": "0",
+                    "label": "boating accidents"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "report",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Annual reports",
+                "text": "Our audited financial statements and annual reports for the last five years are available on request — including salaries, overheads and every programme’s cost per child."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "stories",
+        "title": "Stories",
+        "slug": "stories",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Stories from the water.",
+                "text": "Children, parents and volunteers in their own words.",
+                "primaryLabel": "Donate",
+                "primaryHref": "/donate",
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
+                  {
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/girls-1600.webp",
+                    "alt": "Two girls smiling in their uniforms"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faces",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Faces of Bright Waters",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/girls-1600.webp",
+                    "alt": "Two girls smiling in their uniforms"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/smile-1600.webp",
+                    "alt": "A boy laughing through a window"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/crowd-1600.webp",
+                    "alt": "A crowd of children at the school door"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/snacks-1600.webp",
+                    "alt": "Children holding their lunch packs"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/fence-1600.webp",
+                    "alt": "Children looking over a wooden fence"
+                  },
+                  {
+                    "src": "/images/templates/ngo-impact/group-1600.webp",
+                    "alt": "A group of girls in uniform at a campaign day"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "consent",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "About our photos",
+                "text": "Every photo is taken with the consent of parents or guardians, and we never share a child’s full name or exact home."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
             }
           ]
         }
@@ -370,31 +713,450 @@
               "props": {
                 "buttonLabel": "Donate",
                 "buttonHref": "/donate",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "form",
-              "type": "Form",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Give your time.",
+                "text": "Canoe-run escorts, meal days and mentors for our girls’ clubs.",
+                "primaryLabel": "Volunteer with us",
+                "primaryHref": "/volunteer",
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
+                  {
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/stairs-1600.webp",
+                    "alt": "Children on the stairs of their school"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "purpose": "interest",
                 "heading": "Volunteer with us",
-                "intro": "Tell us how you’d like to help.",
-                "detailsLabel": "Anything else?",
+                "intro": "Tell us how you’d like to help — we run an induction every month.",
+                "services": [
+                  {
+                    "name": "Canoe school-run"
+                  },
+                  {
+                    "name": "Meal days"
+                  },
+                  {
+                    "name": "Girls’ mentoring"
+                  },
+                  {
+                    "name": "Skills (accounting, IT, design)"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
                 "submitLabel": "Sign me up",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "How would you like to help?",
-                    "type": "choice",
-                    "choices": "Weekends, Weekdays, Skills (e.g. accounting, IT), Events",
-                    "required": "yes"
+                    "label": "Days you’re free",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
                   },
                   {
-                    "label": "Area",
+                    "label": "Do you have a police clearance?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "partners",
+        "title": "Partners",
+        "slug": "partners",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Partner with us.",
+                "text": "Companies, foundations and churches who make it possible.",
+                "primaryLabel": "Talk to us",
+                "primaryHref": "/donate",
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
+                  {
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/stilts-1600.webp",
+                    "alt": "Homes on stilts above the lagoon"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "ways",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Ways to partner",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "truck",
+                    "title": "Sponsor a canoe",
+                    "text": "Boat, boatman and life jackets for a year."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Feed a school",
+                    "text": "A term of meals for 200 learners."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Staff volunteering",
+                    "text": "A team day on the canoe run or meals."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Partners"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Started by neighbours.",
+                "text": "Founded in 2014 by teachers from Makoko.",
+                "primaryLabel": "Donate",
+                "primaryHref": "/donate",
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
+                  {
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/fence-1600.webp",
+                    "alt": "Children looking over a wooden fence"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We were teachers who watched children miss school every time the water was high. So we borrowed two canoes. Ten years later we have twelve boats, three programmes and a community that runs them with us.",
+                "signature": "Adaeze Okafor, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "CAC",
+                    "logo": "",
+                    "detail": "Incorporated trustees"
+                  },
+                  {
+                    "name": "Audit",
+                    "logo": "",
+                    "detail": "Independent audit every year"
+                  },
+                  {
+                    "name": "Safeguarding",
+                    "logo": "",
+                    "detail": "Policy and training for all staff and volunteers"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "manifesto",
+                "heading": "Questions donors ask.",
+                "text": "Registration, audits, visits and giving.",
+                "primaryLabel": "Donate",
+                "primaryHref": "/donate",
+                "secondaryLabel": "Our programmes",
+                "secondaryHref": "/programmes",
+                "facts": [
+                  {
+                    "text": "Registered charity"
+                  },
+                  {
+                    "text": "Audited every year"
+                  },
+                  {
+                    "text": "92% of gifts to programmes"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/ngo-impact/smile-1600.webp",
+                    "alt": "A boy laughing through a window"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are you registered?",
+                    "answer": "Yes, with the CAC."
+                  },
+                  {
+                    "question": "Are you audited?",
+                    "answer": "Every year, independently."
+                  },
+                  {
+                    "question": "How much reaches programmes?",
+                    "answer": "92%."
+                  },
+                  {
+                    "question": "Can I give from abroad?",
+                    "answer": "Yes, by card or bank transfer."
+                  },
+                  {
+                    "question": "Can I visit?",
+                    "answer": "On monthly partner visits."
+                  },
+                  {
+                    "question": "Can I stop a monthly gift?",
+                    "answer": "Any time."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "donate",
+        "title": "Donate",
+        "slug": "donate",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Donate",
+                "buttonHref": "/donate",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Give to Bright Waters",
+                "intro": "Tell us how you’d like to give — we’ll send the details and a receipt.",
+                "services": [
+                  {
+                    "name": "Monthly gift"
+                  },
+                  {
+                    "name": "Once-off gift"
+                  },
+                  {
+                    "name": "Company partnership"
+                  },
+                  {
+                    "name": "Gift in memory of someone"
+                  }
+                ],
+                "detailsLabel": "A message for the team?",
+                "submitLabel": "Send",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Amount (optional)",
                     "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Would you like a receipt?",
+                    "type": "yesno",
                     "choices": "",
                     "required": "no"
                   }
@@ -406,8 +1168,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Partnerships, media and general questions.",
+                "heading": "Talk to us",
+                "intro": "Partnerships and large gifts.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -418,11 +1180,174 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "{{business}} keeps children in the water communities of Makoko and Otodo-Gbame learning, fed and safe — registered charity, audited every year."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Bright Waters Foundation",
+      "place": "Lagos",
+      "blocks": {
+        "home:programmes": {
+          "items": [
+            {
+              "title": "Canoe school-run",
+              "text": "Safe boats and life jackets, morning and afternoon.",
+              "image": "/images/templates/ngo-impact/boat-1600.webp",
+              "imageAlt": "Children at the water’s edge by a canoe",
+              "price": 0,
+              "linkHref": "/programmes"
+            },
+            {
+              "title": "School meals",
+              "text": "A hot lunch for every learner, every school day.",
+              "image": "/images/templates/ngo-impact/snacks-1600.webp",
+              "imageAlt": "Children holding their lunch packs",
+              "price": 0,
+              "linkHref": "/programmes"
+            },
+            {
+              "title": "Girls’ health clubs",
+              "text": "Pads, health education and mentors.",
+              "image": "/images/templates/ngo-impact/health-1600.webp",
+              "imageAlt": "Girls holding signs for a health campaign",
+              "price": 0,
+              "linkHref": "/programmes"
+            }
+          ]
+        },
+        "home:give": {
+          "items": [
+            {
+              "name": "₦5,000 a month",
+              "price": 0,
+              "from": false,
+              "inclusions": "A term of school meals for one child\nA thank-you update each term",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Give monthly",
+              "buttonHref": "/donate"
+            },
+            {
+              "name": "₦15,000 a month",
+              "price": 0,
+              "from": false,
+              "inclusions": "A canoe seat and life jacket for a year\nPhotos from the school-run",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Give monthly",
+              "buttonHref": "/donate"
+            },
+            {
+              "name": "Once-off gift",
+              "price": 0,
+              "from": false,
+              "inclusions": "Any amount, any time\nA receipt for your records",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Give once",
+              "buttonHref": "/donate"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Bright Waters reports on every naira and every child. That’s why we keep funding them.",
+              "name": "Programme officer",
+              "detail": "Corporate foundation partner",
+              "rating": 5
+            },
+            {
+              "quote": "Volunteering on the canoe run changed how I see my city.",
+              "name": "Tolu A.",
+              "detail": "Volunteer, 2024",
+              "rating": 5
+            },
+            {
+              "quote": "My son goes to school every day now. Before, it depended on the tide.",
+              "name": "Mrs Ayo",
+              "detail": "Parent, Makoko",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "programmes:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "impact:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "stories:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "volunteer:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "partners:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "about:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "faqs:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        },
+        "donate:contact": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": ""
+        },
+        "donate:footer": {
+          "address": "14 Herbert Macaulay Way, Yaba, Lagos",
+          "phone": "+234 800 000 0059",
+          "whatsapp": "+234 800 000 0059",
+          "email": "hello@brightwaters.org",
+          "hours": "Mon–Fri 09:00–17:00"
+        }
+      }
+    }
   }
 }

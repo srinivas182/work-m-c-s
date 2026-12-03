@@ -52,7 +52,8 @@ export interface HeroProps extends Record<string, unknown> {
   facts: { text: string }[];
   /**
    * Sprint 49: the line above the chooser's links (default “Where does it hurt?”), e.g. “Shop by aisle”; Sprint 55: the
-   * title of the checklist card (default “Every clean includes”).
+   * title of the checklist card (default “Every clean includes”); Sprint 59: the feast's line above its chips (default
+   * “Planning a…”), e.g. “Join us for…”.
    */
   factsLabel?: string;
   /** Up to 5; how many are used depends on the layout. */
@@ -1308,8 +1309,8 @@ function Feast({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: P
           <SignatureActions p={p} site={site} onPhoto />
         </div>
         {p.facts.length > 0 && (
-          <nav className="mt-12" aria-label="Planning an occasion?">
-            <p className="s-kicker text-white/75">Planning a…</p>
+          <nav className="mt-12" aria-label={p.factsLabel || 'Planning an occasion?'}>
+            <p className="s-kicker text-white/75">{p.factsLabel || 'Planning a…'}</p>
             <ul className="mt-4 flex flex-wrap justify-center gap-2">
               {p.facts.map((f, i) => (
                 <li key={i}>
