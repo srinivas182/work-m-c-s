@@ -203,7 +203,7 @@ export default function Influencers(props: Props) {
             </Link>
           ))}
         </nav>
-        <div className="border-border relative overflow-x-auto rounded-xl border">
+        <div tabIndex={0} className="border-border relative overflow-x-auto rounded-xl border">
           <table className="w-full text-sm">
             <thead className="bg-sunken text-fg-muted text-left">
               <tr>
