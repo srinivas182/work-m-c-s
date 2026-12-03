@@ -41,7 +41,7 @@ final readonly class SiteBuilder
             foreach ($definition['pages'] as $position => $page) {
                 $ids[$page['key']] = Page::query()->create([
                     'title' => $page['title'], 'slug' => $page['slug'], 'position' => $position, 'is_home' => $page['is_home'],
-                    'seo_title' => $page['seo_title'], 'seo_description' => $page['seo_description'], 'draft' => json_encode($page['content']),
+                    'seo_title' => self::fit($page['seo_title'], 70), 'seo_description' => self::fit($page['seo_description'], 170), 'draft' => json_encode($page['content']),
                 ])->id;
             }
             $site->update(['menus' => [...$site->menus, ...self::menusWithPageIds((array) $definition['menus'], $ids)]]);
@@ -84,5 +84,20 @@ final readonly class SiteBuilder
         };
 
         return ['header' => $map((array) ($menus['header'] ?? [])), 'footer' => $map((array) ($menus['footer'] ?? []))];
+    }
+
+    /**
+     * A design's search title or description with the business's name filled in, kept within what search engines show
+     * (and the column holds): a long business name drops the words that don't fit, at a word boundary.
+     */
+    public static function fit(?string $text, int $max): ?string
+    {
+        if ($text === null || mb_strlen($text) <= $max) {
+            return $text;
+        }
+        $cut = mb_substr($text, 0, $max);
+        $space = mb_strrpos($cut, ' ');
+
+        return rtrim($space !== false && $space > $max / 2 ? mb_substr($cut, 0, $space) : $cut, " \t—–-|,·");
     }
 }

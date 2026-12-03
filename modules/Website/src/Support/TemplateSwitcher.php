@@ -56,7 +56,7 @@ final readonly class TemplateSwitcher
                 if ($page === null) {
                     Page::query()->create([
                         'title' => $templatePage['title'], 'slug' => $templatePage['slug'], 'position' => ++$position, 'is_home' => false,
-                        'seo_title' => $templatePage['seo_title'], 'seo_description' => $templatePage['seo_description'], 'draft' => json_encode($templatePage['content']),
+                        'seo_title' => SiteBuilder::fit($templatePage['seo_title'], 70), 'seo_description' => SiteBuilder::fit($templatePage['seo_description'], 170), 'draft' => json_encode($templatePage['content']),
                     ]);
 
                     continue;
