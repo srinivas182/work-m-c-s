@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Billing\Support;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Wurk\Billing\Mail\PrepaidNoticeMail;
 use Wurk\Billing\Models\BillingAccount;
@@ -100,6 +101,7 @@ final readonly class PrepaidPlans
             return 'ran_out';
         }
         $this->catalog->markPaid($tenantId, $today, $today->addDay()); // active again, whatever it was
+        Cache::forget(DunningServiceStatus::key($tenantId)); // a paused website is back on the next visit (66)
         $account->update(['prepaid_charged_on' => $today->toDateString(), 'prepaid_ran_out_on' => null]);
         $left = (int) ($this->status($tenantId)['days_left'] ?? 0);
         if (in_array($left, self::WARN_AT, true) && $account->prepaid_warned_days !== $left) {

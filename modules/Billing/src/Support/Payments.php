@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Billing\Support;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Wurk\Audit\Contracts\AuditLog;
@@ -162,6 +163,7 @@ final readonly class Payments
             $paused = ($payment->details['kind'] ?? null) === 'pause'; // 30b: a paused month
             $end = ! $paused && ($sub['period'] ?? 'monthly') === 'yearly' ? $start->addYear() : $start->addMonth();
             $this->catalog->markPaid($payment->tenant_id, $start, $end);
+            Cache::forget(DunningServiceStatus::key($payment->tenant_id)); // a paused website is back on the next visit (66)
 
             $credits = $paused ? 0 : (int) ($sub['monthly_credits'] ?? 0);
             if ($credits > 0) {

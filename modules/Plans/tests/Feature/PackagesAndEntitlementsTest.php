@@ -160,3 +160,12 @@ it('puts the standard packages on sale in one step while nothing is on sale, so 
     $this->actingAs($admin)->post($this->admin('/packages/standard'))->assertRedirect();
     expect(Package::query()->pluck('current_version_id', 'key')->all())->toBe($versions);
 });
+
+it('puts Start, Grow and Pro on sale on a new installation, and leaves WURK’s own packages alone after that', function () {
+    $this->artisan('packages:install-defaults')->assertSuccessful();
+    expect(Package::query()->orderBy('display_order')->pluck('key')->all())->toBe(['start', 'grow', 'pro']);
+
+    $versions = Package::query()->pluck('current_version_id', 'key')->all();
+    $this->artisan('packages:install-defaults')->assertSuccessful(); // every deploy: nothing changes
+    expect(Package::query()->pluck('current_version_id', 'key')->all())->toBe($versions);
+});

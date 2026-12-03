@@ -10,6 +10,7 @@ use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Wurk\Access\Contracts\SeatPolicy;
+use Wurk\Plans\Console\InstallDefaultPackagesCommand;
 use Wurk\Plans\Console\SeedPlaceholderPackagesCommand;
 use Wurk\Plans\Console\SnapshotMrrCommand;
 use Wurk\Plans\Contracts\Catalog;
@@ -84,7 +85,7 @@ final class PlansServiceProvider extends ModuleServiceProvider
                 ? app(MovementSection::class)->build($p) : null);
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([SeedPlaceholderPackagesCommand::class]);
+            $this->commands([SeedPlaceholderPackagesCommand::class, InstallDefaultPackagesCommand::class]);
         }
 
         Route::model('package', Package::class);

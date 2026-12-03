@@ -56,6 +56,7 @@ use Wurk\Website\Console\WritePostsCommand;
 use Wurk\Website\Contracts\CatalogChanged;
 use Wurk\Website\Contracts\MediaLibrary;
 use Wurk\Website\Contracts\ProductCatalog;
+use Wurk\Website\Contracts\SiteAudience;
 use Wurk\Website\Contracts\SiteLaunches;
 use Wurk\Website\Contracts\SiteTemplates;
 use Wurk\Website\Digest\ChatsDigest;
@@ -111,6 +112,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->app->scoped(PageRenderer::class);
         $this->app->scoped(SiteTemplates::class, EloquentSiteTemplates::class);
         $this->app->bind(SiteLaunches::class, SiteLaunchLookup::class); // 23.4
+        $this->app->bind(SiteAudience::class, SiteVisits::class); // 66: visitors while the website is paused
     }
 
     /**

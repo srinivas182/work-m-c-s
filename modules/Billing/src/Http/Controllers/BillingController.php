@@ -30,6 +30,7 @@ use Wurk\Billing\Support\Dunning;
 use Wurk\Billing\Support\Payments;
 use Wurk\Billing\Support\PrepaidPlans;
 use Wurk\Billing\Support\SaBanking;
+use Wurk\Billing\Support\TrialTimeline;
 use Wurk\Messaging\Contracts\ProviderCredentials;
 use Wurk\Payments\Contracts\PlatformPayments;
 use Wurk\Plans\Contracts\Catalog;
@@ -37,6 +38,7 @@ use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Regions\Contracts\Countries;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Contracts\SiteAudience;
 
 /** Business owners: Settings → Billing (PRD §7.14). */
 final class BillingController
@@ -50,6 +52,25 @@ final class BillingController
     private function packsAllowed(): bool
     {
         return (bool) ($this->entitlements->limits($this->context->id())['credit_packs_allowed'] ?? true);
+    }
+
+    /**
+     * The website after an unpaid trial (Sprint 66): when it pauses or paused, when the business closes, and — once
+     * paused — how many people visited and couldn't book, order or find the number.
+     *
+     * @return array{paused: bool, pauses_at: string, closes_at: string|null, missed: int}|null
+     */
+    private function websiteState(string $tenantId): ?array
+    {
+        $timeline = app(TrialTimeline::class);
+        $from = $timeline->websiteHoldsFrom($tenantId);
+        if ($from === null) {
+            return null;
+        }
+        $paused = $from->isPast();
+
+        return ['paused' => $paused, 'pauses_at' => $from->toIso8601String(), 'closes_at' => $timeline->closesOn($tenantId)?->toIso8601String(),
+            'missed' => $paused && app()->bound(SiteAudience::class) ? app(SiteAudience::class)->visitorsBetween($from, now()) : 0];
     }
 
     public function show(Request $request, Countries $countries, ProviderCredentials $providers, BillingStatus $status, DebitOrderProvider $debitOrders): Response
@@ -66,6 +87,7 @@ final class BillingController
             'subscription' => $sub === null ? null : [...$sub, 'period_total_cents' => $withVat($sub['period_cents']), 'charge_total_cents' => $withVat($sub['charge_cents'])],
             'needsPayment' => $status->needsPayment($tenantId),
             'reason' => $status->reason($tenantId), // 30: card | trial_ended | unpaid | overdue | closed
+            'website' => $this->websiteState($tenantId), // 66: when the website pauses (or paused), and who it's missing
             'trial' => $sub === null || $sub['status'] !== 'trial' ? null : [ // 30.2–30.3
                 'ends_at' => $sub['trial_ends_at'], 'first_charge_cents' => $withVat($sub['charge_cents']),
                 'every_feature' => app(BillingSettings::class)->trials()['all_features'],

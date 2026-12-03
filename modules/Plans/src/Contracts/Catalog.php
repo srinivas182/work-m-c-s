@@ -82,6 +82,12 @@ interface Catalog
     /** The owner closes the business at the end of the trial or the paid period (Sprint 30.4). Returns when. */
     public function cancel(string $tenantId, ?string $by): ?\DateTimeInterface;
 
+    /**
+     * Closes a business whose free trial ended without a payment (Sprint 66), from now: its data is kept for the
+     * closed-business days from today. False when it isn't an unpaid, ended trial.
+     */
+    public function closeUnpaidTrial(string $tenantId): bool;
+
     /** The owner changed their mind before the date. */
     public function keep(string $tenantId, ?string $by): void;
 

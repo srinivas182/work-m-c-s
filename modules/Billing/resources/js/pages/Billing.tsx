@@ -86,6 +86,8 @@ interface Props {
   needsPayment: boolean;
   /** Why only Billing is open (Sprint 30). */
   reason: 'card' | 'trial_ended' | 'unpaid' | 'overdue' | 'closed' | null;
+  /** After an unpaid trial (Sprint 66): when the website pauses or paused, when the business closes, who it's missing. */
+  website?: { paused: boolean; pauses_at: string; closes_at: string | null; missed: number } | null;
   trial: { ends_at: string | null; first_charge_cents: number; every_feature: boolean } | null;
   vatPercent: number;
   account: {
@@ -872,6 +874,7 @@ export default function Billing({
   subscription,
   needsPayment,
   reason,
+  website = null,
   trial,
   vatPercent,
   account,
@@ -942,10 +945,20 @@ export default function Billing({
                       ? 'Your free trial has ended.'
                       : 'Your business is ready — pay for your first period to start using it.'}
             </p>
+            {website && reason !== 'closed' && (
+              <p className="mt-1 text-sm">
+                {website.paused
+                  ? `Your website is paused: visitors see only your name and “temporarily unavailable”. ${website.missed === 1 ? '1 person has' : `${website.missed} people have`} visited since ${date(website.pauses_at)} and couldn’t book, order or find your number.`
+                  : `Your website stays live until ${date(website.pauses_at)}. After that it’s paused, and customers who visit can’t book, order or find your number.`}
+                {website.closes_at
+                  ? ` If it isn’t paid by ${date(website.closes_at)}, the business closes.`
+                  : ''}
+              </p>
+            )}
             <p className="text-fg-muted mt-1 text-sm">
               {account.saved
-                ? 'Pay by card below. Your website and back office open as soon as the payment is confirmed.'
-                : 'Add your billing details below, then pay by card.'}
+                ? 'Pay by card below — everything switches back on as soon as the payment is confirmed, exactly as you left it.'
+                : 'Add your billing details below, then pay by card. Everything switches back on as soon as the payment is confirmed.'}
             </p>
             {closed?.export_url && (
               <a className="text-link mt-2 inline-block text-sm underline" href={closed.export_url}>

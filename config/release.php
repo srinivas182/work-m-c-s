@@ -13,6 +13,7 @@ declare(strict_types=1);
 return [
     'every' => [
         'permissions:sync',
+        'packages:install-defaults', // Sprint 66: Start, Grow and Pro on a new installation; nothing once any package exists
     ],
     'once' => [
         '0.14.0' => ['crm:link-existing'],

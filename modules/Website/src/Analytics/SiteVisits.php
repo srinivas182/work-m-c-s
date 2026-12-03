@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace Wurk\Website\Analytics;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Contracts\SiteAudience;
 
 /**
  * Website analytics (Sprint 15.2), cookie-free in the manner of Plausible: a visitor is a one-way hash of a random daily
  * secret (discarded after two days), the business, the IP address and the browser — counted once a day, never stored as
  * an IP, never followed across days. Where they came from is the referring site or a campaign's utm_source.
  */
-final readonly class SiteVisits
+final readonly class SiteVisits implements SiteAudience
 {
     private const BOTS = '/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview|monitor|curl|wget|python|headless|lighthouse/i';
 
@@ -35,6 +37,18 @@ final readonly class SiteVisits
             $db->table('site_page_views')->insertOrIgnore(['tenant_id' => $t, 'day' => $day, 'path' => $path, 'views' => 1]);
         }
         $db->table('site_visitors')->insertOrIgnore(['tenant_id' => $t, 'day' => $day, 'hash' => $this->hash($request, $day), 'source' => $this->source($request)]); // first source of the day wins
+    }
+
+    public function visitorsBetween(\DateTimeInterface $from, \DateTimeInterface $to): int
+    {
+        if (! $this->context->has()) {
+            return 0;
+        }
+        $zone = $this->context->current()->timezone();
+
+        return (int) DB::connection($this->context->connectionName())->table('site_visitors')->where('tenant_id', $this->context->id())
+            ->whereBetween('day', [CarbonImmutable::instance($from)->setTimezone($zone)->toDateString(), CarbonImmutable::instance($to)->setTimezone($zone)->toDateString()])
+            ->count();
     }
 
     /** An order or booking made on the site today: credit where that visitor came from. */

@@ -218,6 +218,19 @@ final readonly class EloquentCatalog implements Catalog
         return $at;
     }
 
+    public function closeUnpaidTrial(string $tenantId): bool
+    {
+        $s = TenantSubscription::query()->find($tenantId);
+        if ($s === null || $s->status !== 'trial' || $s->trial_ends_at === null || $s->trial_ends_at->isFuture()) {
+            return false;
+        }
+        $s->update(['status' => 'cancelled', 'cancel_at' => now(), 'pending_package_id' => null, 'pending_period' => null]);
+        $this->audit->record('subscription.closed', 'tenant', $tenantId, ['reason' => 'trial_unpaid', 'trial_ended' => $s->trial_ends_at->toIso8601String()], ['platform' => true]);
+        $this->entitlements->flush();
+
+        return true;
+    }
+
     public function keep(string $tenantId, ?string $by): void
     {
         $updated = TenantSubscription::query()->whereKey($tenantId)->whereNotNull('cancel_at')->where('status', '!=', 'cancelled')->update(['cancel_at' => null]);

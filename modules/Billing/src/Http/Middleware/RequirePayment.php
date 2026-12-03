@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace Wurk\Billing\Http\Middleware;
 
+use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Wurk\Billing\Support\BillingStatus;
 use Wurk\Billing\Support\Dunning;
+use Wurk\Billing\Support\Mandates;
+use Wurk\Billing\Support\Payments;
+use Wurk\Plans\Contracts\Catalog;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /** A business that hasn't paid (or whose trial has ended) can only reach Billing. */
@@ -45,6 +49,32 @@ final readonly class RequirePayment
             ]);
         }
 
+        // The trial's last 3 days (Sprint 66), when nothing will pay by itself: a countdown on every page, with the way on.
+        if ($this->context->has() && ! $request->attributes->has('wurk.banner') && ($ends = $this->trialEndsSoon($this->context->id())) !== null) {
+            $days = (int) ceil(now()->diffInHours($ends) / 24);
+            $request->attributes->set('wurk.banner', [
+                'tone' => 'warning',
+                'message' => ($days <= 1 ? 'Your free trial ends today.' : "Your free trial ends in {$days} days.")
+                    .' Add a card to keep your website, bookings and orders running — nothing is charged before '.$ends->timezone('Africa/Johannesburg')->format('j F').'.',
+                'action' => ['label' => 'Add a card', 'href' => route('tenant.billing')],
+            ]);
+        }
+
         return $next($request);
+    }
+
+    /** The end of a trial within 3 days that no card or debit order will pay for, or null. */
+    private function trialEndsSoon(string $tenantId): ?CarbonImmutable
+    {
+        $sub = app(Catalog::class)->subscriptionOf($tenantId);
+        if ($sub === null || $sub['status'] !== 'trial' || $sub['trial_ends_at'] === null || $sub['prepaid'] || $sub['cancel_at'] !== null) {
+            return null;
+        }
+        $ends = CarbonImmutable::parse($sub['trial_ends_at']);
+        if ($ends->isPast() || $ends->greaterThan(now()->addDays(3))) {
+            return null;
+        }
+
+        return app(Payments::class)->defaultMethod($tenantId) === null && app(Mandates::class)->active($tenantId) === null ? $ends : null;
     }
 }
