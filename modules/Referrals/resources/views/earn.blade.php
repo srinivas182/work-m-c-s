@@ -33,6 +33,10 @@
   <h1>Thank you — your application was sent</h1>
   <p class="lead">{{ $business }} will look at it and let you know. Once you're approved, you get your own link and code to share, and you can see what you earn in your account.</p>
   <p><a href="/">Back to the website</a></p>
+@elseif ($state === 'closed')
+  <h1>{{ $business }} isn't taking new partners right now</h1>
+  <p class="lead">Check back later, or ask {{ $business }} directly — they can add you as a partner themselves.</p>
+  <p><a href="/">Back to the website</a></p>
 @else
   <h1>Earn with {{ $business }}</h1>
   <p class="lead">Recommend {{ $business }} to your followers, clients or community, and earn when the people you send become customers.</p>

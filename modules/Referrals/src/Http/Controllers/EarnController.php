@@ -32,6 +32,10 @@ final class EarnController
     public function apply(Request $request, string $handle, TenantDirectory $tenants, TenantContext $context, Partners $partners): Response
     {
         $tenant = $this->tenant($handle, $tenants);
+        $rules = $context->run($tenant, fn () => app(ReferralRules::class)->rules());
+        if (! $rules['enabled'] || ! $rules['applications']) {
+            return $context->run($tenant, fn () => $this->page($tenant, 'closed', []));
+        }
         if (trim((string) $request->input('website', '')) !== '') {
             return $context->run($tenant, fn () => $this->page($tenant, 'thanks', [])); // a bot: pretend it worked
         }
@@ -77,7 +81,9 @@ final class EarnController
     private function page(CurrentTenant $tenant, ?string $state, array $errors, array $old = []): Response
     {
         $rules = app(ReferralRules::class)->rules();
-        abort_unless($rules['enabled'] && $rules['applications'], 404);
+        if (! $rules['enabled'] || ! $rules['applications']) {
+            $state = 'closed'; // a shared link still lands somewhere that explains, rather than a dead page
+        }
         $rate = $rules['kind_bp']['affiliate'] ?? $rules['level_bp'][0] ?? 0;
 
         return new Response(view('referrals::earn', [

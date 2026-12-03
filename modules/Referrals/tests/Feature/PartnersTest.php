@@ -114,5 +114,7 @@ it('takes applications on the business’s website, and closes them when the own
     expect(($this->in)(fn () => ReferralMember::query()->where('status', 'pending')->count()))->toBe(1);
 
     ($this->in)(fn () => ReferralProgramme::query()->update(['applications' => false]));
-    $this->get($earn)->assertNotFound();
+    $this->get($earn)->assertOk()->assertSee('taking new partners right now', false); // closed: the link explains
+    $this->post($earn, ['name' => 'Late', 'phone' => '084 555 0002', 'about' => 'Too late', 'consent' => '1'])->assertOk()->assertSee('taking new partners right now', false);
+    expect(($this->in)(fn () => ReferralMember::query()->where('status', 'pending')->count()))->toBe(1);
 });
