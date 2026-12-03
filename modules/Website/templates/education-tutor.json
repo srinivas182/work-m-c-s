@@ -3,33 +3,59 @@
   "key": "education-tutor",
   "name": "Tutor & online classes",
   "position": 1,
-  "description": "Encouraging and clear, for tutors, coaches and online classes.",
+  "description": "Signature blueprint: a tutor — the words on squared paper with a lesson plan, subjects and grades, small groups and one-on-one, online classes, matric rewrites, fees and a free assessment.",
   "definition": {
     "branding": {
-      "primary": "#4338CA",
-      "secondary": "#F59E0B",
-      "font_pairing": "friendly",
-      "corners": "round"
+      "primary": "#3730A3",
+      "secondary": "#FB7185",
+      "font_pairing": "modern",
+      "corners": "soft",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Lessons",
+          "label": "Small groups",
           "type": "page",
-          "page": "lessons"
+          "page": "groups"
+        },
+        {
+          "label": "One-on-one",
+          "type": "page",
+          "page": "one-on-one"
+        },
+        {
+          "label": "Online",
+          "type": "page",
+          "page": "online"
+        },
+        {
+          "label": "Matric rewrites",
+          "type": "page",
+          "page": "matric"
+        },
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
         },
         {
           "label": "About",
           "type": "page",
           "page": "about"
-        },
-        {
-          "label": "Contact",
-          "type": "page",
-          "page": "contact"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Free assessment",
+          "type": "page",
+          "page": "assessment"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Maths and science tutor and online — {{business}}",
+        "seo_description": "Maths, physical science and accounting tutoring for Grades 8–12 in Protea Glen, , and online. Small groups, matric rewrites and a free assessment.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +89,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a lesson",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,101 +100,213 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Confidence, one lesson at a time",
-                "text": "One-to-one and small-group lessons, in person or online.",
-                "primaryLabel": "Book a lesson",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Lessons",
-                "secondaryHref": "/lessons",
-                "facts": [],
-                "images": [
+                "layout": "blueprint",
+                "heading": "Maths makes sense here.",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — in small groups in Protea Glen or live online, with a tutor who finds the gap and fills it.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "Subjects & fees",
+                "secondaryHref": "/fees",
+                "facts": [
                   {
-                    "src": "/images/templates/education-tutor/portrait-1600.webp",
-                    "alt": "A tutor helping a learner with their work"
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/hero-1600.webp",
+                    "alt": "Our tutor explaining a maths problem at the whiteboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Tutoring · Soweto & online"
               }
             },
             {
-              "id": "how",
-              "type": "FeatureGrid",
+              "id": "subjects",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "How lessons work",
-                "intro": "",
                 "items": [
                   {
-                    "icon": "users",
-                    "title": "Built around the learner",
-                    "text": "We start where they are and go at their pace."
+                    "text": "Mathematics"
                   },
                   {
-                    "icon": "calendar",
-                    "title": "Flexible times",
-                    "text": "After school, weekends and online."
+                    "text": "Maths Literacy"
                   },
                   {
-                    "icon": "star",
-                    "title": "Progress you can see",
-                    "text": "Regular feedback for learners and parents."
+                    "text": "Physical Science"
+                  },
+                  {
+                    "text": "Life Sciences"
+                  },
+                  {
+                    "text": "Accounting"
+                  },
+                  {
+                    "text": "Matric rewrites"
+                  },
+                  {
+                    "text": "Exam prep"
                   }
                 ]
               }
             },
             {
-              "id": "lessons",
-              "type": "ServicesPrices",
+              "id": "ways",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Lessons",
+                "kicker": "How we teach",
+                "heading": "The right help for every learner",
+                "intro": "Group fees are per month; one-on-one per hour.",
+                "items": [
+                  {
+                    "title": "Small groups",
+                    "text": "Six or fewer, twice a week.",
+                    "image": "/images/templates/education-tutor/group-1600.webp",
+                    "imageAlt": "A small group working through a worksheet",
+                    "price": 0,
+                    "linkHref": "/groups"
+                  },
+                  {
+                    "title": "One-on-one",
+                    "text": "At our centre or at home.",
+                    "image": "/images/templates/education-tutor/help-1600.webp",
+                    "imageAlt": "Helping a learner through a problem at the table",
+                    "price": 0,
+                    "linkHref": "/one-on-one"
+                  },
+                  {
+                    "title": "Online classes",
+                    "text": "Live, recorded, with a shared whiteboard.",
+                    "image": "/images/templates/education-tutor/online-1600.webp",
+                    "imageAlt": "A matric learner revising with her tutor",
+                    "price": 0,
+                    "linkHref": "/online"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "method",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our method",
                 "intro": "",
                 "items": [
                   {
-                    "name": "One-to-one lesson",
-                    "description": "",
-                    "duration": "60 min",
+                    "icon": "eye",
+                    "title": "Find the gap",
+                    "text": "A free assessment shows exactly where marks are lost."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Fill it",
+                    "text": "A plan for each learner, one topic at a time."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Tell the parents",
+                    "text": "A WhatsApp report after every test."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "How it works"
+              }
+            },
+            {
+              "id": "tutor",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A teacher, not just a tutor",
+                "text": "Mrs Zulu taught maths for 18 years before starting Bright Minds. She knows the CAPS curriculum inside out, marks like an examiner and has a way of making algebra feel obvious.",
+                "image": "/images/templates/education-tutor/smile-1600.webp",
+                "imageAlt": "Our tutor smiling with her lesson books",
+                "imageSide": "right",
+                "buttonLabel": "About us",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Your tutor",
+                "image2": "/images/templates/education-tutor/board-1600.webp",
+                "image2Alt": "Writing the problem on the whiteboard"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Last year",
+                "note": "",
+                "items": [
+                  {
+                    "value": "+21%",
+                    "label": "average maths improvement"
+                  },
+                  {
+                    "value": "94%",
+                    "label": "matric pass rate"
+                  },
+                  {
+                    "value": "38",
+                    "label": "bachelor passes"
+                  },
+                  {
+                    "value": "6",
+                    "label": "learners per group, at most"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Fees",
+                "intro": "Siblings get 10% off.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Group classes",
+                    "description": "Two 90-minute classes a week, one subject.",
+                    "duration": "monthly",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Small-group class",
-                    "description": "Learn with a few others",
-                    "duration": "60 min",
+                    "name": "One-on-one",
+                    "description": "At our centre, per hour.",
+                    "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Online lesson",
-                    "description": "From anywhere",
-                    "duration": "60 min",
+                    "name": "Online group",
+                    "description": "Two live classes a week, recordings included.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Matric rewrite",
+                    "description": "Full-year programme, per subject.",
+                    "duration": "10 months",
                     "price": 0,
                     "from": false
                   }
                 ],
-                "note": ""
-              }
-            },
-            {
-              "id": "timetable",
-              "type": "ClassTimetable",
-              "version": 1,
-              "props": {
-                "heading": "Class timetable",
-                "intro": "",
-                "classes": [],
-                "note": ""
-              }
-            },
-            {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Lesson packages",
-                "intro": "",
-                "items": []
+                "layout": "board",
+                "kicker": "Fees"
               }
             },
             {
@@ -175,34 +314,71 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "From learners and parents",
-                "items": []
+                "heading": "Parents say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Results"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Which syllabus do you follow?",
+                    "answer": "CAPS for government schools and IEB for independent schools."
+                  },
+                  {
+                    "question": "What happens at the free assessment?",
+                    "answer": "A 40-minute test and a chat about what your child finds hard — no obligation."
+                  },
+                  {
+                    "question": "Can my child join mid-year?",
+                    "answer": "Yes — the assessment shows where to start."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Syllabus, assessments and joining.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "assess",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Ready to get started?",
-                "text": "Get in touch to book a first lesson.",
-                "buttonLabel": "Book a lesson",
-                "buttonHref": "/contact"
+                "heading": "Find out where the marks are going.",
+                "text": "A free 40-minute assessment, with a written plan.",
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "layout": "photo",
+                "kicker": "Start here",
+                "image": "/images/templates/education-tutor/five-1600.webp",
+                "imageAlt": "A high five for a right answer"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
             }
           ]
         }
       },
       {
-        "key": "lessons",
-        "title": "Lessons",
-        "slug": "lessons",
+        "key": "groups",
+        "title": "Small groups",
+        "slug": "groups",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -214,77 +390,537 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a lesson",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "lessons",
-              "type": "ServicesPrices",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "blueprint",
+                "heading": "Small groups",
+                "text": "Six learners or fewer, grouped by grade and level.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/group-1600.webp",
+                    "alt": "A small group working through a worksheet"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "week",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Lessons",
+                "heading": "A week in a group",
                 "intro": "",
                 "items": [
                   {
-                    "name": "One-to-one lesson",
-                    "description": "",
-                    "duration": "60 min",
-                    "price": 0,
-                    "from": false
+                    "title": "Monday",
+                    "text": "New topic, worked examples."
                   },
                   {
-                    "name": "Small-group class",
-                    "description": "Learn with a few others",
-                    "duration": "60 min",
-                    "price": 0,
-                    "from": false
+                    "title": "Wednesday",
+                    "text": "Practice and questions."
                   },
                   {
-                    "name": "Online lesson",
-                    "description": "From anywhere",
-                    "duration": "60 min",
-                    "price": 0,
-                    "from": false
+                    "title": "Every second Saturday",
+                    "text": "A test, marked like an exam."
                   },
                   {
-                    "name": "Exam preparation",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "title": "After each test",
+                    "text": "A WhatsApp report to parents."
                   }
-                ],
-                "note": ""
+                ]
               }
             },
             {
-              "id": "timetable",
-              "type": "ClassTimetable",
+              "id": "times",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Class timetable",
-                "intro": "",
-                "classes": [],
-                "note": ""
-              }
-            },
-            {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Lesson packages",
-                "intro": "",
-                "items": []
+                "heading": "Timetable",
+                "text": "Grade 8–9 groups meet Monday and Wednesday at 15:00; Grade 10–11 at 16:30; Grade 12 at 18:00. Saturday morning groups run for learners who board or work during the week."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "one-on-one",
+        "title": "One-on-one",
+        "slug": "one-on-one",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "blueprint",
+                "heading": "One-on-one",
+                "text": "For learners who need to catch up fast or go further.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/help-1600.webp",
+                    "alt": "Helping a learner through a problem at the table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "when",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "When one-on-one helps",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "Catching up",
+                    "text": "After illness, a school change or a bad term."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Aiming high",
+                    "text": "Olympiads, distinctions and bursary marks."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Confidence",
+                    "text": "For learners who won’t ask questions in a group."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "One-on-one"
+              }
+            },
+            {
+              "id": "lessons",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In lessons",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/help-1600.webp",
+                    "alt": "Helping a learner through a problem at the table"
+                  },
+                  {
+                    "src": "/images/templates/education-tutor/check-1600.webp",
+                    "alt": "Checking a learner’s working"
+                  },
+                  {
+                    "src": "/images/templates/education-tutor/focus-1600.webp",
+                    "alt": "A learner working out a sum"
+                  },
+                  {
+                    "src": "/images/templates/education-tutor/pair-1600.webp",
+                    "alt": "Two learners comparing answers"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "online",
+        "title": "Online classes",
+        "slug": "online",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "blueprint",
+                "heading": "Online classes",
+                "text": "Live classes with a shared whiteboard — anywhere in South Africa.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/online-1600.webp",
+                    "alt": "A matric learner revising with her tutor"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How online works",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "phone",
+                    "title": "Any device",
+                    "text": "A phone, tablet or laptop and data for an hour."
+                  },
+                  {
+                    "icon": "camera",
+                    "title": "Every class recorded",
+                    "text": "Watch again before tests."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Questions any time",
+                    "text": "A WhatsApp group with your tutor."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Online"
+              }
+            },
+            {
+              "id": "data",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Data",
+                "text": "A 90-minute class uses about 300 MB on video. Learners on a tight data budget can join with audio and the whiteboard only — about a third of that."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "matric",
+        "title": "Matric rewrites",
+        "slug": "matric",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "blueprint",
+                "heading": "Matric rewrites",
+                "text": "A full-year programme to rewrite maths, science or accounting.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/notes-1600.webp",
+                    "alt": "Revision notes and highlighters"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "rewrite",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "The rewrite year",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Register",
+                    "text": "We help you register with the Department by the deadline."
+                  },
+                  {
+                    "title": "Rebuild",
+                    "text": "Grade 10–11 gaps first."
+                  },
+                  {
+                    "title": "Practise",
+                    "text": "Past papers every week from June."
+                  },
+                  {
+                    "title": "Write",
+                    "text": "Mock exams in September."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "why",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Why rewrite",
+                "text": "A higher maths or science mark can be the difference between a diploma and a degree, or a bursary and none. Most of our rewrite learners improve by more than 20% in each subject."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Subjects & fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "blueprint",
+                "heading": "Subjects & fees",
+                "text": "Clear monthly fees — no registration fee, no contract.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/class-1600.webp",
+                    "alt": "A science class at the whiteboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Fees",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Group classes",
+                    "description": "Per subject, two classes a week.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Online group",
+                    "description": "Per subject, two live classes a week.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "One-on-one",
+                    "description": "At our centre.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "One-on-one at home",
+                    "description": "Within 8 km.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Exam prep bootcamp",
+                    "description": "Five days in the holidays.",
+                    "duration": "5 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Matric rewrite",
+                    "description": "Per subject, full year.",
+                    "duration": "10 months",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Fees"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
             }
           ]
         }
@@ -304,48 +940,85 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a lesson",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "blueprint",
+                "heading": "About Bright Minds",
+                "text": "Started in a dining room in 2015; now four tutors and a centre.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/smile-1600.webp",
+                    "alt": "Our tutor smiling with her lesson books"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
               "id": "story",
-              "type": "ImageText",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "About me",
-                "text": "Tell families about your qualifications, the subjects you teach and how you help learners grow.",
-                "image": "/images/templates/education-tutor/study-1600.webp",
-                "imageAlt": "A quiet study space",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "kicker": "Our story",
+                "text": "After eighteen years in a classroom of 45, I wanted to teach the way I always wished I could — a few learners, enough time, and a plan for each one.",
+                "signature": "Nokuthula Zulu, founder",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
-              "id": "accred",
-              "type": "Accreditations",
+              "id": "team",
+              "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Qualifications",
-                "intro": "Add your qualifications and registrations.",
-                "items": []
+                "heading": "The tutors",
+                "intro": "Qualified teachers and engineering students.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "People"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -357,21 +1030,166 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a lesson",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "book-online",
-              "type": "BookOnline",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "blueprint",
+                "heading": "FAQs",
+                "text": "Syllabus, groups, online and payments.",
+                "primaryLabel": "Book a free assessment",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Grades 8–12, CAPS and IEB"
+                  },
+                  {
+                    "text": "Groups of 6 or fewer"
+                  },
+                  {
+                    "text": "Free assessment first"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-tutor/friends-1600.webp",
+                    "alt": "Two learners chatting after class"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Book online",
-                "intro": "Choose a service and a time that suits you.",
-                "fallbackText": "Call or message us to book.",
-                "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "CAPS or IEB?",
+                    "answer": "Both."
+                  },
+                  {
+                    "question": "How big are groups?",
+                    "answer": "Six or fewer."
+                  },
+                  {
+                    "question": "Can I try a class?",
+                    "answer": "The first class after your assessment is free."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "EFT or debit order, monthly."
+                  },
+                  {
+                    "question": "Do you help with homework?",
+                    "answer": "Yes — bring it to any class."
+                  },
+                  {
+                    "question": "Is there a contract?",
+                    "answer": "No, just a month’s notice."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "assessment",
+        "title": "Free assessment",
+        "slug": "assessment",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a free assessment",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book a free assessment",
+                "intro": "Tell us about your child — we’ll WhatsApp a time this week.",
+                "services": [
+                  {
+                    "name": "Mathematics"
+                  },
+                  {
+                    "name": "Maths Literacy"
+                  },
+                  {
+                    "name": "Physical Science"
+                  },
+                  {
+                    "name": "Accounting"
+                  },
+                  {
+                    "name": "Matric rewrite"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Book the assessment",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Learner’s grade",
+                    "type": "choice",
+                    "choices": "8, 9, 10, 11, 12, Rewrite",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "School",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Latest report mark (%)",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "In person or online?",
+                    "type": "choice",
+                    "choices": "In person, Online",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -379,8 +1197,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Get in touch",
-                "intro": "Message us to book a lesson or ask a question.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -391,11 +1209,240 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Maths, physical science and accounting for Grades 8 to 12 — small groups in Protea Glen and live online classes, with a free assessment before you pay."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Bright Minds Tutoring",
+      "place": "Soweto",
+      "blocks": {
+        "home:ways": {
+          "items": [
+            {
+              "title": "Small groups",
+              "text": "Six or fewer, twice a week.",
+              "image": "/images/templates/education-tutor/group-1600.webp",
+              "imageAlt": "A small group working through a worksheet",
+              "price": 95000,
+              "linkHref": "/groups"
+            },
+            {
+              "title": "One-on-one",
+              "text": "At our centre or at home.",
+              "image": "/images/templates/education-tutor/help-1600.webp",
+              "imageAlt": "Helping a learner through a problem at the table",
+              "price": 38000,
+              "linkHref": "/one-on-one"
+            },
+            {
+              "title": "Online classes",
+              "text": "Live, recorded, with a shared whiteboard.",
+              "image": "/images/templates/education-tutor/online-1600.webp",
+              "imageAlt": "A matric learner revising with her tutor",
+              "price": 75000,
+              "linkHref": "/online"
+            }
+          ]
+        },
+        "home:fees": {
+          "items": [
+            {
+              "name": "Group classes",
+              "description": "Two 90-minute classes a week, one subject.",
+              "duration": "monthly",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "One-on-one",
+              "description": "At our centre, per hour.",
+              "duration": "1 hr",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Online group",
+              "description": "Two live classes a week, recordings included.",
+              "duration": "monthly",
+              "price": 75000,
+              "from": false
+            },
+            {
+              "name": "Matric rewrite",
+              "description": "Full-year programme, per subject.",
+              "duration": "10 months",
+              "price": 650000,
+              "from": false
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Lwazi went from 38% to 71% in maths in two terms. He actually likes it now.",
+              "name": "Mrs Mokoena",
+              "detail": "Grade 10 parent",
+              "rating": 5
+            },
+            {
+              "quote": "The WhatsApp updates after every test mean I always know where she stands.",
+              "name": "Mr Ndlovu",
+              "detail": "Grade 12 parent",
+              "rating": 5
+            },
+            {
+              "quote": "I rewrote maths and science and got into engineering. Thank you, Mrs Zulu.",
+              "name": "Kabelo T.",
+              "detail": "Matric rewrite learner",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "groups:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "one-on-one:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "online:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "matric:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "fees:fees": {
+          "items": [
+            {
+              "name": "Group classes",
+              "description": "Per subject, two classes a week.",
+              "duration": "monthly",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "Online group",
+              "description": "Per subject, two live classes a week.",
+              "duration": "monthly",
+              "price": 75000,
+              "from": false
+            },
+            {
+              "name": "One-on-one",
+              "description": "At our centre.",
+              "duration": "1 hr",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "One-on-one at home",
+              "description": "Within 8 km.",
+              "duration": "1 hr",
+              "price": 45000,
+              "from": false
+            },
+            {
+              "name": "Exam prep bootcamp",
+              "description": "Five days in the holidays.",
+              "duration": "5 days",
+              "price": 120000,
+              "from": false
+            },
+            {
+              "name": "Matric rewrite",
+              "description": "Per subject, full year.",
+              "duration": "10 months",
+              "price": 650000,
+              "from": false
+            }
+          ]
+        },
+        "fees:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Nokuthula Zulu",
+              "role": "Maths",
+              "bio": "Eighteen years teaching CAPS maths.",
+              "photo": "/images/templates/education-tutor/smile-1600.webp"
+            },
+            {
+              "name": "Sibusiso Dlamini",
+              "role": "Physical science",
+              "bio": "Final-year chemical engineering student.",
+              "photo": "/images/templates/education-tutor/class-1600.webp"
+            },
+            {
+              "name": "Ayanda Nkosi",
+              "role": "Accounting",
+              "bio": "Chartered accountant (trainee).",
+              "photo": "/images/templates/education-tutor/board-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "faqs:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        },
+        "assessment:contact": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "072 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": ""
+        },
+        "assessment:footer": {
+          "address": "14 Protea Boulevard, Protea Glen, Soweto",
+          "phone": "011 000 0057",
+          "whatsapp": "072 000 0057",
+          "email": "learn@brightminds.co.za",
+          "hours": "Mon–Thu 14:30–19:30\nSat 08:00–13:00"
+        }
+      }
+    }
   }
 }

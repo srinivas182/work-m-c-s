@@ -1,40 +1,5 @@
 [
   {
-    "template": "education-early-learning",
-    "slot": "garden",
-    "link": "https://images.pexels.com/photos/36838830/pexels-photo-36838830.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/joyful-children-playing-outdoors-in-ghana-36838830/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "education-early-learning",
-    "slot": "play",
-    "link": "https://images.pexels.com/photos/3276967/pexels-photo-3276967.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/3276967/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "education-early-learning",
-    "slot": "room",
-    "link": "https://images.pexels.com/photos/28593055/pexels-photo-28593055.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/smiling-children-in-african-classroom-setting-28593055/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "education-tutor",
-    "slot": "portrait",
-    "link": "https://images.pexels.com/photos/5905478/pexels-photo-5905478.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/black-teacher-standing-near-desk-and-pointing-at-pupils-copybook-5905478/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "education-tutor",
-    "slot": "study",
-    "link": "https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-tutor-teaching-a-student-5311406/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "events-photographer",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/34371787/pexels-photo-34371787.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -522,13 +487,6 @@
     "slot": "setup",
     "link": "https://images.pexels.com/photos/35884499/pexels-photo-35884499.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/cozy-spa-massage-table-with-candle-and-decor-35884499/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "education-driving-school",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/9518018/pexels-photo-9518018.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/adult-man-looking-at-a-teenager-seated-on-driver-s-side-of-a-car-9518018/",
     "licence": "Pexels licence"
   },
   {
@@ -5625,6 +5583,286 @@
     "slot": "bed2",
     "link": "https://images.pexels.com/photos/6527042/pexels-photo-6527042.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/6527042/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/5905485/pexels-photo-5905485.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905485/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "smile",
+    "link": "https://images.pexels.com/photos/5905483/pexels-photo-5905483.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905483/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "board",
+    "link": "https://images.pexels.com/photos/5905475/pexels-photo-5905475.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905475/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "help",
+    "link": "https://images.pexels.com/photos/5905478/pexels-photo-5905478.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905478/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "group",
+    "link": "https://images.pexels.com/photos/5905491/pexels-photo-5905491.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905491/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "focus",
+    "link": "https://images.pexels.com/photos/5905479/pexels-photo-5905479.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905479/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "friends",
+    "link": "https://images.pexels.com/photos/5905487/pexels-photo-5905487.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905487/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "pair",
+    "link": "https://images.pexels.com/photos/5905492/pexels-photo-5905492.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905492/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "check",
+    "link": "https://images.pexels.com/photos/5905480/pexels-photo-5905480.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905480/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "five",
+    "link": "https://images.pexels.com/photos/5905918/pexels-photo-5905918.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905918/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "science",
+    "link": "https://images.pexels.com/photos/5905922/pexels-photo-5905922.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905922/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "class",
+    "link": "https://images.pexels.com/photos/5905924/pexels-photo-5905924.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5905924/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "online",
+    "link": "https://images.pexels.com/photos/5311406/pexels-photo-5311406.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5311406/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-tutor",
+    "slot": "notes",
+    "link": "https://images.pexels.com/photos/5311404/pexels-photo-5311404.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5311404/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "draw",
+    "link": "https://images.pexels.com/photos/28593049/pexels-photo-28593049.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593049/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "grin",
+    "link": "https://images.pexels.com/photos/28593044/pexels-photo-28593044.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593044/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "window",
+    "link": "https://images.pexels.com/photos/28593050/pexels-photo-28593050.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593050/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "class",
+    "link": "https://images.pexels.com/photos/28593051/pexels-photo-28593051.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593051/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "read",
+    "link": "https://images.pexels.com/photos/28593046/pexels-photo-28593046.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593046/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "blue",
+    "link": "https://images.pexels.com/photos/28593047/pexels-photo-28593047.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593047/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "write",
+    "link": "https://images.pexels.com/photos/28593048/pexels-photo-28593048.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593048/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "tap",
+    "link": "https://images.pexels.com/photos/28593045/pexels-photo-28593045.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593045/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "arms",
+    "link": "https://images.pexels.com/photos/28593057/pexels-photo-28593057.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593057/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "step",
+    "link": "https://images.pexels.com/photos/28593056/pexels-photo-28593056.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593056/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "door",
+    "link": "https://images.pexels.com/photos/28593058/pexels-photo-28593058.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593058/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "teacher",
+    "link": "https://images.pexels.com/photos/28593052/pexels-photo-28593052.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28593052/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-early-learning",
+    "slot": "garden",
+    "link": "https://images.pexels.com/photos/36838830/pexels-photo-36838830.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36838830/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/9518019/pexels-photo-9518019.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518019/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "wheel",
+    "link": "https://images.pexels.com/photos/9518016/pexels-photo-9518016.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518016/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/9518018/pexels-photo-9518018.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518018/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "lean",
+    "link": "https://images.pexels.com/photos/9518022/pexels-photo-9518022.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518022/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "laugh",
+    "link": "https://images.pexels.com/photos/9518021/pexels-photo-9518021.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518021/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "explain",
+    "link": "https://images.pexels.com/photos/9518025/pexels-photo-9518025.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518025/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "mirror",
+    "link": "https://images.pexels.com/photos/9518027/pexels-photo-9518027.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518027/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "hands",
+    "link": "https://images.pexels.com/photos/9518028/pexels-photo-9518028.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518028/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "pair",
+    "link": "https://images.pexels.com/photos/9518029/pexels-photo-9518029.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518029/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "out",
+    "link": "https://images.pexels.com/photos/9518030/pexels-photo-9518030.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518030/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "gear",
+    "link": "https://images.pexels.com/photos/9518032/pexels-photo-9518032.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518032/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "focus",
+    "link": "https://images.pexels.com/photos/9518033/pexels-photo-9518033.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518033/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "education-driving-school",
+    "slot": "proud",
+    "link": "https://images.pexels.com/photos/9518039/pexels-photo-9518039.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518039/",
     "licence": "Pexels licence"
   }
 ]

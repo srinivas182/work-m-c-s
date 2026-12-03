@@ -3,13 +3,14 @@
   "key": "education-driving-school",
   "name": "Driving school",
   "position": 3,
-  "description": "Encouraging and practical: lessons, packages, licence codes and booking.",
+  "description": "Signature ticket: a driving school — a lesson package on a ticket beside the learner, licence codes, packages, the K53 test explained, instructors and lessons to book.",
   "definition": {
     "branding": {
       "primary": "#B91C1C",
-      "secondary": "#0EA5E9",
+      "secondary": "#FDE047",
       "font_pairing": "bold",
-      "corners": "round"
+      "corners": "square",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -19,12 +20,37 @@
           "page": "packages"
         },
         {
-          "label": "Book",
+          "label": "Licence codes",
           "type": "page",
-          "page": "book"
+          "page": "codes"
+        },
+        {
+          "label": "The K53 test",
+          "type": "page",
+          "page": "k53"
+        },
+        {
+          "label": "Instructors",
+          "type": "page",
+          "page": "instructors"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Driving school — Code 8, 10 and 14 lessons",
-        "seo_description": null,
+        "seo_title": "Driving school — Code 8, 10 and 14 lessons | Tsela | {{business}}",
+        "seo_description": "Driving lessons for Code 8, Code 10 and Code 14 with patient SAIDI-registered instructors, dual-control cars and the K53 test booked for you.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -59,8 +85,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a lesson",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,53 +95,63 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Pass your licence with confidence",
-                "text": "Patient instructors, dual-control cars and lessons around your schedule — Code 8, 10 and 14.",
+                "layout": "ticket",
+                "heading": "Pass first time. Drive for life.",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein with patient, SAIDI-registered instructors, dual-control cars and the K53 test booked for you.",
                 "primaryLabel": "Book a lesson",
-                "primaryHref": "/book",
-                "secondaryLabel": "Packages",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See packages",
                 "secondaryHref": "/packages",
                 "facts": [
                   {
-                    "text": "Pick-up from home or work"
+                    "text": "Code 8 package · 10 lessons"
                   },
                   {
-                    "text": "Test-day car hire"
+                    "text": "Test booking & car for the test"
+                  },
+                  {
+                    "text": "R3,950 all in"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/education-driving-school/hero-1600.webp",
-                    "alt": "An instructor with a learner driver"
+                    "alt": "A learner driver at the wheel with his instructor beside him"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Driving school · Bloemfontein"
               }
             },
             {
-              "id": "road",
-              "type": "Steps",
+              "id": "codes",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "From learner’s to licence",
-                "intro": "",
                 "items": [
                   {
-                    "title": "Learner’s licence",
-                    "text": "We help you prepare for the test."
+                    "text": "Learner’s licence"
                   },
                   {
-                    "title": "Lessons",
-                    "text": "In the car, at your pace."
+                    "text": "Code 8"
                   },
                   {
-                    "title": "Mock test",
-                    "text": "Practise the yard and the road."
+                    "text": "Code 10"
                   },
                   {
-                    "title": "Test day",
-                    "text": "We take you in our car."
+                    "text": "Code 14"
+                  },
+                  {
+                    "text": "Refresher lessons"
+                  },
+                  {
+                    "text": "Nervous drivers"
+                  },
+                  {
+                    "text": "Automatic"
+                  },
+                  {
+                    "text": "Manual"
                   }
                 ]
               }
@@ -128,36 +165,148 @@
                 "intro": "",
                 "items": [
                   {
-                    "name": "Code 8 — 10 lessons",
+                    "name": "Code 8 starter",
                     "price": 0,
                     "from": false,
-                    "inclusions": "For beginners",
+                    "inclusions": "5 lessons of 1 hour\nPick-up from home or work\nK53 yard manoeuvres",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Code 8 pass package",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "10 lessons\nTest booking & mock test\nOur car on test day",
                     "validUntil": "",
                     "highlight": true,
                     "buttonLabel": "Book",
-                    "buttonHref": "/book"
+                    "buttonHref": "/booking"
                   },
                   {
-                    "name": "Code 10",
+                    "name": "Code 10 package",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Light trucks",
+                    "inclusions": "10 lessons in a truck\nTest booking\nOur truck on test day",
                     "validUntil": "",
                     "highlight": false,
                     "buttonLabel": "Book",
-                    "buttonHref": "/book"
-                  },
-                  {
-                    "name": "Refresher",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Licensed but nervous? 3 lessons",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/book"
+                    "buttonHref": "/booking"
                   }
                 ]
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why Tsela",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "users",
+                    "title": "Patient instructors",
+                    "text": "SAIDI-registered, calm and never shouting."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "Dual-control cars",
+                    "text": "Manual and automatic, serviced every month."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Test booked for you",
+                    "text": "We book the test and bring the car."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "path",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "From learner’s to licence",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Learner’s licence",
+                    "text": "Our online course and a booked test."
+                  },
+                  {
+                    "title": "Lessons",
+                    "text": "From the yard to busy roads."
+                  },
+                  {
+                    "title": "Mock test",
+                    "text": "The real K53 route, marked like the real thing."
+                  },
+                  {
+                    "title": "Driving test",
+                    "text": "Our car, our instructor waiting."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "nervous",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Nervous? You’re in good hands",
+                "text": "Half our learners tell us they’re scared of driving. We start in a quiet car park, go at your speed and only move to busy roads when you’re ready. Many of our best drivers were the most nervous on day one.",
+                "image": "/images/templates/education-driving-school/lean-1600.webp",
+                "imageAlt": "The instructor leaning in with a tip",
+                "imageSide": "right",
+                "buttonLabel": "Our instructors",
+                "buttonHref": "/instructors",
+                "layout": "overlap",
+                "kicker": "Nervous drivers",
+                "image2": "/images/templates/education-driving-school/laugh-1600.webp",
+                "image2Alt": "Laughing after a good manoeuvre"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Last year",
+                "note": "",
+                "items": [
+                  {
+                    "value": "84%",
+                    "label": "first-time pass rate"
+                  },
+                  {
+                    "value": "1,200+",
+                    "label": "learners taught"
+                  },
+                  {
+                    "value": "7",
+                    "label": "instructors"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Learners say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
@@ -168,30 +317,48 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "How many lessons will I need?",
-                    "answer": "Most beginners need 10–20."
+                    "question": "Do I need a learner’s licence first?",
+                    "answer": "Yes — and our online course gets most learners through first time."
                   },
                   {
-                    "question": "Do you help book the test?",
-                    "answer": "Yes — we explain how to book at the testing centre."
+                    "question": "How many lessons will I need?",
+                    "answer": "Most complete beginners need 10 to 15; we’ll tell you honestly after the first lesson."
+                  },
+                  {
+                    "question": "Can I use your car for the test?",
+                    "answer": "Yes, it’s included in every pass package."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Learner’s, lessons and the test.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
-              "id": "reviews",
-              "type": "Testimonials",
+              "id": "book",
+              "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "What learners say",
-                "items": []
+                "heading": "Your first lesson this week.",
+                "text": "We’ll pick you up from home, work or campus.",
+                "buttonLabel": "Book a lesson",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Booking",
+                "image": "/images/templates/education-driving-school/out-1600.webp",
+                "imageAlt": "The learner car out on the road"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
             }
           ]
         }
@@ -212,63 +379,116 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a lesson",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "lessons",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Packages & prices",
+                "text": "Single lessons or a package with the test booked.",
+                "primaryLabel": "Book a lesson",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "Code 8 package · 10 lessons"
+                  },
+                  {
+                    "text": "Test booking & car for the test"
+                  },
+                  {
+                    "text": "R3,950 all in"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-driving-school/wheel-1600.webp",
+                    "alt": "Both hands on the wheel, eyes on the road"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Lessons and prices",
+                "heading": "Prices",
                 "intro": "",
                 "note": "",
                 "items": [
                   {
-                    "name": "Single lesson",
-                    "description": "Code 8",
+                    "name": "Single lesson, Code 8",
+                    "description": "One hour, manual or automatic.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "10 lessons",
-                    "description": "Code 8",
-                    "duration": "",
+                    "name": "Code 8 pass package",
+                    "description": "10 lessons, test booking, our car.",
+                    "duration": "10 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Code 10 lessons",
-                    "description": "",
+                    "name": "Code 10 lesson",
+                    "description": "One hour in a truck.",
                     "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Test-day car hire",
-                    "description": "Includes a warm-up lesson",
+                    "name": "Code 10 pass package",
+                    "description": "10 lessons, test booking, our truck.",
+                    "duration": "10 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Code 14 lesson",
+                    "description": "One hour in a rigid-plus-trailer.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Learner’s licence course",
+                    "description": "Online, with test booking.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Prices"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
             }
           ]
         }
       },
       {
-        "key": "book",
-        "title": "Book",
-        "slug": "book",
+        "key": "codes",
+        "title": "Licence codes",
+        "slug": "codes",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -281,8 +501,531 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a lesson",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Which licence do you need?",
+                "text": "Code 8 for cars, Code 10 for trucks, Code 14 for heavy trucks.",
+                "primaryLabel": "Book a lesson",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "Code 8 · cars and bakkies"
+                  },
+                  {
+                    "text": "Code 10 · rigid trucks and buses"
+                  },
+                  {
+                    "text": "Code 14 · articulated trucks"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-driving-school/side-1600.webp",
+                    "alt": "A lesson seen through the car window"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "codes",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "The codes",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "car",
+                    "title": "Code 8 (B)",
+                    "text": "Cars, bakkies and minibuses up to 3,500 kg."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Code 10 (C1)",
+                    "text": "Rigid trucks and buses up to 16,000 kg."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Code 14 (EC)",
+                    "text": "Articulated and heavy trucks — for long-distance driving work."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Codes"
+              }
+            },
+            {
+              "id": "pdp",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Driving for work",
+                "text": "Taxi, bus and goods drivers also need a professional driving permit (PrDP). We can help you prepare the paperwork once you have your licence."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "k53",
+        "title": "The K53 test",
+        "slug": "k53",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a lesson",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "The K53 test, explained",
+                "text": "What the examiner checks — and how we prepare you.",
+                "primaryLabel": "Book a lesson",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "Code 8 package · 10 lessons"
+                  },
+                  {
+                    "text": "Test booking & car for the test"
+                  },
+                  {
+                    "text": "R3,950 all in"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-driving-school/mirror-1600.webp",
+                    "alt": "Checking the side mirror"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "test",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "On test day",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Pre-trip inspection",
+                    "text": "Lights, tyres, mirrors and seat."
+                  },
+                  {
+                    "title": "Yard",
+                    "text": "Alley docking, parallel parking, the incline start."
+                  },
+                  {
+                    "title": "Road",
+                    "text": "About 25 minutes in traffic."
+                  },
+                  {
+                    "title": "Result",
+                    "text": "Told straight after — with the reasons."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "mistakes",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "The mistakes that fail most learners",
+                "text": "Rolling back on the incline, forgetting the blind-spot check, and stopping over the line at a stop street. We drill all three until they’re automatic."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "instructors",
+        "title": "Instructors",
+        "slug": "instructors",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a lesson",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Our instructors",
+                "text": "Patient, registered and here for years.",
+                "primaryLabel": "Book a lesson",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "Code 8 package · 10 lessons"
+                  },
+                  {
+                    "text": "Test booking & car for the test"
+                  },
+                  {
+                    "text": "R3,950 all in"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-driving-school/pair-1600.webp",
+                    "alt": "Instructor and learner side by side"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The team",
+                "intro": "Every instructor is SAIDI-registered and holds a PrDP.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "People"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a lesson",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "About Tsela",
+                "text": "“Tsela” means road. We’ve taught Bloemfontein to drive since 2008.",
+                "primaryLabel": "Book a lesson",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "Code 8 package · 10 lessons"
+                  },
+                  {
+                    "text": "Test booking & car for the test"
+                  },
+                  {
+                    "text": "R3,950 all in"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-driving-school/proud-1600.webp",
+                    "alt": "Proud behind the wheel"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I learnt to drive in my uncle’s bakkie on farm roads. When I opened Tsela I wanted every learner to feel as safe and calm as I did — and to pass the first time.",
+                "signature": "Thabo Molefe, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "lessons",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Lessons",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/education-driving-school/hero-1600.webp",
+                    "alt": "A learner driver at the wheel with his instructor beside him"
+                  },
+                  {
+                    "src": "/images/templates/education-driving-school/focus-1600.webp",
+                    "alt": "Concentrating on a reverse"
+                  },
+                  {
+                    "src": "/images/templates/education-driving-school/hands-1600.webp",
+                    "alt": "Hands on the wheel at ten and two"
+                  },
+                  {
+                    "src": "/images/templates/education-driving-school/gear-1600.webp",
+                    "alt": "A hand on the gear lever"
+                  },
+                  {
+                    "src": "/images/templates/education-driving-school/explain-1600.webp",
+                    "alt": "The instructor explaining the controls"
+                  },
+                  {
+                    "src": "/images/templates/education-driving-school/proud-1600.webp",
+                    "alt": "Proud behind the wheel"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "SAIDI",
+                    "logo": "",
+                    "detail": "South African Institute of Driving Instructors"
+                  },
+                  {
+                    "name": "PrDP",
+                    "logo": "",
+                    "detail": "Every instructor"
+                  },
+                  {
+                    "name": "Insured",
+                    "logo": "",
+                    "detail": "Every car and learner"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a lesson",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "FAQs",
+                "text": "Learner’s, lessons, the test and payment.",
+                "primaryLabel": "Book a lesson",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages",
+                "facts": [
+                  {
+                    "text": "Code 8 package · 10 lessons"
+                  },
+                  {
+                    "text": "Test booking & car for the test"
+                  },
+                  {
+                    "text": "R3,950 all in"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-driving-school/focus-1600.webp",
+                    "alt": "Concentrating on a reverse"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need a learner’s?",
+                    "answer": "Yes, before your first road lesson."
+                  },
+                  {
+                    "question": "How many lessons?",
+                    "answer": "Usually 10 to 15 for beginners."
+                  },
+                  {
+                    "question": "Manual or automatic?",
+                    "answer": "Both — an automatic licence only lets you drive automatics."
+                  },
+                  {
+                    "question": "Do you pick up?",
+                    "answer": "Yes, within Bloemfontein."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "EFT or card, per lesson or per package."
+                  },
+                  {
+                    "question": "What if I fail?",
+                    "answer": "A free lesson before your retest."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a lesson",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -292,7 +1035,7 @@
               "props": {
                 "mode": "appointments",
                 "heading": "Book a lesson",
-                "intro": "Choose a service and a time that suits you.",
+                "intro": "Choose a time — we’ll pick you up.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -303,8 +1046,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "WhatsApp to book.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp for packages and test dates.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -312,26 +1055,210 @@
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
-              "version": 1,
-              "props": {
-                "heading": "Areas we pick up from",
-                "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Code 8, Code 10 and Code 14 lessons in Bloemfontein — patient instructors, dual-control cars and the K53 test booked for you."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Tsela Driving School",
+      "place": "Bloemfontein",
+      "blocks": {
+        "home:packages": {
+          "items": [
+            {
+              "name": "Code 8 starter",
+              "price": 195000,
+              "from": false,
+              "inclusions": "5 lessons of 1 hour\nPick-up from home or work\nK53 yard manoeuvres",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Code 8 pass package",
+              "price": 395000,
+              "from": false,
+              "inclusions": "10 lessons\nTest booking & mock test\nOur car on test day",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Code 10 package",
+              "price": 680000,
+              "from": false,
+              "inclusions": "10 lessons in a truck\nTest booking\nOur truck on test day",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I failed twice elsewhere. Passed first time with Tsela — the mock test was exactly like the real one.",
+              "name": "Mpho L.",
+              "detail": "Code 8",
+              "rating": 5
+            },
+            {
+              "quote": "Mr Molefe never once raised his voice. I actually enjoyed learning.",
+              "name": "Karabo S.",
+              "detail": "Code 8, nervous driver",
+              "rating": 5
+            },
+            {
+              "quote": "Got my Code 10 and a job as a delivery driver the same month.",
+              "name": "Tshepo M.",
+              "detail": "Code 10",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        },
+        "packages:prices": {
+          "items": [
+            {
+              "name": "Single lesson, Code 8",
+              "description": "One hour, manual or automatic.",
+              "duration": "1 hr",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Code 8 pass package",
+              "description": "10 lessons, test booking, our car.",
+              "duration": "10 hrs",
+              "price": 395000,
+              "from": false
+            },
+            {
+              "name": "Code 10 lesson",
+              "description": "One hour in a truck.",
+              "duration": "1 hr",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Code 10 pass package",
+              "description": "10 lessons, test booking, our truck.",
+              "duration": "10 hrs",
+              "price": 680000,
+              "from": false
+            },
+            {
+              "name": "Code 14 lesson",
+              "description": "One hour in a rigid-plus-trailer.",
+              "duration": "1 hr",
+              "price": 95000,
+              "from": false
+            },
+            {
+              "name": "Learner’s licence course",
+              "description": "Online, with test booking.",
+              "duration": "",
+              "price": 45000,
+              "from": false
+            }
+          ]
+        },
+        "packages:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        },
+        "codes:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        },
+        "k53:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        },
+        "instructors:team": {
+          "people": [
+            {
+              "name": "Thabo Molefe",
+              "role": "Senior instructor",
+              "bio": "Twenty years teaching; famous for never shouting.",
+              "photo": "/images/templates/education-driving-school/lean-1600.webp"
+            },
+            {
+              "name": "Lerato Mokoena",
+              "role": "Code 8",
+              "bio": "Our nervous-driver specialist.",
+              "photo": "/images/templates/education-driving-school/pair-1600.webp"
+            },
+            {
+              "name": "Sello Mofokeng",
+              "role": "Code 10 & 14",
+              "bio": "Ex-long-distance trucker.",
+              "photo": "/images/templates/education-driving-school/explain-1600.webp"
+            }
+          ]
+        },
+        "instructors:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        },
+        "about:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        },
+        "faqs:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        },
+        "booking:contact": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "074 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "45 Nelson Mandela Drive, Bloemfontein",
+          "phone": "051 000 0057",
+          "whatsapp": "074 000 0057",
+          "email": "learn@tseladriving.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 07:00–14:00"
+        }
+      }
+    }
   }
 }

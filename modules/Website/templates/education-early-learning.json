@@ -3,33 +3,54 @@
   "key": "education-early-learning",
   "name": "Early-learning centre",
   "position": 2,
-  "description": "Warm and reassuring, for crèches, preschools and early-learning centres.",
+  "description": "Signature polaroid: an early-learning centre — this week’s photos pinned up with a note of the facts, the day, classes by age, meals and safety, fees and a visit to book.",
   "definition": {
     "branding": {
-      "primary": "#BE185D",
-      "secondary": "#0EA5E9",
-      "font_pairing": "clean",
-      "corners": "round"
+      "primary": "#C2410C",
+      "secondary": "#86EFAC",
+      "font_pairing": "homely",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
+        {
+          "label": "Classes",
+          "type": "page",
+          "page": "classes"
+        },
         {
           "label": "Our day",
           "type": "page",
           "page": "day"
         },
         {
+          "label": "Safety",
+          "type": "page",
+          "page": "safety"
+        },
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
+        },
+        {
           "label": "About",
           "type": "page",
           "page": "about"
-        },
-        {
-          "label": "Contact",
-          "type": "page",
-          "page": "contact"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book a visit",
+          "type": "page",
+          "page": "visit"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,6 +74,340 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
+        "seo_title": "Crèche and pre-school — {{business}}",
+        "seo_description": "Registered early-learning centre for children from 6 months to Grade R: learning through play, three meals a day and qualified teachers. Book a visit.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Where little ones grow.",
+                "text": "A registered early-learning centre in Tembisa: learning through play, three cooked meals a day, and teachers who know every child by name — from 6 months to Grade R.",
+                "primaryLabel": "Book a visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Our classes",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "Ages 6 months to 5 years"
+                  },
+                  {
+                    "text": "Open 06:30 to 17:30"
+                  },
+                  {
+                    "text": "Three meals a day"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/draw-1600.webp",
+                    "alt": "A little girl smiling over her drawing"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/grin-1600.webp",
+                    "alt": "A boy grinning at the window"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/window-1600.webp",
+                    "alt": "Friends laughing together at the window"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Early learning · Tembisa"
+              }
+            },
+            {
+              "id": "activities",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Story time"
+                  },
+                  {
+                    "text": "Music & movement"
+                  },
+                  {
+                    "text": "Outdoor play"
+                  },
+                  {
+                    "text": "Art"
+                  },
+                  {
+                    "text": "Numbers"
+                  },
+                  {
+                    "text": "Letters"
+                  },
+                  {
+                    "text": "Nap time"
+                  },
+                  {
+                    "text": "isiZulu & English"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "classes",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Our classes",
+                "heading": "A class for every age",
+                "intro": "Monthly fees, including meals and stationery.",
+                "items": [
+                  {
+                    "title": "Babies",
+                    "text": "6 to 18 months — cuddles, routines and first words.",
+                    "image": "/images/templates/education-early-learning/read-1600.webp",
+                    "imageAlt": "A teacher reading with a little one",
+                    "price": 0,
+                    "linkHref": "/classes"
+                  },
+                  {
+                    "title": "Toddlers",
+                    "text": "18 months to 3 years — play, potty and painting.",
+                    "image": "/images/templates/education-early-learning/blue-1600.webp",
+                    "imageAlt": "A little girl in her blue uniform",
+                    "price": 0,
+                    "linkHref": "/classes"
+                  },
+                  {
+                    "title": "Pre-school & Grade R",
+                    "text": "3 to 6 years — ready for big school.",
+                    "image": "/images/templates/education-early-learning/write-1600.webp",
+                    "imageAlt": "A girl concentrating on her writing",
+                    "price": 0,
+                    "linkHref": "/classes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "safe",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Safe and loved",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Registered & safe",
+                    "text": "DSD-registered, first-aid trained staff, a fenced and gated yard."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Small classes",
+                    "text": "One teacher for every 6 babies or 12 pre-schoolers."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "A photo every day",
+                    "text": "What they ate, how they slept and what they made."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Peace of mind"
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "A day at Khula",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "06:30",
+                    "text": "Drop-off and breakfast."
+                  },
+                  {
+                    "title": "09:00",
+                    "text": "Ring time, learning and play."
+                  },
+                  {
+                    "title": "12:00",
+                    "text": "A hot lunch, then nap time."
+                  },
+                  {
+                    "title": "15:00",
+                    "text": "Snack, outdoor play and home time."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "teachers",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Teachers who love what they do",
+                "text": "Every teacher has an ECD qualification and first-aid training, and most have been with us for more than five years. They speak isiZulu, Sepedi and English — so every child hears their home language.",
+                "image": "/images/templates/education-early-learning/teacher-1600.webp",
+                "imageAlt": "A teacher helping children with their work",
+                "imageSide": "left",
+                "buttonLabel": "Our teachers",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Our teachers",
+                "image2": "/images/templates/education-early-learning/tap-1600.webp",
+                "image2Alt": "Washing hands and drinking at the tap"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2011",
+                "note": "",
+                "items": [
+                  {
+                    "value": "86",
+                    "label": "children"
+                  },
+                  {
+                    "value": "9",
+                    "label": "qualified teachers"
+                  },
+                  {
+                    "value": "1:6",
+                    "label": "babies to teachers"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "week",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "This week at Khula",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/class-1600.webp",
+                    "alt": "Friends at their desks in the classroom"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/arms-1600.webp",
+                    "alt": "A happy little girl with her arms wide"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/door-1600.webp",
+                    "alt": "A girl peeping round the classroom door"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/step-1600.webp",
+                    "alt": "A boy sitting on the step after play"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/garden-1600.webp",
+                    "alt": "Two boys playing outside"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/write-1600.webp",
+                    "alt": "A girl concentrating on her writing"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Photos"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Parents say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Parents"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are you registered?",
+                    "answer": "Yes, with the Department of Social Development, and we follow the national ECD curriculum."
+                  },
+                  {
+                    "question": "What do children eat?",
+                    "answer": "Breakfast, a hot lunch and an afternoon snack, cooked fresh in our kitchen every day."
+                  },
+                  {
+                    "question": "Can I visit first?",
+                    "answer": "Please do — come for an hour with your child and meet the teachers."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Registration, meals and visits.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "visit",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Come and see us.",
+                "text": "Bring your little one for an hour and meet the teachers.",
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "layout": "photo",
+                "kicker": "Visit",
+                "image": "/images/templates/education-early-learning/arms-1600.webp",
+                "imageAlt": "A happy little girl with her arms wide"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "classes",
+        "title": "Classes",
+        "slug": "classes",
+        "is_home": false,
         "seo_title": null,
         "seo_description": null,
         "content": {
@@ -63,9 +418,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Arrange a visit",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,92 +429,87 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "A happy place to learn and grow",
-                "text": "Caring teachers, a play-based programme and a space children love.",
-                "primaryLabel": "Arrange a visit",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Our day",
-                "secondaryHref": "/day",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "layout": "polaroid",
+                "heading": "Our classes",
+                "text": "Babies, toddlers, pre-school and Grade R.",
+                "primaryLabel": "Book a visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Our classes",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "Ages 6 months to 5 years"
+                  },
+                  {
+                    "text": "Open 06:30 to 17:30"
+                  },
+                  {
+                    "text": "Three meals a day"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/blue-1600.webp",
+                    "alt": "A little girl in her blue uniform"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/read-1600.webp",
+                    "alt": "A teacher reading with a little one"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/write-1600.webp",
+                    "alt": "A girl concentrating on her writing"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "why",
+              "id": "ages",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "What parents can expect",
+                "heading": "By age",
                 "intro": "",
                 "items": [
                   {
                     "icon": "heart",
-                    "title": "Caring teachers",
-                    "text": "People who know every child by name."
+                    "title": "Babies, 6–18 months",
+                    "text": "Routines, cuddles, tummy time and first words."
                   },
                   {
-                    "icon": "sparkles",
-                    "title": "Thoughtful spaces",
-                    "text": "Rooms and play areas designed for little ones."
+                    "icon": "smile",
+                    "title": "Toddlers, 18 months–3",
+                    "text": "Potty training, painting, songs and sharing."
                   },
                   {
-                    "icon": "star",
-                    "title": "Learning through play",
-                    "text": "A programme that builds confidence and curiosity."
+                    "icon": "award",
+                    "title": "Pre-school & Grade R",
+                    "text": "Letters, numbers, shapes and getting ready for school."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Classes"
               }
             },
             {
-              "id": "gallery",
-              "type": "Gallery",
+              "id": "curriculum",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Our spaces",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/education-early-learning/room-1600.webp",
-                    "alt": "A bright classroom"
-                  },
-                  {
-                    "src": "/images/templates/education-early-learning/play-1600.webp",
-                    "alt": "The play area"
-                  },
-                  {
-                    "src": "/images/templates/education-early-learning/garden-1600.webp",
-                    "alt": "The garden"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "reviews",
-              "type": "Testimonials",
-              "version": 1,
-              "props": {
-                "heading": "From our parents",
-                "items": []
-              }
-            },
-            {
-              "id": "cta",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Come and see us",
-                "text": "Arrange a visit to meet the teachers and see the centre.",
-                "buttonLabel": "Arrange a visit",
-                "buttonHref": "/contact"
+                "heading": "What they learn",
+                "text": "We follow the National Curriculum Framework for children from birth to four, and the CAPS Grade R curriculum — through play, stories, songs and lots of time outside."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
             }
           ]
         }
@@ -178,46 +529,372 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Arrange a visit",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "intro",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Our day",
+                "text": "A gentle routine, from breakfast to home time.",
+                "primaryLabel": "Book a visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Our classes",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "Ages 6 months to 5 years"
+                  },
+                  {
+                    "text": "Open 06:30 to 17:30"
+                  },
+                  {
+                    "text": "Three meals a day"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/tap-1600.webp",
+                    "alt": "Washing hands and drinking at the tap"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/step-1600.webp",
+                    "alt": "A boy sitting on the step after play"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/garden-1600.webp",
+                    "alt": "Two boys playing outside"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "The day",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "06:30",
+                    "text": "Drop-off and breakfast."
+                  },
+                  {
+                    "title": "08:30",
+                    "text": "Ring time: weather, songs, news."
+                  },
+                  {
+                    "title": "09:00",
+                    "text": "Learning through play."
+                  },
+                  {
+                    "title": "12:00",
+                    "text": "Lunch and nap."
+                  },
+                  {
+                    "title": "14:30",
+                    "text": "Art, music or movement."
+                  },
+                  {
+                    "title": "15:30",
+                    "text": "Snack, outdoor play, home."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "meals",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Our day",
-                "text": "Describe a typical day — arrival, activities, meals, rest time and home time."
-              }
-            },
-            {
-              "id": "timetable",
-              "type": "ClassTimetable",
-              "version": 1,
-              "props": {
-                "heading": "Class timetable",
-                "intro": "",
-                "classes": [],
-                "note": ""
-              }
-            },
-            {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Fees and options",
-                "intro": "",
-                "items": []
+                "heading": "Meals",
+                "text": "Breakfast porridge, a hot lunch — stews, mince, chicken, vegetables, pap or rice — and an afternoon snack of fruit or a sandwich. We cater for allergies and halaal diets; just tell us."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "safety",
+        "title": "Safety",
+        "slug": "safety",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Safety & health",
+                "text": "Registered, first-aid trained and always watching.",
+                "primaryLabel": "Book a visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Our classes",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "Ages 6 months to 5 years"
+                  },
+                  {
+                    "text": "Open 06:30 to 17:30"
+                  },
+                  {
+                    "text": "Three meals a day"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/door-1600.webp",
+                    "alt": "A girl peeping round the classroom door"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/teacher-1600.webp",
+                    "alt": "A teacher helping children with their work"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/tap-1600.webp",
+                    "alt": "Washing hands and drinking at the tap"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "safe",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How we keep children safe",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Secure",
+                    "text": "Fenced, gated and signed in and out."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "First aid",
+                    "text": "Every teacher trained and refreshed yearly."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Healthy",
+                    "text": "Hand washing before every meal; sick children rest at home."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Safety"
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "DSD",
+                    "logo": "",
+                    "detail": "Registered partial-care facility"
+                  },
+                  {
+                    "name": "ECD",
+                    "logo": "",
+                    "detail": "Qualified practitioners"
+                  },
+                  {
+                    "name": "Health",
+                    "logo": "",
+                    "detail": "Municipal health certificate"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Fees",
+                "text": "Monthly fees including meals and stationery.",
+                "primaryLabel": "Book a visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Our classes",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "Ages 6 months to 5 years"
+                  },
+                  {
+                    "text": "Open 06:30 to 17:30"
+                  },
+                  {
+                    "text": "Three meals a day"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/class-1600.webp",
+                    "alt": "Friends at their desks in the classroom"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/write-1600.webp",
+                    "alt": "A girl concentrating on her writing"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/draw-1600.webp",
+                    "alt": "A little girl smiling over her drawing"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Monthly fees",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Babies",
+                    "description": "6 to 18 months, full day.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Toddlers",
+                    "description": "18 months to 3 years, full day.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Pre-school",
+                    "description": "3 to 5 years, full day.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Grade R",
+                    "description": "5 to 6 years, full day.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Half day",
+                    "description": "Until 12:30, any age.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Registration",
+                    "description": "Once-off, includes a uniform T-shirt.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Fees"
+              }
+            },
+            {
+              "id": "pay",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Paying",
+                "text": "Fees are paid monthly by EFT or debit order by the 7th. Siblings get 10% off. Ask us about the Department’s ECD subsidy if your household qualifies."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
             }
           ]
         }
@@ -237,33 +914,63 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Arrange a visit",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "About Khula",
+                "text": "Khula means “grow”. We’ve been growing little ones since 2011.",
+                "primaryLabel": "Book a visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Our classes",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "Ages 6 months to 5 years"
+                  },
+                  {
+                    "text": "Open 06:30 to 17:30"
+                  },
+                  {
+                    "text": "Three meals a day"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/arms-1600.webp",
+                    "alt": "A happy little girl with her arms wide"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/grin-1600.webp",
+                    "alt": "A boy grinning at the window"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/teacher-1600.webp",
+                    "alt": "A teacher helping children with their work"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
               "id": "story",
-              "type": "ImageText",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "About the centre",
-                "text": "Tell parents about your centre, your approach to early learning and your team.",
-                "image": "/images/templates/education-early-learning/room-1600.webp",
-                "imageAlt": "A bright classroom",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "accred",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Registrations",
-                "intro": "Add your registrations and inspections.",
-                "items": []
+                "kicker": "Our story",
+                "text": "I started Khula in my garage with six children from our street. Many of those children are now in high school, and some of their younger brothers and sisters are with us today.",
+                "signature": "Gugu Mahlangu, principal",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -272,23 +979,28 @@
               "version": 1,
               "props": {
                 "heading": "Our teachers",
-                "intro": "",
-                "people": []
+                "intro": "Qualified, first-aid trained and here for years.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "People"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Contact",
-        "slug": "contact",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -300,9 +1012,165 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Arrange a visit",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "FAQs",
+                "text": "Registration, meals, sickness and fees.",
+                "primaryLabel": "Book a visit",
+                "primaryHref": "/visit",
+                "secondaryLabel": "Our classes",
+                "secondaryHref": "/classes",
+                "facts": [
+                  {
+                    "text": "Ages 6 months to 5 years"
+                  },
+                  {
+                    "text": "Open 06:30 to 17:30"
+                  },
+                  {
+                    "text": "Three meals a day"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/education-early-learning/step-1600.webp",
+                    "alt": "A boy sitting on the step after play"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/door-1600.webp",
+                    "alt": "A girl peeping round the classroom door"
+                  },
+                  {
+                    "src": "/images/templates/education-early-learning/blue-1600.webp",
+                    "alt": "A little girl in her blue uniform"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are you registered?",
+                    "answer": "Yes, with the DSD."
+                  },
+                  {
+                    "question": "From what age?",
+                    "answer": "6 months."
+                  },
+                  {
+                    "question": "What if my child is sick?",
+                    "answer": "Please keep them home; we’ll call you if they become ill here."
+                  },
+                  {
+                    "question": "Do you do aftercare?",
+                    "answer": "Yes, until 17:30."
+                  },
+                  {
+                    "question": "Do I pack lunch?",
+                    "answer": "No, all meals are included."
+                  },
+                  {
+                    "question": "Is there a waiting list?",
+                    "answer": "For babies, sometimes — book a visit early."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a visit",
+                "buttonHref": "/visit",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book a visit",
+                "intro": "Bring your little one for an hour — we’ll WhatsApp to confirm.",
+                "services": [
+                  {
+                    "name": "Babies"
+                  },
+                  {
+                    "name": "Toddlers"
+                  },
+                  {
+                    "name": "Pre-school"
+                  },
+                  {
+                    "name": "Grade R"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Book my visit",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Child’s age",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "When would they start?",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Full day or half day?",
+                    "type": "choice",
+                    "choices": "Full day, Half day",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -310,8 +1178,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Call or message us to arrange a visit.",
+                "heading": "Find us",
+                "intro": "Opposite the community hall.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -324,18 +1192,240 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": ""
+                "note": "Public holidays: please check with us."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A registered early-learning centre in Tembisa for children from 6 months to 5 years — learning through play, three meals a day and teachers who love what they do."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Khula Early Learning Centre",
+      "place": "Tembisa",
+      "blocks": {
+        "home:classes": {
+          "items": [
+            {
+              "title": "Babies",
+              "text": "6 to 18 months — cuddles, routines and first words.",
+              "image": "/images/templates/education-early-learning/read-1600.webp",
+              "imageAlt": "A teacher reading with a little one",
+              "price": 210000,
+              "linkHref": "/classes"
+            },
+            {
+              "title": "Toddlers",
+              "text": "18 months to 3 years — play, potty and painting.",
+              "image": "/images/templates/education-early-learning/blue-1600.webp",
+              "imageAlt": "A little girl in her blue uniform",
+              "price": 185000,
+              "linkHref": "/classes"
+            },
+            {
+              "title": "Pre-school & Grade R",
+              "text": "3 to 6 years — ready for big school.",
+              "image": "/images/templates/education-early-learning/write-1600.webp",
+              "imageAlt": "A girl concentrating on her writing",
+              "price": 165000,
+              "linkHref": "/classes"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "My daughter runs inside every morning. That tells me everything.",
+              "name": "Palesa M.",
+              "detail": "Toddler class parent",
+              "rating": 5
+            },
+            {
+              "quote": "The daily photos on WhatsApp get me through my workday.",
+              "name": "Thabo N.",
+              "detail": "Baby class parent",
+              "rating": 5
+            },
+            {
+              "quote": "Our son started Grade 1 reading and counting confidently.",
+              "name": "The Mahlangu family",
+              "detail": "Grade R parents",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        },
+        "classes:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        },
+        "day:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        },
+        "safety:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        },
+        "fees:fees": {
+          "items": [
+            {
+              "name": "Babies",
+              "description": "6 to 18 months, full day.",
+              "duration": "monthly",
+              "price": 210000,
+              "from": false
+            },
+            {
+              "name": "Toddlers",
+              "description": "18 months to 3 years, full day.",
+              "duration": "monthly",
+              "price": 185000,
+              "from": false
+            },
+            {
+              "name": "Pre-school",
+              "description": "3 to 5 years, full day.",
+              "duration": "monthly",
+              "price": 165000,
+              "from": false
+            },
+            {
+              "name": "Grade R",
+              "description": "5 to 6 years, full day.",
+              "duration": "monthly",
+              "price": 165000,
+              "from": false
+            },
+            {
+              "name": "Half day",
+              "description": "Until 12:30, any age.",
+              "duration": "monthly",
+              "price": 120000,
+              "from": false
+            },
+            {
+              "name": "Registration",
+              "description": "Once-off, includes a uniform T-shirt.",
+              "duration": "",
+              "price": 45000,
+              "from": false
+            }
+          ]
+        },
+        "fees:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Gugu Mahlangu",
+              "role": "Principal",
+              "bio": "ECD Level 5, 15 years in early learning.",
+              "photo": "/images/templates/education-early-learning/teacher-1600.webp"
+            },
+            {
+              "name": "Lerato Sithole",
+              "role": "Babies",
+              "bio": "Calm, patient and always singing.",
+              "photo": "/images/templates/education-early-learning/read-1600.webp"
+            },
+            {
+              "name": "Kgomotso Mabena",
+              "role": "Grade R",
+              "bio": "Gets them reading before big school.",
+              "photo": "/images/templates/education-early-learning/class-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        },
+        "faqs:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        },
+        "visit:contact": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "073 000 0057",
+          "whatsapp": "073 000 0057",
+          "email": ""
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "06:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "06:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "visit:footer": {
+          "address": "22 Andrew Mapheto Drive, Tembisa",
+          "phone": "011 000 0157",
+          "whatsapp": "073 000 0057",
+          "email": "hello@khulaelc.co.za",
+          "hours": "Mon–Fri 06:30–17:30"
+        }
+      }
+    }
   }
 }
