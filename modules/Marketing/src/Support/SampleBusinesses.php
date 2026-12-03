@@ -10,9 +10,7 @@ use Wurk\Marketing\Models\Listing;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 use Wurk\Tenancy\Contracts\TenantProvisioner;
-use Wurk\Website\Models\Page;
-use Wurk\Website\Support\Pages;
-use Wurk\Website\Support\SiteBuilder;
+use Wurk\Website\Contracts\SampleSites;
 
 /**
  * Sample businesses for the directory (Sprint 67), so a new server's directory has something to show before real
@@ -59,15 +57,7 @@ final readonly class SampleBusinesses
             if ($tenant === null) {
                 continue;
             }
-            $this->context->run($tenant, function () use ($design): void {
-                if (Page::query()->where('is_home', true)->whereNotNull('published_version_id')->exists()) {
-                    return;
-                }
-                app(SiteBuilder::class)->apply($design);
-                foreach (Page::query()->get() as $page) {
-                    app(Pages::class)->publish($page, 'Sample', null);
-                }
-            });
+            $this->context->run($tenant, fn () => app(SampleSites::class)->publish($design));
             $this->directory->refresh($tenant);
             Listing::query()->whereKey($tenant->tenantId())->update(['suburb' => $suburb, 'city' => $city, 'owner_set' => true]);
             $this->directory->refresh($tenant);
