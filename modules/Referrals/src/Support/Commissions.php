@@ -36,6 +36,7 @@ final readonly class Commissions
                 return; // already rewarded (e.g. a resent payment notice)
             }
             $buyer = $this->attribution->member($contact);
+            $firstPurchase = ! $db->table('referral_purchases')->where('tenant_id', $tenant)->where('member_id', $buyer->id)->exists();
             $purchaseId = (string) Str::ulid();
             $db->table('referral_purchases')->insert(['tenant_id' => $tenant, 'source_type' => $sourceType, 'source_id' => $sourceId, 'id' => $purchaseId, 'member_id' => $buyer->id, 'paid_cents' => $paidCents,
                 'commissionable_cents' => $commissionableCents, 'branch_id' => $branchId, 'occurred_at' => now()]);
@@ -49,18 +50,44 @@ final readonly class Commissions
                 if ($member === null) {
                     break;
                 }
-                $earners[] = [$i + 1, $member, $bp];
+                // Sprint 68: the partner who brought the customer (level 1) can have their own rate, their kind's rate
+                // (e.g. influencers) or the rate for this kind of sale (e.g. bookings) instead of the first level's.
+                $earners[] = [$i + 1, $member, $i === 0 ? self::partnerRate($member, $sourceType, $rules, $bp) : $bp];
             }
+            $line = fn (string $memberId, int $level, int $cents, ?int $bp, string $reason) => $db->table('referral_ledger')->insert(['id' => (string) Str::ulid(), 'tenant_id' => $tenant,
+                'member_id' => $memberId, 'purchase_id' => $purchaseId, 'level' => $level, 'kind' => 'earned', 'cents' => $cents, 'bp' => $bp, 'reason' => $reason,
+                'available_at' => $available, 'created_at' => now()]);
             foreach ($earners as [$level, $earner, $bp]) {
+                if (! $earner->earns()) {
+                    continue; // waiting for approval or paused: nothing earned, and the share isn't passed on
+                }
                 $bp = min($bp, $budget);
                 $budget -= $bp;
                 $cents = intdiv($commissionableCents * $bp, 10000);
                 if ($cents > 0) {
-                    $db->table('referral_ledger')->insert(['id' => (string) Str::ulid(), 'tenant_id' => $tenant, 'member_id' => $earner->id, 'purchase_id' => $purchaseId,
-                        'level' => $level, 'kind' => 'earned', 'cents' => $cents, 'bp' => $bp, 'available_at' => $available, 'created_at' => now()]);
+                    $line($earner->id, $level, $cents, $bp, 'sale');
+                }
+            }
+            // A fixed reward for bringing a new customer, once, on their first purchase (Sprint 68).
+            $referrer = $earners[1][1] ?? null;
+            if ($firstPurchase && $referrer instanceof ReferralMember && $referrer->earns()) {
+                $fixed = $referrer->new_customer_cents ?? $rules['new_customer_cents'];
+                if ($fixed > 0) {
+                    $line($referrer->id, 1, $fixed, null, 'new_customer');
                 }
             }
         });
+    }
+
+    /**
+     * The rate for the partner who brought the customer: their own, else their kind's, else this kind of sale's,
+     * else the programme's first level.
+     *
+     * @param  array{kind_bp: array<string, int>, source_bp: array<string, int>}  $rules
+     */
+    public static function partnerRate(ReferralMember $member, string $sourceType, array $rules, int $levelOne): int
+    {
+        return $member->rate_bp ?? $rules['kind_bp'][$member->kind ?? 'customer'] ?? $rules['source_bp'][$sourceType] ?? $levelOne;
     }
 
     public function refund(string $sourceType, string $sourceId, int $refundedCents): void

@@ -15,6 +15,11 @@ interface Rules {
   level_bp: number[];
   attribution: 'first' | 'last';
   link_days: number;
+  /** Sprint 68: partners' rates on the customers they bring (level 1). */
+  kind_bp: Partial<Record<'customer' | 'staff' | 'affiliate' | 'partner', number>>;
+  source_bp: Partial<Record<'booking' | 'class' | 'order' | 'sale', number>>;
+  new_customer_cents: number;
+  applications: boolean;
 }
 interface Props {
   rules: Rules;
@@ -159,6 +164,99 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
                   {errors.total}
                 </p>
               )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Partners’ rates')}</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-5">
+              <p className="text-fg-muted text-sm">
+                {__(
+                  'What someone earns on the customers they bring you. Leave a box empty to use the first level above. A partner’s own rate (on the Partners page) comes first, then their kind, then the kind of sale.',
+                )}
+              </p>
+              <fieldset className="grid gap-3 sm:grid-cols-2">
+                <legend className="mb-2 text-sm font-medium">{__('By who brings them')}</legend>
+                {(
+                  [
+                    ['customer', __('Customers who share their link')],
+                    ['staff', __('Your staff')],
+                    ['affiliate', __('Affiliates and influencers')],
+                    ['partner', __('Partner businesses')],
+                  ] as const
+                ).map(([k, label]) => (
+                  <Field key={k} label={`${label} (%)`} error={errors[`kind_bp.${k}`]}>
+                    <Input
+                      inputMode="decimal"
+                      value={
+                        form.data.kind_bp[k] === undefined ? '' : toPct(form.data.kind_bp[k] ?? 0)
+                      }
+                      onChange={(e) =>
+                        form.setData('kind_bp', {
+                          ...form.data.kind_bp,
+                          [k]: e.target.value.trim() === '' ? undefined : toBp(e.target.value),
+                        })
+                      }
+                    />
+                  </Field>
+                ))}
+              </fieldset>
+              <fieldset className="grid gap-3 sm:grid-cols-2">
+                <legend className="mb-2 text-sm font-medium">{__('By what they buy')}</legend>
+                {(
+                  [
+                    ['booking', __('Bookings')],
+                    ['class', __('Classes')],
+                    ['order', __('Shop orders')],
+                    ['sale', __('In-store sales')],
+                  ] as const
+                ).map(([k, label]) => (
+                  <Field key={k} label={`${label} (%)`} error={errors[`source_bp.${k}`]}>
+                    <Input
+                      inputMode="decimal"
+                      value={
+                        form.data.source_bp[k] === undefined
+                          ? ''
+                          : toPct(form.data.source_bp[k] ?? 0)
+                      }
+                      onChange={(e) =>
+                        form.setData('source_bp', {
+                          ...form.data.source_bp,
+                          [k]: e.target.value.trim() === '' ? undefined : toBp(e.target.value),
+                        })
+                      }
+                    />
+                  </Field>
+                ))}
+              </fieldset>
+              <Field
+                label={`${__('Reward for each new customer')} (${currencySymbol()})`}
+                hint={__('Paid once, on the new customer’s first purchase. 0 for none.')}
+                error={errors.new_customer_cents}
+              >
+                <Input
+                  inputMode="decimal"
+                  className="max-w-40"
+                  value={String(form.data.new_customer_cents / 100)}
+                  onChange={(e) =>
+                    form.setData(
+                      'new_customer_cents',
+                      Math.round(Number(e.target.value || 0) * 100),
+                    )
+                  }
+                />
+              </Field>
+              <label className="flex items-start gap-2 text-sm">
+                <Checkbox
+                  checked={form.data.applications}
+                  onCheckedChange={(v) => form.setData('applications', v === true)}
+                />
+                {__(
+                  'Let people apply to promote you (“Earn with us” on your website). You approve each one before they earn.',
+                )}
+              </label>
             </CardContent>
           </Card>
 

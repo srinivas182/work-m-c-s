@@ -50,6 +50,7 @@ final class ReferralsServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        $this->loadViewsFrom($this->modulePath('resources/views'), 'referrals'); // 68: "Earn with us"
         // Reports → Referrals (Sprint 15.6): the programme's key figures, linking to the full referral reports (13.9a).
         $this->callAfterResolving(BusinessReports::class, function (BusinessReports $r): void {
             $r->register('referrals', 450, function (ReportPeriod $p): ?array {
@@ -119,10 +120,10 @@ final class ReferralsServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
-            ['label' => 'Referrals', 'route' => 'tenant.referrals', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 330],
+            ['label' => 'Partners', 'route' => 'tenant.referrals', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 330],
             ['label' => 'Payouts', 'route' => 'tenant.payouts', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 331],
             ['label' => 'Referral reports', 'route' => 'tenant.referral-reports', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 332],
-            ['label' => 'Referrals', 'route' => 'tenant.referrals.settings', 'icon' => 'gift', 'section' => 'Settings', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 838],
+            ['label' => 'Rules and rates', 'route' => 'tenant.referrals.settings', 'icon' => 'gift', 'section' => 'Settings', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 838],
         ];
     }
 

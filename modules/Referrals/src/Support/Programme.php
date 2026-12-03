@@ -20,6 +20,8 @@ final readonly class Programme implements ReferralRules
         return [
             'enabled' => $p !== null && $p->enabled, 'self_bp' => $p === null ? 0 : $p->self_bp, 'level_bp' => $p === null ? [] : array_values(array_map('intval', $p->level_bp)),
             'attribution' => $p === null ? 'first' : $p->attribution, 'link_days' => $p === null ? 30 : $p->link_days,
+            'kind_bp' => array_map('intval', (array) ($p->kind_bp ?? [])), 'source_bp' => array_map('intval', (array) ($p->source_bp ?? [])),
+            'new_customer_cents' => (int) ($p->new_customer_cents ?? 0), 'applications' => $p === null || (bool) $p->applications,
         ];
     }
 
