@@ -58,7 +58,9 @@ final class DirectoryController
             'aggregateRating' => $l->rating === null || $l->reviews === 0 ? null : ['@type' => 'AggregateRating', 'ratingValue' => (string) $l->rating, 'reviewCount' => $l->reviews],
         ]);
 
-        $page = $this->page('Marketing::Listing', ['listing' => [...self::card($l), 'services' => $l->services ?? [],
+        $page = $this->page('Marketing::Listing', ['listing' => [...self::card($l), 'services' => $l->services ?? [], 'hours' => $l->hours,
+            'trustParts' => array_map(fn (array $p) => ['label' => $p['label'], 'points' => $p['points'], 'max' => $p['max']], $l->trust ?? []),
+            'map' => $l->suburb !== null || $l->city !== null ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(implode(', ', array_filter([$l->name, $l->suburb, $l->city]))) : null,
             'tradeName' => $trade['name'] ?? null, 'tradeSlug' => $trade['slug'] ?? null]], jsonLd: SampleBusinesses::isSample($l->handle) ? [] : [$jsonLd]);
 
         // A sample business (67) is marked as one, never described to search engines and never indexed.
@@ -79,9 +81,45 @@ final class DirectoryController
 
         return ['handle' => $l->handle, 'name' => $l->name, 'summary' => $l->summary, 'trade' => $l->trade === null ? null : (IndustryPages::bySlug($l->trade)['name'] ?? null),
             'area' => implode(', ', array_filter([$l->suburb, $l->city])), 'photo' => $l->photo, 'website' => $l->website,
-            'book' => $l->bookable ? $l->website.'book' : null, 'whatsapp' => $wa === null || $wa === '' ? null : 'https://wa.me/'.$wa, 'phone' => $sample ? null : $l->phone, 'sample' => $sample,
+            'book' => $l->bookable && $l->book_path !== null ? rtrim($l->website, '/').$l->book_path : null, /* 70: the website's booking page */ 'whatsapp' => $wa === null || $wa === '' ? null : 'https://wa.me/'.$wa, 'phone' => $sample ? null : $l->phone, 'sample' => $sample,
             'rating' => $l->rating === null ? null : (float) $l->rating, 'reviews' => $l->reviews,
             'from' => collect($l->services ?? [])->where('price', '>', 0)->min('price'),
-            'next' => $l->next_slot !== null && $l->next_slot->isFuture() ? $l->next_slot->toIso8601String() : null]; // 35
+            'next' => $l->next_slot !== null && $l->next_slot->isFuture() ? $l->next_slot->toIso8601String() : null, // 35
+            // 70: Shop Local
+            'logo' => $l->logo, 'gallery' => $l->gallery ?? [], 'verified' => $l->verified, 'registered' => $l->registered,
+            'google' => $l->google_rating === null && $l->google_url === null ? null : ['rating' => $l->google_rating === null ? null : (float) $l->google_rating,
+                'count' => $l->google_reviews, 'url' => $l->google_url, 'verified' => $l->google_verified],
+            'trust' => $l->trust_score, 'open' => self::openNow($l->hours)];
+    }
+
+    /**
+     * Open now, by the hours the website shows (South African time): "Open until 17:00", "Opens 08:00", or null.
+     *
+     * @param  list<array{opens: string, closes: string}>|null  $hours
+     * @return array{open: bool, text: string}|null
+     */
+    public static function openNow(?array $hours): ?array
+    {
+        if ($hours === null || count($hours) < 7) {
+            return null;
+        }
+        $now = now('Africa/Johannesburg');
+        $today = $hours[$now->dayOfWeekIso - 1];
+        $time = $now->format('H:i');
+        if ($today['opens'] !== '' && $today['closes'] !== '' && $time >= $today['opens'] && $time < $today['closes']) {
+            return ['open' => true, 'text' => 'Open until '.$today['closes']];
+        }
+        if ($today['opens'] !== '' && $time < $today['opens']) {
+            return ['open' => false, 'text' => 'Opens '.$today['opens']];
+        }
+        for ($d = 1; $d <= 7; $d++) {
+            $day = $now->copy()->addDays($d);
+            $h = $hours[$day->dayOfWeekIso - 1];
+            if ($h['opens'] !== '') {
+                return ['open' => false, 'text' => 'Opens '.($d === 1 ? 'tomorrow' : $day->format('l')).' '.$h['opens']];
+            }
+        }
+
+        return null;
     }
 }

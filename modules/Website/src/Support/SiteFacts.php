@@ -29,13 +29,15 @@ final readonly class SiteFacts implements BusinessFacts
     /**
      * @return array{name: string, description: string, image: string|null, contact: array{address: string, phone: string, whatsapp: string, email: string},
      *   hours: list<array{opens: string, closes: string}>|null, services: list<array{name: string, description: string, price: int, from: bool}>,
-     *   pages: list<array{title: string, path: string, description: string|null, lastmod: string|null}>}
+     *   pages: list<array{title: string, path: string, description: string|null, lastmod: string|null}>,
+     *   logo?: string|null, gallery?: list<string>, book_path?: string|null}
      */
     public function collect(): array
     {
         $site = Site::query()->find($this->context->id());
         $facts = ['name' => $this->context->current()->displayName(), 'description' => '', 'image' => null,
-            'contact' => ['address' => '', 'phone' => '', 'whatsapp' => '', 'email' => ''], 'hours' => null, 'services' => [], 'pages' => []];
+            'contact' => ['address' => '', 'phone' => '', 'whatsapp' => '', 'email' => ''], 'hours' => null, 'services' => [], 'pages' => [],
+            'logo' => is_string($site?->branding['logo'] ?? null) && $site->branding['logo'] !== '' ? $site->branding['logo'] : null, 'gallery' => [], 'book_path' => null];
         $hoursConfirmed = ! empty($site?->settings['checklist']['hours'] ?? false);
         $seen = [];
 
@@ -51,6 +53,18 @@ final readonly class SiteFacts implements BusinessFacts
                 'lastmod' => ($at = PageRender::query()->whereKey($page->published_version_id)->value('rendered_at')) === null ? null : (string) $at];
             foreach ($blocks as $b) {
                 $p = (array) ($b['props'] ?? []);
+                // 70: photos for the Shop Local listing, and the page customers book on.
+                if (count($facts['gallery']) < 8) {
+                    array_walk_recursive($p, function ($v, $k) use (&$facts): void {
+                        if (count($facts['gallery']) < 8 && is_string($v) && in_array($k, ['src', 'image', 'photo'], true)
+                            && self::isPhoto($v) && ! in_array($v, $facts['gallery'], true)) {
+                            $facts['gallery'][] = $v;
+                        }
+                    });
+                }
+                if (($b['type'] ?? '') === 'BookOnline' && $facts['book_path'] === null) {
+                    $facts['book_path'] = $page->is_home ? '/#book' : '/'.$page->slug;
+                }
                 switch ($b['type'] ?? '') {
                     case 'Hero':
                         if ($page->is_home && $facts['description'] === '') {
@@ -111,11 +125,20 @@ final readonly class SiteFacts implements BusinessFacts
     {
         $found = null;
         array_walk_recursive($props, function ($v, $k) use (&$found): void {
-            if ($found === null && is_string($v) && in_array($k, ['src', 'image', 'before', 'after'], true) && preg_match('#^/(storage|images)/[^ ]+\.(webp|jpe?g|png)$#', $v) === 1) {
+            if ($found === null && is_string($v) && in_array($k, ['src', 'image', 'before', 'after'], true) && self::isPhoto($v)) {
                 $found = $v;
             }
         });
 
         return $found;
+    }
+
+    /**
+     * A photo on WURK's own storage: a path (/storage/…, /images/…) or the full address the site's assets are served
+     * from (70: uploaded and template photos are stored as full addresses, so they were missed before).
+     */
+    public static function isPhoto(string $v): bool
+    {
+        return preg_match('#^(/(storage|images)/|https?://[^\s/]+/)[^\s]+\.(webp|jpe?g|png)(\?[^\s]*)?$#i', $v) === 1;
     }
 }

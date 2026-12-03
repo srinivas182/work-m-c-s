@@ -13,7 +13,8 @@ interface BusinessFacts
     /**
      * @return array{name: string, description: string, image: string|null, contact: array{address: string, phone: string, whatsapp: string, email: string},
      *   hours: list<array{opens: string, closes: string}>|null, services: list<array{name: string, description: string, price: int, from: bool}>,
-     *   pages: list<array{title: string, path: string, description: string|null, lastmod: string|null}>}
+     *   pages: list<array{title: string, path: string, description: string|null, lastmod: string|null}>,
+     *   logo?: string|null, gallery?: list<string>, book_path?: string|null}  70: the logo, photos and booking page, for Shop Local
      */
     public function collect(): array;
 

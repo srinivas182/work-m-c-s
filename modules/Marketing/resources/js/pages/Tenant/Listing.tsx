@@ -28,6 +28,9 @@ interface Props {
     reviews: number;
     trade: string | null;
     bookable: boolean;
+    /** Sprint 70: the WURK Trust Score that orders Shop Local, and what earned it */
+    trust?: number;
+    trustParts?: { key: string; label: string; points: number; max: number; tip: string }[];
   };
   url: string;
   missing: string[];
@@ -60,6 +63,41 @@ export default function Listing({ listing, url, missing, rootDomain, directoryOn
               'The directory opens to the public soon. Your listing is ready and will show as soon as it does.',
             )}
           </p>
+        )}
+        {listing.trustParts && listing.trustParts.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                {__('Your Trust Score: :n / 100', { n: String(listing.trust ?? 0) })}
+              </CardTitle>
+              <CardDescription>
+                {__(
+                  'Shop Local shows the most trusted businesses first. Nobody can pay for it — here is how to raise yours.',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="grid gap-4">
+                {listing.trustParts.map((p) => (
+                  <li key={p.key} className="grid gap-1 text-sm">
+                    <span className="flex justify-between gap-3 font-medium">
+                      <span>{__(p.label)}</span>
+                      <span className="tabular-nums">
+                        {p.points}/{p.max}
+                      </span>
+                    </span>
+                    <span className="bg-sunken block h-2 overflow-hidden rounded-full">
+                      <span
+                        className="bg-brand-9 block h-full"
+                        style={{ width: `${p.max ? (100 * p.points) / p.max : 0}%` }}
+                      />
+                    </span>
+                    {p.points < p.max && <span className="text-fg-muted">{__(p.tip)}</span>}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
         )}
         <Card>
           <CardHeader>

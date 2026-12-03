@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Contracts\BusinessBadge;
 use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\PublicReviews;
@@ -34,6 +35,8 @@ final readonly class Directory
         return $this->context->run($tenant, function () use ($tenant): Listing {
             $facts = app(BusinessFacts::class)->collect();
             $reviews = app()->bound(PublicReviews::class) ? app(PublicReviews::class)->summary(1) : ['count' => 0, 'average' => null];
+            $google = app()->bound(PublicReviews::class) ? app(PublicReviews::class)->google() : ['rating' => null, 'count' => 0, 'url' => null, 'verified' => false];
+            $badge = app()->bound(BusinessBadge::class) ? app(BusinessBadge::class)->for($tenant->tenantId()) : ['verified' => false, 'registered' => false];
             $category = app(BusinessFacts::class)->category();
             $trade = collect(IndustryPages::all())->firstWhere('key', $category)['slug'] ?? null;
             $host = $tenant->handle().'.'.config('wurk.domains.root');
@@ -54,7 +57,19 @@ final readonly class Directory
                 'bookable' => $bookable = $this->entitlements->entitled($tenant->tenantId(), 'bookings'),
                 'next_slot' => $bookable && app()->bound(NextOpening::class) ? app(NextOpening::class)->next() : null,
                 ...($listing->owner_set ? [] : ['suburb' => $suburb, 'city' => $city]),
+                // 70: Shop Local
+                'logo' => $facts['logo'] ?? null, 'gallery' => array_values($facts['gallery'] ?? []), 'hours' => $facts['hours'],
+                'book_path' => $bookable ? ($facts['book_path'] ?? null) : null,
+                'google_rating' => $google['rating'], 'google_reviews' => $google['count'], 'google_url' => $google['url'], 'google_verified' => $google['verified'],
+                'verified' => $badge['verified'], 'registered' => $badge['registered'],
             ]);
+            $trust = TrustScore::compute(['verified' => $badge['verified'], 'registered' => $badge['registered'],
+                'google_connected' => $google['url'] !== null || $google['count'] > 0, 'google_verified' => $google['verified'],
+                'rating' => $reviews['average'], 'reviews' => (int) $reviews['count'], 'google_rating' => $google['rating'], 'google_reviews' => $google['count'],
+                'logo' => ($facts['logo'] ?? null) !== null, 'photo' => $facts['image'] !== null, 'hours' => $facts['hours'] !== null && $facts['hours'] !== [],
+                'prices' => collect($services)->where('price', '>', 0)->isNotEmpty()]);
+            $listing->trust_score = $trust['score'];
+            $listing->trust = $trust['parts'];
             $listing->search = mb_strtolower(implode(' ', array_filter([$listing->name, $listing->summary, $listing->suburb, $listing->city,
                 IndustryPages::bySlug((string) $trade)['name'] ?? null, ...array_column($services, 'name')])));
             $listing->visible = $listing->listed && $tenant->isActive() && ! $tenant->isDemo() && $facts['pages'] !== [];
@@ -86,7 +101,7 @@ final readonly class Directory
     }
 
     /**
-     * Search: words in the name, trade, services or area; a trade; a town. Best matches first, then by reviews.
+     * Search: words in the name, trade, services or area; a trade; a town. The most trusted first (Trust Score).
      *
      * @return array{total: int, results: Collection<int, Listing>}
      */
@@ -105,7 +120,8 @@ final readonly class Directory
             $query->where(fn ($w) => $w->whereRaw('lower(city) like ?', [$c])->orWhereRaw('lower(suburb) like ?', [$c]));
         }
         $total = (clone $query)->count();
-        $results = $query->orderByDesc('reviews')->orderByRaw('rating is null')->orderByDesc('rating')->orderByRaw('summary is null')->orderBy('name')
+        // 70: the most trusted first (the Trust Score weighs ratings by how many reviews they have).
+        $results = $query->orderByDesc('trust_score')->orderByRaw('rating is null')->orderByDesc('rating')->orderByRaw('summary is null')->orderBy('name')
             ->forPage(max(1, $page), self::PER_PAGE)->get();
 
         return ['total' => $total, 'results' => $results];

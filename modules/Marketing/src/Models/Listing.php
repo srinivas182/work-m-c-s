@@ -32,6 +32,18 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property bool $visible
  * @property bool $owner_set
  * @property Carbon|null $refreshed_at
+ * @property string|null $logo
+ * @property list<string>|null $gallery
+ * @property list<array{opens: string, closes: string}>|null $hours
+ * @property string|null $book_path
+ * @property string|null $google_rating
+ * @property int $google_reviews
+ * @property string|null $google_url
+ * @property bool $google_verified
+ * @property bool $verified
+ * @property bool $registered
+ * @property int $trust_score
+ * @property list<array{key: string, label: string, points: int, max: int, tip: string}>|null $trust
  */
 final class Listing extends Model implements CentralModel
 {
@@ -47,6 +59,8 @@ final class Listing extends Model implements CentralModel
 
     protected function casts(): array
     {
-        return ['services' => 'array', 'reviews' => 'integer', 'bookable' => 'boolean', 'next_slot' => 'datetime', 'listed' => 'boolean', 'visible' => 'boolean', 'owner_set' => 'boolean', 'refreshed_at' => 'datetime'];
+        return ['services' => 'array', 'reviews' => 'integer', 'bookable' => 'boolean', 'next_slot' => 'datetime', 'listed' => 'boolean', 'visible' => 'boolean', 'owner_set' => 'boolean', 'refreshed_at' => 'datetime',
+            'gallery' => 'array', 'hours' => 'array', 'google_reviews' => 'integer', 'google_verified' => 'boolean', 'verified' => 'boolean', 'registered' => 'boolean',
+            'trust_score' => 'integer', 'trust' => 'array'];
     }
 }

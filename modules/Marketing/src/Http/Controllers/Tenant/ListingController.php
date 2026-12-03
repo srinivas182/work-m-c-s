@@ -25,7 +25,8 @@ final readonly class ListingController
 
         return Inertia::render('Marketing::Tenant/Listing', [
             'listing' => ['name' => $l->name, 'summary' => $l->summary, 'suburb' => $l->suburb, 'city' => $l->city, 'listed' => $l->listed, 'visible' => $l->visible,
-                'services' => count($l->services ?? []), 'reviews' => $l->reviews, 'trade' => $l->trade, 'bookable' => $l->bookable],
+                'services' => count($l->services ?? []), 'reviews' => $l->reviews, 'trade' => $l->trade, 'bookable' => $l->bookable,
+                'trust' => $l->trust_score, 'trustParts' => $l->trust ?? []], // 70: their Trust Score and how to raise it
             'url' => 'https://'.config('wurk.domains.root').'/b/'.$l->handle,
             'rootDomain' => (string) config('wurk.domains.root'),
             'directoryOn' => app(Directories::class)->businessesOn(), // 67: before WURK opens it, the listing waits
