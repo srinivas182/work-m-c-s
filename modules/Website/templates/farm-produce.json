@@ -3,28 +3,54 @@
   "key": "farm-produce",
   "name": "Family farm",
   "position": 1,
-  "description": "Earthy and honest: a farm selling produce, eggs and meat to locals and shops.",
+  "description": "Signature halo: a family farm — three round photos of the farm, vegetables, eggs and chickens with prices, the farm-gate stall, weekly boxes, bulk for spazas and restaurants, and an order form.",
   "definition": {
     "branding": {
       "primary": "#3F6212",
-      "secondary": "#B45309",
-      "font_pairing": "editorial",
-      "corners": "soft"
+      "secondary": "#EA580C",
+      "font_pairing": "bakehouse",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "What we grow",
+          "label": "Produce",
           "type": "page",
           "page": "produce"
+        },
+        {
+          "label": "Eggs & chickens",
+          "type": "page",
+          "page": "eggs"
+        },
+        {
+          "label": "Spazas & restaurants",
+          "type": "page",
+          "page": "bulk"
+        },
+        {
+          "label": "Farm stall",
+          "type": "page",
+          "page": "visit"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Order",
           "type": "page",
           "page": "order"
-        }
-      ],
-      "footer": [
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Family farm — vegetables, eggs and meat",
-        "seo_description": null,
+        "seo_title": "Fresh vegetables and free-range eggs — {{business}}",
+        "seo_description": "Vegetables, free-range eggs and chickens from a family farm outside . Weekly veg boxes delivered on Fridays, a Saturday farm stall, and bulk for spazas.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order from the farm",
+                "buttonLabel": "Order a box",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,73 +95,227 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "From our farm to your table",
-                "text": "Vegetables, free-range eggs and meat — grown by our family and sold fresh to homes, shops and restaurants.",
-                "primaryLabel": "Order from the farm",
+                "layout": "halo",
+                "heading": "Grown by our family, for yours.",
+                "text": "Vegetables, free-range eggs and chickens from our farm outside Polokwane — picked on Thursday, at your door on Friday, or at the farm gate every Saturday morning.",
+                "primaryLabel": "Order a box",
                 "primaryHref": "/order",
-                "secondaryLabel": "What we grow",
+                "secondaryLabel": "What’s growing",
                 "secondaryHref": "/produce",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/farm-produce/hero-1600.webp",
-                    "alt": "Rows of crops on the farm at sunrise"
+                    "text": "Farm stall every Saturday"
+                  },
+                  {
+                    "text": "Veg boxes delivered Fridays"
+                  },
+                  {
+                    "text": "Free-range eggs"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/farm-produce/smile-1600.webp",
+                    "alt": "Our daughter holding the morning’s harvest"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/box-1600.webp",
+                    "alt": "A crate of fresh aubergines just picked"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/hen-1600.webp",
+                    "alt": "A hen with her chicks"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Family farm · Polokwane"
               }
             },
             {
-              "id": "story",
-              "type": "ImageText",
+              "id": "season",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Our farm",
-                "text": "Tell people where the farm is, how long your family has farmed it, and how you grow and raise what you sell.",
-                "image": "/images/templates/farm-produce/farmer-1600.webp",
-                "imageAlt": "The farmer in the field",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "items": [
+                  {
+                    "text": "Spinach"
+                  },
+                  {
+                    "text": "Cabbage"
+                  },
+                  {
+                    "text": "Tomatoes"
+                  },
+                  {
+                    "text": "Butternut"
+                  },
+                  {
+                    "text": "Green peppers"
+                  },
+                  {
+                    "text": "Brinjals"
+                  },
+                  {
+                    "text": "Onions"
+                  },
+                  {
+                    "text": "Free-range eggs"
+                  }
+                ]
               }
             },
             {
-              "id": "produce",
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "In season",
-                "intro": "What we have depends on the season — ask what’s ready this week.",
+                "heading": "This week",
+                "intro": "Prices at the farm gate; delivery R40 within Polokwane.",
                 "note": "",
                 "items": [
                   {
-                    "name": "Vegetables",
-                    "description": "Spinach, cabbage, tomatoes, onions",
+                    "name": "Family veg box",
+                    "description": "Eight seasonal vegetables, about 8 kg.",
+                    "duration": "weekly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Tray of 30 eggs",
+                    "description": "Free-range, collected daily.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Free-range eggs",
-                    "description": "Per tray",
+                    "name": "Whole chicken",
+                    "description": "Free-range, about 1.8 kg, cleaned.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Chickens",
-                    "description": "Live or slaughtered",
+                    "name": "Spinach, bunch",
+                    "description": "Picked the morning you buy it.",
                     "duration": "",
                     "price": 0,
                     "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "boxes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Weekly boxes",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Small box",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Five vegetables\nAbout 5 kg\nFor one or two people",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
                   },
                   {
-                    "name": "Maize",
-                    "description": "Green mealies in season",
-                    "duration": "",
+                    "name": "Family box",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "inclusions": "Eight vegetables\nAbout 8 kg\nPlus a dozen eggs",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Spaza & restaurant",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "By the crate\nTwice a week\nAccount pricing",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask us",
+                    "buttonHref": "/bulk"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How we farm",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "No sprays we wouldn’t eat",
+                    "text": "Natural pest control and compost from our own animals."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Borehole water",
+                    "text": "Drip irrigation, every drop counted."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Happy hens",
+                    "text": "Free to roam the yard all day."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "The farm"
+              }
+            },
+            {
+              "id": "family",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Three generations on one farm",
+                "text": "Mma Mahlako started with a vegetable garden to feed the family. Her daughter added the chickens, and now her granddaughter runs the Friday deliveries from her phone. The farm is still small enough that we know every row.",
+                "image": "/images/templates/farm-produce/mum-1600.webp",
+                "imageAlt": "Mother smelling the fresh harvest",
+                "imageSide": "left",
+                "buttonLabel": "Our story",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "The family",
+                "image2": "/images/templates/farm-produce/talk-1600.webp",
+                "image2Alt": "Mother and daughter in the garden"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Each week",
+                "note": "",
+                "items": [
+                  {
+                    "value": "180",
+                    "label": "veg boxes"
+                  },
+                  {
+                    "value": "2,400",
+                    "label": "eggs"
+                  },
+                  {
+                    "value": "12",
+                    "label": "spazas and restaurants supplied"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
                   }
                 ]
               }
@@ -148,69 +329,105 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/farm-produce/hero-1600.webp",
-                    "alt": "Rows of crops on the farm at sunrise"
+                    "src": "/images/templates/farm-produce/pick-1600.webp",
+                    "alt": "Picking vegetables in the rows"
                   },
                   {
-                    "src": "/images/templates/farm-produce/farmer-1600.webp",
-                    "alt": "The farmer in the field"
+                    "src": "/images/templates/farm-produce/crate-1600.webp",
+                    "alt": "Holding a full crate in the field"
                   },
                   {
-                    "src": "/images/templates/farm-produce/produce-1600.webp",
-                    "alt": "Fresh eggs and vegetables"
+                    "src": "/images/templates/farm-produce/water-1600.webp",
+                    "alt": "Watering the young plants"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/taste-1600.webp",
+                    "alt": "Tasting a fresh pod in the field"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/rooster-1600.webp",
+                    "alt": "One of our hens"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/stall-1600.webp",
+                    "alt": "Tomatoes at the market stall"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Photos",
+                "linkLabel": "What’s growing",
+                "linkHref": "/produce"
               }
             },
             {
-              "id": "buyers",
-              "type": "FeatureGrid",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Who we sell to",
-                "intro": "",
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
                 "items": [
                   {
-                    "icon": "users",
-                    "title": "Families",
-                    "text": "Collect at the farm gate or order a weekly box."
+                    "question": "When do you deliver?",
+                    "answer": "Fridays, within 25 km of Polokwane. Order by Wednesday night."
                   },
                   {
-                    "icon": "star",
-                    "title": "Shops and spazas",
-                    "text": "Regular supply at trade prices."
+                    "question": "Can I choose what’s in the box?",
+                    "answer": "Swap up to two items when you order; the rest is what’s best that week."
                   },
                   {
-                    "icon": "heart",
-                    "title": "Restaurants",
-                    "text": "Fresh produce delivered twice a week."
+                    "question": "Do you supply shops?",
+                    "answer": "Yes — spazas, restaurants and caterers, by the crate."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Delivery, boxes and bulk.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
+              "id": "order",
+              "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Visit the farm",
-                "address": "",
-                "landmark": "Give directions from the nearest town — farms are hard to find.",
-                "showMap": true
+                "heading": "Fresh from the farm this Friday.",
+                "text": "Order by Wednesday night on WhatsApp or online.",
+                "buttonLabel": "Order a box",
+                "buttonHref": "/order",
+                "layout": "photo",
+                "kicker": "Order",
+                "image": "/images/templates/farm-produce/pick-1600.webp",
+                "imageAlt": "Picking vegetables in the rows"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
             }
           ]
         }
       },
       {
         "key": "produce",
-        "title": "What we grow",
+        "title": "Produce",
         "slug": "produce",
         "is_home": false,
         "seo_title": null,
@@ -223,69 +440,322 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order from the farm",
+                "buttonLabel": "Order a box",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "produce",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "What’s growing",
+                "text": "Seasonal vegetables, eggs and chickens.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/order",
+                "secondaryLabel": "What’s growing",
+                "secondaryHref": "/produce",
+                "facts": [
+                  {
+                    "text": "Farm stall every Saturday"
+                  },
+                  {
+                    "text": "Veg boxes delivered Fridays"
+                  },
+                  {
+                    "text": "Free-range eggs"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/farm-produce/pick-1600.webp",
+                    "alt": "Picking vegetables in the rows"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/crate-1600.webp",
+                    "alt": "Holding a full crate in the field"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/taste-1600.webp",
+                    "alt": "Tasting a fresh pod in the field"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Produce and prices",
+                "heading": "Price list",
                 "intro": "",
-                "note": "Bulk prices for shops and restaurants.",
+                "note": "",
                 "items": [
                   {
-                    "name": "Spinach",
-                    "description": "Per bunch",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
                     "name": "Cabbage",
-                    "description": "Each",
+                    "description": "Each.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Tomatoes",
-                    "description": "Per box",
+                    "description": "Per kg.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Eggs",
-                    "description": "Per tray of 30",
+                    "name": "Butternut",
+                    "description": "Each.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Chicken",
-                    "description": "Per bird",
+                    "name": "Green peppers",
+                    "description": "Pack of four.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Brinjals",
+                    "description": "Per kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Onions",
+                    "description": "2 kg bag.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "menu",
+                "kicker": "Vegetables"
               }
             },
             {
-              "id": "farm",
-              "type": "Gallery",
+              "id": "footer",
+              "type": "Footer",
               "version": 1,
               "props": {
-                "heading": "Fresh this week",
-                "intro": "",
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "eggs",
+        "title": "Eggs & chickens",
+        "slug": "eggs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Eggs & chickens",
+                "text": "Free-range hens, collected and cleaned on the farm.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/order",
+                "secondaryLabel": "What’s growing",
+                "secondaryHref": "/produce",
+                "facts": [
+                  {
+                    "text": "Farm stall every Saturday"
+                  },
+                  {
+                    "text": "Veg boxes delivered Fridays"
+                  },
+                  {
+                    "text": "Free-range eggs"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/farm-produce/produce-1600.webp",
-                    "alt": "Fresh eggs and vegetables"
+                    "src": "/images/templates/farm-produce/hen-1600.webp",
+                    "alt": "A hen with her chicks"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/rooster-1600.webp",
+                    "alt": "One of our hens"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/hands-1600.webp",
+                    "alt": "Hands passing a box of vegetables"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Eggs & chickens",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Tray of 30 eggs",
+                    "description": "Large, free-range.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Dozen eggs",
+                    "description": "Large, free-range.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Whole chicken",
+                    "description": "About 1.8 kg.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Live layer hen",
+                    "description": "Point of lay.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "bulk",
+        "title": "Spazas & restaurants",
+        "slug": "bulk",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Spazas & restaurants",
+                "text": "By the crate, twice a week, on account.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/order",
+                "secondaryLabel": "What’s growing",
+                "secondaryHref": "/produce",
+                "facts": [
+                  {
+                    "text": "Farm stall every Saturday"
+                  },
+                  {
+                    "text": "Veg boxes delivered Fridays"
+                  },
+                  {
+                    "text": "Free-range eggs"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/farm-produce/stall-1600.webp",
+                    "alt": "Tomatoes at the market stall"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/box-1600.webp",
+                    "alt": "A crate of fresh aubergines just picked"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/crate-1600.webp",
+                    "alt": "Holding a full crate in the field"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "bulk",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How bulk orders work",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us what you need",
+                    "text": "A standing weekly order."
+                  },
+                  {
+                    "title": "We pick",
+                    "text": "Wednesday and Saturday mornings."
+                  },
+                  {
+                    "title": "We deliver",
+                    "text": "Within 40 km."
+                  },
+                  {
+                    "title": "Pay monthly",
+                    "text": "On account, by EFT."
                   }
                 ]
               }
@@ -294,7 +764,298 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Our story",
+                "text": "A family farm since 1998.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/order",
+                "secondaryLabel": "What’s growing",
+                "secondaryHref": "/produce",
+                "facts": [
+                  {
+                    "text": "Farm stall every Saturday"
+                  },
+                  {
+                    "text": "Veg boxes delivered Fridays"
+                  },
+                  {
+                    "text": "Free-range eggs"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/farm-produce/mum-1600.webp",
+                    "alt": "Mother smelling the fresh harvest"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/smile-1600.webp",
+                    "alt": "Our daughter holding the morning’s harvest"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/talk-1600.webp",
+                    "alt": "Mother and daughter in the garden"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I started this garden to feed my children. Now my granddaughter takes orders on WhatsApp and we feed half of Mankweng. The rule hasn’t changed: grow it as if your own family will eat it.",
+                "signature": "Mma Grace Mahlako",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Farm stall",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "Visit the farm stall",
+                "text": "Every Saturday, 07:00 to 13:00.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/order",
+                "secondaryLabel": "What’s growing",
+                "secondaryHref": "/produce",
+                "facts": [
+                  {
+                    "text": "Farm stall every Saturday"
+                  },
+                  {
+                    "text": "Veg boxes delivered Fridays"
+                  },
+                  {
+                    "text": "Free-range eggs"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/farm-produce/water-1600.webp",
+                    "alt": "Watering the young plants"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/can-1600.webp",
+                    "alt": "Carrying the watering can"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/hen-1600.webp",
+                    "alt": "A hen with her chicks"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Weekday collections by arrangement."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find the farm",
+                "address": "",
+                "landmark": "Turn left 3 km past the Mankweng four-way stop; look for the orange sign.",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order a box",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "halo",
+                "heading": "FAQs",
+                "text": "Delivery, boxes, eggs and payment.",
+                "primaryLabel": "Order a box",
+                "primaryHref": "/order",
+                "secondaryLabel": "What’s growing",
+                "secondaryHref": "/produce",
+                "facts": [
+                  {
+                    "text": "Farm stall every Saturday"
+                  },
+                  {
+                    "text": "Veg boxes delivered Fridays"
+                  },
+                  {
+                    "text": "Free-range eggs"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/farm-produce/hands-1600.webp",
+                    "alt": "Hands passing a box of vegetables"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/taste-1600.webp",
+                    "alt": "Tasting a fresh pod in the field"
+                  },
+                  {
+                    "src": "/images/templates/farm-produce/box-1600.webp",
+                    "alt": "A crate of fresh aubergines just picked"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Delivery day?",
+                    "answer": "Fridays."
+                  },
+                  {
+                    "question": "Order by?",
+                    "answer": "Wednesday night."
+                  },
+                  {
+                    "question": "Delivery fee?",
+                    "answer": "R40 within Polokwane."
+                  },
+                  {
+                    "question": "Swaps?",
+                    "answer": "Up to two items."
+                  },
+                  {
+                    "question": "Payment?",
+                    "answer": "EFT, card on delivery or cash at the stall."
+                  },
+                  {
+                    "question": "Bulk?",
+                    "answer": "Yes, by the crate."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
             }
           ]
         }
@@ -314,9 +1075,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Order from the farm",
+                "buttonLabel": "Order a box",
                 "buttonHref": "/order",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -324,38 +1086,41 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Order from the farm",
-                "intro": "Tell us what you need; we confirm availability and price.",
+                "heading": "Order a box",
+                "intro": "Tell us what you’d like — we’ll confirm on WhatsApp.",
                 "services": [
                   {
-                    "name": "Home order"
+                    "name": "Small box"
                   },
                   {
-                    "name": "Shop / spaza"
+                    "name": "Family box"
                   },
                   {
-                    "name": "Restaurant"
+                    "name": "Eggs"
                   },
                   {
-                    "name": "Event"
+                    "name": "Chickens"
+                  },
+                  {
+                    "name": "Bulk order"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Send my order",
+                "detailsLabel": "Swaps or extras?",
+                "submitLabel": "Order",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "What do you need?",
-                    "type": "long",
+                    "label": "Delivery address",
+                    "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Collect or deliver?",
+                    "label": "Weekly or once-off?",
                     "type": "choice",
-                    "choices": "Collect at the farm, Deliver",
-                    "required": "yes"
+                    "choices": "Weekly, Once-off",
+                    "required": "no"
                   }
                 ]
               }
@@ -365,8 +1130,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the farm",
-                "intro": "Call or WhatsApp — signal can be weak, so leave a message.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -377,11 +1142,281 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Vegetables, free-range eggs and chickens from our family farm outside Polokwane — at the farm gate on Saturdays, in a box at your door on Fridays, and by the crate for shops."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mahlako Family Farm",
+      "place": "Polokwane",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Family veg box",
+              "description": "Eight seasonal vegetables, about 8 kg.",
+              "duration": "weekly",
+              "price": 28000,
+              "from": false
+            },
+            {
+              "name": "Tray of 30 eggs",
+              "description": "Free-range, collected daily.",
+              "duration": "",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Whole chicken",
+              "description": "Free-range, about 1.8 kg, cleaned.",
+              "duration": "",
+              "price": 14000,
+              "from": false
+            },
+            {
+              "name": "Spinach, bunch",
+              "description": "Picked the morning you buy it.",
+              "duration": "",
+              "price": 1500,
+              "from": false
+            }
+          ]
+        },
+        "home:boxes": {
+          "items": [
+            {
+              "name": "Small box",
+              "price": 18000,
+              "from": false,
+              "inclusions": "Five vegetables\nAbout 5 kg\nFor one or two people",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Family box",
+              "price": 28000,
+              "from": false,
+              "inclusions": "Eight vegetables\nAbout 8 kg\nPlus a dozen eggs",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Spaza & restaurant",
+              "price": 0,
+              "from": false,
+              "inclusions": "By the crate\nTwice a week\nAccount pricing",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask us",
+              "buttonHref": "/bulk"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The spinach lasts a week in the fridge. Shop spinach is gone in two days.",
+              "name": "Mrs Ramaphosa",
+              "detail": "Family box",
+              "rating": 5
+            },
+            {
+              "quote": "Our spaza sells out of Mahlako eggs every Saturday.",
+              "name": "Thabo M.",
+              "detail": "Spaza owner, Seshego",
+              "rating": 5
+            },
+            {
+              "quote": "The farm stall is our Saturday outing — the kids love the chicks.",
+              "name": "The Mokwena family",
+              "detail": "Farm-gate regulars",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        },
+        "produce:prices": {
+          "items": [
+            {
+              "name": "Cabbage",
+              "description": "Each.",
+              "duration": "",
+              "price": 2200,
+              "from": false
+            },
+            {
+              "name": "Tomatoes",
+              "description": "Per kg.",
+              "duration": "",
+              "price": 2800,
+              "from": false
+            },
+            {
+              "name": "Butternut",
+              "description": "Each.",
+              "duration": "",
+              "price": 1800,
+              "from": false
+            },
+            {
+              "name": "Green peppers",
+              "description": "Pack of four.",
+              "duration": "",
+              "price": 2500,
+              "from": false
+            },
+            {
+              "name": "Brinjals",
+              "description": "Per kg.",
+              "duration": "",
+              "price": 3000,
+              "from": false
+            },
+            {
+              "name": "Onions",
+              "description": "2 kg bag.",
+              "duration": "",
+              "price": 3500,
+              "from": false
+            }
+          ]
+        },
+        "produce:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        },
+        "eggs:prices": {
+          "items": [
+            {
+              "name": "Tray of 30 eggs",
+              "description": "Large, free-range.",
+              "duration": "",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Dozen eggs",
+              "description": "Large, free-range.",
+              "duration": "",
+              "price": 4200,
+              "from": false
+            },
+            {
+              "name": "Whole chicken",
+              "description": "About 1.8 kg.",
+              "duration": "",
+              "price": 14000,
+              "from": false
+            },
+            {
+              "name": "Live layer hen",
+              "description": "Point of lay.",
+              "duration": "",
+              "price": 12000,
+              "from": false
+            }
+          ]
+        },
+        "eggs:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        },
+        "bulk:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        },
+        "about:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "07:00",
+              "closes": "13:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "visit:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        },
+        "faqs:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        },
+        "order:contact": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "079 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": ""
+        },
+        "order:footer": {
+          "address": "Plot 47, Mankweng Road, outside Polokwane",
+          "phone": "015 000 0064",
+          "whatsapp": "079 000 0064",
+          "email": "orders@mahlakofarm.co.za",
+          "hours": "Farm stall Sat 07:00–13:00\nOrders Mon–Thu, delivery Fri"
+        }
+      }
+    }
   }
 }

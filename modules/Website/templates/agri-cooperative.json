@@ -3,28 +3,54 @@
   "key": "agri-cooperative",
   "name": "Co-operative & agri project",
   "position": 3,
-  "description": "Community-minded: a co-op or project showing its members, impact and how to buy or join.",
+  "description": "Signature diptych: a farming co-operative — two photos side by side, members and produce, the packhouse, how to buy for shops and caterers, how to join, partners and impact.",
   "definition": {
     "branding": {
-      "primary": "#854D0E",
-      "secondary": "#16A34A",
-      "font_pairing": "clean",
-      "corners": "round"
+      "primary": "#115E59",
+      "secondary": "#FACC15",
+      "font_pairing": "editorial",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "About the co-op",
+          "label": "Produce",
           "type": "page",
-          "page": "about"
+          "page": "produce"
         },
         {
-          "label": "Buy from us",
+          "label": "For buyers",
           "type": "page",
           "page": "buy"
+        },
+        {
+          "label": "Join",
+          "type": "page",
+          "page": "join"
+        },
+        {
+          "label": "Impact",
+          "type": "page",
+          "page": "impact"
+        },
+        {
+          "label": "Partners",
+          "type": "page",
+          "page": "partners"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Farming co-operative — fresh produce, grown together",
-        "seo_description": null,
+        "seo_title": "Farmers’ co-operative — Masibambane | {{business}}",
+        "seo_description": "A co-operative of 140 smallholder farmers selling graded vegetables and grain to shops, schools and caterers. Fair prices for members, reliable supply for buyers.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -60,7 +86,8 @@
               "props": {
                 "buttonLabel": "Buy from us",
                 "buttonHref": "/buy",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,70 +95,117 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Growing together",
-                "text": "A farming co-operative of members who grow, pack and sell together — for fair prices and stronger communities.",
+                "layout": "diptych",
+                "heading": "Stronger together.",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together, so that shops, schools and caterers get a reliable supply and members get a fair price.",
                 "primaryLabel": "Buy from us",
                 "primaryHref": "/buy",
-                "secondaryLabel": "About the co-op",
-                "secondaryHref": "/about",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
                 "facts": [],
                 "images": [
                   {
-                    "src": "/images/templates/agri-cooperative/hero-1600.webp",
-                    "alt": "Co-op members harvesting together"
+                    "src": "/images/templates/agri-cooperative/members-1600.webp",
+                    "alt": "Women members of the co-op together"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/sort-1600.webp",
+                    "alt": "Sorting cherry tomatoes on the line"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Farmers’ co-operative · Bushbuckridge"
               }
             },
             {
-              "id": "values",
+              "id": "impact",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "This season",
+                "note": "From the co-op’s audited annual report.",
+                "items": [
+                  {
+                    "value": "140",
+                    "label": "member farmers"
+                  },
+                  {
+                    "value": "620 t",
+                    "label": "vegetables sold"
+                  },
+                  {
+                    "value": "R4.2m",
+                    "label": "paid to members"
+                  },
+                  {
+                    "value": "38",
+                    "label": "schools and shops supplied"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "produce",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "What we sell",
+                "heading": "Fresh, graded and packed",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tomatoes",
+                    "text": "Graded and boxed in 10 kg crates.",
+                    "image": "/images/templates/agri-cooperative/line-1600.webp",
+                    "imageAlt": "Packing tomatoes in the packhouse",
+                    "price": 0,
+                    "linkHref": "/produce"
+                  },
+                  {
+                    "title": "Leafy greens",
+                    "text": "Spinach, cabbage and morogo.",
+                    "image": "/images/templates/agri-cooperative/rows-1600.webp",
+                    "imageAlt": "Vegetable rows under the hills",
+                    "price": 0,
+                    "linkHref": "/produce"
+                  },
+                  {
+                    "title": "Maize & beans",
+                    "text": "Dried and bagged after harvest.",
+                    "image": "/images/templates/agri-cooperative/fields-1600.webp",
+                    "imageAlt": "Members’ fields from above",
+                    "price": 0,
+                    "linkHref": "/produce"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "model",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "What we stand for",
+                "heading": "How the co-op works",
                 "intro": "",
                 "items": [
                   {
                     "icon": "users",
-                    "title": "Owned by members",
-                    "text": "Every member has a say and a share."
+                    "title": "Members own it",
+                    "text": "One member, one vote at the AGM."
                   },
                   {
-                    "icon": "heart",
+                    "icon": "wallet",
                     "title": "Fair prices",
-                    "text": "Farmers are paid fairly for what they grow."
+                    "text": "Members are paid within 14 days of delivery."
                   },
                   {
-                    "icon": "sparkles",
-                    "title": "Skills that last",
-                    "text": "Training in farming, packing and running a business."
+                    "icon": "check",
+                    "title": "Quality first",
+                    "text": "Graded and packed in our own packhouse."
                   }
-                ]
-              }
-            },
-            {
-              "id": "how",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "How it works",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Members grow",
-                    "text": "Each member farms their plot with shared inputs."
-                  },
-                  {
-                    "title": "We pack together",
-                    "text": "Quality checked and packed at the packhouse."
-                  },
-                  {
-                    "title": "We sell together",
-                    "text": "To shops, markets and schools — and share the income."
-                  }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "The model"
               }
             },
             {
@@ -139,37 +213,128 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "From the field to the buyer",
-                "text": "Describe your packhouse, quality checks and how buyers can order.",
-                "image": "/images/templates/agri-cooperative/packhouse-1600.webp",
-                "imageAlt": "Produce being sorted and packed",
-                "imageSide": "left",
-                "buttonLabel": "Buy from us",
-                "buttonHref": "/buy"
+                "heading": "Our packhouse",
+                "text": "Members deliver to the packhouse by 08:00. We wash, grade and box everything the same day and deliver to buyers the next morning — with traceability back to the farmer.",
+                "image": "/images/templates/agri-cooperative/sort-1600.webp",
+                "imageAlt": "Sorting cherry tomatoes on the line",
+                "imageSide": "right",
+                "buttonLabel": "For buyers",
+                "buttonHref": "/buy",
+                "layout": "overlap",
+                "kicker": "Packhouse",
+                "image2": "/images/templates/agri-cooperative/shed-1600.webp",
+                "image2Alt": "The packhouse sheds beside the fields"
               }
             },
             {
-              "id": "partners",
-              "type": "Logos",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Our partners and funders",
-                "items": []
+                "heading": "Members & buyers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Voices"
+              }
+            },
+            {
+              "id": "members",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Our members",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/group-1600.webp",
+                    "alt": "Members standing together at the kraal"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/meet-1600.webp",
+                    "alt": "A members’ meeting under the trees"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/elder-1600.webp",
+                    "alt": "One of our founding members at her home"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/farmer-1600.webp",
+                    "alt": "A founding member at his homestead"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/yard-1600.webp",
+                    "alt": "Members gathered at a homestead"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/sit-1600.webp",
+                    "alt": "Members resting after a meeting"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Members",
+                "linkLabel": "Join the co-op",
+                "linkHref": "/join"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Can my shop buy from you?",
+                    "answer": "Yes — weekly standing orders, invoiced monthly."
+                  },
+                  {
+                    "question": "Who can join?",
+                    "answer": "Farmers in Bushbuckridge with at least a quarter hectare, who agree to the co-op’s growing standards."
+                  },
+                  {
+                    "question": "Are you registered?",
+                    "answer": "Yes — a registered primary co-operative with audited accounts."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Buying, joining and registration.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "buy",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Buy fresh, buy local, buy fair.",
+                "text": "Weekly supply for shops, schools and caterers.",
+                "buttonLabel": "Buy from us",
+                "buttonHref": "/buy",
+                "layout": "photo",
+                "kicker": "Buyers",
+                "image": "/images/templates/agri-cooperative/fields-1600.webp",
+                "imageAlt": "Members’ fields from above"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
             }
           ]
         }
       },
       {
-        "key": "about",
-        "title": "About the co-op",
-        "slug": "about",
+        "key": "produce",
+        "title": "Produce",
+        "slug": "produce",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -183,54 +348,108 @@
               "props": {
                 "buttonLabel": "Buy from us",
                 "buttonHref": "/buy",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "story",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Our story",
-                "text": "How the co-op started, who the members are, and what you want to achieve together."
+                "layout": "diptych",
+                "heading": "Our produce",
+                "text": "Tomatoes, leafy greens, maize and beans — graded and packed.",
+                "primaryLabel": "Buy from us",
+                "primaryHref": "/buy",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/line-1600.webp",
+                    "alt": "Packing tomatoes in the packhouse"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/rows-1600.webp",
+                    "alt": "Vegetable rows under the hills"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "prices",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Our board and members",
+                "heading": "Guide prices for buyers",
                 "intro": "",
-                "people": []
-              }
-            },
-            {
-              "id": "training",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Training and support",
-                "text": "Tell people about training, mentors and the support members receive.",
-                "image": "/images/templates/agri-cooperative/training-1600.webp",
-                "imageAlt": "Members in a training session",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "note": "",
+                "items": [
+                  {
+                    "name": "Tomatoes, grade A",
+                    "description": "10 kg crate.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Spinach",
+                    "description": "Bunch of 10.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Cabbage",
+                    "description": "Bag of 10 heads.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Maize, dried",
+                    "description": "50 kg bag.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Sugar beans",
+                    "description": "25 kg bag.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Morogo",
+                    "description": "Crate.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
             }
           ]
         }
       },
       {
         "key": "buy",
-        "title": "Buy from us",
+        "title": "For buyers",
         "slug": "buy",
         "is_home": false,
         "seo_title": null,
@@ -245,7 +464,62 @@
               "props": {
                 "buttonLabel": "Buy from us",
                 "buttonHref": "/buy",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "For buyers",
+                "text": "Shops, schools, caterers and wholesalers.",
+                "primaryLabel": "Buy from us",
+                "primaryHref": "/buy",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/sort-1600.webp",
+                    "alt": "Sorting cherry tomatoes on the line"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/shed-1600.webp",
+                    "alt": "The packhouse sheds beside the fields"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "buy",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Buying from the co-op",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Talk to us",
+                    "text": "What, how much and how often."
+                  },
+                  {
+                    "title": "Agree",
+                    "text": "A standing order and a price for the season."
+                  },
+                  {
+                    "title": "Deliver",
+                    "text": "Next-morning delivery within 80 km."
+                  },
+                  {
+                    "title": "Invoice",
+                    "text": "Monthly, with traceability."
+                  }
+                ]
               }
             },
             {
@@ -253,20 +527,20 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Buy from the co-op",
-                "intro": "Shops, schools and markets: tell us what you need.",
+                "heading": "Buy from us",
+                "intro": "Tell us what you need — we’ll reply with prices and delivery days.",
                 "services": [
                   {
-                    "name": "Vegetables"
+                    "name": "Tomatoes"
                   },
                   {
-                    "name": "Fruit"
+                    "name": "Leafy greens"
                   },
                   {
-                    "name": "Eggs"
+                    "name": "Maize & beans"
                   },
                   {
-                    "name": "Other"
+                    "name": "Mixed vegetables"
                   }
                 ],
                 "detailsLabel": "Tell us more",
@@ -275,48 +549,654 @@
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Organisation",
+                    "label": "Business name",
                     "type": "short",
-                    "choices": "",
-                    "required": "no"
-                  },
-                  {
-                    "label": "What and how much?",
-                    "type": "long",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "How often?",
-                    "type": "choice",
-                    "choices": "Once, Weekly, Monthly",
+                    "label": "Weekly quantity",
+                    "type": "short",
+                    "choices": "",
                     "required": "no"
                   }
                 ]
               }
             },
             {
-              "id": "contact",
-              "type": "Contact",
+              "id": "footer",
+              "type": "Footer",
               "version": 1,
               "props": {
-                "heading": "Contact the co-op",
-                "intro": "Buyers, partners and new members welcome.",
-                "address": "",
-                "phone": "",
-                "whatsapp": "",
-                "email": ""
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "join",
+        "title": "Join",
+        "slug": "join",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Buy from us",
+                "buttonHref": "/buy",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Join the co-op",
+                "text": "For farmers in Bushbuckridge.",
+                "primaryLabel": "Buy from us",
+                "primaryHref": "/buy",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/elder-1600.webp",
+                    "alt": "One of our founding members at her home"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/meet-1600.webp",
+                    "alt": "A members’ meeting under the trees"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "join",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Becoming a member",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Apply",
+                    "text": "At the packhouse or on WhatsApp."
+                  },
+                  {
+                    "title": "Visit",
+                    "text": "Our extension officer sees your plot."
+                  },
+                  {
+                    "title": "Train",
+                    "text": "Six sessions on growing standards."
+                  },
+                  {
+                    "title": "Member",
+                    "text": "A R500 share and your first planting plan."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "benefits",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What members get",
+                "text": "A guaranteed buyer, payment within 14 days, inputs at co-op prices, training, and a vote at the AGM. Members also share in the co-op’s surplus at the end of each season."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "impact",
+        "title": "Impact",
+        "slug": "impact",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Buy from us",
+                "buttonHref": "/buy",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Our impact",
+                "text": "Income for members, food for schools.",
+                "primaryLabel": "Buy from us",
+                "primaryHref": "/buy",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/group-1600.webp",
+                    "alt": "Members standing together at the kraal"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/child-1600.webp",
+                    "alt": "A member’s homestead"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2012",
+                "note": "From audited annual reports.",
+                "items": [
+                  {
+                    "value": "140",
+                    "label": "members, 72% women"
+                  },
+                  {
+                    "value": "R18m",
+                    "label": "paid to members"
+                  },
+                  {
+                    "value": "38",
+                    "label": "buyers"
+                  },
+                  {
+                    "value": "2.4m",
+                    "label": "school meals supplied"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "partners",
+        "title": "Partners",
+        "slug": "partners",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Buy from us",
+                "buttonHref": "/buy",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "Partners",
+                "text": "Funders, buyers and trainers who back us.",
+                "primaryLabel": "Buy from us",
+                "primaryHref": "/buy",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/fields-1600.webp",
+                    "alt": "Members’ fields from above"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/yard-1600.webp",
+                    "alt": "Members gathered at a homestead"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "partners",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our partners",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Development funders",
+                    "text": "For the packhouse and cold room."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "School nutrition",
+                    "text": "Our biggest buyer."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Agricultural college",
+                    "text": "Training and soil testing."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Partners"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Buy from us",
+                "buttonHref": "/buy",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "About Masibambane",
+                "text": "“Masibambane” means let us hold together. Since 2012.",
+                "primaryLabel": "Buy from us",
+                "primaryHref": "/buy",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/sit-1600.webp",
+                    "alt": "Members resting after a meeting"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/farmer-1600.webp",
+                    "alt": "A founding member at his homestead"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "Twelve farmers started selling tomatoes together off one bakkie. Today we are 140, with a packhouse, a cold room and buyers across the Lowveld.",
+                "signature": "Mrs Thandi Mnisi, chairperson",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Co-operative",
+                    "logo": "",
+                    "detail": "Registered primary co-operative"
+                  },
+                  {
+                    "name": "Audited",
+                    "logo": "",
+                    "detail": "Annual audit"
+                  },
+                  {
+                    "name": "Food safety",
+                    "logo": "",
+                    "detail": "Packhouse certified"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Buy from us",
+                "buttonHref": "/buy",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "diptych",
+                "heading": "FAQs",
+                "text": "Buying, joining, payment and quality.",
+                "primaryLabel": "Buy from us",
+                "primaryHref": "/buy",
+                "secondaryLabel": "Join the co-op",
+                "secondaryHref": "/join",
+                "facts": [],
+                "images": [
+                  {
+                    "src": "/images/templates/agri-cooperative/line-1600.webp",
+                    "alt": "Packing tomatoes in the packhouse"
+                  },
+                  {
+                    "src": "/images/templates/agri-cooperative/members-1600.webp",
+                    "alt": "Women members of the co-op together"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Can shops buy?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "Who can join?",
+                    "answer": "Farmers in Bushbuckridge."
+                  },
+                  {
+                    "question": "Member payment?",
+                    "answer": "Within 14 days."
+                  },
+                  {
+                    "question": "Registered?",
+                    "answer": "Yes, a primary co-operative."
+                  },
+                  {
+                    "question": "Delivery?",
+                    "answer": "Within 80 km."
+                  },
+                  {
+                    "question": "Grading?",
+                    "answer": "In our own packhouse."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A co-operative of 140 smallholder farmers in the Lowveld — growing, packing and selling vegetables and grain together to shops, schools and caterers."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Masibambane Farmers’ Co-operative",
+      "place": "Bushbuckridge",
+      "blocks": {
+        "home:produce": {
+          "items": [
+            {
+              "title": "Tomatoes",
+              "text": "Graded and boxed in 10 kg crates.",
+              "image": "/images/templates/agri-cooperative/line-1600.webp",
+              "imageAlt": "Packing tomatoes in the packhouse",
+              "price": 0,
+              "linkHref": "/produce"
+            },
+            {
+              "title": "Leafy greens",
+              "text": "Spinach, cabbage and morogo.",
+              "image": "/images/templates/agri-cooperative/rows-1600.webp",
+              "imageAlt": "Vegetable rows under the hills",
+              "price": 0,
+              "linkHref": "/produce"
+            },
+            {
+              "title": "Maize & beans",
+              "text": "Dried and bagged after harvest.",
+              "image": "/images/templates/agri-cooperative/fields-1600.webp",
+              "imageAlt": "Members’ fields from above",
+              "price": 0,
+              "linkHref": "/produce"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Before the co-op I sold to whoever came. Now I know my price before I plant.",
+              "name": "Mrs Mnisi",
+              "detail": "Member since 2015",
+              "rating": 5
+            },
+            {
+              "quote": "Thirty schools on the nutrition programme get their vegetables from Masibambane — always on time.",
+              "name": "Programme coordinator",
+              "detail": "School nutrition",
+              "rating": 5
+            },
+            {
+              "quote": "Consistent grading. We stopped buying from Johannesburg.",
+              "name": "Produce buyer",
+              "detail": "Supermarket, Hazyview",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        },
+        "produce:prices": {
+          "items": [
+            {
+              "name": "Tomatoes, grade A",
+              "description": "10 kg crate.",
+              "duration": "",
+              "price": 14000,
+              "from": true
+            },
+            {
+              "name": "Spinach",
+              "description": "Bunch of 10.",
+              "duration": "",
+              "price": 8500,
+              "from": false
+            },
+            {
+              "name": "Cabbage",
+              "description": "Bag of 10 heads.",
+              "duration": "",
+              "price": 16000,
+              "from": false
+            },
+            {
+              "name": "Maize, dried",
+              "description": "50 kg bag.",
+              "duration": "",
+              "price": 38000,
+              "from": false
+            },
+            {
+              "name": "Sugar beans",
+              "description": "25 kg bag.",
+              "duration": "",
+              "price": 69000,
+              "from": false
+            },
+            {
+              "name": "Morogo",
+              "description": "Crate.",
+              "duration": "",
+              "price": 12000,
+              "from": false
+            }
+          ]
+        },
+        "produce:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        },
+        "buy:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        },
+        "join:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        },
+        "impact:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        },
+        "partners:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        },
+        "about:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        },
+        "faqs:footer": {
+          "address": "Packhouse, R40, Bushbuckridge",
+          "phone": "013 000 0064",
+          "whatsapp": "079 200 0064",
+          "email": "sales@masibambane.coop",
+          "hours": "Packhouse Mon–Fri 06:00–15:00"
+        }
+      }
+    }
   }
 }

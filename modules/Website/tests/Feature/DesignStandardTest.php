@@ -45,6 +45,7 @@ const UPGRADED_DESIGNS = [
     'funeral-home', 'funeral-cover-society', 'memorials-tombstones',
     'security-armed-response', 'security-guarding', 'security-installations',
     'transport-shuttles-tours', 'transport-couriers-removals', 'transport-freight',
+    'farm-produce', 'agri-supplies', 'agri-cooperative',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */
@@ -83,6 +84,7 @@ it('holds every upgraded design to the standard: pages, home sections, words and
     }
     foreach (array_column($pages, 'key') as $page) {
         expect($page)->not->toBe('book', "{$key}: /book is the booking API on business sites"); // use 'booking'
+        expect(in_array($page, (array) config('website.reserved_slugs'), true))->toBeFalse("{$key}: /{$page} is a reserved address");
     }
 })->with(UPGRADED_DESIGNS);
 
