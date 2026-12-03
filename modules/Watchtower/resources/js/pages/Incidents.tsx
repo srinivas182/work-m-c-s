@@ -226,7 +226,7 @@ export default function Incidents({
                       {r.ongoing && <Badge tone="danger">{__('Still failing')}</Badge>}
                       <Link
                         href={`${base}/${r.id}`}
-                        className="font-medium underline-offset-2 hover:underline"
+                        className="font-medium [overflow-wrap:anywhere] underline-offset-2 hover:underline"
                       >
                         {r.title}
                       </Link>

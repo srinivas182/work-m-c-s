@@ -1,3 +1,4 @@
+import { dockAfterFirstScreen } from './site-dock';
 /**
  * Islands for published websites: the few interactive parts, enhancing static HTML that
  * already works without JavaScript (the slideshow swipes, before & after shows a 50/50 split).
@@ -1836,4 +1837,5 @@ export function keepFocusClearOfDock(doc: Document = document): void {
 if (typeof document !== 'undefined' && !(window as { __noAutoIslands?: boolean }).__noAutoIslands) {
   startIslands();
   keepFocusClearOfDock();
+  dockAfterFirstScreen();
 }

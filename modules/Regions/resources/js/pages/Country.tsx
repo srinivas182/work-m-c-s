@@ -440,7 +440,7 @@ export default function Country({ country, rates, providers, returnsTemplates, l
                   onChange={(e) => rate.setData('note', e.target.value)}
                 />
               </Field>
-              <div className="flex items-end gap-2">
+              <div className="flex flex-wrap items-end gap-2">
                 <Button
                   type="button"
                   variant="ghost"

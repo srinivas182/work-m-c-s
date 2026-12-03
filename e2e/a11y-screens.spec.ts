@@ -8,8 +8,8 @@ import { totp } from './totp';
  * Sprint 18.5a — accessibility crawl of EVERY screen (WCAG 2.2 AA), not a sample. `php artisan wurk:screens` (run by
  * scripts/e2e-setup) lists the URL of every GET route that shows a page, with a record behind each detail screen;
  * routes that aren't pages are reviewed in ScreensCommand::NOT_SCREENS. Each screen must open, and pass axe in the
- * light and the dark theme, and keep every focused control visible (not behind a sticky header or bar), on desktop
- * and mobile.
+ * light and the dark theme, keep every focused control visible (not behind a sticky header or bar), and fit the
+ * screen without scrolling sideways, on desktop and mobile.
  */
 
 interface Screen {
@@ -107,6 +107,11 @@ for (const area of areas) {
             return;
           }
           await page.waitForLoadState('networkidle').catch(() => undefined);
+          // Every screen fits the device (Dec 2026): nothing makes the page scroll sideways, on a phone or a laptop.
+          const sideways = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          );
+          if (sideways > 1) problems.push(`${screen.name}: ${sideways}px wider than the screen`);
           await setTheme(page, 'light');
           for (const theme of ['light', 'dark'] as const) {
             await setTheme(page, theme);

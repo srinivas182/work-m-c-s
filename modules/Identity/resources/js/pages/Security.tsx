@@ -405,13 +405,13 @@ export default function Security(props: Props) {
           description={__('Your WURK ID works across every business you belong to.')}
         />
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="grid content-start gap-6">
+          <div className="grid min-w-0 grid-cols-1 content-start gap-6">
             <ProfileCard profile={props.profile} />
             <LanguageCard current={props.profile.locale} />
             <LiteCard />
             <PasswordCard hasPassword={props.hasPassword} />
           </div>
-          <div className="grid content-start gap-6">
+          <div className="grid min-w-0 grid-cols-1 content-start gap-6">
             <MfaCard
               mfaEnabled={props.mfaEnabled}
               mfaRequired={props.mfaRequired}

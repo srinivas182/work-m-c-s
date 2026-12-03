@@ -68,7 +68,7 @@ function PaySettings({
   });
   return (
     <form
-      className="border-border grid gap-3 rounded-lg border p-3 sm:grid-cols-[10rem_8rem_8rem_8rem_auto] sm:items-end"
+      className="border-border grid gap-3 rounded-lg border p-3 sm:grid-cols-2 sm:items-end xl:grid-cols-[10rem_8rem_8rem_8rem_auto]"
       onSubmit={(e) => {
         e.preventDefault();
         form.put(`${base()}/${member.id}`, { preserveScroll: true });

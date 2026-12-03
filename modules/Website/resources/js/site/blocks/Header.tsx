@@ -83,10 +83,11 @@ export const Header: BlockDefinition<HeaderProps> = {
           <a href={href('/')} className="min-w-0">
             {brand}
           </a>
+          {/* The full menu from laptops up; tablets get the button with the menu, like phones, so the bar fits. */}
           {items.length > 0 && (
             <nav
               aria-label="Main"
-              className="hidden items-center gap-7 text-[15px] font-medium md:flex"
+              className="hidden items-center gap-7 text-[15px] font-medium lg:flex"
             >
               {items.map((i) =>
                 i.children && i.children.length > 0 ? (
@@ -142,7 +143,7 @@ export const Header: BlockDefinition<HeaderProps> = {
               </a>
             )}
             {items.length > 0 && (
-              <details className="group relative md:hidden">
+              <details className="group relative lg:hidden">
                 <summary
                   className="grid size-11 cursor-pointer list-none place-items-center rounded-[var(--s-radius)] border border-[var(--s-border)] [&::-webkit-details-marker]:hidden"
                   aria-label="Menu"

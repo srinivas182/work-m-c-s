@@ -107,13 +107,18 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, actions, eyebrow }: PageHeaderProps) {
   return (
-    <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    // Title and actions side by side only when there's room (laptops); stacked on phones and tablets.
+    <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div className="min-w-0">
         {eyebrow && <p className="text-accent-fg mb-1.5 text-sm font-medium">{eyebrow}</p>}
         <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{title}</h1>
-        {description && <p className="text-fg-muted mt-1.5 max-w-2xl text-pretty">{description}</p>}
+        {description && (
+          <p className="text-fg-muted mt-1.5 max-w-2xl text-pretty [overflow-wrap:anywhere]">
+            {description}
+          </p>
+        )}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap gap-2 lg:shrink-0 lg:justify-end">{actions}</div>}
     </header>
   );
 }

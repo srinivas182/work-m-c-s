@@ -672,6 +672,23 @@
   margin-inline: auto;
 }
 
+/* The phone's floating booking button slides in once the visitor scrolls past the first screen (site-islands.ts). */
+.s-dock {
+  transition:
+    transform 250ms ease,
+    opacity 250ms ease;
+}
+.s-dock[data-away] {
+  transform: translateY(calc(100% + 1.5rem));
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-dock {
+    transition: none;
+  }
+}
+
 /* The phone's floating booking button (Header's s-dock) is fixed over the foot of the screen: the developer credit,
    drawn after the page with only a little room below it, gets enough room to scroll clear of the button, so the link
    is never hidden behind it (WCAG 2.4.11, focus not obscured). The credit's style is inline, so this needs !important. */

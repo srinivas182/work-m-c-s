@@ -383,7 +383,10 @@ export default function AiAdmin({
           </CardHeader>
           <CardContent className="grid gap-4">
             {modelKeys.map((key) => (
-              <div key={key} className="grid items-end gap-2 sm:grid-cols-[1fr_8rem_8rem_10rem]">
+              <div
+                key={key}
+                className="grid items-end gap-2 sm:grid-cols-2 xl:grid-cols-[1fr_8rem_8rem_10rem]"
+              >
                 <p className="pb-2 text-sm font-medium">
                   {key}
                   {soon(form.data.retirements?.[key]) && (

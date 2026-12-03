@@ -227,6 +227,28 @@
 }
 
 @layer base {
+  /* Every screen fits a phone: a form control (a select with a long option, a file input) never pushes the page wider
+     than the screen. */
+  select,
+  input,
+  textarea {
+    max-width: 100%;
+  }
+
+  /* A long web address or word wraps instead of running off a phone's screen. */
+  body {
+    overflow-wrap: break-word;
+  }
+
+  /* A plain `grid` (no columns set for phones) is one column that never grows past the screen: without this its
+     column is as wide as its widest content — a select with a long option, a long word — and the page scrolls
+     sideways. Utilities (sm:grid-cols-2, grid-flow-col, …) still win: this is the base layer. */
+  [class~='grid']:not([class^='grid-cols-']):not([class*=' grid-cols-']):not(
+      [class*='grid-flow-col']
+    ) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   :root,
   [data-theme='light'] {
     --wurk-canvas: var(--wurk-neutral-2);
