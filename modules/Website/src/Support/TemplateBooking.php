@@ -78,14 +78,19 @@ final class TemplateBooking
             'hours' => $hours];
     }
 
-    /** The day's sample opening hours (0 = Monday), for the preview's times: [from, to] in whole hours, or null when closed. */
+    /**
+     * The day's sample opening hours (0 = Monday), for the preview's times: [from, to] in whole hours, or null when closed.
+     *
+     * @param  array{hours: list<array{opens: string, closes: string}>}  $setup
+     * @return array{0: int, 1: int}|null
+     */
     public static function dayHours(array $setup, int $weekday): ?array
     {
         $h = $setup['hours'][$weekday] ?? null;
-        if (! is_array($h) || ($h['opens'] ?? '') === '' || ($h['closes'] ?? '') === '') {
+        if ($h === null || $h['opens'] === '' || $h['closes'] === '') {
             return null;
         }
 
-        return [(int) substr((string) $h['opens'], 0, 2), (int) substr((string) $h['closes'], 0, 2)];
+        return [(int) substr($h['opens'], 0, 2), (int) substr($h['closes'], 0, 2)];
     }
 }

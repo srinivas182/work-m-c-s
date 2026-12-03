@@ -45,7 +45,9 @@ export default function Faq(props: SiteProps) {
         </h1>
         <p className="mt-3 text-lg text-[#4D4766]">
           Quick answers below.{' '}
-          {props.whatsapp ? 'Can’t find yours? WhatsApp us and a person answers.' : 'Can’t find yours? Contact us.'}
+          {props.whatsapp
+            ? 'Can’t find yours? WhatsApp us and a person answers.'
+            : 'Can’t find yours? Contact us.'}
           {props.helpUrl && (
             <>
               {' '}
