@@ -9,14 +9,17 @@ use Wurk\Crm\Contracts\ContactRemembered;
 use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Portal\Console\IndexMembershipsCommand;
+use Wurk\Portal\Contracts\PortalAccounts;
 use Wurk\Portal\Support\DataRequests;
 use Wurk\Portal\Support\DefaultPasswords;
+use Wurk\Portal\Support\LinkedPortalAccounts;
 
 final class PortalServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
         parent::register();
+        $this->app->bind(PortalAccounts::class, LinkedPortalAccounts::class); // 69
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void { // Settings → Messages
             $t->define('portal.deletion_done', DataRequests::DONE);
             $t->define('portal.deletion_declined', DataRequests::DECLINED);

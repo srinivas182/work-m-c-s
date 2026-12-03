@@ -22,11 +22,13 @@ use Wurk\Platform\Money\Money;
 use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Referrals\Console\ExpireWalletsCommand;
 use Wurk\Referrals\Contracts\CustomerRewards;
+use Wurk\Referrals\Contracts\PartnerEnrolment;
 use Wurk\Referrals\Contracts\ReferralRules;
 use Wurk\Referrals\Http\Controllers\PayoutsController;
 use Wurk\Referrals\Http\Controllers\ReportsController;
 use Wurk\Referrals\Support\Attribution;
 use Wurk\Referrals\Support\Commissions;
+use Wurk\Referrals\Support\Partners;
 use Wurk\Referrals\Support\PortalRewards;
 use Wurk\Referrals\Support\Programme;
 use Wurk\Referrals\Support\ReferralReports;
@@ -41,6 +43,7 @@ final class ReferralsServiceProvider extends ModuleServiceProvider
         $this->app->bind(ReferralRules::class, Programme::class);
         $this->app->bind(StoreCredit::class, Wallets::class); // the wallet is the business's store credit
         $this->app->bind(CustomerRewards::class, PortalRewards::class);
+        $this->app->bind(PartnerEnrolment::class, Partners::class); // 69: influencers who accept a business's request
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void { // Settings → Messages
             $t->define('referrals.payout_paid', PayoutsController::PAID);
             $t->define('referrals.payout_declined', PayoutsController::DECLINED);

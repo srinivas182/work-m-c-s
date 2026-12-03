@@ -14,6 +14,8 @@ export interface SiteProps {
   moduleNames: Record<string, string>;
   /** Sprint 67: the business directory is open (HQ's switch), so "Find a business" is in the menu. */
   directoryOn?: boolean;
+  /** Sprint 69: the influencer directory is open (HQ's switch, off until the first influencers are approved). */
+  influencersOn?: boolean;
 }
 
 /** The warm palette approved on 1 Dec 2026 (Sprint 28.1). */
@@ -150,6 +152,7 @@ export function Site({
   helpUrl,
   whatsapp,
   directoryOn = false,
+  influencersOn = false,
 }: SiteProps & { title?: string; description: string; children: ReactNode }) {
   const [menu, setMenu] = useState(false);
   const nav = [
@@ -330,6 +333,11 @@ export function Site({
             {directoryOn && (
               <Link href="/find" className="hover:text-[#1A1433]">
                 Find a local business
+              </Link>
+            )}
+            {influencersOn && (
+              <Link href="/influencers" className="hover:text-[#1A1433]">
+                Local influencers
               </Link>
             )}
             <Link href="/contact" className="hover:text-[#1A1433]">

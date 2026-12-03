@@ -248,6 +248,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         module: 'partner-businesses',
         tip: 'Businesses that serve the same customers send each other work — a salon, a photographer and a venue.',
       },
+      {
+        label: 'Local influencer directory',
+        module: 'influencer-directory',
+        tip: 'Find creators in your town approved by WURK and ask them to promote you — they earn only when they bring sales.',
+      },
     ],
   },
   {

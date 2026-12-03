@@ -8,6 +8,7 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Marketing\Console\DirectorySamplesCommand;
+use Wurk\Marketing\Console\InfluencerSamplesCommand;
 use Wurk\Marketing\Console\RefreshDirectoryCommand;
 use Wurk\Marketing\Console\WriteGuidesCommand;
 use Wurk\Marketing\Contracts\NearbyPrices;
@@ -49,6 +50,9 @@ final class MarketingServiceProvider extends ModuleServiceProvider
             ['label' => 'Marketing site', 'route' => 'admin.site', 'icon' => 'globe', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 58],
             ['label' => 'Business directory', 'route' => 'admin.directory', 'icon' => 'map-pin', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59],
             ['label' => 'Directory listing', 'route' => 'tenant.listing', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 106], // 34
+            ['label' => 'Influencers', 'route' => 'admin.influencers', 'icon' => 'users', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 69
+            // 69: only while HQ has the influencer directory open.
+            ...(app(Directories::class)->influencersOn() ? [['label' => 'Influencers', 'route' => 'tenant.influencers', 'icon' => 'users', 'section' => 'Marketing', 'permission' => 'referrals.manage', 'entitlement' => 'influencer-directory', 'order' => 335]] : []),
             ['label' => 'Guides', 'route' => 'admin.guides', 'icon' => 'book-open', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 32
         ];
     }
@@ -62,7 +66,7 @@ final class MarketingServiceProvider extends ModuleServiceProvider
             $s->command('marketing:directory-refresh')->dailyAt('02:40')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 34
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class, DirectorySamplesCommand::class]);
+            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class, DirectorySamplesCommand::class, InfluencerSamplesCommand::class]);
         }
         // WURK's sales assistant (19.5) hands over to WURK through the contact form.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(ContactWurkTool::class));
