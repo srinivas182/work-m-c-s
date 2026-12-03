@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Throwable;
+use Wurk\Marketing\Support\Directories;
+use Wurk\Marketing\Support\SampleInfluencers;
 use Wurk\Records\Models\Patient;
 use Wurk\Records\Support\PatientAccess;
 use Wurk\Support\Support\Tickets;
@@ -145,6 +147,7 @@ final class ScreensCommand extends Command
                 $p === 'industry' => 'salons', // an industry page (29.1)
                 $p === 'page' && str_starts_with((string) $route->getName(), 'admin.templates') => $ids['template_page'] ?? throw new \RuntimeException('No template page'),
                 $p === 'slug' && $route->getName() === 'help.article' => $ids['help_article_slug'] ?? throw new \RuntimeException('No help article'),
+                $p === 'slug' && $route->getName() === 'marketing.influencer' => $ids['influencer_slug'] ?? throw new \RuntimeException('No influencer'),
                 $p === 'slug' && $route->getName() === 'help.category' => $ids['help_category_slug'] ?? throw new \RuntimeException('No help category'),
                 $p === 'number' => $ids['ticket_number'],
                 $p === 'locale' => 'zu', // Admin → Languages → a language (24.2)
@@ -241,6 +244,12 @@ final class ScreensCommand extends Command
             app(Recorder::class)->record(new Signal('exception', 'screens-sample', 'RuntimeException: Sample problem for the accessibility crawl', message: 'Sample problem',
                 location: 'GET {tenant}/bookings', surface: 'web'));
         }
+        // Sprint 69: the influencer directory open, with its samples, so its pages (and HQ's) are crawled.
+        app(Directories::class)->set('influencers', true, null);
+        if (! DB::table('influencers')->exists()) {
+            app(SampleInfluencers::class)->add();
+        }
+        $influencer = DB::table('influencers')->where('status', 'live')->orderBy('slug')->first();
         $template = DB::table('site_templates')->orderBy('key')->first();
         $page = $template === null ? null : (collect((array) (json_decode((string) $template->draft, true)['pages'] ?? []))->first()['key'] ?? null);
         $article = DB::table('help_articles')->orderBy('id')->first();
@@ -253,6 +262,7 @@ final class ScreensCommand extends Command
             'incident' => (string) DB::table('watchtower_incidents')->orderBy('id')->value('id'),
             'package' => (string) DB::table('packages')->orderBy('display_order')->value('id'),
             'site_handle' => $site['handle'] ?? null, 'site_page' => $site['page'] ?? null,
+            'influencer' => $influencer === null ? null : (string) $influencer->id, 'influencer_slug' => $influencer === null ? null : (string) $influencer->slug,
             'template' => $template === null ? null : (string) $template->key, 'template_page' => $page === null ? null : (string) $page,
         ]);
     }
