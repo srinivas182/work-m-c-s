@@ -1,6 +1,7 @@
 import { CalendarCheck, Clock, MapPin, MessageCircle, Search } from 'lucide-react';
 import { Site, rand, type SiteProps } from '../components/Site';
 import {
+  CoverFallback,
   LogoMark,
   Stars,
   TrustBadge,
@@ -229,11 +230,7 @@ function ListingCard({ c }: { c: Card }) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(135deg, #EFEAFF 0%, #FFE9D6 100%)' }}
-          />
+          <CoverFallback name={c.name} />
         )}
         <div
           aria-hidden
@@ -291,12 +288,12 @@ function ListingCard({ c }: { c: Card }) {
         )}
         {c.summary && <p className="line-clamp-2 text-[15px] text-[#2E2950]">{c.summary}</p>}
         <p className="relative z-10 mt-auto flex flex-wrap gap-2 pt-2">
-          {c.book && (
+          {(c.book || c.cta) && (
             <a
-              href={c.book}
-              className="rounded-full bg-[#5A39D8] px-4 py-2 text-sm font-semibold text-white"
+              href={c.book ?? c.cta?.url}
+              className="max-w-full truncate rounded-full bg-[#5A39D8] px-4 py-2 text-sm font-semibold text-white"
             >
-              Book
+              {c.book ? 'Book' : c.cta?.label}
             </a>
           )}
           {c.whatsapp && (
@@ -313,7 +310,7 @@ function ListingCard({ c }: { c: Card }) {
             className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-[#D8D3EA]"
           >
             <MapPin aria-hidden className="size-4" />
-            View
+            View profile
           </a>
         </p>
       </div>

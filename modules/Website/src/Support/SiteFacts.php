@@ -30,14 +30,15 @@ final readonly class SiteFacts implements BusinessFacts
      * @return array{name: string, description: string, image: string|null, contact: array{address: string, phone: string, whatsapp: string, email: string},
      *   hours: list<array{opens: string, closes: string}>|null, services: list<array{name: string, description: string, price: int, from: bool}>,
      *   pages: list<array{title: string, path: string, description: string|null, lastmod: string|null}>,
-     *   logo?: string|null, gallery?: list<string>, book_path?: string|null}
+     *   logo?: string|null, gallery?: list<string>, book_path?: string|null, profile?: array<string, mixed>}
      */
     public function collect(): array
     {
         $site = Site::query()->find($this->context->id());
         $facts = ['name' => $this->context->current()->displayName(), 'description' => '', 'image' => null,
             'contact' => ['address' => '', 'phone' => '', 'whatsapp' => '', 'email' => ''], 'hours' => null, 'services' => [], 'pages' => [],
-            'logo' => is_string($site?->branding['logo'] ?? null) && $site->branding['logo'] !== '' ? $site->branding['logo'] : null, 'gallery' => [], 'book_path' => null];
+            'logo' => is_string($site?->branding['logo'] ?? null) && $site->branding['logo'] !== '' ? $site->branding['logo'] : null, 'gallery' => [], 'book_path' => null,
+            'profile' => ['highlights' => [], 'cta' => null, 'about' => [], 'features' => [], 'stats' => [], 'team' => [], 'faqs' => [], 'accreditations' => [], 'testimonials' => []]];
         $hoursConfirmed = ! empty($site?->settings['checklist']['hours'] ?? false);
         $seen = [];
 
@@ -65,6 +66,7 @@ final readonly class SiteFacts implements BusinessFacts
                 if (($b['type'] ?? '') === 'BookOnline' && $facts['book_path'] === null) {
                     $facts['book_path'] = $page->is_home ? '/#book' : '/'.$page->slug;
                 }
+                self::profile($facts['profile'], (string) ($b['type'] ?? ''), $p, (bool) $page->is_home);
                 switch ($b['type'] ?? '') {
                     case 'Hero':
                         if ($page->is_home && $facts['description'] === '') {
@@ -112,8 +114,94 @@ final readonly class SiteFacts implements BusinessFacts
         if ($facts['description'] === '') {
             $facts['description'] = (string) ($facts['pages'][0]['description'] ?? '');
         }
+        // 71: a site whose design has no opening-hours section keeps its confirmed hours with the site (sample businesses).
+        $kept = $site?->settings['hours'] ?? null;
+        if ($facts['hours'] === null && $hoursConfirmed && is_array($kept) && count($kept) === 7) {
+            $facts['hours'] = array_values(array_map(fn ($h) => ['opens' => (string) ($h['opens'] ?? ''), 'closes' => (string) ($h['closes'] ?? '')], $kept));
+        }
 
         return $facts;
+    }
+
+    /**
+     * Sprint 71: what the website says about the business, for its Shop Local profile — highlights and the main button
+     * from the home page's hero, its story, what it offers, numbers, team, questions, accreditations and testimonials
+     * (with whether the owner says they're real). Short, and only what's filled in.
+     *
+     * @param  array<string, mixed>  $profile
+     * @param  array<string, mixed>  $p
+     */
+    private static function profile(array &$profile, string $type, array $p, bool $home): void
+    {
+        $text = fn (mixed $v, int $max = 400): string => mb_substr(trim(strip_tags((string) (is_scalar($v) ? $v : ''))), 0, $max);
+        $photo = fn (mixed $v): ?string => is_string($v) && self::isPhoto($v) ? $v : null;
+        $items = fn (string $key): array => array_values(array_filter((array) ($p[$key] ?? []), 'is_array'));
+        switch ($type) {
+            case 'Hero':
+                if ($home && $profile['highlights'] === []) {
+                    $profile['highlights'] = array_slice(array_values(array_filter(array_map(fn ($f) => $text($f['text'] ?? '', 60), $items('facts')))), 0, 4);
+                    $label = $text($p['primaryLabel'] ?? '', 40);
+                    $href = (string) ($p['primaryHref'] ?? '');
+                    if ($label !== '' && preg_match('#^(/[^\s]*|\#[\w-]+)$#', $href) === 1) {
+                        $profile['cta'] = ['label' => $label, 'path' => $href];
+                    }
+                }
+                break;
+            case 'ImageText':
+            case 'Statement':
+                if (count($profile['about']) < 3 && ($body = $text($p['text'] ?? '', 600)) !== '') {
+                    $profile['about'][] = ['heading' => $text($p['heading'] ?? ($p['kicker'] ?? ''), 80), 'text' => $body, 'image' => $photo($p['image'] ?? null)];
+                }
+                break;
+            case 'FeatureGrid':
+            case 'ServiceCards':
+                if ($profile['features'] === []) {
+                    foreach (array_slice($items('items'), 0, 6) as $i) {
+                        if (($t = $text($i['title'] ?? '', 80)) !== '') {
+                            $profile['features'][] = ['title' => $t, 'text' => $text($i['text'] ?? '', 200), 'image' => $photo($i['image'] ?? null)];
+                        }
+                    }
+                }
+                break;
+            case 'Stats':
+                if ($profile['stats'] === []) {
+                    foreach (array_slice($items('items'), 0, 4) as $i) {
+                        if (($v = $text($i['value'] ?? '', 16)) !== '') {
+                            $profile['stats'][] = ['value' => $v, 'label' => $text($i['label'] ?? '', 60)];
+                        }
+                    }
+                }
+                break;
+            case 'Team':
+                foreach ($items('people') as $i) {
+                    if (count($profile['team']) < 6 && ($n = $text($i['name'] ?? '', 80)) !== '') {
+                        $profile['team'][] = ['name' => $n, 'role' => $text($i['role'] ?? '', 80), 'photo' => $photo($i['photo'] ?? null)];
+                    }
+                }
+                break;
+            case 'Faq':
+                foreach ($items('items') as $i) {
+                    if (count($profile['faqs']) < 6 && ($q = $text($i['question'] ?? '', 200)) !== '' && ($a = $text($i['answer'] ?? '', 600)) !== '') {
+                        $profile['faqs'][] = ['question' => $q, 'answer' => $a];
+                    }
+                }
+                break;
+            case 'Accreditations':
+                foreach ($items('items') as $i) {
+                    if (count($profile['accreditations']) < 6 && ($n = $text($i['name'] ?? '', 60)) !== '') {
+                        $profile['accreditations'][] = ['name' => $n, 'detail' => $text($i['detail'] ?? '', 80)];
+                    }
+                }
+                break;
+            case 'Testimonials':
+                foreach ($items('items') as $i) {
+                    if (count($profile['testimonials']) < 3 && ($q = $text($i['quote'] ?? '', 400)) !== '') {
+                        $profile['testimonials'][] = ['quote' => $q, 'name' => $text($i['name'] ?? '', 80), 'detail' => $text($i['detail'] ?? '', 80),
+                            'rating' => max(0, min(5, (int) ($i['rating'] ?? 0))), 'real' => ($p['real'] ?? '') === 'yes'];
+                    }
+                }
+                break;
+        }
     }
 
     /**

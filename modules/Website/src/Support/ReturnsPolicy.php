@@ -63,7 +63,7 @@ final readonly class ReturnsPolicy
         $page = Page::query()->where('slug', self::SLUG)->first();
         if ($page === null) {
             $page = Page::query()->create(['title' => __('Returns policy'), 'slug' => self::SLUG, 'position' => (int) Page::query()->max('position') + 1,
-                'seo_title' => __('Returns policy').' — '.$this->context->current()->displayName(),
+                'seo_title' => SiteBuilder::fit(__('Returns policy').' — '.$this->context->current()->displayName(), 70),
                 'seo_description' => __('When you can return something to :business, and what you get back.', ['business' => $this->context->current()->displayName()]),
                 'draft' => json_encode($content), 'updated_by' => $by]);
         } else {

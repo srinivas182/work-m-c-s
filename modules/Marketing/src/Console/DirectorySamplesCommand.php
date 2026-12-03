@@ -16,7 +16,7 @@ use Wurk\Security\Contracts\PlatformSettings;
  */
 final class DirectorySamplesCommand extends Command
 {
-    protected $signature = 'directory:samples {--if-empty : Only on a new server: no real listings, and samples never added before} {--remove : Remove every sample business}';
+    protected $signature = 'directory:samples {--if-empty : Only on a new server: no real listings, and samples never added before} {--remove : Remove every sample business} {--upgrade : Give older samples their design\'s full example business (every deploy; once)}';
 
     protected $description = 'Add (or remove) sample businesses so the directory has something to show before real businesses join';
 
@@ -24,6 +24,14 @@ final class DirectorySamplesCommand extends Command
     {
         if ($this->option('remove')) {
             $this->components->info('Removed '.$samples->remove().' sample businesses.');
+
+            return self::SUCCESS;
+        }
+        if ($this->option('upgrade')) {
+            if ($samples->needsUpgrade()) {
+                AddSampleBusinesses::dispatch(); // 71: refills the samples that are there; adds none HQ removed
+                $this->components->info('Sample businesses are being brought up to date.');
+            }
 
             return self::SUCCESS;
         }

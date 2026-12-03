@@ -34,7 +34,7 @@ final readonly class Directory
     {
         return $this->context->run($tenant, function () use ($tenant): Listing {
             $facts = app(BusinessFacts::class)->collect();
-            $reviews = app()->bound(PublicReviews::class) ? app(PublicReviews::class)->summary(1) : ['count' => 0, 'average' => null];
+            $reviews = app()->bound(PublicReviews::class) ? app(PublicReviews::class)->summary(6) : ['count' => 0, 'average' => null, 'reviews' => []];
             $google = app()->bound(PublicReviews::class) ? app(PublicReviews::class)->google() : ['rating' => null, 'count' => 0, 'url' => null, 'verified' => false];
             $badge = app()->bound(BusinessBadge::class) ? app(BusinessBadge::class)->for($tenant->tenantId()) : ['verified' => false, 'registered' => false];
             $category = app(BusinessFacts::class)->category();
@@ -62,6 +62,11 @@ final readonly class Directory
                 'book_path' => $bookable ? ($facts['book_path'] ?? null) : null,
                 'google_rating' => $google['rating'], 'google_reviews' => $google['count'], 'google_url' => $google['url'], 'google_verified' => $google['verified'],
                 'verified' => $badge['verified'], 'registered' => $badge['registered'],
+                // 71: the profile page — what the website says about the business, and its latest reviews on WURK
+                'profile' => [...(array) ($facts['profile'] ?? []), 'address' => $facts['contact']['address'] ?: null, 'email' => $facts['contact']['email'] ?: null,
+                    'reviews' => array_values(array_map(fn (array $r) => ['name' => mb_substr((string) $r['name'], 0, 80), 'rating' => (int) $r['rating'],
+                        'comment' => $r['comment'] === null ? null : mb_substr((string) $r['comment'], 0, 600), 'reply' => $r['reply'] === null ? null : mb_substr((string) $r['reply'], 0, 600),
+                        'date' => (string) $r['date']], array_slice((array) ($reviews['reviews'] ?? []), 0, 6)))],
             ]);
             $trust = TrustScore::compute(['verified' => $badge['verified'], 'registered' => $badge['registered'],
                 'google_connected' => $google['url'] !== null || $google['count'] > 0, 'google_verified' => $google['verified'],

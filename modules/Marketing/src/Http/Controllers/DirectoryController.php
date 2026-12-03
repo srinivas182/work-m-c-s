@@ -61,7 +61,7 @@ final class DirectoryController
         $page = $this->page('Marketing::Listing', ['listing' => [...self::card($l), 'services' => $l->services ?? [], 'hours' => $l->hours,
             'trustParts' => array_map(fn (array $p) => ['label' => $p['label'], 'points' => $p['points'], 'max' => $p['max']], $l->trust ?? []),
             'map' => $l->suburb !== null || $l->city !== null ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(implode(', ', array_filter([$l->name, $l->suburb, $l->city]))) : null,
-            'tradeName' => $trade['name'] ?? null, 'tradeSlug' => $trade['slug'] ?? null]], jsonLd: SampleBusinesses::isSample($l->handle) ? [] : [$jsonLd]);
+            'tradeName' => $trade['name'] ?? null, 'tradeSlug' => $trade['slug'] ?? null, 'profile' => self::profile($l)]], jsonLd: SampleBusinesses::isSample($l->handle) ? [] : [$jsonLd]);
 
         // A sample business (67) is marked as one, never described to search engines and never indexed.
         if (! SampleBusinesses::isSample($l->handle)) {
@@ -71,6 +71,25 @@ final class DirectoryController
         $response->headers->set('X-Robots-Tag', 'noindex');
 
         return $response;
+    }
+
+    /**
+     * Sprint 71: the business page as a profile — what its website says about it, its latest reviews on WURK. A
+     * business's own testimonials only when it says they're real (Testimonials block); a sample's are its design's
+     * example ones, marked as such, and it has no address or email (they'd reach a real stranger).
+     *
+     * @return array<string, mixed>
+     */
+    private static function profile(Listing $l): array
+    {
+        $p = (array) ($l->profile ?? []);
+        $sample = SampleBusinesses::isSample($l->handle);
+        $list = fn (string $k): array => array_values((array) ($p[$k] ?? []));
+
+        return ['highlights' => $list('highlights'), 'about' => $list('about'), 'features' => $list('features'), 'stats' => $list('stats'),
+            'team' => $list('team'), 'faqs' => $list('faqs'), 'accreditations' => $list('accreditations'), 'reviews' => $sample ? [] : $list('reviews'),
+            'testimonials' => array_values(array_filter($list('testimonials'), fn ($t) => $sample || ($t['real'] ?? false) === true)),
+            'address' => $sample ? null : ($p['address'] ?? null), 'email' => $sample ? null : ($p['email'] ?? null)];
     }
 
     /** @return array<string, mixed> */
@@ -89,7 +108,9 @@ final class DirectoryController
             'logo' => $l->logo, 'gallery' => $l->gallery ?? [], 'verified' => $l->verified, 'registered' => $l->registered,
             'google' => $l->google_rating === null && $l->google_url === null ? null : ['rating' => $l->google_rating === null ? null : (float) $l->google_rating,
                 'count' => $l->google_reviews, 'url' => $l->google_url, 'verified' => $l->google_verified],
-            'trust' => $l->trust_score, 'open' => self::openNow($l->hours)];
+            'trust' => $l->trust_score, 'open' => self::openNow($l->hours),
+            /* 71: the website's own main button ("Book a free assessment", "Get a quote"), where there's no booking page */
+            'cta' => is_array($c = $l->profile['cta'] ?? null) ? ['label' => (string) $c['label'], 'url' => rtrim($l->website, '/').(string) $c['path']] : null];
     }
 
     /**
