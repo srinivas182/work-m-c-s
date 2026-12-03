@@ -22,7 +22,7 @@ trait RendersMarketingPages
 
         return Inertia::render($component, [...$props, 'moduleNames' => $modules, 'signupUrl' => 'https://'.config('wurk.domains.app').'/signup',
             'signInUrl' => 'https://'.config('wurk.domains.app').'/sign-in', 'helpUrl' => 'https://'.config('wurk.domains.help').'/', 'whatsapp' => $digits,
-            'directoryOn' => app(Directories::class)->businessesOn()]) // 67: "Find a business" in the menu only while it's open
+            'directoryOn' => app(Directories::class)->businessesOn(), 'influencersOn' => app(Directories::class)->influencersOn()]) // 67: "Find a business" in the menu only while it's open
             ->withViewData([
                 // Server-written into <head> (app.blade.php), so search engines see it with or without JavaScript.
                 'seo' => [

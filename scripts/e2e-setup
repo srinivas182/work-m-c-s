@@ -100,7 +100,7 @@ php artisan release:finished v1.0.0-rc.1 --environment=staging --note="e2e: reco
 # The accessibility crawl (Sprint 18.5a): a business with a record behind every screen, the list of every screen,
 # and staff accounts for its Admin chunks (authenticator codes are single-use, so each chunk signs in as its own person).
 for project in desktop mobile; do
-  for n in 1 2 3 4 5 6; do
+  for n in 1 2 3 4 5 6 7 8 9 10; do   # room for Admin to grow past 60 screens
     php artisan identities:create "a11y-${project}-${n}@wurk.co.za" --first=Ayo --last=Crawler \
       --password="sunny days in durban" --staff --mfa-secret=JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP > /dev/null
   done

@@ -8,6 +8,8 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Marketing\Console\DirectorySamplesCommand;
+use Wurk\Marketing\Console\InfluencerRenewalsCommand;
+use Wurk\Marketing\Console\InfluencerSamplesCommand;
 use Wurk\Marketing\Console\RefreshDirectoryCommand;
 use Wurk\Marketing\Console\WriteGuidesCommand;
 use Wurk\Marketing\Contracts\NearbyPrices;
@@ -16,8 +18,10 @@ use Wurk\Marketing\Sales\ContactWurkTool;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndexNowPings;
+use Wurk\Marketing\Support\InfluencerBilling;
 use Wurk\Marketing\Support\ListingPrices;
 use Wurk\Marketing\Support\SiteSettings;
+use Wurk\Payments\Contracts\PlatformPaymentReceived;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\SalesTools;
 use Wurk\Platform\Contracts\SearchPings;
@@ -49,6 +53,9 @@ final class MarketingServiceProvider extends ModuleServiceProvider
             ['label' => 'Marketing site', 'route' => 'admin.site', 'icon' => 'globe', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 58],
             ['label' => 'Business directory', 'route' => 'admin.directory', 'icon' => 'map-pin', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59],
             ['label' => 'Directory listing', 'route' => 'tenant.listing', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 106], // 34
+            ['label' => 'Influencers', 'route' => 'admin.influencers', 'icon' => 'users', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 69
+            // 69: only while HQ has the influencer directory open.
+            ...(app(Directories::class)->influencersOn() ? [['label' => 'Influencers', 'route' => 'tenant.influencers', 'icon' => 'users', 'section' => 'Marketing', 'permission' => 'referrals.manage', 'entitlement' => 'influencer-directory', 'order' => 335]] : []),
             ['label' => 'Guides', 'route' => 'admin.guides', 'icon' => 'book-open', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 32
         ];
     }
@@ -56,13 +63,21 @@ final class MarketingServiceProvider extends ModuleServiceProvider
     protected function bootModule(): void
     {
         $this->loadViewsFrom($this->modulePath('resources/views'), 'marketing');
+        // 69: an influencer's plan payment confirmed by the provider (even if they never came back from checkout).
+        Event::listen(PlatformPaymentReceived::class, function (PlatformPaymentReceived $e): void {
+            $billing = $this->app->make(InfluencerBilling::class);
+            if ($billing->handles($e->reference)) {
+                $billing->confirm($e->reference);
+            }
+        });
         // 32: the day's guide drafts, early in the morning (South African time).
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
             $s->command('marketing:write-guides')->dailyAt('05:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
+            $s->command('influencers:renewals')->dailyAt('08:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 69
             $s->command('marketing:directory-refresh')->dailyAt('02:40')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 34
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class, DirectorySamplesCommand::class]);
+            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class, DirectorySamplesCommand::class, InfluencerSamplesCommand::class, InfluencerRenewalsCommand::class]);
         }
         // WURK's sales assistant (19.5) hands over to WURK through the contact form.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(ContactWurkTool::class));

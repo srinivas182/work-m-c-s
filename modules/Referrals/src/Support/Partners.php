@@ -7,14 +7,16 @@ namespace Wurk\Referrals\Support;
 use Illuminate\Support\Str;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Crm\Contracts\ContactBook;
+use Wurk\Referrals\Contracts\PartnerEnrolment;
 use Wurk\Referrals\Models\ReferralMember;
+use Wurk\Tenancy\Contracts\TenantContext;
 
 /**
  * Partners (Sprint 68): everyone who earns for bringing customers — customers who share their link, staff, outside
  * affiliates and influencers, and partner businesses. One commission engine; this is how they join and how the owner
  * manages them. Affiliates who apply wait for the owner's approval before they earn.
  */
-final readonly class Partners
+final readonly class Partners implements PartnerEnrolment
 {
     public const STATUSES = ['active', 'pending', 'paused', 'removed'];
 
@@ -59,6 +61,25 @@ final readonly class Partners
     {
         $member->update(['kind' => $kind, 'rate_bp' => $rateBp, 'new_customer_cents' => $newCustomerCents, 'business_name' => $kind === 'partner' ? $businessName : null]);
         $this->audit->record('partners.terms', 'referral_member', $member->id, ['kind' => $kind, 'rate_bp' => $rateBp, 'new_customer_cents' => $newCustomerCents, 'by' => $by]);
+    }
+
+    public function enrol(string $name, ?string $phone, ?string $email, ?int $rateBp, ?int $newCustomerCents, string $note): array
+    {
+        $member = $this->member($name, $phone, $email, 'influencer', $note);
+        $member->update(['kind' => 'affiliate', 'status' => 'active', 'rate_bp' => $rateBp, 'new_customer_cents' => $newCustomerCents, 'approved_at' => now(),
+            'application' => ['about' => $note, 'where' => 'WURK influencer directory', 'links' => []]]);
+        $this->audit->record('partners.enrolled', 'referral_member', $member->id, ['source' => 'influencer_directory']);
+
+        return ['contact_id' => $member->contact_id, 'code' => $member->code,
+            'link' => route('referrals.link', ['handle' => app(TenantContext::class)->current()->handle(), 'code' => $member->code])];
+    }
+
+    public function end(string $code): void
+    {
+        $member = ReferralMember::query()->where('code', $code)->first();
+        if ($member !== null) {
+            $this->setStatus($member, 'removed', null);
+        }
     }
 
     private function member(string $name, ?string $phone, ?string $email, string $source, string $summary): ReferralMember

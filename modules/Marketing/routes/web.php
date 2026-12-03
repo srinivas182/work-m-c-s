@@ -5,10 +5,14 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Wurk\Marketing\Http\Controllers\Admin\DirectoryController as AdminDirectoryController;
 use Wurk\Marketing\Http\Controllers\Admin\GuidesController;
+use Wurk\Marketing\Http\Controllers\Admin\InfluencersController as AdminInfluencersController;
 use Wurk\Marketing\Http\Controllers\Admin\SiteController;
+use Wurk\Marketing\Http\Controllers\CreatorController;
 use Wurk\Marketing\Http\Controllers\DirectoryController;
+use Wurk\Marketing\Http\Controllers\InfluencersController;
 use Wurk\Marketing\Http\Controllers\MarketingController;
 use Wurk\Marketing\Http\Controllers\SeoController;
+use Wurk\Marketing\Http\Controllers\Tenant\InfluencersController as TenantInfluencersController;
 use Wurk\Marketing\Http\Controllers\Tenant\ListingController;
 use Wurk\Marketing\Support\IndustryPages;
 
@@ -31,6 +35,8 @@ Route::domain((string) config('wurk.domains.root'))->group(function (): void {
     Route::get('/find', [DirectoryController::class, 'find'])->name('marketing.find'); // 34
     Route::get('/find/{trade}/{city}', [DirectoryController::class, 'find'])->whereIn('trade', array_values(IndustryPages::slugs()))->where('city', '[a-z0-9-]{2,80}')->name('marketing.find.place');
     Route::get('/b/{handle}', [DirectoryController::class, 'listing'])->where('handle', '[a-z0-9-]{2,63}')->name('marketing.listing');
+    Route::get('/influencers', [InfluencersController::class, 'index'])->name('marketing.influencers'); // 69
+    Route::get('/influencers/{slug}', [InfluencersController::class, 'show'])->where('slug', '[a-z0-9-]{1,80}')->name('marketing.influencer');
     Route::get('/guides', [MarketingController::class, 'guides'])->name('marketing.guides'); // 32
     Route::get('/guides/{slug}', [MarketingController::class, 'guide'])->where('slug', '[a-z0-9-]{1,120}')->name('marketing.guide');
     Route::get('/{industry}', [MarketingController::class, 'industry'])->whereIn('industry', array_values(IndustryPages::slugs()))->name('marketing.industry');
@@ -55,6 +61,41 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::delete('/samples', [AdminDirectoryController::class, 'removeSamples'])->name('.samples.remove');
 });
 
+// Admin → Influencers (Sprint 69): the switch, accounts, approval, plans, requests and businesses' suggestions.
+Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff', 'permission:site.manage'])->prefix('influencers')->name('admin.influencers')->group(function (): void {
+    Route::get('/', [AdminInfluencersController::class, 'index']);
+    Route::put('/switch', [AdminInfluencersController::class, 'switch'])->name('.switch');
+    Route::post('/', [AdminInfluencersController::class, 'store'])->name('.store');
+    Route::get('/plans', [AdminInfluencersController::class, 'plans'])->name('.plans');
+    Route::put('/plans/{key}', [AdminInfluencersController::class, 'savePlan'])->where('key', '[a-z0-9-]{1,30}')->name('.plans.save');
+    Route::post('/samples', [AdminInfluencersController::class, 'samples'])->name('.samples');
+    Route::delete('/samples', [AdminInfluencersController::class, 'removeSamples'])->name('.samples.remove');
+    Route::post('/nominations/{nomination}', [AdminInfluencersController::class, 'nomination'])->whereUlid('nomination')->name('.nomination');
+    Route::get('/{influencer}', [AdminInfluencersController::class, 'edit'])->whereUlid('influencer')->name('.edit');
+    Route::put('/{influencer}', [AdminInfluencersController::class, 'update'])->whereUlid('influencer')->name('.update');
+    Route::post('/{influencer}/photo', [AdminInfluencersController::class, 'photo'])->whereUlid('influencer')->name('.photo');
+    Route::post('/{influencer}/status', [AdminInfluencersController::class, 'status'])->whereUlid('influencer')->name('.status');
+    Route::post('/{influencer}/plan', [AdminInfluencersController::class, 'plan'])->whereUlid('influencer')->name('.plan');
+    Route::delete('/{influencer}', [AdminInfluencersController::class, 'destroy'])->whereUlid('influencer')->name('.destroy');
+});
+
+// The influencer's own back office at my.wurkafrica.com/creator (Sprint 69).
+Route::domain((string) config('wurk.domains.my'))->middleware('web')->prefix('creator')->name('my.creator')->group(function (): void {
+    Route::get('/', [CreatorController::class, 'show']);
+    Route::post('/code', [CreatorController::class, 'code'])->middleware('throttle:10,1,creator-code')->name('.code');
+    Route::post('/verify', [CreatorController::class, 'verify'])->middleware('throttle:10,1,creator-verify')->name('.verify');
+    Route::middleware('auth')->group(function (): void {
+        Route::put('/', [CreatorController::class, 'update'])->name('.update');
+        Route::post('/photo', [CreatorController::class, 'photo'])->middleware('throttle:20,1,creator-photo')->name('.photo');
+        Route::post('/requests/{request}/accept', [CreatorController::class, 'accept'])->whereUlid('request')->name('.accept');
+        Route::post('/requests/{request}/decline', [CreatorController::class, 'decline'])->whereUlid('request')->name('.decline');
+        Route::post('/requests/{request}/end', [CreatorController::class, 'end'])->whereUlid('request')->name('.end');
+        Route::post('/plan', [CreatorController::class, 'plan'])->middleware('throttle:10,1,creator-plan')->name('.plan');
+        Route::post('/pay', [CreatorController::class, 'pay'])->middleware('throttle:10,1,creator-pay')->name('.pay');
+        Route::get('/paid', [CreatorController::class, 'paid'])->middleware('throttle:30,1,creator-paid')->name('.paid');
+    });
+});
+
 // Admin → Guides (Sprint 32).
 Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff', 'permission:site.manage'])->prefix('guides')->name('admin.guides')->group(function (): void {
     Route::get('/', [GuidesController::class, 'index']);
@@ -70,5 +111,12 @@ Route::tenant(function (): void {
     Route::middleware(['entitled:website', 'permission:website.edit'])->prefix('directory')->name('tenant.listing')->group(function (): void {
         Route::get('/', [ListingController::class, 'show']);
         Route::put('/', [ListingController::class, 'save'])->name('.save');
+    });
+    // Marketing → Influencers (Sprint 69, Grow and Pro).
+    Route::middleware(['entitled:influencer-directory', 'permission:referrals.manage'])->prefix('influencers')->name('tenant.influencers')->group(function (): void {
+        Route::get('/', [TenantInfluencersController::class, 'index']);
+        Route::post('/nominate', [TenantInfluencersController::class, 'nominate'])->middleware('throttle:10,60,influencer-nominate')->name('.nominate');
+        Route::post('/{influencer}/ask', [TenantInfluencersController::class, 'ask'])->whereUlid('influencer')->middleware('throttle:30,60,influencer-ask')->name('.ask');
+        Route::post('/requests/{request}/withdraw', [TenantInfluencersController::class, 'withdraw'])->whereUlid('request')->name('.withdraw');
     });
 });
