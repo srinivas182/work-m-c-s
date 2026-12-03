@@ -1,61 +1,5 @@
 [
   {
-    "template": "events-photographer",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/34371787/pexels-photo-34371787.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-wedding-couple-in-a-lush-garden-setting-34371787/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-photographer",
-    "slot": "shot-1",
-    "link": "https://images.pexels.com/photos/33900360/pexels-photo-33900360.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/beautiful-nigerian-family-portrait-indoors-33900360/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-photographer",
-    "slot": "shot-2",
-    "link": "https://images.pexels.com/photos/19750196/pexels-photo-19750196.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/happy-couple-dancing-at-wedding-19750196/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-photographer",
-    "slot": "shot-3",
-    "link": "https://images.pexels.com/photos/11309259/pexels-photo-11309259.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/wedding-rings-by-a-flower-bouquet-11309259/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-venue-planner",
-    "slot": "detail",
-    "link": "https://images.pexels.com/photos/12876404/pexels-photo-12876404.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-decoration-on-the-tables-on-a-wedding-reception-12876404/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-venue-planner",
-    "slot": "garden",
-    "link": "https://images.pexels.com/photos/28976226/pexels-photo-28976226.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/elegant-outdoor-wedding-reception-setup-28976226/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-venue-planner",
-    "slot": "hall",
-    "link": "https://images.pexels.com/photos/7856735/pexels-photo-7856735.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/hall-decorated-for-wedding-7856735/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-venue-planner",
-    "slot": "table",
-    "link": "https://images.pexels.com/photos/4262173/pexels-photo-4262173.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/family-having-dinner-and-celebrating-4262173/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "salon-hair-braids",
     "slot": "work-2",
     "link": "https://images.pexels.com/photos/33664383/pexels-photo-33664383.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -375,20 +319,6 @@
     "slot": "setup",
     "link": "https://images.pexels.com/photos/35884499/pexels-photo-35884499.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/cozy-spa-massage-table-with-candle-and-decor-35884499/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-dj-sound",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/13740094/pexels-photo-13740094.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-dj-holding-his-headphones-at-a-party-13740094/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "events-dj-sound",
-    "slot": "sound",
-    "link": "https://images.pexels.com/photos/34594386/pexels-photo-34594386.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/professional-audio-equipment-setup-at-live-event-34594386/",
     "licence": "Pexels licence"
   },
   {
@@ -6332,6 +6262,293 @@
     "slot": "dock",
     "link": "https://images.pexels.com/photos/18449716/pexels-photo-18449716.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/18449716/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "couple",
+    "link": "https://images.pexels.com/photos/34371786/pexels-photo-34371786.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34371786/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "family",
+    "link": "https://images.pexels.com/photos/33900354/pexels-photo-33900354.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900354/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "bride",
+    "link": "https://images.pexels.com/photos/7856734/pexels-photo-7856734.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856734/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "walk",
+    "link": "https://images.pexels.com/photos/34371783/pexels-photo-34371783.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34371783/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "bench",
+    "link": "https://images.pexels.com/photos/34371788/pexels-photo-34371788.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34371788/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "dress",
+    "link": "https://images.pexels.com/photos/34371781/pexels-photo-34371781.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34371781/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "tree",
+    "link": "https://images.pexels.com/photos/34371787/pexels-photo-34371787.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34371787/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "newborn",
+    "link": "https://images.pexels.com/photos/33900355/pexels-photo-33900355.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900355/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "home",
+    "link": "https://images.pexels.com/photos/33900353/pexels-photo-33900353.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900353/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "dad",
+    "link": "https://images.pexels.com/photos/33900367/pexels-photo-33900367.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900367/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "mother",
+    "link": "https://images.pexels.com/photos/33900364/pexels-photo-33900364.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33900364/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "kente",
+    "link": "https://images.pexels.com/photos/7856728/pexels-photo-7856728.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856728/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "party",
+    "link": "https://images.pexels.com/photos/7856733/pexels-photo-7856733.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856733/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-photographer",
+    "slot": "robes",
+    "link": "https://images.pexels.com/photos/7856742/pexels-photo-7856742.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856742/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "tables",
+    "link": "https://images.pexels.com/photos/12876404/pexels-photo-12876404.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12876404/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "long",
+    "link": "https://images.pexels.com/photos/28976221/pexels-photo-28976221.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28976221/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "grazing",
+    "link": "https://images.pexels.com/photos/28976231/pexels-photo-28976231.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28976231/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "setting",
+    "link": "https://images.pexels.com/photos/12876407/pexels-photo-12876407.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12876407/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "chairs",
+    "link": "https://images.pexels.com/photos/12876405/pexels-photo-12876405.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12876405/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "pavilion",
+    "link": "https://images.pexels.com/photos/12876406/pexels-photo-12876406.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12876406/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "glasses",
+    "link": "https://images.pexels.com/photos/12876412/pexels-photo-12876412.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12876412/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "head",
+    "link": "https://images.pexels.com/photos/28976222/pexels-photo-28976222.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28976222/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "entrance",
+    "link": "https://images.pexels.com/photos/28976224/pexels-photo-28976224.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28976224/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "aisle",
+    "link": "https://images.pexels.com/photos/7856735/pexels-photo-7856735.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856735/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "cake",
+    "link": "https://images.pexels.com/photos/7856731/pexels-photo-7856731.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856731/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "sweets",
+    "link": "https://images.pexels.com/photos/7856736/pexels-photo-7856736.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856736/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "dance",
+    "link": "https://images.pexels.com/photos/7856740/pexels-photo-7856740.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7856740/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-venue-planner",
+    "slot": "buffet",
+    "link": "https://images.pexels.com/photos/28976229/pexels-photo-28976229.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28976229/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "dj",
+    "link": "https://images.pexels.com/photos/13740092/pexels-photo-13740092.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13740092/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "set",
+    "link": "https://images.pexels.com/photos/13740094/pexels-photo-13740094.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13740094/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "decks",
+    "link": "https://images.pexels.com/photos/2111016/pexels-photo-2111016.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2111016/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "controller",
+    "link": "https://images.pexels.com/photos/2000885/pexels-photo-2000885.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2000885/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "booth",
+    "link": "https://images.pexels.com/photos/3379257/pexels-photo-3379257.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3379257/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "crowd",
+    "link": "https://images.pexels.com/photos/3379262/pexels-photo-3379262.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3379262/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "beams",
+    "link": "https://images.pexels.com/photos/3379264/pexels-photo-3379264.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3379264/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "lasers",
+    "link": "https://images.pexels.com/photos/3379261/pexels-photo-3379261.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3379261/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "haze",
+    "link": "https://images.pexels.com/photos/3379267/pexels-photo-3379267.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3379267/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "rack",
+    "link": "https://images.pexels.com/photos/34594386/pexels-photo-34594386.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34594386/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "cheer",
+    "link": "https://images.pexels.com/photos/26390617/pexels-photo-26390617.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/26390617/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "fans",
+    "link": "https://images.pexels.com/photos/26390627/pexels-photo-26390627.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/26390627/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "events-dj-sound",
+    "slot": "event",
+    "link": "https://images.pexels.com/photos/26390622/pexels-photo-26390622.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/26390622/",
     "licence": "Pexels licence"
   }
 ]

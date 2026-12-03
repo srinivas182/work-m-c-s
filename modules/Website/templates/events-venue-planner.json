@@ -3,33 +3,54 @@
   "key": "events-venue-planner",
   "name": "Venue & event planner",
   "position": 2,
-  "description": "Elegant and celebratory, for venues, planners and décor and hire.",
+  "description": "Signature feast: a venue and planner — the reception spread across the screen with “planning a…” chips that open the enquiry with the occasion chosen, spaces and capacities, packages, décor and hire, and a date check.",
   "definition": {
     "branding": {
-      "primary": "#6D28D9",
-      "secondary": "#F59E0B",
-      "font_pairing": "elegant",
-      "corners": "soft"
+      "primary": "#3F6212",
+      "secondary": "#FBCFE8",
+      "font_pairing": "brasserie",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Events",
+          "label": "Spaces",
           "type": "page",
-          "page": "events"
+          "page": "spaces"
         },
         {
-          "label": "Gallery",
+          "label": "Weddings",
           "type": "page",
-          "page": "gallery"
+          "page": "weddings"
+        },
+        {
+          "label": "Planning & décor",
+          "type": "page",
+          "page": "planning"
+        },
+        {
+          "label": "Catering",
+          "type": "page",
+          "page": "catering"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Enquire",
           "type": "page",
-          "page": "contact"
-        }
-      ],
-      "footer": [
+          "page": "enquire"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Wedding and function venue — {{business}}",
+        "seo_description": "Garden wedding and function venue for 40 to 250 guests: courtyard, pavilion, in-house décor, planners and backup power. Check your date.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Enquire",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,55 +95,137 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "collage",
-                "heading": "Celebrations, beautifully planned",
-                "text": "Weddings, parties and corporate events — the venue, the décor and every detail.",
-                "primaryLabel": "Enquire about a date",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Our events",
-                "secondaryHref": "/events",
-                "facts": [],
-                "images": [
+                "layout": "feast",
+                "heading": "Celebrate beautifully",
+                "text": "A garden venue and planning studio in Hartbeespoort for 40 to 250 guests — the courtyard, the pavilion, our own décor and a planner from the first viewing to the last dance.",
+                "primaryLabel": "Check a date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the spaces",
+                "secondaryHref": "/spaces",
+                "facts": [
                   {
-                    "src": "/images/templates/events-venue-planner/hall-1600.webp",
-                    "alt": "The venue set for a wedding reception"
+                    "text": "Wedding"
                   },
                   {
-                    "src": "/images/templates/events-venue-planner/table-1600.webp",
-                    "alt": "A dressed dinner table"
+                    "text": "Birthday"
                   },
                   {
-                    "src": "/images/templates/events-venue-planner/garden-1600.webp",
-                    "alt": "The garden at dusk"
+                    "text": "Year-end function"
+                  },
+                  {
+                    "text": "Baby shower"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/events-venue-planner/tables-1600.webp",
+                    "alt": "Round tables set under a thatched roof"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/grazing-1600.webp",
+                    "alt": "A grazing table of cheese, fruit and breads"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/setting-1600.webp",
+                    "alt": "A place setting with gold charger and napkin"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Venue & planning · Hartbeespoort"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "words",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Why plan with us",
+                "items": [
+                  {
+                    "text": "Weddings"
+                  },
+                  {
+                    "text": "Traditional ceremonies"
+                  },
+                  {
+                    "text": "Birthdays"
+                  },
+                  {
+                    "text": "Baby showers"
+                  },
+                  {
+                    "text": "Year-end functions"
+                  },
+                  {
+                    "text": "Memorials"
+                  },
+                  {
+                    "text": "Product launches"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "spaces",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "The spaces",
+                "heading": "Three spaces, one beautiful day",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "star",
-                    "title": "Every detail handled",
-                    "text": "One team from first idea to last dance."
+                    "title": "The Pavilion",
+                    "text": "Thatched, open-sided — up to 250 seated.",
+                    "image": "/images/templates/events-venue-planner/pavilion-1600.webp",
+                    "imageAlt": "The pavilion dressed with a hanging floral installation",
+                    "price": 0,
+                    "linkHref": "/spaces"
                   },
                   {
-                    "icon": "heart",
-                    "title": "Your day, your way",
-                    "text": "Plans shaped around what you love."
+                    "title": "The Courtyard",
+                    "text": "Brick and vines — long tables for 120.",
+                    "image": "/images/templates/events-venue-planner/long-1600.webp",
+                    "imageAlt": "Long tables set in the brick courtyard",
+                    "price": 0,
+                    "linkHref": "/spaces"
                   },
                   {
-                    "icon": "calendar",
-                    "title": "Stress-free planning",
-                    "text": "Clear timelines and regular check-ins."
+                    "title": "The Garden",
+                    "text": "Ceremonies under the olive trees.",
+                    "image": "/images/templates/events-venue-planner/aisle-1600.webp",
+                    "imageAlt": "An aisle of rose petals under a marquee",
+                    "price": 0,
+                    "linkHref": "/spaces"
                   }
                 ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Everything in one place",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "calendar",
+                    "title": "A planner",
+                    "text": "From the first viewing to the last dance."
+                  },
+                  {
+                    "icon": "palette",
+                    "title": "Our own décor",
+                    "text": "Florals, linen, chairs and lighting — no hire bills."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Backup power",
+                    "text": "A generator and inverters, so the music never stops."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
               }
             },
             {
@@ -129,32 +233,122 @@
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Event packages",
+                "heading": "Packages",
                 "intro": "",
-                "items": []
+                "items": [
+                  {
+                    "name": "Celebration",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Venue for 6 hours\nTables, chairs and linen\nUp to 80 guests",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Check a date",
+                    "buttonHref": "/enquire"
+                  },
+                  {
+                    "name": "Wedding day",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Venue for 12 hours\nDécor, florals and a planner\nUp to 150 guests",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Check a date",
+                    "buttonHref": "/enquire"
+                  },
+                  {
+                    "name": "Year-end function",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Venue for 5 hours\nGrazing table and bar setup\nUp to 200 guests",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Check a date",
+                    "buttonHref": "/enquire"
+                  }
+                ]
               }
             },
             {
-              "id": "gallery",
+              "id": "planner",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A planner who sweats the details",
+                "text": "Our planners have run more than 400 events. They’ll build your timeline, manage your suppliers, and be the calm voice on the day — so you can enjoy it.",
+                "image": "/images/templates/events-venue-planner/head-1600.webp",
+                "imageAlt": "The head table under the courtyard vines",
+                "imageSide": "right",
+                "buttonLabel": "Planning",
+                "buttonHref": "/planning",
+                "layout": "overlap",
+                "kicker": "Planning",
+                "image2": "/images/templates/events-venue-planner/glasses-1600.webp",
+                "image2Alt": "A champagne station ready for the toast"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2012",
+                "note": "",
+                "items": [
+                  {
+                    "value": "400+",
+                    "label": "events"
+                  },
+                  {
+                    "value": "250",
+                    "label": "guests, seated"
+                  },
+                  {
+                    "value": "3",
+                    "label": "event spaces"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "details",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Recent celebrations",
+                "heading": "In the details",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/events-venue-planner/table-1600.webp",
-                    "alt": "A dressed dinner table"
+                    "src": "/images/templates/events-venue-planner/chairs-1600.webp",
+                    "alt": "Tiffany chairs around a dressed table"
                   },
                   {
-                    "src": "/images/templates/events-venue-planner/detail-1600.webp",
-                    "alt": "Flowers and table details"
+                    "src": "/images/templates/events-venue-planner/cake-1600.webp",
+                    "alt": "A tiered wedding cake in pink light"
                   },
                   {
-                    "src": "/images/templates/events-venue-planner/garden-1600.webp",
-                    "alt": "The garden at dusk"
+                    "src": "/images/templates/events-venue-planner/sweets-1600.webp",
+                    "alt": "Rows of iced cupcakes on the dessert table"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/entrance-1600.webp",
+                    "alt": "The courtyard entrance with white flowers"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/dance-1600.webp",
+                    "alt": "The first dance under purple lights"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/buffet-1600.webp",
+                    "alt": "The buffet in the dining room"
                   }
-                ]
+                ],
+                "layout": "strip",
+                "kicker": "Details"
               }
             },
             {
@@ -162,34 +356,71 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "From our couples and clients",
-                "items": []
+                "heading": "Couples & clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Can we bring our own caterer?",
+                    "answer": "Yes — or use our in-house kitchen. There’s no corkage on your own caterer."
+                  },
+                  {
+                    "question": "Is there accommodation?",
+                    "answer": "Twelve rooms on site for the couple and family, and three guesthouses nearby."
+                  },
+                  {
+                    "question": "What’s the deposit?",
+                    "answer": "30% to secure your date; the balance a month before."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Catering, accommodation and deposits.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "date",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Have a date in mind?",
-                "text": "Tell us about your event and we’ll check availability.",
-                "buttonLabel": "Enquire",
-                "buttonHref": "/contact"
+                "heading": "Is your date free?",
+                "text": "Viewings Tuesday to Saturday — bring your mother.",
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "layout": "photo",
+                "kicker": "Enquire",
+                "image": "/images/templates/events-venue-planner/long-1600.webp",
+                "imageAlt": "Long tables set in the brick courtyard"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
             }
           ]
         }
       },
       {
-        "key": "events",
-        "title": "Events",
-        "slug": "events",
+        "key": "spaces",
+        "title": "Spaces",
+        "slug": "spaces",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -201,113 +432,115 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Enquire",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "events",
-              "type": "ServicesPrices",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "The spaces",
+                "text": "The pavilion, the courtyard and the garden.",
+                "primaryLabel": "Check a date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the spaces",
+                "secondaryHref": "/spaces",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Birthday"
+                  },
+                  {
+                    "text": "Year-end function"
+                  },
+                  {
+                    "text": "Baby shower"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-venue-planner/pavilion-1600.webp",
+                    "alt": "The pavilion dressed with a hanging floral installation"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/long-1600.webp",
+                    "alt": "Long tables set in the brick courtyard"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/aisle-1600.webp",
+                    "alt": "An aisle of rose petals under a marquee"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "cap",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "What we offer",
+                "heading": "Capacities",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Weddings",
-                    "description": "Venue, planning and décor",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "users",
+                    "title": "The Pavilion",
+                    "text": "250 seated, 350 standing."
                   },
                   {
-                    "name": "Private parties",
-                    "description": "Birthdays and celebrations",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "users",
+                    "title": "The Courtyard",
+                    "text": "120 at long tables."
                   },
                   {
-                    "name": "Corporate events",
-                    "description": "Year-end functions and launches",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Décor and hire",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "flower",
+                    "title": "The Garden",
+                    "text": "Ceremonies for up to 250."
                   }
                 ],
-                "note": ""
+                "layout": "numbered",
+                "kicker": "Capacities"
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Event packages",
-                "intro": "",
-                "items": []
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {}
-            }
-          ]
-        }
-      },
-      {
-        "key": "gallery",
-        "title": "Gallery",
-        "slug": "gallery",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Enquire",
-                "buttonHref": "/contact",
-                "sticky": true
-              }
-            },
-            {
-              "id": "gallery",
+              "id": "spaces",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Gallery",
+                "heading": "Spaces",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/events-venue-planner/hall-1600.webp",
-                    "alt": "The venue set for a wedding reception"
+                    "src": "/images/templates/events-venue-planner/tables-1600.webp",
+                    "alt": "Round tables set under a thatched roof"
                   },
                   {
-                    "src": "/images/templates/events-venue-planner/table-1600.webp",
-                    "alt": "A dressed dinner table"
+                    "src": "/images/templates/events-venue-planner/pavilion-1600.webp",
+                    "alt": "The pavilion dressed with a hanging floral installation"
                   },
                   {
-                    "src": "/images/templates/events-venue-planner/garden-1600.webp",
-                    "alt": "The garden at dusk"
+                    "src": "/images/templates/events-venue-planner/long-1600.webp",
+                    "alt": "Long tables set in the brick courtyard"
                   },
                   {
-                    "src": "/images/templates/events-venue-planner/detail-1600.webp",
-                    "alt": "Flowers and table details"
+                    "src": "/images/templates/events-venue-planner/head-1600.webp",
+                    "alt": "The head table under the courtyard vines"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/entrance-1600.webp",
+                    "alt": "The courtyard entrance with white flowers"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/aisle-1600.webp",
+                    "alt": "An aisle of rose petals under a marquee"
                   }
                 ]
               }
@@ -316,15 +549,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Enquire",
-        "slug": "contact",
+        "key": "weddings",
+        "title": "Weddings",
+        "slug": "weddings",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -336,9 +572,538 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Enquire",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Weddings",
+                "text": "Traditional, white or both — on one day or two.",
+                "primaryLabel": "Check a date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the spaces",
+                "secondaryHref": "/spaces",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Birthday"
+                  },
+                  {
+                    "text": "Year-end function"
+                  },
+                  {
+                    "text": "Baby shower"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-venue-planner/aisle-1600.webp",
+                    "alt": "An aisle of rose petals under a marquee"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/cake-1600.webp",
+                    "alt": "A tiered wedding cake in pink light"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/dance-1600.webp",
+                    "alt": "The first dance under purple lights"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your wedding with us",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Viewing",
+                    "text": "Walk the spaces with a planner."
+                  },
+                  {
+                    "title": "Plan",
+                    "text": "Timeline, menu, décor and suppliers."
+                  },
+                  {
+                    "title": "Rehearse",
+                    "text": "The day before, with your bridal party."
+                  },
+                  {
+                    "title": "Celebrate",
+                    "text": "We run the day; you enjoy it."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "planning",
+        "title": "Planning & décor",
+        "slug": "planning",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Planning & décor",
+                "text": "A planner, florals, linen, chairs and lighting — all in-house.",
+                "primaryLabel": "Check a date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the spaces",
+                "secondaryHref": "/spaces",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Birthday"
+                  },
+                  {
+                    "text": "Year-end function"
+                  },
+                  {
+                    "text": "Baby shower"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-venue-planner/setting-1600.webp",
+                    "alt": "A place setting with gold charger and napkin"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/chairs-1600.webp",
+                    "alt": "Tiffany chairs around a dressed table"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/glasses-1600.webp",
+                    "alt": "A champagne station ready for the toast"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Décor & extras",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Full planning",
+                    "description": "From the first meeting to the day.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "On-the-day coordination",
+                    "description": "From 6 weeks before.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Floral installation",
+                    "description": "Hanging florals in the pavilion.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Grazing table",
+                    "description": "Per guest.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "catering",
+        "title": "Catering",
+        "slug": "catering",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "Catering",
+                "text": "Our kitchen, or your own caterer — no corkage.",
+                "primaryLabel": "Check a date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the spaces",
+                "secondaryHref": "/spaces",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Birthday"
+                  },
+                  {
+                    "text": "Year-end function"
+                  },
+                  {
+                    "text": "Baby shower"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-venue-planner/grazing-1600.webp",
+                    "alt": "A grazing table of cheese, fruit and breads"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/buffet-1600.webp",
+                    "alt": "The buffet in the dining room"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/sweets-1600.webp",
+                    "alt": "Rows of iced cupcakes on the dessert table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "menus",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Menus",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Plated",
+                    "text": "Three courses, served at the table."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Buffet",
+                    "text": "Traditional and modern, with a carvery."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Grazing",
+                    "text": "Cheese, cured meats, breads and fruit."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Menus"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "About us",
+                "text": "A family venue on the slopes of the Magaliesberg since 2012.",
+                "primaryLabel": "Check a date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the spaces",
+                "secondaryHref": "/spaces",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Birthday"
+                  },
+                  {
+                    "text": "Year-end function"
+                  },
+                  {
+                    "text": "Baby shower"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-venue-planner/entrance-1600.webp",
+                    "alt": "The courtyard entrance with white flowers"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/head-1600.webp",
+                    "alt": "The head table under the courtyard vines"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/tables-1600.webp",
+                    "alt": "Round tables set under a thatched roof"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We planted the olive trees for our own wedding. Friends asked to marry under them, then their friends — and the courtyard became a venue.",
+                "signature": "The Mokoena family",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "feast",
+                "heading": "FAQs",
+                "text": "Catering, power, accommodation and deposits.",
+                "primaryLabel": "Check a date",
+                "primaryHref": "/enquire",
+                "secondaryLabel": "See the spaces",
+                "secondaryHref": "/spaces",
+                "facts": [
+                  {
+                    "text": "Wedding"
+                  },
+                  {
+                    "text": "Birthday"
+                  },
+                  {
+                    "text": "Year-end function"
+                  },
+                  {
+                    "text": "Baby shower"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/events-venue-planner/cake-1600.webp",
+                    "alt": "A tiered wedding cake in pink light"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/glasses-1600.webp",
+                    "alt": "A champagne station ready for the toast"
+                  },
+                  {
+                    "src": "/images/templates/events-venue-planner/chairs-1600.webp",
+                    "alt": "Tiffany chairs around a dressed table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Own caterer?",
+                    "answer": "Yes, no corkage."
+                  },
+                  {
+                    "question": "Backup power?",
+                    "answer": "Generator and inverters."
+                  },
+                  {
+                    "question": "Accommodation?",
+                    "answer": "Twelve rooms on site."
+                  },
+                  {
+                    "question": "Deposit?",
+                    "answer": "30% to secure the date."
+                  },
+                  {
+                    "question": "Music curfew?",
+                    "answer": "00:00 outdoors, 02:00 in the pavilion."
+                  },
+                  {
+                    "question": "Wheelchair access?",
+                    "answer": "Throughout."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "enquire",
+        "title": "Enquire",
+        "slug": "enquire",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check a date",
+                "buttonHref": "/enquire",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -346,24 +1111,49 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Enquire about a date",
-                "intro": "Tell us about your event and we’ll be in touch.",
+                "heading": "Check a date",
+                "intro": "Tell us about your event — we’ll reply within a day.",
                 "services": [
                   {
                     "name": "Wedding"
                   },
                   {
-                    "name": "Private party"
+                    "name": "Birthday"
                   },
                   {
-                    "name": "Corporate event"
+                    "name": "Year-end function"
                   },
                   {
-                    "name": "Décor and hire"
+                    "name": "Baby shower"
+                  },
+                  {
+                    "name": "Other"
                   }
                 ],
-                "detailsLabel": "Date, number of guests and what you have in mind",
-                "submitLabel": "Send request"
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Check my date",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Number of guests",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Would you like a viewing?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -371,8 +1161,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Visit the venue",
-                "intro": "Arrange a viewing by phone or message.",
+                "heading": "Visit us",
+                "intro": "Viewings Tuesday to Saturday.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -383,11 +1173,199 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "A garden venue and planning studio in Hartbeespoort — weddings, celebrations and year-end functions for 40 to 250 guests, with backup power and our own décor."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "The Olive Courtyard",
+      "place": "Hartbeespoort",
+      "blocks": {
+        "home:spaces": {
+          "items": [
+            {
+              "title": "The Pavilion",
+              "text": "Thatched, open-sided — up to 250 seated.",
+              "image": "/images/templates/events-venue-planner/pavilion-1600.webp",
+              "imageAlt": "The pavilion dressed with a hanging floral installation",
+              "price": 0,
+              "linkHref": "/spaces"
+            },
+            {
+              "title": "The Courtyard",
+              "text": "Brick and vines — long tables for 120.",
+              "image": "/images/templates/events-venue-planner/long-1600.webp",
+              "imageAlt": "Long tables set in the brick courtyard",
+              "price": 0,
+              "linkHref": "/spaces"
+            },
+            {
+              "title": "The Garden",
+              "text": "Ceremonies under the olive trees.",
+              "image": "/images/templates/events-venue-planner/aisle-1600.webp",
+              "imageAlt": "An aisle of rose petals under a marquee",
+              "price": 0,
+              "linkHref": "/spaces"
+            }
+          ]
+        },
+        "home:packages": {
+          "items": [
+            {
+              "name": "Celebration",
+              "price": 2800000,
+              "from": false,
+              "inclusions": "Venue for 6 hours\nTables, chairs and linen\nUp to 80 guests",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Check a date",
+              "buttonHref": "/enquire"
+            },
+            {
+              "name": "Wedding day",
+              "price": 8500000,
+              "from": false,
+              "inclusions": "Venue for 12 hours\nDécor, florals and a planner\nUp to 150 guests",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Check a date",
+              "buttonHref": "/enquire"
+            },
+            {
+              "name": "Year-end function",
+              "price": 4500000,
+              "from": false,
+              "inclusions": "Venue for 5 hours\nGrazing table and bar setup\nUp to 200 guests",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Check a date",
+              "buttonHref": "/enquire"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Our traditional ceremony in the garden and the reception in the pavilion — perfect.",
+              "name": "Kgosi & Naledi",
+              "detail": "Wedding, 160 guests",
+              "rating": 5
+            },
+            {
+              "quote": "Load-shedding hit at 20:00 and nobody noticed. That’s a good venue.",
+              "name": "Events manager",
+              "detail": "Corporate year-end",
+              "rating": 5
+            },
+            {
+              "quote": "They turned my mother’s 60th into the best night of her life.",
+              "name": "Palesa M.",
+              "detail": "Birthday, 90 guests",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        },
+        "spaces:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        },
+        "weddings:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        },
+        "planning:prices": {
+          "items": [
+            {
+              "name": "Full planning",
+              "description": "From the first meeting to the day.",
+              "duration": "",
+              "price": 1800000,
+              "from": true
+            },
+            {
+              "name": "On-the-day coordination",
+              "description": "From 6 weeks before.",
+              "duration": "",
+              "price": 750000,
+              "from": false
+            },
+            {
+              "name": "Floral installation",
+              "description": "Hanging florals in the pavilion.",
+              "duration": "",
+              "price": 950000,
+              "from": true
+            },
+            {
+              "name": "Grazing table",
+              "description": "Per guest.",
+              "duration": "",
+              "price": 14500,
+              "from": false
+            }
+          ]
+        },
+        "planning:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        },
+        "catering:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        },
+        "about:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        },
+        "faqs:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        },
+        "enquire:contact": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "083 000 0060",
+          "whatsapp": "083 000 0060",
+          "email": ""
+        },
+        "enquire:footer": {
+          "address": "R512, Plot 22, Hartbeespoort",
+          "phone": "012 000 0160",
+          "whatsapp": "083 000 0060",
+          "email": "events@olivecourtyard.co.za",
+          "hours": "Viewings Tue–Sat 09:00–16:00\nBy appointment"
+        }
+      }
+    }
   }
 }
