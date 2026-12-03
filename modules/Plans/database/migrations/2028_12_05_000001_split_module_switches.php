@@ -27,7 +27,7 @@ return new class extends Migration
     public function up(): void
     {
         foreach (DB::table('package_versions')->get(['id', 'modules']) as $row) {
-            $modules = (array) json_decode((string) $row->modules, true);
+            $modules = array_values(array_map('strval', (array) json_decode((string) $row->modules, true)));
             $with = self::withParts($modules);
             if ($with !== $modules) {
                 DB::table('package_versions')->where('id', $row->id)->update(['modules' => json_encode($with)]);

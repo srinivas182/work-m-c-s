@@ -62,7 +62,13 @@ final class DirectoryController
             'tradeName' => $trade['name'] ?? null, 'tradeSlug' => $trade['slug'] ?? null]], jsonLd: SampleBusinesses::isSample($l->handle) ? [] : [$jsonLd]);
 
         // A sample business (67) is marked as one, never described to search engines and never indexed.
-        return SampleBusinesses::isSample($l->handle) ? $page->toResponse(request())->header('X-Robots-Tag', 'noindex') : $page;
+        if (! SampleBusinesses::isSample($l->handle)) {
+            return $page;
+        }
+        $response = $page->toResponse(request());
+        $response->headers->set('X-Robots-Tag', 'noindex');
+
+        return $response;
     }
 
     /** @return array<string, mixed> */

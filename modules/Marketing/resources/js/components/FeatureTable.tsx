@@ -133,9 +133,39 @@ export function FeatureTable({
         ))}
       </div>
 
-      <table className="mt-4 w-full border-separate border-spacing-0 text-left md:mt-8">
+      {/* Phones: the chosen package's price and button, full width, in place of the narrow column heading. */}
+      {packages
+        .filter((p) => p.key === mine)
+        .map((p) => (
+          <div
+            key={p.key}
+            className="sticky top-0 z-10 mt-3 flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm ring-1 ring-[#ECE5D8] md:hidden"
+          >
+            <p>
+              <span className="font-display block text-lg leading-tight font-bold">
+                {p.name}
+                {p.key === popular && (
+                  <span className="ml-2 rounded-full bg-[#FFB020] px-2 py-0.5 align-middle text-[11px] font-bold text-[#1A1433]">
+                    Most popular
+                  </span>
+                )}
+              </span>
+              <span className="text-[13px] text-[#4D4766]">
+                {rand(vatInclusive(p.monthly_cents))} / month, VAT included
+              </span>
+            </p>
+            <a
+              href={`${signupUrl}?package=${p.key}`}
+              className={`inline-flex min-h-11 shrink-0 items-center rounded-full px-5 text-sm font-semibold text-white ${p.key === popular ? 'bg-[#6D4AFF]' : 'bg-[#1A1433]'}`}
+            >
+              Start free
+            </a>
+          </div>
+        ))}
+
+      <table className="mt-2 w-full border-separate border-spacing-0 text-left md:mt-8">
         <caption className="sr-only">What each package includes</caption>
-        <thead className="sticky top-0 z-10">
+        <thead className="sticky top-0 z-10 hidden md:table-header-group">
           <tr>
             <th scope="col" className="w-3/4 bg-[#FFFBF5] py-3 md:w-1/2">
               <span className="sr-only">Feature</span>

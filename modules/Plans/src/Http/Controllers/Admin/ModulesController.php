@@ -44,7 +44,7 @@ final class ModulesController
             'modules' => array_values(array_map(fn (string $key, array $m) => [
                 'key' => $key, 'name' => $m['name'], 'about' => $m['about'], 'built' => $m['installed'],
                 'on' => ! in_array($key, $off, true),
-                'packages' => $onSale->filter(fn (Package $p) => in_array($key, $p->currentVersion?->modules ?? [], true))->pluck('name')->values()->all(),
+                'packages' => $onSale->filter(fn (Package $p) => in_array($key, $p->currentVersion->modules ?? [], true))->pluck('name')->values()->all(),
                 'businesses' => $using[$key] ?? 0,
             ], array_keys($this->catalogue->all()), $this->catalogue->all())),
         ]);
