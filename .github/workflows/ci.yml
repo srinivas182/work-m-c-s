@@ -366,7 +366,7 @@ jobs:
       fail-fast: false
       matrix:
         part: ['1/5', '2/5', '3/5', '4/5', '5/5', 'screens 1/7', 'screens 2/7', 'screens 3/7', 'screens 4/7', 'screens 5/7', 'screens 6/7', 'screens 7/7', 'performance 1/2', 'performance 2/2']
-    timeout-minutes: 12
+    timeout-minutes: 20 # ~5 min of setup (composer, pnpm, build, demo sites) plus 5-9 min of tests; GitHub's slower machines pushed parts past 12 and cancelled good runs (Dec 2026)
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
