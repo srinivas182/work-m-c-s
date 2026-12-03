@@ -35,6 +35,8 @@ final class ScreensCommand extends Command
 
     /** Reviewed (Sprint 18.5a): GET routes that aren't screens — files, data for scripts, redirects, provider hand-offs. */
     public const NOT_SCREENS = [
+        'website.template-preview.book.services' => 'JSON: a preview’s sample services (70)', 'website.template-preview.book.times' => 'JSON: sample times (70)',
+        'website.template-preview.book.tables.times' => 'JSON: sample table times (70)', 'website.template-preview.book.classes' => 'JSON: sample classes (70)',
         'agents.link' => 'redirects to signup with the agent', 'referrals.link' => 'redirects to the site with the referrer',
         'campaigns.link' => 'redirects to the campaign link', 'campaigns.open' => 'tracking pixel', 'my.open' => 'redirects to the business',
         'website.public.robots' => 'text', 'website.public.indexnow' => 'text: the IndexNow key (28.4)', 'marketing.indexnow' => 'text: the IndexNow key (28.4)',

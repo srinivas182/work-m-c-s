@@ -9,6 +9,9 @@ test('an owner sets up a service, their hours and time off', async ({ page }, te
   await expect(page.getByRole('heading', { level: 1, name: 'Booking settings' })).toBeVisible();
   await expectAccessible(page);
 
+  // A new business starts with its design's sample services (Sprint 70); adding another opens the form.
+  const addButton = page.getByRole('button', { name: 'Add a service' });
+  if (await addButton.isVisible()) await addButton.click();
   const add = page.getByRole('form', { name: 'Add a service' });
   await add.getByLabel('Name').fill('Knotless braids');
   await add.getByLabel('Length (minutes)').fill('60');
@@ -19,8 +22,9 @@ test('an owner sets up a service, their hours and time off', async ({ page }, te
   await expect(page.getByText(/60 min \+ 15 min after · R450/)).toBeVisible();
 
   const hours = page.getByRole('region', { name: /’s hours$/ }).first();
-  await hours.getByRole('checkbox', { name: 'Monday' }).click();
-  await expect(hours.getByLabel('Monday start 1')).toHaveValue('09:00');
+  const monday = hours.getByRole('checkbox', { name: 'Monday' });
+  if (!(await monday.isChecked())) await monday.click(); // the design's sample hours may already open Mondays (70)
+  await expect(hours.getByLabel('Monday start 1')).toHaveValue(/^\d\d:\d\d$/);
   await hours.getByRole('button', { name: /^Save .*’s hours$/ }).click();
   await expect(page.getByText('Hours saved.')).toBeVisible();
 

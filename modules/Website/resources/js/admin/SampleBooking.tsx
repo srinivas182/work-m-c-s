@@ -150,10 +150,11 @@ export function SampleBooking({ base, setup }: { base: string; setup: SampleBook
             {DAYS.map((day, i) => (
               <div
                 key={day}
-                className="grid grid-cols-[6rem_1fr_1fr] items-center gap-2 text-sm sm:max-w-md"
+                className="grid grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 text-sm sm:max-w-md"
               >
                 <span>{__(day)}</span>
                 <Input
+                  className="min-w-0"
                   type="time"
                   aria-label={__(':day opens', { day: __(day) })}
                   value={form.data.hours[i]?.opens ?? ''}
@@ -167,6 +168,7 @@ export function SampleBooking({ base, setup }: { base: string; setup: SampleBook
                   }
                 />
                 <Input
+                  className="min-w-0"
                   type="time"
                   aria-label={__(':day closes', { day: __(day) })}
                   value={form.data.hours[i]?.closes ?? ''}

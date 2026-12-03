@@ -19,13 +19,13 @@ final class TemplateBooking
 
     /**
      * @param  array<string, mixed>|null  $definition  the published design (for the default)
-     * @return array{mode: string, services: list<array{name: string, minutes: int, price_cents: int, description: string|null}>, hours: list<array{opens: string, closes: string}>, edited: bool}
+     * @return array{mode: string, services: list<array{name: string, minutes: int, price_cents: int, description: string|null}>, hours: list<array{opens: string, closes: string}>, edited: bool, generic: bool}
      */
     public static function for(SiteTemplate $template, ?array $definition): array
     {
         $saved = $template->booking;
         if (is_array($saved) && isset($saved['services'], $saved['hours'], $saved['mode'])) {
-            return [...self::clean($saved), 'edited' => true];
+            return [...self::clean($saved), 'edited' => true, 'generic' => false];
         }
 
         return [...self::fromDesign($definition ?? []), 'edited' => false];
@@ -33,7 +33,7 @@ final class TemplateBooking
 
     /**
      * @param  array<string, mixed>  $definition
-     * @return array{mode: string, services: list<array{name: string, minutes: int, price_cents: int, description: string|null}>, hours: list<array{opens: string, closes: string}>}
+     * @return array{mode: string, services: list<array{name: string, minutes: int, price_cents: int, description: string|null}>, hours: list<array{opens: string, closes: string}>, generic: bool}
      */
     public static function fromDesign(array $definition): array
     {
@@ -49,7 +49,8 @@ final class TemplateBooking
                 $items = array_slice($block['items'], 0, 12);
             }
         }
-        if ($items === []) {
+        $generic = $items === [];
+        if ($generic) {
             $items = [['name' => 'Consultation', 'duration' => '30 min', 'price' => 0], ['name' => 'Standard appointment', 'duration' => '1 hr', 'price' => 45000],
                 ['name' => 'Follow-up', 'duration' => '30 min', 'price' => 25000]];
         }
@@ -60,7 +61,7 @@ final class TemplateBooking
         $saturday = $mode === 'tables' ? ['opens' => '12:00', 'closes' => '23:00'] : ['opens' => '08:00', 'closes' => '13:00'];
         $sunday = $mode === 'tables' ? ['opens' => '12:00', 'closes' => '16:00'] : ['opens' => '', 'closes' => ''];
 
-        return ['mode' => $mode, 'services' => $services, 'hours' => [$weekday, $weekday, $weekday, $weekday, $weekday, $saturday, $sunday]];
+        return ['mode' => $mode, 'services' => $services, 'hours' => [$weekday, $weekday, $weekday, $weekday, $weekday, $saturday, $sunday], 'generic' => $generic];
     }
 
     /**
