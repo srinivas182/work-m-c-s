@@ -3,28 +3,54 @@
   "key": "skills-academy",
   "name": "Skills academy & training centre",
   "position": 3,
-  "description": "Career-focused: accredited short courses and learnerships, with intakes and outcomes.",
+  "description": "Signature measure: a skills academy — a tall photo with the steps from application to job along a tape measure, accredited courses, learnerships with stipends, intakes, outcomes and an application form.",
   "definition": {
     "branding": {
-      "primary": "#0E7490",
-      "secondary": "#84CC16",
-      "font_pairing": "technical",
-      "corners": "soft"
+      "primary": "#115E59",
+      "secondary": "#F97316",
+      "font_pairing": "office",
+      "corners": "soft",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "Courses",
+          "label": "Learnerships",
+          "type": "page",
+          "page": "learnerships"
+        },
+        {
+          "label": "Short courses",
           "type": "page",
           "page": "courses"
         },
         {
-          "label": "Enrol",
+          "label": "Intakes",
           "type": "page",
-          "page": "enrol"
+          "page": "intakes"
+        },
+        {
+          "label": "Employers",
+          "type": "page",
+          "page": "employers"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Apply",
+          "type": "page",
+          "page": "apply"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +74,310 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Skills academy — accredited courses and learnerships",
+        "seo_title": "Learnerships and short courses — {{business}}",
+        "seo_description": "SETA-accredited learnerships with stipends and short courses in IT, business administration and customer service. Work placements and NQF certificates.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "Skills that get you hired.",
+                "text": "SETA-accredited short courses and paid learnerships in IT, business administration and customer service — with work placements at employers who hire our graduates.",
+                "primaryLabel": "Apply now",
+                "primaryHref": "/apply",
+                "secondaryLabel": "See courses",
+                "secondaryHref": "/courses",
+                "facts": [
+                  {
+                    "text": "Apply online"
+                  },
+                  {
+                    "text": "Assessment & interview"
+                  },
+                  {
+                    "text": "Train with a stipend"
+                  },
+                  {
+                    "text": "Work placement & certificate"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/skills-academy/hero-1600.webp",
+                    "alt": "Our facilitator addressing a class of trainees"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Skills academy · Durban"
+              }
+            },
+            {
+              "id": "topics",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "IT support"
+                  },
+                  {
+                    "text": "Software development"
+                  },
+                  {
+                    "text": "Business administration"
+                  },
+                  {
+                    "text": "Customer service"
+                  },
+                  {
+                    "text": "Project management"
+                  },
+                  {
+                    "text": "Bookkeeping"
+                  },
+                  {
+                    "text": "Digital marketing"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "outcomes",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Outcomes",
+                "note": "",
+                "items": [
+                  {
+                    "value": "78%",
+                    "label": "of learnership graduates employed within 6 months"
+                  },
+                  {
+                    "value": "2,400+",
+                    "label": "learners trained"
+                  },
+                  {
+                    "value": "35",
+                    "label": "employer partners"
+                  },
+                  {
+                    "value": "NQF 4–5",
+                    "label": "qualifications"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "courses",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Programmes",
+                "heading": "Choose your path",
+                "intro": "Short-course prices are from; learnerships are free to learners.",
+                "items": [
+                  {
+                    "title": "Learnerships",
+                    "text": "12 months, with a monthly stipend.",
+                    "image": "/images/templates/skills-academy/room-1600.webp",
+                    "imageAlt": "A full training room listening to the facilitator",
+                    "price": 0,
+                    "linkHref": "/learnerships"
+                  },
+                  {
+                    "title": "Short courses",
+                    "text": "Two to twelve weeks, part-time or full-time.",
+                    "image": "/images/templates/skills-academy/laptop-1600.webp",
+                    "imageAlt": "A trainee working on her laptop",
+                    "price": 0,
+                    "linkHref": "/courses"
+                  },
+                  {
+                    "title": "For employers",
+                    "text": "Train your staff; earn B-BBEE points.",
+                    "image": "/images/templates/skills-academy/talk-1600.webp",
+                    "imageAlt": "The facilitator answering a question",
+                    "price": 0,
+                    "linkHref": "/employers"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why Ikamva",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Accredited",
+                    "text": "MICT and Services SETA — certificates employers recognise."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Paid learnerships",
+                    "text": "A monthly stipend while you learn."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Real work",
+                    "text": "Placements with our 35 employer partners."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "facilitators",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Facilitators who’ve done the job",
+                "text": "Our facilitators have worked in IT support, offices and call centres. They teach what employers actually need, and they stay in touch long after you graduate.",
+                "image": "/images/templates/skills-academy/explain-1600.webp",
+                "imageAlt": "Explaining a key point",
+                "imageSide": "right",
+                "buttonLabel": "About us",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Facilitators",
+                "image2": "/images/templates/skills-academy/mic-1600.webp",
+                "image2Alt": "Opening an information session"
+              }
+            },
+            {
+              "id": "intakes",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Next intakes",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "IT Technical Support",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "NQF 5 learnership\n12 months, R3,500 stipend\nIntake: February 2027",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Apply",
+                    "buttonHref": "/apply"
+                  },
+                  {
+                    "name": "Business Administration",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "NQF 4 learnership\n12 months, R3,000 stipend\nIntake: March 2027",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Apply",
+                    "buttonHref": "/apply"
+                  },
+                  {
+                    "name": "Customer Service",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "NQF 4 short course\n8 weeks, part-time\nIntake: every month",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Apply",
+                    "buttonHref": "/apply"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Graduates say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Graduates"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Who can apply for a learnership?",
+                    "answer": "South Africans aged 18 to 35 with matric (Grade 12), who are not employed or studying."
+                  },
+                  {
+                    "question": "Do I pay anything?",
+                    "answer": "No — learnerships are funded by employers and the SETA, and pay you a stipend."
+                  },
+                  {
+                    "question": "Are certificates recognised?",
+                    "answer": "Yes — they’re SAQA-registered NQF qualifications."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Who can apply, costs and certificates.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "apply",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "The next intake is filling up.",
+                "text": "Apply online in ten minutes — bring your ID and matric certificate.",
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "layout": "photo",
+                "kicker": "Apply",
+                "image": "/images/templates/skills-academy/proud-1600.webp",
+                "imageAlt": "A graduate smiling in the library"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "learnerships",
+        "title": "Learnerships",
+        "slug": "learnerships",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -58,9 +387,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Enrol",
-                "buttonHref": "/enrol",
-                "sticky": true
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,69 +398,35 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Skills that get you hired",
-                "text": "Accredited short courses and learnerships — practical, affordable and taught by people from the industry.",
-                "primaryLabel": "Enrol",
-                "primaryHref": "/enrol",
-                "secondaryLabel": "Courses",
+                "layout": "measure",
+                "heading": "Learnerships",
+                "text": "Twelve months of training and work — with a monthly stipend.",
+                "primaryLabel": "Apply now",
+                "primaryHref": "/apply",
+                "secondaryLabel": "See courses",
                 "secondaryHref": "/courses",
                 "facts": [
                   {
-                    "text": "Next intake: add the date"
+                    "text": "Apply online"
                   },
                   {
-                    "text": "Certificates on completion"
+                    "text": "Assessment & interview"
+                  },
+                  {
+                    "text": "Train with a stipend"
+                  },
+                  {
+                    "text": "Work placement & certificate"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/skills-academy/hero-1600.webp",
-                    "alt": "Students in a practical workshop"
+                    "src": "/images/templates/skills-academy/room-1600.webp",
+                    "alt": "A full training room listening to the facilitator"
                   }
                 ],
-                "autoplay": false
-              }
-            },
-            {
-              "id": "courses",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Popular courses",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "IT end-user",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Computer skills for the office — 4 weeks",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Enrol",
-                    "buttonHref": "/enrol"
-                  },
-                  {
-                    "name": "Electrical basics",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Practical and theory — 3 months",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Enrol",
-                    "buttonHref": "/enrol"
-                  },
-                  {
-                    "name": "Business skills",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Start and run a small business — 6 weeks",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Enrol",
-                    "buttonHref": "/enrol"
-                  }
-                ]
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -138,24 +434,499 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "How it works",
+                "heading": "How a learnership works",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Choose a course",
-                    "text": "See dates, fees and requirements."
+                    "title": "Apply",
+                    "text": "ID, matric certificate and CV."
                   },
                   {
-                    "title": "Enrol",
-                    "text": "Apply online and bring your documents."
+                    "title": "Assess",
+                    "text": "A short test and an interview."
                   },
                   {
-                    "title": "Learn by doing",
-                    "text": "Practical classes with real equipment."
+                    "title": "Learn",
+                    "text": "Classes two days a week, work three days."
                   },
                   {
-                    "title": "Get certified",
-                    "text": "Assessment and a certificate."
+                    "title": "Qualify",
+                    "text": "An NQF certificate and a reference."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "who",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Who can apply",
+                "text": "South Africans aged 18 to 35 with matric, who are unemployed and not currently studying. Learners with disabilities are encouraged to apply — our centre is wheelchair accessible."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "courses",
+        "title": "Short courses",
+        "slug": "courses",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "Short courses",
+                "text": "Two to twelve weeks, part-time or full-time.",
+                "primaryLabel": "Apply now",
+                "primaryHref": "/apply",
+                "secondaryLabel": "See courses",
+                "secondaryHref": "/courses",
+                "facts": [
+                  {
+                    "text": "Apply online"
+                  },
+                  {
+                    "text": "Assessment & interview"
+                  },
+                  {
+                    "text": "Train with a stipend"
+                  },
+                  {
+                    "text": "Work placement & certificate"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/skills-academy/laptop-1600.webp",
+                    "alt": "A trainee working on her laptop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Short courses",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Customer service",
+                    "description": "NQF 4 skills programme.",
+                    "duration": "8 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Computer literacy",
+                    "description": "ICDL-aligned, beginner to confident.",
+                    "duration": "6 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "IT support basics",
+                    "description": "Hardware, networks and help desks.",
+                    "duration": "12 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bookkeeping",
+                    "description": "To trial balance, with Sage.",
+                    "duration": "10 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Project management",
+                    "description": "NQF 5 skills programme.",
+                    "duration": "12 weeks",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Digital marketing",
+                    "description": "Social, search and email.",
+                    "duration": "6 weeks",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "intakes",
+        "title": "Intakes",
+        "slug": "intakes",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "Intakes for 2027",
+                "text": "Learnerships start twice a year; short courses every month.",
+                "primaryLabel": "Apply now",
+                "primaryHref": "/apply",
+                "secondaryLabel": "See courses",
+                "secondaryHref": "/courses",
+                "facts": [
+                  {
+                    "text": "Apply online"
+                  },
+                  {
+                    "text": "Assessment & interview"
+                  },
+                  {
+                    "text": "Train with a stipend"
+                  },
+                  {
+                    "text": "Work placement & certificate"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/skills-academy/pair-1600.webp",
+                    "alt": "Two trainees working through a task"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "dates",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "2027 intakes",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "IT Technical Support",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "NQF 5 learnership\nApplications close 15 January\nStarts 3 February",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Apply",
+                    "buttonHref": "/apply"
+                  },
+                  {
+                    "name": "Business Administration",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "NQF 4 learnership\nApplications close 14 February\nStarts 3 March",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Apply",
+                    "buttonHref": "/apply"
+                  },
+                  {
+                    "name": "Short courses",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Every month\nPart-time evenings or Saturdays\nFull-time on request",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Apply",
+                    "buttonHref": "/apply"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "assess",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Assessment days",
+                "text": "Shortlisted applicants are invited to an assessment day: a 45-minute reading and numeracy test, a short computer task and a friendly interview. Bring your ID, matric certificate and a pen."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "employers",
+        "title": "Employers",
+        "slug": "employers",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "For employers",
+                "text": "Train staff and unemployed youth — and earn B-BBEE points.",
+                "primaryLabel": "Talk to us",
+                "primaryHref": "/apply",
+                "secondaryLabel": "See courses",
+                "secondaryHref": "/courses",
+                "facts": [
+                  {
+                    "text": "Apply online"
+                  },
+                  {
+                    "text": "Assessment & interview"
+                  },
+                  {
+                    "text": "Train with a stipend"
+                  },
+                  {
+                    "text": "Work placement & certificate"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/skills-academy/talk-1600.webp",
+                    "alt": "The facilitator answering a question"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "benefits",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What employers get",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "B-BBEE points",
+                    "text": "Skills development and YES programme credits."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Tax allowances",
+                    "text": "Section 12H learnership allowances."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Work-ready people",
+                    "text": "Graduates trained for your roles."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Employers"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "text": "We handle recruitment, SETA registration, training, assessment and reporting. You provide the workplace and a mentor; we provide everything else."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "measure",
+                "heading": "About Ikamva",
+                "text": "“Ikamva” means the future. We’ve trained Durban’s young people since 2012.",
+                "primaryLabel": "Apply now",
+                "primaryHref": "/apply",
+                "secondaryLabel": "See courses",
+                "secondaryHref": "/courses",
+                "facts": [
+                  {
+                    "text": "Apply online"
+                  },
+                  {
+                    "text": "Assessment & interview"
+                  },
+                  {
+                    "text": "Train with a stipend"
+                  },
+                  {
+                    "text": "Work placement & certificate"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/skills-academy/mic-1600.webp",
+                    "alt": "Opening an information session"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I was unemployed for two years after matric. A learnership changed my life, so I started Ikamva to do the same for others — and to make sure every learner leaves with a job, not just a certificate.",
+                "signature": "Sipho Ngubane, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "centre",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "At the academy",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/skills-academy/class-1600.webp",
+                    "alt": "A class in session"
+                  },
+                  {
+                    "src": "/images/templates/skills-academy/desk-1600.webp",
+                    "alt": "The facilitator at the front desk"
+                  },
+                  {
+                    "src": "/images/templates/skills-academy/books-1600.webp",
+                    "alt": "Signing books for trainees after a session"
+                  },
+                  {
+                    "src": "/images/templates/skills-academy/lead-1600.webp",
+                    "alt": "Leading a workshop"
+                  },
+                  {
+                    "src": "/images/templates/skills-academy/pair-1600.webp",
+                    "alt": "Two trainees working through a task"
+                  },
+                  {
+                    "src": "/images/templates/skills-academy/study-1600.webp",
+                    "alt": "Studying in the library"
                   }
                 ]
               }
@@ -169,54 +940,39 @@
                 "intro": "",
                 "items": [
                   {
-                    "name": "QCTO",
+                    "name": "MICT SETA",
                     "logo": "",
-                    "detail": "Add your accreditation number"
+                    "detail": "Accredited provider"
                   },
                   {
-                    "name": "SETA",
+                    "name": "Services SETA",
                     "logo": "",
-                    "detail": "Add the SETA and programme"
+                    "detail": "Accredited provider"
+                  },
+                  {
+                    "name": "QCTO",
+                    "logo": "",
+                    "detail": "Registered skills development provider"
                   }
                 ]
-              }
-            },
-            {
-              "id": "class",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Learn from people who do the work",
-                "text": "Introduce your trainers and the employers you work with.",
-                "image": "/images/templates/skills-academy/class-1600.webp",
-                "imageAlt": "A trainer with students at computers",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "employers",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "Where our graduates work",
-                "items": []
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
             }
           ]
         }
       },
       {
-        "key": "courses",
-        "title": "Courses",
-        "slug": "courses",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -228,56 +984,46 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Enrol",
-                "buttonHref": "/enrol",
-                "sticky": true
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "courses",
-              "type": "ServicesPrices",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Courses and fees",
-                "intro": "",
-                "note": "Ask about learnerships and bursaries.",
-                "items": [
+                "layout": "measure",
+                "heading": "FAQs",
+                "text": "Applying, stipends, certificates and placements.",
+                "primaryLabel": "Apply now",
+                "primaryHref": "/apply",
+                "secondaryLabel": "See courses",
+                "secondaryHref": "/courses",
+                "facts": [
                   {
-                    "name": "IT end-user",
-                    "description": "Office computer skills",
-                    "duration": "4 weeks",
-                    "price": 0,
-                    "from": false
+                    "text": "Apply online"
                   },
                   {
-                    "name": "Electrical basics",
-                    "description": "Practical and theory",
-                    "duration": "3 months",
-                    "price": 0,
-                    "from": false
+                    "text": "Assessment & interview"
                   },
                   {
-                    "name": "Welding",
-                    "description": "Practical",
-                    "duration": "8 weeks",
-                    "price": 0,
-                    "from": false
+                    "text": "Train with a stipend"
                   },
                   {
-                    "name": "Business skills",
-                    "description": "Start a small business",
-                    "duration": "6 weeks",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Hospitality",
-                    "description": "Food and service",
-                    "duration": "3 months",
-                    "price": 0,
-                    "from": false
+                    "text": "Work placement & certificate"
                   }
-                ]
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/skills-academy/coder-1600.webp",
+                    "alt": "A trainee concentrating at his laptop"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -288,16 +1034,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "What do I need to enrol?",
-                    "answer": "ID, highest qualification and proof of address."
+                    "question": "Who can apply?",
+                    "answer": "Ages 18–35, with matric, unemployed."
                   },
                   {
-                    "question": "Can I pay in instalments?",
-                    "answer": "Explain your payment options."
+                    "question": "Is there a cost?",
+                    "answer": "Learnerships are free; short courses have fees."
                   },
                   {
-                    "question": "Do you help find work?",
-                    "answer": "Describe job placement support."
+                    "question": "How much is the stipend?",
+                    "answer": "R3,000 to R3,500 a month."
+                  },
+                  {
+                    "question": "Are the certificates recognised?",
+                    "answer": "Yes, SAQA-registered."
+                  },
+                  {
+                    "question": "Do you guarantee a job?",
+                    "answer": "No, but 78% are employed within six months."
+                  },
+                  {
+                    "question": "Can I study part-time?",
+                    "answer": "Short courses, yes."
                   }
                 ]
               }
@@ -306,15 +1064,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
             }
           ]
         }
       },
       {
-        "key": "enrol",
-        "title": "Enrol",
-        "slug": "enrol",
+        "key": "apply",
+        "title": "Apply",
+        "slug": "apply",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -326,34 +1087,57 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Enrol",
-                "buttonHref": "/enrol",
-                "sticky": true
+                "buttonLabel": "Apply now",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "form",
-              "type": "Form",
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "purpose": "waiting_list",
-                "heading": "Enrol for the next intake",
-                "intro": "Choose a course and leave your details.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Enrol",
+                "heading": "Apply now",
+                "intro": "Ten minutes — we’ll contact you about the next assessment day.",
+                "services": [
+                  {
+                    "name": "IT Technical Support learnership"
+                  },
+                  {
+                    "name": "Business Administration learnership"
+                  },
+                  {
+                    "name": "Customer service course"
+                  },
+                  {
+                    "name": "Other short course"
+                  },
+                  {
+                    "name": "Employer enquiry"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my application",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Course",
+                    "label": "Highest qualification",
                     "type": "choice",
-                    "choices": "IT end-user, Electrical basics, Welding, Business skills, Hospitality",
+                    "choices": "Grade 12, Certificate, Diploma, Degree",
                     "required": "yes"
                   },
                   {
-                    "label": "Highest qualification",
-                    "type": "choice",
-                    "choices": "Grade 9, Grade 12, Diploma or degree",
+                    "label": "Your age",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "CV",
+                    "type": "file",
+                    "choices": "",
                     "required": "no"
                   }
                 ]
@@ -364,8 +1148,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the academy",
-                "intro": "Companies: ask about training your staff.",
+                "heading": "Visit us",
+                "intro": "Walk-ins welcome, weekdays.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -373,25 +1157,250 @@
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the campus",
-                "address": "",
-                "landmark": "",
-                "showMap": true
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "SETA-accredited short courses and learnerships in Durban — IT, business and customer service — with stipends, work placements and certificates employers recognise."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ikamva Skills Academy",
+      "place": "Durban",
+      "blocks": {
+        "home:courses": {
+          "items": [
+            {
+              "title": "Learnerships",
+              "text": "12 months, with a monthly stipend.",
+              "image": "/images/templates/skills-academy/room-1600.webp",
+              "imageAlt": "A full training room listening to the facilitator",
+              "price": 0,
+              "linkHref": "/learnerships"
+            },
+            {
+              "title": "Short courses",
+              "text": "Two to twelve weeks, part-time or full-time.",
+              "image": "/images/templates/skills-academy/laptop-1600.webp",
+              "imageAlt": "A trainee working on her laptop",
+              "price": 250000,
+              "linkHref": "/courses"
+            },
+            {
+              "title": "For employers",
+              "text": "Train your staff; earn B-BBEE points.",
+              "image": "/images/templates/skills-academy/talk-1600.webp",
+              "imageAlt": "The facilitator answering a question",
+              "price": 0,
+              "linkHref": "/employers"
+            }
+          ]
+        },
+        "home:intakes": {
+          "items": [
+            {
+              "name": "IT Technical Support",
+              "price": 0,
+              "from": false,
+              "inclusions": "NQF 5 learnership\n12 months, R3,500 stipend\nIntake: February 2027",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Apply",
+              "buttonHref": "/apply"
+            },
+            {
+              "name": "Business Administration",
+              "price": 0,
+              "from": false,
+              "inclusions": "NQF 4 learnership\n12 months, R3,000 stipend\nIntake: March 2027",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Apply",
+              "buttonHref": "/apply"
+            },
+            {
+              "name": "Customer Service",
+              "price": 250000,
+              "from": false,
+              "inclusions": "NQF 4 short course\n8 weeks, part-time\nIntake: every month",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Apply",
+              "buttonHref": "/apply"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "I went from unemployed to IT support at a bank in fourteen months.",
+              "name": "Sanele M.",
+              "detail": "IT learnership, 2025",
+              "rating": 5
+            },
+            {
+              "quote": "The stipend meant I could afford to study. The placement got me the job.",
+              "name": "Thandeka N.",
+              "detail": "Business admin, 2024",
+              "rating": 5
+            },
+            {
+              "quote": "We’ve hired eleven Ikamva graduates. They arrive ready to work.",
+              "name": "HR manager",
+              "detail": "Employer partner, Umhlanga",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        },
+        "learnerships:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        },
+        "courses:prices": {
+          "items": [
+            {
+              "name": "Customer service",
+              "description": "NQF 4 skills programme.",
+              "duration": "8 weeks",
+              "price": 250000,
+              "from": false
+            },
+            {
+              "name": "Computer literacy",
+              "description": "ICDL-aligned, beginner to confident.",
+              "duration": "6 weeks",
+              "price": 180000,
+              "from": false
+            },
+            {
+              "name": "IT support basics",
+              "description": "Hardware, networks and help desks.",
+              "duration": "12 weeks",
+              "price": 650000,
+              "from": false
+            },
+            {
+              "name": "Bookkeeping",
+              "description": "To trial balance, with Sage.",
+              "duration": "10 weeks",
+              "price": 480000,
+              "from": false
+            },
+            {
+              "name": "Project management",
+              "description": "NQF 5 skills programme.",
+              "duration": "12 weeks",
+              "price": 750000,
+              "from": false
+            },
+            {
+              "name": "Digital marketing",
+              "description": "Social, search and email.",
+              "duration": "6 weeks",
+              "price": 390000,
+              "from": false
+            }
+          ]
+        },
+        "courses:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        },
+        "intakes:dates": {
+          "items": [
+            {
+              "name": "IT Technical Support",
+              "price": 0,
+              "from": false,
+              "inclusions": "NQF 5 learnership\nApplications close 15 January\nStarts 3 February",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Apply",
+              "buttonHref": "/apply"
+            },
+            {
+              "name": "Business Administration",
+              "price": 0,
+              "from": false,
+              "inclusions": "NQF 4 learnership\nApplications close 14 February\nStarts 3 March",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Apply",
+              "buttonHref": "/apply"
+            },
+            {
+              "name": "Short courses",
+              "price": 0,
+              "from": false,
+              "inclusions": "Every month\nPart-time evenings or Saturdays\nFull-time on request",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Apply",
+              "buttonHref": "/apply"
+            }
+          ]
+        },
+        "intakes:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        },
+        "employers:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        },
+        "about:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        },
+        "faqs:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        },
+        "apply:contact": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "078 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": ""
+        },
+        "apply:footer": {
+          "address": "3rd Floor, 120 Anton Lembede Street, Durban",
+          "phone": "031 000 0058",
+          "whatsapp": "078 000 0058",
+          "email": "apply@ikamvaskills.co.za",
+          "hours": "Mon–Fri 08:00–16:30"
+        }
+      }
+    }
   }
 }

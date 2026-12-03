@@ -2493,41 +2493,177 @@
     }
   },
   "school-primary": {
-    "hero": {
-      "shows": "Learners working together in a bright classroom",
-      "search": "African primary school classroom"
+    "hands": {
+      "shows": "Hands up (landscape)",
+      "search": "classroom children raising hands teacher"
     },
-    "playground": {
-      "shows": "Children playing sport or games on the school field",
-      "search": "school children playing field Africa"
+    "teacher": {
+      "shows": "Our teachers (landscape)",
+      "search": "teacher high five pupil"
     },
-    "reading": {
-      "shows": "A teacher reading with a small group of learners",
-      "search": "teacher reading children"
+    "help": {
+      "shows": "In class (landscape)",
+      "search": "teacher helping pupils desks"
+    },
+    "desk": {
+      "shows": "Group work (portrait)",
+      "search": "children working desks classroom"
+    },
+    "board": {
+      "shows": "At the board (landscape)",
+      "search": "children whiteboard science"
+    },
+    "maths": {
+      "shows": "Maths (landscape)",
+      "search": "teacher maths whiteboard class"
+    },
+    "listen": {
+      "shows": "Listening (landscape)",
+      "search": "pupils listening teacher"
+    },
+    "write": {
+      "shows": "Writing (portrait)",
+      "search": "girl writing book classroom"
+    },
+    "friends": {
+      "shows": "Friends (landscape)",
+      "search": "children backpacks talking"
+    },
+    "work": {
+      "shows": "Together (landscape)",
+      "search": "children working together classroom"
+    },
+    "class": {
+      "shows": "Classroom (landscape)",
+      "search": "african classroom uniform"
+    },
+    "smile": {
+      "shows": "Smiles (landscape)",
+      "search": "african schoolgirls smiling desk"
+    },
+    "field": {
+      "shows": "Sport (landscape)",
+      "search": "children playing soccer field africa"
+    },
+    "play": {
+      "shows": "Break time (landscape)",
+      "search": "children playing field school"
     }
   },
   "school-high": {
     "hero": {
-      "shows": "High-school learners on campus, confident and smiling",
-      "search": "African high school students campus"
+      "shows": "Learners (landscape)",
+      "search": "african high school students smiling uniform"
     },
-    "lab": {
-      "shows": "Learners in a science lab or computer room",
-      "search": "students science lab Africa"
+    "row": {
+      "shows": "Assembly (landscape)",
+      "search": "students uniform hall row"
     },
-    "matric": {
-      "shows": "Matric learners celebrating results or a prize-giving",
-      "search": "students celebrating graduation Africa"
+    "bags": {
+      "shows": "Friends (landscape)",
+      "search": "african schoolgirls backpacks smiling"
+    },
+    "desks": {
+      "shows": "In class (landscape)",
+      "search": "african students desks classroom"
+    },
+    "class": {
+      "shows": "Classroom (landscape)",
+      "search": "african classroom students writing"
+    },
+    "study": {
+      "shows": "Studying (landscape)",
+      "search": "african students studying together"
+    },
+    "focus": {
+      "shows": "Exams (portrait)",
+      "search": "african students exam concentrating"
+    },
+    "hall": {
+      "shows": "Prize-giving (landscape)",
+      "search": "african students hall event"
+    },
+    "crowd": {
+      "shows": "Assembly (landscape)",
+      "search": "african students crowd assembly"
+    },
+    "side": {
+      "shows": "Listening (portrait)",
+      "search": "african students profile"
+    },
+    "grads": {
+      "shows": "Where they go next (landscape)",
+      "search": "african graduates celebrating gowns"
+    },
+    "capped": {
+      "shows": "Graduation (landscape)",
+      "search": "graduates caps gowns african"
+    },
+    "speech": {
+      "shows": "Speech day (portrait)",
+      "search": "speaker academic gown"
+    },
+    "ceremony": {
+      "shows": "Ceremony (landscape)",
+      "search": "graduation ceremony hall"
     }
   },
   "skills-academy": {
     "hero": {
-      "shows": "Students in a hands-on workshop (welding, electrical, IT or hospitality)",
-      "search": "vocational training students Africa"
+      "shows": "A training session (portrait)",
+      "search": "african trainer speaking trainees"
+    },
+    "room": {
+      "shows": "The training room (landscape)",
+      "search": "african classroom trainees uniform"
+    },
+    "talk": {
+      "shows": "Questions (landscape)",
+      "search": "trainer answering question class"
     },
     "class": {
-      "shows": "A trainer helping students at computers",
-      "search": "computer training class Africa"
+      "shows": "In session (landscape)",
+      "search": "training class african"
+    },
+    "desk": {
+      "shows": "The facilitator (landscape)",
+      "search": "african man speaking microphone desk"
+    },
+    "explain": {
+      "shows": "Explaining (portrait)",
+      "search": "african man explaining class"
+    },
+    "mic": {
+      "shows": "Info session (portrait)",
+      "search": "man microphone presentation"
+    },
+    "books": {
+      "shows": "Learning materials (landscape)",
+      "search": "trainees books signing"
+    },
+    "lead": {
+      "shows": "Workshop (portrait)",
+      "search": "trainer workshop presenting"
+    },
+    "laptop": {
+      "shows": "IT training (landscape)",
+      "search": "african woman laptop study"
+    },
+    "coder": {
+      "shows": "Coding (landscape)",
+      "search": "african man laptop study"
+    },
+    "pair": {
+      "shows": "Teamwork (landscape)",
+      "search": "african students laptop together"
+    },
+    "proud": {
+      "shows": "A graduate (landscape)",
+      "search": "smiling african man glasses"
+    },
+    "study": {
+      "shows": "Study (landscape)",
+      "search": "african woman studying library"
     }
   },
   "funeral-home": {

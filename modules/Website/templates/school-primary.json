@@ -3,28 +3,54 @@
   "key": "school-primary",
   "name": "Primary school",
   "position": 1,
-  "description": "Friendly and reassuring for parents: admissions, fees, school day and staff.",
+  "description": "Signature stamp: a primary school — two round photos and a turning “admissions open” stamp, the school day, academics and activities, fees, the staff and admissions step by step.",
   "definition": {
     "branding": {
-      "primary": "#1D4ED8",
-      "secondary": "#F59E0B",
+      "primary": "#7F1D1D",
+      "secondary": "#FBBF24",
       "font_pairing": "friendly",
-      "corners": "round"
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Our school",
+          "label": "Academics",
           "type": "page",
-          "page": "about"
+          "page": "academics"
+        },
+        {
+          "label": "Activities",
+          "type": "page",
+          "page": "activities"
+        },
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
         },
         {
           "label": "Admissions",
           "type": "page",
           "page": "admissions"
+        },
+        {
+          "label": "School tour",
+          "type": "page",
+          "page": "tour"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Primary school — admissions, fees and school life",
-        "seo_description": null,
+        "seo_title": "Primary school — {{business}}",
+        "seo_description": "Independent primary school for Grades R to 7: small classes, CAPS in English with Sepedi, aftercare until 17:30. Applications for 2027 are open.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,22 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Apply",
+                "buttonLabel": "Apply for 2027",
                 "buttonHref": "/admissions",
-                "sticky": true
-              }
-            },
-            {
-              "id": "promo",
-              "type": "PromotionBanner",
-              "version": 1,
-              "props": {
-                "text": "Applications for next year are open",
-                "linkLabel": "Apply now",
-                "linkHref": "/admissions",
-                "tone": "brand",
-                "starts": "",
-                "ends": ""
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -81,28 +95,108 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Where every child is known by name",
-                "text": "Small classes, caring teachers and a school day full of learning, sport and the arts.",
-                "primaryLabel": "Apply",
+                "layout": "bakery",
+                "heading": "Curious minds. Kind hearts.",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS in English with Sepedi, and teachers who know every child by name.",
+                "primaryLabel": "Apply for 2027",
                 "primaryHref": "/admissions",
-                "secondaryLabel": "Book a tour",
-                "secondaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
                 "facts": [
                   {
-                    "text": "Grade R to Grade 7"
+                    "text": "Admissions open for 2027"
                   },
                   {
-                    "text": "Aftercare until 17:30"
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/school-primary/hero-1600.webp",
-                    "alt": "Learners in a bright classroom"
+                    "src": "/images/templates/school-primary/hands-1600.webp",
+                    "alt": "A class with hands up to answer"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/teacher-1600.webp",
+                    "alt": "A teacher giving a high five"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Primary school · Polokwane"
+              }
+            },
+            {
+              "id": "subjects",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Reading"
+                  },
+                  {
+                    "text": "Maths"
+                  },
+                  {
+                    "text": "Sepedi"
+                  },
+                  {
+                    "text": "Natural sciences"
+                  },
+                  {
+                    "text": "Coding"
+                  },
+                  {
+                    "text": "Choir"
+                  },
+                  {
+                    "text": "Soccer"
+                  },
+                  {
+                    "text": "Netball"
+                  },
+                  {
+                    "text": "Chess"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "phases",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Our school",
+                "heading": "From Grade R to Grade 7",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Foundation phase",
+                    "text": "Grades R–3: reading, numbers and confidence.",
+                    "image": "/images/templates/school-primary/desk-1600.webp",
+                    "imageAlt": "Learners working at their desks",
+                    "price": 0,
+                    "linkHref": "/academics"
+                  },
+                  {
+                    "title": "Intermediate phase",
+                    "text": "Grades 4–6: subjects, projects and curiosity.",
+                    "image": "/images/templates/school-primary/board-1600.webp",
+                    "imageAlt": "Learners drawing a diagram on the board",
+                    "price": 0,
+                    "linkHref": "/academics"
+                  },
+                  {
+                    "title": "Senior phase",
+                    "text": "Grade 7: ready for high school.",
+                    "image": "/images/templates/school-primary/maths-1600.webp",
+                    "imageAlt": "A maths lesson at the whiteboard",
+                    "price": 0,
+                    "linkHref": "/academics"
+                  }
+                ]
               }
             },
             {
@@ -110,76 +204,138 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why parents choose us",
+                "heading": "Why Thabang",
                 "intro": "",
                 "items": [
                   {
                     "icon": "users",
                     "title": "Small classes",
-                    "text": "Teachers who know every learner."
+                    "text": "25 or fewer, with an assistant in Grades R–3."
                   },
                   {
-                    "icon": "star",
-                    "title": "Strong basics",
-                    "text": "Reading, maths and languages from Grade R."
+                    "icon": "award",
+                    "title": "Strong results",
+                    "text": "Our Grade 7s read and count above the national average."
                   },
                   {
                     "icon": "heart",
-                    "title": "Safe and caring",
-                    "text": "Secure grounds and a culture of respect."
+                    "title": "Every child known",
+                    "text": "A class teacher who stays with them for two years."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "principal",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A word from the principal",
+                "text": "Our job is to send every child to high school reading well, good with numbers, and kind. Visit on any school day and you’ll see what that looks like — busy classrooms, a full library and a field full of games at break.",
+                "image": "/images/templates/school-primary/help-1600.webp",
+                "imageAlt": "A teacher helping two learners at their desks",
+                "imageSide": "left",
+                "buttonLabel": "About the school",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Mrs M. Ramaphosa, principal",
+                "image2": "/images/templates/school-primary/listen-1600.webp",
+                "image2Alt": "Listening to the teacher"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Our school",
+                "note": "",
+                "items": [
+                  {
+                    "value": "480",
+                    "label": "learners"
+                  },
+                  {
+                    "value": "25",
+                    "label": "per class, at most"
+                  },
+                  {
+                    "value": "98%",
+                    "label": "Grade 7s into their first-choice high school"
+                  },
+                  {
+                    "value": "14",
+                    "label": "sports and clubs"
                   }
                 ]
               }
             },
             {
-              "id": "reading",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Learning that sticks",
-                "text": "Describe your approach: curriculum (CAPS or other), languages of teaching, reading programmes and support.",
-                "image": "/images/templates/school-primary/reading-1600.webp",
-                "imageAlt": "A teacher reading with learners",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "sport",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Sport, culture and play",
-                "text": "List extra-murals: soccer, netball, choir, chess, art — and when they run.",
-                "image": "/images/templates/school-primary/playground-1600.webp",
-                "imageAlt": "Children playing on the school field",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "apply",
+              "id": "day",
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "How to apply",
+                "heading": "A school day",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Book a tour",
-                    "text": "See the school and meet the principal."
+                    "title": "07:30",
+                    "text": "Gates open, morning assembly."
                   },
                   {
-                    "title": "Apply",
-                    "text": "Complete the form and bring documents."
+                    "title": "08:00",
+                    "text": "Lessons start."
                   },
                   {
-                    "title": "Confirmation",
-                    "text": "We confirm a place and the start date."
+                    "title": "14:00",
+                    "text": "Home time or aftercare."
+                  },
+                  {
+                    "title": "17:30",
+                    "text": "Aftercare closes."
                   }
                 ]
+              }
+            },
+            {
+              "id": "life",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "School life",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/class-1600.webp",
+                    "alt": "A busy classroom of learners in uniform"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/smile-1600.webp",
+                    "alt": "Two learners smiling at their desk"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/field-1600.webp",
+                    "alt": "Learners playing soccer on the field"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/work-1600.webp",
+                    "alt": "Working through a problem together"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/friends-1600.webp",
+                    "alt": "Two friends with their school bags"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/play-1600.webp",
+                    "alt": "Break time on the field"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "School life",
+                "linkLabel": "Activities",
+                "linkHref": "/activities"
               }
             },
             {
@@ -187,23 +343,71 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What parents say",
-                "items": []
+                "heading": "Parents say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Parents"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "When do applications for 2027 close?",
+                    "answer": "Applications are open now and close on 30 June, or when classes are full."
+                  },
+                  {
+                    "question": "Is there transport?",
+                    "answer": "Yes — school buses cover Bendor, Westenburg, Seshego and the city centre."
+                  },
+                  {
+                    "question": "Do you offer bursaries?",
+                    "answer": "A few each year, by application, for families who need help with fees."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Applications, transport and bursaries.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "apply",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Applications for 2027 are open.",
+                "text": "Book a tour, meet the teachers, then apply online.",
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/admissions",
+                "layout": "photo",
+                "kicker": "Admissions",
+                "image": "/images/templates/school-primary/field-1600.webp",
+                "imageAlt": "Learners playing soccer on the field"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
             }
           ]
         }
       },
       {
-        "key": "about",
-        "title": "Our school",
-        "slug": "about",
+        "key": "academics",
+        "title": "Academics",
+        "slug": "academics",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -215,47 +419,207 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Apply",
+                "buttonLabel": "Apply for 2027",
                 "buttonHref": "/admissions",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "ethos",
-              "type": "Text",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Our school",
-                "text": "Your history, values and what makes the school special."
+                "layout": "bakery",
+                "heading": "Academics",
+                "text": "CAPS, taught well — with reading at the heart of it.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
+                "facts": [
+                  {
+                    "text": "Admissions open for 2027"
+                  },
+                  {
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/board-1600.webp",
+                    "alt": "Learners drawing a diagram on the board"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/maths-1600.webp",
+                    "alt": "A maths lesson at the whiteboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "phases",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Our staff",
-                "intro": "Principal, teachers and support staff.",
-                "people": []
-              }
-            },
-            {
-              "id": "accreditations",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Registered",
+                "heading": "Three phases",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Department of Basic Education",
-                    "logo": "",
-                    "detail": "Add your registration number"
+                    "icon": "smile",
+                    "title": "Foundation, Grades R–3",
+                    "text": "Phonics, reading every day, numbers through play."
                   },
                   {
-                    "name": "Umalusi / ISASA",
-                    "logo": "",
-                    "detail": "If applicable"
+                    "icon": "star",
+                    "title": "Intermediate, Grades 4–6",
+                    "text": "Maths, science, languages and projects."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Senior, Grade 7",
+                    "text": "Study skills and high-school readiness."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Phases"
+              }
+            },
+            {
+              "id": "languages",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Languages",
+                "text": "English is the language of learning; every child also learns Sepedi from Grade R, and Afrikaans as an additional language from Grade 4."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "activities",
+        "title": "Activities",
+        "slug": "activities",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/admissions",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Sport, clubs & culture",
+                "text": "Fourteen activities every afternoon.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
+                "facts": [
+                  {
+                    "text": "Admissions open for 2027"
+                  },
+                  {
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/field-1600.webp",
+                    "alt": "Learners playing soccer on the field"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/play-1600.webp",
+                    "alt": "Break time on the field"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "clubs",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Afternoons",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Sport",
+                    "text": "Soccer, netball, athletics and cricket."
+                  },
+                  {
+                    "icon": "flower",
+                    "title": "Culture",
+                    "text": "Choir, traditional dance, drama and art."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Clubs",
+                    "text": "Chess, coding, eco-club and reading club."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Activities"
+              }
+            },
+            {
+              "id": "fun",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Activities",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/field-1600.webp",
+                    "alt": "Learners playing soccer on the field"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/play-1600.webp",
+                    "alt": "Break time on the field"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/friends-1600.webp",
+                    "alt": "Two friends with their school bags"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/work-1600.webp",
+                    "alt": "Working through a problem together"
                   }
                 ]
               }
@@ -264,7 +628,145 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/admissions",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Fees for 2027",
+                "text": "Clear annual fees, payable monthly over 11 months.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
+                "facts": [
+                  {
+                    "text": "Admissions open for 2027"
+                  },
+                  {
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/class-1600.webp",
+                    "alt": "A busy classroom of learners in uniform"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/smile-1600.webp",
+                    "alt": "Two learners smiling at their desk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Fees for 2027",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Grade R",
+                    "description": "Per month, 11 months.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Grades 1–3",
+                    "description": "Per month, 11 months.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Grades 4–7",
+                    "description": "Per month, 11 months.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Aftercare",
+                    "description": "Until 17:30, with homework help.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Transport",
+                    "description": "Per month, by route.",
+                    "duration": "monthly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Application fee",
+                    "description": "Once-off, non-refundable.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Fees"
+              }
+            },
+            {
+              "id": "discounts",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Discounts",
+                "text": "5% off for a second child, 10% for a third, and 5% off the year’s fees if paid in full in January."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
             }
           ]
         }
@@ -284,90 +786,405 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Apply",
+                "buttonLabel": "Apply for 2027",
                 "buttonHref": "/admissions",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "fees",
-              "type": "Packages",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Admissions for 2027",
+                "text": "Tour, apply, meet us — usually decided within three weeks.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
+                "facts": [
+                  {
+                    "text": "Admissions open for 2027"
+                  },
+                  {
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/help-1600.webp",
+                    "alt": "A teacher helping two learners at their desks"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/listen-1600.webp",
+                    "alt": "Listening to the teacher"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "School fees",
-                "intro": "Ask about sibling discounts and payment plans.",
+                "heading": "How to apply",
+                "intro": "",
                 "items": [
                   {
-                    "name": "Grade R",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Per year, payable monthly",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Apply",
-                    "buttonHref": "/admissions"
+                    "title": "Tour",
+                    "text": "See the school on a normal day."
                   },
                   {
-                    "name": "Grades 1–3",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Per year",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Apply",
-                    "buttonHref": "/admissions"
+                    "title": "Apply",
+                    "text": "Online, with the documents below."
                   },
                   {
-                    "name": "Grades 4–7",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Per year",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Apply",
-                    "buttonHref": "/admissions"
+                    "title": "Meet",
+                    "text": "A friendly visit for your child."
+                  },
+                  {
+                    "title": "Offer",
+                    "text": "Within three weeks."
                   }
                 ]
               }
             },
             {
-              "id": "form",
-              "type": "Form",
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "purpose": "waiting_list",
-                "heading": "Apply or book a tour",
-                "intro": "Tell us about your child.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Send",
+                "heading": "Apply for 2027",
+                "intro": "We’ll email the document list and confirm a meeting.",
+                "services": [
+                  {
+                    "name": "Grade R"
+                  },
+                  {
+                    "name": "Grade 1"
+                  },
+                  {
+                    "name": "Grade 2"
+                  },
+                  {
+                    "name": "Grade 3"
+                  },
+                  {
+                    "name": "Grade 4"
+                  },
+                  {
+                    "name": "Grade 5"
+                  },
+                  {
+                    "name": "Grade 6"
+                  },
+                  {
+                    "name": "Grade 7"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my application",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Child’s name",
+                    "label": "Child’s full name",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Grade applying for",
-                    "type": "choice",
-                    "choices": "Grade R, 1, 2, 3, 4, 5, 6, 7",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Year",
+                    "label": "Current school",
                     "type": "short",
                     "choices": "",
-                    "required": "yes"
+                    "required": "no"
                   },
                   {
-                    "label": "I’d like to",
-                    "type": "choice",
-                    "choices": "Apply, Book a tour",
-                    "required": "yes"
+                    "label": "Latest report",
+                    "type": "file",
+                    "choices": "",
+                    "required": "no"
                   }
                 ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "tour",
+        "title": "School tour",
+        "slug": "tour",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/admissions",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "Book a school tour",
+                "text": "Tuesdays and Thursdays at 08:30, during a normal school day.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
+                "facts": [
+                  {
+                    "text": "Admissions open for 2027"
+                  },
+                  {
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/friends-1600.webp",
+                    "alt": "Two friends with their school bags"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/write-1600.webp",
+                    "alt": "A learner writing in her book"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "book-online",
+              "type": "BookOnline",
+              "version": 1,
+              "props": {
+                "mode": "appointments",
+                "heading": "Book a tour",
+                "intro": "Choose a morning that suits you.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Opposite the hospital, next to the library.",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/admissions",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "About Thabang",
+                "text": "“Thabang” means rejoice. We’ve taught Polokwane’s children since 1998.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
+                "facts": [
+                  {
+                    "text": "Admissions open for 2027"
+                  },
+                  {
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/teacher-1600.webp",
+                    "alt": "A teacher giving a high five"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/smile-1600.webp",
+                    "alt": "Two learners smiling at their desk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "Thabang started with 40 learners in a church hall. Today we have 480, a library, a science room and a field — and still the same idea: small classes, high expectations and a lot of joy.",
+                "signature": "Mrs M. Ramaphosa, principal",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Department of Education",
+                    "logo": "",
+                    "detail": "Registered independent school"
+                  },
+                  {
+                    "name": "ISASA",
+                    "logo": "",
+                    "detail": "Member"
+                  },
+                  {
+                    "name": "Umalusi",
+                    "logo": "",
+                    "detail": "Grade R–7 programme"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/admissions",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bakery",
+                "heading": "FAQs",
+                "text": "Applications, fees, uniform and transport.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/admissions",
+                "secondaryLabel": "Book a school tour",
+                "secondaryHref": "/tour",
+                "facts": [
+                  {
+                    "text": "Admissions open for 2027"
+                  },
+                  {
+                    "text": "Grades R to 7"
+                  },
+                  {
+                    "text": "Classes of 25 or fewer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-primary/work-1600.webp",
+                    "alt": "Working through a problem together"
+                  },
+                  {
+                    "src": "/images/templates/school-primary/desk-1600.webp",
+                    "alt": "Learners working at their desks"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -375,45 +1192,206 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions parents ask",
+                "heading": "Questions",
                 "items": [
                   {
-                    "question": "What documents do I need?",
-                    "answer": "Birth certificate, immunisation card, last report and proof of address."
+                    "question": "When do applications close?",
+                    "answer": "30 June, or when full."
                   },
                   {
                     "question": "Is there aftercare?",
-                    "answer": "Yes, until 17:30 on school days."
+                    "answer": "Yes, until 17:30."
                   },
                   {
-                    "question": "Do you offer transport?",
-                    "answer": "Say whether you have school transport."
+                    "question": "Where do we buy uniform?",
+                    "answer": "At the school shop, Tuesdays and Thursdays."
+                  },
+                  {
+                    "question": "Is there transport?",
+                    "answer": "Yes, four routes."
+                  },
+                  {
+                    "question": "Do you offer bursaries?",
+                    "answer": "A few each year."
+                  },
+                  {
+                    "question": "Is there a waiting list?",
+                    "answer": "For Grade R and Grade 1, usually."
                   }
                 ]
-              }
-            },
-            {
-              "id": "contact",
-              "type": "Contact",
-              "version": 1,
-              "props": {
-                "heading": "Contact the school office",
-                "intro": "Office hours 07:30–15:00.",
-                "address": "",
-                "phone": "",
-                "whatsapp": "",
-                "email": ""
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "An independent primary school in Polokwane for Grades R to 7 — small classes, CAPS with English and Sepedi, and aftercare until 17:30."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Thabang Primary School",
+      "place": "Polokwane",
+      "blocks": {
+        "home:phases": {
+          "items": [
+            {
+              "title": "Foundation phase",
+              "text": "Grades R–3: reading, numbers and confidence.",
+              "image": "/images/templates/school-primary/desk-1600.webp",
+              "imageAlt": "Learners working at their desks",
+              "price": 0,
+              "linkHref": "/academics"
+            },
+            {
+              "title": "Intermediate phase",
+              "text": "Grades 4–6: subjects, projects and curiosity.",
+              "image": "/images/templates/school-primary/board-1600.webp",
+              "imageAlt": "Learners drawing a diagram on the board",
+              "price": 0,
+              "linkHref": "/academics"
+            },
+            {
+              "title": "Senior phase",
+              "text": "Grade 7: ready for high school.",
+              "image": "/images/templates/school-primary/maths-1600.webp",
+              "imageAlt": "A maths lesson at the whiteboard",
+              "price": 0,
+              "linkHref": "/academics"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "My son was shy in Grade R. He’s now reading the class news at assembly.",
+              "name": "Mrs Mokgalaka",
+              "detail": "Grade 3 parent",
+              "rating": 5
+            },
+            {
+              "quote": "Small classes really make the difference. The teachers know my children properly.",
+              "name": "Mr Nkuna",
+              "detail": "Grade 2 and 5 parent",
+              "rating": 5
+            },
+            {
+              "quote": "Aftercare with homework help means our evenings are family time again.",
+              "name": "The Maphutha family",
+              "detail": "Grade 4 parents",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        },
+        "academics:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        },
+        "activities:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        },
+        "fees:fees": {
+          "items": [
+            {
+              "name": "Grade R",
+              "description": "Per month, 11 months.",
+              "duration": "monthly",
+              "price": 265000,
+              "from": false
+            },
+            {
+              "name": "Grades 1–3",
+              "description": "Per month, 11 months.",
+              "duration": "monthly",
+              "price": 295000,
+              "from": false
+            },
+            {
+              "name": "Grades 4–7",
+              "description": "Per month, 11 months.",
+              "duration": "monthly",
+              "price": 325000,
+              "from": false
+            },
+            {
+              "name": "Aftercare",
+              "description": "Until 17:30, with homework help.",
+              "duration": "monthly",
+              "price": 85000,
+              "from": false
+            },
+            {
+              "name": "Transport",
+              "description": "Per month, by route.",
+              "duration": "monthly",
+              "price": 65000,
+              "from": true
+            },
+            {
+              "name": "Application fee",
+              "description": "Once-off, non-refundable.",
+              "duration": "",
+              "price": 35000,
+              "from": false
+            }
+          ]
+        },
+        "fees:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        },
+        "admissions:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        },
+        "tour:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        },
+        "about:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        },
+        "faqs:footer": {
+          "address": "18 Hospital Street, Polokwane",
+          "phone": "015 000 0058",
+          "whatsapp": "076 000 0058",
+          "email": "admissions@thabangprimary.co.za",
+          "hours": "School: Mon–Fri 07:30–14:00\nOffice: Mon–Fri 07:00–16:00"
+        }
+      }
+    }
   }
 }

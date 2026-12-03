@@ -39,6 +39,7 @@ const UPGRADED_DESIGNS = [
     'cleaning-home', 'cleaning-commercial', 'cleaning-specialist',
     'estate-agency', 'property-development', 'rentals-management',
     'education-tutor', 'education-early-learning', 'education-driving-school',
+    'school-primary', 'school-high', 'skills-academy',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */

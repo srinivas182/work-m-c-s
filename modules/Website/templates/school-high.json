@@ -3,13 +3,14 @@
   "key": "school-high",
   "name": "High school & college",
   "position": 2,
-  "description": "Confident and achievement-led: subjects, results, campus and applications.",
+  "description": "Signature impact: a high school — the promise set huge over a photo with matric results, subjects and streams, results year by year, sport and culture, boarding, fees and applications.",
   "definition": {
     "branding": {
-      "primary": "#7F1D1D",
-      "secondary": "#CA8A04",
-      "font_pairing": "editorial",
-      "corners": "square"
+      "primary": "#581C87",
+      "secondary": "#EAB308",
+      "font_pairing": "classic",
+      "corners": "square",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -19,12 +20,42 @@
           "page": "academics"
         },
         {
-          "label": "Apply",
+          "label": "Results",
           "type": "page",
-          "page": "apply"
+          "page": "results"
+        },
+        {
+          "label": "Sport & culture",
+          "type": "page",
+          "page": "life"
+        },
+        {
+          "label": "Boarding",
+          "type": "page",
+          "page": "boarding"
+        },
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Apply",
+          "type": "page",
+          "page": "apply"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "High school — subjects, results and admissions",
-        "seo_description": null,
+        "seo_title": "High school — {{business}}",
+        "seo_description": "Independent high school for Grades 8–12: 100% matric pass rate four years running, IEB and CAPS streams, boarding and scholarships. Apply for 2027.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +89,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Apply",
+                "buttonLabel": "Apply for 2027",
                 "buttonHref": "/apply",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,109 +100,277 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Ready for what comes next",
-                "text": "Strong academics, sport and leadership — preparing learners for university, college and work.",
-                "primaryLabel": "Apply",
+                "layout": "impact",
+                "heading": "Ready for anything.",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — high expectations, small classes, boarding for boys and girls, and a matric class that goes on to university.",
+                "primaryLabel": "Apply for 2027",
                 "primaryHref": "/apply",
-                "secondaryLabel": "Subjects",
-                "secondaryHref": "/academics",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
                 "facts": [
                   {
-                    "text": "Grades 8–12"
+                    "text": "100% matric pass, four years running"
                   },
                   {
-                    "text": "Open day every term"
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/school-high/hero-1600.webp",
-                    "alt": "High school learners on campus"
+                    "alt": "Learners laughing together in the hall"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "High school · Mthatha"
               }
             },
             {
-              "id": "results",
-              "type": "Text",
+              "id": "subjects",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Our results",
-                "text": "Share last year’s matric results: pass rate, bachelor passes and distinctions — and where learners went next."
-              }
-            },
-            {
-              "id": "lab",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Facilities",
-                "text": "Labs, computer centre, library and sports fields — tell parents what learners use every day.",
-                "image": "/images/templates/school-high/lab-1600.webp",
-                "imageAlt": "Learners in a science laboratory",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "streams",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Subject streams",
-                "intro": "",
                 "items": [
                   {
-                    "icon": "star",
-                    "title": "Science",
-                    "text": "Maths, physical and life sciences."
+                    "text": "Mathematics"
                   },
                   {
-                    "icon": "users",
-                    "title": "Commerce",
-                    "text": "Accounting, business and economics."
+                    "text": "Physical Sciences"
                   },
                   {
-                    "icon": "sparkles",
-                    "title": "Humanities and arts",
-                    "text": "History, geography, languages and visual arts."
+                    "text": "Life Sciences"
+                  },
+                  {
+                    "text": "Accounting"
+                  },
+                  {
+                    "text": "Information Technology"
+                  },
+                  {
+                    "text": "History"
+                  },
+                  {
+                    "text": "isiXhosa"
+                  },
+                  {
+                    "text": "Visual Arts"
                   }
                 ]
               }
             },
             {
-              "id": "matric",
-              "type": "ImageText",
+              "id": "results",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "Celebrating achievement",
-                "text": "Prize-giving, matric results and alumni — show what learners go on to do.",
-                "image": "/images/templates/school-high/matric-1600.webp",
-                "imageAlt": "Matric learners celebrating results",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Class of 2025",
+                "note": "Results for the class of 2025 (IEB and CAPS combined).",
+                "items": [
+                  {
+                    "value": "100%",
+                    "label": "pass rate"
+                  },
+                  {
+                    "value": "86%",
+                    "label": "bachelor passes"
+                  },
+                  {
+                    "value": "142",
+                    "label": "distinctions"
+                  },
+                  {
+                    "value": "11",
+                    "label": "learners in the top 1% nationally"
+                  }
+                ]
               }
             },
             {
-              "id": "openday",
+              "id": "streams",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Learning",
+                "heading": "Two streams, one school",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "IEB stream",
+                    "text": "For learners heading to competitive degrees.",
+                    "image": "/images/templates/school-high/class-1600.webp",
+                    "imageAlt": "A full classroom at work",
+                    "price": 0,
+                    "linkHref": "/academics"
+                  },
+                  {
+                    "title": "CAPS stream",
+                    "text": "The national curriculum, taught to the highest standard.",
+                    "image": "/images/templates/school-high/desks-1600.webp",
+                    "imageAlt": "Two learners at their desks",
+                    "price": 0,
+                    "linkHref": "/academics"
+                  },
+                  {
+                    "title": "Boarding",
+                    "text": "Weekly and full boarding for Grades 8–12.",
+                    "image": "/images/templates/school-high/bags-1600.webp",
+                    "imageAlt": "Friends with their school bags after assembly",
+                    "price": 0,
+                    "linkHref": "/boarding"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why St Bart’s",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Results",
+                    "text": "A 100% pass rate four years running."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Classes of 28",
+                    "text": "And teachers who stay after school to help."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Boarding",
+                    "text": "Safe, supervised and with evening study."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "head",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "From the headmaster",
+                "text": "We expect a great deal from our learners, and we give a great deal back: evening study, Saturday classes before exams, sport every afternoon and a teacher who knows their name. The results follow.",
+                "image": "/images/templates/school-high/study-1600.webp",
+                "imageAlt": "Learners working through a paper together",
+                "imageSide": "right",
+                "buttonLabel": "About the college",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Mr L. Mbeki, headmaster",
+                "image2": "/images/templates/school-high/focus-1600.webp",
+                "image2Alt": "Concentrating on a test"
+              }
+            },
+            {
+              "id": "life",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "College life",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/row-1600.webp",
+                    "alt": "A row of learners in their whites in the hall"
+                  },
+                  {
+                    "src": "/images/templates/school-high/crowd-1600.webp",
+                    "alt": "Learners gathered for assembly"
+                  },
+                  {
+                    "src": "/images/templates/school-high/hall-1600.webp",
+                    "alt": "The hall during a prize-giving"
+                  },
+                  {
+                    "src": "/images/templates/school-high/side-1600.webp",
+                    "alt": "A learner listening in assembly"
+                  },
+                  {
+                    "src": "/images/templates/school-high/bags-1600.webp",
+                    "alt": "Friends with their school bags after assembly"
+                  },
+                  {
+                    "src": "/images/templates/school-high/capped-1600.webp",
+                    "alt": "Graduates in caps and gowns"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Life at St Bart’s",
+                "linkLabel": "Sport & culture",
+                "linkHref": "/life"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Old students say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Alumni"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "When are entrance assessments?",
+                    "answer": "In May and August for the following year."
+                  },
+                  {
+                    "question": "Can learners join in Grade 10?",
+                    "answer": "Yes, if there’s space — subject choices are made in Grade 9."
+                  },
+                  {
+                    "question": "Are there scholarships?",
+                    "answer": "Academic, sport and needs-based scholarships every year."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Assessments, joining and scholarships.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "apply",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Come to an open day",
-                "text": "Meet teachers, see the campus and ask your questions.",
-                "buttonLabel": "Book a place",
-                "buttonHref": "/apply"
+                "heading": "Applications for 2027 are open.",
+                "text": "Entrance assessments in May and August.",
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/apply",
+                "layout": "photo",
+                "kicker": "Admissions",
+                "image": "/images/templates/school-high/grads-1600.webp",
+                "imageAlt": "Old students celebrating their graduation"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
             }
           ]
         }
@@ -190,73 +390,717 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Apply",
+                "buttonLabel": "Apply for 2027",
                 "buttonHref": "/apply",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "curriculum",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Academics",
+                "text": "IEB and CAPS streams, with 22 subjects to choose from.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
+                "facts": [
+                  {
+                    "text": "100% matric pass, four years running"
+                  },
+                  {
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/class-1600.webp",
+                    "alt": "A full classroom at work"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "streams",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Streams",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "star",
+                    "title": "IEB",
+                    "text": "Independent Examinations Board — for competitive degrees."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "CAPS",
+                    "text": "The national curriculum, taught to the highest standard."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Extra support",
+                    "text": "Evening study and Saturday classes before exams."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Streams"
+              }
+            },
+            {
+              "id": "choices",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Curriculum",
-                "text": "CAPS or IEB, languages, subject choices in Grade 10, and extra support."
-              }
-            },
-            {
-              "id": "timetable",
-              "type": "ClassTimetable",
-              "version": 1,
-              "props": {
-                "heading": "Extra lessons",
-                "intro": "Free extra classes for matrics.",
-                "note": "Times may change in exam season.",
-                "bookLabel": "",
-                "bookHref": "",
-                "classes": [
-                  {
-                    "day": "Monday",
-                    "start": "14:30",
-                    "end": "15:30",
-                    "name": "Maths support",
-                    "instructor": "",
-                    "level": "All levels"
-                  },
-                  {
-                    "day": "Wednesday",
-                    "start": "14:30",
-                    "end": "15:30",
-                    "name": "Physical sciences",
-                    "instructor": "",
-                    "level": "All levels"
-                  },
-                  {
-                    "day": "Saturday",
-                    "start": "08:00",
-                    "end": "11:00",
-                    "name": "Matric revision",
-                    "instructor": "",
-                    "level": "Advanced"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "team",
-              "type": "Team",
-              "version": 1,
-              "props": {
-                "heading": "Heads of department",
-                "intro": "",
-                "people": []
+                "heading": "Subject choices",
+                "text": "Grade 9 learners choose their subjects with their parents, class teacher and our careers adviser. Maths, physical science and IT are offered in both streams; accounting, history, geography, visual arts and isiXhosa home language too."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "results",
+        "title": "Results",
+        "slug": "results",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Matric results",
+                "text": "A 100% pass rate four years running.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
+                "facts": [
+                  {
+                    "text": "100% matric pass, four years running"
+                  },
+                  {
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/focus-1600.webp",
+                    "alt": "Concentrating on a test"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "history",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Year by year",
+                "note": "",
+                "items": [
+                  {
+                    "value": "2025",
+                    "label": "100% · 86% bachelor"
+                  },
+                  {
+                    "value": "2024",
+                    "label": "100% · 83% bachelor"
+                  },
+                  {
+                    "value": "2023",
+                    "label": "100% · 81% bachelor"
+                  },
+                  {
+                    "value": "2022",
+                    "label": "100% · 79% bachelor"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "next",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Where they go next",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/grads-1600.webp",
+                    "alt": "Old students celebrating their graduation"
+                  },
+                  {
+                    "src": "/images/templates/school-high/capped-1600.webp",
+                    "alt": "Graduates in caps and gowns"
+                  },
+                  {
+                    "src": "/images/templates/school-high/ceremony-1600.webp",
+                    "alt": "A graduation ceremony in the hall"
+                  },
+                  {
+                    "src": "/images/templates/school-high/speech-1600.webp",
+                    "alt": "A guest speaker at prize-giving"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "life",
+        "title": "Sport & culture",
+        "slug": "life",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Sport & culture",
+                "text": "Sport every afternoon; choir, debating and drama every week.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
+                "facts": [
+                  {
+                    "text": "100% matric pass, four years running"
+                  },
+                  {
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/crowd-1600.webp",
+                    "alt": "Learners gathered for assembly"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "life",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "After school",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Sport",
+                    "text": "Rugby, soccer, netball, athletics, cricket and chess."
+                  },
+                  {
+                    "icon": "flower",
+                    "title": "Culture",
+                    "text": "Choir, drama, debating and traditional dance."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Service",
+                    "text": "Reading clubs at three local primary schools."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Life"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "boarding",
+        "title": "Boarding",
+        "slug": "boarding",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Boarding",
+                "text": "Weekly and full boarding for boys and girls.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
+                "facts": [
+                  {
+                    "text": "100% matric pass, four years running"
+                  },
+                  {
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/bags-1600.webp",
+                    "alt": "Friends with their school bags after assembly"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "board",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Boarding life",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "shield",
+                    "title": "Safe",
+                    "text": "House parents live on site; 24-hour security."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Evening study",
+                    "text": "Supervised, every weeknight."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Meals",
+                    "text": "Three meals a day, cooked on site."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Boarding"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Fees for 2027",
+                "text": "Tuition and boarding, payable termly or monthly.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
+                "facts": [
+                  {
+                    "text": "100% matric pass, four years running"
+                  },
+                  {
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/desks-1600.webp",
+                    "alt": "Two learners at their desks"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Fees for 2027",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Tuition, CAPS stream",
+                    "description": "Per year.",
+                    "duration": "yearly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Tuition, IEB stream",
+                    "description": "Per year, including IEB fees.",
+                    "duration": "yearly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Weekly boarding",
+                    "description": "Per year, Monday to Friday.",
+                    "duration": "yearly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Full boarding",
+                    "description": "Per year.",
+                    "duration": "yearly",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Application & assessment",
+                    "description": "Once-off.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Fees"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "About St Bart’s",
+                "text": "Founded in 1962; co-educational since 1994.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
+                "facts": [
+                  {
+                    "text": "100% matric pass, four years running"
+                  },
+                  {
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/hall-1600.webp",
+                    "alt": "The hall during a prize-giving"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "St Bartholomew’s began as a small mission school with one classroom. Sixty years on, we still believe the same thing: give young people high standards and real care, and they’ll surprise you.",
+                "signature": "Mr L. Mbeki, headmaster",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Department of Education",
+                    "logo": "",
+                    "detail": "Registered independent school"
+                  },
+                  {
+                    "name": "IEB",
+                    "logo": "",
+                    "detail": "Examination centre"
+                  },
+                  {
+                    "name": "Umalusi",
+                    "logo": "",
+                    "detail": "Accredited"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Apply for 2027",
+                "buttonHref": "/apply",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "FAQs",
+                "text": "Assessments, streams, boarding and scholarships.",
+                "primaryLabel": "Apply for 2027",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Our results",
+                "secondaryHref": "/results",
+                "facts": [
+                  {
+                    "text": "100% matric pass, four years running"
+                  },
+                  {
+                    "text": "86% bachelor passes"
+                  },
+                  {
+                    "text": "IEB & CAPS streams"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/school-high/side-1600.webp",
+                    "alt": "A learner listening in assembly"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "When are assessments?",
+                    "answer": "May and August."
+                  },
+                  {
+                    "question": "IEB or CAPS?",
+                    "answer": "Both streams are offered."
+                  },
+                  {
+                    "question": "Is boarding compulsory?",
+                    "answer": "No."
+                  },
+                  {
+                    "question": "Are there scholarships?",
+                    "answer": "Yes, every year."
+                  },
+                  {
+                    "question": "Is there transport?",
+                    "answer": "For day learners within Mthatha."
+                  },
+                  {
+                    "question": "What languages are taught?",
+                    "answer": "English, isiXhosa and Afrikaans."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
             }
           ]
         }
@@ -276,98 +1120,60 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Apply",
+                "buttonLabel": "Apply for 2027",
                 "buttonHref": "/apply",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "steps",
-              "type": "Steps",
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Applying",
-                "intro": "",
-                "items": [
+                "heading": "Apply for 2027",
+                "intro": "We’ll confirm an assessment date and the documents we need.",
+                "services": [
                   {
-                    "title": "Open day",
-                    "text": "Visit and meet us."
+                    "name": "Grade 8"
                   },
                   {
-                    "title": "Application",
-                    "text": "Submit the form and documents."
+                    "name": "Grade 9"
                   },
                   {
-                    "title": "Assessment",
-                    "text": "A short assessment and interview."
+                    "name": "Grade 10"
                   },
                   {
-                    "title": "Offer",
-                    "text": "We confirm a place in writing."
+                    "name": "Grade 11"
                   }
-                ]
-              }
-            },
-            {
-              "id": "fees",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Fees",
-                "intro": "Ask about bursaries and payment plans.",
-                "items": [
-                  {
-                    "name": "Grades 8–9",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Per year",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Apply",
-                    "buttonHref": "/apply"
-                  },
-                  {
-                    "name": "Grades 10–12",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Per year",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Apply",
-                    "buttonHref": "/apply"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "form",
-              "type": "Form",
-              "version": 1,
-              "props": {
-                "purpose": "waiting_list",
-                "heading": "Apply",
-                "intro": "Tell us about the learner.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Apply",
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my application",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Learner’s name",
+                    "label": "Learner’s full name",
                     "type": "short",
                     "choices": "",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Grade applying for",
-                    "type": "choice",
-                    "choices": "Grade 8, 9, 10, 11, 12",
                     "required": "yes"
                   },
                   {
                     "label": "Current school",
                     "type": "short",
                     "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Latest report",
+                    "type": "file",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Boarding?",
+                    "type": "choice",
+                    "choices": "Day learner, Weekly boarding, Full boarding",
                     "required": "no"
                   }
                 ]
@@ -379,7 +1185,7 @@
               "version": 1,
               "props": {
                 "heading": "Admissions office",
-                "intro": "Questions about applying.",
+                "intro": "Call or WhatsApp.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -390,11 +1196,179 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "An independent high school in Mthatha for Grades 8 to 12 — a 100% matric pass rate four years running, IEB and CAPS streams, and boarding for boys and girls."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "St Bartholomew’s College",
+      "place": "Mthatha",
+      "blocks": {
+        "home:streams": {
+          "items": [
+            {
+              "title": "IEB stream",
+              "text": "For learners heading to competitive degrees.",
+              "image": "/images/templates/school-high/class-1600.webp",
+              "imageAlt": "A full classroom at work",
+              "price": 0,
+              "linkHref": "/academics"
+            },
+            {
+              "title": "CAPS stream",
+              "text": "The national curriculum, taught to the highest standard.",
+              "image": "/images/templates/school-high/desks-1600.webp",
+              "imageAlt": "Two learners at their desks",
+              "price": 0,
+              "linkHref": "/academics"
+            },
+            {
+              "title": "Boarding",
+              "text": "Weekly and full boarding for Grades 8–12.",
+              "image": "/images/templates/school-high/bags-1600.webp",
+              "imageAlt": "Friends with their school bags after assembly",
+              "price": 0,
+              "linkHref": "/boarding"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "St Bart’s taught me to work. I’m now in my final year of medicine at UCT.",
+              "name": "Dr Ayanda Ntsebeza",
+              "detail": "Class of 2019",
+              "rating": 5
+            },
+            {
+              "quote": "Boarding made me independent — and gave me friends for life.",
+              "name": "Lwazi Mqhayi",
+              "detail": "Class of 2021",
+              "rating": 5
+            },
+            {
+              "quote": "Our daughter came in shy and left as head girl.",
+              "name": "The Dyantyi family",
+              "detail": "Parents",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "academics:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "results:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "life:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "boarding:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "fees:fees": {
+          "items": [
+            {
+              "name": "Tuition, CAPS stream",
+              "description": "Per year.",
+              "duration": "yearly",
+              "price": 4800000,
+              "from": false
+            },
+            {
+              "name": "Tuition, IEB stream",
+              "description": "Per year, including IEB fees.",
+              "duration": "yearly",
+              "price": 5800000,
+              "from": false
+            },
+            {
+              "name": "Weekly boarding",
+              "description": "Per year, Monday to Friday.",
+              "duration": "yearly",
+              "price": 4200000,
+              "from": false
+            },
+            {
+              "name": "Full boarding",
+              "description": "Per year.",
+              "duration": "yearly",
+              "price": 5200000,
+              "from": false
+            },
+            {
+              "name": "Application & assessment",
+              "description": "Once-off.",
+              "duration": "",
+              "price": 65000,
+              "from": false
+            }
+          ]
+        },
+        "fees:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "about:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "faqs:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        },
+        "apply:contact": {
+          "address": "1 College Road, Mthatha",
+          "phone": "077 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": ""
+        },
+        "apply:footer": {
+          "address": "1 College Road, Mthatha",
+          "phone": "047 000 0058",
+          "whatsapp": "077 000 0058",
+          "email": "admissions@stbarts.co.za",
+          "hours": "Office: Mon–Fri 07:30–16:30"
+        }
+      }
+    }
   }
 }
