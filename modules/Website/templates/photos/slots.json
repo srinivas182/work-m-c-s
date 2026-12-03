@@ -2513,56 +2513,176 @@
   },
   "estate-agency": {
     "hero": {
-      "shows": "A beautiful family home exterior in good light",
-      "search": "modern house exterior South Africa"
+      "shows": "A home for sale (landscape)",
+      "search": "modern house deck lawn"
     },
-    "home-1": {
-      "shows": "A family home with a garden",
-      "search": "family home garden"
+    "side": {
+      "shows": "A home for sale (landscape)",
+      "search": "modern dark house garden"
     },
-    "home-2": {
-      "shows": "A bright apartment living room",
-      "search": "apartment living room modern"
+    "lawn": {
+      "shows": "A family home (landscape)",
+      "search": "modern house lawn trees"
     },
-    "home-3": {
-      "shows": "A townhouse in a secure complex or estate",
-      "search": "townhouse complex"
+    "front": {
+      "shows": "A home for sale (landscape)",
+      "search": "modern house patio pergola"
+    },
+    "entry": {
+      "shows": "An entrance (portrait)",
+      "search": "modern house entrance"
+    },
+    "garden": {
+      "shows": "A garden (landscape)",
+      "search": "modern house side garden"
+    },
+    "pergola": {
+      "shows": "Outdoor living (landscape)",
+      "search": "pergola outdoor dining modern house"
+    },
+    "kitchen": {
+      "shows": "A kitchen (landscape)",
+      "search": "modern open plan kitchen"
+    },
+    "room": {
+      "shows": "A room (portrait)",
+      "search": "empty room herringbone floor"
+    },
+    "bath": {
+      "shows": "A bathroom (portrait)",
+      "search": "modern bathroom freestanding bath"
     },
     "agent": {
-      "shows": "An agent showing clients around a home",
-      "search": "Black estate agent showing house"
+      "shows": "An agent with keys (landscape)",
+      "search": "black real estate agent keys smiling"
+    },
+    "agent2": {
+      "shows": "An agent (portrait)",
+      "search": "black real estate agent house model"
+    },
+    "agent3": {
+      "shows": "An agent (portrait)",
+      "search": "black real estate agent portrait"
+    },
+    "keys": {
+      "shows": "Keys handed over (landscape)",
+      "search": "handing over house keys"
+    },
+    "sold": {
+      "shows": "Sold (portrait)",
+      "search": "sold sign keys handover"
     }
   },
   "property-development": {
-    "hero": {
-      "shows": "An artist’s impression or photo of the development",
-      "search": "new apartment development render"
+    "tour": {
+      "shows": "A site visit (landscape)",
+      "search": "buyers touring new apartment hard hats"
     },
-    "unit-1": {
-      "shows": "A show unit: one-bedroom living area",
-      "search": "show apartment interior"
+    "lounge": {
+      "shows": "The show unit (portrait)",
+      "search": "modern apartment living room"
     },
-    "unit-2": {
-      "shows": "A show unit: kitchen or bedroom",
-      "search": "new apartment kitchen"
+    "kitchen": {
+      "shows": "Kitchen (portrait)",
+      "search": "modern apartment kitchen dining"
     },
-    "site": {
-      "shows": "The site under construction, or the finished clubhouse",
-      "search": "apartment construction site"
+    "plans": {
+      "shows": "Floor plans (landscape)",
+      "search": "couple reading floor plans construction"
+    },
+    "plans2": {
+      "shows": "Plans (landscape)",
+      "search": "couple looking at plans hard hats"
+    },
+    "walk": {
+      "shows": "Before the finishes (landscape)",
+      "search": "people walking empty new apartment"
+    },
+    "consult": {
+      "shows": "Our consultant (portrait)",
+      "search": "woman hard hat clipboard"
+    },
+    "couple": {
+      "shows": "Buyers (landscape)",
+      "search": "young couple hard hats new apartment"
+    },
+    "bath": {
+      "shows": "Bathroom (portrait)",
+      "search": "modern bathroom walk in shower"
+    },
+    "bed": {
+      "shows": "Bedroom (landscape)",
+      "search": "modern apartment bedroom"
+    },
+    "dining": {
+      "shows": "Kitchen (landscape)",
+      "search": "modern white kitchen"
+    },
+    "open": {
+      "shows": "Open plan (landscape)",
+      "search": "apartment kitchen dining windows"
+    },
+    "crane": {
+      "shows": "Construction (portrait)",
+      "search": "construction site tower crane"
+    },
+    "bed2": {
+      "shows": "Bedroom two (landscape)",
+      "search": "apartment bedroom built in cupboard"
     }
   },
   "rentals-management": {
     "hero": {
-      "shows": "Keys being handed over to a happy tenant at a door",
-      "search": "handing over house keys"
+      "shows": "Your property manager (portrait)",
+      "search": "black businesswoman laptop coffee"
     },
-    "rental-1": {
-      "shows": "A tidy flat to rent",
-      "search": "apartment for rent interior"
+    "manager": {
+      "shows": "Rentals manager (portrait)",
+      "search": "black businesswoman walking coffee"
     },
-    "rental-2": {
-      "shows": "A garden cottage or backroom to rent",
-      "search": "garden cottage"
+    "call": {
+      "shows": "On the phone (portrait)",
+      "search": "businesswoman phone laptop"
+    },
+    "bench": {
+      "shows": "Applications (landscape)",
+      "search": "businesswoman laptop outdoor"
+    },
+    "street": {
+      "shows": "Landlords (portrait)",
+      "search": "businesswoman phone street"
+    },
+    "lounge": {
+      "shows": "Lounge (landscape)",
+      "search": "apartment lounge sofa cushions"
+    },
+    "tv": {
+      "shows": "Lounge (landscape)",
+      "search": "apartment lounge fireplace"
+    },
+    "dining": {
+      "shows": "Dining (landscape)",
+      "search": "apartment dining table"
+    },
+    "sofa": {
+      "shows": "Living area (landscape)",
+      "search": "apartment grey sofa"
+    },
+    "open": {
+      "shows": "Open plan (landscape)",
+      "search": "apartment kitchen living"
+    },
+    "bed": {
+      "shows": "Bedroom (landscape)",
+      "search": "apartment bedroom wardrobe"
+    },
+    "kitchen": {
+      "shows": "Kitchen (landscape)",
+      "search": "modern grey kitchen apartment"
+    },
+    "bed2": {
+      "shows": "Bedroom (landscape)",
+      "search": "apartment bedroom lighting"
     }
   },
   "law-firm": {

@@ -3,28 +3,59 @@
   "key": "property-development",
   "name": "New development",
   "position": 2,
-  "description": "Aspirational and clear: one development, its units, the steps to buy and registration of interest.",
+  "description": "Signature runway: one new development — its name huge over three staggered photos, the unit types with prices, finishes, location, how to buy (no transfer duty), building progress and a show-unit booking.",
   "definition": {
     "branding": {
-      "primary": "#1E3A8A",
-      "secondary": "#10B981",
-      "font_pairing": "modern",
-      "corners": "soft"
+      "primary": "#9A3412",
+      "secondary": "#E7C9A9",
+      "font_pairing": "atelier",
+      "corners": "square",
+      "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Units",
+          "label": "Units & prices",
           "type": "page",
           "page": "units"
         },
         {
-          "label": "Register interest",
+          "label": "The development",
           "type": "page",
-          "page": "register"
+          "page": "development"
+        },
+        {
+          "label": "Location",
+          "type": "page",
+          "page": "location"
+        },
+        {
+          "label": "How to buy",
+          "type": "page",
+          "page": "how-to-buy"
+        },
+        {
+          "label": "Progress",
+          "type": "page",
+          "page": "progress"
+        },
+        {
+          "label": "Show unit",
+          "type": "page",
+          "page": "show-unit"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Register",
+          "type": "page",
+          "page": "register"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "New development — apartments for first-time buyers",
-        "seo_description": null,
+        "seo_title": "New apartments for sale — {{business}}",
+        "seo_description": "New 1, 2 and 3-bedroom apartments, from R1.095m with no transfer duty. Fibre, solar backup, a park and 24-hour security. Show unit open weekends.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -60,7 +91,8 @@
               "props": {
                 "buttonLabel": "Register interest",
                 "buttonHref": "/register",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,52 +100,68 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Your first home, brand new",
-                "text": "Modern one- and two-bedroom homes, close to schools, transport and shops. Transfer duty included on selected units.",
+                "layout": "runway",
+                "heading": "Mvelo Park",
+                "text": "One, two and three-bedroom apartments in Linbro Park, ten minutes from Sandton — fibre to every unit, solar backup for common areas and a park at the centre. From R1.095m, no transfer duty.",
                 "primaryLabel": "Register interest",
                 "primaryHref": "/register",
                 "secondaryLabel": "See the units",
                 "secondaryHref": "/units",
                 "facts": [
                   {
-                    "text": "Phase 1 launching soon"
+                    "text": "No transfer duty"
                   },
                   {
-                    "text": "From first-time-buyer prices"
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/property-development/hero-1600.webp",
-                    "alt": "An artist’s impression of the new development"
+                    "src": "/images/templates/property-development/tour-1600.webp",
+                    "alt": "Buyers touring a unit with our sales consultant"
+                  },
+                  {
+                    "src": "/images/templates/property-development/lounge-1600.webp",
+                    "alt": "The show unit’s lounge with a velvet sofa"
+                  },
+                  {
+                    "src": "/images/templates/property-development/kitchen-1600.webp",
+                    "alt": "The show unit’s kitchen and dining table"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "New development · Linbro Park"
               }
             },
             {
-              "id": "why",
-              "type": "FeatureGrid",
+              "id": "features",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Why buy here",
-                "intro": "",
                 "items": [
                   {
-                    "icon": "shield",
-                    "title": "Secure",
-                    "text": "Controlled access and 24-hour security."
+                    "text": "No transfer duty"
                   },
                   {
-                    "icon": "pin",
-                    "title": "Connected",
-                    "text": "Near taxi routes, schools and a mall."
+                    "text": "Fibre to every unit"
                   },
                   {
-                    "icon": "star",
-                    "title": "New",
-                    "text": "Energy-saving geysers and prepaid meters."
+                    "text": "Solar backup"
+                  },
+                  {
+                    "text": "Pet friendly"
+                  },
+                  {
+                    "text": "Clubhouse & gym"
+                  },
+                  {
+                    "text": "Park & play area"
+                  },
+                  {
+                    "text": "24-hour security"
                   }
                 ]
               }
@@ -123,95 +171,137 @@
               "type": "Listings",
               "version": 1,
               "props": {
-                "heading": "Unit types",
+                "heading": "Choose your unit",
+                "intro": "186 apartments in four blocks. 42% sold.",
+                "buttonLabel": "Compare all units",
+                "buttonHref": "/units",
+                "listings": [],
+                "layout": "rows",
+                "kicker": "The units"
+              }
+            },
+            {
+              "id": "life",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Life at Mvelo Park",
                 "intro": "",
-                "buttonLabel": "",
-                "buttonHref": "",
-                "listings": [
+                "items": [
                   {
-                    "title": "One-bedroom apartment",
-                    "photo": "/images/templates/property-development/unit-1-1600.webp",
-                    "photoAlt": "A one-bedroom show unit",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "1",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "45",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "icon": "leaf",
+                    "title": "A park at the heart",
+                    "text": "A hectare of lawn, trees and a play area."
                   },
                   {
-                    "title": "Two-bedroom apartment",
-                    "photo": "/images/templates/property-development/unit-2-1600.webp",
-                    "photoAlt": "A two-bedroom show unit",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "2",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "62",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "icon": "check",
+                    "title": "Power that stays on",
+                    "text": "Solar backup for lifts, lights, gate and pumps."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Secure and pet friendly",
+                    "text": "Biometric access, 24-hour guards, dogs welcome."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "The development"
               }
             },
             {
               "id": "buy",
-              "type": "Steps",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "How to buy",
-                "intro": "",
+                "heading": "Buying off-plan, made simple",
+                "text": "Reserve your unit with a refundable R10,000, apply for your bond through our bond originator, and pay a 10% deposit into the attorney’s trust account — where it earns interest for you until transfer. No transfer duty, and no payments to the developer until it’s registered.",
+                "image": "/images/templates/property-development/plans-1600.webp",
+                "imageAlt": "Looking over the floor plans on site",
+                "imageSide": "left",
+                "buttonLabel": "How to buy",
+                "buttonHref": "/how-to-buy",
+                "layout": "overlap",
+                "kicker": "How to buy",
+                "image2": "/images/templates/property-development/couple-1600.webp",
+                "image2Alt": "A young couple choosing their unit"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Today",
+                "note": "",
                 "items": [
                   {
-                    "title": "Register interest",
-                    "text": "We send prices and plans."
+                    "value": "186",
+                    "label": "apartments"
                   },
                   {
-                    "title": "Get pre-approved",
-                    "text": "We help with bond applications."
+                    "value": "42%",
+                    "label": "sold"
                   },
                   {
-                    "title": "Sign and reserve",
-                    "text": "Pay a reservation deposit."
+                    "value": "Mar 2027",
+                    "label": "first occupation"
                   },
                   {
-                    "title": "Move in",
-                    "text": "Transfer and keys on completion."
+                    "value": "10 min",
+                    "label": "to Sandton"
                   }
                 ]
               }
             },
             {
-              "id": "video",
-              "type": "Video",
+              "id": "show",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Take a tour",
-                "text": "Walk through the show unit.",
-                "video": {
-                  "src": "",
-                  "poster": ""
-                },
-                "description": "A video tour of the show unit"
+                "heading": "The show unit",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/lounge-1600.webp",
+                    "alt": "The show unit’s lounge with a velvet sofa"
+                  },
+                  {
+                    "src": "/images/templates/property-development/kitchen-1600.webp",
+                    "alt": "The show unit’s kitchen and dining table"
+                  },
+                  {
+                    "src": "/images/templates/property-development/bed-1600.webp",
+                    "alt": "The main bedroom in the show unit"
+                  },
+                  {
+                    "src": "/images/templates/property-development/bath-1600.webp",
+                    "alt": "A show-unit bathroom with a walk-in shower"
+                  },
+                  {
+                    "src": "/images/templates/property-development/open-1600.webp",
+                    "alt": "Open-plan kitchen and dining with tall windows"
+                  },
+                  {
+                    "src": "/images/templates/property-development/dining-1600.webp",
+                    "alt": "A kitchen with an island and pendant lights"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Show unit",
+                "linkLabel": "Book a viewing",
+                "linkHref": "/show-unit"
               }
             },
             {
-              "id": "progress",
-              "type": "ImageText",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Building progress",
-                "text": "Share construction updates and the expected completion date.",
-                "image": "/images/templates/property-development/site-1600.webp",
-                "imageAlt": "Construction on site",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Buyers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Buyers"
               }
             },
             {
@@ -222,32 +312,55 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do I pay transfer duty?",
-                    "answer": "Say which units include transfer costs."
+                    "question": "Is there really no transfer duty?",
+                    "answer": "Yes — new units are sold with VAT included in the price, so there’s no transfer duty."
                   },
                   {
-                    "question": "Can I buy with a housing subsidy?",
-                    "answer": "Explain FLISP or other support if it applies."
+                    "question": "What if the development is delayed?",
+                    "answer": "Your deposit stays in the attorney’s trust account, earning interest, until transfer."
                   },
                   {
-                    "question": "Are levies included?",
-                    "answer": "State the estimated monthly levies."
+                    "question": "Can I rent my unit out?",
+                    "answer": "Yes — many buyers are investors, and our rental partner can manage it for you."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Transfer duty, deposits and renting out.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "register",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Reserve your unit before the next price increase.",
+                "text": "Register now — a consultant will call you within a day.",
+                "buttonLabel": "Register interest",
+                "buttonHref": "/register",
+                "layout": "photo",
+                "kicker": "Register",
+                "image": "/images/templates/property-development/walk-1600.webp",
+                "imageAlt": "Walking through a unit before the finishes go in"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
             }
           ]
         }
       },
       {
         "key": "units",
-        "title": "Units",
+        "title": "Units & prices",
         "slug": "units",
         "is_home": false,
         "seo_title": null,
@@ -262,7 +375,49 @@
               "props": {
                 "buttonLabel": "Register interest",
                 "buttonHref": "/register",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "The units",
+                "text": "Four unit types, from R1.095m.",
+                "primaryLabel": "Register interest",
+                "primaryHref": "/register",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
+                "facts": [
+                  {
+                    "text": "No transfer duty"
+                  },
+                  {
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/open-1600.webp",
+                    "alt": "Open-plan kitchen and dining with tall windows"
+                  },
+                  {
+                    "src": "/images/templates/property-development/bed-1600.webp",
+                    "alt": "The main bedroom in the show unit"
+                  },
+                  {
+                    "src": "/images/templates/property-development/dining-1600.webp",
+                    "alt": "A kitchen with an island and pendant lights"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -270,61 +425,490 @@
               "type": "Listings",
               "version": 1,
               "props": {
-                "heading": "Unit types and prices",
-                "intro": "Prices on request; plans sent when you register.",
+                "heading": "Units & prices",
+                "intro": "Prices include VAT; no transfer duty.",
                 "buttonLabel": "",
                 "buttonHref": "",
-                "listings": [
+                "listings": [],
+                "layout": "rows",
+                "kicker": "Price list"
+              }
+            },
+            {
+              "id": "included",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Included in every unit",
+                "text": "Built-in cupboards, a stone kitchen top with a gas hob, a walk-in shower, LED lighting, fibre to the unit, a prepaid electricity meter and a covered parking bay. Penthouses add a roof terrace and a second bay."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "development",
+        "title": "The development",
+        "slug": "development",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register interest",
+                "buttonHref": "/register",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "The development",
+                "text": "Four blocks around a park, ten minutes from Sandton.",
+                "primaryLabel": "Register interest",
+                "primaryHref": "/register",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
+                "facts": [
                   {
-                    "title": "One-bedroom apartment",
-                    "photo": "/images/templates/property-development/unit-1-1600.webp",
-                    "photoAlt": "A one-bedroom show unit",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "1",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "45",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "text": "No transfer duty"
                   },
                   {
-                    "title": "Two-bedroom apartment",
-                    "photo": "/images/templates/property-development/unit-2-1600.webp",
-                    "photoAlt": "A two-bedroom show unit",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "2",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "62",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/walk-1600.webp",
+                    "alt": "Walking through a unit before the finishes go in"
+                  },
+                  {
+                    "src": "/images/templates/property-development/lounge-1600.webp",
+                    "alt": "The show unit’s lounge with a velvet sofa"
+                  },
+                  {
+                    "src": "/images/templates/property-development/bath-1600.webp",
+                    "alt": "A show-unit bathroom with a walk-in shower"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "amenities",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "On site",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Clubhouse",
+                    "text": "Pool, gym and a co-working room."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Play area",
+                    "text": "In the park, overlooked by every block."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Parcel room",
+                    "text": "Deliveries kept safe until you’re home."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Amenities"
+              }
+            },
+            {
+              "id": "finishes",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Finishes",
+                "text": "Engineered timber floors in the bedrooms, porcelain tiles in living areas, quartz kitchen tops, soft-close cupboards and double-glazed windows on the street side. Choose between two colour schemes when you reserve."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "location",
+        "title": "Location",
+        "slug": "location",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register interest",
+                "buttonHref": "/register",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "The location",
+                "text": "Between Sandton, Alexandra and Modderfontein.",
+                "primaryLabel": "Register interest",
+                "primaryHref": "/register",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
+                "facts": [
+                  {
+                    "text": "No transfer duty"
+                  },
+                  {
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/tour-1600.webp",
+                    "alt": "Buyers touring a unit with our sales consultant"
+                  },
+                  {
+                    "src": "/images/templates/property-development/plans2-1600.webp",
+                    "alt": "A buyer and his partner studying the plans"
+                  },
+                  {
+                    "src": "/images/templates/property-development/crane-1600.webp",
+                    "alt": "The tower crane above the second block"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "near",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Close by",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "car",
+                    "title": "Sandton",
+                    "text": "10 minutes by car."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Gautrain",
+                    "text": "Marlboro station, 7 minutes."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Schools & shops",
+                    "text": "Three schools and a mall within 5 km."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Nearby"
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find the show unit",
+                "address": "",
+                "landmark": "On Modderfontein Road, opposite the filling station.",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "how-to-buy",
+        "title": "How to buy",
+        "slug": "how-to-buy",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register interest",
+                "buttonHref": "/register",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "How to buy",
+                "text": "Reserve, apply, sign — and pay nothing to the developer until transfer.",
+                "primaryLabel": "Register interest",
+                "primaryHref": "/register",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
+                "facts": [
+                  {
+                    "text": "No transfer duty"
+                  },
+                  {
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/plans-1600.webp",
+                    "alt": "Looking over the floor plans on site"
+                  },
+                  {
+                    "src": "/images/templates/property-development/couple-1600.webp",
+                    "alt": "A young couple choosing their unit"
+                  },
+                  {
+                    "src": "/images/templates/property-development/consult-1600.webp",
+                    "alt": "Our sales consultant with her clipboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Buying off-plan",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Reserve",
+                    "text": "A refundable R10,000 holds your unit."
+                  },
+                  {
+                    "title": "Bond",
+                    "text": "Our bond originator applies to every bank."
+                  },
+                  {
+                    "title": "Sign",
+                    "text": "The offer to purchase, with a 10% deposit in trust."
+                  },
+                  {
+                    "title": "Transfer",
+                    "text": "Keys on registration, from March 2027."
                   }
                 ]
               }
             },
             {
-              "id": "gallery",
+              "id": "investors",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "For investors",
+                "text": "Type A units rent for about R7,500 a month in Linbro Park. Our rental partner can find tenants before transfer and manage the unit for you."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "progress",
+        "title": "Building progress",
+        "slug": "progress",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register interest",
+                "buttonHref": "/register",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "Building progress",
+                "text": "Updated on the first of every month.",
+                "primaryLabel": "Register interest",
+                "primaryHref": "/register",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
+                "facts": [
+                  {
+                    "text": "No transfer duty"
+                  },
+                  {
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/crane-1600.webp",
+                    "alt": "The tower crane above the second block"
+                  },
+                  {
+                    "src": "/images/templates/property-development/walk-1600.webp",
+                    "alt": "Walking through a unit before the finishes go in"
+                  },
+                  {
+                    "src": "/images/templates/property-development/plans2-1600.webp",
+                    "alt": "A buyer and his partner studying the plans"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "progress",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Where we are",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Block A",
+                    "text": "Roof on; finishes under way."
+                  },
+                  {
+                    "title": "Block B",
+                    "text": "Third floor slab poured."
+                  },
+                  {
+                    "title": "Block C",
+                    "text": "Foundations complete."
+                  },
+                  {
+                    "title": "Block D",
+                    "text": "Site cleared; starting in January."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "site",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Show unit",
+                "heading": "On site this month",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/property-development/unit-1-1600.webp",
-                    "alt": "A one-bedroom show unit"
+                    "src": "/images/templates/property-development/walk-1600.webp",
+                    "alt": "Walking through a unit before the finishes go in"
                   },
                   {
-                    "src": "/images/templates/property-development/unit-2-1600.webp",
-                    "alt": "A two-bedroom show unit"
+                    "src": "/images/templates/property-development/tour-1600.webp",
+                    "alt": "Buyers touring a unit with our sales consultant"
                   },
                   {
-                    "src": "/images/templates/property-development/site-1600.webp",
-                    "alt": "Construction on site"
+                    "src": "/images/templates/property-development/plans-1600.webp",
+                    "alt": "Looking over the floor plans on site"
+                  },
+                  {
+                    "src": "/images/templates/property-development/plans2-1600.webp",
+                    "alt": "A buyer and his partner studying the plans"
+                  },
+                  {
+                    "src": "/images/templates/property-development/consult-1600.webp",
+                    "alt": "Our sales consultant with her clipboard"
+                  },
+                  {
+                    "src": "/images/templates/property-development/crane-1600.webp",
+                    "alt": "The tower crane above the second block"
                   }
                 ]
               }
@@ -333,14 +917,223 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "show-unit",
+        "title": "Show unit",
+        "slug": "show-unit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register interest",
+                "buttonHref": "/register",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "Visit the show unit",
+                "text": "Open every weekend, 10:00 to 16:00.",
+                "primaryLabel": "Register interest",
+                "primaryHref": "/register",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
+                "facts": [
+                  {
+                    "text": "No transfer duty"
+                  },
+                  {
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/lounge-1600.webp",
+                    "alt": "The show unit’s lounge with a velvet sofa"
+                  },
+                  {
+                    "src": "/images/templates/property-development/kitchen-1600.webp",
+                    "alt": "The show unit’s kitchen and dining table"
+                  },
+                  {
+                    "src": "/images/templates/property-development/bed2-1600.webp",
+                    "alt": "The second bedroom with a built-in cupboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "book-online",
+              "type": "BookOnline",
+              "version": 1,
+              "props": {
+                "mode": "appointments",
+                "heading": "Book a viewing",
+                "intro": "Choose a time — weekdays by appointment.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find the show unit",
+                "address": "",
+                "landmark": "On Modderfontein Road, opposite the filling station.",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Register interest",
+                "buttonHref": "/register",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "runway",
+                "heading": "FAQs",
+                "text": "Transfer duty, deposits, levies and occupation.",
+                "primaryLabel": "Register interest",
+                "primaryHref": "/register",
+                "secondaryLabel": "See the units",
+                "secondaryHref": "/units",
+                "facts": [
+                  {
+                    "text": "No transfer duty"
+                  },
+                  {
+                    "text": "Occupation from March 2027"
+                  },
+                  {
+                    "text": "10% deposit, rest on transfer"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/property-development/bath-1600.webp",
+                    "alt": "A show-unit bathroom with a walk-in shower"
+                  },
+                  {
+                    "src": "/images/templates/property-development/bed-1600.webp",
+                    "alt": "The main bedroom in the show unit"
+                  },
+                  {
+                    "src": "/images/templates/property-development/bed2-1600.webp",
+                    "alt": "The second bedroom with a built-in cupboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Is there transfer duty?",
+                    "answer": "No — VAT is included in the price."
+                  },
+                  {
+                    "question": "Where does my deposit go?",
+                    "answer": "Into the attorney’s trust account, earning interest for you."
+                  },
+                  {
+                    "question": "What are the levies?",
+                    "answer": "About R1,250 a month for a Type B unit."
+                  },
+                  {
+                    "question": "When can I move in?",
+                    "answer": "Block A from March 2027."
+                  },
+                  {
+                    "question": "Can I rent it out?",
+                    "answer": "Yes."
+                  },
+                  {
+                    "question": "Are pets allowed?",
+                    "answer": "Yes, with body-corporate approval."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
             }
           ]
         }
       },
       {
         "key": "register",
-        "title": "Register interest",
+        "title": "Register",
         "slug": "register",
         "is_home": false,
         "seo_title": null,
@@ -355,30 +1148,44 @@
               "props": {
                 "buttonLabel": "Register interest",
                 "buttonHref": "/register",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "form",
-              "type": "Form",
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "purpose": "interest",
-                "heading": "Register your interest",
-                "intro": "Be first to hear about prices and launch dates.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Register",
+                "heading": "Register interest",
+                "intro": "A consultant will call you within a day with prices and availability.",
+                "services": [
+                  {
+                    "name": "Type A — 1 bedroom"
+                  },
+                  {
+                    "name": "Type B — 2 bedrooms"
+                  },
+                  {
+                    "name": "Type C — 3 bedrooms"
+                  },
+                  {
+                    "name": "Type D — penthouse"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Register my interest",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Unit type",
+                    "label": "Buying to live in or to rent out?",
                     "type": "choice",
-                    "choices": "One-bedroom, Two-bedroom",
-                    "required": "yes"
+                    "choices": "Live in, Rent out, Not sure",
+                    "required": "no"
                   },
                   {
-                    "label": "Pre-approved for a bond?",
+                    "label": "Do you have bond pre-approval?",
                     "type": "yesno",
                     "choices": "",
                     "required": "no"
@@ -391,8 +1198,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Sales office",
-                "intro": "Visit the show unit on weekends.",
+                "heading": "Talk to sales",
+                "intro": "WhatsApp for the price list.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -400,25 +1207,235 @@
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the development",
-                "address": "",
-                "landmark": "",
-                "showMap": true
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "{{business}} — 1, 2 and 3-bedroom apartments in Linbro Park, sold directly by the developer with no transfer duty. Show unit open every weekend."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mvelo Park Residences",
+      "place": "Linbro Park",
+      "blocks": {
+        "home:units": {
+          "listings": [
+            {
+              "title": "Type A — one bedroom, one bathroom, balcony",
+              "photo": "/images/templates/property-development/lounge-1600.webp",
+              "photoAlt": "The show unit’s lounge with a velvet sofa",
+              "deal": "sale",
+              "price": 109500000,
+              "area": "Blocks A–C · from the 1st floor",
+              "beds": "1",
+              "baths": "1",
+              "parking": "1",
+              "size": "48",
+              "status": "available",
+              "detailsHref": "/register"
+            },
+            {
+              "title": "Type B — two bedrooms, two bathrooms, balcony",
+              "photo": "/images/templates/property-development/open-1600.webp",
+              "photoAlt": "Open-plan kitchen and dining with tall windows",
+              "deal": "sale",
+              "price": 149500000,
+              "area": "Blocks A–D",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "72",
+              "status": "available",
+              "detailsHref": "/register"
+            },
+            {
+              "title": "Type C — three bedrooms, two bathrooms, garden",
+              "photo": "/images/templates/property-development/dining-1600.webp",
+              "photoAlt": "A kitchen with an island and pendant lights",
+              "deal": "sale",
+              "price": 189500000,
+              "area": "Ground floor, Block D",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "98",
+              "status": "under-offer",
+              "detailsHref": "/register"
+            },
+            {
+              "title": "Type D — two-bedroom penthouse with a roof terrace",
+              "photo": "/images/templates/property-development/kitchen-1600.webp",
+              "photoAlt": "The show unit’s kitchen and dining table",
+              "deal": "sale",
+              "price": 239500000,
+              "area": "Top floor, every block",
+              "beds": "2",
+              "baths": "2",
+              "parking": "2",
+              "size": "110",
+              "status": "available",
+              "detailsHref": "/register"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "We bought off-plan for the first time. The sales team explained every step and our deposit earned interest.",
+              "name": "Tumi & Lerato",
+              "detail": "Type B, Block A",
+              "rating": 5
+            },
+            {
+              "quote": "No transfer duty made it possible for us to buy now instead of in three years.",
+              "name": "Sipho K.",
+              "detail": "Type A, Block C",
+              "rating": 5
+            },
+            {
+              "quote": "The progress updates every month are reassuring — we can see our block going up.",
+              "name": "Naledi M.",
+              "detail": "Type D penthouse",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "units:units": {
+          "listings": [
+            {
+              "title": "Type A — one bedroom, one bathroom, balcony",
+              "photo": "/images/templates/property-development/lounge-1600.webp",
+              "photoAlt": "The show unit’s lounge with a velvet sofa",
+              "deal": "sale",
+              "price": 109500000,
+              "area": "Blocks A–C · from the 1st floor",
+              "beds": "1",
+              "baths": "1",
+              "parking": "1",
+              "size": "48",
+              "status": "available",
+              "detailsHref": "/register"
+            },
+            {
+              "title": "Type B — two bedrooms, two bathrooms, balcony",
+              "photo": "/images/templates/property-development/open-1600.webp",
+              "photoAlt": "Open-plan kitchen and dining with tall windows",
+              "deal": "sale",
+              "price": 149500000,
+              "area": "Blocks A–D",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "72",
+              "status": "available",
+              "detailsHref": "/register"
+            },
+            {
+              "title": "Type C — three bedrooms, two bathrooms, garden",
+              "photo": "/images/templates/property-development/dining-1600.webp",
+              "photoAlt": "A kitchen with an island and pendant lights",
+              "deal": "sale",
+              "price": 189500000,
+              "area": "Ground floor, Block D",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "98",
+              "status": "under-offer",
+              "detailsHref": "/register"
+            },
+            {
+              "title": "Type D — two-bedroom penthouse with a roof terrace",
+              "photo": "/images/templates/property-development/kitchen-1600.webp",
+              "photoAlt": "The show unit’s kitchen and dining table",
+              "deal": "sale",
+              "price": 239500000,
+              "area": "Top floor, every block",
+              "beds": "2",
+              "baths": "2",
+              "parking": "2",
+              "size": "110",
+              "status": "available",
+              "detailsHref": "/register"
+            }
+          ]
+        },
+        "units:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "development:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "location:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "how-to-buy:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "progress:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "show-unit:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "faqs:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        },
+        "register:contact": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "083 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": ""
+        },
+        "register:footer": {
+          "address": "Show unit: 14 Modderfontein Road, Linbro Park",
+          "phone": "010 000 0056",
+          "whatsapp": "083 000 0056",
+          "email": "sales@mvelopark.co.za",
+          "hours": "Show unit Sat & Sun 10:00–16:00\nWeekdays by appointment"
+        }
+      }
+    }
   }
 }

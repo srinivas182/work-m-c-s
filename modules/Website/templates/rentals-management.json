@@ -3,28 +3,59 @@
   "key": "rentals-management",
   "name": "Rentals & property management",
   "position": 3,
-  "description": "Practical and trusted: homes to rent for tenants, and management for landlords.",
+  "description": "Signature practice: a rental agency — words beside a landlord’s card of facts, homes to rent, management plans and fees, what tenants need to apply, maintenance and an application form.",
   "definition": {
     "branding": {
-      "primary": "#065F46",
-      "secondary": "#F59E0B",
-      "font_pairing": "clean",
-      "corners": "round"
+      "primary": "#BE123C",
+      "secondary": "#FDBA74",
+      "font_pairing": "modern",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Rentals",
+          "label": "To rent",
           "type": "page",
-          "page": "rentals"
+          "page": "to-rent"
         },
         {
           "label": "Landlords",
           "type": "page",
           "page": "landlords"
+        },
+        {
+          "label": "Tenants",
+          "type": "page",
+          "page": "tenants"
+        },
+        {
+          "label": "Fees",
+          "type": "page",
+          "page": "fees"
+        },
+        {
+          "label": "Maintenance",
+          "type": "page",
+          "page": "maintenance"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Apply",
+          "type": "page",
+          "page": "apply"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Rentals and property management",
-        "seo_description": null,
+        "seo_title": "Rentals and property management in Pretoria — {{business}}",
+        "seo_description": "Homes to rent, Brooklyn and Pretoria East, and full property management for landlords from 8% — vetted tenants, rent paid on time and repairs handled.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +89,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Landlords",
+                "buttonLabel": "List your property",
                 "buttonHref": "/landlords",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,66 +100,83 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Rentals made simple",
-                "text": "Tenants find good homes. Landlords get rent on time and properties looked after.",
-                "primaryLabel": "Find a rental",
-                "primaryHref": "/rentals",
-                "secondaryLabel": "For landlords",
-                "secondaryHref": "/landlords",
-                "facts": [],
+                "layout": "practice",
+                "heading": "Rent with confidence.",
+                "text": "Homes to rent in Hatfield, Brooklyn and Pretoria East — and, for landlords, full management: vetted tenants, rent paid on time, inspections and repairs handled.",
+                "primaryLabel": "List your property",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/rentals-management/hero-1600.webp",
-                    "alt": "Keys being handed over at a front door"
+                    "alt": "Our property manager working on her laptop outside the office"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Rentals & management · Pretoria"
               }
             },
             {
-              "id": "rentals",
-              "type": "Listings",
+              "id": "areas",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Available to rent",
-                "intro": "",
-                "buttonLabel": "All rentals",
-                "buttonHref": "/rentals",
-                "listings": [
+                "items": [
                   {
-                    "title": "Two-bedroom flat, close to transport",
-                    "photo": "/images/templates/rentals-management/rental-1-1600.webp",
-                    "photoAlt": "A flat to rent",
-                    "deal": "rent",
-                    "price": 0,
-                    "area": "",
-                    "beds": "2",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "65",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "text": "Hatfield"
                   },
                   {
-                    "title": "Garden cottage, own entrance",
-                    "photo": "/images/templates/rentals-management/rental-2-1600.webp",
-                    "photoAlt": "A cottage to rent",
-                    "deal": "rent",
-                    "price": 0,
-                    "area": "",
-                    "beds": "1",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "40",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "text": "Brooklyn"
+                  },
+                  {
+                    "text": "Menlo Park"
+                  },
+                  {
+                    "text": "Lynnwood"
+                  },
+                  {
+                    "text": "Garsfontein"
+                  },
+                  {
+                    "text": "Faerie Glen"
+                  },
+                  {
+                    "text": "Arcadia"
+                  },
+                  {
+                    "text": "Waterkloof"
                   }
                 ]
               }
             },
             {
-              "id": "landlords",
+              "id": "to-rent",
+              "type": "Listings",
+              "version": 1,
+              "props": {
+                "heading": "Homes to rent",
+                "intro": "Available now and next month.",
+                "buttonLabel": "All rentals",
+                "buttonHref": "/to-rent",
+                "listings": [],
+                "layout": "feature",
+                "kicker": "To rent"
+              }
+            },
+            {
+              "id": "plans",
               "type": "Packages",
               "version": 1,
               "props": {
@@ -138,82 +187,178 @@
                     "name": "Tenant placement",
                     "price": 0,
                     "from": false,
-                    "inclusions": "We find and vet the tenant; you manage after that",
+                    "inclusions": "Advertising and viewings\nCredit and reference checks\nLease and ingoing inspection",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Ask us",
+                    "buttonLabel": "Find me a tenant",
                     "buttonHref": "/landlords"
                   },
                   {
                     "name": "Full management",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Rent collection, inspections, repairs and reports",
+                    "inclusions": "Everything in placement\nRent collected and paid by the 3rd\nRepairs, inspections and renewals",
                     "validUntil": "",
                     "highlight": true,
-                    "buttonLabel": "Ask us",
+                    "buttonLabel": "Manage my property",
+                    "buttonHref": "/landlords"
+                  },
+                  {
+                    "name": "Rent collection",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Monthly statements\nArrears followed up\nDeposit held in trust",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Collect my rent",
                     "buttonHref": "/landlords"
                   }
                 ]
               }
             },
             {
-              "id": "tenants",
-              "type": "Steps",
+              "id": "promise",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Renting through us",
+                "heading": "What landlords get",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Find a home",
-                    "text": "Browse and book a viewing."
+                    "icon": "check",
+                    "title": "Vetted tenants",
+                    "text": "TPN credit checks, payslips and landlord references."
                   },
                   {
-                    "title": "Apply",
-                    "text": "Payslips, ID and bank statements."
+                    "icon": "wallet",
+                    "title": "Rent on time",
+                    "text": "In your account by the 3rd, with a statement."
                   },
                   {
-                    "title": "Move in",
-                    "text": "Sign the lease, pay the deposit, collect the keys."
+                    "icon": "home",
+                    "title": "Looked after",
+                    "text": "Inspections every six months, with photos."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Landlords"
+              }
+            },
+            {
+              "id": "manager",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "One manager who knows your property",
+                "text": "Every property has a named manager — not a call centre. She knows your tenant, your plumber and your lease, and sends you photos after every inspection.",
+                "image": "/images/templates/rentals-management/manager-1600.webp",
+                "imageAlt": "Our rentals manager on her way to a viewing",
+                "imageSide": "right",
+                "buttonLabel": "Management fees",
+                "buttonHref": "/fees",
+                "layout": "overlap",
+                "kicker": "Your manager",
+                "image2": "/images/templates/rentals-management/call-1600.webp",
+                "image2Alt": "Taking a tenant’s call at her desk"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Our portfolio",
+                "note": "",
+                "items": [
+                  {
+                    "value": "640",
+                    "label": "homes managed"
+                  },
+                  {
+                    "value": "98.6%",
+                    "label": "rent collected on time"
+                  },
+                  {
+                    "value": "11 days",
+                    "label": "average to find a tenant"
+                  },
+                  {
+                    "value": "4.8",
+                    "label": "average Google rating"
                   }
                 ]
               }
             },
             {
-              "id": "accreditations",
-              "type": "Accreditations",
+              "id": "reviews",
+              "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Registered",
-                "intro": "",
+                "heading": "Landlords and tenants say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
                 "items": [
                   {
-                    "name": "PPRA",
-                    "logo": "",
-                    "detail": "Fidelity Fund Certificate"
+                    "question": "What does management cost?",
+                    "answer": "From 8% of the monthly rent, plus VAT — see our fees page for every option."
                   },
                   {
-                    "name": "Trust account",
-                    "logo": "",
-                    "detail": "Deposits held in a trust account"
+                    "question": "Who holds the deposit?",
+                    "answer": "We do, in an interest-bearing trust account, as the Rental Housing Act requires."
+                  },
+                  {
+                    "question": "What do tenants need to apply?",
+                    "answer": "ID, three months’ payslips and bank statements, and a previous landlord’s reference."
                   }
-                ]
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Fees, deposits and applications.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "list",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Let us find your next tenant.",
+                "text": "A free rental valuation and a tenant in about 11 days.",
+                "buttonLabel": "List your property",
+                "buttonHref": "/landlords",
+                "layout": "photo",
+                "kicker": "Landlords",
+                "image": "/images/templates/rentals-management/sofa-1600.webp",
+                "imageAlt": "A grey sofa under pendant lights"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
             }
           ]
         }
       },
       {
-        "key": "rentals",
-        "title": "Rentals",
-        "slug": "rentals",
+        "key": "to-rent",
+        "title": "To rent",
+        "slug": "to-rent",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -225,91 +370,67 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Landlords",
+                "buttonLabel": "List your property",
                 "buttonHref": "/landlords",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "rentals",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Homes to rent",
+                "text": "Apartments, townhouses and family homes in Pretoria East.",
+                "primaryLabel": "Apply to rent",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/rentals-management/open-1600.webp",
+                    "alt": "An open-plan kitchen and living room"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "all",
               "type": "Listings",
               "version": 1,
               "props": {
-                "heading": "Rentals",
+                "heading": "Available",
                 "intro": "",
                 "buttonLabel": "",
                 "buttonHref": "",
-                "listings": [
-                  {
-                    "title": "Two-bedroom flat, close to transport",
-                    "photo": "/images/templates/rentals-management/rental-1-1600.webp",
-                    "photoAlt": "A flat to rent",
-                    "deal": "rent",
-                    "price": 0,
-                    "area": "",
-                    "beds": "2",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "65",
-                    "status": "available",
-                    "detailsHref": "/contact"
-                  },
-                  {
-                    "title": "Garden cottage, own entrance",
-                    "photo": "/images/templates/rentals-management/rental-2-1600.webp",
-                    "photoAlt": "A cottage to rent",
-                    "deal": "rent",
-                    "price": 0,
-                    "area": "",
-                    "beds": "1",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "40",
-                    "status": "available",
-                    "detailsHref": "/contact"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "form",
-              "type": "Form",
-              "version": 1,
-              "props": {
-                "purpose": "waiting_list",
-                "heading": "Apply or book a viewing",
-                "intro": "Tell us which home and when you’d like to move.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Send",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
-                  {
-                    "label": "Which property?",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Move-in date",
-                    "type": "date",
-                    "choices": "",
-                    "required": "no"
-                  },
-                  {
-                    "label": "Monthly income",
-                    "type": "choice",
-                    "choices": "Under R10 000, R10 000–R20 000, Over R20 000",
-                    "required": "no"
-                  }
-                ]
+                "listings": [],
+                "layout": "rows",
+                "kicker": "To rent"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
             }
           ]
         }
@@ -329,38 +450,68 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Landlords",
+                "buttonLabel": "List your property",
                 "buttonHref": "/landlords",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
-              "type": "Packages",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "For landlords",
+                "text": "Placement, collection or full management — you choose.",
+                "primaryLabel": "List your property",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/rentals-management/street-1600.webp",
+                    "alt": "On the phone to a landlord"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Landlord services",
+                "heading": "How it works",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Tenant placement",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Advertising, viewings, vetting and lease",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/landlords"
+                    "title": "Rental valuation",
+                    "text": "Free, from rents achieved nearby."
                   },
                   {
-                    "name": "Full management",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Everything, every month",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/landlords"
+                    "title": "Marketing",
+                    "text": "Photos, portals and viewings."
+                  },
+                  {
+                    "title": "Vetting",
+                    "text": "Credit checks, payslips and references."
+                  },
+                  {
+                    "title": "Management",
+                    "text": "Rent, repairs and inspections handled."
                   }
                 ]
               }
@@ -371,33 +522,539 @@
               "version": 1,
               "props": {
                 "heading": "List your property",
-                "intro": "Tell us about your property.",
+                "intro": "Tell us about it — we’ll send a rental valuation within two days.",
                 "services": [
                   {
                     "name": "Tenant placement"
                   },
                   {
                     "name": "Full management"
+                  },
+                  {
+                    "name": "Rent collection"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Send",
+                "submitLabel": "Send my details",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Address or suburb",
+                    "label": "Property address",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
                   },
                   {
-                    "label": "Property type",
+                    "label": "Bedrooms",
                     "type": "choice",
-                    "choices": "House, Flat, Cottage, Room, Commercial",
-                    "required": "yes"
+                    "choices": "1, 2, 3, 4+",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Available from",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
                   }
                 ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "tenants",
+        "title": "Tenants",
+        "slug": "tenants",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "List your property",
+                "buttonHref": "/landlords",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "For tenants",
+                "text": "What you need to apply, and how quickly you’ll hear.",
+                "primaryLabel": "Apply to rent",
+                "primaryHref": "/apply",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/rentals-management/bench-1600.webp",
+                    "alt": "Catching up on applications between viewings"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "need",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What you’ll need",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "check",
+                    "title": "ID & payslips",
+                    "text": "Your ID and three months’ payslips."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Bank statements",
+                    "text": "Three months, showing your salary."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "A reference",
+                    "text": "From your previous landlord."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Applying"
+              }
+            },
+            {
+              "id": "costs",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Moving-in costs",
+                "text": "Usually one month’s rent as a deposit (held in trust, earning interest for you), the first month’s rent and a once-off lease fee. Students can apply with a parent or guardian as surety."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "maintenance",
+        "title": "Maintenance",
+        "slug": "maintenance",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "List your property",
+                "buttonHref": "/landlords",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Report a repair",
+                "text": "Tenants: tell us what’s wrong and add a photo.",
+                "primaryLabel": "Report a repair",
+                "primaryHref": "/maintenance",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/rentals-management/call-1600.webp",
+                    "alt": "Taking a tenant’s call at her desk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Report a repair",
+                "intro": "We reply within one working day; emergencies (no water, no power, burst pipes) the same day.",
+                "services": [
+                  {
+                    "name": "Plumbing"
+                  },
+                  {
+                    "name": "Electrical"
+                  },
+                  {
+                    "name": "Appliances"
+                  },
+                  {
+                    "name": "Security"
+                  },
+                  {
+                    "name": "Other"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Report it",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Property address",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Photo of the problem",
+                    "type": "file",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Is it an emergency?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "List your property",
+                "buttonHref": "/landlords",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "Our fees",
+                "text": "Clear fees, agreed before we start.",
+                "primaryLabel": "List your property",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/rentals-management/kitchen-1600.webp",
+                    "alt": "A modern grey kitchen"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Landlord fees",
+                "intro": "",
+                "note": "Full management is 8% of the rent; rent collection is 6%.",
+                "items": [
+                  {
+                    "name": "Tenant placement",
+                    "description": "Once-off, per new lease.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Full management",
+                    "description": "Per month, % of rent, plus VAT.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Rent collection",
+                    "description": "Per month, % of rent, plus VAT.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Ingoing & outgoing inspection",
+                    "description": "With photos and a report.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Fees"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "List your property",
+                "buttonHref": "/landlords",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "About Keystone",
+                "text": "A Pretoria rental agency since 2012.",
+                "primaryLabel": "List your property",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/rentals-management/manager-1600.webp",
+                    "alt": "Our rentals manager on her way to a viewing"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I started Keystone after renting out my first flat in Hatfield and finding no one to trust with it. Twelve years later we look after 640 homes — and still answer the phone ourselves.",
+                "signature": "Nomvula Sithole, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "PPRA",
+                    "logo": "",
+                    "detail": "Fidelity Fund Certificate"
+                  },
+                  {
+                    "name": "TPN",
+                    "logo": "",
+                    "detail": "Credit-check member"
+                  },
+                  {
+                    "name": "Trust account",
+                    "logo": "",
+                    "detail": "Audited every year"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "List your property",
+                "buttonHref": "/landlords",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "practice",
+                "heading": "FAQs",
+                "text": "Fees, deposits, leases and repairs.",
+                "primaryLabel": "List your property",
+                "primaryHref": "/landlords",
+                "secondaryLabel": "Homes to rent",
+                "secondaryHref": "/to-rent",
+                "facts": [
+                  {
+                    "text": "Management from 8% of rent"
+                  },
+                  {
+                    "text": "Tenants credit-checked and vetted"
+                  },
+                  {
+                    "text": "Rent in your account by the 3rd"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/rentals-management/dining-1600.webp",
+                    "alt": "A bright dining table by the kitchen"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -405,15 +1062,117 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions landlords ask",
+                "heading": "Questions",
                 "items": [
                   {
-                    "question": "How do you vet tenants?",
-                    "answer": "Credit checks, references and affordability."
+                    "question": "What does management cost?",
+                    "answer": "From 8% of rent, plus VAT."
                   },
                   {
-                    "question": "Where is the deposit kept?",
-                    "answer": "In an interest-bearing trust account, as the Rental Housing Act requires."
+                    "question": "Who holds the deposit?",
+                    "answer": "We do, in trust, earning interest."
+                  },
+                  {
+                    "question": "How long is a lease?",
+                    "answer": "Usually 12 months."
+                  },
+                  {
+                    "question": "Who pays for repairs?",
+                    "answer": "Landlords for wear and tear; tenants for damage."
+                  },
+                  {
+                    "question": "Can students rent?",
+                    "answer": "Yes, with a surety."
+                  },
+                  {
+                    "question": "How quickly will I hear?",
+                    "answer": "Within two working days."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "apply",
+        "title": "Apply",
+        "slug": "apply",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "List your property",
+                "buttonHref": "/landlords",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Apply to rent",
+                "intro": "Tell us which home and when you’d like to move — we’ll reply within two working days.",
+                "services": [
+                  {
+                    "name": "Apartment"
+                  },
+                  {
+                    "name": "Townhouse"
+                  },
+                  {
+                    "name": "House"
+                  },
+                  {
+                    "name": "Cottage or flatlet"
+                  }
+                ],
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Send my application",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Which home (or area)?",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Move-in date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Monthly income",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Payslips and bank statements",
+                    "type": "file",
+                    "choices": "",
+                    "required": "no"
                   }
                 ]
               }
@@ -423,8 +1182,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Maintenance emergencies: use the number on your lease.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp for viewings.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -435,11 +1194,340 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Homes to rent and full property management in Hatfield, Brooklyn, Menlo Park and Pretoria East — vetted tenants, rent paid on time and maintenance handled."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Keystone Rentals",
+      "place": "Hatfield",
+      "blocks": {
+        "home:to-rent": {
+          "listings": [
+            {
+              "title": "Two-bedroom apartment with a balcony, walk to campus",
+              "photo": "/images/templates/rentals-management/open-1600.webp",
+              "photoAlt": "An open-plan kitchen and living room",
+              "deal": "rent",
+              "price": 980000,
+              "area": "Hatfield",
+              "beds": "2",
+              "baths": "1",
+              "parking": "1",
+              "size": "74",
+              "status": "available",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "Three-bedroom family home with a garden",
+              "photo": "/images/templates/rentals-management/tv-1600.webp",
+              "photoAlt": "An open-plan lounge with a fireplace",
+              "deal": "rent",
+              "price": 1650000,
+              "area": "Menlo Park",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "190",
+              "status": "available",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "One-bedroom garden cottage, pets considered",
+              "photo": "/images/templates/rentals-management/bed-1600.webp",
+              "photoAlt": "A bedroom with a built-in wardrobe",
+              "deal": "rent",
+              "price": 690000,
+              "area": "Brooklyn",
+              "beds": "1",
+              "baths": "1",
+              "parking": "1",
+              "size": "42",
+              "status": "let",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "Two-bedroom townhouse in a secure complex",
+              "photo": "/images/templates/rentals-management/lounge-1600.webp",
+              "photoAlt": "A furnished lounge with mustard cushions",
+              "deal": "rent",
+              "price": 1120000,
+              "area": "Garsfontein",
+              "beds": "2",
+              "baths": "2",
+              "parking": "2",
+              "size": "98",
+              "status": "available",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "Studio apartment, furnished, fibre included",
+              "photo": "/images/templates/rentals-management/bed2-1600.webp",
+              "photoAlt": "A bedroom with soft lighting",
+              "deal": "rent",
+              "price": 580000,
+              "area": "Hatfield",
+              "beds": "1",
+              "baths": "1",
+              "parking": "1",
+              "size": "34",
+              "status": "available",
+              "detailsHref": "/apply"
+            }
+          ]
+        },
+        "home:plans": {
+          "items": [
+            {
+              "name": "Tenant placement",
+              "price": 0,
+              "from": false,
+              "inclusions": "Advertising and viewings\nCredit and reference checks\nLease and ingoing inspection",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Find me a tenant",
+              "buttonHref": "/landlords"
+            },
+            {
+              "name": "Full management",
+              "price": 0,
+              "from": false,
+              "inclusions": "Everything in placement\nRent collected and paid by the 3rd\nRepairs, inspections and renewals",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Manage my property",
+              "buttonHref": "/landlords"
+            },
+            {
+              "name": "Rent collection",
+              "price": 0,
+              "from": false,
+              "inclusions": "Monthly statements\nArrears followed up\nDeposit held in trust",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Collect my rent",
+              "buttonHref": "/landlords"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Three years, two tenants, and I’ve never had to chase rent once.",
+              "name": "Mr Pretorius",
+              "detail": "Landlord, Menlo Park",
+              "rating": 5
+            },
+            {
+              "quote": "The application took a day and they explained the lease line by line.",
+              "name": "Refilwe K.",
+              "detail": "Tenant, Hatfield",
+              "rating": 5
+            },
+            {
+              "quote": "A burst geyser on a Sunday — fixed by Monday lunchtime, and I got the photos.",
+              "name": "Dr Moodley",
+              "detail": "Landlord, Brooklyn",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "to-rent:all": {
+          "listings": [
+            {
+              "title": "Two-bedroom apartment with a balcony, walk to campus",
+              "photo": "/images/templates/rentals-management/open-1600.webp",
+              "photoAlt": "An open-plan kitchen and living room",
+              "deal": "rent",
+              "price": 980000,
+              "area": "Hatfield",
+              "beds": "2",
+              "baths": "1",
+              "parking": "1",
+              "size": "74",
+              "status": "available",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "Three-bedroom family home with a garden",
+              "photo": "/images/templates/rentals-management/tv-1600.webp",
+              "photoAlt": "An open-plan lounge with a fireplace",
+              "deal": "rent",
+              "price": 1650000,
+              "area": "Menlo Park",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "190",
+              "status": "available",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "One-bedroom garden cottage, pets considered",
+              "photo": "/images/templates/rentals-management/bed-1600.webp",
+              "photoAlt": "A bedroom with a built-in wardrobe",
+              "deal": "rent",
+              "price": 690000,
+              "area": "Brooklyn",
+              "beds": "1",
+              "baths": "1",
+              "parking": "1",
+              "size": "42",
+              "status": "let",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "Two-bedroom townhouse in a secure complex",
+              "photo": "/images/templates/rentals-management/lounge-1600.webp",
+              "photoAlt": "A furnished lounge with mustard cushions",
+              "deal": "rent",
+              "price": 1120000,
+              "area": "Garsfontein",
+              "beds": "2",
+              "baths": "2",
+              "parking": "2",
+              "size": "98",
+              "status": "available",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "Studio apartment, furnished, fibre included",
+              "photo": "/images/templates/rentals-management/bed2-1600.webp",
+              "photoAlt": "A bedroom with soft lighting",
+              "deal": "rent",
+              "price": 580000,
+              "area": "Hatfield",
+              "beds": "1",
+              "baths": "1",
+              "parking": "1",
+              "size": "34",
+              "status": "available",
+              "detailsHref": "/apply"
+            },
+            {
+              "title": "Two-bedroom apartment with a gym and pool",
+              "photo": "/images/templates/rentals-management/dining-1600.webp",
+              "photoAlt": "A bright dining table by the kitchen",
+              "deal": "rent",
+              "price": 1040000,
+              "area": "Lynnwood",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "82",
+              "status": "available",
+              "detailsHref": "/apply"
+            }
+          ]
+        },
+        "to-rent:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "landlords:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "tenants:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "maintenance:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "fees:fees": {
+          "items": [
+            {
+              "name": "Tenant placement",
+              "description": "Once-off, per new lease.",
+              "duration": "",
+              "price": 450000,
+              "from": true
+            },
+            {
+              "name": "Full management",
+              "description": "Per month, % of rent, plus VAT.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Rent collection",
+              "description": "Per month, % of rent, plus VAT.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Ingoing & outgoing inspection",
+              "description": "With photos and a report.",
+              "duration": "",
+              "price": 95000,
+              "from": false
+            }
+          ]
+        },
+        "fees:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "about:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        },
+        "apply:contact": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "084 000 0056",
+          "whatsapp": "084 000 0056",
+          "email": ""
+        },
+        "apply:footer": {
+          "address": "1084 Burnett Street, Hatfield, Pretoria",
+          "phone": "012 000 0156",
+          "whatsapp": "084 000 0056",
+          "email": "rentals@keystonerentals.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–12:00"
+        }
+      }
+    }
   }
 }

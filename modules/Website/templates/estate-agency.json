@@ -3,13 +3,14 @@
   "key": "estate-agency",
   "name": "Estate agency",
   "position": 1,
-  "description": "Polished and local: featured homes, a free valuation and the agents who know the area.",
+  "description": "Signature search: an estate agency — a wide photo of a home with a property search resting on it, featured homes, selling with a free valuation, buying costs explained, suburb guides and the agents.",
   "definition": {
     "branding": {
-      "primary": "#0F172A",
-      "secondary": "#B45309",
-      "font_pairing": "elegant",
-      "corners": "square"
+      "primary": "#0B1F33",
+      "secondary": "#C9A227",
+      "font_pairing": "editorial",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -19,17 +20,42 @@
           "page": "properties"
         },
         {
-          "label": "About us",
+          "label": "Sell",
+          "type": "page",
+          "page": "sell"
+        },
+        {
+          "label": "Buy",
+          "type": "page",
+          "page": "buy"
+        },
+        {
+          "label": "Area guides",
+          "type": "page",
+          "page": "areas"
+        },
+        {
+          "label": "Agents",
+          "type": "page",
+          "page": "agents"
+        },
+        {
+          "label": "About",
           "type": "page",
           "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Valuation",
           "type": "page",
           "page": "valuation"
-        }
-      ],
-      "footer": [
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Estate agency — homes for sale and to rent",
-        "seo_description": null,
+        "seo_title": "Estate agents, Lonehill and Dainfern — {{business}}",
+        "seo_description": "Homes to buy and rent, Lonehill and Dainfern. PPRA-registered agents, a free valuation within 48 hours and honest advice on price.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -65,7 +91,8 @@
               "props": {
                 "buttonLabel": "Free valuation",
                 "buttonHref": "/valuation",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,21 +100,65 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Find home. Sell well.",
-                "text": "Homes for sale and to rent in your area, with agents who know every street — and a free valuation when you’re ready to sell.",
-                "primaryLabel": "Free valuation",
-                "primaryHref": "/valuation",
-                "secondaryLabel": "View properties",
-                "secondaryHref": "/properties",
-                "facts": [],
+                "layout": "search",
+                "heading": "Find your place in Fourways.",
+                "text": "Homes to buy and rent in Fourways, Lonehill and Dainfern — with agents who live here, know every complex and tell you honestly what a home is worth.",
+                "primaryLabel": "Search homes",
+                "primaryHref": "/properties",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/estate-agency/hero-1600.webp",
-                    "alt": "A modern family home at dusk"
+                    "alt": "A modern home with a timber deck and a green lawn"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Estate agency · Fourways"
+              }
+            },
+            {
+              "id": "suburbs",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Fourways"
+                  },
+                  {
+                    "text": "Lonehill"
+                  },
+                  {
+                    "text": "Dainfern"
+                  },
+                  {
+                    "text": "Broadacres"
+                  },
+                  {
+                    "text": "Craigavon"
+                  },
+                  {
+                    "text": "Cedar Lakes"
+                  },
+                  {
+                    "text": "Douglasdale"
+                  },
+                  {
+                    "text": "Riversands"
+                  }
+                ]
               }
             },
             {
@@ -95,52 +166,84 @@
               "type": "Listings",
               "version": 1,
               "props": {
-                "heading": "Featured properties",
-                "intro": "",
+                "heading": "Featured homes",
+                "intro": "New this week, and the homes buyers are asking about.",
                 "buttonLabel": "All properties",
                 "buttonHref": "/properties",
-                "listings": [
+                "listings": [],
+                "layout": "feature",
+                "kicker": "For sale & to rent"
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why sell with Thula",
+                "intro": "",
+                "items": [
                   {
-                    "title": "Four-bedroom family home with a garden and pool",
-                    "photo": "/images/templates/estate-agency/home-1-1600.webp",
-                    "photoAlt": "A family home with a garden",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "4",
-                    "baths": "3",
-                    "parking": "2",
-                    "size": "320",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "icon": "star",
+                    "title": "Priced right",
+                    "text": "A valuation from recent sales in your complex, not a guess."
                   },
                   {
-                    "title": "Two-bedroom apartment close to shops and transport",
-                    "photo": "/images/templates/estate-agency/home-2-1600.webp",
-                    "photoAlt": "A modern apartment living room",
-                    "deal": "rent",
-                    "price": 0,
-                    "area": "",
-                    "beds": "2",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "78",
-                    "status": "available",
-                    "detailsHref": "/contact"
+                    "icon": "camera",
+                    "title": "Marketed properly",
+                    "text": "Professional photos, a video walk-through and every portal."
                   },
                   {
-                    "title": "Three-bedroom townhouse in a secure estate",
-                    "photo": "/images/templates/estate-agency/home-3-1600.webp",
-                    "photoAlt": "A townhouse in a secure estate",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "3",
-                    "baths": "2",
-                    "parking": "2",
-                    "size": "160",
-                    "status": "under-offer",
-                    "detailsHref": "/contact"
+                    "icon": "users",
+                    "title": "Buyers ready to go",
+                    "text": "Bond pre-approved buyers on our list, waiting."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Selling"
+              }
+            },
+            {
+              "id": "agents",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Agents who live where they sell",
+                "text": "Every Thula agent lives in the suburb they cover. They know which complexes have the best security, which schools have waiting lists and what sold last month — and they’ll tell you, even when it isn’t what you hoped to hear.",
+                "image": "/images/templates/estate-agency/agent-1600.webp",
+                "imageAlt": "Our agent holding up the keys to a sold home",
+                "imageSide": "left",
+                "buttonLabel": "Meet the agents",
+                "buttonHref": "/agents",
+                "layout": "overlap",
+                "kicker": "The team",
+                "image2": "/images/templates/estate-agency/keys-1600.webp",
+                "image2Alt": "Handing over the keys to a new home"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Last year",
+                "note": "",
+                "items": [
+                  {
+                    "value": "186",
+                    "label": "homes sold"
+                  },
+                  {
+                    "value": "47 days",
+                    "label": "average time to sell"
+                  },
+                  {
+                    "value": "97%",
+                    "label": "of asking price achieved"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
                   }
                 ]
               }
@@ -154,32 +257,22 @@
                 "intro": "",
                 "items": [
                   {
-                    "title": "Free valuation",
-                    "text": "A realistic price, based on recent sales nearby."
+                    "title": "Valuation",
+                    "text": "Free, written, within 48 hours."
                   },
                   {
                     "title": "Marketing",
-                    "text": "Photos, portals, social media and show days."
+                    "text": "Photos, video, portals and show days."
                   },
                   {
-                    "title": "Sold",
-                    "text": "We handle offers, bond approvals and transfer with you."
+                    "title": "Offers",
+                    "text": "Checked for bond approval before you sign."
+                  },
+                  {
+                    "title": "Transfer",
+                    "text": "We work with your conveyancer to the end."
                   }
                 ]
-              }
-            },
-            {
-              "id": "agents",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Agents who know the area",
-                "text": "Introduce your agents, the areas they cover and the homes they’ve sold.",
-                "image": "/images/templates/estate-agency/agent-1600.webp",
-                "imageAlt": "An estate agent with clients",
-                "imageSide": "right",
-                "buttonLabel": "Meet the team",
-                "buttonHref": "/about"
               }
             },
             {
@@ -187,26 +280,63 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What buyers and sellers say",
-                "items": []
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What does a valuation cost?",
+                    "answer": "Nothing. It’s free and there’s no obligation to sell with us."
+                  },
+                  {
+                    "question": "What is your commission?",
+                    "answer": "Agreed in writing before we start — we’ll show you exactly what you’ll receive after costs."
+                  },
+                  {
+                    "question": "Can you help with a bond?",
+                    "answer": "Yes — our bond originator applies to all the major banks at once, at no cost to you."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Valuations, commission and bonds.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "valuation",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Thinking of selling?",
-                "text": "Get a free, no-obligation valuation.",
-                "buttonLabel": "Book a valuation",
-                "buttonHref": "/valuation"
+                "heading": "What’s your home worth?",
+                "text": "A free written valuation within 48 hours.",
+                "buttonLabel": "Get a free valuation",
+                "buttonHref": "/valuation",
+                "layout": "photo",
+                "kicker": "Selling",
+                "image": "/images/templates/estate-agency/pergola-1600.webp",
+                "imageAlt": "An outdoor dining area under a pergola"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
             }
           ]
         }
@@ -228,7 +358,41 @@
               "props": {
                 "buttonLabel": "Free valuation",
                 "buttonHref": "/valuation",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "search",
+                "heading": "Homes for sale & to rent",
+                "text": "Every home we have on the market, newest first.",
+                "primaryLabel": "Search homes",
+                "primaryHref": "/properties",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/side-1600.webp",
+                    "alt": "A modern home seen across its garden"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -236,91 +400,48 @@
               "type": "Listings",
               "version": 1,
               "props": {
-                "heading": "Properties",
-                "intro": "Ask us about homes that aren’t listed yet.",
+                "heading": "On the market",
+                "intro": "",
                 "buttonLabel": "",
                 "buttonHref": "",
-                "listings": [
-                  {
-                    "title": "Four-bedroom family home with a garden and pool",
-                    "photo": "/images/templates/estate-agency/home-1-1600.webp",
-                    "photoAlt": "A family home with a garden",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "4",
-                    "baths": "3",
-                    "parking": "2",
-                    "size": "320",
-                    "status": "available",
-                    "detailsHref": "/contact"
-                  },
-                  {
-                    "title": "Two-bedroom apartment close to shops and transport",
-                    "photo": "/images/templates/estate-agency/home-2-1600.webp",
-                    "photoAlt": "A modern apartment living room",
-                    "deal": "rent",
-                    "price": 0,
-                    "area": "",
-                    "beds": "2",
-                    "baths": "1",
-                    "parking": "1",
-                    "size": "78",
-                    "status": "available",
-                    "detailsHref": "/contact"
-                  },
-                  {
-                    "title": "Three-bedroom townhouse in a secure estate",
-                    "photo": "/images/templates/estate-agency/home-3-1600.webp",
-                    "photoAlt": "A townhouse in a secure estate",
-                    "deal": "sale",
-                    "price": 0,
-                    "area": "",
-                    "beds": "3",
-                    "baths": "2",
-                    "parking": "2",
-                    "size": "160",
-                    "status": "under-offer",
-                    "detailsHref": "/contact"
-                  }
-                ]
+                "listings": [],
+                "layout": "rows",
+                "kicker": "Properties"
               }
             },
             {
-              "id": "form",
-              "type": "Form",
+              "id": "quote",
+              "type": "QuoteForm",
               "version": 1,
               "props": {
-                "purpose": "interest",
                 "heading": "Tell us what you’re looking for",
-                "intro": "We’ll let you know when something matches.",
-                "detailsLabel": "Anything else?",
-                "submitLabel": "Alert me",
+                "intro": "We’ll send you homes that match — often before they’re listed.",
+                "services": [
+                  {
+                    "name": "Buy"
+                  },
+                  {
+                    "name": "Rent"
+                  },
+                  {
+                    "name": "Sell"
+                  }
+                ],
+                "detailsLabel": "What are you looking for?",
+                "submitLabel": "Send me matches",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Buy or rent?",
-                    "type": "choice",
-                    "choices": "Buy, Rent",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Area",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Budget",
+                    "label": "Area or suburb",
                     "type": "short",
                     "choices": "",
                     "required": "no"
                   },
                   {
-                    "label": "Bedrooms",
+                    "label": "When do you want to move?",
                     "type": "choice",
-                    "choices": "1, 2, 3, 4 or more",
+                    "choices": "Now, In 3 months, Later this year",
                     "required": "no"
                   }
                 ]
@@ -330,15 +451,18 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
             }
           ]
         }
       },
       {
-        "key": "about",
-        "title": "About us",
-        "slug": "about",
+        "key": "sell",
+        "title": "Sell",
+        "slug": "sell",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -352,16 +476,375 @@
               "props": {
                 "buttonLabel": "Free valuation",
                 "buttonHref": "/valuation",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "story",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "search",
+                "heading": "Selling your home",
+                "text": "A realistic price, proper marketing and buyers who can afford it.",
+                "primaryLabel": "Get a free valuation",
+                "primaryHref": "/valuation",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/front-1600.webp",
+                    "alt": "A contemporary home with a covered patio"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "steps",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How we sell",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Valuation",
+                    "text": "Recent sales in your complex and street."
+                  },
+                  {
+                    "title": "Mandate",
+                    "text": "Sole or open — we explain both."
+                  },
+                  {
+                    "title": "Marketing",
+                    "text": "Photos, video, portals, social and show days."
+                  },
+                  {
+                    "title": "Offer to transfer",
+                    "text": "Usually 8–12 weeks from accepted offer."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "docs",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "About us",
-                "text": "Your agency’s story, the areas you cover and how you work."
+                "heading": "What you’ll need",
+                "text": "Your ID, the title deed (or bond account details), rates account, an electrical compliance certificate and — in some cases — gas, electric-fence and beetle certificates. We’ll arrange the certificates you don’t have."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "buy",
+        "title": "Buy",
+        "slug": "buy",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free valuation",
+                "buttonHref": "/valuation",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "search",
+                "heading": "Buying a home",
+                "text": "From your first viewing to the day you get the keys.",
+                "primaryLabel": "Search homes",
+                "primaryHref": "/properties",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/entry-1600.webp",
+                    "alt": "The front entrance of a modern home"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "costs",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "The costs on top of the price",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "wallet",
+                    "title": "Transfer duty",
+                    "text": "None below the government threshold; a sliding scale above it."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Bond & transfer fees",
+                    "text": "Paid to the conveyancers — we’ll give you an estimate."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Bond pre-approval",
+                    "text": "Free, through our bond originator, before you view."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Costs"
+              }
+            },
+            {
+              "id": "first",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "First-time buyers",
+                "text": "Get pre-approved before you view, so you know your budget and sellers take your offer seriously. Ask us about deposit-free bonds and the First Home Finance subsidy if your household income qualifies."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "areas",
+        "title": "Area guides",
+        "slug": "areas",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free valuation",
+                "buttonHref": "/valuation",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "search",
+                "heading": "Area guides",
+                "text": "Schools, security and what homes really sell for, suburb by suburb.",
+                "primaryLabel": "Search homes",
+                "primaryHref": "/properties",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/garden-1600.webp",
+                    "alt": "A long garden beside a modern home"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our suburbs",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "home",
+                    "title": "Fourways",
+                    "text": "Townhouses and apartments close to the malls and the N1."
+                  },
+                  {
+                    "icon": "flower",
+                    "title": "Lonehill",
+                    "text": "Established family homes and good schools."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Dainfern",
+                    "text": "Golf estate living with 24-hour security."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Suburbs"
+              }
+            },
+            {
+              "id": "homes",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Homes we’ve sold",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/lawn-1600.webp",
+                    "alt": "A family home with a wide lawn and trees"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/front-1600.webp",
+                    "alt": "A contemporary home with a covered patio"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/pergola-1600.webp",
+                    "alt": "An outdoor dining area under a pergola"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/kitchen-1600.webp",
+                    "alt": "An open-plan kitchen and living area"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/bath-1600.webp",
+                    "alt": "A bathroom with a freestanding bath"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/room-1600.webp",
+                    "alt": "An empty room with herringbone floors"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "agents",
+        "title": "Agents",
+        "slug": "agents",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free valuation",
+                "buttonHref": "/valuation",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "search",
+                "heading": "Our agents",
+                "text": "Seven agents, each living in the suburb they sell.",
+                "primaryLabel": "Search homes",
+                "primaryHref": "/properties",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/agent2-1600.webp",
+                    "alt": "An agent holding a model house"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -369,9 +852,11 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Our agents",
-                "intro": "",
-                "people": []
+                "heading": "The team",
+                "intro": "PPRA-registered, with a valid Fidelity Fund Certificate.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "People"
               }
             },
             {
@@ -391,6 +876,11 @@
                     "name": "FICA",
                     "logo": "",
                     "detail": "Compliant"
+                  },
+                  {
+                    "name": "IEASA",
+                    "logo": "",
+                    "detail": "Member"
                   }
                 ]
               }
@@ -399,7 +889,215 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free valuation",
+                "buttonHref": "/valuation",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "search",
+                "heading": "About Thula",
+                "text": "An independent agency in Fourways since 2009.",
+                "primaryLabel": "Search homes",
+                "primaryHref": "/properties",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/pergola-1600.webp",
+                    "alt": "An outdoor dining area under a pergola"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "Thula means “quiet”. We started the agency because buying and selling a home shouldn’t be noisy — no pressure, no inflated valuations, just good advice from neighbours who know the market.",
+                "signature": "Lindiwe Dube, principal",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "sold",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recently sold",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/sold-1600.webp",
+                    "alt": "Keys handed over in front of a sold sign"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/hero-1600.webp",
+                    "alt": "A modern home with a timber deck and a green lawn"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/side-1600.webp",
+                    "alt": "A modern home seen across its garden"
+                  },
+                  {
+                    "src": "/images/templates/estate-agency/front-1600.webp",
+                    "alt": "A contemporary home with a covered patio"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Free valuation",
+                "buttonHref": "/valuation",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "search",
+                "heading": "FAQs",
+                "text": "Valuations, commission, bonds and transfer.",
+                "primaryLabel": "Search homes",
+                "primaryHref": "/properties",
+                "secondaryLabel": "Selling? Get a free valuation",
+                "secondaryHref": "/valuation",
+                "facts": [
+                  {
+                    "text": "PPRA-registered agents"
+                  },
+                  {
+                    "text": "Free valuation in 48 hours"
+                  },
+                  {
+                    "text": "Show days every Sunday"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/estate-agency/bath-1600.webp",
+                    "alt": "A bathroom with a freestanding bath"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Is the valuation free?",
+                    "answer": "Yes, with no obligation."
+                  },
+                  {
+                    "question": "What is your commission?",
+                    "answer": "Agreed in writing before we start."
+                  },
+                  {
+                    "question": "How long does transfer take?",
+                    "answer": "Usually 8 to 12 weeks."
+                  },
+                  {
+                    "question": "Can you help with a bond?",
+                    "answer": "Yes, through our bond originator."
+                  },
+                  {
+                    "question": "Do you do rentals?",
+                    "answer": "Yes, and we can manage the property for you."
+                  },
+                  {
+                    "question": "Are your agents registered?",
+                    "answer": "Yes, all with the PPRA."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
             }
           ]
         }
@@ -421,7 +1119,8 @@
               "props": {
                 "buttonLabel": "Free valuation",
                 "buttonHref": "/valuation",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -429,8 +1128,8 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Book a free valuation",
-                "intro": "Tell us about your property.",
+                "heading": "Get a free valuation",
+                "intro": "Tell us about your home — an agent will visit within 48 hours.",
                 "services": [
                   {
                     "name": "House"
@@ -442,10 +1141,7 @@
                     "name": "Apartment"
                   },
                   {
-                    "name": "Plot"
-                  },
-                  {
-                    "name": "Farm or smallholding"
+                    "name": "Vacant stand"
                   }
                 ],
                 "detailsLabel": "Tell us more",
@@ -454,7 +1150,7 @@
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Address or suburb",
+                    "label": "Address or complex",
                     "type": "short",
                     "choices": "",
                     "required": "yes"
@@ -462,11 +1158,11 @@
                   {
                     "label": "Bedrooms",
                     "type": "choice",
-                    "choices": "1, 2, 3, 4, 5 or more",
+                    "choices": "1, 2, 3, 4, 5+",
                     "required": "no"
                   },
                   {
-                    "label": "When do you want to sell?",
+                    "label": "When would you like to sell?",
                     "type": "choice",
                     "choices": "Now, In 3 months, Just curious",
                     "required": "no"
@@ -488,25 +1184,299 @@
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find our office",
-                "address": "",
-                "landmark": "",
-                "showMap": true
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Homes to buy and rent in Fourways, Lonehill, Dainfern and Broadacres — agents who live in the suburbs they sell, a free valuation and honest advice on price."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Thula Properties",
+      "place": "Fourways",
+      "blocks": {
+        "home:featured": {
+          "listings": [
+            {
+              "title": "Four-bedroom modern home with a pool and a garden flat",
+              "photo": "/images/templates/estate-agency/hero-1600.webp",
+              "photoAlt": "A modern home with a timber deck and a green lawn",
+              "deal": "sale",
+              "price": 495000000,
+              "area": "Dainfern",
+              "beds": "4",
+              "baths": "4",
+              "parking": "3",
+              "size": "420",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Three-bedroom home with an entertainer’s patio",
+              "photo": "/images/templates/estate-agency/front-1600.webp",
+              "photoAlt": "A contemporary home with a covered patio",
+              "deal": "sale",
+              "price": 325000000,
+              "area": "Lonehill",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "260",
+              "status": "under-offer",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Three-bedroom townhouse in a secure estate",
+              "photo": "/images/templates/estate-agency/lawn-1600.webp",
+              "photoAlt": "A family home with a wide lawn and trees",
+              "deal": "sale",
+              "price": 215000000,
+              "area": "Fourways",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "168",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Two-bedroom garden apartment, pets allowed",
+              "photo": "/images/templates/estate-agency/kitchen-1600.webp",
+              "photoAlt": "An open-plan kitchen and living area",
+              "deal": "rent",
+              "price": 1450000,
+              "area": "Broadacres",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "96",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Five-bedroom family home on a large stand",
+              "photo": "/images/templates/estate-agency/side-1600.webp",
+              "photoAlt": "A modern home seen across its garden",
+              "deal": "sale",
+              "price": 680000000,
+              "area": "Dainfern Valley",
+              "beds": "5",
+              "baths": "5",
+              "parking": "4",
+              "size": "610",
+              "status": "available",
+              "detailsHref": "/contact"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Sold in three weeks at 98% of the asking price. Lindiwe was straight with us from day one.",
+              "name": "The Naidoo family",
+              "detail": "Sold in Lonehill",
+              "rating": 5
+            },
+            {
+              "quote": "As first-time buyers we didn’t know about transfer costs. Thula explained everything before we signed.",
+              "name": "Kagiso & Mpho",
+              "detail": "Bought in Fourways",
+              "rating": 5
+            },
+            {
+              "quote": "They found us a pet-friendly rental in a week. Rare in this area.",
+              "name": "Ayesha M.",
+              "detail": "Rented in Broadacres",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "properties:all": {
+          "listings": [
+            {
+              "title": "Four-bedroom modern home with a pool and a garden flat",
+              "photo": "/images/templates/estate-agency/hero-1600.webp",
+              "photoAlt": "A modern home with a timber deck and a green lawn",
+              "deal": "sale",
+              "price": 495000000,
+              "area": "Dainfern",
+              "beds": "4",
+              "baths": "4",
+              "parking": "3",
+              "size": "420",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Three-bedroom home with an entertainer’s patio",
+              "photo": "/images/templates/estate-agency/front-1600.webp",
+              "photoAlt": "A contemporary home with a covered patio",
+              "deal": "sale",
+              "price": 325000000,
+              "area": "Lonehill",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "260",
+              "status": "under-offer",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Three-bedroom townhouse in a secure estate",
+              "photo": "/images/templates/estate-agency/lawn-1600.webp",
+              "photoAlt": "A family home with a wide lawn and trees",
+              "deal": "sale",
+              "price": 215000000,
+              "area": "Fourways",
+              "beds": "3",
+              "baths": "2",
+              "parking": "2",
+              "size": "168",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Two-bedroom garden apartment, pets allowed",
+              "photo": "/images/templates/estate-agency/kitchen-1600.webp",
+              "photoAlt": "An open-plan kitchen and living area",
+              "deal": "rent",
+              "price": 1450000,
+              "area": "Broadacres",
+              "beds": "2",
+              "baths": "2",
+              "parking": "1",
+              "size": "96",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Five-bedroom family home on a large stand",
+              "photo": "/images/templates/estate-agency/side-1600.webp",
+              "photoAlt": "A modern home seen across its garden",
+              "deal": "sale",
+              "price": 680000000,
+              "area": "Dainfern Valley",
+              "beds": "5",
+              "baths": "5",
+              "parking": "4",
+              "size": "610",
+              "status": "available",
+              "detailsHref": "/contact"
+            },
+            {
+              "title": "Two-bedroom apartment with a balcony and a gym",
+              "photo": "/images/templates/estate-agency/room-1600.webp",
+              "photoAlt": "An empty room with herringbone floors",
+              "deal": "rent",
+              "price": 1150000,
+              "area": "Fourways",
+              "beds": "2",
+              "baths": "1",
+              "parking": "1",
+              "size": "78",
+              "status": "available",
+              "detailsHref": "/contact"
+            }
+          ]
+        },
+        "properties:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "sell:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "buy:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "areas:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "agents:team": {
+          "people": [
+            {
+              "name": "Lindiwe Dube",
+              "role": "Principal",
+              "bio": "Selling in Lonehill since 2009.",
+              "photo": "/images/templates/estate-agency/agent-1600.webp"
+            },
+            {
+              "name": "Themba Nkosi",
+              "role": "Dainfern & Cedar Lakes",
+              "bio": "A golf-estate specialist.",
+              "photo": "/images/templates/estate-agency/agent2-1600.webp"
+            },
+            {
+              "name": "Sizwe Mahlangu",
+              "role": "Rentals",
+              "bio": "Finds pet-friendly homes no one else can.",
+              "photo": "/images/templates/estate-agency/agent3-1600.webp"
+            }
+          ]
+        },
+        "agents:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "about:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "faqs:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        },
+        "valuation:contact": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "082 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": ""
+        },
+        "valuation:footer": {
+          "address": "Shop 12, Fourways Crossing, Fourways",
+          "phone": "011 000 0056",
+          "whatsapp": "082 000 0056",
+          "email": "hello@thulaproperties.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 09:00–13:00\nShow days Sun 14:00–17:00"
+        }
+      }
+    }
   }
 }

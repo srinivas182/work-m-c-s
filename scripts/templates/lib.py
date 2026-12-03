@@ -421,3 +421,15 @@ def rooms(t, page, id, heading, rows, intro='', note='', button=('Enquire about 
             layout=layout, kicker=kicker)
     t.sb(page, id, rooms=rs(True))
     return b
+
+
+# ── Sprint 56: real estate ──────────────────────────────────────────────────────────────────────────────────────────
+
+def homes(t, page, id, heading, rows, intro='', button=('', ''), detail='/contact'):
+    """Property listings. Owners start with none (never invented homes); the example shows
+    (title, photo, deal 'sale'|'rent', rand, area, beds, baths, parking, size m², status)."""
+    b = blk(id, 'Listings', heading=heading, intro=intro, buttonLabel=button[0], buttonHref=button[1], listings=[])
+    t.sb(page, id, listings=[{'title': ti, 'photo': ph['src'], 'photoAlt': ph['alt'], 'deal': d, 'price': int(r * 100), 'area': a,
+                              'beds': str(be), 'baths': str(ba), 'parking': str(pa), 'size': str(sz), 'status': st, 'detailsHref': detail}
+                             for ti, ph, d, r, a, be, ba, pa, sz, st in rows])
+    return b

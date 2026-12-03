@@ -511,90 +511,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "estate-agency",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/7587880/pexels-photo-7587880.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/modern-house-exterior-7587880/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "estate-agency",
-    "slot": "home-1",
-    "link": "https://images.pexels.com/photos/6267516/pexels-photo-6267516.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/green-grass-lawn-near-white-and-brown-house-under-blue-sky-6267516/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "estate-agency",
-    "slot": "home-2",
-    "link": "https://images.pexels.com/photos/4857757/pexels-photo-4857757.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-modern-living-room-4857757/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "estate-agency",
-    "slot": "home-3",
-    "link": "https://images.pexels.com/photos/15409440/pexels-photo-15409440.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/exterior-of-residential-homes-15409440/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "estate-agency",
-    "slot": "agent",
-    "link": "https://images.pexels.com/photos/7937361/pexels-photo-7937361.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-real-estate-agent-giving-a-house-tour-to-a-couple-7937361/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "property-development",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6422939/pexels-photo-6422939.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/house-exterior-during-daytime-6422939/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "property-development",
-    "slot": "unit-1",
-    "link": "https://images.pexels.com/photos/6934189/pexels-photo-6934189.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-living-room-in-studio-apartment-6934189/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "property-development",
-    "slot": "unit-2",
-    "link": "https://images.pexels.com/photos/7535076/pexels-photo-7535076.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-contemporary-kitchen-in-apartment-7535076/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "property-development",
-    "slot": "site",
-    "link": "https://images.pexels.com/photos/7121536/pexels-photo-7121536.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/construction-site-with-big-tower-crane-7121536/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "rentals-management",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6000137/pexels-photo-6000137.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6000137/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "rentals-management",
-    "slot": "rental-1",
-    "link": "https://images.pexels.com/photos/6527037/pexels-photo-6527037.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/interior-of-apartment-with-furniture-6527037/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "rentals-management",
-    "slot": "rental-2",
-    "link": "https://images.pexels.com/photos/4969995/pexels-photo-4969995.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/cottage-facade-with-garden-illuminated-by-shiny-sun-4969995/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "spa-mobile-massage",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/6628649/pexels-photo-6628649.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -5415,6 +5331,300 @@
     "slot": "hose",
     "link": "https://images.pexels.com/photos/6197107/pexels-photo-6197107.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/6197107/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/7587879/pexels-photo-7587879.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587879/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/7587877/pexels-photo-7587877.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587877/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "lawn",
+    "link": "https://images.pexels.com/photos/7587878/pexels-photo-7587878.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587878/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "front",
+    "link": "https://images.pexels.com/photos/7587880/pexels-photo-7587880.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587880/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "entry",
+    "link": "https://images.pexels.com/photos/7587881/pexels-photo-7587881.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587881/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "garden",
+    "link": "https://images.pexels.com/photos/7587882/pexels-photo-7587882.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587882/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "pergola",
+    "link": "https://images.pexels.com/photos/7587883/pexels-photo-7587883.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587883/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "kitchen",
+    "link": "https://images.pexels.com/photos/7587871/pexels-photo-7587871.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587871/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/7587872/pexels-photo-7587872.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587872/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "bath",
+    "link": "https://images.pexels.com/photos/7587873/pexels-photo-7587873.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7587873/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "agent",
+    "link": "https://images.pexels.com/photos/7578983/pexels-photo-7578983.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7578983/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "agent2",
+    "link": "https://images.pexels.com/photos/7578976/pexels-photo-7578976.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7578976/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "agent3",
+    "link": "https://images.pexels.com/photos/7578989/pexels-photo-7578989.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7578989/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "keys",
+    "link": "https://images.pexels.com/photos/7578977/pexels-photo-7578977.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7578977/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "estate-agency",
+    "slot": "sold",
+    "link": "https://images.pexels.com/photos/8293738/pexels-photo-8293738.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8293738/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "tour",
+    "link": "https://images.pexels.com/photos/7937355/pexels-photo-7937355.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7937355/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "lounge",
+    "link": "https://images.pexels.com/photos/6934188/pexels-photo-6934188.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6934188/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "kitchen",
+    "link": "https://images.pexels.com/photos/7535071/pexels-photo-7535071.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7535071/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "plans",
+    "link": "https://images.pexels.com/photos/7937367/pexels-photo-7937367.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7937367/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "plans2",
+    "link": "https://images.pexels.com/photos/7937370/pexels-photo-7937370.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7937370/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "walk",
+    "link": "https://images.pexels.com/photos/7937362/pexels-photo-7937362.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7937362/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "consult",
+    "link": "https://images.pexels.com/photos/7937365/pexels-photo-7937365.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7937365/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "couple",
+    "link": "https://images.pexels.com/photos/7937372/pexels-photo-7937372.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7937372/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "bath",
+    "link": "https://images.pexels.com/photos/6934184/pexels-photo-6934184.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6934184/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "bed",
+    "link": "https://images.pexels.com/photos/6934186/pexels-photo-6934186.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6934186/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "dining",
+    "link": "https://images.pexels.com/photos/7535073/pexels-photo-7535073.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7535073/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "open",
+    "link": "https://images.pexels.com/photos/7535076/pexels-photo-7535076.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7535076/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "crane",
+    "link": "https://images.pexels.com/photos/7121536/pexels-photo-7121536.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7121536/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "property-development",
+    "slot": "bed2",
+    "link": "https://images.pexels.com/photos/6934195/pexels-photo-6934195.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6934195/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6000134/pexels-photo-6000134.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6000134/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "manager",
+    "link": "https://images.pexels.com/photos/6000131/pexels-photo-6000131.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6000131/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "call",
+    "link": "https://images.pexels.com/photos/6000135/pexels-photo-6000135.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6000135/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "bench",
+    "link": "https://images.pexels.com/photos/6000136/pexels-photo-6000136.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6000136/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "street",
+    "link": "https://images.pexels.com/photos/6000137/pexels-photo-6000137.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6000137/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "lounge",
+    "link": "https://images.pexels.com/photos/6527030/pexels-photo-6527030.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527030/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "tv",
+    "link": "https://images.pexels.com/photos/6527031/pexels-photo-6527031.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527031/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "dining",
+    "link": "https://images.pexels.com/photos/6527032/pexels-photo-6527032.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527032/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "sofa",
+    "link": "https://images.pexels.com/photos/6527033/pexels-photo-6527033.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527033/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "open",
+    "link": "https://images.pexels.com/photos/6527034/pexels-photo-6527034.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527034/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "bed",
+    "link": "https://images.pexels.com/photos/6527036/pexels-photo-6527036.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527036/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "kitchen",
+    "link": "https://images.pexels.com/photos/6527040/pexels-photo-6527040.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527040/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "rentals-management",
+    "slot": "bed2",
+    "link": "https://images.pexels.com/photos/6527042/pexels-photo-6527042.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6527042/",
     "licence": "Pexels licence"
   }
 ]
