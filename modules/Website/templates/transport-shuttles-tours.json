@@ -3,20 +3,21 @@
   "key": "transport-shuttles-tours",
   "name": "Shuttles & tours",
   "position": 1,
-  "description": "Fresh and welcoming, for shuttles, airport transfers and tours.",
+  "description": "Signature polaroid: a shuttle and tour operator — trip photos pinned up with a note of the facts, airport transfers with prices, day tours and safaris with inclusions, the fleet and online booking.",
   "definition": {
     "branding": {
-      "primary": "#0F766E",
+      "primary": "#3F6212",
       "secondary": "#F59E0B",
-      "font_pairing": "modern",
-      "corners": "soft"
+      "font_pairing": "lodge",
+      "corners": "soft",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Services",
+          "label": "Transfers",
           "type": "page",
-          "page": "services"
+          "page": "transfers"
         },
         {
           "label": "Tours",
@@ -24,12 +25,32 @@
           "page": "tours"
         },
         {
-          "label": "Book",
+          "label": "Fleet",
           "type": "page",
-          "page": "contact"
+          "page": "fleet"
+        },
+        {
+          "label": "Groups",
+          "type": "page",
+          "page": "groups"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Airport shuttles and Kruger safaris from  — Mopane Shuttles | {{business}}",
+        "seo_description": "Airport transfers, Kruger day safaris and Panorama Route tours from . Licensed, insured vehicles, registered guides, and free waiting for late flights.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -63,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a trip",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,54 +95,153 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Getting you there, comfortably",
-                "text": "Airport transfers, shuttles and tours with friendly, professional drivers.",
-                "primaryLabel": "Book a trip",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Our services",
-                "secondaryHref": "/services",
-                "facts": [],
-                "images": [
+                "layout": "polaroid",
+                "heading": "Every trip, a story.",
+                "text": "Airport shuttles, Kruger day tours and private safaris from Hoedspruit — air-conditioned vehicles, registered guides, and a driver waiting with your name on a board.",
+                "primaryLabel": "Book a transfer",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See tours",
+                "secondaryHref": "/tours",
+                "facts": [
                   {
-                    "src": "/images/templates/transport-shuttles-tours/hero-1600.webp",
-                    "alt": "A shuttle on a scenic road"
+                    "text": "Airport transfers from R650"
+                  },
+                  {
+                    "text": "Registered guides"
+                  },
+                  {
+                    "text": "Pick-up from your lodge"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/vehicle-1600.webp",
+                    "alt": "Our open safari vehicle on a game drive"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/giraffe-1600.webp",
+                    "alt": "A giraffe crossing the track"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/bus-1600.webp",
+                    "alt": "Our minibus on a mountain road"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Shuttles & safaris · Hoedspruit"
               }
             },
             {
-              "id": "services",
+              "id": "places",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Hoedspruit"
+                  },
+                  {
+                    "text": "Kruger Park"
+                  },
+                  {
+                    "text": "Blyde River Canyon"
+                  },
+                  {
+                    "text": "Eastgate Airport"
+                  },
+                  {
+                    "text": "Kruger Mpumalanga Airport"
+                  },
+                  {
+                    "text": "Phalaborwa"
+                  },
+                  {
+                    "text": "Graskop"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "transfers",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
-                "intro": "",
+                "heading": "Transfers",
+                "intro": "Prices per vehicle, one way.",
+                "note": "",
                 "items": [
                   {
-                    "name": "Airport transfers",
-                    "description": "To and from the airport",
-                    "duration": "",
+                    "name": "Eastgate Airport ↔ Hoedspruit lodges",
+                    "description": "Up to 4 passengers.",
+                    "duration": "20 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Shuttles",
-                    "description": "Point-to-point trips",
-                    "duration": "",
+                    "name": "Kruger Mpumalanga Airport ↔ Hoedspruit",
+                    "description": "Up to 4 passengers.",
+                    "duration": "2 hrs",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Day tours",
-                    "description": "Guided tours of the area",
+                    "name": "O. R. Tambo ↔ Hoedspruit",
+                    "description": "Up to 7 passengers, with a stop.",
+                    "duration": "6 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Lodge to lodge",
+                    "description": "Within Hoedspruit and the reserves.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
                 ],
-                "note": ""
+                "layout": "board",
+                "kicker": "Transfers"
+              }
+            },
+            {
+              "id": "tours",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Tours",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Kruger day safari",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Open vehicle, 05:30–17:00\nPark fees and lunch included\nRegistered guide",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Panorama Route",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Blyde Canyon, God’s Window, Bourke’s Luck\nLunch in Graskop\nFull day",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Sunset drive",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Three hours in a private reserve\nSundowners in the bush\nNight drive back",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book",
+                    "buttonHref": "/booking"
+                  }
+                ]
               }
             },
             {
@@ -128,37 +249,111 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why travel with us",
+                "heading": "Why Mopane",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "clock",
-                    "title": "On time",
-                    "text": "We plan around your flight or schedule."
-                  },
-                  {
                     "icon": "shield",
-                    "title": "Safe and comfortable",
-                    "text": "Well-kept vehicles and careful drivers."
+                    "title": "Licensed & insured",
+                    "text": "Operating licences and passenger insurance on every vehicle."
                   },
                   {
                     "icon": "users",
-                    "title": "Groups welcome",
-                    "text": "From one passenger to a full group."
+                    "title": "Registered guides",
+                    "text": "Who know the bush and its stories."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Always on time",
+                    "text": "We track your flight — late landings cost you nothing."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "safari",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A day in Kruger, done properly",
+                "text": "We leave Hoedspruit at 05:30 to be at the gate when it opens, spend the morning on the quiet routes, stop for lunch at a rest camp and come back through the best afternoon loops. Most guests see four of the Big Five.",
+                "image": "/images/templates/transport-shuttles-tours/track-1600.webp",
+                "imageAlt": "The safari vehicle on a sandy track",
+                "imageSide": "left",
+                "buttonLabel": "Tours",
+                "buttonHref": "/tours",
+                "layout": "overlap",
+                "kicker": "Day safaris",
+                "image2": "/images/templates/transport-shuttles-tours/buffalo-1600.webp",
+                "image2Alt": "Buffalo in the thick bush"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2013",
+                "note": "",
+                "items": [
+                  {
+                    "value": "18,000+",
+                    "label": "guests driven"
+                  },
+                  {
+                    "value": "12",
+                    "label": "vehicles"
+                  },
+                  {
+                    "value": "4 of 5",
+                    "label": "Big Five seen on most Kruger days"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
                   }
                 ]
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
+              "id": "sightings",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Areas we cover",
+                "heading": "Recent sightings",
                 "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/open-1600.webp",
+                    "alt": "The vehicle crossing open grassland"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/tall-1600.webp",
+                    "alt": "A giraffe among the trees"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/herd-1600.webp",
+                    "alt": "A herd of buffalo in the morning"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/buck-1600.webp",
+                    "alt": "Waterbuck under the trees"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/wart-1600.webp",
+                    "alt": "A warthog resting in the grass"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/road-1600.webp",
+                    "alt": "A dirt road through the acacias"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Sightings",
+                "linkLabel": "Day tours",
+                "linkHref": "/tours"
               }
             },
             {
@@ -166,34 +361,71 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "From our passengers",
-                "items": []
+                "heading": "Guests say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are park fees included?",
+                    "answer": "On the Kruger day safari, yes. Other tours list what’s included."
+                  },
+                  {
+                    "question": "What if my flight is late?",
+                    "answer": "We track every flight; waiting is free."
+                  },
+                  {
+                    "question": "Can you take a group?",
+                    "answer": "Yes — vehicles from 4 to 22 seats."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Park fees, flights and groups.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Where are you going?",
-                "text": "Tell us your trip and we’ll quote.",
-                "buttonLabel": "Book a trip",
-                "buttonHref": "/contact"
+                "heading": "Your driver will be waiting.",
+                "text": "Book online or on WhatsApp — confirmed within the hour.",
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book",
+                "image": "/images/templates/transport-shuttles-tours/open-1600.webp",
+                "imageAlt": "The vehicle crossing open grassland"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
             }
           ]
         }
       },
       {
-        "key": "services",
-        "title": "Services",
-        "slug": "services",
+        "key": "transfers",
+        "title": "Transfers",
+        "slug": "transfers",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -205,68 +437,117 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a trip",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Airport transfers",
+                "text": "From every airport to every lodge.",
+                "primaryLabel": "Book a transfer",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See tours",
+                "secondaryHref": "/tours",
+                "facts": [
+                  {
+                    "text": "Airport transfers from R650"
+                  },
+                  {
+                    "text": "Registered guides"
+                  },
+                  {
+                    "text": "Pick-up from your lodge"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/bus-1600.webp",
+                    "alt": "Our minibus on a mountain road"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/rank-1600.webp",
+                    "alt": "A minibus on the road beside the hills"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/sky-1600.webp",
+                    "alt": "Sunrise above the clouds"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
-                "intro": "We’ll confirm the price when you book.",
+                "heading": "Transfer prices",
+                "intro": "",
+                "note": "Child seats are free on request.",
                 "items": [
                   {
-                    "name": "Airport transfers",
-                    "description": "To and from the airport",
+                    "name": "Eastgate ↔ Hoedspruit",
+                    "description": "Up to 4.",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "KMIA ↔ Hoedspruit",
+                    "description": "Up to 4.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "O. R. Tambo ↔ Hoedspruit",
+                    "description": "Up to 7.",
+                    "duration": "6 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Phalaborwa ↔ Hoedspruit",
+                    "description": "Up to 4.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Lodge to lodge",
+                    "description": "In Hoedspruit.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Shuttles",
-                    "description": "Point-to-point trips",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Corporate transport",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Event transport",
-                    "description": "Weddings and functions",
+                    "name": "Child seat",
+                    "description": "Per seat.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
                 ],
-                "note": ""
-              }
-            },
-            {
-              "id": "areas",
-              "type": "ServiceAreas",
-              "version": 1,
-              "props": {
-                "heading": "Areas we cover",
-                "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
+                "layout": "menu",
+                "kicker": "Prices"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
             }
           ]
         }
@@ -286,48 +567,105 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a trip",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "tours",
-              "type": "ImageText",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Tours",
-                "text": "Describe the tours you offer — where you go, how long they take and what guests see.",
-                "image": "/images/templates/transport-shuttles-tours/vehicle-1600.webp",
-                "imageAlt": "The tour vehicle",
-                "imageSide": "right",
-                "buttonLabel": "Book a tour",
-                "buttonHref": "/contact"
+                "layout": "polaroid",
+                "heading": "Day tours & safaris",
+                "text": "Kruger, the Panorama Route and private reserves.",
+                "primaryLabel": "Book a transfer",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See tours",
+                "secondaryHref": "/tours",
+                "facts": [
+                  {
+                    "text": "Airport transfers from R650"
+                  },
+                  {
+                    "text": "Registered guides"
+                  },
+                  {
+                    "text": "Pick-up from your lodge"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/vehicle-1600.webp",
+                    "alt": "Our open safari vehicle on a game drive"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/giraffe-1600.webp",
+                    "alt": "A giraffe crossing the track"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/buck-1600.webp",
+                    "alt": "Waterbuck under the trees"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "packages",
-              "type": "Packages",
+              "id": "day",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Tour packages",
+                "heading": "A Kruger day",
                 "intro": "",
-                "items": []
+                "items": [
+                  {
+                    "title": "05:30",
+                    "text": "Pick-up from your lodge."
+                  },
+                  {
+                    "title": "06:00",
+                    "text": "Through the gate as it opens."
+                  },
+                  {
+                    "title": "12:30",
+                    "text": "Lunch at a rest camp."
+                  },
+                  {
+                    "title": "17:00",
+                    "text": "Back at your lodge."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bring",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What to bring",
+                "text": "A hat, sunscreen, a warm layer for the morning, binoculars if you have them, and your ID or passport for the gate. We bring water, coffee and blankets."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Book",
-        "slug": "contact",
+        "key": "fleet",
+        "title": "Fleet",
+        "slug": "fleet",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -339,9 +677,415 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a trip",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Our fleet",
+                "text": "Open safari vehicles, sedans and minibuses.",
+                "primaryLabel": "Book a transfer",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See tours",
+                "secondaryHref": "/tours",
+                "facts": [
+                  {
+                    "text": "Airport transfers from R650"
+                  },
+                  {
+                    "text": "Registered guides"
+                  },
+                  {
+                    "text": "Pick-up from your lodge"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/track-1600.webp",
+                    "alt": "The safari vehicle on a sandy track"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/bus-1600.webp",
+                    "alt": "Our minibus on a mountain road"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/open-1600.webp",
+                    "alt": "The vehicle crossing open grassland"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "veh",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Vehicles",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "car",
+                    "title": "Open safari vehicles",
+                    "text": "9 seats, every one with a view."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Minibuses",
+                    "text": "14 and 22 seats, air-conditioned."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Executive sedans",
+                    "text": "For business travellers and couples."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Fleet"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "groups",
+        "title": "Groups",
+        "slug": "groups",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "Groups & events",
+                "text": "Weddings, conferences and school tours.",
+                "primaryLabel": "Book a transfer",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See tours",
+                "secondaryHref": "/tours",
+                "facts": [
+                  {
+                    "text": "Airport transfers from R650"
+                  },
+                  {
+                    "text": "Registered guides"
+                  },
+                  {
+                    "text": "Pick-up from your lodge"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/rank-1600.webp",
+                    "alt": "A minibus on the road beside the hills"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/herd-1600.webp",
+                    "alt": "A herd of buffalo in the morning"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/road-1600.webp",
+                    "alt": "A dirt road through the acacias"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "groups",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Moving groups",
+                "text": "We move wedding guests between airport, lodge and venue, run conference shuttles on a timetable, and take school groups on curriculum-linked safaris. One coordinator for the whole booking."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "About Mopane",
+                "text": "A Hoedspruit family business since 2013.",
+                "primaryLabel": "Book a transfer",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See tours",
+                "secondaryHref": "/tours",
+                "facts": [
+                  {
+                    "text": "Airport transfers from R650"
+                  },
+                  {
+                    "text": "Registered guides"
+                  },
+                  {
+                    "text": "Pick-up from your lodge"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/tall-1600.webp",
+                    "alt": "A giraffe among the trees"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/wart-1600.webp",
+                    "alt": "A warthog resting in the grass"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/sky-1600.webp",
+                    "alt": "Sunrise above the clouds"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I grew up in Acornhoek and started driving tourists to Kruger in my uncle’s bakkie. Now we run twelve vehicles — and I still drive the first safari of the season myself.",
+                "signature": "Given Mathebula, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Licensed",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Operating licence",
+                    "logo": "",
+                    "detail": "National Public Transport Regulator"
+                  },
+                  {
+                    "name": "FGASA",
+                    "logo": "",
+                    "detail": "Registered guides"
+                  },
+                  {
+                    "name": "Insurance",
+                    "logo": "",
+                    "detail": "Passenger liability cover"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "polaroid",
+                "heading": "FAQs",
+                "text": "Park fees, flights, children and payment.",
+                "primaryLabel": "Book a transfer",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See tours",
+                "secondaryHref": "/tours",
+                "facts": [
+                  {
+                    "text": "Airport transfers from R650"
+                  },
+                  {
+                    "text": "Registered guides"
+                  },
+                  {
+                    "text": "Pick-up from your lodge"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/road-1600.webp",
+                    "alt": "A dirt road through the acacias"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/track-1600.webp",
+                    "alt": "The safari vehicle on a sandy track"
+                  },
+                  {
+                    "src": "/images/templates/transport-shuttles-tours/buck-1600.webp",
+                    "alt": "Waterbuck under the trees"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Park fees?",
+                    "answer": "Included on the Kruger day safari."
+                  },
+                  {
+                    "question": "Late flight?",
+                    "answer": "Waiting is free."
+                  },
+                  {
+                    "question": "Children?",
+                    "answer": "Six and up on open vehicles."
+                  },
+                  {
+                    "question": "Payment?",
+                    "answer": "Card, EFT or cash."
+                  },
+                  {
+                    "question": "Cancellation?",
+                    "answer": "Free up to 24 hours before."
+                  },
+                  {
+                    "question": "Groups?",
+                    "answer": "Up to 22 per vehicle."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a transfer",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -349,24 +1093,55 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Book a trip",
-                "intro": "Tell us where and when.",
+                "heading": "Book a transfer or tour",
+                "intro": "Tell us where and when — we confirm within the hour.",
                 "services": [
                   {
                     "name": "Airport transfer"
                   },
                   {
-                    "name": "Shuttle"
+                    "name": "Kruger day safari"
                   },
                   {
-                    "name": "Day tour"
+                    "name": "Panorama Route"
                   },
                   {
-                    "name": "Something else"
+                    "name": "Sunset drive"
+                  },
+                  {
+                    "name": "Group transport"
                   }
                 ],
-                "detailsLabel": "Pick-up, drop-off, date, time and number of passengers",
-                "submitLabel": "Send request"
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Book",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Passengers",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Flight number (transfers)",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Pick-up place",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -374,8 +1149,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Other ways to reach us",
-                "intro": "",
+                "heading": "Talk to us",
+                "intro": "Every day, 07:00–19:00.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -386,11 +1161,217 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Airport shuttles, day tours and safaris from Hoedspruit — air-conditioned vehicles, registered guides and pick-ups from your lodge or the airport."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Mopane Shuttles & Safaris",
+      "place": "Hoedspruit",
+      "blocks": {
+        "home:transfers": {
+          "items": [
+            {
+              "name": "Eastgate Airport ↔ Hoedspruit lodges",
+              "description": "Up to 4 passengers.",
+              "duration": "20 min",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "Kruger Mpumalanga Airport ↔ Hoedspruit",
+              "description": "Up to 4 passengers.",
+              "duration": "2 hrs",
+              "price": 285000,
+              "from": false
+            },
+            {
+              "name": "O. R. Tambo ↔ Hoedspruit",
+              "description": "Up to 7 passengers, with a stop.",
+              "duration": "6 hrs",
+              "price": 750000,
+              "from": false
+            },
+            {
+              "name": "Lodge to lodge",
+              "description": "Within Hoedspruit and the reserves.",
+              "duration": "",
+              "price": 45000,
+              "from": true
+            }
+          ]
+        },
+        "home:tours": {
+          "items": [
+            {
+              "name": "Kruger day safari",
+              "price": 245000,
+              "from": false,
+              "inclusions": "Open vehicle, 05:30–17:00\nPark fees and lunch included\nRegistered guide",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Panorama Route",
+              "price": 165000,
+              "from": false,
+              "inclusions": "Blyde Canyon, God’s Window, Bourke’s Luck\nLunch in Graskop\nFull day",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Sunset drive",
+              "price": 95000,
+              "from": false,
+              "inclusions": "Three hours in a private reserve\nSundowners in the bush\nNight drive back",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Our driver was waiting with a sign and cold water. Perfect after a long flight.",
+              "name": "The Okafor family",
+              "detail": "Airport transfer",
+              "rating": 5
+            },
+            {
+              "quote": "Lions, elephants and a leopard in one day — and a guide who knew every bird.",
+              "name": "Ruth & Mike",
+              "detail": "Kruger day safari",
+              "rating": 5
+            },
+            {
+              "quote": "They waited two hours when our flight was delayed, for no extra charge.",
+              "name": "Thabo N.",
+              "detail": "O. R. Tambo transfer",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        },
+        "transfers:prices": {
+          "items": [
+            {
+              "name": "Eastgate ↔ Hoedspruit",
+              "description": "Up to 4.",
+              "duration": "20 min",
+              "price": 65000,
+              "from": false
+            },
+            {
+              "name": "KMIA ↔ Hoedspruit",
+              "description": "Up to 4.",
+              "duration": "2 hrs",
+              "price": 285000,
+              "from": false
+            },
+            {
+              "name": "O. R. Tambo ↔ Hoedspruit",
+              "description": "Up to 7.",
+              "duration": "6 hrs",
+              "price": 750000,
+              "from": false
+            },
+            {
+              "name": "Phalaborwa ↔ Hoedspruit",
+              "description": "Up to 4.",
+              "duration": "1 hr",
+              "price": 145000,
+              "from": false
+            },
+            {
+              "name": "Lodge to lodge",
+              "description": "In Hoedspruit.",
+              "duration": "",
+              "price": 45000,
+              "from": true
+            },
+            {
+              "name": "Child seat",
+              "description": "Per seat.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            }
+          ]
+        },
+        "transfers:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        },
+        "tours:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        },
+        "fleet:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        },
+        "groups:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        },
+        "about:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        },
+        "faqs:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        },
+        "booking:contact": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "079 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Shop 4, Kamogelo Centre, Hoedspruit",
+          "phone": "015 000 0063",
+          "whatsapp": "079 000 0063",
+          "email": "bookings@mopaneshuttles.co.za",
+          "hours": "Office 07:00–19:00, every day\nTransfers 24 hours by booking"
+        }
+      }
+    }
   }
 }

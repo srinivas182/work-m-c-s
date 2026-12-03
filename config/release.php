@@ -44,5 +44,6 @@ return [
         '1.0.0-rc.30' => ['website:install-templates'], // Sprint 60: events & creative (photographer, venue & planner, DJ & sound) rebuilt in the Signature look
         '1.0.0-rc.31' => ['website:install-templates'], // Sprint 61: funeral services (funeral home, funeral cover, tombstones) rebuilt in the Signature look
         '1.0.0-rc.32' => ['website:install-templates'], // Sprint 62: security (armed response, guarding, installations) rebuilt in the Signature look
+        '1.0.0-rc.33' => ['website:install-templates'], // Sprint 63: transport & logistics (shuttles & tours, couriers & removals, freight) rebuilt in the Signature look
     ],
 ];

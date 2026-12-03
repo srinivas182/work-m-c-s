@@ -3,33 +3,54 @@
   "key": "transport-couriers-removals",
   "name": "Couriers & removals",
   "position": 2,
-  "description": "Strong and dependable, for couriers, deliveries and removals.",
+  "description": "Signature ticket: a courier and removals firm — a waybill ticket with price and timing beside the van, same-day and overnight couriers, home and office moves, packing, insurance and a quote form.",
   "definition": {
     "branding": {
-      "primary": "#B91C1C",
-      "secondary": "#1F2937",
+      "primary": "#1D4ED8",
+      "secondary": "#FACC15",
       "font_pairing": "bold",
-      "corners": "square"
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "Services",
+          "label": "Couriers",
           "type": "page",
-          "page": "services"
+          "page": "couriers"
+        },
+        {
+          "label": "Removals",
+          "type": "page",
+          "page": "removals"
+        },
+        {
+          "label": "Office moves",
+          "type": "page",
+          "page": "office"
+        },
+        {
+          "label": "Packing",
+          "type": "page",
+          "page": "packing"
         },
         {
           "label": "About",
           "type": "page",
           "page": "about"
-        },
-        {
-          "label": "Get a quote",
-          "type": "page",
-          "page": "contact"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Quote",
+          "type": "page",
+          "page": "quote"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -53,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": null,
-        "seo_description": null,
+        "seo_title": "Couriers and removals — {{business}}",
+        "seo_description": "Same-day couriers from R95 and home and office removals across  and Pretoria. Fixed prices, careful movers and goods-in-transit insurance.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -64,8 +85,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -73,92 +95,238 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "Moved with care, delivered on time",
-                "text": "Couriers, deliveries and removals — from one parcel to a whole house.",
+                "layout": "ticket",
+                "heading": "Moved with care. Delivered on time.",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance, and a fixed price before we lift a box.",
                 "primaryLabel": "Get a quote",
-                "primaryHref": "/contact",
-                "secondaryLabel": "Our services",
-                "secondaryHref": "/services",
-                "facts": [],
+                "primaryHref": "/quote",
+                "secondaryLabel": "Courier prices",
+                "secondaryHref": "/couriers",
+                "facts": [
+                  {
+                    "text": "Same-day courier · from R95"
+                  },
+                  {
+                    "text": "Collected within 2 hours"
+                  },
+                  {
+                    "text": "Insured in transit"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/transport-couriers-removals/hero-1600.webp",
-                    "alt": "Movers carrying boxes into a truck"
+                    "src": "/images/templates/transport-couriers-removals/van-1600.webp",
+                    "alt": "Our mover smiling from the van window"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Couriers & removals · Johannesburg"
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
+              "id": "words",
+              "type": "Marquee",
               "version": 1,
               "props": {
-                "heading": "Services",
-                "intro": "",
                 "items": [
                   {
-                    "name": "Same-day courier",
-                    "description": "Local deliveries",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Same-day courier"
                   },
                   {
-                    "name": "Deliveries",
-                    "description": "Furniture and large items",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Overnight"
                   },
                   {
-                    "name": "Home and office removals",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "note": ""
-              }
-            },
-            {
-              "id": "why",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Why customers trust us",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "shield",
-                    "title": "Handled with care",
-                    "text": "Your things are packed and moved carefully."
+                    "text": "Home removals"
                   },
                   {
-                    "icon": "clock",
-                    "title": "On schedule",
-                    "text": "We keep you updated along the way."
+                    "text": "Office moves"
                   },
                   {
-                    "icon": "check",
-                    "title": "Clear pricing",
-                    "text": "A quote before we start."
+                    "text": "Packing"
+                  },
+                  {
+                    "text": "Storage"
+                  },
+                  {
+                    "text": "Student moves"
+                  },
+                  {
+                    "text": "Furniture delivery"
                   }
                 ]
               }
             },
             {
-              "id": "areas",
-              "type": "ServiceAreas",
+              "id": "services",
+              "type": "ServiceCards",
               "version": 1,
               "props": {
-                "heading": "Areas we cover",
+                "kicker": "What we do",
+                "heading": "From one parcel to a whole house",
+                "intro": "Prices from; removals priced after a free survey.",
+                "items": [
+                  {
+                    "title": "Same-day courier",
+                    "text": "Collected in 2 hours, delivered today.",
+                    "image": "/images/templates/transport-couriers-removals/load-1600.webp",
+                    "imageAlt": "Loading the last box",
+                    "price": 0,
+                    "linkHref": "/couriers"
+                  },
+                  {
+                    "title": "Home removals",
+                    "text": "Packed, moved and unpacked.",
+                    "image": "/images/templates/transport-couriers-removals/couch-1600.webp",
+                    "imageAlt": "Carrying a couch through the doorway",
+                    "price": 0,
+                    "linkHref": "/removals"
+                  },
+                  {
+                    "title": "Office moves",
+                    "text": "Over a weekend, ready on Monday.",
+                    "image": "/images/templates/transport-couriers-removals/check-1600.webp",
+                    "imageAlt": "Checking the inventory on a clipboard",
+                    "price": 0,
+                    "linkHref": "/office"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our promise",
                 "intro": "",
-                "areas": [],
+                "items": [
+                  {
+                    "icon": "wallet",
+                    "title": "Fixed prices",
+                    "text": "A quote in writing — no surprises on the day."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Insured",
+                    "text": "Goods-in-transit cover on every job."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "On time",
+                    "text": "A two-hour arrival window, and we call ahead."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "move",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Moving house with us",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Survey",
+                    "text": "Video call or a visit — free."
+                  },
+                  {
+                    "title": "Quote",
+                    "text": "Fixed, in writing."
+                  },
+                  {
+                    "title": "Pack",
+                    "text": "Boxes, wrap and labels — or we pack for you."
+                  },
+                  {
+                    "title": "Move",
+                    "text": "Loaded, moved and placed room by room."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "care",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Careful people, not just strong ones",
+                "text": "Our movers are trained to wrap furniture, pack glass and carry heavy things up narrow stairs without a scratch. They’re employed by us, insured, and they arrive in uniform.",
+                "image": "/images/templates/transport-couriers-removals/box-1600.webp",
+                "imageAlt": "A mover carrying a box marked fragile",
+                "imageSide": "right",
+                "buttonLabel": "Removals",
+                "buttonHref": "/removals",
+                "layout": "overlap",
+                "kicker": "The team",
+                "image2": "/images/templates/transport-couriers-removals/label-1600.webp",
+                "image2Alt": "Sealing a box with a caution label"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Last year",
                 "note": "",
-                "mapQuery": ""
+                "items": [
+                  {
+                    "value": "42,000",
+                    "label": "parcels delivered"
+                  },
+                  {
+                    "value": "1,100",
+                    "label": "homes moved"
+                  },
+                  {
+                    "value": "99.4%",
+                    "label": "on time"
+                  },
+                  {
+                    "value": "4.8",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "moves",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Moving days",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/transport-couriers-removals/team-1600.webp",
+                    "alt": "Two movers ready with their boxes"
+                  },
+                  {
+                    "src": "/images/templates/transport-couriers-removals/lean-1600.webp",
+                    "alt": "A mover resting on packed boxes"
+                  },
+                  {
+                    "src": "/images/templates/transport-couriers-removals/street-1600.webp",
+                    "alt": "Moving a couch across the street"
+                  },
+                  {
+                    "src": "/images/templates/transport-couriers-removals/happy-1600.webp",
+                    "alt": "A customer handing a box to the mover"
+                  },
+                  {
+                    "src": "/images/templates/transport-couriers-removals/new-1600.webp",
+                    "alt": "Unpacking in the new home"
+                  },
+                  {
+                    "src": "/images/templates/transport-couriers-removals/hold-1600.webp",
+                    "alt": "Holding a box ready to load"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "On the job"
               }
             },
             {
@@ -166,34 +334,71 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What people say",
-                "items": []
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
-              "id": "cta",
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Are my things insured?",
+                    "answer": "Yes — goods-in-transit cover is included; extra cover for valuables is available."
+                  },
+                  {
+                    "question": "Do you supply boxes?",
+                    "answer": "Yes, delivered before your move, and collected afterwards."
+                  },
+                  {
+                    "question": "How far ahead should I book a move?",
+                    "answer": "Two weeks; month-end gets busy, so book earlier."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Insurance, boxes and booking.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "quote",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Moving or sending something?",
-                "text": "Tell us what and where, and we’ll quote.",
+                "heading": "Get a fixed price today.",
+                "text": "Send a list or a video of your home — we’ll quote within hours.",
                 "buttonLabel": "Get a quote",
-                "buttonHref": "/contact"
+                "buttonHref": "/quote",
+                "layout": "photo",
+                "kicker": "Quote",
+                "image": "/images/templates/transport-couriers-removals/wave-1600.webp",
+                "imageAlt": "A thumbs-up from the driver’s seat"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
             }
           ]
         }
       },
       {
-        "key": "services",
-        "title": "Services",
-        "slug": "services",
+        "key": "couriers",
+        "title": "Couriers",
+        "slug": "couriers",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -206,74 +411,420 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Couriers",
+                "text": "Same-day, overnight and scheduled runs.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Courier prices",
+                "secondaryHref": "/couriers",
+                "facts": [
+                  {
+                    "text": "Same-day courier · from R95"
+                  },
+                  {
+                    "text": "Collected within 2 hours"
+                  },
+                  {
+                    "text": "Insured in transit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-couriers-removals/load-1600.webp",
+                    "alt": "Loading the last box"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
+                "heading": "Courier prices",
                 "intro": "",
+                "note": "Scheduled runs are priced per route.",
                 "items": [
                   {
-                    "name": "Same-day courier",
-                    "description": "Local deliveries",
+                    "name": "Same-day, within 20 km",
+                    "description": "Up to 5 kg.",
+                    "duration": "4 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Same-day, Johannesburg ↔ Pretoria",
+                    "description": "Up to 5 kg.",
+                    "duration": "4 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Overnight, major centres",
+                    "description": "Up to 2 kg.",
+                    "duration": "next day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Express, 2 hours",
+                    "description": "Within 20 km.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Scheduled runs",
+                    "description": "Daily or weekly, for businesses.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Deliveries",
-                    "description": "Furniture and large items",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Home removals",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Office removals",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Packing",
-                    "description": "Boxes and packing on the day",
+                    "name": "Extra kg",
+                    "description": "Per kilogram.",
                     "duration": "",
                     "price": 0,
                     "from": false
                   }
                 ],
-                "note": ""
-              }
-            },
-            {
-              "id": "areas",
-              "type": "ServiceAreas",
-              "version": 1,
-              "props": {
-                "heading": "Areas we cover",
-                "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
+                "layout": "board",
+                "kicker": "Prices"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "removals",
+        "title": "Removals",
+        "slug": "removals",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Home removals",
+                "text": "Packed, moved and unpacked — at a fixed price.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Courier prices",
+                "secondaryHref": "/couriers",
+                "facts": [
+                  {
+                    "text": "Studio from R2,950"
+                  },
+                  {
+                    "text": "Three bedrooms from R9,500"
+                  },
+                  {
+                    "text": "Packing service available"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-couriers-removals/couch-1600.webp",
+                    "alt": "Carrying a couch through the doorway"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Guide prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Studio or bachelor",
+                    "description": "Within 20 km.",
+                    "duration": "half day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Two bedrooms",
+                    "description": "Within 20 km.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Three bedrooms",
+                    "description": "Within 20 km.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Packing service",
+                    "description": "Per room.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Long distance",
+                    "description": "Per km, shared or dedicated truck.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Storage",
+                    "description": "Per month, per cubic metre.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "office",
+        "title": "Office moves",
+        "slug": "office",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Office moves",
+                "text": "Over a weekend — your team back at work on Monday.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Courier prices",
+                "secondaryHref": "/couriers",
+                "facts": [
+                  {
+                    "text": "Same-day courier · from R95"
+                  },
+                  {
+                    "text": "Collected within 2 hours"
+                  },
+                  {
+                    "text": "Insured in transit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-couriers-removals/check-1600.webp",
+                    "alt": "Checking the inventory on a clipboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "office",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "An office move",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Plan",
+                    "text": "Floor plans and a labelled seating chart."
+                  },
+                  {
+                    "title": "Pack",
+                    "text": "Crates delivered the week before."
+                  },
+                  {
+                    "title": "Move",
+                    "text": "Friday night to Sunday."
+                  },
+                  {
+                    "title": "Set up",
+                    "text": "Desks placed and IT crates at each seat."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "packing",
+        "title": "Packing & boxes",
+        "slug": "packing",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "Packing & boxes",
+                "text": "Boxes, wrap and tape — or let us pack for you.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Courier prices",
+                "secondaryHref": "/couriers",
+                "facts": [
+                  {
+                    "text": "Box pack from R650"
+                  },
+                  {
+                    "text": "Wrap and tape included"
+                  },
+                  {
+                    "text": "Collected after your move"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-couriers-removals/label-1600.webp",
+                    "alt": "Sealing a box with a caution label"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "packs",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Box packs",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Small pack",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "20 boxes\nTape and wrap\nFor a studio",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "House pack",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "60 boxes\nWardrobe boxes\nFor three bedrooms",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Order",
+                    "buttonHref": "/quote"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
             }
           ]
         }
@@ -294,47 +845,98 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "About Hamba",
+                "text": "“Hamba” means go. We’ve been on the move since 2012.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Courier prices",
+                "secondaryHref": "/couriers",
+                "facts": [
+                  {
+                    "text": "Same-day courier · from R95"
+                  },
+                  {
+                    "text": "Collected within 2 hours"
+                  },
+                  {
+                    "text": "Insured in transit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-couriers-removals/team-1600.webp",
+                    "alt": "Two movers ready with their boxes"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
               "id": "story",
-              "type": "ImageText",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "About us",
-                "text": "Tell customers about your team, your vehicles and the areas you serve.",
-                "image": "/images/templates/transport-couriers-removals/van-1600.webp",
-                "imageAlt": "A delivery van",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "kicker": "Our story",
+                "text": "We started with one bakkie delivering parcels in Alexandra. Today we run 18 vehicles — and we still train every mover ourselves, because the way you carry someone’s things is the way you treat them.",
+                "signature": "Lucky Dube, founder",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "accreditations",
+              "type": "Accreditations",
               "version": 1,
               "props": {
-                "heading": "The team",
+                "heading": "Insured",
                 "intro": "",
-                "people": []
+                "items": [
+                  {
+                    "name": "Goods in transit",
+                    "logo": "",
+                    "detail": "Cover on every job"
+                  },
+                  {
+                    "name": "Public liability",
+                    "logo": "",
+                    "detail": "R5 million"
+                  },
+                  {
+                    "name": "PMA",
+                    "logo": "",
+                    "detail": "Professional Movers Association"
+                  }
+                ]
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
             }
           ]
         }
       },
       {
-        "key": "contact",
-        "title": "Get a quote",
-        "slug": "contact",
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -347,8 +949,109 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Get a quote",
-                "buttonHref": "/contact",
-                "sticky": true
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ticket",
+                "heading": "FAQs",
+                "text": "Insurance, boxes, timing and payment.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Courier prices",
+                "secondaryHref": "/couriers",
+                "facts": [
+                  {
+                    "text": "Same-day courier · from R95"
+                  },
+                  {
+                    "text": "Collected within 2 hours"
+                  },
+                  {
+                    "text": "Insured in transit"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-couriers-removals/lean-1600.webp",
+                    "alt": "A mover resting on packed boxes"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Insured?",
+                    "answer": "Yes, goods in transit."
+                  },
+                  {
+                    "question": "Boxes?",
+                    "answer": "Yes, delivered and collected."
+                  },
+                  {
+                    "question": "Book how far ahead?",
+                    "answer": "Two weeks for moves."
+                  },
+                  {
+                    "question": "Payment?",
+                    "answer": "Deposit to book, balance on delivery."
+                  },
+                  {
+                    "question": "Weekends?",
+                    "answer": "Saturdays, and Sundays for offices."
+                  },
+                  {
+                    "question": "Pianos?",
+                    "answer": "Yes, with a specialist crew."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "quote",
+        "title": "Quote",
+        "slug": "quote",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -357,23 +1060,54 @@
               "version": 1,
               "props": {
                 "heading": "Get a quote",
-                "intro": "Tell us what needs moving or delivering.",
+                "intro": "Tell us what’s moving — we’ll send a fixed price within hours.",
                 "services": [
                   {
-                    "name": "Courier"
+                    "name": "Same-day courier"
                   },
                   {
-                    "name": "Delivery"
+                    "name": "Overnight courier"
                   },
                   {
                     "name": "Home removal"
                   },
                   {
-                    "name": "Office removal"
+                    "name": "Office move"
+                  },
+                  {
+                    "name": "Boxes only"
                   }
                 ],
-                "detailsLabel": "What, from where to where, and when",
-                "submitLabel": "Send request"
+                "detailsLabel": "Tell us more",
+                "submitLabel": "Get my quote",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "From (suburb)",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "To (suburb)",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Video or photos (optional)",
+                    "type": "file",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
               }
             },
             {
@@ -381,8 +1115,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Other ways to reach us",
-                "intro": "",
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -393,11 +1127,249 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Same-day couriers and home and office removals across Johannesburg and Pretoria — careful movers, goods-in-transit insurance and a fixed price before we lift a box."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Hamba Couriers & Removals",
+      "place": "Johannesburg",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Same-day courier",
+              "text": "Collected in 2 hours, delivered today.",
+              "image": "/images/templates/transport-couriers-removals/load-1600.webp",
+              "imageAlt": "Loading the last box",
+              "price": 9500,
+              "linkHref": "/couriers"
+            },
+            {
+              "title": "Home removals",
+              "text": "Packed, moved and unpacked.",
+              "image": "/images/templates/transport-couriers-removals/couch-1600.webp",
+              "imageAlt": "Carrying a couch through the doorway",
+              "price": 295000,
+              "linkHref": "/removals"
+            },
+            {
+              "title": "Office moves",
+              "text": "Over a weekend, ready on Monday.",
+              "image": "/images/templates/transport-couriers-removals/check-1600.webp",
+              "imageAlt": "Checking the inventory on a clipboard",
+              "price": 0,
+              "linkHref": "/office"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Three-bedroom house packed and moved in a day. Not one broken glass.",
+              "name": "Ayanda & Sipho",
+              "detail": "Home removal, Randburg",
+              "rating": 5
+            },
+            {
+              "quote": "We use Hamba for every same-day courier. They’ve never let a client down.",
+              "name": "Office manager",
+              "detail": "Law firm, Sandton",
+              "rating": 5
+            },
+            {
+              "quote": "Fixed price meant fixed price — even when the lift broke.",
+              "name": "Mrs Naidoo",
+              "detail": "Apartment move, Rosebank",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        },
+        "couriers:prices": {
+          "items": [
+            {
+              "name": "Same-day, within 20 km",
+              "description": "Up to 5 kg.",
+              "duration": "4 hrs",
+              "price": 9500,
+              "from": false
+            },
+            {
+              "name": "Same-day, Johannesburg ↔ Pretoria",
+              "description": "Up to 5 kg.",
+              "duration": "4 hrs",
+              "price": 19500,
+              "from": false
+            },
+            {
+              "name": "Overnight, major centres",
+              "description": "Up to 2 kg.",
+              "duration": "next day",
+              "price": 14500,
+              "from": false
+            },
+            {
+              "name": "Express, 2 hours",
+              "description": "Within 20 km.",
+              "duration": "2 hrs",
+              "price": 22000,
+              "from": false
+            },
+            {
+              "name": "Scheduled runs",
+              "description": "Daily or weekly, for businesses.",
+              "duration": "",
+              "price": 0,
+              "from": false
+            },
+            {
+              "name": "Extra kg",
+              "description": "Per kilogram.",
+              "duration": "",
+              "price": 1200,
+              "from": false
+            }
+          ]
+        },
+        "couriers:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        },
+        "removals:prices": {
+          "items": [
+            {
+              "name": "Studio or bachelor",
+              "description": "Within 20 km.",
+              "duration": "half day",
+              "price": 295000,
+              "from": true
+            },
+            {
+              "name": "Two bedrooms",
+              "description": "Within 20 km.",
+              "duration": "1 day",
+              "price": 650000,
+              "from": true
+            },
+            {
+              "name": "Three bedrooms",
+              "description": "Within 20 km.",
+              "duration": "1 day",
+              "price": 950000,
+              "from": true
+            },
+            {
+              "name": "Packing service",
+              "description": "Per room.",
+              "duration": "",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Long distance",
+              "description": "Per km, shared or dedicated truck.",
+              "duration": "",
+              "price": 1800,
+              "from": true
+            },
+            {
+              "name": "Storage",
+              "description": "Per month, per cubic metre.",
+              "duration": "",
+              "price": 18000,
+              "from": false
+            }
+          ]
+        },
+        "removals:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        },
+        "office:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        },
+        "packing:packs": {
+          "items": [
+            {
+              "name": "Small pack",
+              "price": 65000,
+              "from": false,
+              "inclusions": "20 boxes\nTape and wrap\nFor a studio",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Order",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "House pack",
+              "price": 165000,
+              "from": false,
+              "inclusions": "60 boxes\nWardrobe boxes\nFor three bedrooms",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Order",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "packing:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        },
+        "about:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        },
+        "faqs:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        },
+        "quote:contact": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "074 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": ""
+        },
+        "quote:footer": {
+          "address": "Unit 12, 4 Electron Avenue, Isando",
+          "phone": "011 000 0063",
+          "whatsapp": "074 000 0063",
+          "email": "move@hambamoves.co.za",
+          "hours": "Mon–Fri 07:00–18:00\nSat 08:00–14:00"
+        }
+      }
+    }
   }
 }

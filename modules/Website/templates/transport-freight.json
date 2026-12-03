@@ -3,28 +3,54 @@
   "key": "transport-freight",
   "name": "Freight & trucking",
   "position": 3,
-  "description": "Reliable and corporate: long-distance freight, fleet, tracking and quotes.",
+  "description": "Signature impact: a freight company — the name huge over a truck at dusk, FTL and part loads, cross-border routes, the fleet and tracking, safety and insurance, and a freight quote.",
   "definition": {
     "branding": {
-      "primary": "#1E3A8A",
+      "primary": "#0F172A",
       "secondary": "#F97316",
       "font_pairing": "technical",
-      "corners": "square"
+      "corners": "square",
+      "style": "dark"
     },
     "menus": {
       "header": [
         {
-          "label": "Fleet",
+          "label": "Services",
+          "type": "page",
+          "page": "services"
+        },
+        {
+          "label": "Routes",
+          "type": "page",
+          "page": "routes"
+        },
+        {
+          "label": "Fleet & tracking",
           "type": "page",
           "page": "fleet"
         },
         {
-          "label": "Freight quote",
+          "label": "Safety",
           "type": "page",
-          "page": "quote"
+          "page": "safety"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Quote",
+          "type": "page",
+          "page": "quote"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +74,337 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Freight and trucking — long-distance and cross-border",
+        "seo_title": "Freight and cross-border trucking from Johannesburg — {{business}}",
+        "seo_description": "Full and part-load freight across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique. Tracked 24/7, insured, and on time.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a freight quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Ndlela",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and driven by people who know every border post.",
+                "primaryLabel": "Get a freight quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Routes",
+                "secondaryHref": "/routes",
+                "facts": [
+                  {
+                    "text": "86 trucks, tracked 24/7"
+                  },
+                  {
+                    "text": "Cross-border into 5 countries"
+                  },
+                  {
+                    "text": "R2 million cover per load"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/dusk-1600.webp",
+                    "alt": "Our truck on the road at sunset"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Freight & trucking · Germiston"
+              }
+            },
+            {
+              "id": "routes",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Johannesburg"
+                  },
+                  {
+                    "text": "Durban"
+                  },
+                  {
+                    "text": "Cape Town"
+                  },
+                  {
+                    "text": "Gaborone"
+                  },
+                  {
+                    "text": "Windhoek"
+                  },
+                  {
+                    "text": "Harare"
+                  },
+                  {
+                    "text": "Lusaka"
+                  },
+                  {
+                    "text": "Maputo"
+                  },
+                  {
+                    "text": "Beitbridge"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Services",
+                "heading": "Freight that arrives",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Full truckload",
+                    "text": "34-ton interlinks and tautliners.",
+                    "image": "/images/templates/transport-freight/sky-1600.webp",
+                    "imageAlt": "A truck under a big sky",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Part loads",
+                    "text": "Share a truck on scheduled routes.",
+                    "image": "/images/templates/transport-freight/road-1600.webp",
+                    "imageAlt": "A truck on a highway under the sun",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Cross-border",
+                    "text": "Into SADC, with clearing and permits.",
+                    "image": "/images/templates/transport-freight/hills-1600.webp",
+                    "imageAlt": "A truck on a mountain road in Africa",
+                    "price": 0,
+                    "linkHref": "/routes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why Ndlela",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "eye",
+                    "title": "Tracked 24/7",
+                    "text": "Live location and ETAs on your phone."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Insured",
+                    "text": "Goods-in-transit cover up to R2 million per load."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "On time",
+                    "text": "97% of loads delivered on the promised day."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "border",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Borders, handled",
+                "text": "Our cross-border team prepares the documents before the truck leaves the yard — permits, clearing, insurance and escorts where needed — so trucks spend hours, not days, at Beitbridge and Kazungula.",
+                "image": "/images/templates/transport-freight/desert-1600.webp",
+                "imageAlt": "A truck crossing open country",
+                "imageSide": "left",
+                "buttonLabel": "Cross-border routes",
+                "buttonHref": "/routes",
+                "layout": "overlap",
+                "kicker": "Cross-border",
+                "image2": "/images/templates/transport-freight/dawn-1600.webp",
+                "image2Alt": "A truck at dawn on the shoulder"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Last year",
+                "note": "",
+                "items": [
+                  {
+                    "value": "86",
+                    "label": "trucks"
+                  },
+                  {
+                    "value": "14,000",
+                    "label": "loads delivered"
+                  },
+                  {
+                    "value": "97%",
+                    "label": "on time"
+                  },
+                  {
+                    "value": "0.02%",
+                    "label": "claims ratio"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fleet",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "On the road",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/lights-1600.webp",
+                    "alt": "A truck with its lights on at dusk"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/night-1600.webp",
+                    "alt": "A truck lit up at night"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/side-1600.webp",
+                    "alt": "A refrigerated truck on the highway"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/wide-1600.webp",
+                    "alt": "A road train at sunset"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/red-1600.webp",
+                    "alt": "A truck’s red marker lights at night"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/glow-1600.webp",
+                    "alt": "A driver beside his truck at night"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "The fleet",
+                "linkLabel": "Fleet",
+                "linkHref": "/fleet"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Clients"
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Accredited",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "RTMS",
+                    "logo": "",
+                    "detail": "Road Transport Management System"
+                  },
+                  {
+                    "name": "ISO 9001",
+                    "logo": "",
+                    "detail": "Quality management"
+                  },
+                  {
+                    "name": "SADC permits",
+                    "logo": "",
+                    "detail": "Cross-border road transport"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What can you carry?",
+                    "answer": "General freight, palletised goods, building materials and refrigerated loads. No hazardous goods."
+                  },
+                  {
+                    "question": "How do I track my load?",
+                    "answer": "A tracking link by SMS and email, with live ETAs."
+                  },
+                  {
+                    "question": "How is freight priced?",
+                    "answer": "Per load or per pallet, by route, weight and volume."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Cargo, tracking and pricing.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Need a truck this week?",
+                "text": "Send the route, the load and the date — we quote the same day.",
+                "buttonLabel": "Get a freight quote",
+                "buttonHref": "/quote",
+                "layout": "photo",
+                "kicker": "Quote",
+                "image": "/images/templates/transport-freight/wide-1600.webp",
+                "imageAlt": "A road train at sunset"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "services",
+        "title": "Services",
+        "slug": "services",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -60,7 +416,8 @@
               "props": {
                 "buttonLabel": "Get a freight quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,32 +425,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Your load, delivered on time",
-                "text": "Long-distance and cross-border freight with tracked trucks and drivers you can reach.",
+                "layout": "impact",
+                "heading": "Services",
+                "text": "Full loads, part loads, refrigerated and dedicated fleets.",
                 "primaryLabel": "Get a freight quote",
                 "primaryHref": "/quote",
-                "secondaryLabel": "Our fleet",
-                "secondaryHref": "/fleet",
+                "secondaryLabel": "Routes",
+                "secondaryHref": "/routes",
                 "facts": [
                   {
-                    "text": "Tracked 24/7"
+                    "text": "86 trucks, tracked 24/7"
                   },
                   {
-                    "text": "Cross-border to SADC"
+                    "text": "Cross-border into 5 countries"
+                  },
+                  {
+                    "text": "R2 million cover per load"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/transport-freight/hero-1600.webp",
-                    "alt": "A truck on the highway"
+                    "src": "/images/templates/transport-freight/sky-1600.webp",
+                    "alt": "A truck under a big sky"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "services",
+              "id": "serv",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
@@ -101,81 +462,162 @@
                 "intro": "",
                 "items": [
                   {
+                    "icon": "truck",
+                    "title": "Full truckload",
+                    "text": "34-ton interlinks and tautliners."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Part loads",
+                    "text": "Pay per pallet on scheduled routes."
+                  },
+                  {
                     "icon": "star",
-                    "title": "Full loads",
-                    "text": "Tautliners, flatbeds and tippers."
-                  },
-                  {
-                    "icon": "pin",
-                    "title": "Cross-border",
-                    "text": "Botswana, Namibia, Zimbabwe, Mozambique and Zambia."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Insured",
-                    "text": "Goods-in-transit cover on every load."
+                    "title": "Dedicated fleet",
+                    "text": "Trucks and drivers branded for your business."
                   }
-                ]
-              }
-            },
-            {
-              "id": "fleet",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Our fleet",
-                "text": "List your trucks and trailers, payloads and how you maintain them.",
-                "image": "/images/templates/transport-freight/fleet-1600.webp",
-                "imageAlt": "The fleet parked at the depot",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "how",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "How it works",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Quote",
-                    "text": "Tell us the load and route."
-                  },
-                  {
-                    "title": "Load",
-                    "text": "We collect on the agreed day."
-                  },
-                  {
-                    "title": "Track",
-                    "text": "Updates until delivery."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "clients",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "Clients",
-                "items": []
+                ],
+                "layout": "numbered",
+                "kicker": "Services"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "routes",
+        "title": "Routes",
+        "slug": "routes",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a freight quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Routes",
+                "text": "Daily across South Africa; weekly into SADC.",
+                "primaryLabel": "Get a freight quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Routes",
+                "secondaryHref": "/routes",
+                "facts": [
+                  {
+                    "text": "86 trucks, tracked 24/7"
+                  },
+                  {
+                    "text": "Cross-border into 5 countries"
+                  },
+                  {
+                    "text": "R2 million cover per load"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/hills-1600.webp",
+                    "alt": "A truck on a mountain road in Africa"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "routes",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Guide rates, full load",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Johannesburg → Durban",
+                    "description": "Daily, 34 tons.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Johannesburg → Cape Town",
+                    "description": "Daily, 34 tons.",
+                    "duration": "2 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Johannesburg → Gaborone",
+                    "description": "Daily.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Johannesburg → Harare",
+                    "description": "Twice weekly.",
+                    "duration": "3 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Johannesburg → Lusaka",
+                    "description": "Weekly.",
+                    "duration": "4 days",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Johannesburg → Maputo",
+                    "description": "Daily.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Routes"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
             }
           ]
         }
       },
       {
         "key": "fleet",
-        "title": "Fleet",
+        "title": "Fleet & tracking",
         "slug": "fleet",
         "is_home": false,
         "seo_title": null,
@@ -190,66 +632,94 @@
               "props": {
                 "buttonLabel": "Get a freight quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "fleet",
-              "type": "ServicesPrices",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Fleet",
-                "intro": "",
-                "note": "",
-                "items": [
+                "layout": "impact",
+                "heading": "Fleet & tracking",
+                "text": "86 trucks, every one tracked and maintained in-house.",
+                "primaryLabel": "Get a freight quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Routes",
+                "secondaryHref": "/routes",
+                "facts": [
                   {
-                    "name": "Tautliner",
-                    "description": "34 tonnes",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "86 trucks, tracked 24/7"
                   },
                   {
-                    "name": "Flatbed",
-                    "description": "30 tonnes",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Cross-border into 5 countries"
                   },
                   {
-                    "name": "Tipper",
-                    "description": "30 tonnes",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "8-tonner",
-                    "description": "Local loads",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "R2 million cover per load"
                   }
-                ]
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/yard-1600.webp",
+                    "alt": "Trucks lined up in the yard from above"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
-              "id": "accreditations",
-              "type": "Accreditations",
+              "id": "track",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Compliance",
+                "heading": "Tracking",
                 "intro": "",
                 "items": [
                   {
-                    "name": "RTMS",
-                    "logo": "",
-                    "detail": "Add if accredited"
+                    "icon": "eye",
+                    "title": "Live map",
+                    "text": "Every truck, every minute."
                   },
                   {
-                    "name": "Insurance",
-                    "logo": "",
-                    "detail": "Goods-in-transit cover"
+                    "icon": "phone",
+                    "title": "ETA alerts",
+                    "text": "By SMS and email."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Proof of delivery",
+                    "text": "Signed and photographed."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Tracking"
+              }
+            },
+            {
+              "id": "trucks",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The fleet",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/yard-1600.webp",
+                    "alt": "Trucks lined up in the yard from above"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/road-1600.webp",
+                    "alt": "A truck on a highway under the sun"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/side-1600.webp",
+                    "alt": "A refrigerated truck on the highway"
+                  },
+                  {
+                    "src": "/images/templates/transport-freight/sky-1600.webp",
+                    "alt": "A truck under a big sky"
                   }
                 ]
               }
@@ -258,14 +728,289 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "safety",
+        "title": "Safety",
+        "slug": "safety",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a freight quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "Safety",
+                "text": "RTMS-accredited, with drivers trained every year.",
+                "primaryLabel": "Get a freight quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Routes",
+                "secondaryHref": "/routes",
+                "facts": [
+                  {
+                    "text": "86 trucks, tracked 24/7"
+                  },
+                  {
+                    "text": "Cross-border into 5 countries"
+                  },
+                  {
+                    "text": "R2 million cover per load"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/glow-1600.webp",
+                    "alt": "A driver beside his truck at night"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "safe",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Safety",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "users",
+                    "title": "Trained drivers",
+                    "text": "Defensive driving and fatigue management."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Rest rules",
+                    "text": "Enforced by tracking, not trust."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Maintained",
+                    "text": "Every truck serviced in our own workshop."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Safety"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a freight quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "About Ndlela",
+                "text": "“Ndlela” means road. We’ve been on it since 2003.",
+                "primaryLabel": "Get a freight quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Routes",
+                "secondaryHref": "/routes",
+                "facts": [
+                  {
+                    "text": "86 trucks, tracked 24/7"
+                  },
+                  {
+                    "text": "Cross-border into 5 countries"
+                  },
+                  {
+                    "text": "R2 million cover per load"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/red-1600.webp",
+                    "alt": "A truck’s red marker lights at night"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "My father drove trucks to Zambia for thirty years. I started Ndlela with two of his old trucks and his rule: know the road, respect the driver, and never make a promise you can’t keep.",
+                "signature": "Mandla Khoza, managing director",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a freight quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "impact",
+                "heading": "FAQs",
+                "text": "Cargo, tracking, insurance and pricing.",
+                "primaryLabel": "Get a freight quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Routes",
+                "secondaryHref": "/routes",
+                "facts": [
+                  {
+                    "text": "86 trucks, tracked 24/7"
+                  },
+                  {
+                    "text": "Cross-border into 5 countries"
+                  },
+                  {
+                    "text": "R2 million cover per load"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/transport-freight/dawn-1600.webp",
+                    "alt": "A truck at dawn on the shoulder"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What cargo?",
+                    "answer": "General, palletised, building and refrigerated."
+                  },
+                  {
+                    "question": "Hazardous goods?",
+                    "answer": "No."
+                  },
+                  {
+                    "question": "Tracking?",
+                    "answer": "Live link by SMS and email."
+                  },
+                  {
+                    "question": "Insurance?",
+                    "answer": "Up to R2 million per load."
+                  },
+                  {
+                    "question": "Cross-border?",
+                    "answer": "Botswana, Namibia, Zimbabwe, Zambia, Mozambique."
+                  },
+                  {
+                    "question": "Pricing?",
+                    "answer": "Per load or pallet."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
             }
           ]
         }
       },
       {
         "key": "quote",
-        "title": "Freight quote",
+        "title": "Quote",
         "slug": "quote",
         "is_home": false,
         "seo_title": null,
@@ -280,7 +1025,8 @@
               "props": {
                 "buttonLabel": "Get a freight quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -289,19 +1035,22 @@
               "version": 1,
               "props": {
                 "heading": "Get a freight quote",
-                "intro": "Tell us about the load.",
+                "intro": "Send the route, load and date — we quote the same day.",
                 "services": [
                   {
-                    "name": "Full load"
+                    "name": "Full truckload"
                   },
                   {
                     "name": "Part load"
                   },
                   {
+                    "name": "Refrigerated"
+                  },
+                  {
                     "name": "Cross-border"
                   },
                   {
-                    "name": "Abnormal load"
+                    "name": "Dedicated fleet"
                   }
                 ],
                 "detailsLabel": "Tell us more",
@@ -322,13 +1071,13 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Load (type and weight)",
+                    "label": "Weight (tons) or pallets",
                     "type": "short",
                     "choices": "",
-                    "required": "yes"
+                    "required": "no"
                   },
                   {
-                    "label": "Date",
+                    "label": "Collection date",
                     "type": "date",
                     "choices": "",
                     "required": "no"
@@ -341,8 +1090,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact operations",
-                "intro": "Our control room is open 24 hours.",
+                "heading": "Operations",
+                "intro": "24/7.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -353,11 +1102,179 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "Full and part loads across South Africa and into Botswana, Namibia, Zimbabwe, Zambia and Mozambique — tracked 24/7, insured, and run by drivers who know the borders."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Ndlela Freight",
+      "place": "Germiston",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "title": "Full truckload",
+              "text": "34-ton interlinks and tautliners.",
+              "image": "/images/templates/transport-freight/sky-1600.webp",
+              "imageAlt": "A truck under a big sky",
+              "price": 0,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Part loads",
+              "text": "Share a truck on scheduled routes.",
+              "image": "/images/templates/transport-freight/road-1600.webp",
+              "imageAlt": "A truck on a highway under the sun",
+              "price": 0,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Cross-border",
+              "text": "Into SADC, with clearing and permits.",
+              "image": "/images/templates/transport-freight/hills-1600.webp",
+              "imageAlt": "A truck on a mountain road in Africa",
+              "price": 0,
+              "linkHref": "/routes"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Twelve loads a week to Gaborone and they’ve never missed a delivery window.",
+              "name": "Logistics manager",
+              "detail": "FMCG distributor",
+              "rating": 5
+            },
+            {
+              "quote": "Their border team saved us two days a trip into Zambia.",
+              "name": "Supply chain director",
+              "detail": "Mining supplier",
+              "rating": 5
+            },
+            {
+              "quote": "Live tracking means my customers know exactly when to expect stock.",
+              "name": "Operations manager",
+              "detail": "Building supplies",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        },
+        "services:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        },
+        "routes:routes": {
+          "items": [
+            {
+              "name": "Johannesburg → Durban",
+              "description": "Daily, 34 tons.",
+              "duration": "1 day",
+              "price": 1850000,
+              "from": true
+            },
+            {
+              "name": "Johannesburg → Cape Town",
+              "description": "Daily, 34 tons.",
+              "duration": "2 days",
+              "price": 3200000,
+              "from": true
+            },
+            {
+              "name": "Johannesburg → Gaborone",
+              "description": "Daily.",
+              "duration": "1 day",
+              "price": 1650000,
+              "from": true
+            },
+            {
+              "name": "Johannesburg → Harare",
+              "description": "Twice weekly.",
+              "duration": "3 days",
+              "price": 5200000,
+              "from": true
+            },
+            {
+              "name": "Johannesburg → Lusaka",
+              "description": "Weekly.",
+              "duration": "4 days",
+              "price": 7800000,
+              "from": true
+            },
+            {
+              "name": "Johannesburg → Maputo",
+              "description": "Daily.",
+              "duration": "1 day",
+              "price": 2100000,
+              "from": true
+            }
+          ]
+        },
+        "routes:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        },
+        "fleet:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        },
+        "safety:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        },
+        "about:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        },
+        "faqs:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        },
+        "quote:contact": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "075 000 0063",
+          "whatsapp": "075 000 0063",
+          "email": ""
+        },
+        "quote:footer": {
+          "address": "38 Dekema Road, Wadeville, Germiston",
+          "phone": "011 000 0163",
+          "whatsapp": "075 000 0063",
+          "email": "ops@ndlelafreight.co.za",
+          "hours": "Operations 24/7\nOffice Mon–Fri 07:00–17:00"
+        }
+      }
+    }
   }
 }

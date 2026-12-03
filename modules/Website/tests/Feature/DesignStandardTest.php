@@ -44,6 +44,7 @@ const UPGRADED_DESIGNS = [
     'events-photographer', 'events-venue-planner', 'events-dj-sound',
     'funeral-home', 'funeral-cover-society', 'memorials-tombstones',
     'security-armed-response', 'security-guarding', 'security-installations',
+    'transport-shuttles-tours', 'transport-couriers-removals', 'transport-freight',
 ];
 
 /** Words a customer reads: every string prop except links, image paths and layout settings. */
