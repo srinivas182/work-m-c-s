@@ -1,8 +1,8 @@
-import { Pause, Play } from 'lucide-react';
+import { ArrowRight, ChevronDown, Pause, Play } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { PriceCards, type SalePackage } from '../components/PriceCards';
 import { Site, type SiteProps } from '../components/Site';
-import { GROUPS, industryPage, rememberIndustry, signupFor } from '../industries';
+import { GROUPS, INDUSTRIES, industryPage, rememberIndustry, signupFor } from '../industries';
 
 interface Slide {
   key: string;
@@ -418,6 +418,126 @@ interface HomeProps extends SiteProps {
   headline: 'a' | 'b';
   foundingLeft: number | null;
   faq: { q: string; a: string }[];
+  /** Each industry's photo: the first photo of its first design (industry key => image address). */
+  industryPhotos?: Record<string, string>;
+}
+
+/** How many industry cards show before "See all 26 industries" (two rows of three on a wide screen). */
+const FIRST = 6;
+
+/** A design's photo at card size: the 640px copy where the design keeps one. */
+function cardImage(src: string): { src: string; srcSet?: string } {
+  const m = src.match(/^(.*)-1600\.webp$/);
+  return m ? { src: `${m[1]}-640.webp`, srcSet: `${m[1]}-640.webp 640w, ${src} 1600w` } : { src };
+}
+
+/**
+ * Every industry as its own card, each opening that industry's page (Dec 2026 feedback): six first, the rest behind
+ * "See all 26 industries", and the six groups as filters. All 26 are in the page's HTML for search engines.
+ */
+function Industries({ photos = {} }: { photos?: Record<string, string> }) {
+  const [group, setGroup] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const groupOf = (key: string) => GROUPS.find((g) => g.industries.some((i) => i.key === key));
+  const shown =
+    group === null ? INDUSTRIES : INDUSTRIES.filter((i) => groupOf(i.key)?.key === group);
+  const collapsed = group === null && !open;
+  const pill = (on: boolean) =>
+    `min-h-10 shrink-0 rounded-full border px-4 whitespace-nowrap text-[14px] font-semibold transition ${on ? 'border-[#1A1433] bg-[#1A1433] text-white' : 'border-[#ECE5D8] bg-white text-[#4D4766] hover:border-[#C9BFF5] hover:text-[#3B23A6]'}`;
+
+  return (
+    <>
+      <div
+        role="group"
+        aria-label="Show industries in"
+        className="-mx-5 mt-8 flex [scrollbar-width:none] gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+      >
+        <button
+          type="button"
+          aria-pressed={group === null}
+          onClick={() => setGroup(null)}
+          className={pill(group === null)}
+        >
+          All 26
+        </button>
+        {GROUPS.map((g) => (
+          <button
+            key={g.key}
+            type="button"
+            aria-pressed={group === g.key}
+            onClick={() => setGroup(g.key)}
+            className={pill(group === g.key)}
+          >
+            {g.name}
+          </button>
+        ))}
+      </div>
+      <ul id="industry-cards" className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.map((x, n) => {
+          const g = groupOf(x.key);
+          const photo = photos[x.key];
+          const image = photo ? cardImage(photo) : img(g?.photo ?? 'local-business');
+          return (
+            <li key={x.key} hidden={collapsed && n >= FIRST}>
+              <a
+                href={industryPage(x.slug)}
+                onClick={() => rememberIndustry(x.key)}
+                className="group flex h-full overflow-hidden rounded-[22px] border border-[#ECE5D8] bg-white transition hover:-translate-y-0.5 hover:border-[#C9BFF5] hover:shadow-[0_12px_30px_-18px_rgba(26,20,51,.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A39D8] sm:block"
+              >
+                <span className="relative block min-h-[104px] w-28 shrink-0 sm:w-full">
+                  <img
+                    {...image}
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 112px"
+                    alt=""
+                    loading="lazy"
+                    onError={(e) => {
+                      // The design's photo can't load: the group's own photo instead of an empty box.
+                      const el = e.currentTarget;
+                      const fallback = img(g?.photo ?? 'local-business');
+                      if (el.dataset.fallback) return;
+                      el.dataset.fallback = '1';
+                      el.srcset = fallback.srcSet;
+                      el.src = fallback.src;
+                    }}
+                    className="absolute inset-0 size-full bg-[#F3EEE6] object-cover sm:static sm:h-[180px]"
+                  />
+                </span>
+                <span className="flex flex-1 items-start justify-between gap-3 p-4 sm:p-5">
+                  <span>
+                    <span className="block text-xs font-bold tracking-[.08em] text-[#5A39D8] uppercase">
+                      {g?.name}
+                    </span>
+                    <span className="font-display mt-1 block text-xl font-bold text-[#1A1433]">
+                      {x.name}
+                    </span>
+                    <span className="mt-0.5 block text-[14px] text-[#4D4766]">{x.hint}</span>
+                  </span>
+                  <ArrowRight
+                    aria-hidden
+                    className="mt-6 size-5 shrink-0 text-[#5A39D8] transition group-hover:translate-x-0.5"
+                  />
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      {group === null && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="industry-cards"
+            onClick={() => setOpen(!open)}
+            className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#ECE5D8] bg-white px-6 text-[15px] font-semibold text-[#1A1433] hover:border-[#C9BFF5] hover:text-[#3B23A6]"
+          >
+            {open ? 'Show fewer industries' : `See all ${INDUSTRIES.length} industries`}
+            <ChevronDown aria-hidden className={`size-5 transition ${open ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+      )}
+    </>
+  );
 }
 
 export default function Home(props: HomeProps) {
@@ -440,38 +560,7 @@ export default function Home(props: HomeProps) {
         >
           26 industries. Each one set up the way that business really works.
         </h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {GROUPS.map((g) => (
-            <div
-              key={g.key}
-              className="overflow-hidden rounded-[22px] border border-[#ECE5D8] bg-white"
-            >
-              <img
-                {...img(g.photo)}
-                sizes="(min-width: 1024px) 400px, 100vw"
-                alt=""
-                loading="lazy"
-                className="h-[190px] w-full object-cover"
-              />
-              <div className="grid gap-3 p-5">
-                <h3 className="font-display text-xl font-bold">{g.name}</h3>
-                <ul className="flex flex-wrap gap-1.5">
-                  {g.industries.map((x) => (
-                    <li key={x.key}>
-                      <a
-                        href={industryPage(x.slug)}
-                        onClick={() => rememberIndustry(x.key)}
-                        className="inline-flex min-h-8 items-center rounded-full bg-[#F7F3EC] px-3 text-[13px] text-[#4D4766] hover:bg-[#EFEAFF] hover:text-[#3B23A6]"
-                      >
-                        {x.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
+        <Industries photos={props.industryPhotos} />
       </section>
 
       <section

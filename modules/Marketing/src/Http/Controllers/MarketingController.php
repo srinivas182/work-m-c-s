@@ -6,6 +6,7 @@ namespace Wurk\Marketing\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Marketing\Actions\RecordContactMessage;
@@ -37,13 +38,29 @@ final class MarketingController
         ['q' => 'Is my data safe and kept in South Africa?', 'a' => 'Yes. WURK is hosted in South Africa and follows POPIA. Your customers’ details belong to your business; we never sell them or use them for advertising.'],
     ];
 
-    public function home(Request $request, HeadlineTest $headlines, SiteSettings $site): Response
+    public function home(Request $request, HeadlineTest $headlines, SiteSettings $site, SiteTemplates $templates): Response
     {
         $headline = $headlines->forVisitor($request);
         $headlines->viewed($headline);
         $packages = $this->catalog->onSale();
+        // Each industry card's photo (Dec 2026): the first photo of that industry's first design. Ten minutes in the cache —
+        // the catalogue asks the database once per industry.
+        $photos = Cache::remember('marketing.industry-photos', 600, function () use ($templates): array {
+            $photos = [];
+            foreach ($templates->catalogue() as $category) {
+                foreach ((array) $category['templates'] as $t) {
+                    if (is_string($t['image'] ?? null) && $t['image'] !== '') {
+                        $photos[(string) $category['key']] = $t['image'];
+                        break;
+                    }
+                }
+            }
 
-        return $this->page('Marketing::Home', ['packages' => $packages, 'headline' => $headline, 'foundingLeft' => $site->foundingPlacesLeft(), 'faq' => self::HOME_FAQ],
+            return $photos;
+        });
+
+        return $this->page('Marketing::Home', ['packages' => $packages, 'headline' => $headline, 'foundingLeft' => $site->foundingPlacesLeft(), 'faq' => self::HOME_FAQ,
+            'industryPhotos' => (object) $photos],
             jsonLd: [$this->organisation(), $this->software($packages), $this->faqPage(self::HOME_FAQ)]);
     }
 

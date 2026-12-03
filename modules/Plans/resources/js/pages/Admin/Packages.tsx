@@ -1,5 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
-import { Check, Package as PackageIcon, Plus } from 'lucide-react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useState } from 'react';
+import { Check, Package as PackageIcon, Plus, TriangleAlert } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import {
@@ -53,9 +54,30 @@ interface Props {
   packages: PackageData[];
   modules: Record<string, { name: string; installed: boolean }>;
   canManage: boolean;
+  /** Nothing can be bought: sign-up's last step has no package to offer, so new businesses can't finish. */
+  noneOnSale?: boolean;
 }
 
-export default function Packages({ packages, modules, canManage }: Props) {
+/** Puts Start, Grow and Pro on sale in one step (offered while nothing is on sale). */
+function StandardPackagesButton() {
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button
+      loading={busy}
+      onClick={() =>
+        router.post(
+          '/packages/standard',
+          {},
+          { onStart: () => setBusy(true), onFinish: () => setBusy(false) },
+        )
+      }
+    >
+      {__('Add the standard packages')}
+    </Button>
+  );
+}
+
+export default function Packages({ packages, modules, canManage, noneOnSale = false }: Props) {
   return (
     <AppShell title={__('Packages')}>
       <Head title={__('Packages')} />
@@ -75,16 +97,40 @@ export default function Packages({ packages, modules, canManage }: Props) {
             )
           }
         />
+        {noneOnSale && packages.length > 0 && (
+          <div
+            role="status"
+            className="border-warning-7 bg-warning-3 flex flex-wrap items-center gap-4 rounded-xl border p-4"
+          >
+            <TriangleAlert aria-hidden className="text-warning-11 size-5 shrink-0" />
+            <div className="min-w-60 flex-1">
+              <p className="font-semibold">
+                {__('Nothing is on sale, so new businesses can’t finish signing up')}
+              </p>
+              <p className="text-fg-muted text-sm">
+                {__(
+                  'Put a package back on sale, or add the standard Start, Grow and Pro packages (R299, R699 and R1,499 a month including VAT).',
+                )}
+              </p>
+            </div>
+            {canManage && <StandardPackagesButton />}
+          </div>
+        )}
         {packages.length === 0 ? (
           <EmptyState
             icon={PackageIcon}
             title={__('No packages yet')}
-            description={__('Create the first package so businesses can sign up.')}
+            description={__(
+              'Businesses can’t finish signing up until a package is on sale. Add the standard Start, Grow and Pro packages (R299, R699 and R1,499 a month including VAT) and change them any time, or create your own.',
+            )}
             action={
               canManage && (
-                <Button asChild>
-                  <Link href="/packages/new">{__('New package')}</Link>
-                </Button>
+                <span className="flex flex-wrap justify-center gap-3">
+                  <StandardPackagesButton />
+                  <Button variant="secondary" asChild>
+                    <Link href="/packages/new">{__('New package')}</Link>
+                  </Button>
+                </span>
               )
             }
           />

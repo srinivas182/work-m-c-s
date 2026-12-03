@@ -11,6 +11,7 @@ use Tests\Support\InteractsWithShards;
 use Wurk\Audit\Models\PlatformAuditEvent;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Actions\Subscriptions;
+use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Models\Package;
 use Wurk\Plans\Models\TenantSubscription;
@@ -139,4 +140,23 @@ it('lets package managers change a business’s plan and modules from the admin'
     $this->actingAs($admin)->get($this->admin("/businesses/{$this->glow->id}/plan"))
         ->assertInertia(fn (Assert $p) => $p->component('Plans::Admin/BusinessPlan')->where('subscription.package', 'Starter')
             ->where('modules', fn ($m) => collect($m)->firstWhere('key', 'shop')['enabled'] === true));
+});
+
+it('puts the standard packages on sale in one step while nothing is on sale, so sign-up never dead-ends', function () {
+    $finance = $this->staffWithRole('finance', 'finance@wurk.co.za');
+    $this->actingAs($finance)->post($this->admin('/packages/standard'))->assertForbidden();
+
+    $admin = $this->staffWithRole('super-admin');
+    $this->actingAs($admin)->get($this->admin('/packages'))->assertInertia(fn (Assert $p) => $p->where('noneOnSale', true));
+    $this->actingAs($admin)->post($this->admin('/packages/standard'))->assertRedirect()->assertSessionHas('status');
+
+    $onSale = app(Catalog::class)->onSale();
+    expect(array_column($onSale, 'key'))->toBe(['start', 'grow', 'pro'])
+        ->and(array_map(fn (array $p) => (int) round($p['monthly_cents'] * 1.15 / 100), $onSale))->toBe([299, 699, 1499]);
+    $this->actingAs($admin)->get($this->admin('/packages'))->assertInertia(fn (Assert $p) => $p->where('noneOnSale', false));
+
+    // Offered only while nothing is on sale: a second press changes nothing.
+    $versions = Package::query()->pluck('current_version_id', 'key')->all();
+    $this->actingAs($admin)->post($this->admin('/packages/standard'))->assertRedirect();
+    expect(Package::query()->pluck('current_version_id', 'key')->all())->toBe($versions);
 });

@@ -64,7 +64,7 @@ function IndustriesMenu({ signupUrl }: { signupUrl: string }) {
       <a
         href={industryPage(slug)}
         onClick={() => rememberIndustry(key)}
-        className="block rounded-xl px-3 py-2 hover:bg-[#F5F1EA] focus-visible:bg-[#F5F1EA]"
+        className="block rounded-xl px-3 py-1 hover:bg-[#F5F1EA] focus-visible:bg-[#F5F1EA]"
       >
         <span className="block text-[15px] font-semibold text-[#1A1433]">{name}</span>
         <span className="block text-[13px] text-[#4D4766]">{hint}</span>
@@ -91,7 +91,7 @@ function IndustriesMenu({ signupUrl }: { signupUrl: string }) {
           id={id}
           role="region"
           aria-label="Industries"
-          className="absolute top-full left-0 z-40 mt-3 max-h-[calc(100dvh-7rem)] w-[min(56rem,calc(100vw-2.5rem))] [scrollbar-width:thin] [scrollbar-color:#D9D0C0_transparent] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-3xl border border-[#ECE5D8] bg-white p-6 shadow-[0_30px_60px_-24px_rgba(26,20,51,.45)] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#D9D0C0] [&::-webkit-scrollbar-track]:my-5 [&::-webkit-scrollbar-track]:bg-transparent"
+          className="absolute top-full left-0 z-40 mt-3 max-h-[calc(100dvh-7rem)] w-[min(64rem,calc(100vw-2.5rem))] [scrollbar-width:thin] [scrollbar-color:#D9D0C0_transparent] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-3xl border border-[#ECE5D8] bg-white p-6 shadow-[0_30px_60px_-24px_rgba(26,20,51,.45)] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#D9D0C0] [&::-webkit-scrollbar-track]:my-5 [&::-webkit-scrollbar-track]:bg-transparent"
         >
           <label className="flex items-center gap-2 rounded-full border border-[#ECE5D8] bg-[#FFFBF5] px-4">
             <Search aria-hidden className="size-4 text-[#4D4766]" />
@@ -118,7 +118,8 @@ function IndustriesMenu({ signupUrl }: { signupUrl: string }) {
               )}
             </ul>
           ) : (
-            <div className="mt-5 grid gap-6 sm:grid-cols-3">
+            // Six groups of four or five in two even rows of three (Dec 2026), so no column runs long.
+            <div className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-3">
               {GROUPS.map((g) => (
                 <div key={g.key}>
                   <p className="px-3 text-xs font-bold tracking-[.1em] text-[#5A39D8] uppercase">

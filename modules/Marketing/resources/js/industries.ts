@@ -19,6 +19,7 @@ export interface IndustryGroup {
   industries: Industry[];
 }
 
+// Six groups of four or five (Dec 2026): the menu's three columns stay level, two rows of three groups.
 export const GROUPS: IndustryGroup[] = [
   {
     key: 'beauty',
@@ -39,25 +40,6 @@ export const GROUPS: IndustryGroup[] = [
         hint: 'Day spas, massage, therapists',
       },
       {
-        key: 'beauty-supplies',
-        slug: 'beauty-supplies',
-        name: 'Beauty supplies',
-        hint: 'Beauty stores and skin care brands',
-      },
-    ],
-  },
-  {
-    key: 'health',
-    name: 'Health & fitness',
-    photo: 'hero-clinic',
-    industries: [
-      {
-        key: 'health',
-        slug: 'doctors-and-dentists',
-        name: 'Doctors & dentists',
-        hint: 'Practices, clinics, physio',
-      },
-      {
         key: 'fitness',
         slug: 'gyms',
         name: 'Gyms & trainers',
@@ -66,8 +48,8 @@ export const GROUPS: IndustryGroup[] = [
     ],
   },
   {
-    key: 'food',
-    name: 'Food & shops',
+    key: 'shops',
+    name: 'Shops & suppliers',
     photo: 'group-shops',
     industries: [
       {
@@ -76,6 +58,32 @@ export const GROUPS: IndustryGroup[] = [
         name: 'Spaza & grocery',
         hint: 'Corner shops, fresh produce, wholesale',
       },
+      { key: 'retail', slug: 'retail-shops', name: 'Retail', hint: 'Boutiques and general stores' },
+      {
+        key: 'tailoring-fashion',
+        slug: 'tailors',
+        name: 'Tailoring & fashion',
+        hint: 'Tailors, labels, alterations',
+      },
+      {
+        key: 'beauty-supplies',
+        slug: 'beauty-supplies',
+        name: 'Beauty supplies',
+        hint: 'Beauty stores and skin care brands',
+      },
+      {
+        key: 'agriculture',
+        slug: 'farms',
+        name: 'Agriculture',
+        hint: 'Farms, agri supplies, co-ops',
+      },
+    ],
+  },
+  {
+    key: 'hospitality',
+    name: 'Hospitality & events',
+    photo: 'hero-food',
+    industries: [
       {
         key: 'hospitality',
         slug: 'restaurants',
@@ -88,18 +96,17 @@ export const GROUPS: IndustryGroup[] = [
         name: 'Catering',
         hint: 'Events, offices, home kitchens',
       },
-      { key: 'retail', slug: 'retail-shops', name: 'Retail', hint: 'Boutiques and general stores' },
       {
-        key: 'tailoring-fashion',
-        slug: 'tailors',
-        name: 'Tailoring & fashion',
-        hint: 'Tailors, labels, alterations',
+        key: 'events-creative',
+        slug: 'events',
+        name: 'Events & creative',
+        hint: 'Photographers, venues, planners',
       },
       {
-        key: 'agriculture',
-        slug: 'farms',
-        name: 'Agriculture',
-        hint: 'Farms, agri supplies, co-ops',
+        key: 'transport-logistics',
+        slug: 'transport',
+        name: 'Transport',
+        hint: 'Shuttles, tours, couriers, removals',
       },
     ],
   },
@@ -133,11 +140,36 @@ export const GROUPS: IndustryGroup[] = [
         name: 'Security',
         hint: 'Armed response, guarding, installations',
       },
+    ],
+  },
+  {
+    key: 'professional',
+    name: 'Professional practices',
+    photo: 'group-professional',
+    industries: [
       {
-        key: 'transport-logistics',
-        slug: 'transport',
-        name: 'Transport',
-        hint: 'Shuttles, tours, couriers, removals',
+        key: 'health',
+        slug: 'doctors-and-dentists',
+        name: 'Doctors & dentists',
+        hint: 'Practices, clinics, physio',
+      },
+      {
+        key: 'professional-services',
+        slug: 'consultants',
+        name: 'Consultants & agencies',
+        hint: 'Advisers, agencies, consultants',
+      },
+      {
+        key: 'legal-accounting',
+        slug: 'attorneys-and-accountants',
+        name: 'Legal & accounting',
+        hint: 'Attorneys, accountants, bookkeepers',
+      },
+      {
+        key: 'real-estate',
+        slug: 'estate-agents',
+        name: 'Real estate',
+        hint: 'Estate agents, rentals, developments',
       },
     ],
   },
@@ -169,37 +201,6 @@ export const GROUPS: IndustryGroup[] = [
         slug: 'funeral-services',
         name: 'Funeral services',
         hint: 'Funeral homes and cover',
-      },
-      {
-        key: 'events-creative',
-        slug: 'events',
-        name: 'Events & creative',
-        hint: 'Photographers, venues, planners',
-      },
-    ],
-  },
-  {
-    key: 'professional',
-    name: 'Professional & property',
-    photo: 'group-professional',
-    industries: [
-      {
-        key: 'professional-services',
-        slug: 'consultants',
-        name: 'Consultants & agencies',
-        hint: 'Advisers, agencies, consultants',
-      },
-      {
-        key: 'legal-accounting',
-        slug: 'attorneys-and-accountants',
-        name: 'Legal & accounting',
-        hint: 'Attorneys, accountants, bookkeepers',
-      },
-      {
-        key: 'real-estate',
-        slug: 'estate-agents',
-        name: 'Real estate',
-        hint: 'Estate agents, rentals, developments',
       },
     ],
   },

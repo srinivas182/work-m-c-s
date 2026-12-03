@@ -27,6 +27,8 @@
         {{-- A title from the first byte; each page's own title replaces it (Inertia <Head>). --}}
         <title inertia>{{ config('app.name', 'WURK') }}</title>
         @isset($seo)
+            {{-- Sign-up and sign-in are on app.<root>: connect early, so "Start free" opens faster. --}}
+            <link rel="preconnect" href="https://{{ config('wurk.domains.app') }}">
             {{-- The marketing site (28.4): canonical address, structured data and search engines' ownership codes. --}}
             <link rel="canonical" href="{{ $seo['canonical'] }}">
             @if ($seo['jsonLd'])
@@ -43,6 +45,9 @@
     </head>
     <body class="antialiased">
         @inertia
+        {{-- Shown only while the page's script is still loading (the app element is empty until it renders; server-rendered
+             pages are never empty), so a slow connection sees WURK at once instead of a blank page. Pure CSS: app.css. --}}
+        <div class="wurk-boot" aria-hidden="true"><span class="wurk-boot-mark">W</span></div>
         @php($credit = app(\Wurk\Platform\Contracts\PlatformCredit::class)->get())
         {{-- Not over the full-screen editors (website and template editors): tools, not pages; the credit is on every other one. --}}
         @if ($credit && ! request()->routeIs('tenant.website.editor', 'admin.templates.pages.edit'))

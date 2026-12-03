@@ -13,6 +13,7 @@ Route::domain((string) config('wurk.domains.admin'))
         Route::get('/packages', [PackagesController::class, 'index'])->name('packages.index');
         Route::get('/packages/new', [PackagesController::class, 'create'])->name('packages.create');
         Route::post('/packages', [PackagesController::class, 'store'])->name('packages.store');
+        Route::post('/packages/standard', [PackagesController::class, 'standard'])->name('packages.standard');
         Route::get('/packages/{package}', [PackagesController::class, 'edit'])->name('packages.edit');
         Route::put('/packages/{package}', [PackagesController::class, 'update'])->name('packages.update');
         Route::post('/packages/{package}/archive', [PackagesController::class, 'archive'])->name('packages.archive');
