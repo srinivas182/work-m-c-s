@@ -338,8 +338,10 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
             14 days free · Cancel any time · Built in South Africa
           </p>
         </div>
+        {/* Phones: the photo, then the booking card overlapping its foot (nothing covers the picture or the card).
+            Wider: the photo with the cards floating around it. */}
         <div
-          className="relative h-[430px] sm:h-[560px] lg:h-[clamp(400px,calc(100dvh-7.5rem),560px)]"
+          className="relative sm:h-[560px] lg:h-[clamp(400px,calc(100dvh-7.5rem),560px)]"
           aria-hidden
         >
           <img
@@ -347,13 +349,13 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
             {...img(s.photo)}
             sizes="(min-width: 1024px) 600px, 100vw"
             alt=""
-            className="absolute inset-[0_0_30px_28px] h-[calc(100%-30px)] w-[calc(100%-28px)] rounded-[28px] object-cover motion-safe:animate-[fade_500ms_ease-out] sm:inset-[0_0_34px_70px] sm:h-[calc(100%-34px)] sm:w-[calc(100%-70px)]"
+            className="h-[250px] w-full rounded-[24px] object-cover motion-safe:animate-[fade_500ms_ease-out] sm:absolute sm:inset-[0_0_34px_70px] sm:h-[calc(100%-34px)] sm:w-[calc(100%-70px)] sm:rounded-[28px]"
             fetchPriority={i === 0 ? 'high' : 'auto'}
           />
-          <span className="absolute top-4 right-4 rounded-full bg-[#1A1433]/75 px-3 py-1.5 text-[13px] font-semibold text-white">
+          <span className="absolute top-3 right-3 rounded-full bg-[#1A1433]/75 px-3 py-1.5 text-[13px] font-semibold text-white sm:top-4 sm:right-4">
             {s.where}
           </span>
-          <div className="absolute top-8 left-0 w-[240px] rounded-[20px] bg-white p-4 shadow-[0_30px_60px_-24px_rgba(26,20,51,.5)] sm:top-16 sm:w-[300px]">
+          <div className="relative mx-4 -mt-16 rounded-[20px] bg-white p-4 shadow-[0_30px_60px_-24px_rgba(26,20,51,.5)] sm:absolute sm:top-16 sm:left-0 sm:mx-0 sm:mt-0 sm:w-[300px]">
             {s.card}
           </div>
           <div className="absolute right-0 bottom-28 hidden w-[262px] rounded-[18px_18px_18px_6px] bg-[#DCF8C6] px-4 py-3 text-sm leading-snug text-[#133B16] shadow-[0_20px_40px_-18px_rgba(26,20,51,.45)] sm:-right-3 sm:block">
@@ -361,7 +363,7 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
             <br />
             {s.message.text}
           </div>
-          <div className="absolute bottom-0 left-2 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm shadow-[0_20px_40px_-18px_rgba(26,20,51,.45)] sm:left-8">
+          <div className="absolute bottom-0 left-8 hidden items-center gap-3 rounded-2xl bg-white px-4 py-3 text-sm shadow-[0_20px_40px_-18px_rgba(26,20,51,.45)] sm:flex">
             <span className="grid size-9 place-items-center rounded-full bg-[#1F9D55] font-extrabold text-white">
               R
             </span>
@@ -373,8 +375,12 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
         </div>
       </section>
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="flex items-center gap-2 overflow-x-auto rounded-[20px] border border-[#ECE5D8] bg-white p-2">
-          <div role="group" aria-label="Show an industry" className="flex flex-1 gap-1.5">
+        <div className="flex items-center gap-2 rounded-[20px] border border-[#ECE5D8] bg-white p-1.5 sm:p-2">
+          <div
+            role="group"
+            aria-label="Show an industry"
+            className="flex flex-1 snap-x [scrollbar-width:none] gap-1.5 overflow-x-auto [&::-webkit-scrollbar]:hidden"
+          >
             {SLIDES.map((x, n) => (
               <button
                 key={x.key}
@@ -384,7 +390,7 @@ function Hero({ signupUrl, headline }: { signupUrl: string; headline: 'a' | 'b' 
                   setI(n);
                   setPlaying(false);
                 }}
-                className={`flex min-h-12 min-w-[120px] flex-1 flex-col justify-center gap-2 rounded-[14px] px-3.5 text-left text-[15px] font-semibold ${n === i ? 'bg-[#EFEAFF] text-[#3B23A6]' : 'text-[#4D4766] hover:bg-[#FBF8F3]'}`}
+                className={`flex min-h-11 shrink-0 snap-start flex-col justify-center gap-1.5 rounded-[14px] px-3.5 text-left text-[15px] font-semibold whitespace-nowrap sm:min-h-12 sm:min-w-[120px] sm:flex-1 sm:shrink sm:gap-2 ${n === i ? 'bg-[#EFEAFF] text-[#3B23A6]' : 'text-[#4D4766] hover:bg-[#FBF8F3]'}`}
               >
                 <i aria-hidden className="relative block h-1 overflow-hidden rounded bg-[#EFE9DE]">
                   {n === i && (
@@ -550,7 +556,10 @@ export default function Home(props: HomeProps) {
       <style>{'@keyframes fade { from { opacity: .3 } to { opacity: 1 } }'}</style>
       <Hero signupUrl={props.signupUrl} headline={props.headline} />
 
-      <section aria-labelledby="trades" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+      <section
+        aria-labelledby="trades"
+        className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 sm:pt-24"
+      >
         <p className="text-[13px] font-bold tracking-[.1em] text-[#5A39D8] uppercase">
           Made for your trade
         </p>
@@ -568,7 +577,7 @@ export default function Home(props: HomeProps) {
             aria-label="Find a local business"
             className="mt-10 flex flex-wrap items-center gap-3 rounded-[22px] bg-[#1A1433] p-5 text-white sm:p-6"
           >
-            <p className="font-display min-w-56 flex-1 text-xl font-bold">
+            <p className="font-display w-full text-xl font-bold sm:w-auto sm:min-w-56 sm:flex-1">
               Looking for a local business?
               <span className="block text-[15px] font-normal text-white/75">
                 Find salons, mechanics, tutors and more near you — free.
@@ -581,11 +590,11 @@ export default function Home(props: HomeProps) {
               id="find-q"
               name="q"
               placeholder="e.g. braids, plumber, crèche"
-              className="min-h-12 min-w-0 flex-1 rounded-full bg-white px-5 text-[15px] text-[#1A1433] placeholder:text-[#6B6584]"
+              className="min-h-12 w-full min-w-0 rounded-full bg-white px-5 text-[15px] text-[#1A1433] placeholder:text-[#6B6584] sm:w-auto sm:flex-1"
             />
             <button
               type="submit"
-              className="min-h-12 rounded-full bg-[#FFB020] px-6 text-[15px] font-bold text-[#1A1433] hover:bg-[#FFC24D]"
+              className="min-h-12 w-full rounded-full bg-[#FFB020] px-6 text-[15px] font-bold text-[#1A1433] hover:bg-[#FFC24D] sm:w-auto"
             >
               Find a business
             </button>
@@ -596,7 +605,7 @@ export default function Home(props: HomeProps) {
       <section
         id="features"
         aria-labelledby="features-title"
-        className="mx-auto max-w-[1240px] scroll-mt-6 px-5 pt-24 sm:px-8"
+        className="mx-auto max-w-[1240px] scroll-mt-6 px-5 pt-16 sm:px-8 sm:pt-24"
       >
         <p className="text-[13px] font-bold tracking-[.1em] text-[#5A39D8] uppercase">
           Everything in one app
@@ -630,22 +639,22 @@ export default function Home(props: HomeProps) {
           {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="grid content-start gap-2.5 rounded-[22px] border border-[#ECE5D8] bg-white p-7"
+              className="grid grid-cols-[auto_1fr] content-start gap-x-3.5 gap-y-1 rounded-[22px] border border-[#ECE5D8] bg-white p-5 sm:grid-cols-1 sm:gap-2.5 sm:p-7"
             >
               <span
                 aria-hidden
-                className="grid size-11 place-items-center rounded-[14px] bg-[#EFEAFF] font-extrabold text-[#5A39D8]"
+                className="row-span-2 grid size-10 place-items-center rounded-[14px] bg-[#EFEAFF] font-extrabold text-[#5A39D8] sm:row-span-1 sm:size-11"
               >
                 {f.mark}
               </span>
-              <h3 className="font-display text-[21px] font-bold">{f.title}</h3>
+              <h3 className="font-display text-[19px] font-bold sm:text-[21px]">{f.title}</h3>
               <p className="text-[#4D4766]">{f.text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="ai" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+      <section aria-labelledby="ai" className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 sm:pt-24">
         <div className="grid items-center gap-10 rounded-[32px] bg-[#1A1433] p-7 text-white sm:p-14 md:grid-cols-2">
           <div>
             <p className="text-[13px] font-bold tracking-[.1em] text-[#C9B8FF] uppercase">
@@ -677,7 +686,10 @@ export default function Home(props: HomeProps) {
         </div>
       </section>
 
-      <section aria-labelledby="local" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+      <section
+        aria-labelledby="local"
+        className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 sm:pt-24"
+      >
         <h2
           id="local"
           className="font-display max-w-3xl text-[32px] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-[46px]"
@@ -694,7 +706,7 @@ export default function Home(props: HomeProps) {
           />
           <ul className="grid gap-3.5 sm:grid-cols-2">
             {LOCAL.map(([t, d]) => (
-              <li key={t} className="rounded-[22px] border border-[#ECE5D8] bg-white p-6">
+              <li key={t} className="rounded-[22px] border border-[#ECE5D8] bg-white p-5 sm:p-6">
                 <b className="text-[17px]">{t}</b>
                 <p className="mt-1.5 text-[#4D4766]">{d}</p>
               </li>
@@ -703,7 +715,10 @@ export default function Home(props: HomeProps) {
         </div>
       </section>
 
-      <section aria-labelledby="prices" className="mx-auto max-w-[1240px] px-5 pt-24 sm:px-8">
+      <section
+        aria-labelledby="prices"
+        className="mx-auto max-w-[1240px] px-5 pt-16 sm:px-8 sm:pt-24"
+      >
         <h2
           id="prices"
           className="font-display text-[32px] font-extrabold tracking-[-0.03em] sm:text-[44px]"
@@ -724,7 +739,7 @@ export default function Home(props: HomeProps) {
         </div>
       </section>
 
-      <section aria-labelledby="faq" className="mx-auto max-w-3xl px-5 pt-24 sm:px-8">
+      <section aria-labelledby="faq" className="mx-auto max-w-3xl px-5 pt-16 sm:px-8 sm:pt-24">
         <h2
           id="faq"
           className="font-display text-[32px] font-extrabold tracking-[-0.03em] sm:text-[40px]"

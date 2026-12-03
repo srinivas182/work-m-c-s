@@ -192,7 +192,7 @@ export function Site({
           </span>
           WURK
         </Link>
-        <nav aria-label="Main" className="hidden flex-1 items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center gap-6 lg:flex xl:gap-7">
           <IndustriesMenu signupUrl={signupUrl} />
           {nav.map((n) =>
             n.href.startsWith('http') ? (
@@ -220,12 +220,12 @@ export function Site({
               href={whatsappLink(whatsapp)}
               target="_blank"
               rel="noopener"
-              className="hidden text-[15px] font-semibold text-[#17803F] lg:inline"
+              className="hidden text-[15px] font-semibold text-[#17803F] xl:inline"
             >
               WhatsApp us
             </a>
           )}
-          <a href={signInUrl} className="hidden text-[15px] font-medium md:inline">
+          <a href={signInUrl} className="hidden text-[15px] font-medium lg:inline">
             Sign in
           </a>
           <a
@@ -236,7 +236,7 @@ export function Site({
           </a>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full md:hidden"
+            className="grid size-11 place-items-center rounded-full lg:hidden"
             aria-expanded={menu}
             aria-controls="mobile-menu"
             aria-label={menu ? 'Close menu' : 'Open menu'}
@@ -250,7 +250,7 @@ export function Site({
         <nav
           id="mobile-menu"
           aria-label="Menu"
-          className="mx-5 mb-4 rounded-3xl border border-[#ECE5D8] bg-white p-5 md:hidden"
+          className="mx-5 mb-4 rounded-3xl border border-[#ECE5D8] bg-white p-5 lg:hidden"
         >
           <p className="text-xs font-bold tracking-[.1em] text-[#5A39D8] uppercase">Industries</p>
           <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
