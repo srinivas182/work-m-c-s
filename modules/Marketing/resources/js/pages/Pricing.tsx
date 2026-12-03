@@ -1,3 +1,4 @@
+import { FeatureTable } from '../components/FeatureTable';
 import { PriceCards, type SalePackage } from '../components/PriceCards';
 import { Site, type SiteProps } from '../components/Site';
 
@@ -72,10 +73,27 @@ export default function Pricing(
           Pricing
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-[#4D4766]">
-          Prices include VAT. Every package has a 14-day free trial, unlimited staff, your own web
-          address and WURK AI. Upgrade any time and pay only the difference for the rest of your
-          billing period; each package includes WURK Credits for AI, SMS and WhatsApp every month.
+          Prices include VAT. Upgrade any time and pay only the difference for the rest of your
+          billing period.
         </p>
+        <ul aria-label="In every package" className="mt-6 flex flex-wrap gap-2">
+          {[
+            'Website and your own domain',
+            'WURK AI',
+            'Google business profile',
+            'Directory listing',
+            'Unlimited staff',
+            '0% of your sales',
+            '14 days free',
+          ].map((t) => (
+            <li
+              key={t}
+              className="rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#1A1433] ring-1 ring-[#ECE5D8]"
+            >
+              ✓ {t}
+            </li>
+          ))}
+        </ul>
         <div className="mt-12">
           <PriceCards
             headingLevel="h2"
@@ -86,6 +104,7 @@ export default function Pricing(
           />
         </div>
       </section>
+      <FeatureTable packages={props.packages} signupUrl={props.signupUrl} />
       {props.extras && <Flexible extras={props.extras} />}
     </Site>
   );

@@ -10,7 +10,7 @@ interface Catalog
     /**
      * Public packages on sale, in display order (prices in cents, excl. VAT).
      *
-     * @return list<array{id: string, key: string, name: string, description: string, type: string, monthly_cents: int, yearly_cents: int, trial_days: int, staff_limit: int, multi_branch: bool, max_branches: int, custom_domain: bool, monthly_credits: int, modules: list<string>}>
+     * @return list<array{id: string, key: string, name: string, description: string, type: string, monthly_cents: int, yearly_cents: int, trial_days: int, staff_limit: int, multi_branch: bool, max_branches: int, custom_domain: bool, monthly_credits: int, storage_mb: int, referral_max_levels: int, modules: list<string>}>
      */
     public function onSale(): array;
 

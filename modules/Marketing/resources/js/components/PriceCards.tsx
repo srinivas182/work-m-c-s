@@ -16,6 +16,8 @@ export interface SalePackage {
   max_branches: number;
   custom_domain: boolean;
   monthly_credits: number;
+  storage_mb?: number;
+  referral_max_levels?: number;
   modules: string[];
 }
 
@@ -86,7 +88,7 @@ export function PriceCards({
         )}
       </div>
       <div className="grid gap-5 lg:grid-cols-3">
-        {packages.map((p) => {
+        {packages.map((p, i) => {
           const cents = vatInclusive(period === 'monthly' ? p.monthly_cents : p.yearly_cents);
           const perDay = Math.round(cents / (period === 'monthly' ? 30 : 365) / 100) * 100;
           const isPopular = p.key === popular;
@@ -135,9 +137,19 @@ export function PriceCards({
                     Up to {p.max_branches} branches
                   </li>
                 )}
-                {/* Catalogue order (website first), not the stored order. */}
+                {i > 0 && (
+                  <li className="font-semibold text-[#1A1433]">
+                    Everything in {packages[i - 1]?.name}, plus:
+                  </li>
+                )}
+                {/* Catalogue order (website first), not the stored order; after the first package, only what's new. */}
                 {Object.keys(moduleNames)
-                  .filter((m) => p.modules.includes(m) && m !== 'multi-branch')
+                  .filter(
+                    (m) =>
+                      p.modules.includes(m) &&
+                      m !== 'multi-branch' &&
+                      !(packages[i - 1]?.modules ?? []).includes(m),
+                  )
                   .map((m) => (
                     <li key={m} className="flex gap-2.5">
                       <Check className="mt-0.5 size-4 shrink-0 text-[#1F9D55]" aria-hidden />
