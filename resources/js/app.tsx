@@ -40,6 +40,9 @@ void createInertiaApp({
     } else {
       createRoot(el, { onUncaughtError }).render(<App {...props} />);
     }
+    // The loading screen (app.blade.php) is for the first load only: gone once the app has drawn, so a screen that
+    // empties #app for a moment later never shows it again.
+    requestAnimationFrame(() => document.querySelector('.wurk-boot')?.remove());
   },
   progress: { color: '#6d4aff' },
 });
