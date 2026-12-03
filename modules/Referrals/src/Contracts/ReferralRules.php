@@ -8,7 +8,11 @@ namespace Wurk\Referrals\Contracts;
 interface ReferralRules
 {
     /**
-     * @return array{enabled: bool, self_bp: int, level_bp: list<int>, attribution: string, link_days: int}
+     * Sprint 68: `kind_bp` and `source_bp` set the rate on the customers a partner brings (level 1) for a kind of
+     * earner and a kind of sale; `new_customer_cents` is a fixed reward for each new customer; `applications` opens
+     * "Earn with us" on the website.
+     *
+     * @return array{enabled: bool, self_bp: int, level_bp: list<int>, attribution: string, link_days: int, kind_bp: array<string, int>, source_bp: array<string, int>, new_customer_cents: int, applications: bool}
      */
     public function rules(): array;
 

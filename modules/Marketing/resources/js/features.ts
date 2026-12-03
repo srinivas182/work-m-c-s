@@ -208,6 +208,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         module: 'loyalty',
         tip: 'Bring customers back more often — “every 10th cut free”, no paper cards to lose.',
       },
+    ],
+  },
+  {
+    key: 'partners',
+    name: 'Partners and affiliates',
+    rows: [
       {
         label: 'Referral rewards (you set the % and levels)',
         module: 'referrals',
@@ -216,6 +222,31 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             ? `${p.referral_max_levels ?? 1} ${(p.referral_max_levels ?? 1) === 1 ? 'level' : 'levels'}`
             : null,
         tip: 'Turn happy customers into your sales team — they earn when friends buy, and you only pay on real sales.',
+      },
+      {
+        label: 'Affiliates, influencers and staff earn too',
+        module: 'referrals',
+        tip: 'Local influencers and your own team send you customers — and are only paid when it works.',
+      },
+      {
+        label: '“Earn with us” page — you approve each one',
+        module: 'referrals',
+        tip: 'People apply to promote you from your website; nobody earns until you say yes.',
+      },
+      {
+        label: 'Fixed reward per new customer, rates per kind of sale',
+        module: 'referrals',
+        tip: 'R50 for every new customer, or more for bookings than for products — whatever works for you.',
+      },
+      {
+        label: 'Top partners, payouts and their own earnings page',
+        module: 'referrals',
+        tip: 'See who brings the most business; partners see their own earnings, so they keep sharing.',
+      },
+      {
+        label: 'Partner businesses',
+        module: 'partner-businesses',
+        tip: 'Businesses that serve the same customers send each other work — a salon, a photographer and a venue.',
       },
     ],
   },

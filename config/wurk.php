@@ -161,6 +161,7 @@ return [
         'social' => ['name' => 'Social media calendar', 'sprint' => 33, 'about' => 'A month of social media posts written by WURK AI.'],
         'shipping' => ['name' => 'Shipping', 'sprint' => 11, 'about' => 'Couriers (Bob Go, Pargo) with live rates and tracking.'],
         'ai-posts' => ['name' => 'Blog posts written by AI', 'sprint' => 32, 'about' => 'Blog posts written by WURK AI every week, approved by the owner.'],
+        'partner-businesses' => ['name' => 'Partner businesses', 'sprint' => 68, 'about' => 'WURK businesses that serve the same customers send each other work, for a commission.'],
     ],
 
     // Trials (Sprint 30): the defaults until WURK's staff choose in Admin → Billing settings. A card at the start (when

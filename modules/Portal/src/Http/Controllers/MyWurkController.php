@@ -50,7 +50,12 @@ final class MyWurkController
                 $rewards = app(CustomerRewards::class)->forContact((string) $contact);
                 $latest = app(ContactBook::class)->history((string) $contact, ['order', 'booking', 'class', 'sale'], 1)[0] ?? null;
 
-                return ['handle' => $current->handle(), 'business' => $current->displayName(),
+                // Sprint 68: a partner (affiliate, influencer, staff, partner business) sees what they bring this business.
+                $partner = $rewards !== null && ($rewards['kind'] ?? 'customer') !== 'customer' ? ['kind' => $rewards['kind'], 'status' => $rewards['status'],
+                    'code' => $rewards['code'], 'link' => $rewards['link'], 'customers' => $rewards['customers'], 'sales_cents' => $rewards['sales_cents'],
+                    'earned_month_cents' => $rewards['earned_month_cents'], 'account' => 'https://'.$current->handle().'.'.config('wurk.domains.root').'/account'] : null;
+
+                return ['handle' => $current->handle(), 'business' => $current->displayName(), 'partner' => $partner,
                     'wallet_cents' => $rewards['wallet_cents'] ?? null, 'pending_cents' => $rewards['pending_cents'] ?? null,
                     'latest' => $latest === null ? null : $latest['summary'].' · '.CarbonImmutable::instance($latest['at'])->setTimezone($current->timezone())->format('j M Y')];
             });

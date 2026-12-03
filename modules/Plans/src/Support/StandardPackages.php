@@ -26,7 +26,7 @@ final class StandardPackages
             'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'trial_days' => 14, 'staff_limit' => 0, 'custom_domain' => true];
         // Sprint 67, the agreed table: Start is complete for one business; Grow sells more and markets; Pro runs a team and branches.
         $everyone = ['website', 'bookings', 'chatbot', 'missed-calls', 'ai-assistant', 'crm', 'money', 'reviews', 'customer-portal', 'reports', 'referrals'];
-        $grow = [...$everyone, 'shop', 'shipping', 'loyalty', 'memberships', 'marketing', 'social', 'phone-bookings', 'whatsapp-commands', 'owner-summary', 'ai-posts'];
+        $grow = [...$everyone, 'shop', 'shipping', 'loyalty', 'memberships', 'marketing', 'social', 'phone-bookings', 'whatsapp-commands', 'owner-summary', 'ai-posts', 'partner-businesses'];
 
         return array_values(array_map(fn (array $p) => [...$base, ...$p], [
             ['key' => 'start', 'name' => 'Start', 'description' => 'Your website and domain, online bookings, WURK AI, customers and leads, invoices, reviews and referrals.', 'display_order' => 10,

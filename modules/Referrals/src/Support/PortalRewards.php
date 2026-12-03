@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Referrals\Support;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Wurk\Audit\Contracts\AuditLog;
@@ -37,7 +38,19 @@ final readonly class PortalRewards implements CustomerRewards
             'pending_cents' => $this->commissions->balance($me->id)['pending'],
             'wallet_cents' => $this->wallets->balance($me->id),
             'expiry_months' => $this->wallets->rules()['expiry_months'],
+            // Sprint 68: a partner sees what they've brought the business.
+            'kind' => $me->kind ?? 'customer', 'status' => $me->status ?? 'active',
+            'customers' => ReferralMember::query()->where('referrer_id', $me->id)->count(),
+            'sales_cents' => (int) $this->db()->table('referral_purchases')->where('tenant_id', $this->context->id())
+                ->whereIn('member_id', ReferralMember::query()->where('referrer_id', $me->id)->select('id'))->sum('commissionable_cents'),
+            'earned_month_cents' => (int) $this->db()->table('referral_ledger')->where('tenant_id', $this->context->id())->where('member_id', $me->id)
+                ->where('level', '>', 0)->where('kind', 'earned')->where('created_at', '>=', now($this->context->current()->timezone())->startOfMonth())->sum('cents'),
         ];
+    }
+
+    private function db(): Connection
+    {
+        return DB::connection($this->context->connectionName());
     }
 
     public function statement(string $contactId): array

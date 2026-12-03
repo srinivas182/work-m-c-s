@@ -10,7 +10,9 @@ interface CustomerRewards
     /**
      * Null when the business isn't running a programme.
      *
-     * @return array{code: string, link: string, referred: list<array{name: string, since: \DateTimeInterface}>, pending_cents: int, wallet_cents: int, expiry_months: int}|null
+     * Sprint 68: `kind` and `status` (a partner's), and for partners what the customers they brought spent and what they earned this month.
+     *
+     * @return array{code: string, link: string, referred: list<array{name: string, since: \DateTimeInterface}>, pending_cents: int, wallet_cents: int, expiry_months: int, kind: string, status: string, customers: int, sales_cents: int, earned_month_cents: int}|null
      */
     public function forContact(string $contactId): ?array;
 

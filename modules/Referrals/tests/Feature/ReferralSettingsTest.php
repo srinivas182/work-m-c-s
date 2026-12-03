@@ -52,11 +52,11 @@ it('starts off, saves rules within the package’s guardrails (logged), and refu
     $o = ($this->owner)($this->glow);
     $url = $this->app('/glow-salon/settings/referrals');
     $this->actingAs($o)->get($url)->assertInertia(fn (Assert $p) => $p->component('Referrals::Settings')
-        ->where('rules', ['enabled' => false, 'self_bp' => 0, 'level_bp' => [], 'attribution' => 'first', 'link_days' => 30])
+        ->where('rules', ['enabled' => false, 'self_bp' => 0, 'level_bp' => [], 'attribution' => 'first', 'link_days' => 30, 'kind_bp' => [], 'source_bp' => [], 'new_customer_cents' => 0, 'applications' => true])
         ->where('limits', ['max_levels' => 3, 'max_bp' => 1500]));
 
     $this->actingAs($o)->put($url, $this->rules)->assertSessionHas('status', 'Referral programme saved — it’s on.');
-    expect($this->ctx->run($this->glow, fn () => app(ReferralRules::class)->rules()))->toBe($this->rules);
+    expect($this->ctx->run($this->glow, fn () => app(ReferralRules::class)->rules()))->toBe([...$this->rules, 'kind_bp' => [], 'source_bp' => [], 'new_customer_cents' => 0, 'applications' => true]);
 
     $this->actingAs($o)->put($url, [...$this->rules, 'level_bp' => [100, 100, 100, 100]])->assertSessionHasErrors(['level_bp' => 'Your package allows up to 3 levels.']);
     $this->actingAs($o)->put($url, [...$this->rules, 'self_bp' => 900])->assertSessionHasErrors(['total' => 'Together these come to 16%; your package allows up to 15% in total.']);
