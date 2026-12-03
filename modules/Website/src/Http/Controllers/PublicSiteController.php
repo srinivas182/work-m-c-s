@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
+use Wurk\Billing\Contracts\ServiceStatus;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Support\FileOrigins;
@@ -43,6 +44,11 @@ final class PublicSiteController
         $path = trim($request->path(), '/');
         $slug = $path === '' ? null : $path;
         $tenant = $tenants->findByHandle($handle);
+        // On hold (Sprint 66: a week after an unpaid trial, or suspended or closed): every address shows the paused
+        // page. Decided on each request, so paying brings the website back on the next visit.
+        if ($tenant !== null && $tenant->isActive() && app()->bound(ServiceStatus::class) && app(ServiceStatus::class)->websiteOnHold($tenant->tenantId())) {
+            return $context->run($tenant, fn (): Response => $this->holding($tenant));
+        }
         if ($tenant !== null && $tenant->isActive() && $slug === 'cart') {
             $cart = $context->run($tenant, function () use ($tenant): ?Response {
                 $render = ProductRender::query()->find(ProductPages::cartId($tenant->tenantId())); // only while the business takes orders online
@@ -151,6 +157,28 @@ final class PublicSiteController
         ])->render();
 
         return new Response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8', ...$caching, ...($tenant->isDemo() ? ['X-Robots-Tag' => 'noindex, nofollow'] : []), ...$this->securityHeaders()]);
+    }
+
+    /**
+     * The paused page (Sprint 66): the business's name and logo in its colour, and that the website is temporarily
+     * unavailable — no contact details, photos or prices, so it never stands in for the website (the owner's decision,
+     * 3 Dec 2026). 503 with Retry-After, so search engines keep the site's place for a while; never cached.
+     */
+    private function holding(CurrentTenant $tenant): Response
+    {
+        app(SiteVisits::class)->record(request(), '/'); // counted, so the owner hears how many people they're missing
+        $site = Site::query()->find($tenant->tenantId());
+        $brand = (string) ($site?->branding['primary'] ?? '');
+        $html = view('website::public.holding', [
+            'name' => $tenant->displayName(),
+            'favicon' => $site?->branding['favicon'] ?? null,
+            'logo' => $site?->branding['logo'] ?? null,
+            'brand' => preg_match('/^#[0-9a-fA-F]{3,8}$/', $brand) === 1 ? $brand : '#1b1640', // into a style: colours only
+            'credit' => app(PlatformCredit::class)->get(),
+        ])->render();
+
+        return new Response($html, 503, ['Content-Type' => 'text/html; charset=UTF-8', 'Retry-After' => '86400',
+            'Cache-Control' => 'no-store', ...$this->securityHeaders()]);
     }
 
     /** @param  array<string, string>  $headers */
