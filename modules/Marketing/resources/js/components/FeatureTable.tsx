@@ -43,7 +43,7 @@ function Tip({ text, label }: { text: string; label: string }) {
         aria-expanded={open}
         onPointerDown={(e) => (mouse.current = e.pointerType === 'mouse')}
         onClick={() => setOpen((o) => (mouse.current ? true : !o))}
-        className="grid size-8 place-items-center rounded-full text-[#8A84A3] hover:text-[#5A39D8] focus-visible:outline-2 focus-visible:outline-[#5A39D8]"
+        className="grid size-8 place-items-center rounded-full text-[#6B6584] hover:text-[#5A39D8] focus-visible:outline-2 focus-visible:outline-[#5A39D8]"
       >
         <Info aria-hidden className="size-4" />
       </button>
@@ -213,7 +213,7 @@ export function FeatureTable({
                       className={`size-5 shrink-0 text-[#5A39D8] transition ${isOpen ? '' : '-rotate-90'}`}
                     />
                     <span className="font-display text-lg font-bold">{g.name}</span>
-                    <span className="text-sm font-normal text-[#8A84A3]">
+                    <span className="text-sm font-normal text-[#6B6584]">
                       {g.rows.length} features
                     </span>
                   </button>
@@ -227,7 +227,7 @@ export function FeatureTable({
                     >
                       {!isOpen && (
                         <span
-                          className={has === g.rows.length ? 'font-semibold text-[#1F9D55]' : ''}
+                          className={has === g.rows.length ? 'font-semibold text-[#17803F]' : ''}
                         >
                           {has === g.rows.length ? 'All' : `${has} of ${g.rows.length}`}
                         </span>
