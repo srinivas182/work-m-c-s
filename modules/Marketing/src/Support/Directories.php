@@ -9,8 +9,8 @@ use Wurk\Security\Contracts\PlatformSettings;
 /**
  * WURK HQ's switches for the public directories (Sprint 67): the business directory (wurkafrica.com/find) and, from
  * Sprint 69, the influencer directory. Switched off, a directory's pages don't open, its links disappear from the
- * website, and businesses don't see it in their back office. The business directory starts on (with sample businesses
- * on a new server); the influencer directory starts off until HQ has approved its first influencers.
+ * website, and businesses don't see it in their back office. Both start on, with samples on a new server (Sprint 71: the
+ * influencer directory used to start off, so "Creators" was missing from the menu until HQ found the switch).
  */
 final readonly class Directories
 {
@@ -23,7 +23,7 @@ final readonly class Directories
 
     public function influencersOn(): bool
     {
-        return (bool) $this->settings->get('directory.influencers', false);
+        return (bool) $this->settings->get('directory.influencers', true);
     }
 
     public function set(string $which, bool $on, ?string $by): void

@@ -112,7 +112,8 @@ it('lets HQ create an influencer, approves only a complete profile, and shows it
     expect($i->refresh()->status)->toBe('live');
 
     auth()->logout();
-    $this->get($this->root.'/influencers')->assertNotFound(); // the directory starts closed
+    app(Directories::class)->set('influencers', false, null); // 71: it starts open; HQ can close it
+    $this->get($this->root.'/influencers')->assertNotFound();
     app(Directories::class)->set('influencers', true, null);
     $this->get($this->root.'/influencers')->assertOk()->assertInertia(fn (Assert $p) => $p->component('Marketing::Influencers')->where('total', 1)
         ->where('influencers.0.name', 'Lerato M')->missing('influencers.0.phone')->missing('influencers.0.payout'));
@@ -155,6 +156,7 @@ it('lets a business ask, the influencer accept as its partner within the plan li
 });
 
 it('hides the business screen while the directory is closed', function () {
+    app(Directories::class)->set('influencers', false, null);
     $this->actingAs($this->owner)->get($this->app('/glow-salon/influencers'))->assertNotFound();
 });
 

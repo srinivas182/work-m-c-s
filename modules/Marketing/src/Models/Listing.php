@@ -60,7 +60,7 @@ final class Listing extends Model implements CentralModel
     protected function casts(): array
     {
         return ['services' => 'array', 'reviews' => 'integer', 'bookable' => 'boolean', 'next_slot' => 'datetime', 'listed' => 'boolean', 'visible' => 'boolean', 'owner_set' => 'boolean', 'refreshed_at' => 'datetime',
-            'gallery' => 'array', 'hours' => 'array', 'google_reviews' => 'integer', 'google_verified' => 'boolean', 'verified' => 'boolean', 'registered' => 'boolean',
+            'gallery' => 'array', 'hours' => 'array', 'profile' => 'array', 'google_reviews' => 'integer', 'google_verified' => 'boolean', 'verified' => 'boolean', 'registered' => 'boolean',
             'trust_score' => 'integer', 'trust' => 'array'];
     }
 }

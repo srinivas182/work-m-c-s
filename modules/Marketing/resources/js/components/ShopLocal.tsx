@@ -24,6 +24,8 @@ export interface ShopCard {
   google: { rating: number | null; count: number; url: string | null; verified: boolean } | null;
   trust: number;
   open: { open: boolean; text: string } | null;
+  /** Sprint 71: the website's own main button, where it has no booking page ("Book a free assessment"). */
+  cta?: { label: string; url: string } | null;
   /** A sample business on a new server (Sprint 67), shown as one. */
   sample?: boolean;
 }
@@ -77,6 +79,25 @@ export function Verified({ registered }: { registered: boolean }) {
 
 const PALETTE = ['#5A39D8', '#0F766E', '#B45309', '#BE185D', '#1D4ED8', '#7C2D12'];
 
+/** A colour of the business's own, picked from its name (its initials, and a cover while it has no photo). */
+export function nameColour(name: string): string {
+  return PALETTE[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % PALETTE.length] ?? '#5A39D8';
+}
+
+/** Sprint 71: a cover for a business with no photo yet — its own colour, never a blank box. */
+export function CoverFallback({ name }: { name: string }) {
+  const c = nameColour(name);
+  return (
+    <div
+      aria-hidden
+      className="absolute inset-0"
+      style={{
+        background: `radial-gradient(60% 90% at 85% 10%, ${c}cc 0%, transparent 70%), radial-gradient(50% 80% at 0% 100%, ${c}99 0%, transparent 70%), linear-gradient(135deg, #1A1433 0%, ${c} 140%)`,
+      }}
+    />
+  );
+}
+
 /** The business's logo, or its initials on a colour picked from its name. */
 export function LogoMark({
   name,
@@ -93,7 +114,7 @@ export function LogoMark({
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase())
     .join('');
-  const colour = PALETTE[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % PALETTE.length];
+  const colour = nameColour(name);
   return logo ? (
     <img
       src={logo}

@@ -15,7 +15,8 @@ return [
         'permissions:sync',
         'packages:install-defaults', // Sprint 66: Start, Grow and Pro on a new installation; nothing once any package exists
         'directory:samples --if-empty', // Sprint 67: sample businesses on a new server's directory, once; HQ removes them in Admin
-        'influencers:samples --if-empty', // Sprint 69: twelve sample influencers (the directory itself stays off until HQ opens it)
+        'directory:samples --upgrade', // Sprint 71: older samples get their design's photos, prices, team, hours and reviews, once
+        'influencers:samples --if-empty', // Sprint 69: twelve sample influencers (71: the influencer directory starts open; HQ can close it)
     ],
     'once' => [
         '0.14.0' => ['crm:link-existing'],
