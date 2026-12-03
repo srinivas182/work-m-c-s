@@ -150,4 +150,9 @@ final class HelpCentre implements HelpSearch
 
         return $out;
     }
+
+    public function publishedCount(): int
+    {
+        return HelpArticle::query()->where('status', 'published')->count();
+    }
 }

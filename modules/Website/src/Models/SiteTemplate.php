@@ -21,6 +21,7 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property int $draft_revision
  * @property int|null $published_version
  * @property string|null $source_hash
+ * @property array<string, mixed>|null $booking Sprint 70: HQ's sample booking setup (null: read from the design)
  * @property-read SiteCategory|null $category
  */
 final class SiteTemplate extends Model implements CentralModel
@@ -31,7 +32,7 @@ final class SiteTemplate extends Model implements CentralModel
 
     protected function casts(): array
     {
-        return ['draft_revision' => 'integer', 'published_version' => 'integer', 'position' => 'integer'];
+        return ['draft_revision' => 'integer', 'published_version' => 'integer', 'position' => 'integer', 'booking' => 'array'];
     }
 
     /** @return BelongsTo<SiteCategory, $this> */

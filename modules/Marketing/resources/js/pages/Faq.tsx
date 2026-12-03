@@ -36,13 +36,29 @@ export default function Faq(props: SiteProps) {
   return (
     <Site
       {...props}
-      title="Questions"
+      title="Help & questions"
       description="Answers about WURK trials, payment, WURK Credits, domains and data protection."
     >
       <section className="mx-auto max-w-3xl px-5 pt-10 sm:px-8">
         <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
-          Questions
+          Help &amp; questions
         </h1>
+        <p className="mt-3 text-lg text-[#4D4766]">
+          Quick answers below.{' '}
+          {props.whatsapp
+            ? 'Can’t find yours? WhatsApp us and a person answers.'
+            : 'Can’t find yours? Contact us.'}
+          {props.helpUrl && (
+            <>
+              {' '}
+              Setting something up?{' '}
+              <a href={props.helpUrl} className="font-semibold text-[#5A39D8] underline">
+                Step-by-step guides
+              </a>
+              .
+            </>
+          )}
+        </p>
         <div className="mt-10 divide-y divide-[#1A1433]/10 border-y border-[#1A1433]/10">
           {QUESTIONS.map(([q, a]) => (
             <details key={q} className="group py-5">

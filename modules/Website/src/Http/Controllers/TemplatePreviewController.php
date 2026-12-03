@@ -44,6 +44,10 @@ final class TemplatePreviewController
             'branding' => [...(array) $definition['branding'], ...$this->style($request), ...$this->colours($request), 'logo' => null, 'favicon' => null],
             'menus' => ['header' => $menu($definition['menus']['header'] ?? []), 'footer' => $menu($definition['menus']['footer'] ?? [])],
             'previewBase' => $base,
+            // 70: links inside the design (Book now → /booking) open the template's own pages, and booking works on
+            // sample times, so the preview can be tried as a customer would.
+            'slugs' => $pages->mapWithKeys(fn ($p) => [trim((string) ($p['slug'] ?? $p['key']), '/') => $p['key']])->all(),
+            'bookApi' => $base.'/book',
             'businessName' => $name !== '' ? $name : ($definition['sample']['business'] ?? null),
             'embed' => $request->boolean('embed'),
         ]);

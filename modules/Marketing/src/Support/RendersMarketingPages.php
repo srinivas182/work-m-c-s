@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Support;
 
+use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Help\Contracts\HelpSearch;
 
 /** A page of WURK's own site: the shell's props and what search engines read in <head> (28.4). */
 trait RendersMarketingPages
@@ -21,7 +23,7 @@ trait RendersMarketingPages
         $digits = $site['whatsapp'] === null ? null : preg_replace('/\D/', '', $site['whatsapp']);
 
         return Inertia::render($component, [...$props, 'moduleNames' => $modules, 'signupUrl' => 'https://'.config('wurk.domains.app').'/signup',
-            'signInUrl' => 'https://'.config('wurk.domains.app').'/sign-in', 'helpUrl' => 'https://'.config('wurk.domains.help').'/', 'whatsapp' => $digits,
+            'signInUrl' => 'https://'.config('wurk.domains.app').'/sign-in', 'helpUrl' => self::helpHasArticles() ? 'https://'.config('wurk.domains.help').'/' : null, /* 70: only once there's something to read */ 'whatsapp' => $digits,
             'directoryOn' => app(Directories::class)->businessesOn(), 'influencersOn' => app(Directories::class)->influencersOn()]) // 67: "Find a business" in the menu only while it's open
             ->withViewData([
                 // Server-written into <head> (app.blade.php), so search engines see it with or without JavaScript.
@@ -33,5 +35,11 @@ trait RendersMarketingPages
                     'bing' => $site['bing_verification'],
                 ],
             ]);
+    }
+
+    private static function helpHasArticles(): bool
+    {
+        return app()->bound(HelpSearch::class)
+            && Cache::remember('marketing.help-articles', 600, fn () => app(HelpSearch::class)->publishedCount() > 0);
     }
 }

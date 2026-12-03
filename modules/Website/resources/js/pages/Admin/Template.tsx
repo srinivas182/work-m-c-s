@@ -33,6 +33,7 @@ import {
 } from '@/design-system/components/select';
 import AppShell from '@/layouts/AppShell';
 import { DemoPhotos, type DemoPhotoSlot } from '../../admin/DemoPhotos';
+import { SampleBooking, type SampleBookingSetup } from '../../admin/SampleBooking';
 import { __ } from '@/i18n';
 
 interface PageRow {
@@ -68,6 +69,7 @@ interface Props {
   /** Sprint 20.3: the design's photo places and HQ's demo photos. */
   demoPhotos?: DemoPhotoSlot[];
   licences?: string[];
+  booking?: SampleBookingSetup;
 }
 
 const move = <T,>(list: T[], i: number, d: number): T[] => {
@@ -86,6 +88,7 @@ export default function Template({
   fontPairings,
   demoPhotos = [],
   licences = [],
+  booking,
 }: Props) {
   const base = `/templates/${template.key}`;
   const form = useForm({
@@ -506,6 +509,8 @@ export default function Template({
         </div>
 
         {demoPhotos.length > 0 && <DemoPhotos slots={demoPhotos} base={base} licences={licences} />}
+
+        {booking && <SampleBooking base={base} setup={booking} />}
 
         {versions.length > 0 && (
           <Card>

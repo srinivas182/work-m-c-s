@@ -10,15 +10,18 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Website\Exceptions\DraftConflict;
 use Wurk\Website\Models\SiteCategory;
 use Wurk\Website\Models\SiteTemplate;
 use Wurk\Website\Models\SiteTemplateVersion;
 use Wurk\Website\Models\TemplateAsset;
 use Wurk\Website\Support\SiteAssets;
+use Wurk\Website\Support\TemplateBooking;
 use Wurk\Website\Support\TemplateDefinition;
 use Wurk\Website\Support\TemplatePhotoImporter;
 use Wurk\Website\Support\TemplatePhotos;
@@ -82,7 +85,36 @@ final class TemplatesController
             'fontPairings' => config('website.font_pairings'),
             'demoPhotos' => TemplatePhotosController::slotsFor($model, $photos),
             'licences' => TemplatePhotoImporter::LICENCES,
+            // 70: the sample booking setup (the preview books against it; new businesses start with it)
+            'booking' => TemplateBooking::for($model, $draft),
         ]);
+    }
+
+    /** HQ's sample booking setup for this design (Sprint 70); `reset` goes back to the design's own price list. */
+    public function saveBooking(Request $request, string $template): RedirectResponse
+    {
+        Gate::authorize('templates.manage');
+        $model = SiteTemplate::query()->where('key', $template)->firstOrFail();
+        if ($request->boolean('reset')) {
+            $model->update(['booking' => null]);
+
+            return back()->with('status', 'Back to the design’s own services and prices.');
+        }
+        $d = $request->validate([
+            'mode' => ['required', Rule::in(TemplateBooking::MODES)],
+            'services' => ['required', 'array', 'min:1', 'max:30'],
+            'services.*.name' => ['required', 'string', 'max:120'],
+            'services.*.minutes' => ['required', 'integer', 'min:5', 'max:480'],
+            'services.*.price_cents' => ['required', 'integer', 'min:0', 'max:100000000'],
+            'services.*.description' => ['nullable', 'string', 'max:300'],
+            'hours' => ['required', 'array', 'size:7'],
+            'hours.*.opens' => ['nullable', 'date_format:H:i', 'required_with:hours.*.closes'],
+            'hours.*.closes' => ['nullable', 'date_format:H:i', 'required_with:hours.*.opens', 'after:hours.*.opens'],
+        ]);
+        $model->update(['booking' => TemplateBooking::clean($d)]);
+        app(AuditLog::class)->record('templates.booking_saved', 'site_template', $model->id, ['services' => count($d['services'])], ['platform' => true]);
+
+        return back()->with('status', 'Sample booking saved. The preview uses it now; businesses that choose this design start with it.');
     }
 
     /** Details, page list, menus and branding — the whole draft definition at once. */

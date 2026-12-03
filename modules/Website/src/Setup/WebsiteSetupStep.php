@@ -69,7 +69,7 @@ final readonly class WebsiteSetupStep implements SetupStep
         $done = [];
         if (Site::query()->find($this->context->id()) === null) {
             [, $design] = $this->design($brief);
-            $this->templates->apply($design['key']);
+            $this->templates->apply($design['key'], null, ($brief['services'] ?? []) === []); // their own services, not the design's samples (70)
             $done[] = "Website made from the “{$design['name']}” design";
         }
         $hours = array_values((array) $brief['hours']);
