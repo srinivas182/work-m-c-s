@@ -15,6 +15,11 @@
   .lead { font-size: 12pt; margin: 0; color: #333; }
   .how { font-size: 20pt; font-weight: 700; margin: 0; letter-spacing: 0.02em; word-break: break-all; }
   .small { font-size: 10pt; color: #444; margin: 0; }
+  /* On a phone or tablet screen: one card per row, the width of the screen. Printing still gives the A4 sheet. */
+  @media screen and (max-width: 820px) {
+    .sheet { grid-template-columns: 1fr; grid-template-rows: none; width: auto; height: auto; gap: 16px; padding: 16px; }
+    .card { min-height: 60vw; border-radius: 12px; }
+  }
 </style>
 </head>
 <body>

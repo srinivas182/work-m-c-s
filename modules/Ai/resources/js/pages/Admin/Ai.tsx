@@ -184,7 +184,7 @@ export default function AiAdmin({
             {usage.byProvider.length === 0 ? (
               <p className="text-fg-muted text-sm">{__('No AI requests yet this month.')}</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <caption className="sr-only">{__('Usage by provider')}</caption>
                   <thead>
@@ -213,7 +213,7 @@ export default function AiAdmin({
               </div>
             )}
             {usage.byBusiness.length > 0 && (
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <caption className="mb-2 text-left font-medium">
                     {__('Businesses using the most')}
@@ -383,7 +383,10 @@ export default function AiAdmin({
           </CardHeader>
           <CardContent className="grid gap-4">
             {modelKeys.map((key) => (
-              <div key={key} className="grid items-end gap-2 sm:grid-cols-[1fr_8rem_8rem_10rem]">
+              <div
+                key={key}
+                className="grid items-end gap-2 sm:grid-cols-2 xl:grid-cols-[1fr_8rem_8rem_10rem]"
+              >
                 <p className="pb-2 text-sm font-medium">
                   {key}
                   {soon(form.data.retirements?.[key]) && (

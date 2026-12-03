@@ -210,7 +210,10 @@ export default function Leads({
             )}
           />
         ) : view === 'board' ? (
-          <div className="grid gap-4 overflow-x-auto md:auto-cols-[minmax(14rem,1fr)] md:grid-flow-col">
+          <div
+            tabIndex={0}
+            className="grid gap-4 overflow-x-auto md:auto-cols-[minmax(14rem,1fr)] md:grid-flow-col"
+          >
             {stages.map((s) => (
               <section
                 key={s.id}
@@ -228,7 +231,7 @@ export default function Leads({
             ))}
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">{__('Leads')}</caption>
               <thead>

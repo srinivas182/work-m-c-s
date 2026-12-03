@@ -125,7 +125,7 @@ export default function System({
           <CardHeader>
             <CardTitle>{__('Databases')}</CardTitle>
           </CardHeader>
-          <CardContent className="overflow-x-auto">
+          <CardContent tabIndex={0} className="overflow-x-auto">
             <table className="w-full text-sm">
               <caption className="sr-only">{__('Databases and their migrations')}</caption>
               <thead>
@@ -203,7 +203,7 @@ export default function System({
               )}
             </CardTitle>
           </CardHeader>
-          <CardContent className="overflow-x-auto">
+          <CardContent tabIndex={0} className="overflow-x-auto">
             {backups.length === 0 ? (
               <p className="text-fg-muted text-sm">
                 {__('No backups reported yet. Each backup job reports in with')}{' '}
@@ -254,7 +254,7 @@ export default function System({
           <CardHeader>
             <CardTitle>{__('Releases')}</CardTitle>
           </CardHeader>
-          <CardContent className="overflow-x-auto">
+          <CardContent tabIndex={0} className="overflow-x-auto">
             {releases.length === 0 ? (
               <p className="text-fg-muted text-sm">
                 {__('None recorded yet. Each deploy is recorded here (Sprint 17.2).')}
@@ -311,7 +311,7 @@ export default function System({
           <CardHeader>
             <CardTitle>{__('Restore drills')}</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-3 overflow-x-auto">
+          <CardContent tabIndex={0} className="grid gap-3 overflow-x-auto">
             <p className="text-fg-muted text-sm">
               {__('Targets: data lost at most')} {targets.rpo_minutes}{' '}
               {__('minutes; working again within')} {duration(targets.rto_minutes)}
@@ -359,7 +359,7 @@ export default function System({
           <CardHeader>
             <CardTitle>{__('Business moves and restores')}</CardTitle>
           </CardHeader>
-          <CardContent className="overflow-x-auto">
+          <CardContent tabIndex={0} className="overflow-x-auto">
             {moves.length === 0 ? (
               <p className="text-fg-muted text-sm">
                 {__('None yet.')} <code>tenants:move</code> {__('and')} <code>tenants:restore</code>{' '}

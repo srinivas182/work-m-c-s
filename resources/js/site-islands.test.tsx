@@ -1010,3 +1010,25 @@ describe('prefill (Sprint 56: the estate agent’s property search)', () => {
     expect(form.querySelector('textarea')?.value).toBe('I’m looking to buy.');
   });
 });
+
+describe('the phone booking button (Dec 2026)', () => {
+  it('waits until the visitor scrolls past the first screen, and is out of reach meanwhile', async () => {
+    const { dockAfterFirstScreen } = await import('./site-dock');
+    document.body.innerHTML =
+      '<a class="s-dock" href="#">Book now</a><div style="height:5000px"></div>';
+    Object.defineProperty(document.documentElement, 'scrollHeight', {
+      configurable: true,
+      value: 5000,
+    });
+    Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+    Object.defineProperty(window, 'scrollY', { configurable: true, writable: true, value: 0 });
+    dockAfterFirstScreen();
+    const dock = document.querySelector<HTMLElement>('.s-dock')!;
+    expect(dock.hasAttribute('data-away')).toBe(true);
+    expect(dock.inert).toBe(true);
+    (window as { scrollY: number }).scrollY = 600;
+    window.dispatchEvent(new Event('scroll'));
+    expect(dock.hasAttribute('data-away')).toBe(false);
+    expect(dock.inert).toBe(false);
+  });
+});

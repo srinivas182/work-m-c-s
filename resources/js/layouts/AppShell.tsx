@@ -226,7 +226,7 @@ function SearchButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="border-border bg-surface text-fg-muted hover:border-border-strong hidden h-10 w-72 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-sm shadow-xs transition-colors md:flex"
+        className="border-border bg-surface text-fg-muted hover:border-border-strong hidden h-10 w-72 cursor-pointer items-center gap-2.5 rounded-lg border px-3 text-sm shadow-xs transition-colors lg:flex"
       >
         <Search className="size-4" aria-hidden />
         <span className="flex-1 text-left">{__('Search…')}</span>
@@ -237,7 +237,7 @@ function SearchButton() {
       <Button
         variant="ghost"
         size="icon"
-        className="md:hidden"
+        className="lg:hidden"
         aria-label={__('Search')}
         onClick={() => setOpen(true)}
       >
@@ -408,12 +408,17 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
             >
               <Menu />
             </Button>
-            <p className="font-display truncate text-base font-semibold md:hidden">{title}</p>
-            <div className="hidden md:block">
+            {/* Phones: the page's own heading sits just below, and the bar's icons leave no room for the title —
+                it showed as one cut-off letter. Shown again where it fits. */}
+            <p className="font-display hidden min-w-0 truncate text-base font-semibold sm:block md:hidden">
+              {title}
+            </p>
+            {/* The wide search box from laptops up; phones and tablets (sidebar open) get the icon, so the bar fits. */}
+            <div className="hidden lg:block">
               <SearchButton />
             </div>
             <div className="ml-auto flex items-center gap-1">
-              <div className="md:hidden">
+              <div className="lg:hidden">
                 <SearchButton />
               </div>
               <AskWurk />

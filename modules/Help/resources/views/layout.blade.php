@@ -13,7 +13,7 @@ body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: var(--fg); backgr
 a { color: var(--accent); }
 header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 form.search { display: flex; gap: 8px; margin: 16px 0 24px; }
-form.search input { flex: 1; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+form.search input { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
 button { padding: 10px 14px; font: inherit; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); cursor: pointer; }
 ul.cards { list-style: none; padding: 0; display: grid; gap: 12px; }
 ul.cards li { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }

@@ -107,7 +107,7 @@ export default function Earnings({ month, rows, totals, members }: Props) {
               </Button>
             </div>
           </CardHeader>
-          <CardContent className="overflow-x-auto">
+          <CardContent tabIndex={0} className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
                 <tr className="text-fg-muted text-left">

@@ -1,5 +1,7 @@
 import '../site/fonts';
 import { Head } from '@inertiajs/react';
+import { useEffect } from 'react';
+import { dockAfterFirstScreen } from '@/site-dock';
 import { SiteRenderer } from '../site/SiteRenderer';
 import type { Branding, ContentDocument, MenuItem } from '../site/types';
 import { __ } from '@/i18n';
@@ -27,11 +29,14 @@ export default function TemplatePreview({
   businessName,
   embed,
 }: Props) {
+  // As on a live site: the phone's booking button waits until the visitor scrolls past the first screen.
+  useEffect(() => dockAfterFirstScreen(), []);
   return (
     <>
       <Head title={`${template.name} — template preview`} />
       {!embed && (
-        <div className="sticky top-0 z-50 flex flex-wrap items-center gap-3 bg-[#1B1640] px-4 py-2.5 text-sm text-white">
+        // Phones: the bar scrolls away with the page, so the design gets the whole screen.
+        <div className="z-50 flex flex-wrap items-center gap-3 bg-[#1B1640] px-4 py-2.5 text-sm text-white sm:sticky sm:top-0">
           <span className="font-semibold">{template.name}</span>
           {template.category && <span className="text-white/70">· {template.category}</span>}
           <label className="ml-auto inline-flex items-center gap-2">

@@ -72,7 +72,7 @@ export default function Reports({ period, periods, cost, top, liability, payouts
               {rand(cost.referral_cents)} {__('for referrals.')}
             </p>
             {cost.months.length > 0 && (
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-left">
                   <caption className="sr-only">{__('By month')}</caption>
                   <thead>
