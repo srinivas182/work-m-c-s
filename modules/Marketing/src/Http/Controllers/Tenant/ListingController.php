@@ -12,9 +12,14 @@ use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\Directory;
+use Wurk\Marketing\Support\ProfileStrength;
+use Wurk\Platform\Contracts\ProfileSections;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Website → Directory listing (Sprint 34): how the business shows in the WURK Directory, its area, or leaving it. */
+/**
+ * Website → Shop Local profile (Sprint 34 as "Directory listing"): how the business shows on Shop Local — its profile
+ * strength and what to add (72), its Trust Score (70), its area, or leaving it.
+ */
 final readonly class ListingController
 {
     public function __construct(private TenantContext $context, private Directory $directory) {}
@@ -27,16 +32,31 @@ final readonly class ListingController
             'listing' => ['name' => $l->name, 'summary' => $l->summary, 'suburb' => $l->suburb, 'city' => $l->city, 'listed' => $l->listed, 'visible' => $l->visible,
                 'services' => count($l->services ?? []), 'reviews' => $l->reviews, 'trade' => $l->trade, 'bookable' => $l->bookable,
                 'trust' => $l->trust_score, 'trustParts' => $l->trust ?? []], // 70: their Trust Score and how to raise it
+            // 72: how complete their profile is, and where on their website each part is edited (or added)
+            'strength' => ProfileStrength::of($l),
+            'links' => app()->bound(ProfileSections::class) ? app(ProfileSections::class)->links() : [],
             'url' => 'https://'.config('wurk.domains.root').'/b/'.$l->handle,
             'rootDomain' => (string) config('wurk.domains.root'),
             'directoryOn' => app(Directories::class)->businessesOn(), // 67: before WURK opens it, the listing waits
-            'missing' => array_values(array_filter([
-                $l->summary === null ? 'a few words about the business (your home page’s main text)' : null,
-                $l->services === [] ? 'your services and prices' : null,
-                $l->city === null ? 'your town' : null,
-                $l->phone === null && $l->whatsapp === null ? 'a phone or WhatsApp number' : null,
-            ])),
         ]);
+    }
+
+    /** Sprint 72: adds a section the profile needs to their website (a draft to fill in and publish) and opens it. */
+    public function addSection(Request $request, AuditLog $audit): RedirectResponse
+    {
+        $key = (string) $request->validate(['section' => ['required', 'string', 'in:'.implode(',', ProfileStrength::SECTIONS)]])['section'];
+        $href = app(ProfileSections::class)->add($key) ?? abort(404);
+        $audit->record('directory.section_added', 'listing', $this->context->id(), ['section' => $key]);
+
+        return redirect($href)->with('status', 'Added to your website. Fill it in and press Publish. Your Shop Local profile updates when you publish.');
+    }
+
+    /** Sprint 72: "Update my profile now" — what their published website says, on Shop Local straight away. */
+    public function refresh(): RedirectResponse
+    {
+        $this->directory->refresh($this->context->current());
+
+        return back()->with('status', 'Your Shop Local profile is up to date with your published website.');
     }
 
     public function save(Request $request, AuditLog $audit): RedirectResponse

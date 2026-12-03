@@ -114,6 +114,9 @@ final readonly class SiteFacts implements BusinessFacts
         if ($facts['description'] === '') {
             $facts['description'] = (string) ($facts['pages'][0]['description'] ?? '');
         }
+        // 72: how many of its photos are the business's own (not the design's demo photos), for its profile strength.
+        $facts['profile']['own_photos'] = count(array_filter($facts['gallery'], fn (string $g) => TemplatePhotos::demosIn([$g]) === []));
+        $facts['profile']['own_cover'] = $facts['image'] !== null && TemplatePhotos::demosIn([$facts['image']]) === [];
         // 71: a site whose design has no opening-hours section keeps its confirmed hours with the site (sample businesses).
         $kept = $site?->settings['hours'] ?? null;
         if ($facts['hours'] === null && $hoursConfirmed && is_array($kept) && count($kept) === 7) {

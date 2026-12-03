@@ -111,6 +111,8 @@ Route::tenant(function (): void {
     Route::middleware(['entitled:website', 'permission:website.edit'])->prefix('directory')->name('tenant.listing')->group(function (): void {
         Route::get('/', [ListingController::class, 'show']);
         Route::put('/', [ListingController::class, 'save'])->name('.save');
+        Route::post('/sections', [ListingController::class, 'addSection'])->middleware('throttle:30,1')->name('.section'); // 72
+        Route::post('/refresh', [ListingController::class, 'refresh'])->middleware('throttle:10,1')->name('.refresh'); // 72
     });
     // Marketing → Influencers (Sprint 69, Grow and Pro).
     Route::middleware(['entitled:influencer-directory', 'permission:referrals.manage'])->prefix('influencers')->name('tenant.influencers')->group(function (): void {

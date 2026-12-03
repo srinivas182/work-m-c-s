@@ -1,5 +1,5 @@
-import { Head, useForm } from '@inertiajs/react';
-import { ExternalLink } from 'lucide-react';
+import { Head, router, useForm } from '@inertiajs/react';
+import { CheckCircle2, Circle, ExternalLink, Pencil, Plus, RefreshCw } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import {
@@ -33,29 +33,74 @@ interface Props {
     trustParts?: { key: string; label: string; points: number; max: number; tip: string }[];
   };
   url: string;
-  missing: string[];
   rootDomain: string;
+  /** Sprint 72: how complete the profile is, and where each part is edited on the website (null: not there yet). */
+  strength?: {
+    percent: number;
+    parts: {
+      key: string;
+      label: string;
+      points: number;
+      max: number;
+      done: boolean;
+      tip: string;
+    }[];
+  };
+  links?: Record<string, string | null>;
   /** Sprint 67: WURK has opened the directory to the public. */
   directoryOn?: boolean;
 }
 
-/** Website → Directory listing (Sprint 34). */
-export default function Listing({ listing, url, missing, rootDomain, directoryOn = true }: Props) {
+/** Parts an owner can add to their website as a new section (Sprint 72). */
+const ADDABLE = ['about', 'prices', 'photos', 'team', 'faqs', 'hours', 'contact', 'accreditations'];
+
+/**
+ * Website → Shop Local profile (Sprint 34 as "Directory listing"; Sprint 72: profile strength). The profile is built
+ * from the business's own website, so every part opens the place on the website where it's edited — or adds it.
+ */
+export default function Listing({
+  listing,
+  url,
+  rootDomain,
+  directoryOn = true,
+  strength,
+  links = {},
+}: Props) {
   const form = useForm({
     listed: listing.listed,
     suburb: listing.suburb ?? '',
     city: listing.city ?? '',
   });
   return (
-    <AppShell title={__('Directory listing')}>
-      <Head title={__('Directory listing')} />
+    <AppShell title={__('Shop Local profile')}>
+      <Head title={__('Shop Local profile')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Directory listing')}
+          title={__('Shop Local profile')}
           description={__(
-            'People looking for a business like yours on :site/find see your listing for free — no commission, and nobody pays to be first. It shows what your website already says: your services and prices, how to reach you, and your reviews.',
+            'People looking for a business like yours on :site/find see your profile for free — no commission, and nobody pays to be first. It’s built from your website, so you edit it in one place: change your website, publish, and your profile follows.',
             { site: rootDomain },
           )}
+          actions={
+            <div className="flex flex-wrap gap-2">
+              {listing.visible && (
+                <Button asChild variant="secondary" size="sm">
+                  <a href={url} target="_blank" rel="noreferrer">
+                    <ExternalLink /> {__('View my profile')}
+                  </a>
+                </Button>
+              )}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() =>
+                  router.post(`${window.location.pathname}/refresh`, {}, { preserveScroll: true })
+                }
+              >
+                <RefreshCw /> {__('Update my profile now')}
+              </Button>
+            </div>
+          }
         />
         {!directoryOn && (
           <p role="status" className="bg-sunken rounded-xl p-4 text-sm">
@@ -64,6 +109,7 @@ export default function Listing({ listing, url, missing, rootDomain, directoryOn
             )}
           </p>
         )}
+        {strength && <Strength strength={strength} links={links} />}
         {listing.trustParts && listing.trustParts.length > 0 && (
           <Card>
             <CardHeader>
@@ -124,19 +170,6 @@ export default function Listing({ listing, url, missing, rootDomain, directoryOn
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
-            {listing.visible && (
-              <Button asChild variant="secondary" size="sm" className="w-fit">
-                <a href={url} target="_blank" rel="noreferrer">
-                  <ExternalLink /> {__('See your listing')}
-                </a>
-              </Button>
-            )}
-            {missing.length > 0 && (
-              <p className="bg-warning-3 rounded-lg p-3 text-sm">
-                {__('Customers choose listings that are complete. Add to your website:')}{' '}
-                {missing.join('; ')}.
-              </p>
-            )}
             <form
               className="grid gap-4"
               onSubmit={(e) => {
@@ -177,5 +210,88 @@ export default function Listing({ listing, url, missing, rootDomain, directoryOn
         </Card>
       </div>
     </AppShell>
+  );
+}
+
+function Strength({
+  strength,
+  links,
+}: {
+  strength: NonNullable<Props['strength']>;
+  links: Record<string, string | null>;
+}) {
+  const todo = strength.parts.filter((p) => !p.done);
+  const done = strength.parts.filter((p) => p.done);
+  const next = todo.slice().sort((a, b) => b.max - b.points - (a.max - a.points))[0];
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{__('Profile strength: :n%', { n: String(strength.percent) })}</CardTitle>
+        <CardDescription>
+          {strength.percent >= 100
+            ? __('Your profile is complete. Customers see everything they need to choose you.')
+            : next
+              ? __('Next: :part. Complete profiles get more bookings and enquiries.', {
+                  part: __(next.label).toLowerCase(),
+                })
+              : ''}
+        </CardDescription>
+        <span
+          role="progressbar"
+          aria-label={__('Profile strength')}
+          aria-valuenow={strength.percent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="bg-sunken mt-2 block h-3 overflow-hidden rounded-full"
+        >
+          <span
+            className="bg-brand-9 block h-full rounded-full"
+            style={{ width: `${strength.percent}%` }}
+          />
+        </span>
+      </CardHeader>
+      <CardContent>
+        <ul className="divide-border grid divide-y">
+          {[...todo, ...done].map((p) => {
+            const href = links[p.key] ?? null;
+            const canAdd = !href && ADDABLE.includes(p.key);
+            return (
+              <li key={p.key} className="flex flex-wrap items-start gap-3 py-3 sm:flex-nowrap">
+                {p.done ? (
+                  <CheckCircle2 aria-hidden className="text-success-11 mt-0.5 size-5 shrink-0" />
+                ) : (
+                  <Circle aria-hidden className="text-fg-muted mt-0.5 size-5 shrink-0" />
+                )}
+                <span className="grid min-w-0 flex-1 gap-0.5 text-sm">
+                  <span className="font-medium">
+                    {__(p.label)}{' '}
+                    <span className="text-fg-muted font-normal tabular-nums">
+                      {p.points}/{p.max}
+                    </span>
+                  </span>
+                  {!p.done && <span className="text-fg-muted">{__(p.tip)}</span>}
+                </span>
+                {href ? (
+                  <Button asChild size="sm" variant={p.done ? 'ghost' : 'secondary'}>
+                    <a href={href}>
+                      <Pencil /> {p.done ? __('Edit') : __('Edit on website')}
+                    </a>
+                  </Button>
+                ) : canAdd ? (
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      router.post(`${window.location.pathname}/sections`, { section: p.key })
+                    }
+                  >
+                    <Plus /> {__('Add to my website')}
+                  </Button>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      </CardContent>
+    </Card>
   );
 }

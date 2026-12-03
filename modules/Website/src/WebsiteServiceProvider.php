@@ -30,6 +30,7 @@ use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
+use Wurk\Platform\Contracts\ProfileSections;
 use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\SitePhotos;
@@ -91,6 +92,7 @@ use Wurk\Website\Support\TemplateSwitcher;
 use Wurk\Website\Support\Uploads\ClamdScanner;
 use Wurk\Website\Support\Uploads\UnscannedTestScanner;
 use Wurk\Website\Support\Uploads\VirusScanner;
+use Wurk\Website\Support\WebsiteProfileSections;
 use Wurk\Website\Support\WhatsAppChats;
 
 final class WebsiteServiceProvider extends ModuleServiceProvider
@@ -116,6 +118,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->app->bind(SiteLaunches::class, SiteLaunchLookup::class); // 23.4
         $this->app->bind(SiteAudience::class, SiteVisits::class); // 66: visitors while the website is paused
         $this->app->bind(SampleSites::class, DesignSampleSites::class); // 67: the directory's sample businesses
+        $this->app->bind(ProfileSections::class, WebsiteProfileSections::class); // 72: where a Shop Local profile is edited
     }
 
     /**

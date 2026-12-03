@@ -52,7 +52,7 @@ final class MarketingServiceProvider extends ModuleServiceProvider
         return [
             ['label' => 'Marketing site', 'route' => 'admin.site', 'icon' => 'globe', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 58],
             ['label' => 'Business directory', 'route' => 'admin.directory', 'icon' => 'map-pin', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59],
-            ['label' => 'Directory listing', 'route' => 'tenant.listing', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 106], // 34
+            ['label' => 'Shop Local profile', 'route' => 'tenant.listing', 'icon' => 'map-pin', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 106], // 34
             ['label' => 'Influencers', 'route' => 'admin.influencers', 'icon' => 'users', 'section' => 'Platform', 'permission' => 'site.manage', 'order' => 59], // 69
             // 69: only while HQ has the influencer directory open.
             ...(app(Directories::class)->influencersOn() ? [['label' => 'Influencers', 'route' => 'tenant.influencers', 'icon' => 'users', 'section' => 'Marketing', 'permission' => 'referrals.manage', 'entitlement' => 'influencer-directory', 'order' => 335]] : []),
