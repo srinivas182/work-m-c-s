@@ -90,7 +90,7 @@ export default function Contacts({
             }
           />
         ) : (
-          <div className="overflow-x-auto">
+          <div tabIndex={0} className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">{__('Contacts')}</caption>
               <thead>

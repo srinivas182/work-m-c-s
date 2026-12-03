@@ -49,7 +49,7 @@ export default function Modules({ modules, canManage }: { modules: Module[]; can
           onChange={(e) => setQ(e.target.value)}
           className="max-w-sm"
         />
-        <div className="border-border overflow-x-auto rounded-xl border">
+        <div tabIndex={0} className="border-border overflow-x-auto rounded-xl border">
           <table className="w-full text-sm">
             <thead className="bg-sunken text-fg-muted text-left">
               <tr>

@@ -62,7 +62,7 @@ export default function LaunchTimes({ median, withinHour, count, launches }: Pro
               ))}
             </div>
             <Card>
-              <CardContent className="overflow-x-auto p-0">
+              <CardContent tabIndex={0} className="overflow-x-auto p-0">
                 <table className="w-full text-sm">
                   <caption className="sr-only">{__('Recent launches')}</caption>
                   <thead>

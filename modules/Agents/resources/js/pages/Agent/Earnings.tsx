@@ -62,7 +62,7 @@ export default function AgentEarnings({
           )}
         />
       ) : (
-        <div className="overflow-x-auto">
+        <div tabIndex={0} className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">{__('Earnings')}</caption>
             <thead>

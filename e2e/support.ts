@@ -114,13 +114,20 @@ export async function focusObscured(page: Page, presses = 25): Promise<string[]>
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return null; // e.g. a skip link before it's shown
       // Sample points across the control: visible if any of them hits the control itself.
+      // Only the part on screen counts: a tall control (a table that scrolls sideways) is seen if its visible part is.
+      const top = Math.max(r.top, 0);
+      const bottom = Math.min(r.bottom, innerHeight);
+      const left = Math.max(r.left, 0);
+      const right = Math.min(r.right, innerWidth);
+      const w = Math.max(right - left, 0);
+      const h = Math.max(bottom - top, 0);
       const points = [
         [0.5, 0.5],
         [0.15, 0.5],
         [0.85, 0.5],
         [0.5, 0.15],
         [0.5, 0.85],
-      ].map(([x, y]) => [r.left + r.width * (x ?? 0.5), r.top + r.height * (y ?? 0.5)]);
+      ].map(([x, y]) => [left + w * (x ?? 0.5), top + h * (y ?? 0.5)]);
       const seen = points.some(([x, y]) => {
         if ((x ?? 0) < 0 || (y ?? 0) < 0 || (x ?? 0) > innerWidth || (y ?? 0) > innerHeight)
           return false;

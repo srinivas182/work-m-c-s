@@ -184,7 +184,7 @@ export default function AiAdmin({
             {usage.byProvider.length === 0 ? (
               <p className="text-fg-muted text-sm">{__('No AI requests yet this month.')}</p>
             ) : (
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <caption className="sr-only">{__('Usage by provider')}</caption>
                   <thead>
@@ -213,7 +213,7 @@ export default function AiAdmin({
               </div>
             )}
             {usage.byBusiness.length > 0 && (
-              <div className="overflow-x-auto">
+              <div tabIndex={0} className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <caption className="mb-2 text-left font-medium">
                     {__('Businesses using the most')}

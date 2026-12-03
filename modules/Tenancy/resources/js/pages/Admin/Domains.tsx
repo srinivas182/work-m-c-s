@@ -68,7 +68,7 @@ export default function Domains({ configured, target, counts, domains }: Props) 
           />
         ) : (
           <Card>
-            <CardContent className="overflow-x-auto pt-6">
+            <CardContent tabIndex={0} className="overflow-x-auto pt-6">
               <Table label={__('Businesses’ own domains')}>
                 <TableHeader>
                   <TableRow>
