@@ -33,6 +33,7 @@ final class SupportServiceProvider extends ModuleServiceProvider
             ['label' => 'Contact support', 'route' => 'tenant.support', 'icon' => 'life-buoy', 'section' => 'Settings', 'order' => 990],
             ['label' => 'Support access', 'route' => 'tenant.support.access', 'icon' => 'shield-check', 'section' => 'Settings', 'permission' => 'support.access', 'order' => 991],
             ['label' => 'Support inbox', 'route' => 'admin.support', 'icon' => 'life-buoy', 'section' => 'Platform', 'permission' => 'support.manage', 'order' => 55],
+            ['label' => 'Support settings', 'route' => 'admin.support.settings', 'icon' => 'settings', 'section' => 'Platform', 'permission' => 'support.manage', 'order' => 56],
         ];
     }
 

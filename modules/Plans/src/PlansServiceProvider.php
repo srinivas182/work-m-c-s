@@ -65,6 +65,7 @@ final class PlansServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Packages', 'route' => 'admin.packages.index', 'icon' => 'package', 'section' => 'Platform', 'permission' => 'packages.view', 'order' => 30],
+            ['label' => 'Modules', 'route' => 'admin.modules', 'icon' => 'blocks', 'section' => 'Platform', 'permission' => 'packages.view', 'order' => 29],
         ];
     }
 

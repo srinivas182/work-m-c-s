@@ -1,6 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import {
   Bell,
+  ChevronDown,
   ChevronsLeft,
   LogOut,
   Menu,
@@ -77,50 +78,99 @@ function Logo({ compact = false }: { compact?: boolean }) {
   );
 }
 
+const GROUPS_KEY = 'wurk-nav-groups';
+
+/** Which menu groups are open (Sprint 67), remembered per browser; the group with the current page is always open. */
+function useOpenGroups(): [Record<string, boolean>, (section: string, open: boolean) => void] {
+  const [open, setOpen] = useState<Record<string, boolean>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(GROUPS_KEY) ?? '{}') as Record<string, boolean>;
+    } catch {
+      return {};
+    }
+  });
+  const set = (section: string, value: boolean) =>
+    setOpen((o) => {
+      const next = { ...o, [section]: value };
+      try {
+        localStorage.setItem(GROUPS_KEY, JSON.stringify(next));
+      } catch {
+        // storage blocked: the choice lasts for this page only
+      }
+      return next;
+    });
+  return [open, set];
+}
+
 function NavLinks({ items, collapsed = false }: { items: NavigationItem[]; collapsed?: boolean }) {
+  const [openGroups, setGroup] = useOpenGroups();
+  const groups = groupBySection(items);
   return (
-    <nav aria-label={__('Main')} className="flex flex-col gap-6">
-      {groupBySection(items).map(([section, sectionItems]) => (
-        <div key={section}>
-          {!collapsed && (
-            <p className="text-fg-muted mb-2 px-3 text-xs font-medium tracking-wide uppercase">
-              {section}
-            </p>
-          )}
-          <ul className="flex flex-col gap-0.5">
-            {sectionItems.map((item) => {
-              const Icon = icon(item.icon);
-              const link = (
-                <Link
-                  href={item.href}
-                  aria-current={item.active ? 'page' : undefined}
+    <nav aria-label={__('Main')} className={cn('flex flex-col', collapsed ? 'gap-6' : 'gap-1')}>
+      {groups.map(([section, sectionItems]) => {
+        const current = sectionItems.some((i) => i.active);
+        // Every group starts open; closed ones stay closed until opened again (the one you're in never closes).
+        const isOpen = collapsed || current || (openGroups[section] ?? true);
+        const id = `nav-${section.replace(/\W+/g, '-').toLowerCase()}`;
+        return (
+          <div key={section}>
+            {!collapsed && groups.length > 1 && (
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={id}
+                disabled={current}
+                onClick={() => setGroup(section, !isOpen)}
+                className="text-fg-muted hover:text-fg flex h-9 w-full items-center justify-between rounded-lg px-3 text-xs font-semibold tracking-wide uppercase disabled:cursor-default"
+              >
+                {section}
+                <ChevronDown
+                  aria-hidden
                   className={cn(
-                    'group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
-                    item.active
-                      ? 'bg-accent text-accent-fg'
-                      : 'text-fg-muted hover:bg-neutral-4 hover:text-fg',
-                    collapsed && 'justify-center px-0',
+                    'size-3.5 transition',
+                    isOpen ? '' : '-rotate-90',
+                    current && 'opacity-0',
                   )}
-                >
-                  <Icon className="size-[1.125rem] shrink-0" aria-hidden />
-                  {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
-                </Link>
-              );
-              return (
-                <li key={item.href}>
-                  {collapsed ? (
-                    <Tooltip content={item.label} side="right">
-                      {link}
-                    </Tooltip>
-                  ) : (
-                    link
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+                />
+              </button>
+            )}
+            {isOpen && (
+              <ul id={id} className="flex flex-col gap-0.5 pb-2">
+                {sectionItems.map((item) => {
+                  const Icon = icon(item.icon);
+                  const link = (
+                    <Link
+                      href={item.href}
+                      aria-current={item.active ? 'page' : undefined}
+                      className={cn(
+                        'group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
+                        item.active
+                          ? 'bg-accent text-accent-fg'
+                          : 'text-fg-muted hover:bg-neutral-4 hover:text-fg',
+                        collapsed && 'justify-center px-0',
+                      )}
+                    >
+                      <Icon className="size-[1.125rem] shrink-0" aria-hidden />
+                      {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
+                    </Link>
+                  );
+                  return (
+                    <li key={item.href}>
+                      {collapsed ? (
+                        <Tooltip content={item.label} side="right">
+                          {link}
+                        </Tooltip>
+                      ) : (
+                        link
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        );
+      })}
     </nav>
   );
 }

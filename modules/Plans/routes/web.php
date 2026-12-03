@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Wurk\Plans\Http\Controllers\Admin\BusinessPlanController;
+use Wurk\Plans\Http\Controllers\Admin\ModulesController;
 use Wurk\Plans\Http\Controllers\Admin\PackagesController;
 
 Route::domain((string) config('wurk.domains.admin'))
     ->middleware(['auth', 'staff'])
     ->name('admin.')
     ->group(function (): void {
+        Route::get('/modules', [ModulesController::class, 'index'])->name('modules'); // 67
+        Route::put('/modules/{module}', [ModulesController::class, 'update'])->where('module', '[a-z0-9-]+')->name('modules.update');
         Route::get('/packages', [PackagesController::class, 'index'])->name('packages.index');
         Route::get('/packages/new', [PackagesController::class, 'create'])->name('packages.create');
         Route::post('/packages', [PackagesController::class, 'store'])->name('packages.store');

@@ -169,3 +169,25 @@ it('puts Start, Grow and Pro on sale on a new installation, and leaves WURK’s 
     $this->artisan('packages:install-defaults')->assertSuccessful(); // every deploy: nothing changes
     expect(Package::query()->pluck('current_version_id', 'key')->all())->toBe($versions);
 });
+
+it('lists every module with its packages and businesses, and switches one off for everyone without deleting anything', function () {
+    $package = $this->catalog->create(packageData(['key' => 'start', 'modules' => ['website', 'bookings', 'shop']]), null);
+    $this->subs->assign($this->glow->id, $package);
+    $admin = $this->staffWithRole('super-admin');
+    $this->actingAs($admin)->get($this->admin('/modules'))->assertOk()->assertInertia(fn (Assert $p) => $p->component('Plans::Admin/Modules')
+        ->where('modules', fn ($ms) => collect($ms)->firstWhere('key', 'shop')['businesses'] === 1 && collect($ms)->firstWhere('key', 'shop')['packages'] === ['Starter']
+            && collect($ms)->firstWhere('key', 'missed-calls')['about'] !== ''));
+
+    $this->actingAs($admin)->put($this->admin('/modules/shop'), ['on' => false])->assertSessionHas('status');
+    app(Entitlements::class)->flush();
+    expect(app(Entitlements::class)->entitled($this->glow->id, 'shop'))->toBeFalse()
+        ->and(app(Entitlements::class)->entitled($this->glow->id, 'bookings'))->toBeTrue()
+        ->and(app(Catalog::class)->onSale()[0]['modules'])->not->toContain('shop');
+
+    $this->actingAs($admin)->put($this->admin('/modules/shop'), ['on' => true]);
+    app(Entitlements::class)->flush();
+    expect(app(Entitlements::class)->entitled($this->glow->id, 'shop'))->toBeTrue();
+
+    $finance = $this->staffWithRole('finance', 'finance@wurk.co.za');
+    $this->actingAs($finance)->put($this->admin('/modules/shop'), ['on' => false])->assertForbidden();
+});

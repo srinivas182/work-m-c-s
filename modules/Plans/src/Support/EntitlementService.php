@@ -101,6 +101,8 @@ final class EntitlementService implements Entitlements
         if ($subscription?->paused_from !== null && $subscription->paused_until !== null && $subscription->paused_from->isPast() && $subscription->paused_until->isFuture()) {
             $modules = array_values(array_intersect($modules, PackageExtras::PAUSED_MODULES));
         }
+        // Sprint 67: modules WURK has switched off for everyone (Admin → Modules).
+        $modules = array_values(array_diff($modules, app(PlatformModules::class)->off()));
         if ($subscription?->status === 'cancelled') {
             $modules = []; // 30.4: closed; Billing stays open to start again
         }

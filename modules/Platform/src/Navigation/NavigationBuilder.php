@@ -33,7 +33,7 @@ final readonly class NavigationBuilder
     public function build(Request $request): array
     {
         $items = [];
-
+        $placed = self::placed();
         foreach ($this->app->getProviders(ModuleServiceProvider::class) as $provider) {
             if (! $provider instanceof ModuleServiceProvider) {
                 continue;
@@ -65,13 +65,14 @@ final readonly class NavigationBuilder
                     continue;
                 }
                 $href = $this->url->route($entry['route'], [], false);
-
+                // Sprint 67: config/navigation.php decides the group and the place; otherwise the module's own choice.
+                [$section, $order] = $placed[$entry['route']] ?? [$entry['section'] ?? 'Main', 100_000 + ($entry['order'] ?? 100)];
                 $items[] = new NavigationItem(
                     label: __($entry['label']), // the person's language (24.1)
                     href: $href,
                     icon: $entry['icon'] ?? 'circle',
-                    section: __($entry['section'] ?? 'Main'),
-                    order: $entry['order'] ?? 100,
+                    section: __($section),
+                    order: $order,
                     active: $request->routeIs($entry['route'], $entry['route'].'.*'),
                 );
             }
@@ -80,5 +81,24 @@ final readonly class NavigationBuilder
         usort($items, fn (NavigationItem $a, NavigationItem $b) => [$a->order, $a->label] <=> [$b->order, $b->label]);
 
         return array_map(fn (NavigationItem $item) => $item->toArray(), $items);
+    }
+
+    /**
+     * route => [group, place] from config/navigation.php: groups in the order written, items in the order written.
+     *
+     * @return array<string, array{0: string, 1: int}>
+     */
+    private static function placed(): array
+    {
+        $placed = [];
+        $g = 0;
+        foreach ((array) config('navigation.groups', []) as $group => $routes) {
+            $g++;
+            foreach (array_values((array) $routes) as $i => $route) {
+                $placed[(string) $route] = [(string) $group, $g * 1000 + $i];
+            }
+        }
+
+        return $placed;
     }
 }
