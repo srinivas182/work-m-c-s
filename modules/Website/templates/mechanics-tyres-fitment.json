@@ -3,28 +3,54 @@
   "key": "mechanics-tyres-fitment",
   "name": "Tyres & fitment centre",
   "position": 3,
-  "description": "Fast and clear: tyres, alignment, batteries and exhausts while you wait.",
+  "description": "Signature chooser: a tyre and fitment centre — “what does your car need?” beside the opening photo, tyres by size, alignment, batteries, shocks and exhausts while you wait, fleet accounts and a quote form that asks your tyre size.",
   "definition": {
     "branding": {
-      "primary": "#111827",
-      "secondary": "#EAB308",
-      "font_pairing": "bold",
-      "corners": "round"
+      "primary": "#0A0A0A",
+      "secondary": "#FACC15",
+      "font_pairing": "athletic",
+      "corners": "square",
+      "style": "minimal"
     },
     "menus": {
       "header": [
+        {
+          "label": "Tyres",
+          "type": "page",
+          "page": "tyres"
+        },
         {
           "label": "Services",
           "type": "page",
           "page": "services"
         },
         {
-          "label": "Tyre quote",
+          "label": "Fleet & taxi",
           "type": "page",
-          "page": "quote"
+          "page": "fleet"
+        },
+        {
+          "label": "Tyre care",
+          "type": "page",
+          "page": "care"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Tyre quote",
+          "type": "page",
+          "page": "quote"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,7 +74,321 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Tyres, alignment and batteries — fitment centre",
+        "seo_title": "Tyres and wheel alignment — {{business}}",
+        "seo_description": "Tyres fitted while you wait: every size, wheel alignment, balancing, batteries, shocks and exhausts. Prices before we start, open seven days.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a tyre quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Tyres fitted while you wait.",
+                "text": "New and part-worn tyres in every size, with alignment, balancing, batteries, shocks and exhausts — priced before we start, done in about 45 minutes.",
+                "primaryLabel": "Get a tyre quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Tyre prices",
+                "secondaryHref": "/tyres",
+                "facts": [
+                  {
+                    "text": "New tyres"
+                  },
+                  {
+                    "text": "Puncture repair"
+                  },
+                  {
+                    "text": "Wheel alignment"
+                  },
+                  {
+                    "text": "Battery"
+                  },
+                  {
+                    "text": "Shocks"
+                  },
+                  {
+                    "text": "Exhaust"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/hero-1600.webp",
+                    "alt": "Loosening the wheel nuts to change a tyre"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Tyres & fitment · Polokwane",
+                "factsLabel": "What does your car need?"
+              }
+            },
+            {
+              "id": "brands",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Budget"
+                  },
+                  {
+                    "text": "Mid-range"
+                  },
+                  {
+                    "text": "Premium"
+                  },
+                  {
+                    "text": "Run-flats"
+                  },
+                  {
+                    "text": "All-terrain"
+                  },
+                  {
+                    "text": "4x4"
+                  },
+                  {
+                    "text": "Taxi"
+                  },
+                  {
+                    "text": "Truck"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "tyres",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Popular sizes",
+                "intro": "Per tyre, mid-range brand. Budget and premium options for every size.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "175/65 R14",
+                    "description": "Polo Vivo, Etios, i10 — fitted and balanced.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "185/65 R15",
+                    "description": "Corolla, Polo, Yaris — fitted and balanced.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "205/55 R16",
+                    "description": "Golf, Corolla Cross — fitted and balanced.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "265/65 R17",
+                    "description": "Hilux, Fortuner — all-terrain, fitted.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "board",
+                "kicker": "Tyre prices"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why Tread",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "About 45 minutes",
+                    "text": "Four tyres, balanced and aligned."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Price first",
+                    "text": "Every option on one quote."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Road-hazard cover",
+                    "text": "Free on premium tyres for a year."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Our promise"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "More than tyres",
+                "heading": "While your car’s on the lift",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Wheel alignment",
+                    "text": "Computerised, with a printout.",
+                    "image": "/images/templates/mechanics-tyres-fitment/bay-1600.webp",
+                    "imageAlt": "Fitting a tyre in the bay",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Batteries",
+                    "text": "Free test; supplied and fitted.",
+                    "image": "/images/templates/mechanics-tyres-fitment/tools-1600.webp",
+                    "imageAlt": "Tools ready beside the car",
+                    "price": 0,
+                    "linkHref": "/services"
+                  },
+                  {
+                    "title": "Shocks & exhausts",
+                    "text": "Checked free, quoted on the spot.",
+                    "image": "/images/templates/mechanics-tyres-fitment/kneel-1600.webp",
+                    "imageAlt": "A technician kneeling at the wheel",
+                    "price": 0,
+                    "linkHref": "/services"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "alignment",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Alignment pays for itself",
+                "text": "Potholes knock your wheels out of line, and a car out of alignment wears through its tyres up to twice as fast. A computerised alignment takes twenty minutes and you get a before-and-after printout.",
+                "image": "/images/templates/mechanics-tyres-fitment/fit-1600.webp",
+                "imageAlt": "Fitting a new wheel and tightening the nuts",
+                "imageSide": "left",
+                "buttonLabel": "Alignment & balancing",
+                "buttonHref": "/services",
+                "layout": "overlap",
+                "kicker": "Save your tyres",
+                "image2": "/images/templates/mechanics-tyres-fitment/wrench-1600.webp",
+                "image2Alt": "A wheel spanner on the nuts of an alloy wheel"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2014",
+                "note": "",
+                "items": [
+                  {
+                    "value": "40,000+",
+                    "label": "tyres fitted"
+                  },
+                  {
+                    "value": "45 min",
+                    "label": "average fitment"
+                  },
+                  {
+                    "value": "7 days",
+                    "label": "a week"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Drivers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "band",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Where do I find my tyre size?",
+                    "answer": "On the side of the tyre — three numbers like 185/65 R15."
+                  },
+                  {
+                    "question": "Do I need to book?",
+                    "answer": "No. Drive in seven days a week; book online to skip the queue."
+                  },
+                  {
+                    "question": "Do you sell part-worn tyres?",
+                    "answer": "Yes, checked and with at least 5 mm of tread."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Sizes, booking and part-worns.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Tell us your tyre size — get a price in minutes.",
+                "text": "On WhatsApp, with every option on one quote.",
+                "buttonLabel": "Get a tyre quote",
+                "buttonHref": "/quote",
+                "layout": "photo",
+                "kicker": "Quote",
+                "image": "/images/templates/mechanics-tyres-fitment/happy-1600.webp",
+                "imageAlt": "A driver smiling, ready to go"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "tyres",
+        "title": "Tyres",
+        "slug": "tyres",
+        "is_home": false,
+        "seo_title": null,
         "seo_description": null,
         "content": {
           "schema": 1,
@@ -60,7 +400,8 @@
               "props": {
                 "buttonLabel": "Get a tyre quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,132 +409,117 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Tyres fitted while you wait",
-                "text": "New tyres, wheel alignment, balancing, batteries and exhausts — fast, honest and priced up front.",
+                "layout": "chooser",
+                "heading": "Tyres",
+                "text": "Budget, mid-range and premium in every size — fitted and balanced.",
                 "primaryLabel": "Get a tyre quote",
                 "primaryHref": "/quote",
-                "secondaryLabel": "Services",
-                "secondaryHref": "/services",
+                "secondaryLabel": "Tyre prices",
+                "secondaryHref": "/tyres",
                 "facts": [
                   {
-                    "text": "No appointment needed"
+                    "text": "New tyres"
                   },
                   {
-                    "text": "All major brands"
+                    "text": "Puncture repair"
+                  },
+                  {
+                    "text": "Wheel alignment"
+                  },
+                  {
+                    "text": "Battery"
+                  },
+                  {
+                    "text": "Shocks"
+                  },
+                  {
+                    "text": "Exhaust"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/mechanics-tyres-fitment/hero-1600.webp",
-                    "alt": "A technician fitting a tyre"
+                    "src": "/images/templates/mechanics-tyres-fitment/wheel-1600.webp",
+                    "alt": "A technician holding a new wheel"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
-              "id": "services",
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Services",
-                "intro": "",
+                "heading": "Tyre prices",
+                "intro": "Per tyre, fitted, balanced and with a new valve.",
                 "note": "",
                 "items": [
                   {
-                    "name": "Tyres",
-                    "description": "Supply and fit, all sizes",
-                    "duration": "30 min",
+                    "name": "175/65 R14",
+                    "description": "Budget R780 · mid-range R950 · premium R1,250.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Wheel alignment",
-                    "description": "Computerised",
-                    "duration": "30 min",
+                    "name": "185/65 R15",
+                    "description": "Budget R890 · mid-range R1,150 · premium R1,450.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Balancing",
-                    "description": "Per wheel",
-                    "duration": "10 min",
+                    "name": "195/65 R15",
+                    "description": "Budget R950 · mid-range R1,250 · premium R1,550.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Batteries",
-                    "description": "Free battery test",
-                    "duration": "15 min",
+                    "name": "205/55 R16",
+                    "description": "Budget R1,150 · mid-range R1,450 · premium R1,900.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Exhausts",
-                    "description": "Repairs and replacements",
-                    "duration": "1 hr",
+                    "name": "265/65 R17",
+                    "description": "All-terrain, for bakkies and SUVs.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Puncture repair",
-                    "description": "",
-                    "duration": "15 min",
+                    "name": "195 R15C",
+                    "description": "Taxi and light-delivery tyres.",
+                    "duration": "",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "menu",
+                "kicker": "Prices"
               }
             },
             {
-              "id": "alignment",
-              "type": "ImageText",
+              "id": "size",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Alignment that saves your tyres",
-                "text": "Explain how alignment and balancing make tyres last longer.",
-                "image": "/images/templates/mechanics-tyres-fitment/alignment-1600.webp",
-                "imageAlt": "A car on an alignment machine",
-                "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
-              }
-            },
-            {
-              "id": "brands",
-              "type": "Logos",
-              "version": 1,
-              "props": {
-                "heading": "Tyre brands we fit",
-                "items": []
-              }
-            },
-            {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
-              }
-            },
-            {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the centre",
-                "address": "",
-                "landmark": "",
-                "showMap": true
+                "heading": "Reading your tyre size",
+                "text": "Look on the side of your tyre for something like 185/65 R15 88H. The first number is the width in millimetres, the second the height as a percentage of the width, and R15 is the rim size. Send us a photo of it and we’ll do the rest."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
             }
           ]
         }
@@ -215,54 +541,571 @@
               "props": {
                 "buttonLabel": "Get a tyre quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Alignment, batteries & more",
+                "text": "Everything under the car, while you wait.",
+                "primaryLabel": "Get a tyre quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Tyre prices",
+                "secondaryHref": "/tyres",
+                "facts": [
+                  {
+                    "text": "New tyres"
+                  },
+                  {
+                    "text": "Puncture repair"
+                  },
+                  {
+                    "text": "Wheel alignment"
+                  },
+                  {
+                    "text": "Battery"
+                  },
+                  {
+                    "text": "Shocks"
+                  },
+                  {
+                    "text": "Exhaust"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/bay-1600.webp",
+                    "alt": "Fitting a tyre in the bay"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
+              }
+            },
+            {
+              "id": "prices",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Prices",
+                "heading": "Service prices",
                 "intro": "",
                 "note": "",
                 "items": [
                   {
-                    "name": "Tyres",
-                    "description": "Ask for your size",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Alignment",
-                    "description": "",
-                    "duration": "30 min",
+                    "name": "Wheel alignment",
+                    "description": "Computerised, front axle.",
+                    "duration": "20 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Balancing",
-                    "description": "Per wheel",
-                    "duration": "",
+                    "description": "Per wheel.",
+                    "duration": "10 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Puncture repair",
+                    "description": "Plug and patch, from the inside.",
+                    "duration": "15 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Battery",
-                    "description": "Supply and fit",
-                    "duration": "",
+                    "description": "Supplied and fitted, free test.",
+                    "duration": "15 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Shocks",
+                    "description": "Per pair, fitted.",
+                    "duration": "1 hr",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Exhaust",
-                    "description": "Quote on inspection",
-                    "duration": "",
+                    "description": "Repairs and replacements.",
+                    "duration": "1 hr",
                     "price": 0,
                     "from": false
                   }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "visit",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your visit",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Drive in",
+                    "text": "Or book online to skip the queue."
+                  },
+                  {
+                    "title": "Free check",
+                    "text": "Tyres, battery and shocks."
+                  },
+                  {
+                    "title": "Quote",
+                    "text": "Every option, on one page."
+                  },
+                  {
+                    "title": "Go",
+                    "text": "In about 45 minutes."
+                  }
                 ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fleet",
+        "title": "Fleet & taxi",
+        "slug": "fleet",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a tyre quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Fleet & taxi accounts",
+                "text": "Taxis, delivery vans and bakkies — priority bays and monthly invoices.",
+                "primaryLabel": "Ask about an account",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Tyre prices",
+                "secondaryHref": "/tyres",
+                "facts": [
+                  {
+                    "text": "New tyres"
+                  },
+                  {
+                    "text": "Puncture repair"
+                  },
+                  {
+                    "text": "Wheel alignment"
+                  },
+                  {
+                    "text": "Battery"
+                  },
+                  {
+                    "text": "Shocks"
+                  },
+                  {
+                    "text": "Exhaust"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/team-1600.webp",
+                    "alt": "Two technicians at a car on the forecourt"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Accounts",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Taxi owners",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Early-morning priority\nTaxi-rated tyres in stock\nPay weekly",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask about it",
+                    "buttonHref": "/quote"
+                  },
+                  {
+                    "name": "Business fleet",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Monthly invoice\nTyre records per vehicle\nMobile van to your depot",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask about it",
+                    "buttonHref": "/quote"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "van",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Our van comes to your depot",
+                "text": "For fleets of five or more, our mobile tyre van fits tyres at your depot after hours, so no vehicle misses a shift.",
+                "image": "/images/templates/mechanics-tyres-fitment/van-1600.webp",
+                "imageAlt": "Our mobile tyre van",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": "",
+                "layout": "overlap",
+                "kicker": "Mobile fitment",
+                "image2": "/images/templates/mechanics-tyres-fitment/machine-1600.webp",
+                "image2Alt": "A tyre on the changing machine"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a tyre quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "About Tread",
+                "text": "A Polokwane tyre centre, open seven days since 2014.",
+                "primaryLabel": "Get a tyre quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Tyre prices",
+                "secondaryHref": "/tyres",
+                "facts": [
+                  {
+                    "text": "New tyres"
+                  },
+                  {
+                    "text": "Puncture repair"
+                  },
+                  {
+                    "text": "Wheel alignment"
+                  },
+                  {
+                    "text": "Battery"
+                  },
+                  {
+                    "text": "Shocks"
+                  },
+                  {
+                    "text": "Exhaust"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/check-1600.webp",
+                    "alt": "A final check before the car goes"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "I sold tyres from the back of a bakkie in Seshego before we opened on Grobler Street. The rule hasn’t changed: show the customer the tyre, tell them the truth, and get them back on the road fast.",
+                "signature": "Lesiba Mathebula, owner",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "centre",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The centre",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/bay-1600.webp",
+                    "alt": "Fitting a tyre in the bay"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/machine-1600.webp",
+                    "alt": "A tyre on the changing machine"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/team-1600.webp",
+                    "alt": "Two technicians at a car on the forecourt"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/wheel-1600.webp",
+                    "alt": "A technician holding a new wheel"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/side-1600.webp",
+                    "alt": "Checking the tyre before fitting"
+                  },
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/check-1600.webp",
+                    "alt": "A final check before the car goes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "care",
+        "title": "Tyre care",
+        "slug": "care",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a tyre quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "Tyre care",
+                "text": "Five minutes a month that make your tyres last years longer.",
+                "primaryLabel": "Get a tyre quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Tyre prices",
+                "secondaryHref": "/tyres",
+                "facts": [
+                  {
+                    "text": "New tyres"
+                  },
+                  {
+                    "text": "Puncture repair"
+                  },
+                  {
+                    "text": "Wheel alignment"
+                  },
+                  {
+                    "text": "Battery"
+                  },
+                  {
+                    "text": "Shocks"
+                  },
+                  {
+                    "text": "Exhaust"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/side-1600.webp",
+                    "alt": "Checking the tyre before fitting"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
+              }
+            },
+            {
+              "id": "tips",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Look after your tyres",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "calendar",
+                    "title": "Check pressures monthly",
+                    "text": "Cold, at the numbers on the driver’s door pillar."
+                  },
+                  {
+                    "icon": "eye",
+                    "title": "Watch the tread",
+                    "text": "The legal minimum is 1 mm; we replace at 3 mm."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "Rotate every 10,000 km",
+                    "text": "Free with any alignment."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Care"
+              }
+            },
+            {
+              "id": "potholes",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "After a pothole",
+                "text": "Look for bulges on the sidewall and listen for a new vibration at speed. A bulge means the tyre’s structure is damaged and it can fail without warning — come in and we’ll check it free of charge."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a tyre quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "chooser",
+                "heading": "FAQs",
+                "text": "Sizes, part-worns, punctures and guarantees.",
+                "primaryLabel": "Get a tyre quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "Tyre prices",
+                "secondaryHref": "/tyres",
+                "facts": [
+                  {
+                    "text": "New tyres"
+                  },
+                  {
+                    "text": "Puncture repair"
+                  },
+                  {
+                    "text": "Wheel alignment"
+                  },
+                  {
+                    "text": "Battery"
+                  },
+                  {
+                    "text": "Shocks"
+                  },
+                  {
+                    "text": "Exhaust"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/mechanics-tyres-fitment/side-1600.webp",
+                    "alt": "Checking the tyre before fitting"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What does your car need?"
               }
             },
             {
@@ -273,12 +1116,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do I need to book?",
-                    "answer": "No — drive in."
+                    "question": "Where’s my tyre size?",
+                    "answer": "On the side of the tyre."
                   },
                   {
-                    "question": "Do you sell second-hand tyres?",
-                    "answer": "Say whether you do."
+                    "question": "Do I need to book?",
+                    "answer": "No — but booking skips the queue."
+                  },
+                  {
+                    "question": "Do you sell part-worn tyres?",
+                    "answer": "Yes, with at least 5 mm of tread."
+                  },
+                  {
+                    "question": "Can every puncture be repaired?",
+                    "answer": "Not in the sidewall — we’ll show you."
+                  },
+                  {
+                    "question": "Is there a guarantee?",
+                    "answer": "Manufacturer guarantee, plus road-hazard cover on premium tyres."
+                  },
+                  {
+                    "question": "How can I pay?",
+                    "answer": "Card, cash, EFT or SnapScan."
                   }
                 ]
               }
@@ -287,7 +1146,10 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
             }
           ]
         }
@@ -309,7 +1171,8 @@
               "props": {
                 "buttonLabel": "Get a tyre quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -318,7 +1181,7 @@
               "version": 1,
               "props": {
                 "heading": "Get a tyre quote",
-                "intro": "Tell us your tyre size (it’s on the side of the tyre).",
+                "intro": "Send your tyre size (it’s on the side of the tyre) — we’ll reply with every option.",
                 "services": [
                   {
                     "name": "Tyres"
@@ -330,16 +1193,22 @@
                     "name": "Battery"
                   },
                   {
+                    "name": "Shocks"
+                  },
+                  {
                     "name": "Exhaust"
+                  },
+                  {
+                    "name": "Fleet account"
                   }
                 ],
-                "detailsLabel": "Tell us more",
+                "detailsLabel": "Anything else?",
                 "submitLabel": "Get my quote",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
                   {
-                    "label": "Tyre size (e.g. 195/65 R15)",
+                    "label": "Tyre size (e.g. 185/65 R15)",
                     "type": "short",
                     "choices": "",
                     "required": "no"
@@ -348,6 +1217,12 @@
                     "label": "How many?",
                     "type": "choice",
                     "choices": "1, 2, 3, 4",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Make and model",
+                    "type": "short",
+                    "choices": "",
                     "required": "no"
                   }
                 ]
@@ -358,8 +1233,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Fleet and taxi accounts: ask us.",
+                "heading": "Talk to us",
+                "intro": "Open seven days.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -367,14 +1242,325 @@
               }
             },
             {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "centered",
+                "text": "Tyres, alignment, batteries, shocks and exhausts in Polokwane — fitted while you wait, priced before we start."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Tread Tyre & Fitment",
+      "place": "Polokwane",
+      "blocks": {
+        "home:tyres": {
+          "items": [
+            {
+              "name": "175/65 R14",
+              "description": "Polo Vivo, Etios, i10 — fitted and balanced.",
+              "duration": "",
+              "price": 95000,
+              "from": true
+            },
+            {
+              "name": "185/65 R15",
+              "description": "Corolla, Polo, Yaris — fitted and balanced.",
+              "duration": "",
+              "price": 115000,
+              "from": true
+            },
+            {
+              "name": "205/55 R16",
+              "description": "Golf, Corolla Cross — fitted and balanced.",
+              "duration": "",
+              "price": 145000,
+              "from": true
+            },
+            {
+              "name": "265/65 R17",
+              "description": "Hilux, Fortuner — all-terrain, fitted.",
+              "duration": "",
+              "price": 265000,
+              "from": true
+            }
+          ]
+        },
+        "home:services": {
+          "items": [
+            {
+              "title": "Wheel alignment",
+              "text": "Computerised, with a printout.",
+              "image": "/images/templates/mechanics-tyres-fitment/bay-1600.webp",
+              "imageAlt": "Fitting a tyre in the bay",
+              "price": 35000,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Batteries",
+              "text": "Free test; supplied and fitted.",
+              "image": "/images/templates/mechanics-tyres-fitment/tools-1600.webp",
+              "imageAlt": "Tools ready beside the car",
+              "price": 135000,
+              "linkHref": "/services"
+            },
+            {
+              "title": "Shocks & exhausts",
+              "text": "Checked free, quoted on the spot.",
+              "image": "/images/templates/mechanics-tyres-fitment/kneel-1600.webp",
+              "imageAlt": "A technician kneeling at the wheel",
+              "price": 190000,
+              "linkHref": "/services"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "In and out in forty minutes with four new tyres and an alignment.",
+              "name": "Kagiso M.",
+              "detail": "Corolla, Bendor",
+              "rating": 5
+            },
+            {
+              "quote": "They showed me the bulge on my tyre before selling me anything.",
+              "name": "Mpho R.",
+              "detail": "Polo, Westenburg",
+              "rating": 5
+            },
+            {
+              "quote": "Our taxis are back on the road the same morning.",
+              "name": "Mr Sebola",
+              "detail": "Taxi owner, Seshego",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        },
+        "tyres:prices": {
+          "items": [
+            {
+              "name": "175/65 R14",
+              "description": "Budget R780 · mid-range R950 · premium R1,250.",
+              "duration": "",
+              "price": 95000,
+              "from": true
+            },
+            {
+              "name": "185/65 R15",
+              "description": "Budget R890 · mid-range R1,150 · premium R1,450.",
+              "duration": "",
+              "price": 115000,
+              "from": true
+            },
+            {
+              "name": "195/65 R15",
+              "description": "Budget R950 · mid-range R1,250 · premium R1,550.",
+              "duration": "",
+              "price": 125000,
+              "from": true
+            },
+            {
+              "name": "205/55 R16",
+              "description": "Budget R1,150 · mid-range R1,450 · premium R1,900.",
+              "duration": "",
+              "price": 145000,
+              "from": true
+            },
+            {
+              "name": "265/65 R17",
+              "description": "All-terrain, for bakkies and SUVs.",
+              "duration": "",
+              "price": 265000,
+              "from": true
+            },
+            {
+              "name": "195 R15C",
+              "description": "Taxi and light-delivery tyres.",
+              "duration": "",
+              "price": 135000,
+              "from": true
+            }
+          ]
+        },
+        "tyres:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        },
+        "services:prices": {
+          "items": [
+            {
+              "name": "Wheel alignment",
+              "description": "Computerised, front axle.",
+              "duration": "20 min",
+              "price": 35000,
+              "from": false
+            },
+            {
+              "name": "Balancing",
+              "description": "Per wheel.",
+              "duration": "10 min",
+              "price": 8000,
+              "from": false
+            },
+            {
+              "name": "Puncture repair",
+              "description": "Plug and patch, from the inside.",
+              "duration": "15 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Battery",
+              "description": "Supplied and fitted, free test.",
+              "duration": "15 min",
+              "price": 135000,
+              "from": true
+            },
+            {
+              "name": "Shocks",
+              "description": "Per pair, fitted.",
+              "duration": "1 hr",
+              "price": 190000,
+              "from": true
+            },
+            {
+              "name": "Exhaust",
+              "description": "Repairs and replacements.",
+              "duration": "1 hr",
+              "price": 65000,
+              "from": true
+            }
+          ]
+        },
+        "services:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        },
+        "fleet:plans": {
+          "items": [
+            {
+              "name": "Taxi owners",
+              "price": 0,
+              "from": false,
+              "inclusions": "Early-morning priority\nTaxi-rated tyres in stock\nPay weekly",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask about it",
+              "buttonHref": "/quote"
+            },
+            {
+              "name": "Business fleet",
+              "price": 0,
+              "from": false,
+              "inclusions": "Monthly invoice\nTyre records per vehicle\nMobile van to your depot",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask about it",
+              "buttonHref": "/quote"
+            }
+          ]
+        },
+        "fleet:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        },
+        "about:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        },
+        "care:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        },
+        "faqs:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        },
+        "quote:contact": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "073 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": ""
+        },
+        "quote:hours": {
+          "hours": [
+            {
+              "opens": "07:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "07:30",
+              "closes": "17:30"
+            },
+            {
+              "opens": "07:30",
+              "closes": "14:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "13:00"
+            }
+          ]
+        },
+        "quote:footer": {
+          "address": "41 Grobler Street, Polokwane",
+          "phone": "015 000 0054",
+          "whatsapp": "073 000 0054",
+          "email": "quotes@treadtyres.co.za",
+          "hours": "Mon–Fri 07:30–17:30\nSat 07:30–14:00\nSun 09:00–13:00"
+        }
+      }
+    }
   }
 }

@@ -132,7 +132,8 @@ final class PublicSiteController
             'description' => $stored['description'] ?? null,
             'preloads' => app(FontPreloads::class)->for(array_values(array_filter((array) ($stored['fonts'] ?? []), 'is_string'))),
             'stylesheet' => $assets->stylesheet(),
-            'islands' => str_contains($body, 'data-island=') ? $assets->islands() : null,
+            // Also for the phone's floating booking button, which keeps keyboard focus from landing behind it.
+            'islands' => str_contains($body, 'data-island=') || str_contains($body, 's-dock') ? $assets->islands() : null,
             'chat' => $chatHere, // decided here — never by whether an asset address exists
             'chatScript' => $chatHere ? $assets->chat() : null,
             'body' => $body,

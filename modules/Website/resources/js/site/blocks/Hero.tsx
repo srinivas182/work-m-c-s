@@ -350,19 +350,35 @@ function Arch({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Ph
  * Signature — poster (Sprint 43): a heritage shop sign — kicker, a very large centred heading and one line, the buttons,
  * then a wide framed photo, with the practical facts set in a row beneath it like the small print on a poster.
  */
+/** Poster on a short laptop screen (Sprint 54): tighter spacing, so the wide photo starts on the first screen. */
+const SHORT_POSTER = {
+  section: '[@media(min-width:1024px)_and_(max-height:920px)]:pt-9!',
+  heading: '[@media(min-width:1024px)_and_(max-height:920px)]:mt-4!',
+  text: '[@media(min-width:1024px)_and_(max-height:920px)]:mt-5!',
+  photo: '[@media(min-width:1024px)_and_(max-height:920px)]:mt-8!',
+};
+
 function Poster({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
   return (
-    <section className="s-hero-poster px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24">
+    <section
+      className={`s-hero-poster px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-24 ${SHORT_POSTER.section}`}
+    >
       <div className="mx-auto max-w-6xl text-center">
         <Kicker className="justify-center text-[var(--s-brand-text)]">{p.kicker}</Kicker>
-        <h1 className="s-display s-display-xl mx-auto mt-6 max-w-5xl text-balance">{p.heading}</h1>
-        <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+        <h1
+          className={`s-display s-display-xl mx-auto mt-6 max-w-5xl text-balance ${SHORT_POSTER.heading}`}
+        >
+          {p.heading}
+        </h1>
+        <p
+          className={`mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl ${SHORT_POSTER.text}`}
+        >
           {p.text}
         </p>
         <div className="flex justify-center">
           <SignatureActions p={p} site={site} onPhoto={false} />
         </div>
-        <div className="mt-14 border border-[var(--s-border)] p-2 sm:p-3">
+        <div className={`mt-14 border border-[var(--s-border)] p-2 sm:p-3 ${SHORT_POSTER.photo}`}>
           {photo ? (
             <img
               src={photo.src}

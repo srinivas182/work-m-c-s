@@ -6,7 +6,7 @@ import { SiteRenderer } from '@modules/Website/resources/js/site/SiteRenderer';
 import type { Branding, ContentDocument } from '@modules/Website/resources/js/site/types';
 
 (window as { __noAutoIslands?: boolean }).__noAutoIslands = true;
-const { addFromLink, prefill, startIslands } = await import('./site-islands');
+const { addFromLink, keepFocusClearOfDock, prefill, startIslands } = await import('./site-islands');
 
 const branding: Branding = {
   primary: '#9D174D',
@@ -953,5 +953,39 @@ describe('prefill (Sprint 47: the event caterer’s occasions)', () => {
     expect(form.querySelector('select')?.value).toBe('Wedding');
     prefill(form, '?service=Funeral');
     expect(form.querySelector('select')?.value).toBe('Wedding');
+  });
+});
+
+describe('focus near the phone’s floating booking button', () => {
+  const box = (top: number, height: number) =>
+    ({
+      top,
+      bottom: top + height,
+      height,
+      left: 16,
+      right: 377,
+      width: 361,
+      x: 16,
+      y: top,
+      toJSON: () => ({}),
+    }) as DOMRect;
+
+  it('moves the page up when a focused control lands behind the button, and leaves others alone', () => {
+    document.body.innerHTML =
+      '<a id="cta" href="#">Book a free call</a><a id="top" href="#">Fees</a><a class="s-dock" href="#">Book a free call</a>';
+    const dock = document.querySelector<HTMLElement>('.s-dock')!;
+    dock.getBoundingClientRect = () => box(771, 52);
+    document.getElementById('cta')!.getBoundingClientRect = () => box(760, 48);
+    document.getElementById('top')!.getBoundingClientRect = () => box(300, 48);
+    const scrollBy = vi.fn();
+    window.scrollBy = scrollBy as unknown as typeof window.scrollBy;
+    keepFocusClearOfDock(document);
+
+    document.getElementById('top')!.focus();
+    dock.focus();
+    expect(scrollBy).not.toHaveBeenCalled();
+
+    document.getElementById('cta')!.focus();
+    expect(scrollBy).toHaveBeenCalledWith({ top: 760 + 48 - 771 + 16, behavior: 'instant' });
   });
 });

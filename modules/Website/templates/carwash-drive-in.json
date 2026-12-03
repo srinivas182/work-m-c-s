@@ -3,13 +3,14 @@
   "key": "carwash-drive-in",
   "name": "Drive-in car wash",
   "position": 1,
-  "description": "Fast and friendly: a wash list on the board and a queue that moves.",
+  "description": "Signature poster: a drive-in car wash — the promise above a wide photo, the wash board by car size, a loyalty card, valet extras, fleet washes and opening hours.",
   "definition": {
     "branding": {
-      "primary": "#1D4ED8",
+      "primary": "#0284C7",
       "secondary": "#FACC15",
-      "font_pairing": "bold",
-      "corners": "round"
+      "font_pairing": "homely",
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
@@ -19,12 +20,37 @@
           "page": "prices"
         },
         {
-          "label": "Find us",
+          "label": "Valets",
           "type": "page",
-          "page": "find-us"
+          "page": "valet"
+        },
+        {
+          "label": "Specials",
+          "type": "page",
+          "page": "specials"
+        },
+        {
+          "label": "Fleet & taxi",
+          "type": "page",
+          "page": "fleet"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Car wash — hand wash, vacuum and valet",
-        "seo_description": null,
+        "seo_title": "Car wash — {{business}}",
+        "seo_description": "Hand car wash: wash & vac from R90, full valets, engine washes and taxi washes. No booking, open seven days, every 10th wash free.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Prices",
+                "buttonLabel": "See the wash board",
                 "buttonHref": "/prices",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,120 +95,267 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "photo",
-                "heading": "Clean car, quick",
-                "text": "Hand wash, vacuum and valet while you wait — or drop it off and come back to a shine.",
-                "primaryLabel": "See prices",
+                "layout": "poster",
+                "heading": "Drive in dusty. Drive out shining.",
+                "text": "Hand washes, valets and quick vacuums — no booking, seven days a week, and back on the road in about 20 minutes.",
+                "primaryLabel": "See the wash board",
                 "primaryHref": "/prices",
                 "secondaryLabel": "Find us",
-                "secondaryHref": "/find-us",
+                "secondaryHref": "/visit",
                 "facts": [
                   {
-                    "text": "No booking needed"
+                    "text": "Wash & vac from R90"
                   },
                   {
-                    "text": "Wi-Fi and coffee while you wait"
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/carwash-drive-in/hero-1600.webp",
-                    "alt": "A car covered in foam at the wash bay"
+                    "alt": "Rinsing a car with the pressure washer"
                   }
                 ],
-                "autoplay": false
+                "autoplay": false,
+                "kicker": "Car wash · Mamelodi"
               }
             },
             {
-              "id": "services",
+              "id": "washes",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Wash & go"
+                  },
+                  {
+                    "text": "Wash & vac"
+                  },
+                  {
+                    "text": "Full valet"
+                  },
+                  {
+                    "text": "Engine wash"
+                  },
+                  {
+                    "text": "Tyre shine"
+                  },
+                  {
+                    "text": "Wax"
+                  },
+                  {
+                    "text": "Taxis welcome"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "board",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Wash list",
-                "intro": "Taxis, bakkies and trucks: ask for our prices.",
+                "heading": "The wash board",
+                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
                 "note": "",
                 "items": [
                   {
                     "name": "Wash & go",
-                    "description": "Outside wash and dry",
+                    "description": "Outside hand wash and dry.",
                     "duration": "15 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Wash & vac",
-                    "description": "Outside, vacuum, dashboard wipe",
-                    "duration": "30 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Full valet",
-                    "description": "Inside and out, tyre shine, windows",
-                    "duration": "1 hr",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Engine wash",
-                    "description": "Degrease and rinse",
+                    "description": "Outside wash, inside vacuum and windows.",
                     "duration": "20 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Mats & boot",
-                    "description": "Mats washed, boot vacuumed",
-                    "duration": "10 min",
+                    "name": "Full house",
+                    "description": "Wash & vac, dashboard, tyre shine and air freshener.",
+                    "duration": "35 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Full valet",
+                    "description": "Seats shampooed, carpets, the works.",
+                    "duration": "3 hrs",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Prices"
               }
             },
             {
-              "id": "club",
+              "id": "loyalty",
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Wash club",
+                "heading": "Loyalty & specials",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Monthly wash club",
+                    "name": "Loyalty card",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Four wash & vacs a month, skip the queue",
+                    "inclusions": "A stamp every wash\nThe 10th wash is free\nAsk for a card at the counter",
                     "validUntil": "",
                     "highlight": true,
-                    "buttonLabel": "Join at the bay",
-                    "buttonHref": "/find-us"
+                    "buttonLabel": "How it works",
+                    "buttonHref": "/specials"
                   },
                   {
-                    "name": "Fleet",
+                    "name": "Tuesday special",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Company cars and taxis on account",
+                    "inclusions": "Wash & vac R75 all day\nEvery Tuesday\nAll car sizes",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/find-us"
+                    "buttonLabel": "See specials",
+                    "buttonHref": "/specials"
+                  },
+                  {
+                    "name": "Taxi wash",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Quantum wash & vac\nFrom 06:30 weekdays\nMonthly accounts",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Fleet washes",
+                    "buttonHref": "/fleet"
                   }
                 ]
               }
             },
             {
-              "id": "team",
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Why Shine Time",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "droplets",
+                    "title": "Recycled water",
+                    "text": "Most of our water is filtered and used again."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "No booking",
+                    "text": "Drive in, seven days a week."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Local team",
+                    "text": "Twelve washers from Mamelodi, paid properly."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Why us"
+              }
+            },
+            {
+              "id": "valet",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "A team that takes pride",
-                "text": "Tell people about your washers, how you train them and how you pay them fairly.",
-                "image": "/images/templates/carwash-drive-in/bay-1600.webp",
-                "imageAlt": "Washers drying a car with cloths",
+                "heading": "A full valet, while you shop",
+                "text": "Drop the car at 09:00 and fetch it at 12:00: seats shampooed, carpets extracted, the dashboard, door pockets and boot cleaned, and the outside washed, dried and waxed.",
+                "image": "/images/templates/carwash-drive-in/bonnet-1600.webp",
+                "imageAlt": "Wiping down a freshly washed car",
                 "imageSide": "right",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "buttonLabel": "Valets & extras",
+                "buttonHref": "/valet",
+                "layout": "overlap",
+                "kicker": "Valets",
+                "image2": "/images/templates/carwash-drive-in/kneel-1600.webp",
+                "image2Alt": "Washing the wheels by hand"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Since 2017",
+                "note": "",
+                "items": [
+                  {
+                    "value": "250",
+                    "label": "cars on a busy Saturday"
+                  },
+                  {
+                    "value": "20 min",
+                    "label": "average wash & vac"
+                  },
+                  {
+                    "value": "12",
+                    "label": "washers on the team"
+                  },
+                  {
+                    "value": "4.7",
+                    "label": "average Google rating"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bay",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "In the bay",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/foam-1600.webp",
+                    "alt": "A car covered in snow foam"
+                  },
+                  {
+                    "src": "/images/templates/carwash-drive-in/spray-1600.webp",
+                    "alt": "Spraying foam onto a car"
+                  },
+                  {
+                    "src": "/images/templates/carwash-drive-in/side-1600.webp",
+                    "alt": "Washing the side of a white car"
+                  },
+                  {
+                    "src": "/images/templates/carwash-drive-in/front-1600.webp",
+                    "alt": "Washing the bonnet"
+                  },
+                  {
+                    "src": "/images/templates/carwash-drive-in/rinse-1600.webp",
+                    "alt": "Rinsing the side of a car"
+                  },
+                  {
+                    "src": "/images/templates/carwash-drive-in/shine-1600.webp",
+                    "alt": "A gleaming rear light after the wash"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "The wash"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Drivers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
               }
             },
             {
@@ -190,34 +364,32 @@
               "version": 1,
               "props": {
                 "heading": "Opening hours",
-                "note": "Open every day, including most public holidays."
+                "note": "Public holidays: please check with us."
               }
             },
             {
-              "id": "reviews",
-              "type": "Testimonials",
-              "version": 1,
-              "props": {
-                "heading": "What customers say",
-                "items": []
-              }
-            },
-            {
-              "id": "cta",
+              "id": "visit",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Pop in today",
-                "text": "No appointment needed.",
-                "buttonLabel": "Find us",
-                "buttonHref": "/find-us"
+                "heading": "No booking. Just drive in.",
+                "text": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi.",
+                "buttonLabel": "Get directions",
+                "buttonHref": "/visit",
+                "layout": "photo",
+                "kicker": "Find us",
+                "image": "/images/templates/carwash-drive-in/bay-1600.webp",
+                "imageAlt": "A clean car parked in the bay"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
             }
           ]
         }
@@ -237,78 +409,126 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Prices",
+                "buttonLabel": "See the wash board",
                 "buttonHref": "/prices",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "services",
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "poster",
+                "heading": "The wash board",
+                "text": "Every price, for every size of car.",
+                "primaryLabel": "See the wash board",
+                "primaryHref": "/prices",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R90"
+                  },
+                  {
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/studio-1600.webp",
+                    "alt": "Foaming the front of a car in the wash bay"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "board",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Prices",
-                "intro": "",
-                "note": "Prices on the board at the wash bay.",
+                "heading": "Washes",
+                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
+                "note": "",
                 "items": [
                   {
                     "name": "Wash & go",
-                    "description": "Sedan / SUV / bakkie",
+                    "description": "Outside hand wash and dry.",
                     "duration": "15 min",
                     "price": 0,
                     "from": false
                   },
                   {
                     "name": "Wash & vac",
-                    "description": "Sedan / SUV / bakkie",
-                    "duration": "30 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Full valet",
-                    "description": "Inside and out",
-                    "duration": "1 hr",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Engine wash",
-                    "description": "",
+                    "description": "Plus vacuum and windows.",
                     "duration": "20 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Polish",
-                    "description": "Hand polish and buff",
-                    "duration": "1 hr",
+                    "name": "Full house",
+                    "description": "Plus dashboard, tyre shine, air freshener.",
+                    "duration": "35 min",
                     "price": 0,
                     "from": false
                   },
                   {
-                    "name": "Taxi wash",
-                    "description": "15-seater",
-                    "duration": "45 min",
+                    "name": "Engine wash",
+                    "description": "Degreased and dressed.",
+                    "duration": "20 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Underbody wash",
+                    "description": "For mud and gravel roads.",
+                    "duration": "15 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Taxi wash & vac",
+                    "description": "Quantum or Sprinter.",
+                    "duration": "30 min",
                     "price": 0,
                     "from": false
                   }
-                ]
+                ],
+                "layout": "board",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "sizes",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Car sizes",
+                "text": "Hatchbacks and sedans pay the board price. SUVs, double-cab bakkies and 7-seaters add 20%, and minibuses are on the taxi price. Not sure? Ask at the counter before we start."
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
             }
           ]
         }
       },
       {
-        "key": "find-us",
-        "title": "Find us",
-        "slug": "find-us",
+        "key": "valet",
+        "title": "Valets & extras",
+        "slug": "valet",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -320,9 +540,629 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Prices",
+                "buttonLabel": "See the wash board",
                 "buttonHref": "/prices",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "poster",
+                "heading": "Valets & extras",
+                "text": "Seats shampooed, carpets extracted, the works — in about three hours.",
+                "primaryLabel": "See the wash board",
+                "primaryHref": "/prices",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R90"
+                  },
+                  {
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/bonnet-1600.webp",
+                    "alt": "Wiping down a freshly washed car"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "extras",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Valets & extras",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Full valet",
+                    "description": "Inside and out, seats shampooed.",
+                    "duration": "3 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Seat shampoo",
+                    "description": "Fabric seats, all rows.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Hand wax",
+                    "description": "Applied and buffed by hand.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Headlight polish",
+                    "description": "Both lights.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Pet hair removal",
+                    "description": "Seats and carpets.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Boot clean",
+                    "description": "Vacuumed and wiped.",
+                    "duration": "15 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Extras"
+              }
+            },
+            {
+              "id": "valet",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "A full valet",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Drop off",
+                    "text": "Any time before 10:00."
+                  },
+                  {
+                    "title": "Inside",
+                    "text": "Seats, carpets, dashboard and door pockets."
+                  },
+                  {
+                    "title": "Outside",
+                    "text": "Washed, dried and waxed."
+                  },
+                  {
+                    "title": "Collect",
+                    "text": "We WhatsApp when it’s ready."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "specials",
+        "title": "Specials",
+        "slug": "specials",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See the wash board",
+                "buttonHref": "/prices",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "poster",
+                "heading": "Specials & loyalty",
+                "text": "The tenth wash is on us — and Tuesdays are cheaper.",
+                "primaryLabel": "See the wash board",
+                "primaryHref": "/prices",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R90"
+                  },
+                  {
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/spray-1600.webp",
+                    "alt": "Spraying foam onto a car"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "deals",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "This month",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Loyalty card",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "A stamp every wash\n10th wash free\nNever expires",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Find us",
+                    "buttonHref": "/visit"
+                  },
+                  {
+                    "name": "Tuesday special",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Wash & vac R75\nAll day, every Tuesday",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Find us",
+                    "buttonHref": "/visit"
+                  },
+                  {
+                    "name": "Month-end valet",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Full valet R550\nLast week of the month",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Valets",
+                    "buttonHref": "/valet"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "cards",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How the loyalty card works",
+                "text": "Ask for a card at the counter on your first wash. Every wash — any size, any package — gets a stamp, and your tenth wash & vac is free. Lost your card? We keep a copy against your number plate."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fleet",
+        "title": "Fleet & taxi",
+        "slug": "fleet",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See the wash board",
+                "buttonHref": "/prices",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "poster",
+                "heading": "Fleet & taxi washes",
+                "text": "Taxis, delivery vans and company cars — washed early and invoiced monthly.",
+                "primaryLabel": "Ask about an account",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R90"
+                  },
+                  {
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/rinse-1600.webp",
+                    "alt": "Rinsing the side of a car"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Accounts",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Taxi owners",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "From 06:30 weekdays\nWash & vac R140\nPay weekly",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask us",
+                    "buttonHref": "/visit"
+                  },
+                  {
+                    "name": "Company fleet",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Monthly invoice\nNumber-plate records\nWeekly or fortnightly",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask us",
+                    "buttonHref": "/visit"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How fleet accounts work",
+                "text": "Register your vehicles once. Drivers give the number plate at the counter, we record the wash, and you get one invoice at month-end with every wash listed by vehicle and date."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See the wash board",
+                "buttonHref": "/prices",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "poster",
+                "heading": "About Shine Time",
+                "text": "A Mamelodi car wash with a cool-drink counter and a radio that’s always on.",
+                "primaryLabel": "See the wash board",
+                "primaryHref": "/prices",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R90"
+                  },
+                  {
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/side-1600.webp",
+                    "alt": "Washing the side of a white car"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We started with two buckets and a hose outside my mother’s house. Now there are twelve of us, a proper wash bay and water we recycle — but the welcome is the same.",
+                "signature": "Kabelo Ntuli, owner",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "team",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "The team",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "users",
+                    "title": "Twelve washers",
+                    "text": "All from Mamelodi, paid properly."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Trained on every car",
+                    "text": "From Polos to Quantums."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Friendly, always",
+                    "text": "The radio’s on and the cool drinks are cold."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "People"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See the wash board",
+                "buttonHref": "/prices",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "poster",
+                "heading": "FAQs",
+                "text": "Booking, sizes, payment and loyalty.",
+                "primaryLabel": "See the wash board",
+                "primaryHref": "/prices",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R90"
+                  },
+                  {
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/wide-1600.webp",
+                    "alt": "A car in the bay being rinsed"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Do I need to book?",
+                    "answer": "No — drive in any time we’re open."
+                  },
+                  {
+                    "question": "How long is the wait on a Saturday?",
+                    "answer": "Usually 20 to 40 minutes; mornings are quietest."
+                  },
+                  {
+                    "question": "Do you wash bakkies and taxis?",
+                    "answer": "Yes — bakkies add 20%, taxis are on the taxi price."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Cash, card or SnapScan."
+                  },
+                  {
+                    "question": "Is my car safe while I wait?",
+                    "answer": "Yes — the bay is fenced and watched by camera."
+                  },
+                  {
+                    "question": "How does the loyalty card work?",
+                    "answer": "A stamp every wash; the 10th wash & vac is free."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "See the wash board",
+                "buttonHref": "/prices",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "poster",
+                "heading": "Find us",
+                "text": "Corner Tsamaya Road & Stanza Bopape Street — look for the yellow sign.",
+                "primaryLabel": "Get directions",
+                "primaryHref": "/visit",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R90"
+                  },
+                  {
+                    "text": "Ready in about 20 minutes"
+                  },
+                  {
+                    "text": "Every 10th wash free"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-drive-in/bay-1600.webp",
+                    "alt": "A clean car parked in the bay"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
               }
             },
             {
@@ -332,17 +1172,8 @@
               "props": {
                 "heading": "Find us",
                 "address": "",
-                "landmark": "Tell people what you’re next to — a garage, a mall or a taxi rank.",
+                "landmark": "Next to the taxi rank, opposite the shopping centre.",
                 "showMap": true
-              }
-            },
-            {
-              "id": "hours",
-              "type": "OpeningHours",
-              "version": 1,
-              "props": {
-                "heading": "Opening hours",
-                "note": "Please confirm public holiday hours with us."
               }
             },
             {
@@ -350,8 +1181,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "Questions about fleets or taxis? Call us.",
+                "heading": "Questions?",
+                "intro": "WhatsApp us — fleet and valet bookings too.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -362,11 +1193,385 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Hand washes, valets and quick vacuums in Mamelodi — no booking, seven days a week, and every tenth wash on us."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Shine Time Car Wash",
+      "place": "Mamelodi",
+      "blocks": {
+        "home:board": {
+          "items": [
+            {
+              "name": "Wash & go",
+              "description": "Outside hand wash and dry.",
+              "duration": "15 min",
+              "price": 7000,
+              "from": false
+            },
+            {
+              "name": "Wash & vac",
+              "description": "Outside wash, inside vacuum and windows.",
+              "duration": "20 min",
+              "price": 9000,
+              "from": false
+            },
+            {
+              "name": "Full house",
+              "description": "Wash & vac, dashboard, tyre shine and air freshener.",
+              "duration": "35 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Full valet",
+              "description": "Seats shampooed, carpets, the works.",
+              "duration": "3 hrs",
+              "price": 65000,
+              "from": true
+            }
+          ]
+        },
+        "home:loyalty": {
+          "items": [
+            {
+              "name": "Loyalty card",
+              "price": 0,
+              "from": false,
+              "inclusions": "A stamp every wash\nThe 10th wash is free\nAsk for a card at the counter",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "How it works",
+              "buttonHref": "/specials"
+            },
+            {
+              "name": "Tuesday special",
+              "price": 7500,
+              "from": false,
+              "inclusions": "Wash & vac R75 all day\nEvery Tuesday\nAll car sizes",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "See specials",
+              "buttonHref": "/specials"
+            },
+            {
+              "name": "Taxi wash",
+              "price": 14000,
+              "from": false,
+              "inclusions": "Quantum wash & vac\nFrom 06:30 weekdays\nMonthly accounts",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Fleet washes",
+              "buttonHref": "/fleet"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Best wash & vac in Mamelodi, and the guys are friendly.",
+              "name": "Tumi S.",
+              "detail": "Every Saturday",
+              "rating": 5
+            },
+            {
+              "quote": "They got the red dust out of my seats. I thought it was permanent.",
+              "name": "Neo P.",
+              "detail": "Full valet",
+              "rating": 5
+            },
+            {
+              "quote": "Our taxis are washed before the first trip.",
+              "name": "Mr Masilela",
+              "detail": "Taxi owner",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "16:00"
+            }
+          ]
+        },
+        "home:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        },
+        "prices:board": {
+          "items": [
+            {
+              "name": "Wash & go",
+              "description": "Outside hand wash and dry.",
+              "duration": "15 min",
+              "price": 7000,
+              "from": false
+            },
+            {
+              "name": "Wash & vac",
+              "description": "Plus vacuum and windows.",
+              "duration": "20 min",
+              "price": 9000,
+              "from": false
+            },
+            {
+              "name": "Full house",
+              "description": "Plus dashboard, tyre shine, air freshener.",
+              "duration": "35 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Engine wash",
+              "description": "Degreased and dressed.",
+              "duration": "20 min",
+              "price": 12000,
+              "from": false
+            },
+            {
+              "name": "Underbody wash",
+              "description": "For mud and gravel roads.",
+              "duration": "15 min",
+              "price": 8000,
+              "from": false
+            },
+            {
+              "name": "Taxi wash & vac",
+              "description": "Quantum or Sprinter.",
+              "duration": "30 min",
+              "price": 14000,
+              "from": false
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        },
+        "valet:extras": {
+          "items": [
+            {
+              "name": "Full valet",
+              "description": "Inside and out, seats shampooed.",
+              "duration": "3 hrs",
+              "price": 65000,
+              "from": true
+            },
+            {
+              "name": "Seat shampoo",
+              "description": "Fabric seats, all rows.",
+              "duration": "1 hr",
+              "price": 35000,
+              "from": true
+            },
+            {
+              "name": "Hand wax",
+              "description": "Applied and buffed by hand.",
+              "duration": "45 min",
+              "price": 25000,
+              "from": true
+            },
+            {
+              "name": "Headlight polish",
+              "description": "Both lights.",
+              "duration": "30 min",
+              "price": 20000,
+              "from": false
+            },
+            {
+              "name": "Pet hair removal",
+              "description": "Seats and carpets.",
+              "duration": "30 min",
+              "price": 15000,
+              "from": false
+            },
+            {
+              "name": "Boot clean",
+              "description": "Vacuumed and wiped.",
+              "duration": "15 min",
+              "price": 6000,
+              "from": false
+            }
+          ]
+        },
+        "valet:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        },
+        "specials:deals": {
+          "items": [
+            {
+              "name": "Loyalty card",
+              "price": 0,
+              "from": false,
+              "inclusions": "A stamp every wash\n10th wash free\nNever expires",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Find us",
+              "buttonHref": "/visit"
+            },
+            {
+              "name": "Tuesday special",
+              "price": 7500,
+              "from": false,
+              "inclusions": "Wash & vac R75\nAll day, every Tuesday",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Find us",
+              "buttonHref": "/visit"
+            },
+            {
+              "name": "Month-end valet",
+              "price": 55000,
+              "from": false,
+              "inclusions": "Full valet R550\nLast week of the month",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Valets",
+              "buttonHref": "/valet"
+            }
+          ]
+        },
+        "specials:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        },
+        "fleet:plans": {
+          "items": [
+            {
+              "name": "Taxi owners",
+              "price": 14000,
+              "from": false,
+              "inclusions": "From 06:30 weekdays\nWash & vac R140\nPay weekly",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask us",
+              "buttonHref": "/visit"
+            },
+            {
+              "name": "Company fleet",
+              "price": 0,
+              "from": false,
+              "inclusions": "Monthly invoice\nNumber-plate records\nWeekly or fortnightly",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask us",
+              "buttonHref": "/visit"
+            }
+          ]
+        },
+        "fleet:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        },
+        "about:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        },
+        "faqs:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "16:00"
+            }
+          ]
+        },
+        "visit:contact": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "074 000 0054",
+          "whatsapp": "074 000 0054",
+          "email": ""
+        },
+        "visit:footer": {
+          "address": "Corner Tsamaya Road & Stanza Bopape Street, Mamelodi",
+          "phone": "012 000 0154",
+          "whatsapp": "074 000 0054",
+          "email": "hello@shinetime.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–16:00"
+        }
+      }
+    }
   }
 }

@@ -3,23 +3,54 @@
   "key": "carwash-mobile",
   "name": "Mobile car wash",
   "position": 3,
-  "description": "Eco-friendly and convenient: we wash at your home or office, using little water.",
+  "description": "Signature bleed: a mobile car wash — a full-bleed photo of a car being washed at home, washes by car size, waterless and eco washes, office-park plans, the areas we cover and a booking form with your address.",
   "definition": {
     "branding": {
-      "primary": "#047857",
+      "primary": "#15803D",
       "secondary": "#0EA5E9",
-      "font_pairing": "friendly",
-      "corners": "round"
+      "font_pairing": "clean",
+      "corners": "round",
+      "style": "minimal"
     },
     "menus": {
       "header": [
         {
-          "label": "Book",
+          "label": "Prices",
           "type": "page",
-          "page": "book"
+          "page": "prices"
+        },
+        {
+          "label": "Eco wash",
+          "type": "page",
+          "page": "eco"
+        },
+        {
+          "label": "Office parks",
+          "type": "page",
+          "page": "office"
+        },
+        {
+          "label": "Areas",
+          "type": "page",
+          "page": "areas"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -43,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Mobile car wash — at home or at the office",
-        "seo_description": null,
+        "seo_title": "Mobile car wash, Fourways and Centurion — Splash & Go | {{business}}",
+        "seo_description": "Mobile car wash at your home or office, Fourways and Centurion: waterless washes, wash & vac, valets and monthly plans, using about 5 litres of water.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -54,8 +85,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a wash",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -63,16 +95,135 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "centered",
-                "heading": "We wash your car where it’s parked",
-                "text": "At home or at work, with little water and no mess. You carry on with your day.",
+                "layout": "bleed",
+                "heading": "We wash it where you park it.",
+                "text": "At home, at the office or at the gym — a hand wash and vacuum using about 5 litres of water and biodegradable products that are kind to your garden and your paint.",
                 "primaryLabel": "Book a wash",
-                "primaryHref": "/book",
-                "secondaryLabel": "Washes and prices",
-                "secondaryHref": "/book",
-                "facts": [],
-                "images": [],
-                "autoplay": false
+                "primaryHref": "/booking",
+                "secondaryLabel": "Prices",
+                "secondaryHref": "/prices",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R180"
+                  },
+                  {
+                    "text": "About 5 litres of water"
+                  },
+                  {
+                    "text": "Midrand, Fourways & Centurion"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/hero-1600.webp",
+                    "alt": "A car being rinsed on a sunny lawn"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Mobile car wash · Midrand"
+              }
+            },
+            {
+              "id": "where",
+              "type": "Marquee",
+              "version": 1,
+              "props": {
+                "items": [
+                  {
+                    "text": "Midrand"
+                  },
+                  {
+                    "text": "Kyalami"
+                  },
+                  {
+                    "text": "Fourways"
+                  },
+                  {
+                    "text": "Lonehill"
+                  },
+                  {
+                    "text": "Centurion"
+                  },
+                  {
+                    "text": "Irene"
+                  },
+                  {
+                    "text": "Waterfall"
+                  },
+                  {
+                    "text": "Sunninghill"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Washes",
+                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Waterless wash",
+                    "description": "Outside, by hand, almost no water.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Wash & vac",
+                    "description": "Outside wash, vacuum, windows and dashboard.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Mini valet",
+                    "description": "Wash & vac plus tyre shine and wax.",
+                    "duration": "1 hr 15",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Full valet",
+                    "description": "Seats shampooed, inside and out.",
+                    "duration": "3 hrs",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "columns",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "green",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Clean car, clean conscience",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "droplets",
+                    "title": "About 5 litres",
+                    "text": "Instead of 150 at a hose-and-bucket wash."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Biodegradable",
+                    "text": "Safe on paving, grass and gardens."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "No driving",
+                    "text": "We come to you — no queue, no fuel."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Eco wash"
               }
             },
             {
@@ -85,64 +236,66 @@
                 "items": [
                   {
                     "title": "Book",
-                    "text": "Choose a time and tell us where the car is."
+                    "text": "Pick a time and tell us where the car is."
+                  },
+                  {
+                    "title": "We arrive",
+                    "text": "With everything we need — no water or power from you."
                   },
                   {
                     "title": "We wash",
-                    "text": "Eco products and microfibre — about a glass of water per panel."
+                    "text": "By hand, while you work, shop or relax."
                   },
                   {
-                    "title": "Done",
-                    "text": "We send you a photo when it’s ready."
+                    "title": "Pay",
+                    "text": "Card, EFT or SnapScan when we’re done."
                   }
                 ]
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Washes",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Waterless wash",
-                    "description": "Outside, safe for every paint",
-                    "duration": "30 min",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Wash & vac",
-                    "description": "Outside and inside",
-                    "duration": "1 hr",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Full valet",
-                    "description": "Inside and out, tyres and windows",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "eco",
+              "id": "office",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Kind to the water supply",
-                "text": "Explain your products and how much water you save compared with a hose — important in water restrictions.",
-                "image": "/images/templates/carwash-mobile/eco-1600.webp",
-                "imageAlt": "A spray bottle and microfibre cloths",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": ""
+                "heading": "Your car, washed while you work",
+                "text": "Office parks book us for a weekly wash day: staff book their slot online, we wash in the parking lot, and everyone drives home in a clean car. The company pays nothing — or treats the team.",
+                "image": "/images/templates/carwash-mobile/inside-1600.webp",
+                "imageAlt": "Washing a window from the inside",
+                "imageSide": "right",
+                "buttonLabel": "Office-park plans",
+                "buttonHref": "/office",
+                "layout": "overlap",
+                "kicker": "At the office",
+                "image2": "/images/templates/carwash-mobile/mitt-1600.webp",
+                "image2Alt": "Washing a window with a soapy mitt"
+              }
+            },
+            {
+              "id": "numbers",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "So far",
+                "note": "",
+                "items": [
+                  {
+                    "value": "9,000+",
+                    "label": "washes at home and work"
+                  },
+                  {
+                    "value": "5 L",
+                    "label": "water per wash"
+                  },
+                  {
+                    "value": "14",
+                    "label": "office parks every week"
+                  },
+                  {
+                    "value": "4.9",
+                    "label": "average Google rating"
+                  }
+                ]
               }
             },
             {
@@ -150,42 +303,30 @@
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Plans",
+                "heading": "Monthly plans",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Office parking day",
+                    "name": "Every fortnight",
                     "price": 0,
                     "from": false,
-                    "inclusions": "We wash several cars at your office the same day",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Ask us",
-                    "buttonHref": "/book"
-                  },
-                  {
-                    "name": "Monthly at home",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "A wash every week, same day",
+                    "inclusions": "Two wash & vacs a month\nSame day, same time\nSkip a wash any time",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/book"
+                    "buttonLabel": "Start a plan",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Every week",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Four wash & vacs a month\nA free mini valet every quarter\nPriority slots",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Start a plan",
+                    "buttonHref": "/booking"
                   }
                 ]
-              }
-            },
-            {
-              "id": "areas",
-              "type": "ServiceAreas",
-              "version": 1,
-              "props": {
-                "heading": "Areas we cover",
-                "intro": "",
-                "areas": [],
-                "note": "",
-                "mapQuery": ""
               }
             },
             {
@@ -193,23 +334,81 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What customers say",
-                "items": []
+                "heading": "Customers say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "washes",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "On the driveway",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/grille-1600.webp",
+                    "alt": "Washing the grille by hand"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/wheel-1600.webp",
+                    "alt": "Washing an alloy wheel by hand"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/window-1600.webp",
+                    "alt": "Cleaning the side window"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/mirror-1600.webp",
+                    "alt": "A freshly rinsed side mirror"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/drops-1600.webp",
+                    "alt": "Water running off a clean car"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/wagon-1600.webp",
+                    "alt": "A clean car on the driveway"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Our work"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Book a wash at your door.",
+                "text": "Choose a time — we confirm on WhatsApp.",
+                "buttonLabel": "Book a wash",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Booking",
+                "image": "/images/templates/carwash-mobile/lawn-1600.webp",
+                "imageAlt": "A car parked on the grass, being washed"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
             }
           ]
         }
       },
       {
-        "key": "book",
-        "title": "Book",
-        "slug": "book",
+        "key": "prices",
+        "title": "Prices",
+        "slug": "prices",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -222,59 +421,573 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a wash",
-                "buttonHref": "/book",
-                "sticky": true
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "book-online",
-              "type": "BookOnline",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "mode": "appointments",
-                "heading": "Book a wash",
-                "intro": "Choose a time; add the address when you book.",
-                "fallbackText": "Call or message us to book.",
-                "fallbackLabel": "Contact us",
-                "fallbackHref": "/contact"
-              }
-            },
-            {
-              "id": "quote",
-              "type": "QuoteForm",
-              "version": 1,
-              "props": {
-                "heading": "Offices and fleets",
-                "intro": "Several cars? Tell us how many and where.",
-                "services": [
+                "layout": "bleed",
+                "heading": "Prices",
+                "text": "Every wash, for every size of car.",
+                "primaryLabel": "Book a wash",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "name": "Office parking day"
+                    "text": "Wash & vac from R180"
                   },
                   {
-                    "name": "Fleet"
+                    "text": "About 5 litres of water"
                   },
                   {
-                    "name": "Dealership"
+                    "text": "Midrand, Fourways & Centurion"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Ask for a quote",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
+                "images": [
                   {
-                    "label": "How many cars?",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
+                    "src": "/images/templates/carwash-mobile/hose-1600.webp",
+                    "alt": "A gentle rinse along the side of the car"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Washes & valets",
+                "intro": "Prices for a hatchback or sedan; SUVs, bakkies and 7-seaters add 20%.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Waterless wash",
+                    "description": "Outside only.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
                   },
                   {
-                    "label": "Address",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
+                    "name": "Wash & vac",
+                    "description": "Outside, vacuum, windows, dashboard.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Mini valet",
+                    "description": "Plus tyre shine and wax.",
+                    "duration": "1 hr 15",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Full valet",
+                    "description": "Seats shampooed.",
+                    "duration": "3 hrs",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Seat shampoo",
+                    "description": "Fabric seats, all rows.",
+                    "duration": "1 hr",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Engine bay",
+                    "description": "Dry-cleaned and dressed.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "callout",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Call-out",
+                "text": "There’s no call-out fee in our areas for one car. Outside them, it’s R60 — or free if we wash two or more cars at the same address."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "eco",
+        "title": "Eco wash",
+        "slug": "eco",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a wash",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "The eco wash",
+                "text": "About 5 litres of water — and nothing that harms your garden.",
+                "primaryLabel": "Book a wash",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R180"
+                  },
+                  {
+                    "text": "About 5 litres of water"
+                  },
+                  {
+                    "text": "Midrand, Fourways & Centurion"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/drops-1600.webp",
+                    "alt": "Water running off a clean car"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How we use so little water",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "droplets",
+                    "title": "Rinseless products",
+                    "text": "Lift dirt into the mitt, not into the drain."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Plant-based",
+                    "text": "Biodegradable shampoos and dressings."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Microfibre",
+                    "text": "Dozens of clean cloths per car, washed after every day."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Eco"
+              }
+            },
+            {
+              "id": "safe",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Is it safe for my paint?",
+                "text": "Yes. Rinseless products encapsulate the dirt so it lifts away in a soft microfibre rather than being dragged across the paint. For very muddy cars, we pre-rinse with a pump sprayer — still under ten litres."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "office",
+        "title": "Office parks",
+        "slug": "office",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a wash",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "Office-park washes",
+                "text": "A weekly wash day in your parking lot — staff book their own slots.",
+                "primaryLabel": "Ask about your office",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R180"
+                  },
+                  {
+                    "text": "About 5 litres of water"
+                  },
+                  {
+                    "text": "Midrand, Fourways & Centurion"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/inside-1600.webp",
+                    "alt": "Washing a window from the inside"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "For offices",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Staff wash day",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Weekly, same day\nStaff book and pay online\nNo cost to the company",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask us",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Company fleet",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Pool cars and bakkies\nMonthly invoice\nWashed in the parking",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask us",
+                    "buttonHref": "/booking"
                   }
                 ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "What we need from you",
+                "text": "Just permission from the building manager and a parking bay to set up in. We bring our own water, power and products, and we leave the parking exactly as we found it."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "areas",
+        "title": "Areas",
+        "slug": "areas",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a wash",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "Where we wash",
+                "text": "Midrand, Fourways and Centurion — and nearby.",
+                "primaryLabel": "Book a wash",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R180"
+                  },
+                  {
+                    "text": "About 5 litres of water"
+                  },
+                  {
+                    "text": "Midrand, Fourways & Centurion"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/wagon-1600.webp",
+                    "alt": "A clean car on the driveway"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Areas we cover",
+                "intro": "No call-out fee in these areas.",
+                "areas": [],
+                "note": "Elsewhere? Ask us — a small call-out fee may apply.",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a wash",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "About Splash & Go",
+                "text": "Started with a bucket and a bakkie in 2019.",
+                "primaryLabel": "Book a wash",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R180"
+                  },
+                  {
+                    "text": "About 5 litres of water"
+                  },
+                  {
+                    "text": "Midrand, Fourways & Centurion"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/lawn-1600.webp",
+                    "alt": "A car parked on the grass, being washed"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "During the drought I couldn’t bear watching car washes run hoses all day. So I learnt to wash a car properly with a bucket of water, bought a bakkie and started knocking on doors in Midrand. Now there are eight of us.",
+                "signature": "Palesa Mokoena, founder",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "team",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "On the job",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/grille-1600.webp",
+                    "alt": "Washing the grille by hand"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/wheel-1600.webp",
+                    "alt": "Washing an alloy wheel by hand"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/rim-1600.webp",
+                    "alt": "Cleaning a wheel on the grass"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/vacuum-1600.webp",
+                    "alt": "Cleaning the windscreen from inside"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/window-1600.webp",
+                    "alt": "Cleaning the side window"
+                  },
+                  {
+                    "src": "/images/templates/carwash-mobile/mirror-1600.webp",
+                    "alt": "A freshly rinsed side mirror"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a wash",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "bleed",
+                "heading": "FAQs",
+                "text": "Water, power, weather and payments.",
+                "primaryLabel": "Book a wash",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash & vac from R180"
+                  },
+                  {
+                    "text": "About 5 litres of water"
+                  },
+                  {
+                    "text": "Midrand, Fourways & Centurion"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/carwash-mobile/mirror-1600.webp",
+                    "alt": "A freshly rinsed side mirror"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
               }
             },
             {
@@ -285,12 +998,120 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do you need water or power?",
-                    "answer": "No. We bring everything."
+                    "question": "Do you need my water or power?",
+                    "answer": "No — we bring everything."
                   },
                   {
-                    "question": "Is waterless safe for my paint?",
-                    "answer": "Yes, our products lift dirt so cloths don’t scratch."
+                    "question": "Do I need to be home?",
+                    "answer": "No, just leave the car unlocked or the keys with someone."
+                  },
+                  {
+                    "question": "What if it rains?",
+                    "answer": "We’ll move your wash to the next dry day."
+                  },
+                  {
+                    "question": "Is it safe on my paving?",
+                    "answer": "Yes, our products are biodegradable."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Card, EFT or SnapScan."
+                  },
+                  {
+                    "question": "Can I cancel?",
+                    "answer": "Free up to two hours before."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a wash",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book a wash",
+                "intro": "Tell us where the car will be — we confirm the time on WhatsApp.",
+                "services": [
+                  {
+                    "name": "Waterless wash"
+                  },
+                  {
+                    "name": "Wash & vac"
+                  },
+                  {
+                    "name": "Mini valet"
+                  },
+                  {
+                    "name": "Full valet"
+                  },
+                  {
+                    "name": "Monthly plan"
+                  },
+                  {
+                    "name": "Office park"
+                  }
+                ],
+                "detailsLabel": "Anything we should know? Gate codes, parking bay…",
+                "submitLabel": "Book my wash",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Address or office park",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Car make and model",
+                    "type": "short",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Preferred day",
+                    "type": "date",
+                    "choices": "",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Time of day",
+                    "type": "choice",
+                    "choices": "Morning, Midday, Afternoon",
+                    "required": "no"
                   }
                 ]
               }
@@ -300,8 +1121,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact us",
-                "intro": "WhatsApp is quickest.",
+                "heading": "Talk to us",
+                "intro": "WhatsApp for same-day washes.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -312,11 +1133,259 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "columns",
+                "text": "We wash your car at home or at the office in Midrand, Fourways and Centurion — using about 5 litres of water, and nothing that harms your garden."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Splash & Go Mobile Wash",
+      "place": "Midrand",
+      "blocks": {
+        "home:prices": {
+          "items": [
+            {
+              "name": "Waterless wash",
+              "description": "Outside, by hand, almost no water.",
+              "duration": "30 min",
+              "price": 18000,
+              "from": false
+            },
+            {
+              "name": "Wash & vac",
+              "description": "Outside wash, vacuum, windows and dashboard.",
+              "duration": "45 min",
+              "price": 25000,
+              "from": false
+            },
+            {
+              "name": "Mini valet",
+              "description": "Wash & vac plus tyre shine and wax.",
+              "duration": "1 hr 15",
+              "price": 42000,
+              "from": false
+            },
+            {
+              "name": "Full valet",
+              "description": "Seats shampooed, inside and out.",
+              "duration": "3 hrs",
+              "price": 85000,
+              "from": true
+            }
+          ]
+        },
+        "home:plans": {
+          "items": [
+            {
+              "name": "Every fortnight",
+              "price": 44000,
+              "from": false,
+              "inclusions": "Two wash & vacs a month\nSame day, same time\nSkip a wash any time",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Start a plan",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Every week",
+              "price": 82000,
+              "from": false,
+              "inclusions": "Four wash & vacs a month\nA free mini valet every quarter\nPriority slots",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Start a plan",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "They wash my car in the office parking every Wednesday. I forget I ever went to a car wash.",
+              "name": "Zinhle D.",
+              "detail": "Waterfall office park",
+              "rating": 5
+            },
+            {
+              "quote": "No water mess on my paving and the car looks great.",
+              "name": "Johan K.",
+              "detail": "Kyalami",
+              "rating": 5
+            },
+            {
+              "quote": "On time, polite and they fold the mats back in perfectly.",
+              "name": "Fatima A.",
+              "detail": "Centurion",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        },
+        "prices:prices": {
+          "items": [
+            {
+              "name": "Waterless wash",
+              "description": "Outside only.",
+              "duration": "30 min",
+              "price": 18000,
+              "from": false
+            },
+            {
+              "name": "Wash & vac",
+              "description": "Outside, vacuum, windows, dashboard.",
+              "duration": "45 min",
+              "price": 25000,
+              "from": false
+            },
+            {
+              "name": "Mini valet",
+              "description": "Plus tyre shine and wax.",
+              "duration": "1 hr 15",
+              "price": 42000,
+              "from": false
+            },
+            {
+              "name": "Full valet",
+              "description": "Seats shampooed.",
+              "duration": "3 hrs",
+              "price": 85000,
+              "from": true
+            },
+            {
+              "name": "Seat shampoo",
+              "description": "Fabric seats, all rows.",
+              "duration": "1 hr",
+              "price": 38000,
+              "from": true
+            },
+            {
+              "name": "Engine bay",
+              "description": "Dry-cleaned and dressed.",
+              "duration": "30 min",
+              "price": 20000,
+              "from": false
+            }
+          ]
+        },
+        "prices:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        },
+        "eco:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        },
+        "office:plans": {
+          "items": [
+            {
+              "name": "Staff wash day",
+              "price": 0,
+              "from": false,
+              "inclusions": "Weekly, same day\nStaff book and pay online\nNo cost to the company",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask us",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Company fleet",
+              "price": 0,
+              "from": false,
+              "inclusions": "Pool cars and bakkies\nMonthly invoice\nWashed in the parking",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask us",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "office:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        },
+        "areas:areas": {
+          "areas": [
+            {
+              "name": "Midrand"
+            },
+            {
+              "name": "Kyalami"
+            },
+            {
+              "name": "Fourways"
+            },
+            {
+              "name": "Lonehill"
+            },
+            {
+              "name": "Centurion"
+            },
+            {
+              "name": "Irene"
+            },
+            {
+              "name": "Waterfall"
+            },
+            {
+              "name": "Sunninghill"
+            }
+          ]
+        },
+        "areas:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        },
+        "about:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        },
+        "faqs:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        },
+        "booking:contact": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "078 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Serving Midrand, Fourways and Centurion",
+          "phone": "010 000 0054",
+          "whatsapp": "078 000 0054",
+          "email": "bookings@splashandgo.co.za",
+          "hours": "Mon–Sat 07:00–18:00\nSun 08:00–14:00"
+        }
+      }
+    }
   }
 }

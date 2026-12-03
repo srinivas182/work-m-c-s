@@ -91,34 +91,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "mechanics-panel-auto-electrical",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/12555015/pexels-photo-12555015.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/mechanics-working-on-an-engine-12555015/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "mechanics-panel-auto-electrical",
-    "slot": "work",
-    "link": "https://images.pexels.com/photos/4116193/pexels-photo-4116193.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/4116193/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "mechanics-workshop",
-    "slot": "bay",
-    "link": "https://images.pexels.com/photos/3894030/pexels-photo-3894030.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/vehicle-on-a-car-lift-3894030/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "mechanics-workshop",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/4439585/pexels-photo-4439585.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/young-black-man-repairing-vehicle-in-workshop-4439585/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "salon-hair-braids",
     "slot": "work-2",
     "link": "https://images.pexels.com/photos/33664383/pexels-photo-33664383.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -312,62 +284,6 @@
     "slot": "paving",
     "link": "https://images.pexels.com/photos/5652626/pexels-photo-5652626.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/back-view-of-a-person-pressure-washing-a-house-5652626/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-drive-in",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6872591/pexels-photo-6872591.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-woman-using-snow-foam-while-cleaning-a-car-6872591/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-drive-in",
-    "slot": "bay",
-    "link": "https://images.pexels.com/photos/6873119/pexels-photo-6873119.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-person-cleaning-a-white-car-6873119/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-detailing",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6872161/pexels-photo-6872161.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-bentley-continental-gt-at-a-car-wash-6872161/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-detailing",
-    "slot": "detail-1",
-    "link": "https://images.pexels.com/photos/5233262/pexels-photo-5233262.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/a-person-buffing-the-side-of-a-motor-vehicle-5233262/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-detailing",
-    "slot": "detail-2",
-    "link": "https://images.pexels.com/photos/29293845/pexels-photo-29293845.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/luxurious-brown-leather-car-seat-interior-29293845/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-detailing",
-    "slot": "detail-3",
-    "link": "https://images.pexels.com/photos/971522/pexels-photo-971522.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/water-droplets-on-black-audi-vehicle-hood-971522/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-mobile",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/4876641/pexels-photo-4876641.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/faceless-man-washing-luxury-sports-car-in-yard-of-house-4876641/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "carwash-mobile",
-    "slot": "eco",
-    "link": "https://images.pexels.com/photos/4140943/pexels-photo-4140943.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/set-of-car-cleaning-products-in-garage-4140943/",
     "licence": "Pexels licence"
   },
   {
@@ -739,20 +655,6 @@
     "slot": "setup",
     "link": "https://images.pexels.com/photos/35884499/pexels-photo-35884499.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/cozy-spa-massage-table-with-candle-and-decor-35884499/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "mechanics-tyres-fitment",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/3642618/pexels-photo-3642618.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/3642618/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "mechanics-tyres-fitment",
-    "slot": "alignment",
-    "link": "https://images.pexels.com/photos/3807799/pexels-photo-3807799.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/serious-mechanic-checking-car-wheels-on-lift-in-modern-car-service-garage-3807799/",
     "licence": "Pexels licence"
   },
   {
@@ -4736,6 +4638,538 @@
     "slot": "lagos",
     "link": "https://images.pexels.com/photos/30690402/pexels-photo-30690402.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/30690402/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/28153670/pexels-photo-28153670.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28153670/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "pair",
+    "link": "https://images.pexels.com/photos/28153669/pexels-photo-28153669.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/28153669/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "engine",
+    "link": "https://images.pexels.com/photos/12555014/pexels-photo-12555014.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12555014/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "engine2",
+    "link": "https://images.pexels.com/photos/4315574/pexels-photo-4315574.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4315574/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "bay",
+    "link": "https://images.pexels.com/photos/4439588/pexels-photo-4439588.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4439588/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "under",
+    "link": "https://images.pexels.com/photos/16509869/pexels-photo-16509869.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16509869/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "floor",
+    "link": "https://images.pexels.com/photos/34337558/pexels-photo-34337558.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34337558/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "front",
+    "link": "https://images.pexels.com/photos/2387630/pexels-photo-2387630.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2387630/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/12555018/pexels-photo-12555018.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12555018/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "happy",
+    "link": "https://images.pexels.com/photos/12555019/pexels-photo-12555019.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12555019/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-workshop",
+    "slot": "keys",
+    "link": "https://images.pexels.com/photos/9518240/pexels-photo-9518240.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518240/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "front",
+    "link": "https://images.pexels.com/photos/16773594/pexels-photo-16773594.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16773594/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "wiring",
+    "link": "https://images.pexels.com/photos/12555016/pexels-photo-12555016.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12555016/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "panel",
+    "link": "https://images.pexels.com/photos/4439585/pexels-photo-4439585.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4439585/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "wheel",
+    "link": "https://images.pexels.com/photos/12555009/pexels-photo-12555009.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12555009/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "engine",
+    "link": "https://images.pexels.com/photos/12555015/pexels-photo-12555015.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12555015/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "fleet",
+    "link": "https://images.pexels.com/photos/12555017/pexels-photo-12555017.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12555017/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "headlight",
+    "link": "https://images.pexels.com/photos/6873186/pexels-photo-6873186.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873186/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "taillight",
+    "link": "https://images.pexels.com/photos/6872165/pexels-photo-6872165.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872165/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "dash",
+    "link": "https://images.pexels.com/photos/9518247/pexels-photo-9518247.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518247/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "console",
+    "link": "https://images.pexels.com/photos/9518241/pexels-photo-9518241.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518241/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "roadside",
+    "link": "https://images.pexels.com/photos/37350765/pexels-photo-37350765.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37350765/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-panel-auto-electrical",
+    "slot": "happy",
+    "link": "https://images.pexels.com/photos/9518242/pexels-photo-9518242.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518242/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/9518248/pexels-photo-9518248.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518248/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "fit",
+    "link": "https://images.pexels.com/photos/9518255/pexels-photo-9518255.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518255/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "wrench",
+    "link": "https://images.pexels.com/photos/9518257/pexels-photo-9518257.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518257/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "kneel",
+    "link": "https://images.pexels.com/photos/9518254/pexels-photo-9518254.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518254/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "tools",
+    "link": "https://images.pexels.com/photos/9518245/pexels-photo-9518245.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518245/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/9518243/pexels-photo-9518243.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518243/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "team",
+    "link": "https://images.pexels.com/photos/9518250/pexels-photo-9518250.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518250/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "check",
+    "link": "https://images.pexels.com/photos/9518251/pexels-photo-9518251.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518251/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "wheel",
+    "link": "https://images.pexels.com/photos/8986177/pexels-photo-8986177.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8986177/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "machine",
+    "link": "https://images.pexels.com/photos/5260115/pexels-photo-5260115.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5260115/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "bay",
+    "link": "https://images.pexels.com/photos/3806249/pexels-photo-3806249.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3806249/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "van",
+    "link": "https://images.pexels.com/photos/8660855/pexels-photo-8660855.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8660855/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "mechanics-tyres-fitment",
+    "slot": "happy",
+    "link": "https://images.pexels.com/photos/9518256/pexels-photo-9518256.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9518256/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6873098/pexels-photo-6873098.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873098/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "foam",
+    "link": "https://images.pexels.com/photos/6873179/pexels-photo-6873179.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873179/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "spray",
+    "link": "https://images.pexels.com/photos/6872591/pexels-photo-6872591.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872591/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "rinse",
+    "link": "https://images.pexels.com/photos/6873023/pexels-photo-6873023.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873023/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "side",
+    "link": "https://images.pexels.com/photos/6873122/pexels-photo-6873122.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873122/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "kneel",
+    "link": "https://images.pexels.com/photos/6873123/pexels-photo-6873123.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873123/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "front",
+    "link": "https://images.pexels.com/photos/6873124/pexels-photo-6873124.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873124/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "studio",
+    "link": "https://images.pexels.com/photos/6873008/pexels-photo-6873008.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873008/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "bonnet",
+    "link": "https://images.pexels.com/photos/6873184/pexels-photo-6873184.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873184/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "wide",
+    "link": "https://images.pexels.com/photos/6872155/pexels-photo-6872155.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872155/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "bay",
+    "link": "https://images.pexels.com/photos/6873012/pexels-photo-6873012.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873012/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-drive-in",
+    "slot": "shine",
+    "link": "https://images.pexels.com/photos/6872178/pexels-photo-6872178.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872178/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/6873006/pexels-photo-6873006.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873006/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "cabin",
+    "link": "https://images.pexels.com/photos/6873015/pexels-photo-6873015.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873015/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "seats",
+    "link": "https://images.pexels.com/photos/6873100/pexels-photo-6873100.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873100/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "wipe",
+    "link": "https://images.pexels.com/photos/6873102/pexels-photo-6873102.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873102/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "floor",
+    "link": "https://images.pexels.com/photos/6873103/pexels-photo-6873103.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873103/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "door",
+    "link": "https://images.pexels.com/photos/6873185/pexels-photo-6873185.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873185/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "polish",
+    "link": "https://images.pexels.com/photos/6872164/pexels-photo-6872164.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872164/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "wheel",
+    "link": "https://images.pexels.com/photos/6872175/pexels-photo-6872175.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872175/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "foam",
+    "link": "https://images.pexels.com/photos/6872176/pexels-photo-6872176.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872176/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "bottle",
+    "link": "https://images.pexels.com/photos/6873101/pexels-photo-6873101.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6873101/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "lamp",
+    "link": "https://images.pexels.com/photos/6872170/pexels-photo-6872170.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872170/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "bay",
+    "link": "https://images.pexels.com/photos/6872167/pexels-photo-6872167.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872167/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "glass",
+    "link": "https://images.pexels.com/photos/6872150/pexels-photo-6872150.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6872150/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "kit",
+    "link": "https://images.pexels.com/photos/20042048/pexels-photo-20042048.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/20042048/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-detailing",
+    "slot": "buff",
+    "link": "https://images.pexels.com/photos/14615260/pexels-photo-14615260.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14615260/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/4870704/pexels-photo-4870704.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870704/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "hose",
+    "link": "https://images.pexels.com/photos/4870721/pexels-photo-4870721.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870721/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "lawn",
+    "link": "https://images.pexels.com/photos/4870690/pexels-photo-4870690.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870690/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "mitt",
+    "link": "https://images.pexels.com/photos/4870731/pexels-photo-4870731.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870731/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "grille",
+    "link": "https://images.pexels.com/photos/4870699/pexels-photo-4870699.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870699/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "window",
+    "link": "https://images.pexels.com/photos/4870727/pexels-photo-4870727.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870727/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "wheel",
+    "link": "https://images.pexels.com/photos/4870705/pexels-photo-4870705.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870705/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "rim",
+    "link": "https://images.pexels.com/photos/4870693/pexels-photo-4870693.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870693/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "mirror",
+    "link": "https://images.pexels.com/photos/4870737/pexels-photo-4870737.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870737/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "inside",
+    "link": "https://images.pexels.com/photos/4870692/pexels-photo-4870692.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870692/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "drops",
+    "link": "https://images.pexels.com/photos/4870729/pexels-photo-4870729.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870729/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "wagon",
+    "link": "https://images.pexels.com/photos/4870740/pexels-photo-4870740.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4870740/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "carwash-mobile",
+    "slot": "vacuum",
+    "link": "https://images.pexels.com/photos/5233285/pexels-photo-5233285.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5233285/",
     "licence": "Pexels licence"
   }
 ]

@@ -129,30 +129,7 @@ t.write()
 
 # Professional services — consultant & coach: scripts/templates/professional.py (Sprint 52, Signature).
 
-# Car mechanics — tyres and fitment centre
-t = T('car-mechanics', 'mechanics-tyres-fitment', 'Tyres & fitment centre', 3,
-      'Fast and clear: tyres, alignment, batteries and exhausts while you wait.', '#111827', '#EAB308', 'bold', 'round')
-t.button = ('Get a tyre quote', '/quote')
-h = t.img('hero', 'A technician fitting a tyre', 'A technician fitting a tyre on a car', 'tyre fitting mechanic', 'circle-dot')
-a = t.img('alignment', 'A car on an alignment machine', 'A car on a wheel-alignment machine', 'wheel alignment machine', 'gauge')
-t.page('home', 'Home', [
-    hero('photo', 'Tyres fitted while you wait', 'New tyres, wheel alignment, balancing, batteries and exhausts — fast, honest and priced up front.',
-         ('Get a tyre quote', '/quote'), ('Services', '/services'), [h], ['No appointment needed', 'All major brands']),
-    services('services', 'Services', [('Tyres', 'Supply and fit, all sizes', '30 min'), ('Wheel alignment', 'Computerised', '30 min'),
-                                      ('Balancing', 'Per wheel', '10 min'), ('Batteries', 'Free battery test', '15 min'),
-                                      ('Exhausts', 'Repairs and replacements', '1 hr'), ('Puncture repair', '', '15 min')]),
-    image_text('alignment', 'Alignment that saves your tyres', 'Explain how alignment and balancing make tyres last longer.', a, 'right'),
-    logos('brands', 'Tyre brands we fit'),
-    hours(), directions('Find the centre'),
-], seo_title='Tyres, alignment and batteries — fitment centre')
-t.page('services', 'Services', [services('services', 'Prices', [('Tyres', 'Ask for your size', ''), ('Alignment', '', '30 min'), ('Balancing', 'Per wheel', ''),
-                                                               ('Battery', 'Supply and fit', ''), ('Exhaust', 'Quote on inspection', '')]),
-    faq('faq', 'Questions', [('Do I need to book?', 'No — drive in.'), ('Do you sell second-hand tyres?', 'Say whether you do.')])])
-t.page('quote', 'Tyre quote', [
-    quote('Get a tyre quote', 'Tell us your tyre size (it’s on the side of the tyre).', ['Tyres', 'Alignment', 'Battery', 'Exhaust'],
-          [('Tyre size (e.g. 195/65 R15)', 'short', '', 'no'), ('How many?', 'choice', '1, 2, 3, 4', 'no')], submit='Get my quote'),
-    contact('Contact us', 'Fleet and taxi accounts: ask us.')])
-t.write()
+# Car mechanics — tyres and fitment centre: scripts/templates/motor.py (Sprint 54, Signature).
 
 # Hospitality — café and bakery: scripts/templates/hospitality.py (Sprint 46, Signature).
 

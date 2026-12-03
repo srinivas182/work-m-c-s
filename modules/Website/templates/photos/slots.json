@@ -388,23 +388,99 @@
     }
   },
   "mechanics-panel-auto-electrical": {
-    "hero": {
-      "shows": "A technician working on a car (panel, paint or wiring)",
-      "search": "Black mechanic car repair"
+    "front": {
+      "shows": "Front-end repair (landscape)",
+      "search": "african mechanic truck radiator"
     },
-    "work": {
-      "shows": "A close-up of the work — diagnostics, wiring or a finished panel",
-      "search": "car diagnostics mechanic"
+    "wiring": {
+      "shows": "Wiring (landscape)",
+      "search": "mechanic hands engine wiring"
+    },
+    "panel": {
+      "shows": "Panel work (portrait)",
+      "search": "mechanic red car front panel"
+    },
+    "wheel": {
+      "shows": "Repairs in progress (landscape)",
+      "search": "mechanics fitting wheel workshop"
+    },
+    "engine": {
+      "shows": "Under the bonnet (landscape)",
+      "search": "mechanic hands engine"
+    },
+    "fleet": {
+      "shows": "Fleet vehicles (landscape)",
+      "search": "white vans parked fleet"
+    },
+    "headlight": {
+      "shows": "Lights (landscape)",
+      "search": "car headlight close up"
+    },
+    "taillight": {
+      "shows": "Rear lights (landscape)",
+      "search": "car tail light glowing"
+    },
+    "dash": {
+      "shows": "The dashboard (portrait)",
+      "search": "car dashboard interior"
+    },
+    "console": {
+      "shows": "The console (portrait)",
+      "search": "car centre console interior"
+    },
+    "roadside": {
+      "shows": "Roadside help (landscape)",
+      "search": "african roadside car repair"
+    },
+    "happy": {
+      "shows": "A happy customer (portrait)",
+      "search": "happy black man driving car"
     }
   },
   "mechanics-workshop": {
-    "bay": {
-      "shows": "A workshop bay with a car on a lift",
-      "search": "auto workshop car lift"
-    },
     "hero": {
-      "shows": "A mechanic under the bonnet, focused",
-      "search": "African mechanic engine"
+      "shows": "A mechanic at work (portrait)",
+      "search": "african mechanic workshop"
+    },
+    "pair": {
+      "shows": "Two mechanics (landscape)",
+      "search": "two african mechanics engine"
+    },
+    "engine": {
+      "shows": "Engine work (landscape)",
+      "search": "mechanic hands engine"
+    },
+    "engine2": {
+      "shows": "Under the bonnet (portrait)",
+      "search": "mechanic engine bay close up"
+    },
+    "bay": {
+      "shows": "In the bay (portrait)",
+      "search": "black mechanic garage"
+    },
+    "under": {
+      "shows": "Under the car (landscape)",
+      "search": "mechanic under car wrench"
+    },
+    "floor": {
+      "shows": "The workshop (landscape)",
+      "search": "auto workshop lifts tools"
+    },
+    "front": {
+      "shows": "Our workshop (portrait)",
+      "search": "garage entrance street"
+    },
+    "team": {
+      "shows": "The team (landscape)",
+      "search": "african mechanics team overalls"
+    },
+    "happy": {
+      "shows": "A happy customer (landscape)",
+      "search": "happy driver thumbs up"
+    },
+    "keys": {
+      "shows": "Keys handed back (landscape)",
+      "search": "car key handover"
     }
   },
   "professional-advisory": {
@@ -1247,41 +1323,168 @@
   },
   "carwash-drive-in": {
     "hero": {
-      "shows": "A car covered in foam in the wash bay, washers at work",
-      "search": "car wash foam"
+      "shows": "Rinsing a car (landscape)",
+      "search": "black man pressure washing car"
+    },
+    "foam": {
+      "shows": "Snow foam (landscape)",
+      "search": "car snow foam wash"
+    },
+    "spray": {
+      "shows": "Foam going on (landscape)",
+      "search": "spraying foam car wash"
+    },
+    "rinse": {
+      "shows": "The rinse (landscape)",
+      "search": "pressure washer car rinse"
+    },
+    "side": {
+      "shows": "Hand wash (landscape)",
+      "search": "car wash worker white car"
+    },
+    "kneel": {
+      "shows": "Wheels (landscape)",
+      "search": "washing car wheels hand"
+    },
+    "front": {
+      "shows": "The bonnet (landscape)",
+      "search": "washing car bonnet"
+    },
+    "studio": {
+      "shows": "The wash bay (landscape)",
+      "search": "car wash bay foam"
+    },
+    "bonnet": {
+      "shows": "Wipe down (landscape)",
+      "search": "drying car after wash"
+    },
+    "wide": {
+      "shows": "Rinse bay (portrait)",
+      "search": "car wash rinse bay"
     },
     "bay": {
-      "shows": "Washers drying and finishing a clean car",
-      "search": "car wash workers drying car"
+      "shows": "Ready to go (landscape)",
+      "search": "clean car wash bay"
+    },
+    "shine": {
+      "shows": "The shine (portrait)",
+      "search": "shiny car tail light"
     }
   },
   "carwash-detailing": {
     "hero": {
-      "shows": "A freshly detailed car with a mirror-like finish under studio lights",
-      "search": "car detailing polish"
+      "shows": "The detailer at work (landscape)",
+      "search": "black man detailing car foam"
     },
-    "detail-1": {
-      "shows": "A machine polisher correcting paint",
-      "search": "car paint polishing"
+    "cabin": {
+      "shows": "The cabin (landscape)",
+      "search": "detailing car interior steering"
     },
-    "detail-2": {
-      "shows": "A spotless leather interior after a detail",
-      "search": "clean car interior leather"
+    "seats": {
+      "shows": "Interior detail (landscape)",
+      "search": "car interior detailing seats"
     },
-    "detail-3": {
-      "shows": "Water beading on a ceramic-coated panel",
-      "search": "ceramic coating water beading"
+    "wipe": {
+      "shows": "Door cards (landscape)",
+      "search": "detailer cleaning car door interior"
+    },
+    "floor": {
+      "shows": "Footwells (landscape)",
+      "search": "detailer cleaning car footwell"
+    },
+    "door": {
+      "shows": "Door seals (landscape)",
+      "search": "detailer car door seals"
+    },
+    "polish": {
+      "shows": "Polishing (landscape)",
+      "search": "detailer polishing car door"
+    },
+    "wheel": {
+      "shows": "Wheels (landscape)",
+      "search": "detailing brush car wheel"
+    },
+    "foam": {
+      "shows": "The hand wash (landscape)",
+      "search": "hand wash car foam mitt"
+    },
+    "bottle": {
+      "shows": "Products (portrait)",
+      "search": "detailing foam sprayer"
+    },
+    "lamp": {
+      "shows": "The finish (portrait)",
+      "search": "car tail light studio"
+    },
+    "bay": {
+      "shows": "The studio (landscape)",
+      "search": "car detailing studio bay"
+    },
+    "glass": {
+      "shows": "Coated glass (portrait)",
+      "search": "car glass water beading"
+    },
+    "kit": {
+      "shows": "The kit (portrait)",
+      "search": "car detailing products pads"
+    },
+    "buff": {
+      "shows": "The final wipe (landscape)",
+      "search": "polishing car microfibre"
     }
   },
   "carwash-mobile": {
     "hero": {
-      "shows": "A washer cleaning a car in a home driveway or office parking",
-      "search": "mobile car wash driveway"
+      "shows": "A wash at home (landscape)",
+      "search": "washing car garden hose sunny"
     },
-    "eco": {
-      "shows": "Eco products and microfibre cloths ready for a waterless wash",
-      "search": "waterless car wash products",
-      "decorative": true
+    "hose": {
+      "shows": "The rinse (landscape)",
+      "search": "hose rinsing car door"
+    },
+    "lawn": {
+      "shows": "At your home (portrait)",
+      "search": "car washing garden"
+    },
+    "mitt": {
+      "shows": "Hand wash (landscape)",
+      "search": "washing car window sponge"
+    },
+    "grille": {
+      "shows": "The front (landscape)",
+      "search": "washing car grille sponge"
+    },
+    "window": {
+      "shows": "Windows (portrait)",
+      "search": "washing car window hand"
+    },
+    "wheel": {
+      "shows": "Wheels (landscape)",
+      "search": "washing car wheel sponge"
+    },
+    "rim": {
+      "shows": "Wheels (portrait)",
+      "search": "cleaning car wheel grass"
+    },
+    "mirror": {
+      "shows": "The finish (landscape)",
+      "search": "wet car side mirror"
+    },
+    "inside": {
+      "shows": "Inside the car (landscape)",
+      "search": "cleaning car window inside"
+    },
+    "drops": {
+      "shows": "Clean and wet (landscape)",
+      "search": "water drops car paint"
+    },
+    "wagon": {
+      "shows": "Done (landscape)",
+      "search": "clean car driveway"
+    },
+    "vacuum": {
+      "shows": "The vacuum (landscape)",
+      "search": "vacuum car seat"
     }
   },
   "catering-events": {
@@ -2707,12 +2910,56 @@
   },
   "mechanics-tyres-fitment": {
     "hero": {
-      "shows": "A technician fitting a tyre on a car",
-      "search": "tyre fitting mechanic"
+      "shows": "Changing a tyre (portrait)",
+      "search": "black man changing car tire"
     },
-    "alignment": {
-      "shows": "A car on a wheel-alignment machine",
-      "search": "wheel alignment machine"
+    "fit": {
+      "shows": "Fitting a wheel (landscape)",
+      "search": "changing tire wheel wrench"
+    },
+    "wrench": {
+      "shows": "Wheel nuts (landscape)",
+      "search": "lug wrench alloy wheel"
+    },
+    "kneel": {
+      "shows": "At the wheel (portrait)",
+      "search": "man kneeling car wheel"
+    },
+    "tools": {
+      "shows": "Tools (portrait)",
+      "search": "car tools toolbox wheel"
+    },
+    "side": {
+      "shows": "Checking a tyre (portrait)",
+      "search": "man checking car tyre"
+    },
+    "team": {
+      "shows": "The forecourt (landscape)",
+      "search": "men changing tire parking lot"
+    },
+    "check": {
+      "shows": "Final check (portrait)",
+      "search": "man checking car wheel"
+    },
+    "wheel": {
+      "shows": "A new wheel (landscape)",
+      "search": "mechanic hands wheel tyre"
+    },
+    "machine": {
+      "shows": "The tyre machine (portrait)",
+      "search": "tyre changing machine"
+    },
+    "bay": {
+      "shows": "In the bay (landscape)",
+      "search": "mechanic changing tire indoors"
+    },
+    "van": {
+      "shows": "The mobile van (portrait)",
+      "search": "mobile tyre service truck"
+    },
+    "happy": {
+      "shows": "Ready to go (landscape)",
+      "search": "smiling driver car window"
     }
   },
   "hospitality-cafe-bakery": {

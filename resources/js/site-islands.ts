@@ -1783,6 +1783,37 @@ export function startIslands(scope: ParentNode = document): void {
     .forEach((root) => ISLANDS[root.dataset.island ?? '']?.(root));
 }
 
+/**
+ * The phone's floating booking button (the Header's `.s-dock`) is fixed over the foot of the screen. When the keyboard
+ * moves to a control the browser scrolls only just into view, it can land under that button, hidden (WCAG 2.4.11,
+ * focus not obscured; scroll-padding doesn't apply to keyboard focus). So when a control gets focus behind the
+ * button, the page moves up until it sits clear above it.
+ */
+export function keepFocusClearOfDock(doc: Document = document): void {
+  const clear = (target: EventTarget | null) => {
+    const dock = doc.querySelector<HTMLElement>('.s-dock');
+    if (
+      !(target instanceof HTMLElement) ||
+      dock === null ||
+      target === dock ||
+      dock.contains(target)
+    )
+      return;
+    const d = dock.getBoundingClientRect();
+    if (d.height === 0) return; // hidden: wider screens have no floating button
+    const r = target.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > d.top - 8 && r.top < d.bottom) {
+      doc.defaultView?.scrollBy({ top: r.bottom - d.top + 16, behavior: 'instant' });
+    }
+  };
+  doc.addEventListener('focusin', (event) => {
+    clear(event.target);
+    // The browser may still scroll the control into view after the event: check once more when it has.
+    requestAnimationFrame(() => clear(doc.activeElement));
+  });
+}
+
 if (typeof document !== 'undefined' && !(window as { __noAutoIslands?: boolean }).__noAutoIslands) {
   startIslands();
+  keepFocusClearOfDock();
 }
