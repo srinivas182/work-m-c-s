@@ -16,6 +16,7 @@ use Wurk\Plans\Models\Package;
 use Wurk\Plans\Models\PackageVersion;
 use Wurk\Plans\Models\TenantSubscription;
 use Wurk\Plans\Support\ModuleCatalogue;
+use Wurk\Plans\Support\StandardPackages;
 
 final class PackagesController
 {
@@ -28,6 +29,7 @@ final class PackagesController
 
         return Inertia::render('Plans::Admin/Packages', [
             'canManage' => Gate::allows('packages.manage'),
+            'noneOnSale' => StandardPackages::noneOnSale(),
             'modules' => $this->modules->all(),
             'packages' => Package::query()->with('currentVersion')->orderBy('display_order')->orderBy('name')->get()->map(fn (Package $p) => [
                 ...self::present($p),
@@ -51,6 +53,22 @@ final class PackagesController
         $package = $this->catalog->create(self::money($data), (string) $request->user()?->getAuthIdentifier());
 
         return redirect()->route('admin.packages.edit', $package)->with('status', "Package “{$package->name}” created.");
+    }
+
+    /**
+     * Puts WURK's standard line-up (Start, Grow, Pro) on sale in one step — offered only while nothing is on sale,
+     * because sign-up can't finish without a package. Prices can be changed afterwards like any package.
+     */
+    public function standard(Request $request, StandardPackages $standard): RedirectResponse
+    {
+        Gate::authorize('packages.manage');
+        if (! StandardPackages::noneOnSale()) {
+            return back()->with('status', 'Packages are already on sale; nothing was added.');
+        }
+        $standard->install((string) $request->user()?->getAuthIdentifier());
+
+        return redirect()->route('admin.packages.index')
+            ->with('status', 'Start, Grow and Pro are on sale (R299, R699 and R1,499 a month including VAT). Sign-up shows them now.');
     }
 
     public function edit(Package $package): Response

@@ -306,3 +306,46 @@
     }
   }
 }
+
+/* The loading screen (app.blade.php): visible only while #app is still empty, i.e. before the page's script has drawn it.
+   No JavaScript: as soon as the page renders into #app, :empty stops matching and it's gone. */
+.wurk-boot {
+  display: none;
+}
+#app:empty ~ .wurk-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-canvas, #fffbf5);
+}
+.wurk-boot-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: #6d4aff;
+  color: #fff;
+  font:
+    800 1.5rem/1 'Plus Jakarta Sans Variable',
+    system-ui,
+    sans-serif;
+  animation: wurk-boot 1.2s ease-in-out infinite alternate;
+}
+@keyframes wurk-boot {
+  from {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wurk-boot-mark {
+    animation: none;
+  }
+}

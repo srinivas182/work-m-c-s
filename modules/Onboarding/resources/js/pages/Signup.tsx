@@ -721,6 +721,17 @@ function GoLive({
           </button>
         ))}
       </div>
+      {packages.length === 0 && (
+        // Nothing on sale yet (WURK's staff add packages in Admin → Packages): say so rather than a silent dead end.
+        <p
+          role="status"
+          className="rounded-2xl border border-[#F3BC76] bg-[#FFF0DE] p-4 text-[15px] text-[#1A1433]"
+        >
+          {__(
+            'Packages are being set up, so sign-up can’t finish just yet. Please try again a little later.',
+          )}
+        </p>
+      )}
       <div role="radiogroup" aria-label={__('Package')} className="grid gap-3">
         {packages.map((p) => {
           const selected = form.data.package_id === p.id;
@@ -778,12 +789,14 @@ function GoLive({
           </div>
         ))}
       </dl>
-      <p className="text-[15px] text-[#1A1433]/75">
+      <p className={packages.length === 0 ? 'hidden' : 'text-[15px] text-[#1A1433]/75'}>
         {trial
           ? trialCard
             ? `Your ${pkg?.trial_days}-day free trial starts now. Next, add a card: nothing is charged until ${chargeDate(pkg?.trial_days ?? 0)}, we’ll remind you 3 days before, and you can cancel any time before then.`
             : `Your ${pkg?.trial_days}-day free trial starts now. No card needed — we’ll remind you before it ends.`
-          : 'You’ve already had a free trial with this email or number, so you’ll pay for your first period next — by card.'}
+          : trialAvailable
+            ? 'This package has no free trial, so you’ll pay for your first period next — by card.'
+            : 'You’ve already had a free trial with this email or number, so you’ll pay for your first period next — by card.'}
       </p>
       {errors.finish && (
         <p role="alert" className="text-danger-11 text-sm">
