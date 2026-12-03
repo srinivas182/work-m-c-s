@@ -1798,6 +1798,11 @@ const ISLANDS: Record<string, (root: HTMLElement) => void> = {
   checkout: (root) => void checkout(root),
 };
 
+/** One island by name (a template preview starts only those that work without a live business behind them). */
+export function startIsland(root: HTMLElement): void {
+  ISLANDS[root.dataset.island ?? '']?.(root);
+}
+
 export function startIslands(scope: ParentNode = document): void {
   scope
     .querySelectorAll<HTMLElement>('[data-island]')

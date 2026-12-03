@@ -26,6 +26,7 @@ use Wurk\Website\Http\Controllers\PublicSiteController;
 use Wurk\Website\Http\Controllers\QuoteFormController;
 use Wurk\Website\Http\Controllers\SetupTalkController;
 use Wurk\Website\Http\Controllers\ShareKitController;
+use Wurk\Website\Http\Controllers\TemplatePreviewBookingController;
 use Wurk\Website\Http\Controllers\TemplatePreviewController;
 use Wurk\Website\Http\Controllers\VideosController;
 use Wurk\Website\Http\Controllers\WebsiteChatController;
@@ -35,6 +36,18 @@ Route::get('/_blocks', BlockBoardController::class)->name('website.block-board')
 // Signup frames it (27.3): WebsiteServiceProvider lets WURK's own pages frame this route.
 Route::domain((string) config('wurk.domains.app'))->middleware('throttle:120,1,template-preview')
     ->get('/templates/{template}/preview', TemplatePreviewController::class)->name('website.template-preview');
+
+// 70: booking in a preview works as on a live site, against sample services and times; nothing is stored or sent.
+Route::domain((string) config('wurk.domains.app'))->withoutMiddleware(['web'])->middleware('throttle:60,1,template-preview-book')
+    ->prefix('templates/{template}/preview/book')->name('website.template-preview.book')->group(function (): void {
+        Route::get('/services', [TemplatePreviewBookingController::class, 'services'])->name('.services');
+        Route::get('/times', [TemplatePreviewBookingController::class, 'times'])->name('.times');
+        Route::post('/', [TemplatePreviewBookingController::class, 'book'])->name('.create');
+        Route::get('/tables/times', [TemplatePreviewBookingController::class, 'tableTimes'])->name('.tables.times');
+        Route::post('/tables', [TemplatePreviewBookingController::class, 'reserve'])->name('.tables');
+        Route::get('/classes', [TemplatePreviewBookingController::class, 'classes'])->name('.classes');
+        Route::post('/classes/{class}', [TemplatePreviewBookingController::class, 'joinClass'])->where('class', 'c\d{1,2}')->name('.classes.join');
+    });
 
 Route::tenant(function (): void {
     // Your domain (17.3): connecting the business's own domain is a publishing decision.
