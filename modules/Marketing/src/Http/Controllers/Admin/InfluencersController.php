@@ -11,6 +11,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Marketing\Models\Influencer;
+use Wurk\Marketing\Models\InfluencerPayment;
 use Wurk\Marketing\Models\InfluencerPlan;
 use Wurk\Marketing\Models\InfluencerRequest;
 use Wurk\Marketing\Support\Directories;
@@ -63,14 +64,17 @@ final class InfluencersController
         $d = $request->validate(['name' => ['required', 'string', 'max:120'], 'phone' => ['nullable', 'string', 'max:30', 'required_without:email'], 'email' => ['nullable', 'email', 'max:190']]);
         $i = $this->influencers->create($d['name'], $d['phone'] ?? null, $d['email'] ?? null, (string) $request->user()?->getAuthIdentifier());
 
-        return redirect('/influencers/'.$i->id)->with('status', "{$i->name}’s account is ready. They sign in at ".config('wurk.domains.my')."/creator with this phone or email to complete their profile — or complete it here.");
+        return redirect('/influencers/'.$i->id)->with('status', "{$i->name}’s account is ready. They sign in at ".config('wurk.domains.my').'/creator with this phone or email to complete their profile — or complete it here.');
     }
 
     public function edit(Influencer $influencer): Response
     {
         return Inertia::render('Marketing::Admin/InfluencerForm', ['influencer' => InfluencerProfile::forForm($influencer),
             'plans' => InfluencerPlan::query()->orderBy('display_order')->get(['key', 'name', 'monthly_cents', 'businesses'])->all(),
-            'niches' => Influencer::NICHES, 'platforms' => Influencer::PLATFORMS, 'businesses' => $this->influencers->working($influencer)]);
+            'niches' => Influencer::NICHES, 'platforms' => Influencer::PLATFORMS, 'businesses' => $this->influencers->working($influencer),
+            'payments' => InfluencerPayment::query()->where('influencer_id', $influencer->id)->latest()->limit(24)->get()
+                ->map(fn ($p) => ['reference' => $p->reference, 'plan' => $p->plan, 'months' => $p->months, 'amount_cents' => $p->amount_cents, 'status' => $p->status,
+                    'at' => ($p->paid_at ?? $p->created_at)->toIso8601String(), 'until' => $p->plan_until?->toIso8601String()])->all()]);
     }
 
     public function update(Request $request, Influencer $influencer): RedirectResponse
@@ -140,6 +144,9 @@ final class InfluencersController
         $d = $request->validate(['name' => ['required', 'string', 'max:60'], 'monthly_cents' => ['required', 'integer', 'min:0', 'max:100000000'],
             'businesses' => ['required', 'integer', 'min:0', 'max:10000'], 'samples' => ['required', 'integer', 'min:0', 'max:1000'],
             'verified' => ['boolean'], 'featured' => ['boolean'], 'can_apply' => ['boolean'], 'team' => ['boolean'], 'active' => ['boolean']]);
+        if ($key === 'free') { // Free is always offered and always free: it's where unpaid plans fall back to
+            $d = [...$d, 'monthly_cents' => 0, 'active' => true];
+        }
         $plan->update($d);
         $audit->record('influencers.plan_changed', 'influencer_plan', $key, $d, ['platform' => true]);
 

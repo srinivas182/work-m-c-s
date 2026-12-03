@@ -46,7 +46,8 @@ return new class extends Migration
             $table->text('payout')->nullable();                 // encrypted bank details
             $table->string('plan', 30)->default('free');
             $table->dateTime('plan_until')->nullable();         // paid plans: until when (renewed by HQ when paid)
-            $table->string('plan_requested', 30)->nullable();   // an upgrade the influencer asked for
+            $table->string('plan_requested', 30)->nullable();   // an upgrade the influencer asked for (EFT: HQ switches it on when paid)
+            $table->dateTime('plan_reminded_for')->nullable();  // the plan end date we last sent "renew" for
             $table->string('status', 10)->default('draft');     // draft | live | paused
             $table->boolean('verified')->default(false);         // HQ checked their followers
             $table->boolean('sample')->default(false);           // a sample profile for a new server
@@ -70,6 +71,20 @@ return new class extends Migration
             $table->index(['influencer_id', 'status']);
             $table->index(['tenant_id', 'status']);
         });
+        // Paying for a plan by card (or any method WURK has switched on), the same checkout businesses use.
+        Schema::create('influencer_payments', function (Blueprint $table) {
+            $table->ulid('id')->primary();
+            $table->ulid('influencer_id')->index();
+            $table->string('reference', 60)->unique();
+            $table->string('plan', 30);
+            $table->unsignedTinyInteger('months');
+            $table->unsignedInteger('amount_cents');
+            $table->string('provider', 30);
+            $table->string('status', 10)->default('pending');    // pending | paid | failed
+            $table->dateTime('paid_at')->nullable();
+            $table->dateTime('plan_until')->nullable();          // what this payment paid up to
+            $table->timestamps();
+        });
         // A business suggests someone who isn't listed yet; HQ decides.
         Schema::create('influencer_nominations', function (Blueprint $table) {
             $table->ulid('id')->primary();
@@ -92,7 +107,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        foreach (['influencer_nominations', 'influencer_requests', 'influencers', 'influencer_plans'] as $t) {
+        foreach (['influencer_nominations', 'influencer_payments', 'influencer_requests', 'influencers', 'influencer_plans'] as $t) {
             Schema::dropIfExists($t);
         }
     }

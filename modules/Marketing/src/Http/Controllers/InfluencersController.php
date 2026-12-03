@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
@@ -22,7 +23,7 @@ final class InfluencersController
 
     public const PER_PAGE = 24;
 
-    public function index(Request $request): Response|SymfonyResponse
+    public function index(Request $request): Response
     {
         abort_unless(app(Directories::class)->influencersOn(), 404);
         $city = mb_substr(trim((string) $request->query('city', '')), 0, 80);
@@ -58,8 +59,8 @@ final class InfluencersController
         return $response;
     }
 
-    /** @return \Illuminate\Database\Eloquent\Builder<Influencer> */
-    private static function live(): \Illuminate\Database\Eloquent\Builder
+    /** @return Builder<Influencer> */
+    private static function live(): Builder
     {
         return Influencer::query()->where('status', 'live');
     }

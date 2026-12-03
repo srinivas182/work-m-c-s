@@ -31,6 +31,7 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property string $plan
  * @property Carbon|null $plan_until
  * @property string|null $plan_requested
+ * @property Carbon|null $plan_reminded_for
  * @property string $status draft | live | paused
  * @property bool $verified
  * @property bool $sample
@@ -50,7 +51,7 @@ final class Influencer extends Model implements CentralModel
     protected function casts(): array
     {
         return ['niches' => 'array', 'platforms' => 'array', 'languages' => 'array', 'samples' => 'array', 'payout' => 'encrypted:array',
-            'plan_until' => 'datetime', 'verified' => 'boolean', 'sample' => 'boolean', 'approved_at' => 'datetime'];
+            'plan_until' => 'datetime', 'plan_reminded_for' => 'datetime', 'verified' => 'boolean', 'sample' => 'boolean', 'approved_at' => 'datetime'];
     }
 
     /**

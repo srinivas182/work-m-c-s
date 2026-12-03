@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Wurk\Marketing\Support;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Wurk\Marketing\Models\Influencer;
 
@@ -50,9 +52,9 @@ final class InfluencerProfile
     }
 
     /** A photo uploaded by HQ or the influencer: kept on WURK's own file storage (nothing loaded from other sites). */
-    public static function savePhoto(Influencer $i, \Illuminate\Http\UploadedFile $file): void
+    public static function savePhoto(Influencer $i, UploadedFile $file): void
     {
-        $disk = \Illuminate\Support\Facades\Storage::disk((string) config('wurk.site_assets_disk', 'public')); // the disk websites' photos are served from
+        $disk = Storage::disk((string) config('wurk.site_assets_disk', 'public')); // the disk websites' photos are served from
         $path = $disk->putFile('influencers', $file);
         if ($path === false) {
             return;

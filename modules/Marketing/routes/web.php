@@ -6,13 +6,13 @@ use Illuminate\Support\Facades\Route;
 use Wurk\Marketing\Http\Controllers\Admin\DirectoryController as AdminDirectoryController;
 use Wurk\Marketing\Http\Controllers\Admin\GuidesController;
 use Wurk\Marketing\Http\Controllers\Admin\InfluencersController as AdminInfluencersController;
-use Wurk\Marketing\Http\Controllers\CreatorController;
-use Wurk\Marketing\Http\Controllers\InfluencersController;
-use Wurk\Marketing\Http\Controllers\Tenant\InfluencersController as TenantInfluencersController;
 use Wurk\Marketing\Http\Controllers\Admin\SiteController;
+use Wurk\Marketing\Http\Controllers\CreatorController;
 use Wurk\Marketing\Http\Controllers\DirectoryController;
+use Wurk\Marketing\Http\Controllers\InfluencersController;
 use Wurk\Marketing\Http\Controllers\MarketingController;
 use Wurk\Marketing\Http\Controllers\SeoController;
+use Wurk\Marketing\Http\Controllers\Tenant\InfluencersController as TenantInfluencersController;
 use Wurk\Marketing\Http\Controllers\Tenant\ListingController;
 use Wurk\Marketing\Support\IndustryPages;
 
@@ -91,6 +91,8 @@ Route::domain((string) config('wurk.domains.my'))->middleware('web')->prefix('cr
         Route::post('/requests/{request}/decline', [CreatorController::class, 'decline'])->whereUlid('request')->name('.decline');
         Route::post('/requests/{request}/end', [CreatorController::class, 'end'])->whereUlid('request')->name('.end');
         Route::post('/plan', [CreatorController::class, 'plan'])->middleware('throttle:10,1,creator-plan')->name('.plan');
+        Route::post('/pay', [CreatorController::class, 'pay'])->middleware('throttle:10,1,creator-pay')->name('.pay');
+        Route::get('/paid', [CreatorController::class, 'paid'])->middleware('throttle:30,1,creator-paid')->name('.paid');
     });
 });
 

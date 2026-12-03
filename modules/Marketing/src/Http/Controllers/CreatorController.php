@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Http\Controllers;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,12 +12,15 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\Accounts;
 use Wurk\Identity\Contracts\Verification;
 use Wurk\Marketing\Models\Influencer;
+use Wurk\Marketing\Models\InfluencerPayment;
 use Wurk\Marketing\Models\InfluencerPlan;
 use Wurk\Marketing\Models\InfluencerRequest;
 use Wurk\Marketing\Support\Directories;
+use Wurk\Marketing\Support\InfluencerBilling;
 use Wurk\Marketing\Support\InfluencerProfile;
 use Wurk\Marketing\Support\Influencers;
 
@@ -27,7 +31,16 @@ use Wurk\Marketing\Support\Influencers;
  */
 final readonly class CreatorController
 {
-    public function __construct(private Influencers $influencers) {}
+    public function __construct(private Influencers $influencers, private InfluencerBilling $billing) {}
+
+    /**
+     * @param  array{amount_cents: int, until: CarbonImmutable}  $q
+     * @return array{amount_cents: int, until: string}
+     */
+    private static function quoted(array $q): array
+    {
+        return ['amount_cents' => $q['amount_cents'], 'until' => $q['until']->toIso8601String()];
+    }
 
     public function show(Request $request): Response
     {
@@ -37,7 +50,7 @@ final readonly class CreatorController
         }
         $i = $this->influencers->forIdentity((string) $me);
         if ($i === null) {
-            return Inertia::render('Marketing::Creator/NotFound');
+            return Inertia::render('Marketing::Creator/NotFound', ['contactUrl' => 'https://'.config('wurk.domains.root').'/contact?topic=influencer']);
         }
         $plan = $this->influencers->plan($i);
         $requests = InfluencerRequest::query()->where('influencer_id', $i->id)->whereIn('status', ['sent', 'accepted'])->latest()->get();
@@ -49,7 +62,13 @@ final readonly class CreatorController
             'requests' => $requests->map(fn (InfluencerRequest $r) => ['id' => $r->id, 'business' => $r->business_name, 'message' => $r->message, 'status' => $r->status,
                 'rate_bp' => $r->rate_bp, 'new_customer_cents' => $r->new_customer_cents, 'at' => $r->created_at->toIso8601String()])->all(),
             'plans' => InfluencerPlan::query()->where('active', true)->orderBy('display_order')->get()->map(fn (InfluencerPlan $p) => ['key' => $p->key, 'name' => $p->name,
-                'monthly_cents' => $p->monthly_cents, 'businesses' => $p->businesses, 'samples' => $p->samples, 'verified' => $p->verified, 'featured' => $p->featured])->all(),
+                'monthly_cents' => $p->monthly_cents, 'businesses' => $p->businesses, 'samples' => $p->samples, 'verified' => $p->verified, 'featured' => $p->featured,
+                'quotes' => $p->monthly_cents === 0 ? [] : array_map(fn (int $m) => ['months' => $m, ...self::quoted($this->billing->quote($i, $p, $m))], InfluencerBilling::MONTHS)])->all(),
+            'planUntil' => $i->plan !== 'free' && $i->plan_until?->isFuture() ? $i->plan_until->toIso8601String() : null,
+            'methods' => $this->billing->methods(),
+            'payments' => InfluencerPayment::query()->where('influencer_id', $i->id)->where('status', 'paid')->latest('paid_at')->limit(12)->get()
+                ->map(fn (InfluencerPayment $p) => ['reference' => $p->reference, 'plan' => $p->plan, 'months' => $p->months, 'amount_cents' => $p->amount_cents,
+                    'paid_at' => $p->paid_at?->toIso8601String(), 'until' => $p->plan_until?->toIso8601String()])->all(),
             'niches' => Influencer::NICHES, 'platforms' => Influencer::PLATFORMS,
             'directoryOn' => app(Directories::class)->influencersOn(),
             'publicUrl' => 'https://'.config('wurk.domains.root').'/influencers/'.$i->slug,
@@ -128,7 +147,36 @@ final readonly class CreatorController
         return back()->with('status', 'Ended. You keep what you’ve earned with them.');
     }
 
-    /** Ask for a plan: WURK sends the invoice and switches it on when paid. */
+    /** Upgrade or renew: straight to checkout (card and whatever else WURK has switched on), like a business paying its package. */
+    public function pay(Request $request): \Symfony\Component\HttpFoundation\Response
+    {
+        $d = $request->validate(['plan' => ['required', 'string', 'max:30'], 'months' => ['required', 'integer', Rule::in(InfluencerBilling::MONTHS)],
+            'method' => ['required', 'string', 'max:30']]);
+        $base = 'https://'.config('wurk.domains.my').'/creator';
+        $url = $this->billing->checkout($this->mine(), $d['plan'], (int) $d['months'], $d['method'], $base.'/paid', $base);
+
+        return Inertia::location($url);
+    }
+
+    /** Back from checkout: confirm with the provider and switch the plan on. */
+    public function paid(Request $request): RedirectResponse
+    {
+        $reference = (string) $request->query('reference', '');
+        $i = $this->mine();
+        $payment = InfluencerPayment::query()->where('influencer_id', $i->id)->where('reference', $reference)->first();
+        if ($payment === null) {
+            return redirect('/creator');
+        }
+        $payment = $this->billing->confirm($reference);
+
+        return redirect('/creator')->with('status', match ($payment->status) {
+            'paid' => 'Paid — thank you. Your plan is active until '.$payment->plan_until?->timezone('Africa/Johannesburg')->format('j M Y').'.',
+            'failed' => 'That payment didn’t go through. Nothing was charged for your plan — please try again.',
+            default => 'We’re waiting for the payment to be confirmed. Your plan switches on as soon as it is.',
+        });
+    }
+
+    /** No online payment switched on: ask, and WURK sends an invoice (HQ switches the plan on when paid). */
     public function plan(Request $request): RedirectResponse
     {
         $key = (string) $request->validate(['plan' => ['required', Rule::exists('influencer_plans', 'key')->where('active', true)]])['plan'];
@@ -139,7 +187,7 @@ final readonly class CreatorController
             return back()->with('status', 'You’re on Free.');
         }
         $i->update(['plan_requested' => $key]);
-        app(\Wurk\Audit\Contracts\AuditLog::class)->record('influencers.plan_requested', 'influencer', $i->id, ['plan' => $key], ['platform' => true]);
+        app(AuditLog::class)->record('influencers.plan_requested', 'influencer', $i->id, ['plan' => $key], ['platform' => true]);
 
         return back()->with('status', 'Thanks — WURK will send you the invoice. Your new plan starts as soon as it’s paid.');
     }
