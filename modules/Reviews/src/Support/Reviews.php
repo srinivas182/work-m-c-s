@@ -18,6 +18,7 @@ use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Platform\Events\ReviewsChanged;
 use Wurk\Regions\Contracts\Countries;
+use Wurk\Reviews\Models\GoogleProfile;
 use Wurk\Reviews\Models\Review;
 use Wurk\Reviews\Models\ReviewRequest;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -163,6 +164,17 @@ final class Reviews implements PublicReviews
 
         return ['count' => $count, 'average' => $average, 'reviews' => array_values($shown->map(fn (Review $r) => ['name' => $r->name, 'rating' => $r->rating,
             'comment' => $r->comment, 'reply' => $r->reply, 'date' => $r->created_at->format('Y-m-d')])->all())];
+    }
+
+    public function google(): array
+    {
+        $profile = GoogleProfile::query()->find($this->context->id());
+        $google = fn () => Review::query()->where('source', 'google');
+        $count = $google()->count();
+
+        return ['rating' => $count === 0 ? null : round((float) $google()->avg('rating'), 1), 'count' => $count,
+            'url' => $profile?->place_id ? 'https://search.google.com/local/reviews?placeid='.rawurlencode($profile->place_id) : null,
+            'verified' => $profile?->verification === 'verified'];
     }
 
     /** A customer replied STOP: no more review requests to that number from this business. */

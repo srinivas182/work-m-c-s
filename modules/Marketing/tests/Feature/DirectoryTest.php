@@ -8,6 +8,7 @@ use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Support\Directory;
+use Wurk\Marketing\Support\TrustScore;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
@@ -144,4 +145,36 @@ it('marks a sample business as one: no phone numbers, no structured data, not in
         ->assertInertia(fn (Assert $p) => $p->where('listing.sample', true)->where('listing.phone', null)->where('listing.whatsapp', null));
     $this->get($root.'/sitemap.xml')->assertDontSee('sample-corner-shop');
     expect($sample)->not->toBeNull();
+});
+
+/* Sprint 70: Shop Local — the WURK Trust Score orders the directory; each card says why to trust a business. */
+
+it('scores trust out of 100 from what a customer would want to know', function () {
+    $none = ['verified' => false, 'registered' => false, 'google_connected' => false, 'google_verified' => false, 'rating' => null, 'reviews' => 0,
+        'google_rating' => null, 'google_reviews' => 0, 'logo' => false, 'photo' => false, 'hours' => false, 'prices' => false];
+    expect(TrustScore::compute($none)['score'])->toBe(0);
+    $best = ['verified' => true, 'registered' => true, 'google_connected' => true, 'google_verified' => true, 'rating' => 5.0, 'reviews' => 300,
+        'google_rating' => 5.0, 'google_reviews' => 300, 'logo' => true, 'photo' => true, 'hours' => true, 'prices' => true];
+    expect(TrustScore::compute($best)['score'])->toBe(100);
+    // Two 5-star reviews don't beat two hundred 4.8-star ones.
+    $few = TrustScore::compute([...$none, 'rating' => 5.0, 'reviews' => 2]);
+    $many = TrustScore::compute([...$none, 'rating' => 4.8, 'reviews' => 200]);
+    expect($many['score'])->toBeGreaterThan($few['score'])
+        ->and(collect($few['parts'])->firstWhere('key', 'verified')['tip'])->toContain('Verified business');
+});
+
+it('puts the most trusted first and shows why on every card', function () {
+    app(Directory::class)->refreshAll();
+    Listing::query()->whereKey($this->glow->id)->update(['trust_score' => 80, 'verified' => true, 'registered' => true,
+        'google_rating' => 4.7, 'google_reviews' => 31, 'google_url' => 'https://search.google.com/local/reviews?placeid=x',
+        'hours' => array_fill(0, 7, ['opens' => '00:00', 'closes' => '23:59'])]);
+    Listing::query()->whereKey($this->braids->id)->update(['trust_score' => 20, 'reviews' => 40, 'rating' => 5.0]);
+    expect(app(Directory::class)->search('braids', null, null)['results']->pluck('handle')->all())->toBe(['glow-salon', 'braids-by-zee']);
+
+    $root = 'https://'.config('wurk.domains.root');
+    $this->get($root.'/find?q=braids')->assertInertia(fn (Assert $p) => $p->where('results.0.trust', 80)->where('results.0.verified', true)
+        ->where('results.0.registered', true)->where('results.0.google.rating', 4.7)->where('results.0.google.count', 31)
+        ->where('results.0.whatsapp', 'https://wa.me/27825550101')->where('results.0.sample', false)->where('results.0.open.open', true));
+    $this->get($root.'/b/glow-salon')->assertInertia(fn (Assert $p) => $p->has('listing.trustParts')->where('listing.hours.0.opens', '00:00')
+        ->where('listing.map', fn ($m) => str_contains((string) $m, 'google.com/maps')));
 });
