@@ -3,13 +3,14 @@
   "key": "memorials-tombstones",
   "name": "Tombstones & memorials",
   "position": 3,
-  "description": "Respectful and crafted: tombstones, unveilings and memorial work, with quotes.",
+  "description": "Signature arch: a tombstone maker — a headstone-shaped arch, headstones and full memorials with prices, granite colours, lettering, the unveiling, installation at any cemetery and a quote.",
   "definition": {
     "branding": {
       "primary": "#44403C",
-      "secondary": "#B45309",
-      "font_pairing": "classic",
-      "corners": "square"
+      "secondary": "#B08D57",
+      "font_pairing": "elegant",
+      "corners": "soft",
+      "style": "luxury"
     },
     "menus": {
       "header": [
@@ -19,12 +20,37 @@
           "page": "designs"
         },
         {
-          "label": "Quote",
+          "label": "Granite",
           "type": "page",
-          "page": "quote"
+          "page": "granite"
+        },
+        {
+          "label": "Lettering",
+          "type": "page",
+          "page": "lettering"
+        },
+        {
+          "label": "Unveilings",
+          "type": "page",
+          "page": "unveilings"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
         }
       ],
       "footer": [
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Quote",
+          "type": "page",
+          "page": "quote"
+        },
         {
           "label": "Privacy policy",
           "type": "page",
@@ -48,8 +74,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Tombstones and memorials — designs, quotes and installation",
-        "seo_description": null,
+        "seo_title": "Tombstones and memorials — {{business}}",
+        "seo_description": "Granite headstones and full memorials made and installed at any cemetery in Limpopo, engraved by hand and ready for the unveiling. From R6,500.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -58,9 +84,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Ask for a quote",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -68,111 +95,211 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "split",
-                "heading": "A lasting tribute",
-                "text": "Tombstones and memorials made with care — designed with your family and installed in time for the unveiling.",
-                "primaryLabel": "Ask for a quote",
+                "layout": "arch",
+                "heading": "A lasting tribute.",
+                "text": "Granite headstones and full memorials, made in our Polokwane workshop, engraved by hand and installed in time for the unveiling — at any cemetery in Limpopo.",
+                "primaryLabel": "Get a quote",
                 "primaryHref": "/quote",
-                "secondaryLabel": "Designs",
+                "secondaryLabel": "See designs",
                 "secondaryHref": "/designs",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/memorials-tombstones/hero-1600.webp",
-                    "alt": "A granite headstone in a garden of remembrance"
+                    "text": "Headstones from R6,500"
+                  },
+                  {
+                    "text": "Ready in 6 to 8 weeks"
+                  },
+                  {
+                    "text": "Installed at any cemetery"
                   }
                 ],
-                "autoplay": false
+                "images": [
+                  {
+                    "src": "/images/templates/memorials-tombstones/lilies-1600.webp",
+                    "alt": "White lilies laid on a grey granite headstone"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/rose-1600.webp",
+                    "alt": "A red rose on a granite headstone"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Tombstones & memorials · Polokwane"
               }
             },
             {
-              "id": "process",
+              "id": "types",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "What we make",
+                "heading": "Memorials for every family",
+                "intro": "Prices from, installed within 100 km.",
+                "items": [
+                  {
+                    "title": "Headstones",
+                    "text": "Single and double, in granite.",
+                    "image": "/images/templates/memorials-tombstones/wide-1600.webp",
+                    "imageAlt": "Lilies on a headstone in the grass",
+                    "price": 0,
+                    "linkHref": "/designs"
+                  },
+                  {
+                    "title": "Full memorials",
+                    "text": "Headstone, kerbs and slab.",
+                    "image": "/images/templates/memorials-tombstones/flowers-1600.webp",
+                    "imageAlt": "Flowers on a granite memorial",
+                    "price": 0,
+                    "linkHref": "/designs"
+                  },
+                  {
+                    "title": "Crosses & plaques",
+                    "text": "Granite, marble or bronze.",
+                    "image": "/images/templates/memorials-tombstones/cross-1600.webp",
+                    "imageAlt": "A carved cross on white stone",
+                    "price": 0,
+                    "linkHref": "/designs"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "promise",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our promise",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Solid granite",
+                    "text": "Imported and local granite, never painted concrete."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "On time",
+                    "text": "Ready for the unveiling date you give us."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "25-year guarantee",
+                    "text": "On the stone, the lettering and the base."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Quality"
+              }
+            },
+            {
+              "id": "how",
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "How we work",
+                "heading": "From quote to unveiling",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Choose a design",
-                    "text": "From our catalogue, or your own."
+                    "title": "Quote",
+                    "text": "Choose a design and granite."
                   },
                   {
-                    "title": "Approve the wording",
-                    "text": "We send a proof to check."
+                    "title": "Proof",
+                    "text": "We send a drawing of the lettering to approve."
                   },
                   {
-                    "title": "We make it",
-                    "text": "Cut, polished and engraved in our workshop."
+                    "title": "Make",
+                    "text": "Cut, polished and engraved in 6 to 8 weeks."
                   },
                   {
-                    "title": "Installation",
-                    "text": "Delivered and installed before the unveiling."
+                    "title": "Install",
+                    "text": "On a concrete base, ready for the unveiling."
                   }
                 ]
               }
             },
             {
-              "id": "designs",
-              "type": "Gallery",
+              "id": "workshop",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Designs",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/memorials-tombstones/design-1-1600.webp",
-                    "alt": "A black granite headstone with gold lettering"
-                  },
-                  {
-                    "src": "/images/templates/memorials-tombstones/design-2-1600.webp",
-                    "alt": "A double headstone for a couple"
-                  },
-                  {
-                    "src": "/images/templates/memorials-tombstones/workshop-1600.webp",
-                    "alt": "Engraving in the workshop"
-                  }
-                ]
+                "heading": "Engraved by hand",
+                "text": "Every name, date and verse is laid out by hand and engraved in our workshop — in any language, with photos etched or enamelled into the stone if you wish.",
+                "image": "/images/templates/memorials-tombstones/carve-1600.webp",
+                "imageAlt": "A mason carving marble with a chisel",
+                "imageSide": "left",
+                "buttonLabel": "Lettering & photos",
+                "buttonHref": "/lettering",
+                "layout": "overlap",
+                "kicker": "The workshop",
+                "image2": "/images/templates/memorials-tombstones/rough-1600.webp",
+                "image2Alt": "A cross cut into rough granite"
               }
             },
             {
-              "id": "services",
-              "type": "ServicesPrices",
+              "id": "numbers",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "heading": "What we make",
-                "intro": "",
+                "heading": "Since 1998",
                 "note": "",
                 "items": [
                   {
-                    "name": "Single headstone",
-                    "description": "Granite, with engraving",
-                    "duration": "4–6 weeks",
-                    "price": 0,
-                    "from": false
+                    "value": "6,000+",
+                    "label": "memorials"
                   },
                   {
-                    "name": "Double headstone",
-                    "description": "For a couple",
-                    "duration": "6–8 weeks",
-                    "price": 0,
-                    "from": false
+                    "value": "12",
+                    "label": "granite colours"
                   },
                   {
-                    "name": "Full kerb set",
-                    "description": "Headstone and kerbing",
-                    "duration": "6–8 weeks",
-                    "price": 0,
-                    "from": false
+                    "value": "25 yrs",
+                    "label": "guarantee"
                   },
                   {
-                    "name": "Restoration",
-                    "description": "Cleaning and re-lettering",
-                    "duration": "2 weeks",
-                    "price": 0,
-                    "from": false
+                    "value": "4.9",
+                    "label": "average Google rating"
                   }
                 ]
+              }
+            },
+            {
+              "id": "work",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Recent memorials",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/memorials-tombstones/lay-1600.webp",
+                    "alt": "Laying lilies on a memorial"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/candles-1600.webp",
+                    "alt": "Candles on a granite memorial"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/wood-1600.webp",
+                    "alt": "A wooden cross with flowers"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/angel-1600.webp",
+                    "alt": "A stone statue in a garden of remembrance"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/tree-1600.webp",
+                    "alt": "A carved tree of life"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/stones-1600.webp",
+                    "alt": "A small cairn of stones"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Our work",
+                "linkLabel": "Designs",
+                "linkHref": "/designs"
               }
             },
             {
@@ -180,15 +307,63 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Families we’ve helped",
-                "items": []
+                "heading": "Families say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Families"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long does a memorial take?",
+                    "answer": "Six to eight weeks from approving the drawing."
+                  },
+                  {
+                    "question": "Do you need permission from the cemetery?",
+                    "answer": "Most municipal cemeteries need a permit — we apply for it for you."
+                  },
+                  {
+                    "question": "Can we pay in instalments?",
+                    "answer": "Yes, over up to six months, with the memorial installed once paid."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Timing, permits and payment.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Plan the unveiling with us.",
+                "text": "Send the cemetery, the names and your date — we’ll quote within a day.",
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "layout": "photo",
+                "kicker": "Quote",
+                "image": "/images/templates/memorials-tombstones/wide-1600.webp",
+                "imageAlt": "Lilies on a headstone in the grass"
               }
             },
             {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
             }
           ]
         }
@@ -208,30 +383,403 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Ask for a quote",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
-              "id": "designs",
-              "type": "Gallery",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Designs",
-                "intro": "Every design can be changed in size, stone and wording.",
+                "layout": "arch",
+                "heading": "Designs & prices",
+                "text": "Headstones, full memorials, crosses and plaques.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See designs",
+                "secondaryHref": "/designs",
+                "facts": [
+                  {
+                    "text": "Headstones from R6,500"
+                  },
+                  {
+                    "text": "Ready in 6 to 8 weeks"
+                  },
+                  {
+                    "text": "Installed at any cemetery"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/memorials-tombstones/design-1-1600.webp",
-                    "alt": "A black granite headstone with gold lettering"
+                    "src": "/images/templates/memorials-tombstones/wide-1600.webp",
+                    "alt": "Lilies on a headstone in the grass"
                   },
                   {
-                    "src": "/images/templates/memorials-tombstones/design-2-1600.webp",
-                    "alt": "A double headstone for a couple"
+                    "src": "/images/templates/memorials-tombstones/cross-1600.webp",
+                    "alt": "A carved cross on white stone"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "prices",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Prices",
+                "intro": "",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Single headstone",
+                    "description": "Granite, 900 mm, with base.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
                   },
                   {
-                    "src": "/images/templates/memorials-tombstones/workshop-1600.webp",
-                    "alt": "Engraving in the workshop"
+                    "name": "Double headstone",
+                    "description": "For a couple, 1,500 mm.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Full memorial",
+                    "description": "Headstone, kerbs and slab.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Child’s memorial",
+                    "description": "Smaller headstone and kerbs.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Granite cross",
+                    "description": "With base.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  },
+                  {
+                    "name": "Bronze plaque",
+                    "description": "For a memorial wall.",
+                    "duration": "",
+                    "price": 0,
+                    "from": false
+                  }
+                ],
+                "layout": "menu",
+                "kicker": "Prices"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "granite",
+        "title": "Granite colours",
+        "slug": "granite",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Granite colours",
+                "text": "Twelve granites, from Rustenburg black to Africa red.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See designs",
+                "secondaryHref": "/designs",
+                "facts": [
+                  {
+                    "text": "Headstones from R6,500"
+                  },
+                  {
+                    "text": "Ready in 6 to 8 weeks"
+                  },
+                  {
+                    "text": "Installed at any cemetery"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/memorials-tombstones/candles-1600.webp",
+                    "alt": "Candles on a granite memorial"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/flowers-1600.webp",
+                    "alt": "Flowers on a granite memorial"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "colours",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Popular granites",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "star",
+                    "title": "Rustenburg black",
+                    "text": "Deep black, polished — gold lettering shines."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Africa red",
+                    "text": "Warm red granite from Limpopo."
+                  },
+                  {
+                    "icon": "award",
+                    "title": "Impala grey",
+                    "text": "Soft grey, quiet and timeless."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Granite"
+              }
+            },
+            {
+              "id": "care",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Caring for granite",
+                "text": "Granite needs very little care: wash it with water and a soft brush a few times a year. Never use bleach or acid — they dull the polish and the lettering."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "lettering",
+        "title": "Lettering & photos",
+        "slug": "lettering",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Lettering & photos",
+                "text": "Names, dates, verses and portraits in the stone.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See designs",
+                "secondaryHref": "/designs",
+                "facts": [
+                  {
+                    "text": "Headstones from R6,500"
+                  },
+                  {
+                    "text": "Ready in 6 to 8 weeks"
+                  },
+                  {
+                    "text": "Installed at any cemetery"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/memorials-tombstones/carve-1600.webp",
+                    "alt": "A mason carving marble with a chisel"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/rough-1600.webp",
+                    "alt": "A cross cut into rough granite"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "options",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Options",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "award",
+                    "title": "Engraved lettering",
+                    "text": "Gold, silver or white, in any language."
+                  },
+                  {
+                    "icon": "camera",
+                    "title": "Photo etching",
+                    "text": "A portrait laser-etched into black granite."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Symbols",
+                    "text": "Crosses, doves, hymns and family emblems."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Lettering"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "unveilings",
+        "title": "Unveilings",
+        "slug": "unveilings",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "Planning an unveiling",
+                "text": "We’ll have the memorial ready for the day.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See designs",
+                "secondaryHref": "/designs",
+                "facts": [
+                  {
+                    "text": "Headstones from R6,500"
+                  },
+                  {
+                    "text": "Ready in 6 to 8 weeks"
+                  },
+                  {
+                    "text": "Installed at any cemetery"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/memorials-tombstones/lay-1600.webp",
+                    "alt": "Laying lilies on a memorial"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/candles-1600.webp",
+                    "alt": "Candles on a granite memorial"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plan",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Before the unveiling",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Set the date",
+                    "text": "Tell us early — at least 8 weeks."
+                  },
+                  {
+                    "title": "Approve",
+                    "text": "The lettering drawing."
+                  },
+                  {
+                    "title": "Install",
+                    "text": "A week before the unveiling."
+                  },
+                  {
+                    "title": "The day",
+                    "text": "The memorial covered, ready to reveal."
                   }
                 ]
               }
@@ -240,7 +788,196 @@
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "About Khumbulani",
+                "text": "“Khumbulani” means remember. We’ve made memorials since 1998.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See designs",
+                "secondaryHref": "/designs",
+                "facts": [
+                  {
+                    "text": "Headstones from R6,500"
+                  },
+                  {
+                    "text": "Ready in 6 to 8 weeks"
+                  },
+                  {
+                    "text": "Installed at any cemetery"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/memorials-tombstones/angel-1600.webp",
+                    "alt": "A stone statue in a garden of remembrance"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/tree-1600.webp",
+                    "alt": "A carved tree of life"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "My father was a stonemason who believed a memorial should outlast all of us. We still cut, polish and engrave every stone in our own workshop.",
+                "signature": "Themba Mokoena, owner",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "arch",
+                "heading": "FAQs",
+                "text": "Timing, permits, granite and payment.",
+                "primaryLabel": "Get a quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "See designs",
+                "secondaryHref": "/designs",
+                "facts": [
+                  {
+                    "text": "Headstones from R6,500"
+                  },
+                  {
+                    "text": "Ready in 6 to 8 weeks"
+                  },
+                  {
+                    "text": "Installed at any cemetery"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/memorials-tombstones/flowers-1600.webp",
+                    "alt": "Flowers on a granite memorial"
+                  },
+                  {
+                    "src": "/images/templates/memorials-tombstones/wood-1600.webp",
+                    "alt": "A wooden cross with flowers"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long?",
+                    "answer": "Six to eight weeks."
+                  },
+                  {
+                    "question": "Permits?",
+                    "answer": "We apply for you."
+                  },
+                  {
+                    "question": "Which granite?",
+                    "answer": "Twelve colours, local and imported."
+                  },
+                  {
+                    "question": "Instalments?",
+                    "answer": "Over up to six months."
+                  },
+                  {
+                    "question": "Do you travel?",
+                    "answer": "Anywhere in Limpopo."
+                  },
+                  {
+                    "question": "Guarantee?",
+                    "answer": "25 years."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
             }
           ]
         }
@@ -260,9 +997,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Ask for a quote",
+                "buttonLabel": "Get a quote",
                 "buttonHref": "/quote",
-                "sticky": true
+                "sticky": true,
+                "mobileBar": true
               }
             },
             {
@@ -270,8 +1008,8 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Ask for a quote",
-                "intro": "Tell us what you have in mind; we’ll send a quote and a drawing.",
+                "heading": "Get a quote",
+                "intro": "Tell us about the memorial — we’ll quote within a day.",
                 "services": [
                   {
                     "name": "Single headstone"
@@ -280,14 +1018,14 @@
                     "name": "Double headstone"
                   },
                   {
-                    "name": "Kerb set"
+                    "name": "Full memorial"
                   },
                   {
-                    "name": "Restoration"
+                    "name": "Cross or plaque"
                   }
                 ],
                 "detailsLabel": "Tell us more",
-                "submitLabel": "Ask for a quote",
+                "submitLabel": "Get my quote",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
@@ -304,7 +1042,7 @@
                     "required": "no"
                   },
                   {
-                    "label": "Photo of a design you like",
+                    "label": "Photo of the grave (optional)",
                     "type": "file",
                     "choices": "",
                     "required": "no"
@@ -318,7 +1056,7 @@
               "version": 1,
               "props": {
                 "heading": "Visit the showroom",
-                "intro": "See stone colours and finishes.",
+                "intro": "See every granite colour.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -326,25 +1064,182 @@
               }
             },
             {
-              "id": "directions",
-              "type": "Directions",
-              "version": 1,
-              "props": {
-                "heading": "Find the showroom",
-                "address": "",
-                "landmark": "",
-                "showMap": true
-              }
-            },
-            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
-              "props": {}
+              "props": {
+                "layout": "signature",
+                "text": "Granite headstones and memorials made in Polokwane and installed at any cemetery in Limpopo — engraved by hand, ready for the unveiling."
+              }
             }
           ]
         }
       }
-    ]
+    ],
+    "sample": {
+      "business": "Khumbulani Memorials",
+      "place": "Polokwane",
+      "blocks": {
+        "home:types": {
+          "items": [
+            {
+              "title": "Headstones",
+              "text": "Single and double, in granite.",
+              "image": "/images/templates/memorials-tombstones/wide-1600.webp",
+              "imageAlt": "Lilies on a headstone in the grass",
+              "price": 650000,
+              "linkHref": "/designs"
+            },
+            {
+              "title": "Full memorials",
+              "text": "Headstone, kerbs and slab.",
+              "image": "/images/templates/memorials-tombstones/flowers-1600.webp",
+              "imageAlt": "Flowers on a granite memorial",
+              "price": 1450000,
+              "linkHref": "/designs"
+            },
+            {
+              "title": "Crosses & plaques",
+              "text": "Granite, marble or bronze.",
+              "image": "/images/templates/memorials-tombstones/cross-1600.webp",
+              "imageAlt": "A carved cross on white stone",
+              "price": 350000,
+              "linkHref": "/designs"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Ready two weeks before my father’s unveiling, exactly as we drew it.",
+              "name": "The Mashaba family",
+              "detail": "Double headstone",
+              "rating": 5
+            },
+            {
+              "quote": "They engraved my mother’s favourite hymn in Sepedi perfectly.",
+              "name": "Mpho L.",
+              "detail": "Full memorial",
+              "rating": 5
+            },
+            {
+              "quote": "Fair price, and they installed it at our village cemetery 80 km away.",
+              "name": "Mr Ramaphosa",
+              "detail": "Headstone",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        },
+        "designs:prices": {
+          "items": [
+            {
+              "name": "Single headstone",
+              "description": "Granite, 900 mm, with base.",
+              "duration": "",
+              "price": 650000,
+              "from": true
+            },
+            {
+              "name": "Double headstone",
+              "description": "For a couple, 1,500 mm.",
+              "duration": "",
+              "price": 1150000,
+              "from": true
+            },
+            {
+              "name": "Full memorial",
+              "description": "Headstone, kerbs and slab.",
+              "duration": "",
+              "price": 1450000,
+              "from": true
+            },
+            {
+              "name": "Child’s memorial",
+              "description": "Smaller headstone and kerbs.",
+              "duration": "",
+              "price": 450000,
+              "from": true
+            },
+            {
+              "name": "Granite cross",
+              "description": "With base.",
+              "duration": "",
+              "price": 350000,
+              "from": true
+            },
+            {
+              "name": "Bronze plaque",
+              "description": "For a memorial wall.",
+              "duration": "",
+              "price": 220000,
+              "from": true
+            }
+          ]
+        },
+        "designs:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        },
+        "granite:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        },
+        "lettering:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        },
+        "unveilings:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        },
+        "about:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        },
+        "faqs:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        },
+        "quote:contact": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "074 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": ""
+        },
+        "quote:footer": {
+          "address": "12 Industria Street, Polokwane",
+          "phone": "015 000 0061",
+          "whatsapp": "074 000 0061",
+          "email": "quotes@khumbulani.co.za",
+          "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
+        }
+      }
+    }
   }
 }
