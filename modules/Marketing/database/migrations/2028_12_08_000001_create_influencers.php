@@ -25,7 +25,7 @@ return new class extends Migration
             $table->boolean('team')->default(false);         // an agency managing several influencers
             $table->boolean('active')->default(true);
             $table->unsignedSmallInteger('display_order')->default(0);
-            $table->timestamps();
+            $table->datetimes();
         });
         Schema::create('influencers', function (Blueprint $table) {
             $table->ulid('id')->primary();
@@ -53,7 +53,7 @@ return new class extends Migration
             $table->boolean('sample')->default(false);           // a sample profile for a new server
             $table->dateTime('approved_at')->nullable();
             $table->ulid('created_by')->nullable();
-            $table->timestamps();
+            $table->datetimes();
             $table->index(['status', 'city']);
         });
         Schema::create('influencer_requests', function (Blueprint $table) {
@@ -67,7 +67,7 @@ return new class extends Migration
             $table->string('status', 10)->default('sent');      // sent | accepted | declined | withdrawn | ended
             $table->string('member_code', 12)->nullable();      // their partner code at the business, once accepted
             $table->dateTime('answered_at')->nullable();
-            $table->timestamps();
+            $table->datetimes();
             $table->index(['influencer_id', 'status']);
             $table->index(['tenant_id', 'status']);
         });
@@ -83,7 +83,7 @@ return new class extends Migration
             $table->string('status', 10)->default('pending');    // pending | paid | failed
             $table->dateTime('paid_at')->nullable();
             $table->dateTime('plan_until')->nullable();          // what this payment paid up to
-            $table->timestamps();
+            $table->datetimes();
         });
         // A business suggests someone who isn't listed yet; HQ decides.
         Schema::create('influencer_nominations', function (Blueprint $table) {
@@ -94,7 +94,7 @@ return new class extends Migration
             $table->string('links', 600)->nullable();
             $table->string('note', 600)->nullable();
             $table->string('status', 10)->default('new');       // new | added | declined
-            $table->timestamps();
+            $table->datetimes();
         });
         $now = now();
         DB::table('influencer_plans')->insert([
