@@ -115,8 +115,7 @@ t.page('fleet', 'Fleet accounts', [
     sig(offers(t, 'fleet', 'plans', 'Fleet plans', [
         ('Small fleet', ['2–5 vehicles', 'Priority bookings', 'Monthly statement'], 0, False, 'Ask about it', '/booking'),
         ('Business fleet', ['6–20 vehicles', 'Collection and delivery', 'Service reminders by vehicle'], 0, True, 'Ask about it', '/booking'),
-        ('Taxi owners', ['Saturday and early slots', 'Diesel and petrol Quantums', 'Same-day turnaround'], 0, False, 'Ask about it', '/booking')]),
-        kicker='Accounts'),
+        ('Taxi owners', ['Saturday and early slots', 'Diesel and petrol Quantums', 'Same-day turnaround'], 0, False, 'Ask about it', '/booking')])),
     text('why', 'Why fleets use us', 'A vehicle off the road costs you money every hour. Fleet clients get priority slots, a courtesy bakkie when we have one, and a monthly statement that shows every vehicle’s service history.'),
 ])
 
@@ -366,7 +365,7 @@ t.page('fleet', 'Fleet & taxi', [
     ty_hero('Fleet & taxi accounts', 'Taxis, delivery vans and bakkies — priority bays and monthly invoices.', y_team, ('Ask about an account', '/quote')),
     sig(offers(t, 'fleet', 'plans', 'Accounts', [
         ('Taxi owners', ['Early-morning priority', 'Taxi-rated tyres in stock', 'Pay weekly'], 0, True, 'Ask about it', '/quote'),
-        ('Business fleet', ['Monthly invoice', 'Tyre records per vehicle', 'Mobile van to your depot'], 0, False, 'Ask about it', '/quote')]), kicker='Fleet'),
+        ('Business fleet', ['Monthly invoice', 'Tyre records per vehicle', 'Mobile van to your depot'], 0, False, 'Ask about it', '/quote')])),
     sig(image_text('van', 'Our van comes to your depot', 'For fleets of five or more, our mobile tyre van fits tyres at your depot after hours, so no vehicle misses a shift.', y_van, side='right'),
         layout='overlap', kicker='Mobile fitment', image2=y_machine['src'], image2Alt=y_machine['alt']),
 ])
@@ -498,7 +497,7 @@ t.page('fleet', 'Fleet & taxi', [
     dw_hero('Fleet & taxi washes', 'Taxis, delivery vans and company cars — washed early and invoiced monthly.', d_rinse, ('Ask about an account', '/visit')),
     sig(offers(t, 'fleet', 'plans', 'Accounts', [
         ('Taxi owners', ['From 06:30 weekdays', 'Wash & vac R140', 'Pay weekly'], 140, True, 'Ask us', '/visit'),
-        ('Company fleet', ['Monthly invoice', 'Number-plate records', 'Weekly or fortnightly'], 0, False, 'Ask us', '/visit')]), kicker='Accounts'),
+        ('Company fleet', ['Monthly invoice', 'Number-plate records', 'Weekly or fortnightly'], 0, False, 'Ask us', '/visit')])),
     text('how', 'How fleet accounts work', 'Register your vehicles once. Drivers give the number plate at the counter, we record the wash, and you get one invoice at month-end with every wash listed by vehicle and date.'),
 ])
 
@@ -565,8 +564,7 @@ t.page('home', 'Home', [
     sig(offers(t, 'home', 'packages', 'Packages', [
         ('Enhancement', ['Decontamination wash', 'Single-stage polish', '6-month sealant'], 2800, False, 'Book', '/booking'),
         ('Correction & ceramic', ['Two-stage paint correction', '3-year ceramic coating', 'Wheels and glass coated'], 9500, True, 'Book', '/booking'),
-        ('Interior detail', ['Steam-cleaned seats and carpets', 'Leather cleaned and conditioned', 'Odour treatment'], 1900, False, 'Book', '/booking')]),
-        kicker='Packages'),
+        ('Interior detail', ['Steam-cleaned seats and carpets', 'Leather cleaned and conditioned', 'Odour treatment'], 1900, False, 'Book', '/booking')])),
     sig(image_text('process', 'Corrected by hand, protected for years', 'We decontaminate the paint, measure it, then machine-polish in stages until the swirls and scratches are gone. A ceramic coating then bonds to the clear coat: deeper gloss, water that beads straight off, and dirt that washes away with a hose.', s_polish, side='left',
                    button=('The process', '/process')),
         layout='overlap', kicker='The process', image2=s_wheel['src'], image2Alt=s_wheel['alt']),
@@ -676,7 +674,7 @@ m_mirror = t.img('mirror', 'A freshly rinsed side mirror', 'The finish (landscap
 m_inside = t.img('inside', 'Washing a window from the inside', 'Inside the car (landscape)', 'cleaning car window inside', 'car')
 m_drops = t.img('drops', 'Water running off a clean car', 'Clean and wet (landscape)', 'water drops car paint', 'droplets')
 m_wagon = t.img('wagon', 'A clean car on the driveway', 'Done (landscape)', 'clean car driveway', 'car')
-m_vacuum = t.img('vacuum', 'Vacuuming a fabric seat', 'The vacuum (landscape)', 'vacuum car seat', 'sparkles')
+m_vacuum = t.img('vacuum', 'Cleaning the windscreen from inside', 'Inside the glass (landscape)', 'cleaning car windscreen inside', 'sparkles')
 
 AREAS = ['Midrand', 'Kyalami', 'Fourways', 'Lonehill', 'Centurion', 'Irene', 'Waterfall', 'Sunninghill']
 t.page('home', 'Home', [
@@ -699,8 +697,7 @@ t.page('home', 'Home', [
     stats('numbers', 'So far', [('9,000+', 'washes at home and work'), ('5 L', 'water per wash'), ('14', 'office parks every week'), ('4.9', 'average Google rating')]),
     sig(offers(t, 'home', 'plans', 'Monthly plans', [
         ('Every fortnight', ['Two wash & vacs a month', 'Same day, same time', 'Skip a wash any time'], 440, False, 'Start a plan', '/booking'),
-        ('Every week', ['Four wash & vacs a month', 'A free mini valet every quarter', 'Priority slots'], 820, True, 'Start a plan', '/booking')]),
-        kicker='Plans'),
+        ('Every week', ['Four wash & vacs a month', 'A free mini valet every quarter', 'Priority slots'], 820, True, 'Start a plan', '/booking')])),
     sig(said(t, 'home', 'Customers say', [('They wash my car in the office parking every Wednesday. I forget I ever went to a car wash.', 'Zinhle D.', 'Waterfall office park', 5),
                                           ('No water mess on my paving and the car looks great.', 'Johan K.', 'Kyalami', 5),
                                           ('On time, polite and they fold the mats back in perfectly.', 'Fatima A.', 'Centurion', 5)]), layout='spotlight', kicker='Reviews'),
