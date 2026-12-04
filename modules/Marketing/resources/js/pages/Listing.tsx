@@ -6,13 +6,17 @@ import {
   Clock,
   ExternalLink,
   Globe,
+  Heart,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
+  QrCode,
   Quote,
+  Share2,
   Star,
 } from 'lucide-react';
+import { ShopMap, toggleSaved, useSaved } from '../components/ShopMap';
 import { Site, rand, type SiteProps } from '../components/Site';
 import {
   CoverFallback,
@@ -55,10 +59,14 @@ type L = ShopCard & {
   trustParts: { label: string; points: number; max: number }[];
   map: string | null;
   profile: Profile;
+  /** Sprint 74: its Shop Local address and QR code, to share */
+  url: string;
+  qr: string;
 };
 
 interface Props extends SiteProps {
   listing: L;
+  mapStyle: string;
 }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -490,12 +498,22 @@ export default function Listing(props: Props) {
               <Actions l={l} className="mt-4 flex flex-col [&>a]:justify-center" />
             </section>
 
+            <ShareCard l={l} />
+
             {!l.sample && <TrustCard l={l} />}
 
             <section id="visit" aria-labelledby="visit-h" className={`${card} scroll-mt-20`}>
               <h2 id="visit-h" className="font-display text-xl font-extrabold">
                 Hours & location
               </h2>
+              {l.pin && (
+                <ShopMap
+                  style={props.mapStyle}
+                  label={`Where ${l.name} is`}
+                  className="mt-4 h-56"
+                  markers={[{ lat: l.pin.lat, lng: l.pin.lng, label: l.name, sub: l.area }]}
+                />
+              )}
               {hasHours && (
                 <dl className="mt-4 grid gap-1 text-[15px]">
                   {DAYS.map((d, i) => (
@@ -690,5 +708,64 @@ function Actions({
         </a>
       )}
     </p>
+  );
+}
+
+/** Sprint 74: save it, share it, print its QR code. */
+function ShareCard({ l }: { l: L }) {
+  const saved = useSaved().includes(l.handle);
+  const [copied, setCopied] = useState(false);
+  const text = `${l.name}${l.area ? ` in ${l.area}` : ''} on WURK Shop Local`;
+  const share = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: l.name, text, url: l.url });
+        return;
+      } catch {
+        /* closed, or not allowed: copy instead */
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(l.url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt('Copy this link', l.url);
+    }
+  };
+  const btn =
+    'inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-[#D8D3EA] hover:bg-[#F1EEFB]';
+  return (
+    <section aria-labelledby="share-h" className={card}>
+      <h2 id="share-h" className="font-display text-xl font-extrabold">
+        Save or share
+      </h2>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          aria-pressed={saved}
+          onClick={() => toggleSaved(l.handle)}
+          className={btn}
+        >
+          <Heart aria-hidden className={`size-4 text-[#BE185D] ${saved ? 'fill-current' : ''}`} />
+          {saved ? 'Saved' : 'Save'}
+        </button>
+        <button type="button" onClick={share} className={btn}>
+          <Share2 aria-hidden className="size-4" />
+          {copied ? 'Link copied' : 'Share'}
+        </button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(`${text}: ${l.url}`)}`} className={btn}>
+          <MessageCircle aria-hidden className="size-4 text-[#17803F]" />
+          WhatsApp
+        </a>
+        <a href={l.qr} download={`${l.handle}-qr.svg`} className={btn}>
+          <QrCode aria-hidden className="size-4" />
+          QR code
+        </a>
+      </div>
+      <p className="sr-only" role="status">
+        {copied ? 'Link copied' : ''}
+      </p>
+    </section>
   );
 }

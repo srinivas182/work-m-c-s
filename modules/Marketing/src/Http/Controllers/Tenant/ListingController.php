@@ -31,7 +31,9 @@ final readonly class ListingController
         return Inertia::render('Marketing::Tenant/Listing', [
             'listing' => ['name' => $l->name, 'summary' => $l->summary, 'suburb' => $l->suburb, 'city' => $l->city, 'listed' => $l->listed, 'visible' => $l->visible,
                 'services' => count($l->services ?? []), 'reviews' => $l->reviews, 'trade' => $l->trade, 'bookable' => $l->bookable,
-                'trust' => $l->trust_score, 'trustParts' => $l->trust ?? []], // 70: their Trust Score and how to raise it
+                'trust' => $l->trust_score, 'trustParts' => $l->trust ?? [], // 70: their Trust Score and how to raise it
+                'pin' => $l->lat === null || $l->lng === null ? null : ['lat' => $l->lat, 'lng' => $l->lng]], // 74: their place on the map
+            'mapStyle' => (string) config('wurk.maps.style'),
             // 72: how complete their profile is, and where on their website each part is edited (or added)
             'strength' => ProfileStrength::of($l),
             'links' => app()->bound(ProfileSections::class) ? app(ProfileSections::class)->links() : [],
@@ -57,6 +59,18 @@ final readonly class ListingController
         $this->directory->refresh($this->context->current());
 
         return back()->with('status', 'Your Shop Local profile is up to date with your published website.');
+    }
+
+    /** Sprint 74: where the business is, on Shop Local's map (a pin the owner places; or taken off). */
+    public function pin(Request $request, AuditLog $audit): RedirectResponse
+    {
+        $d = $request->validate(['lat' => ['nullable', 'numeric', 'between:-90,90', 'required_with:lng'], 'lng' => ['nullable', 'numeric', 'between:-180,180', 'required_with:lat']]);
+        $l = $this->directory->refresh($this->context->current());
+        $set = isset($d['lat'], $d['lng']);
+        $l->update($set ? ['lat' => round((float) $d['lat'], 6), 'lng' => round((float) $d['lng'], 6), 'pin_source' => 'owner'] : ['lat' => null, 'lng' => null, 'pin_source' => null]);
+        $audit->record('directory.pin_saved', 'listing', $this->context->id(), ['set' => $set]);
+
+        return back()->with('status', $set ? 'Saved. Customers nearby now find you on the map.' : 'Your pin is off the map.');
     }
 
     public function save(Request $request, AuditLog $audit): RedirectResponse

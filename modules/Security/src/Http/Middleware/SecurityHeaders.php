@@ -82,15 +82,17 @@ final class SecurityHeaders
         // WURK's own file address counts too: the back office runs on app./admin./my., not on APP_URL's host (Sprint 43 fix).
         $storage = FileOrigins::all();
         $src = fn (array $extra) => implode(' ', array_unique(["'self'", ...$extra]));
+        $maps = self::hosts(array_values(array_filter((array) config('wurk.maps.hosts', []), 'is_string'))); // 74: Shop Local's map tiles
 
         return implode('; ', array_filter([
             "default-src 'self'",
             'script-src '.$src([...$assets, "'nonce-{$nonce}'"]),
             'style-src '.$src([...$assets, "'unsafe-inline'"]),
-            'img-src '.$src(['data:', 'blob:', ...$assets, ...$storage]),
+            'img-src '.$src(['data:', 'blob:', ...$assets, ...$storage, ...$maps]),
             'media-src '.$src(['blob:', ...$storage]),
             'font-src '.$src(['data:', ...$assets]),
-            'connect-src '.$src($storage),
+            'connect-src '.$src([...$storage, ...$maps]),
+            "worker-src 'self' blob:", // the map draws in a worker
             "frame-src 'self'",
             $frameableBySelf ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
             "form-action 'self'",

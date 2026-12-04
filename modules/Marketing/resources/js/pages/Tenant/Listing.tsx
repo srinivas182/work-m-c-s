@@ -1,5 +1,16 @@
+import { useState } from 'react';
 import { Head, router, useForm } from '@inertiajs/react';
-import { CheckCircle2, Circle, ExternalLink, Pencil, Plus, RefreshCw } from 'lucide-react';
+import {
+  CheckCircle2,
+  Circle,
+  ExternalLink,
+  LocateFixed,
+  MapPin,
+  Pencil,
+  Plus,
+  RefreshCw,
+} from 'lucide-react';
+import { ShopMap, locate } from '../../components/ShopMap';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import {
@@ -31,6 +42,8 @@ interface Props {
     /** Sprint 70: the WURK Trust Score that orders Shop Local, and what earned it */
     trust?: number;
     trustParts?: { key: string; label: string; points: number; max: number; tip: string }[];
+    /** Sprint 74 */
+    pin?: { lat: number; lng: number } | null;
   };
   url: string;
   rootDomain: string;
@@ -47,6 +60,7 @@ interface Props {
     }[];
   };
   links?: Record<string, string | null>;
+  mapStyle?: string;
   /** Sprint 67: WURK has opened the directory to the public. */
   directoryOn?: boolean;
 }
@@ -65,6 +79,7 @@ export default function Listing({
   directoryOn = true,
   strength,
   links = {},
+  mapStyle,
 }: Props) {
   const form = useForm({
     listed: listing.listed,
@@ -110,6 +125,7 @@ export default function Listing({
           </p>
         )}
         {strength && <Strength strength={strength} links={links} />}
+        {mapStyle && <PinCard pin={listing.pin ?? null} mapStyle={mapStyle} />}
         {listing.trustParts && listing.trustParts.length > 0 && (
           <Card>
             <CardHeader>
@@ -277,6 +293,12 @@ function Strength({
                       <Pencil /> {p.done ? __('Edit') : __('Edit on website')}
                     </a>
                   </Button>
+                ) : p.key === 'map' ? (
+                  <Button asChild size="sm" variant={p.done ? 'ghost' : 'secondary'}>
+                    <a href="#pin">
+                      <MapPin /> {p.done ? __('Move my pin') : __('Set my pin')}
+                    </a>
+                  </Button>
                 ) : canAdd ? (
                   <Button
                     size="sm"
@@ -291,6 +313,76 @@ function Strength({
             );
           })}
         </ul>
+      </CardContent>
+    </Card>
+  );
+}
+
+/** Sprint 74: the business's place on Shop Local's map — tap the map, drag the pin, or use this device's location. */
+function PinCard({
+  pin,
+  mapStyle,
+}: {
+  pin: { lat: number; lng: number } | null;
+  mapStyle: string;
+}) {
+  const [at, setAt] = useState(pin);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const changed = at?.lat !== pin?.lat || at?.lng !== pin?.lng;
+  const here = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      setAt(await locate());
+    } catch {
+      setError(
+        __('We couldn’t get this device’s location. Tap the map where your business is instead.'),
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+  const save = (p: { lat: number; lng: number } | null) =>
+    router.put(`${window.location.pathname}/pin`, p ?? { lat: null, lng: null }, {
+      preserveScroll: true,
+    });
+  return (
+    <Card id="pin" className="scroll-mt-20">
+      <CardHeader>
+        <CardTitle>{__('Your place on the map')}</CardTitle>
+        <CardDescription>
+          {__(
+            'Customers who tap “Near me” on Shop Local find businesses by their pin. Tap the map where your business is, or drag the pin. If you’re there now, use your location.',
+          )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-3">
+        <ShopMap
+          style={mapStyle}
+          label={__('Map: tap where your business is')}
+          className="h-72"
+          pick={at}
+          onPick={setAt}
+        />
+        {error && (
+          <p role="alert" className="text-danger-11 text-sm">
+            {error}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" size="sm" onClick={here} disabled={busy}>
+            <LocateFixed /> {busy ? __('Finding you…') : __('Use my location')}
+          </Button>
+          <Button size="sm" onClick={() => at && save(at)} disabled={!at || !changed}>
+            <MapPin /> {__('Save my pin')}
+          </Button>
+          {pin && (
+            <Button variant="ghost" size="sm" onClick={() => save(null)}>
+              {__('Take my pin off the map')}
+            </Button>
+          )}
+        </div>
       </CardContent>
     </Card>
   );

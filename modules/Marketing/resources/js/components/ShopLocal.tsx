@@ -26,6 +26,9 @@ export interface ShopCard {
   open: { open: boolean; text: string } | null;
   /** Sprint 71: the website's own main button, where it has no booking page ("Book a free assessment"). */
   cta?: { label: string; url: string } | null;
+  /** Sprint 74: its place on the map (the owner's pin), and how far it is when searching near the visitor. */
+  pin?: { lat: number; lng: number } | null;
+  km?: number | null;
   /** A sample business on a new server (Sprint 67), shown as one. */
   sample?: boolean;
 }

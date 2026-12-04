@@ -1,4 +1,16 @@
-import { CalendarCheck, Clock, MapPin, MessageCircle, Search } from 'lucide-react';
+import { useState } from 'react';
+import {
+  CalendarCheck,
+  Clock,
+  Heart,
+  List,
+  LocateFixed,
+  Map as MapIcon,
+  MapPin,
+  MessageCircle,
+  Search,
+} from 'lucide-react';
+import { ShopMap, locate, toggleSaved, useSaved } from '../components/ShopMap';
 import { Site, rand, type SiteProps } from '../components/Site';
 import {
   CoverFallback,
@@ -21,6 +33,28 @@ interface Props extends SiteProps {
   results: Card[];
   trades: { slug: string; name: string }[];
   popular: { city: string; trade: string | null; n: number }[];
+  /** Sprint 74 */
+  filters: {
+    open: boolean;
+    verified: boolean;
+    rated: boolean;
+    max: number | null;
+    saved: boolean;
+    near: boolean;
+    view: 'list' | 'map';
+  };
+  mapStyle: string;
+}
+
+/** The current address with some query values changed (null removes one); back to page 1. */
+function withQuery(changes: Record<string, string | null>): string {
+  const u = new URL(window.location.href);
+  for (const [k, v] of Object.entries(changes)) {
+    if (v === null || v === '') u.searchParams.delete(k);
+    else u.searchParams.set(k, v);
+  }
+  u.searchParams.delete('page');
+  return u.pathname + (u.search ? u.search : '');
 }
 
 const slug = (s: string) =>
@@ -34,14 +68,35 @@ export default function Find(props: Props) {
   const { results, total, page, perPage } = props;
   const tradeName = (s: string | null) => props.trades.find((t) => t.slug === s)?.name ?? '';
   const more = (p: number) => {
-    const u = new URLSearchParams({
-      q: props.q,
-      area: props.area,
-      trade: props.trade ?? '',
-      page: String(p),
-    });
-    return `/find?${u.toString()}`;
+    const u = new URL(typeof window === 'undefined' ? 'https://x/find' : window.location.href);
+    u.searchParams.set('page', String(p));
+    return u.pathname + u.search;
   };
+  const f = props.filters;
+  const saved = useSaved();
+  const [locating, setLocating] = useState(false);
+  const [locError, setLocError] = useState<string | null>(null);
+  const go = (changes: Record<string, string | null>) => {
+    window.location.href = withQuery(changes);
+  };
+  const nearMe = async () => {
+    if (f.near) {
+      go({ lat: null, lng: null });
+      return;
+    }
+    setLocating(true);
+    setLocError(null);
+    try {
+      const p = await locate();
+      go({ lat: p.lat.toFixed(4), lng: p.lng.toFixed(4) });
+    } catch {
+      setLocError(
+        'We couldn’t get your location. Allow location for this site, or type your area above.',
+      );
+      setLocating(false);
+    }
+  };
+  const pinned = results.flatMap((c) => (c.pin ? [{ ...c, pin: c.pin }] : []));
   const quick = props.trades.slice(0, 10);
   return (
     <Site
@@ -114,6 +169,94 @@ export default function Find(props: Props) {
             </a>
           ))}
         </nav>
+        {/* Sprint 74: filters, near me, saved, map */}
+        <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filters">
+          <button
+            type="button"
+            onClick={nearMe}
+            aria-pressed={f.near}
+            disabled={locating}
+            className={chip(f.near)}
+          >
+            <LocateFixed aria-hidden className="size-4" />
+            {locating ? 'Finding you…' : 'Near me'}
+          </button>
+          <button
+            type="button"
+            aria-pressed={f.open}
+            onClick={() => go({ open: f.open ? null : '1' })}
+            className={chip(f.open)}
+          >
+            <Clock aria-hidden className="size-4" />
+            Open now
+          </button>
+          <button
+            type="button"
+            aria-pressed={f.verified}
+            onClick={() => go({ verified: f.verified ? null : '1' })}
+            className={chip(f.verified)}
+          >
+            Verified
+          </button>
+          <button
+            type="button"
+            aria-pressed={f.rated}
+            onClick={() => go({ rated: f.rated ? null : '1' })}
+            className={chip(f.rated)}
+          >
+            Rated 4+
+          </button>
+          <label className={`${chip(f.max !== null)} pr-2`}>
+            <span>Up to</span>
+            <select
+              aria-label="Highest starting price"
+              value={f.max ?? ''}
+              onChange={(e) => go({ max: e.target.value || null })}
+              className="bg-transparent font-semibold"
+            >
+              <option value="">any price</option>
+              {[100, 250, 500, 1000, 2500].map((n) => (
+                <option key={n} value={n}>
+                  {rand(n * 100)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            aria-pressed={f.saved}
+            onClick={() => go({ saved: f.saved ? null : saved.join(',') || '-' })}
+            className={chip(f.saved)}
+          >
+            <Heart aria-hidden className={`size-4 ${f.saved ? 'fill-current' : ''}`} />
+            Saved{saved.length > 0 ? ` (${saved.length})` : ''}
+          </button>
+          <span className="ml-auto inline-flex rounded-full bg-white p-1 ring-1 ring-[#D8D3EA]">
+            <button
+              type="button"
+              aria-pressed={f.view === 'list'}
+              onClick={() => go({ view: null })}
+              className={toggle(f.view === 'list')}
+            >
+              <List aria-hidden className="size-4" />
+              List
+            </button>
+            <button
+              type="button"
+              aria-pressed={f.view === 'map'}
+              onClick={() => go({ view: 'map' })}
+              className={toggle(f.view === 'map')}
+            >
+              <MapIcon aria-hidden className="size-4" />
+              Map
+            </button>
+          </span>
+        </div>
+        {locError && (
+          <p role="alert" className="mt-2 text-sm text-[#9A3412]">
+            {locError}
+          </p>
+        )}
       </div>
 
       <section className="mx-auto max-w-6xl px-5 pt-8 pb-20 sm:px-8">
@@ -121,15 +264,42 @@ export default function Find(props: Props) {
           <p className="text-[#4D4766]" role="status">
             {total === 0
               ? 'No businesses found yet — try fewer words or a nearby town.'
-              : `${total} ${total === 1 ? 'business' : 'businesses'} · most trusted first`}
+              : `${total} ${total === 1 ? 'business' : 'businesses'} · ${f.near ? 'nearest first' : 'most trusted first'}`}
+            {f.near && (
+              <span className="block text-sm">
+                Near me shows businesses that have put their pin on the map, up to 100 km away.
+              </span>
+            )}
           </p>
           <a href="#trust" className="text-sm font-semibold text-[#5A39D8] underline">
             How the Trust Score works
           </a>
         </div>
+        {f.view === 'map' && (
+          <div className="mt-5">
+            <ShopMap
+              style={props.mapStyle}
+              label="Map of the businesses found"
+              className="h-[60vh] min-h-[360px]"
+              markers={pinned.map((c) => ({
+                lat: c.pin.lat,
+                lng: c.pin.lng,
+                label: c.name,
+                sub: [c.trade, c.km != null ? `${c.km} km` : null].filter(Boolean).join(' · '),
+                href: `/b/${c.handle}`,
+              }))}
+            />
+            {pinned.length < results.length && (
+              <p className="mt-2 text-sm text-[#4D4766]">
+                {results.length - pinned.length} of these haven’t put their pin on the map yet —
+                they’re in the list below.
+              </p>
+            )}
+          </div>
+        )}
         <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((c) => (
-            <ListingCard key={c.handle} c={c} />
+            <ListingCard key={c.handle} c={c} saved={saved.includes(c.handle)} />
           ))}
         </ul>
         {total > page * perPage && (
@@ -217,7 +387,7 @@ export default function Find(props: Props) {
   );
 }
 
-function ListingCard({ c }: { c: Card }) {
+function ListingCard({ c, saved }: { c: Card; saved: boolean }) {
   const cover = c.photo ?? c.gallery[0] ?? null;
   return (
     <li className="group relative flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#E7E3F5] transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(26,20,51,.45)]">
@@ -245,6 +415,20 @@ function ListingCard({ c }: { c: Card }) {
             <TrustBadge score={c.trust} />
           )}
         </span>
+        <button
+          type="button"
+          aria-pressed={saved}
+          aria-label={saved ? `Remove ${c.name} from saved` : `Save ${c.name}`}
+          onClick={() => toggleSaved(c.handle)}
+          className="absolute top-2.5 right-2.5 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-[#BE185D] shadow"
+        >
+          <Heart aria-hidden className={`size-5 ${saved ? 'fill-current' : ''}`} />
+        </button>
+        {c.km != null && (
+          <span className="absolute right-3 bottom-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold text-[#1A1433]">
+            {c.km < 1 ? `${Math.round(c.km * 1000)} m` : `${c.km} km`} away
+          </span>
+        )}
       </div>
       <div className="relative flex flex-1 flex-col gap-2 px-5 pt-9 pb-5">
         <span className="absolute -top-8 left-5">
@@ -317,3 +501,8 @@ function ListingCard({ c }: { c: Card }) {
     </li>
   );
 }
+
+const chip = (on: boolean) =>
+  `inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold ring-1 ${on ? 'bg-[#1A1433] text-white ring-[#1A1433]' : 'bg-white text-[#1A1433] ring-[#D8D3EA] hover:bg-[#F1EEFB]'} disabled:opacity-60`;
+const toggle = (on: boolean) =>
+  `inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${on ? 'bg-[#5A39D8] text-white' : 'text-[#1A1433]'}`;

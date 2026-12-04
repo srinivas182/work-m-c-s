@@ -86,7 +86,7 @@ it('shows the owner their profile strength, where to edit each part on their web
     $url = 'http://'.config('wurk.domains.app').'/fresh-cuts/directory';
 
     $this->actingAs($owner)->get($url)->assertOk()->assertInertia(fn (Assert $p) => $p->component('Marketing::Tenant/Listing')
-        ->where('strength.percent', fn ($n) => $n >= 0 && $n < 100)->has('strength.parts', 12)
+        ->where('strength.percent', fn ($n) => $n >= 0 && $n < 100)->has('strength.parts', 13)
         ->where('links.logo', fn ($l) => str_contains((string) $l, '/website/branding'))
         ->where('links.cover', fn ($l) => str_contains((string) $l, '/website/pages/'))
         ->where('links.accreditations', null)); // this design has no accreditations section
@@ -97,13 +97,21 @@ it('shows the owner their profile strength, where to edit each part on their web
     $this->actingAs($owner)->get($url)->assertInertia(fn (Assert $p) => $p->where('links.accreditations', fn ($l) => $l !== null));
     $this->actingAs($owner)->post($url.'/sections', ['section' => 'nonsense'])->assertSessionHasErrors('section');
     $this->actingAs($owner)->post($url.'/refresh')->assertSessionHas('status');
+
+    // 74: their place on the map
+    $this->actingAs($owner)->put($url.'/pin', ['lat' => -26.2401, 'lng' => 27.9089])->assertSessionHas('status');
+    expect(Listing::query()->where('handle', 'fresh-cuts')->first()?->only(['lat', 'lng', 'pin_source']))->toBe(['lat' => -26.2401, 'lng' => 27.9089, 'pin_source' => 'owner']);
+    $this->actingAs($owner)->get($url)->assertInertia(fn (Assert $p) => $p->where('listing.pin.lat', -26.2401)->has('mapStyle'));
+    $this->actingAs($owner)->put($url.'/pin', ['lat' => 120, 'lng' => 27])->assertSessionHasErrors('lat');
+    $this->actingAs($owner)->put($url.'/pin', ['lat' => null, 'lng' => null])->assertSessionHas('status');
+    expect(Listing::query()->where('handle', 'fresh-cuts')->value('lat'))->toBeNull();
 });
 
 it('scores a complete profile at 100% and an empty one at 0%', function () {
     $full = new Listing(['logo' => '/storage/logo.png', 'summary' => str_repeat('Fresh fades and beard trims in Soweto. ', 2), 'phone' => '011 000 0000',
         'services' => [['name' => 'a', 'price' => 100, 'from' => false], ['name' => 'b', 'price' => 100, 'from' => false], ['name' => 'c', 'price' => 100, 'from' => false]],
         'hours' => array_fill(0, 7, ['opens' => '08:00', 'closes' => '17:00']),
-        'profile' => ['own_cover' => true, 'own_photos' => 8, 'highlights' => ['x', 'y'], 'about' => [['t']], 'team' => [['n']], 'faqs' => [1, 2, 3], 'accreditations' => [1]]]);
+        'lat' => -26.2, 'lng' => 28.0, 'profile' => ['own_cover' => true, 'own_photos' => 8, 'highlights' => ['x', 'y'], 'about' => [['t']], 'team' => [['n']], 'faqs' => [1, 2, 3], 'accreditations' => [1]]]);
     expect(ProfileStrength::of($full)['percent'])->toBe(100)
         ->and(ProfileStrength::of(new Listing(['services' => [], 'profile' => []]))['percent'])->toBe(0);
 });
