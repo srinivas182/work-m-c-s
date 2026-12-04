@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Http\Controllers\Tenant;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -13,6 +14,7 @@ use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\Directory;
 use Wurk\Marketing\Support\ProfileStrength;
+use Wurk\Marketing\Support\ShopLocalResults;
 use Wurk\Platform\Contracts\ProfileSections;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -36,6 +38,8 @@ final readonly class ListingController
             'mapStyle' => (string) config('wurk.maps.style'),
             // 72: how complete their profile is, and where on their website each part is edited (or added)
             'strength' => ProfileStrength::of($l),
+            // 76: what Shop Local did for them: the last 30 days against the 30 before
+            'results' => app(ShopLocalResults::class)->between(CarbonImmutable::now('Africa/Johannesburg')->subDays(29)->startOfDay(), CarbonImmutable::now('Africa/Johannesburg')),
             'links' => app()->bound(ProfileSections::class) ? app(ProfileSections::class)->links() : [],
             'url' => 'https://'.config('wurk.domains.root').'/b/'.$l->handle,
             'rootDomain' => (string) config('wurk.domains.root'),

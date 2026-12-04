@@ -148,3 +148,22 @@ export function nextFree(iso: string): string {
     timeZone: 'Africa/Johannesburg',
   });
 }
+
+/**
+ * Sprint 76: count a tap on a way to reach a business (book, WhatsApp, call, website, directions, share, save) for its
+ * owner's results — sent as the page goes, counts only.
+ */
+export function tap(
+  handle: string,
+  kind: 'book' | 'whatsapp' | 'call' | 'website' | 'directions' | 'share' | 'save',
+): void {
+  try {
+    const body = new FormData();
+    body.append('kind', kind);
+    if (!navigator.sendBeacon?.(`/b/${handle}/tap`, body)) {
+      void fetch(`/b/${handle}/tap`, { method: 'POST', body, keepalive: true }).catch(() => null);
+    }
+  } catch {
+    /* counting never gets in the way */
+  }
+}

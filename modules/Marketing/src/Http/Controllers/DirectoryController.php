@@ -15,6 +15,7 @@ use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\Directory;
+use Wurk\Marketing\Support\DirectoryStats;
 use Wurk\Marketing\Support\IndustryPages;
 use Wurk\Marketing\Support\RendersMarketingPages;
 use Wurk\Marketing\Support\SampleBusinesses;
@@ -32,6 +33,9 @@ final class DirectoryController
         $town = $city !== null ? Str::of($city)->replace('-', ' ')->title()->toString() : mb_substr(trim((string) $request->query('area', '')), 0, 80);
         $filters = self::filters($request);
         $found = $directory->search($q, $tradeSlug, $town, max(1, (int) $request->query('page', 1)), $filters);
+        if (DirectoryStats::human($request)) {
+            DirectoryStats::add(array_values(array_map('strval', $found['results']->pluck('tenant_id')->all())), 'shown'); // 76: shown in a search
+        }
         $tradeName = $tradeSlug === null ? null : IndustryPages::bySlug($tradeSlug)['name'] ?? null;
         $title = match (true) {
             $tradeName !== null && $town !== '' => "{$tradeName} in {$town}",
@@ -85,10 +89,35 @@ final class DirectoryController
         return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=86400']);
     }
 
-    public function listing(string $handle): Response|SymfonyResponse
+    /** Sprint 76: a tap on a way to reach the business (sent by the page as it goes; counts only). */
+    public function tap(Request $request, string $handle): SymfonyResponse
+    {
+        $kind = (string) $request->input('kind', '');
+        $tenant = in_array($kind, DirectoryStats::TAPS, true) && DirectoryStats::human($request)
+            ? Listing::query()->where('handle', $handle)->where('visible', true)->value('tenant_id') : null;
+        if ($tenant !== null) {
+            DirectoryStats::add([(string) $tenant], $kind);
+        }
+
+        return response()->noContent();
+    }
+
+    /** Sprint 76: links to the business's own website say they came from Shop Local (its visitors, bookings and orders are credited to it). */
+    private static function tagged(string $url): string
+    {
+        $parts = explode('#', $url, 2);
+        $base = $parts[0];
+
+        return $base.(str_contains($base, '?') ? '&' : '?').'utm_source=shoplocal'.(isset($parts[1]) ? '#'.$parts[1] : '');
+    }
+
+    public function listing(Request $request, string $handle): Response|SymfonyResponse
     {
         abort_unless(app(Directories::class)->businessesOn(), 404); // 67: HQ's switch
         $l = Listing::query()->where('handle', $handle)->where('visible', true)->firstOrFail();
+        if (DirectoryStats::human($request)) {
+            DirectoryStats::add([(string) $l->tenant_id], 'views'); // 76
+        }
         $trade = $l->trade === null ? null : IndustryPages::bySlug($l->trade);
         $jsonLd = array_filter(['@context' => 'https://schema.org', '@type' => 'LocalBusiness', 'name' => $l->name, 'description' => $l->summary, 'url' => $l->website,
             'image' => $l->photo, 'telephone' => $l->phone ?? $l->whatsapp,
@@ -140,8 +169,8 @@ final class DirectoryController
         $wa = $sample || $l->whatsapp === null ? null : preg_replace('/\D/', '', str_starts_with(trim($l->whatsapp), '0') ? '27'.substr(trim($l->whatsapp), 1) : $l->whatsapp);
 
         return ['handle' => $l->handle, 'name' => $l->name, 'summary' => $l->summary, 'trade' => $l->trade === null ? null : (IndustryPages::bySlug($l->trade)['name'] ?? null),
-            'area' => implode(', ', array_filter([$l->suburb, $l->city])), 'photo' => $l->photo, 'website' => $l->website,
-            'book' => $l->bookable && $l->book_path !== null ? rtrim($l->website, '/').$l->book_path : null, /* 70: the website's booking page */ 'whatsapp' => $wa === null || $wa === '' ? null : 'https://wa.me/'.$wa, 'phone' => $sample ? null : $l->phone, 'sample' => $sample,
+            'area' => implode(', ', array_filter([$l->suburb, $l->city])), 'photo' => $l->photo, 'website' => self::tagged($l->website),
+            'book' => $l->bookable && $l->book_path !== null ? self::tagged(rtrim($l->website, '/').$l->book_path) : null, /* 70: the website's booking page */ 'whatsapp' => $wa === null || $wa === '' ? null : 'https://wa.me/'.$wa, 'phone' => $sample ? null : $l->phone, 'sample' => $sample,
             'rating' => $l->rating === null ? null : (float) $l->rating, 'reviews' => $l->reviews,
             'from' => collect($l->services ?? [])->where('price', '>', 0)->min('price'),
             'next' => $l->next_slot !== null && $l->next_slot->isFuture() ? $l->next_slot->toIso8601String() : null, // 35
@@ -152,7 +181,7 @@ final class DirectoryController
             'trust' => $l->trust_score, 'open' => self::openNow($l->hours),
             'pin' => $l->lat === null || $l->lng === null ? null : ['lat' => $l->lat, 'lng' => $l->lng], // 74: on the map
             /* 71: the website's own main button ("Book a free assessment", "Get a quote"), where there's no booking page */
-            'cta' => is_array($c = $l->profile['cta'] ?? null) ? ['label' => (string) $c['label'], 'url' => rtrim($l->website, '/').(string) $c['path']] : null];
+            'cta' => is_array($c = $l->profile['cta'] ?? null) ? ['label' => (string) $c['label'], 'url' => self::tagged(rtrim($l->website, '/').(string) $c['path'])] : null];
     }
 
     /**

@@ -6,6 +6,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\InteractsWithShards;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Support\Directory;
+use Wurk\Marketing\Support\DirectoryStats;
 
 uses(InteractsWithShards::class);
 
@@ -60,4 +61,23 @@ it('gives each profile a QR code and its place on the map, and lets search engin
 it('lets the map draw: its tiles and its worker are allowed', function () {
     $csp = (string) $this->get($this->root.'/find')->headers->get('Content-Security-Policy');
     expect($csp)->toMatch('#connect-src [^;]*https://tiles\.openfreemap\.org#')->toMatch('#img-src [^;]*https://tiles\.openfreemap\.org#')->toContain("worker-src 'self' blob:");
+});
+
+/* Sprint 76: what Shop Local does for each business — counts only. */
+
+it('counts searches, profile views and taps (never robots), and tags links to the business’s site', function () {
+    $ua = ['User-Agent' => 'Mozilla/5.0 (iPhone)'];
+    $this->get($this->root.'/find', $ua)->assertOk();
+    $this->get($this->root.'/b/soweto-cuts', $ua)->assertInertia(fn (Assert $p) => $p->where('listing.website', 'https://soweto-cuts.example/?utm_source=shoplocal'));
+    $this->get($this->root.'/b/soweto-cuts', ['User-Agent' => 'Googlebot/2.1'])->assertOk(); // not counted
+    $this->post($this->root.'/b/soweto-cuts/tap', ['kind' => 'whatsapp'], $ua)->assertNoContent();
+    $this->post($this->root.'/b/soweto-cuts/tap', ['kind' => 'whatsapp'], $ua)->assertNoContent();
+    $this->post($this->root.'/b/soweto-cuts/tap', ['kind' => 'nonsense'], $ua)->assertNoContent();
+    $this->post($this->root.'/b/nobody/tap', ['kind' => 'call'], $ua)->assertNoContent();
+
+    $tenant = Listing::query()->where('handle', 'soweto-cuts')->value('tenant_id');
+    $day = now('Africa/Johannesburg')->toDateString();
+    $stats = DirectoryStats::between((string) $tenant, $day, $day)['totals'];
+    expect($stats)->toMatchArray(['shown' => 1, 'views' => 1, 'whatsapp' => 2, 'call' => 0]);
+    expect(DirectoryStats::between((string) Listing::query()->where('handle', 'durban-nails')->value('tenant_id'), $day, $day)['totals']['shown'])->toBe(1);
 });

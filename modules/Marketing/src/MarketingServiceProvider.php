@@ -20,13 +20,16 @@ use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndexNowPings;
 use Wurk\Marketing\Support\InfluencerBilling;
 use Wurk\Marketing\Support\ListingPrices;
+use Wurk\Marketing\Support\ShopLocalResults;
 use Wurk\Marketing\Support\SiteSettings;
 use Wurk\Payments\Contracts\PlatformPaymentReceived;
+use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\SalesTools;
 use Wurk\Platform\Contracts\SearchPings;
 use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Events\TenantProvisioned;
 
@@ -81,6 +84,9 @@ final class MarketingServiceProvider extends ModuleServiceProvider
         }
         // WURK's sales assistant (19.5) hands over to WURK through the contact form.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(ContactWurkTool::class));
+        // 76: Reports → Shop Local, and in the owner's weekly or monthly summary: what Shop Local brought them.
+        $this->callAfterResolving(BusinessReports::class, fn (BusinessReports $r) => $r->register('shop-local', 520,
+            fn (ReportPeriod $p) => $p->forOwners || Gate::allows('reports.view') ? app(ShopLocalResults::class)->section($p) : null));
         // Today (Sprint 67): the owner's free directory listing — live, or what it still needs.
         $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('directory', 900, function (string $identityId): ?array {
             if (! app(Directories::class)->businessesOn() || ! Gate::allows('website.edit')) {

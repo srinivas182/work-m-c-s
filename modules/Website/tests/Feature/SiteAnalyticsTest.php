@@ -13,6 +13,7 @@ use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Contracts\SiteAudience;
 use Wurk\Website\Contracts\SiteTemplates;
 
 uses(InteractsWithIdentity::class, InteractsWithShards::class);
@@ -83,4 +84,12 @@ it('credits orders made on the site to where the visitor came from — never bac
     expect(array_column($site['metrics'], 'value', 'label'))->toBe(['Visitors' => 2, 'Page views' => 2, 'Orders and bookings from the site' => 1])
         ->and($site['rows']['data'])->toContain(['Google', '1', '1'])->toContain(['Direct', '1', '0'])
         ->and($site['highlights'])->toContain('Visitors from Google made the most orders and bookings.');
+});
+
+it('credits visitors from WURK’s Shop Local to it, by its links or from WURK’s own site (Sprint 76)', function () {
+    ($this->visit)('/?utm_source=shoplocal', CHROME);
+    ($this->visit)('/', CHROME.' Firefox', ['Referer' => 'https://'.config('wurk.domains.root').'/b/glow-salon']);
+    ($this->visit)('/', CHROME.' Safari', ['Referer' => 'https://www.google.com/']);
+    $from = $this->ctx->run($this->glow, fn () => app(SiteAudience::class)->fromSource(SiteAudience::SHOP_LOCAL, now()->subDay(), now()));
+    expect($from)->toBe(['visitors' => 2, 'bookings' => 0, 'orders' => 0]);
 });
