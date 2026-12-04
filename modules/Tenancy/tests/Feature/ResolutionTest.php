@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\Support\InteractsWithShards;
+use Wurk\Identity\Support\Surface;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Models\Branch;
 use Wurk\Tenancy\Models\Tenant;
@@ -69,4 +71,14 @@ it('resolves public sites by host, including custom domains', function () {
     $this->getJson('http://glowsalon.co.za/site-probe')->assertJsonPath('tenant', 'tenant-a');
 
     $this->getJson('http://unknown.example.com/site-probe')->assertNotFound();
+});
+
+it('makes addresses on a business’s own domain for the visitor on it, and treats it as its customers’ address (Sprint 73)', function () {
+    $this->a->domains()->create(['host' => 'glowsalon.co.za', 'type' => 'custom', 'verified_at' => now()]);
+    Route::tenantSite(function () {
+        Route::get('/where', fn (Request $r) => ['to' => url('/account'), 'surface' => Surface::of($r)]);
+    });
+    Route::getRoutes()->refreshNameLookups();
+    $this->getJson('http://glowsalon.co.za/where')->assertJson(['to' => 'http://glowsalon.co.za/account', 'surface' => 'portal']);
+    $this->getJson('http://tenant-a.'.config('wurk.domains.root').'/where')->assertJson(['to' => 'http://tenant-a.'.config('wurk.domains.root').'/account', 'surface' => 'portal']);
 });
