@@ -644,7 +644,15 @@ export default function AiAdmin({
  */
 function HealthCard({ failures }: { failures: NonNullable<Props['failures']> }) {
   const [results, setResults] = useState<
-    { task: string; provider: string; model: string; ok: boolean; reason: string | null; ms: number }[] | null
+    | {
+        task: string;
+        provider: string;
+        model: string;
+        ok: boolean;
+        reason: string | null;
+        ms: number;
+      }[]
+    | null
   >(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -683,7 +691,9 @@ function HealthCard({ failures }: { failures: NonNullable<Props['failures']> }) 
           <ul className="grid gap-2 text-sm" aria-label={__('Test results')}>
             {results.map((t) => (
               <li key={t.task} className="flex flex-wrap items-baseline gap-x-2">
-                <Badge tone={t.ok ? 'success' : 'danger'}>{t.ok ? __('Working') : __('Failing')}</Badge>
+                <Badge tone={t.ok ? 'success' : 'danger'}>
+                  {t.ok ? __('Working') : __('Failing')}
+                </Badge>
                 <span className="font-medium">{__(t.task)}</span>
                 <span className="text-fg-muted">
                   {t.provider} · {t.model}
