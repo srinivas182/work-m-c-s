@@ -42,7 +42,7 @@ final class ScreensCommand extends Command
         'website.public.robots' => 'text', 'website.public.indexnow' => 'text: the IndexNow key (28.4)', 'marketing.indexnow' => 'text: the IndexNow key (28.4)',
         'marketing.robots' => 'text (28.4)', 'marketing.sitemap' => 'XML (28.4)', 'marketing.llms' => 'text (28.4)', 'help.robots' => 'text (28.4)', 'help.sitemap' => 'XML (28.4)', 'platform.i18n' => 'script: a language’s translations (24.1)', 'website.public.sitemap' => 'XML', 'website.public.llms' => 'text',
         'portal.handoff' => 'redirect', 'portal.id-qr' => 'image', 'portal.qr' => 'image', 'portal.my-data' => 'JSON download', 'portal.wallet-pass' => 'wallet file',
-        'agent.demo.qr' => 'image', 'agent.qr' => 'image', 'admin.agents.qr' => 'image', 'tenant.referrals.qr' => 'image',
+        'agent.demo.qr' => 'image', 'agent.qr' => 'image', 'marketing.listing.qr' => 'image', 'admin.agents.qr' => 'image', 'tenant.referrals.qr' => 'image',
         'admin.agents.payouts.csv' => 'CSV', 'admin.metrics.export' => 'CSV', 'admin.reconciliation.export' => 'CSV', 'admin.health.export' => 'CSV',
         'tenant.contacts.export' => 'CSV', 'tenant.shifts.export' => 'CSV: team earnings (26.4)', 'tenant.credits.statement' => 'CSV', 'tenant.reports.export' => 'CSV/PDF', 'tenant.data.download' => 'ZIP',
         'admin.businesses.invoice' => 'PDF', 'tenant.billing.invoice' => 'PDF', 'tenant.billing.credit-note' => 'PDF',

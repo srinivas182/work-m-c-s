@@ -27,6 +27,9 @@ final readonly class Directory
 {
     public const PER_PAGE = 20;
 
+    /** Open now and nearest are worked out over at most this many matches (74). */
+    public const SCAN = 3000;
+
     public function __construct(private TenantContext $context, private TenantDirectory $tenants, private Entitlements $entitlements) {}
 
     /** Brings one business's listing in step with its website (call inside or outside its context). */
@@ -53,6 +56,7 @@ final readonly class Directory
                 'summary' => $facts['description'] === '' ? null : mb_substr($facts['description'], 0, 300),
                 'phone' => $facts['contact']['phone'] ?: null, 'whatsapp' => $facts['contact']['whatsapp'] ?: null,
                 'website' => 'https://'.$host.'/', 'photo' => $facts['image'], 'services' => $services,
+                'price_from' => ($min = collect($services)->where('price', '>', 0)->min('price')) === null ? null : (int) round((float) $min), // 74: for the price filter
                 'rating' => $reviews['average'], 'reviews' => (int) $reviews['count'],
                 'bookable' => $bookable = $this->entitlements->entitled($tenant->tenantId(), 'bookings'),
                 'next_slot' => $bookable && app()->bound(NextOpening::class) ? app(NextOpening::class)->next() : null,
@@ -106,11 +110,14 @@ final readonly class Directory
     }
 
     /**
-     * Search: words in the name, trade, services or area; a trade; a town. The most trusted first (Trust Score).
+     * Shop Local's search: words, an industry and a town (34), most trusted first (70), and Sprint 74's filters — open
+     * now, verified, rated 4+, a highest "from" price, saved businesses — or nearest first ("near me": only businesses
+     * that have placed themselves on the map, within about 100 km, with how far each is).
      *
-     * @return array{total: int, results: Collection<int, Listing>}
+     * @param  array{open?: bool, verified?: bool, rated?: bool, max?: int|null, saved?: list<string>|null, near?: array{0: float, 1: float}|null}  $filters  max in cents
+     * @return array{total: int, results: Collection<int, Listing>, km: array<string, float>}
      */
-    public function search(string $q, ?string $trade, ?string $city, int $page = 1): array
+    public function search(string $q, ?string $trade, ?string $city, int $page = 1, array $filters = []): array
     {
         $query = Listing::query()->where('visible', true);
         $words = array_slice(array_filter(preg_split('/\s+/', mb_strtolower(trim($q))) ?: [], fn ($w) => mb_strlen($w) >= 2), 0, 6);
@@ -124,12 +131,89 @@ final readonly class Directory
             $c = '%'.addcslashes(mb_strtolower(trim($city)), '%_\\').'%';
             $query->where(fn ($w) => $w->whereRaw('lower(city) like ?', [$c])->orWhereRaw('lower(suburb) like ?', [$c]));
         }
-        $total = (clone $query)->count();
-        // 70: the most trusted first (the Trust Score weighs ratings by how many reviews they have).
-        $results = $query->orderByDesc('trust_score')->orderByRaw('rating is null')->orderByDesc('rating')->orderByRaw('summary is null')->orderBy('name')
-            ->forPage(max(1, $page), self::PER_PAGE)->get();
+        if ($filters['verified'] ?? false) {
+            $query->where('verified', true);
+        }
+        if ($filters['rated'] ?? false) {
+            $query->where(fn ($w) => $w->where('rating', '>=', 4)->orWhere('google_rating', '>=', 4));
+        }
+        if (($max = $filters['max'] ?? null) !== null && $max > 0) {
+            $query->whereNotNull('price_from')->where('price_from', '<=', $max);
+        }
+        if (($saved = $filters['saved'] ?? null) !== null) {
+            $query->whereIn('handle', array_slice($saved, 0, 100));
+        }
+        $near = $filters['near'] ?? null;
+        if ($near !== null) {
+            [$lat, $lng] = $near;
+            $dLng = 1.0 / max(0.2, cos(deg2rad($lat))); // about 100 km either way
+            $query->whereNotNull('lat')->whereBetween('lat', [$lat - 0.9, $lat + 0.9])->whereBetween('lng', [$lng - 0.9 * $dLng, $lng + 0.9 * $dLng]);
+        }
+        $open = (bool) ($filters['open'] ?? false);
+        $ordered = fn ($b) => $b->orderByDesc('trust_score')->orderByRaw('rating is null')->orderByDesc('rating')->orderByRaw('summary is null')->orderBy('name');
+        $page = max(1, $page);
 
-        return ['total' => $total, 'results' => $results];
+        // Open now and nearest are worked out per business, over at most a few thousand matches; the rest in the database.
+        if ($open || $near !== null) {
+            $all = $ordered($query)->limit(self::SCAN)->get();
+            if ($open) {
+                $all = $all->filter(fn (Listing $l) => (self::openAt($l->hours)['open'] ?? false) === true);
+            }
+            $km = [];
+            if ($near !== null) {
+                foreach ($all as $l) {
+                    $km[$l->handle] = round(self::km($near[0], $near[1], (float) $l->lat, (float) $l->lng), 1);
+                }
+                $all = $all->filter(fn (Listing $l) => $km[$l->handle] <= 100)->sortBy(fn (Listing $l) => $km[$l->handle]);
+            }
+            $all = $all->values();
+
+            return ['total' => $all->count(), 'results' => $all->forPage($page, self::PER_PAGE)->values(), 'km' => array_intersect_key($km, $all->keyBy('handle')->all())];
+        }
+        $total = (clone $query)->count();
+
+        return ['total' => $total, 'results' => $ordered($query)->forPage($page, self::PER_PAGE)->get(), 'km' => []];
+    }
+
+    /** Distance in km between two points (haversine). */
+    public static function km(float $lat1, float $lng1, float $lat2, float $lng2): float
+    {
+        $dLat = deg2rad($lat2 - $lat1);
+        $dLng = deg2rad($lng2 - $lng1);
+        $a = sin($dLat / 2) ** 2 + cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * sin($dLng / 2) ** 2;
+
+        return 6371.0 * 2 * atan2(sqrt($a), sqrt(1 - $a));
+    }
+
+    /**
+     * Whether a business is open now, from its confirmed opening hours (Monday first), in South African time.
+     *
+     * @param  list<array{opens: string, closes: string}>|null  $hours
+     * @return array{open: bool, text: string}|null
+     */
+    public static function openAt(?array $hours): ?array
+    {
+        if ($hours === null || count($hours) < 7) {
+            return null;
+        }
+        $now = now('Africa/Johannesburg');
+        $today = $hours[$now->dayOfWeekIso - 1];
+        $time = $now->format('H:i');
+        if ($today['opens'] !== '' && $today['closes'] !== '' && $time >= $today['opens'] && $time < $today['closes']) {
+            return ['open' => true, 'text' => 'Open until '.$today['closes']];
+        }
+        if ($today['opens'] !== '' && $time < $today['opens']) {
+            return ['open' => false, 'text' => 'Opens '.$today['opens']];
+        }
+        for ($d = 1; $d <= 7; $d++) {
+            $day = $now->copy()->addDays($d);
+            $h = $hours[$day->dayOfWeekIso - 1];
+            if ($h['opens'] !== '') {
+                return ['open' => false, 'text' => 'Opens '.($d === 1 ? 'tomorrow' : $day->format('l')).' '.$h['opens']];
+            }
+        }
+
+        return null;
     }
 
     /**

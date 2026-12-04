@@ -35,6 +35,7 @@ Route::domain((string) config('wurk.domains.root'))->group(function (): void {
     Route::get('/find', [DirectoryController::class, 'find'])->name('marketing.find'); // 34
     Route::get('/find/{trade}/{city}', [DirectoryController::class, 'find'])->whereIn('trade', array_values(IndustryPages::slugs()))->where('city', '[a-z0-9-]{2,80}')->name('marketing.find.place');
     Route::get('/b/{handle}', [DirectoryController::class, 'listing'])->where('handle', '[a-z0-9-]{2,63}')->name('marketing.listing');
+    Route::get('/b/{handle}/qr.svg', [DirectoryController::class, 'qr'])->where('handle', '[a-z0-9-]{2,63}')->middleware('throttle:60,1')->name('marketing.listing.qr'); // 74: print it, stick it up
     Route::get('/influencers', [InfluencersController::class, 'index'])->name('marketing.influencers'); // 69
     Route::get('/influencers/{slug}', [InfluencersController::class, 'show'])->where('slug', '[a-z0-9-]{1,80}')->name('marketing.influencer');
     Route::get('/guides', [MarketingController::class, 'guides'])->name('marketing.guides'); // 32
@@ -113,6 +114,7 @@ Route::tenant(function (): void {
         Route::put('/', [ListingController::class, 'save'])->name('.save');
         Route::post('/sections', [ListingController::class, 'addSection'])->middleware('throttle:30,1')->name('.section'); // 72
         Route::post('/refresh', [ListingController::class, 'refresh'])->middleware('throttle:10,1')->name('.refresh'); // 72
+        Route::put('/pin', [ListingController::class, 'pin'])->middleware('throttle:20,1')->name('.pin'); // 74
     });
     // Marketing → Influencers (Sprint 69, Grow and Pro).
     Route::middleware(['entitled:influencer-directory', 'permission:referrals.manage'])->prefix('influencers')->name('tenant.influencers')->group(function (): void {

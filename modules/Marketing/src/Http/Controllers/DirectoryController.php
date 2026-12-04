@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Http\Controllers;
 
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Response;
@@ -26,7 +30,8 @@ final class DirectoryController
         $q = mb_substr(trim((string) $request->query('q', '')), 0, 80);
         $tradeSlug = $trade ?? (is_string($request->query('trade')) && IndustryPages::bySlug((string) $request->query('trade')) ? (string) $request->query('trade') : null);
         $town = $city !== null ? Str::of($city)->replace('-', ' ')->title()->toString() : mb_substr(trim((string) $request->query('area', '')), 0, 80);
-        $found = $directory->search($q, $tradeSlug, $town, max(1, (int) $request->query('page', 1)));
+        $filters = self::filters($request);
+        $found = $directory->search($q, $tradeSlug, $town, max(1, (int) $request->query('page', 1)), $filters);
         $tradeName = $tradeSlug === null ? null : IndustryPages::bySlug($tradeSlug)['name'] ?? null;
         $title = match (true) {
             $tradeName !== null && $town !== '' => "{$tradeName} in {$town}",
@@ -41,10 +46,43 @@ final class DirectoryController
         return $this->page('Marketing::Find', [
             'title' => $title, 'q' => $q, 'trade' => $tradeSlug, 'area' => $town, 'total' => $found['total'],
             'page' => max(1, (int) $request->query('page', 1)), 'perPage' => Directory::PER_PAGE,
-            'results' => $found['results']->map(fn (Listing $l) => self::card($l))->all(),
+            'results' => $found['results']->map(fn (Listing $l) => [...self::card($l), 'km' => $found['km'][$l->handle] ?? null])->all(),
+            // 74: the filters in use, and the map
+            'filters' => ['open' => $filters['open'], 'verified' => $filters['verified'], 'rated' => $filters['rated'], 'max' => $filters['max'] === null ? null : intdiv($filters['max'], 100),
+                'saved' => $filters['saved'] !== null, 'near' => $filters['near'] !== null, 'view' => $request->query('view') === 'map' ? 'map' : 'list'],
+            'mapStyle' => (string) config('wurk.maps.style'),
             'trades' => array_map(fn (array $p) => ['slug' => $p['slug'], 'name' => $p['name']], IndustryPages::all()),
             'popular' => array_slice(array_values(array_filter($directory->places(), fn ($p) => $p['trade'] !== null)), 0, 24),
         ]);
+    }
+
+    /**
+     * Sprint 74's filters from the address: ?open=1&verified=1&rated=1&max=300 (rand)&saved=a,b&lat=…&lng=… — all
+     * optional, bounded.
+     *
+     * @return array{open: bool, verified: bool, rated: bool, max: int|null, saved: list<string>|null, near: array{0: float, 1: float}|null}
+     */
+    private static function filters(Request $request): array
+    {
+        $on = fn (string $k): bool => in_array((string) $request->query($k), ['1', 'true', 'on'], true);
+        $max = (int) $request->query('max', 0);
+        $saved = is_string($s = $request->query('saved')) ? array_values(array_filter(array_slice(explode(',', $s), 0, 100), fn ($h) => preg_match('/^[a-z0-9-]{1,63}$/', $h) === 1)) : null;
+        $lat = $request->query('lat');
+        $lng = $request->query('lng');
+        $near = is_numeric($lat) && is_numeric($lng) && abs((float) $lat) <= 90 && abs((float) $lng) <= 180 ? [round((float) $lat, 4), round((float) $lng, 4)] : null;
+
+        return ['open' => $on('open'), 'verified' => $on('verified'), 'rated' => $on('rated'), 'max' => $max > 0 ? min($max, 1_000_000) * 100 : null,
+            'saved' => $saved, 'near' => $near];
+    }
+
+    /** Sprint 74: a QR code to a business's Shop Local profile — for its counter, flyers and vehicles. */
+    public function qr(string $handle): SymfonyResponse
+    {
+        abort_unless(app(Directories::class)->businessesOn(), 404);
+        Listing::query()->where('handle', $handle)->where('visible', true)->firstOrFail();
+        $svg = (new Writer(new ImageRenderer(new RendererStyle(480, 2), new SvgImageBackEnd)))->writeString(route('marketing.listing', ['handle' => $handle]));
+
+        return response($svg, 200, ['Content-Type' => 'image/svg+xml', 'Cache-Control' => 'public, max-age=86400']);
     }
 
     public function listing(string $handle): Response|SymfonyResponse
@@ -55,13 +93,16 @@ final class DirectoryController
         $jsonLd = array_filter(['@context' => 'https://schema.org', '@type' => 'LocalBusiness', 'name' => $l->name, 'description' => $l->summary, 'url' => $l->website,
             'image' => $l->photo, 'telephone' => $l->phone ?? $l->whatsapp,
             'address' => $l->city === null ? null : ['@type' => 'PostalAddress', 'addressLocality' => $l->city, 'streetAddress' => $l->suburb, 'addressCountry' => 'ZA'],
+            'geo' => $l->lat === null ? null : ['@type' => 'GeoCoordinates', 'latitude' => $l->lat, 'longitude' => $l->lng], // 74
             'aggregateRating' => $l->rating === null || $l->reviews === 0 ? null : ['@type' => 'AggregateRating', 'ratingValue' => (string) $l->rating, 'reviewCount' => $l->reviews],
         ]);
 
         $page = $this->page('Marketing::Listing', ['listing' => [...self::card($l), 'services' => $l->services ?? [], 'hours' => $l->hours,
             'trustParts' => array_map(fn (array $p) => ['label' => $p['label'], 'points' => $p['points'], 'max' => $p['max']], $l->trust ?? []),
-            'map' => $l->suburb !== null || $l->city !== null ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(implode(', ', array_filter([$l->name, $l->suburb, $l->city]))) : null,
-            'tradeName' => $trade['name'] ?? null, 'tradeSlug' => $trade['slug'] ?? null, 'profile' => self::profile($l)]], jsonLd: SampleBusinesses::isSample($l->handle) ? [] : [$jsonLd]);
+            'map' => $l->lat !== null && $l->lng !== null ? 'https://www.google.com/maps/dir/?api=1&destination='.$l->lat.','.$l->lng // 74: to its pin
+                : ($l->suburb !== null || $l->city !== null ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode(implode(', ', array_filter([$l->name, $l->suburb, $l->city]))) : null),
+            'tradeName' => $trade['name'] ?? null, 'tradeSlug' => $trade['slug'] ?? null, 'profile' => self::profile($l),
+            'url' => route('marketing.listing', ['handle' => $l->handle]), 'qr' => route('marketing.listing.qr', ['handle' => $l->handle])], 'mapStyle' => (string) config('wurk.maps.style')], jsonLd: SampleBusinesses::isSample($l->handle) ? [] : [$jsonLd]);
 
         // A sample business (67) is marked as one, never described to search engines and never indexed.
         if (! SampleBusinesses::isSample($l->handle)) {
@@ -109,6 +150,7 @@ final class DirectoryController
             'google' => $l->google_rating === null && $l->google_url === null ? null : ['rating' => $l->google_rating === null ? null : (float) $l->google_rating,
                 'count' => $l->google_reviews, 'url' => $l->google_url, 'verified' => $l->google_verified],
             'trust' => $l->trust_score, 'open' => self::openNow($l->hours),
+            'pin' => $l->lat === null || $l->lng === null ? null : ['lat' => $l->lat, 'lng' => $l->lng], // 74: on the map
             /* 71: the website's own main button ("Book a free assessment", "Get a quote"), where there's no booking page */
             'cta' => is_array($c = $l->profile['cta'] ?? null) ? ['label' => (string) $c['label'], 'url' => rtrim($l->website, '/').(string) $c['path']] : null];
     }
@@ -121,26 +163,6 @@ final class DirectoryController
      */
     public static function openNow(?array $hours): ?array
     {
-        if ($hours === null || count($hours) < 7) {
-            return null;
-        }
-        $now = now('Africa/Johannesburg');
-        $today = $hours[$now->dayOfWeekIso - 1];
-        $time = $now->format('H:i');
-        if ($today['opens'] !== '' && $today['closes'] !== '' && $time >= $today['opens'] && $time < $today['closes']) {
-            return ['open' => true, 'text' => 'Open until '.$today['closes']];
-        }
-        if ($today['opens'] !== '' && $time < $today['opens']) {
-            return ['open' => false, 'text' => 'Opens '.$today['opens']];
-        }
-        for ($d = 1; $d <= 7; $d++) {
-            $day = $now->copy()->addDays($d);
-            $h = $hours[$day->dayOfWeekIso - 1];
-            if ($h['opens'] !== '') {
-                return ['open' => false, 'text' => 'Opens '.($d === 1 ? 'tomorrow' : $day->format('l')).' '.$h['opens']];
-            }
-        }
-
-        return null;
+        return Directory::openAt($hours); // 74: moved, for the open-now filter
     }
 }

@@ -32,6 +32,13 @@ return [
     'staff_mfa' => (bool) env('WURK_STAFF_MFA', true),
 
     // Malware scanning of files visitors upload (ClamAV's clamd, in its own container).
+    // Sprint 74: Shop Local's map — OpenStreetMap through OpenFreeMap (no key, no usage limit, commercial use allowed).
+    // Another provider: its style URL here, and its hosts in WURK_MAP_HOSTS (comma-separated) for the browser's policy.
+    'maps' => [
+        'style' => env('WURK_MAP_STYLE', 'https://tiles.openfreemap.org/styles/liberty'),
+        'hosts' => array_values(array_filter(array_map('trim', explode(',', (string) env('WURK_MAP_HOSTS', 'https://tiles.openfreemap.org'))))),
+    ],
+
     'clamav' => [
         'host' => env('CLAMAV_HOST', 'clamav'),
         'port' => (int) env('CLAMAV_PORT', 3310),

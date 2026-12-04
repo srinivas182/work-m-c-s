@@ -44,6 +44,10 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property bool $registered
  * @property int $trust_score
  * @property list<array{key: string, label: string, points: int, max: int, tip: string}>|null $trust
+ * @property float|null $lat 74: its pin on Shop Local's map
+ * @property float|null $lng
+ * @property string|null $pin_source owner | google | sample
+ * @property int|null $price_from its lowest published price, in cents
  */
 final class Listing extends Model implements CentralModel
 {
@@ -61,6 +65,6 @@ final class Listing extends Model implements CentralModel
     {
         return ['services' => 'array', 'reviews' => 'integer', 'bookable' => 'boolean', 'next_slot' => 'datetime', 'listed' => 'boolean', 'visible' => 'boolean', 'owner_set' => 'boolean', 'refreshed_at' => 'datetime',
             'gallery' => 'array', 'hours' => 'array', 'profile' => 'array', 'google_reviews' => 'integer', 'google_verified' => 'boolean', 'verified' => 'boolean', 'registered' => 'boolean',
-            'trust_score' => 'integer', 'trust' => 'array'];
+            'trust_score' => 'integer', 'trust' => 'array', 'lat' => 'float', 'lng' => 'float', 'price_from' => 'integer'];
     }
 }
