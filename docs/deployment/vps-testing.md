@@ -4,18 +4,18 @@ WURK's AWS accounts are waiting on AWS's identity check. Until then, the team te
 
 It runs the **same production image** as AWS. The pieces AWS would manage run next to it as containers:
 
-| Container | Does | In AWS this is |
-|---|---|---|
-| `web` | WURK itself (Octane on FrankenPHP) | ECS service `serve` |
-| `worker` | Queued jobs: emails, exports, payments, campaigns | ECS service `worker` |
-| `scheduler` | The timed jobs (about 25) | ECS service `scheduler` |
-| `ssr` | Renders WURK's marketing pages on the server | ECS service `ssr` |
-| `mysql` | Central database plus two shards (`wurk_shard_1`, `wurk_shard_2`) | RDS |
-| `redis` | Sessions, cache, queues | ElastiCache (Valkey) |
-| `meilisearch` | Search | Meilisearch |
-| `clamav` | Scans files visitors attach to forms (or share another project's, see *On a busy server*) | ECS service `clamav` |
-| `mailpit` | **Catches every email** (sign-in codes too), so testers never email real people | SES / SMTP |
-| `tunnel` | The only way in from the internet (Cloudflare Tunnel) | Load balancer + Cloudflare |
+| Container     | Does                                                                                      | In AWS this is             |
+| ------------- | ----------------------------------------------------------------------------------------- | -------------------------- |
+| `web`         | WURK itself (Octane on FrankenPHP)                                                        | ECS service `serve`        |
+| `worker`      | Queued jobs: emails, exports, payments, campaigns                                         | ECS service `worker`       |
+| `scheduler`   | The timed jobs (about 25)                                                                 | ECS service `scheduler`    |
+| `ssr`         | Renders WURK's marketing pages on the server                                              | ECS service `ssr`          |
+| `mysql`       | Central database plus two shards (`wurk_shard_1`, `wurk_shard_2`)                         | RDS                        |
+| `redis`       | Sessions, cache, queues                                                                   | ElastiCache (Valkey)       |
+| `meilisearch` | Search                                                                                    | Meilisearch                |
+| `clamav`      | Scans files visitors attach to forms (or share another project's, see _On a busy server_) | ECS service `clamav`       |
+| `mailpit`     | **Catches every email** (sign-in codes too), so testers never email real people           | SES / SMTP                 |
+| `tunnel`      | The only way in from the internet (Cloudflare Tunnel)                                     | Load balancer + Cloudflare |
 
 ### It stays apart from the other project on the server
 
@@ -43,7 +43,7 @@ If ports 8100 or 8125 are taken, pick others in step 4 (`WURK_HTTP_PORT`, `MAILP
 1. **Buy a separate domain** for testing, for example `wurktest.co.za`. Don't use a sub-domain such as `test.wurk.co.za`. Businesses get `<handle>.<domain>`, and Cloudflare's free certificate only covers one level under the domain (`*.wurktest.co.za`).
 2. In Cloudflare: **Add a domain**, choose the **Free** plan, and change the domain's nameservers at the registrar to the two Cloudflare gives you. Wait until Cloudflare says the domain is **Active**, usually within an hour.
 3. **SSL/TLS → Edge Certificates:** switch on **Always Use HTTPS**, and set **Minimum TLS Version** to 1.2.
-4. **Keep it out of search engines.** Go to **Rules → Transform Rules → Modify Response Header**, create a rule for *All incoming requests*, and **Set static** header `X-Robots-Tag` = `noindex, nofollow`.
+4. **Keep it out of search engines.** Go to **Rules → Transform Rules → Modify Response Header**, create a rule for _All incoming requests_, and **Set static** header `X-Robots-Tag` = `noindex, nofollow`.
 
 ## 2. Give the server read access to the code
 
@@ -75,13 +75,14 @@ cd /opt/wurk-test
 2. On "Install and run a connector", choose **Docker**. **Copy only the token**, the long text after `--token`. Don't run the command it shows: WURK's `tunnel` container runs the connector. Keep the token private, because it lets anyone run your tunnel.
 3. **Public hostnames.** Add three, in this order:
 
-   | Subdomain | Domain | Service |
-   |---|---|---|
+   | Subdomain | Domain           | Service                 |
+   | --------- | ---------------- | ----------------------- |
    | `mailpit` | your test domain | `HTTP` → `mailpit:8025` |
-   | *(empty)* | your test domain | `HTTP` → `web:8000` |
-   | `*` | your test domain | `HTTP` → `web:8000` |
+   | _(empty)_ | your test domain | `HTTP` → `web:8000`     |
+   | `*`       | your test domain | `HTTP` → `web:8000`     |
 
-   Use `mailpit`, not `mail`: `mail.<domain>` stays free for real email on the domain (see *Real email on the test domain* below).
+   Use `mailpit`, not `mail`: `mail.<domain>` stays free for real email on the domain (see _Real email on the test domain_ below).
+
 4. Check **DNS → Records**. If Cloudflare didn't add the wildcard record itself, add a **CNAME** with name `*`, target `<tunnel-id>.cfargotunnel.com` (the tunnel's ID is on its page) and **Proxied** switched on.
 
 ## 4. Configure
@@ -149,15 +150,15 @@ SMS and WhatsApp messages with no provider are **written to the log** instead of
 
 ## 7. Everyday use
 
-| Task | Command |
-|---|---|
-| Deploy the latest `main` (backs up first) | `scripts/vps update` (another branch: `WURK_BRANCH=develop scripts/vps update`) |
-| Is everything running? | `scripts/vps status` |
-| Logs | `scripts/vps logs` or `scripts/vps logs web worker` |
-| An artisan command | `scripts/vps artisan about` |
-| Back up now | `scripts/vps backup`. Dumps the three databases and the files to `docker/vps/backups/` and keeps 7 days |
-| Restart everything | `scripts/vps restart` |
-| Stop (data is kept) | `scripts/vps down` |
+| Task                                      | Command                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Deploy the latest `main` (backs up first) | `scripts/vps update` (another branch: `WURK_BRANCH=develop scripts/vps update`)                         |
+| Is everything running?                    | `scripts/vps status`                                                                                    |
+| Logs                                      | `scripts/vps logs` or `scripts/vps logs web worker`                                                     |
+| An artisan command                        | `scripts/vps artisan about`                                                                             |
+| Back up now                               | `scripts/vps backup`. Dumps the three databases and the files to `docker/vps/backups/` and keeps 7 days |
+| Restart everything                        | `scripts/vps restart`                                                                                   |
+| Stop (data is kept)                       | `scripts/vps down`                                                                                      |
 
 **Nightly backup:** add it to the Docker user's crontab (`crontab -e`):
 
@@ -167,11 +168,35 @@ SMS and WhatsApp messages with no provider are **written to the log** instead of
 
 Each backup is reported to Watchtower, so **Admin → System** flags a missed night.
 
-**Restore a backup:**
+**Keep a copy off this server (Sprint 78).** A backup on the same server is lost with the server. Set one line in
+`docker/vps/.env` and every backup is copied after it's taken:
 
 ```bash
-gunzip -c docker/vps/backups/<stamp>/wurk.sql.gz | docker exec -i wurk-test-mysql-1 sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" wurk'
+WURK_BACKUP_COPY_TO=backup@other-server:/backups/wurk   # rsync over SSH (set up an SSH key first)
+WURK_BACKUP_COPY_TO=rclone:b2:wurk-backups               # or any storage rclone knows: S3, Backblaze B2, Google Drive…
 ```
+
+A failed copy prints a warning; the backup on the server is still fine.
+
+**Prove a backup restores — the restore drill (Sprint 78).** Run it once a month, and after any change to the backup:
+
+```bash
+scripts/vps restore-drill            # the latest backup; or: scripts/vps restore-drill 20261204-013000
+```
+
+It restores the backup into scratch databases next to the live ones (never over them) and compares every table's rows
+with live. It also checks that the files archive opens, then removes the scratch databases. A pass is recorded on
+**Admin → System**. A table with fewer rows live than in the backup is listed, so you can check whether that was
+expected.
+
+**Restore a backup (puts it back over the live site):**
+
+```bash
+scripts/vps restore 20261204-013000
+```
+
+It asks you to type the domain, takes a backup of now first (so it can be undone), stops the app, restores the three
+databases and the uploaded files, starts the app and waits until it's healthy.
 
 Do the same for `wurk_shard_1` and `wurk_shard_2`. For uploaded files:
 
@@ -186,14 +211,14 @@ The team may want real mailboxes on the test domain, e.g. for applying to paymen
 1. In WHM, create a cPanel account for the domain, then create the mailboxes in cPanel → **Email Accounts**.
 2. In Cloudflare **DNS**, add these records, all **DNS only** (grey cloud). Specific names take precedence over the tunnel's `*` record.
 
-   | Type | Name | Content |
-   |---|---|---|
-   | A | `mail` | the server's IP |
-   | A | `webmail` | the server's IP |
-   | MX | `@` | `mail.<domain>`, priority 0 |
-   | TXT | `@` | `v=spf1 ip4:<server IP> ~all` |
-   | TXT | `default._domainkey` | the DKIM value from cPanel → **Email Deliverability** |
-   | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:<a mailbox>` |
+   | Type | Name                 | Content                                               |
+   | ---- | -------------------- | ----------------------------------------------------- |
+   | A    | `mail`               | the server's IP                                       |
+   | A    | `webmail`            | the server's IP                                       |
+   | MX   | `@`                  | `mail.<domain>`, priority 0                           |
+   | TXT  | `@`                  | `v=spf1 ip4:<server IP> ~all`                         |
+   | TXT  | `default._domainkey` | the DKIM value from cPanel → **Email Deliverability** |
+   | TXT  | `_dmarc`             | `v=DMARC1; p=none; rua=mailto:<a mailbox>`            |
 
 3. In cPanel → **Email Routing**, choose **Local Mail Exchanger**.
 4. Run AutoSSL in WHM so `mail.` and `webmail.` get certificates. Webmail is then at `https://webmail.<domain>`.
