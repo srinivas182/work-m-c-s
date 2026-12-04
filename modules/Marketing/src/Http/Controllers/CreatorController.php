@@ -15,10 +15,12 @@ use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\Accounts;
 use Wurk\Identity\Contracts\Verification;
+use Wurk\Marketing\Models\Collaboration;
 use Wurk\Marketing\Models\Influencer;
 use Wurk\Marketing\Models\InfluencerPayment;
 use Wurk\Marketing\Models\InfluencerPlan;
 use Wurk\Marketing\Models\InfluencerRequest;
+use Wurk\Marketing\Support\CreatorCollaborations;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\InfluencerBilling;
 use Wurk\Marketing\Support\InfluencerProfile;
@@ -31,7 +33,7 @@ use Wurk\Marketing\Support\Influencers;
  */
 final readonly class CreatorController
 {
-    public function __construct(private Influencers $influencers, private InfluencerBilling $billing) {}
+    public function __construct(private Influencers $influencers, private InfluencerBilling $billing, private CreatorCollaborations $collabs) {}
 
     /**
      * @param  array{amount_cents: int, until: CarbonImmutable}  $q
@@ -72,7 +74,52 @@ final readonly class CreatorController
             'niches' => Influencer::NICHES, 'platforms' => Influencer::PLATFORMS,
             'directoryOn' => app(Directories::class)->influencersOn(),
             'publicUrl' => 'https://'.config('wurk.domains.root').'/influencers/'.$i->slug,
+            // 77: paid collaborations: briefs to answer, work to deliver, what WURK pays them
+            'collaborations' => Collaboration::query()->where('influencer_id', $i->id)->whereNotIn('status', ['declined', 'cancelled'])->latest()->limit(50)->get()
+                ->map(fn (Collaboration $c) => ['id' => $c->id, 'business' => $c->business_name, 'title' => $c->title, 'deliverables' => $c->deliverables, 'brief' => $c->brief,
+                    'due_on' => $c->due_on->toDateString(), 'price_cents' => $c->price_cents, 'payout_cents' => $c->payoutCents(), 'counter_cents' => $c->counter_cents,
+                    'status' => $c->status, 'delivery' => $c->delivery ?? [], 'changes_asked' => $c->changes_asked,
+                    'link' => $this->collabs->link($c),
+                    'paid_out_at' => $c->paid_out_at?->toIso8601String()])->all(),
+            'earned' => (int) Collaboration::query()->where('influencer_id', $i->id)->where('status', 'paid_out')->get()->sum(fn (Collaboration $c) => $c->payoutCents()),
+            'feePercent' => CreatorCollaborations::feeBp() / 100,
         ]);
+    }
+
+    public function collabAccept(string $collaboration): RedirectResponse
+    {
+        $this->collabs->accept($this->collab($collaboration), $this->mine());
+
+        return back()->with('status', 'Accepted. Once they’ve paid WURK, you’ll get a message to start.');
+    }
+
+    public function collabDecline(string $collaboration): RedirectResponse
+    {
+        $this->collabs->decline($this->collab($collaboration), $this->mine());
+
+        return back()->with('status', 'Declined.');
+    }
+
+    public function collabCounter(Request $request, string $collaboration): RedirectResponse
+    {
+        $d = $request->validate(['price' => ['required', 'numeric', 'min:100', 'max:200000'], 'note' => ['nullable', 'string', 'max:300']]);
+        $this->collabs->counter($this->collab($collaboration), $this->mine(), (int) round((float) $d['price'] * 100), isset($d['note']) ? strip_tags($d['note']) : null);
+
+        return back()->with('status', 'Sent. If they agree to your price, they pay and you start.');
+    }
+
+    public function collabDeliver(Request $request, string $collaboration): RedirectResponse
+    {
+        $d = $request->validate(['links' => ['required', 'array', 'min:1', 'max:10'], 'links.*' => ['required', 'url:https', 'max:500'], 'note' => ['nullable', 'string', 'max:600']],
+            ['links.*.url' => 'Each link must be the full address of the post, starting with https://']);
+        $this->collabs->deliver($this->collab($collaboration), $this->mine(), array_values($d['links']), isset($d['note']) ? strip_tags($d['note']) : null);
+
+        return back()->with('status', 'Sent for approval. They have 7 days; then it’s approved for them and WURK pays you.');
+    }
+
+    private function collab(string $id): Collaboration
+    {
+        return Collaboration::query()->where('influencer_id', $this->mine()->id)->findOrFail($id);
     }
 
     /** A code to the phone or email HQ entered — sent only when it belongs to an influencer; the answer never says which. */

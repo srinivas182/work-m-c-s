@@ -9,6 +9,7 @@ use Wurk\Marketing\Http\Controllers\Admin\InfluencersController as AdminInfluenc
 use Wurk\Marketing\Http\Controllers\Admin\SiteController;
 use Wurk\Marketing\Http\Controllers\CreatorController;
 use Wurk\Marketing\Http\Controllers\DirectoryController;
+use Wurk\Marketing\Http\Controllers\Tenant\CollaborationsController;
 use Wurk\Marketing\Http\Controllers\InfluencersController;
 use Wurk\Marketing\Http\Controllers\MarketingController;
 use Wurk\Marketing\Http\Controllers\SeoController;
@@ -72,6 +73,10 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::post('/samples', [AdminInfluencersController::class, 'samples'])->name('.samples');
     Route::delete('/samples', [AdminInfluencersController::class, 'removeSamples'])->name('.samples.remove');
     Route::post('/nominations/{nomination}', [AdminInfluencersController::class, 'nomination'])->whereUlid('nomination')->name('.nomination');
+    // 77: paid collaborations — WURK's fee, payouts and problems
+    Route::put('/collaborations/fee', [AdminInfluencersController::class, 'collabFee'])->name('.collabs.fee');
+    Route::post('/collaborations/{collaboration}/paid-out', [AdminInfluencersController::class, 'collabPaidOut'])->whereUlid('collaboration')->name('.collabs.paid-out');
+    Route::post('/collaborations/{collaboration}/settle', [AdminInfluencersController::class, 'collabSettle'])->whereUlid('collaboration')->name('.collabs.settle');
     Route::get('/{influencer}', [AdminInfluencersController::class, 'edit'])->whereUlid('influencer')->name('.edit');
     Route::put('/{influencer}', [AdminInfluencersController::class, 'update'])->whereUlid('influencer')->name('.update');
     Route::post('/{influencer}/photo', [AdminInfluencersController::class, 'photo'])->whereUlid('influencer')->name('.photo');
@@ -94,6 +99,11 @@ Route::domain((string) config('wurk.domains.my'))->middleware('web')->prefix('cr
         Route::post('/plan', [CreatorController::class, 'plan'])->middleware('throttle:10,1,creator-plan')->name('.plan');
         Route::post('/pay', [CreatorController::class, 'pay'])->middleware('throttle:10,1,creator-pay')->name('.pay');
         Route::get('/paid', [CreatorController::class, 'paid'])->middleware('throttle:30,1,creator-paid')->name('.paid');
+        // 77: paid collaborations
+        Route::post('/collaborations/{collaboration}/accept', [CreatorController::class, 'collabAccept'])->whereUlid('collaboration')->name('.collabs.accept');
+        Route::post('/collaborations/{collaboration}/decline', [CreatorController::class, 'collabDecline'])->whereUlid('collaboration')->name('.collabs.decline');
+        Route::post('/collaborations/{collaboration}/counter', [CreatorController::class, 'collabCounter'])->whereUlid('collaboration')->name('.collabs.counter');
+        Route::post('/collaborations/{collaboration}/deliver', [CreatorController::class, 'collabDeliver'])->whereUlid('collaboration')->middleware('throttle:20,1,collab-deliver')->name('.collabs.deliver');
     });
 });
 
@@ -122,6 +132,15 @@ Route::tenant(function (): void {
         Route::post('/nominate', [TenantInfluencersController::class, 'nominate'])->middleware('throttle:10,60,influencer-nominate')->name('.nominate');
         Route::post('/{influencer}/ask', [TenantInfluencersController::class, 'ask'])->whereUlid('influencer')->middleware('throttle:30,60,influencer-ask')->name('.ask');
         Route::post('/requests/{request}/withdraw', [TenantInfluencersController::class, 'withdraw'])->whereUlid('request')->name('.withdraw');
+        // 77: paid collaborations
+        Route::post('/{influencer}/collaborate', [CollaborationsController::class, 'propose'])->whereUlid('influencer')->middleware('throttle:20,60,collab-propose')->name('.collabs.propose');
+        Route::get('/collaborations/paid', [CollaborationsController::class, 'paid'])->middleware('throttle:30,1,collab-paid')->name('.collabs.paid');
+        Route::post('/collaborations/{collaboration}/take-counter', [CollaborationsController::class, 'takeCounter'])->whereUlid('collaboration')->name('.collabs.take-counter');
+        Route::post('/collaborations/{collaboration}/cancel', [CollaborationsController::class, 'cancel'])->whereUlid('collaboration')->name('.collabs.cancel');
+        Route::post('/collaborations/{collaboration}/pay', [CollaborationsController::class, 'pay'])->whereUlid('collaboration')->middleware('throttle:10,1,collab-pay')->name('.collabs.pay');
+        Route::post('/collaborations/{collaboration}/approve', [CollaborationsController::class, 'approve'])->whereUlid('collaboration')->name('.collabs.approve');
+        Route::post('/collaborations/{collaboration}/changes', [CollaborationsController::class, 'changes'])->whereUlid('collaboration')->name('.collabs.changes');
+        Route::post('/collaborations/{collaboration}/problem', [CollaborationsController::class, 'problem'])->whereUlid('collaboration')->name('.collabs.problem');
     });
 });
 

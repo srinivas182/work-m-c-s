@@ -4,19 +4,25 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Http\Controllers\Tenant;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Marketing\Models\Collaboration;
 use Wurk\Marketing\Models\Influencer;
 use Wurk\Marketing\Models\InfluencerRequest;
 use Wurk\Marketing\Models\Listing;
+use Wurk\Marketing\Support\CreatorCollaborations;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\InfluencerProfile;
 use Wurk\Marketing\Support\Influencers;
+use Wurk\Payments\Contracts\PlatformPayments;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Contracts\SiteAudience;
 
 /**
  * Marketing → Influencers (Sprint 69, Grow and Pro): find local creators WURK has approved, ask them to promote the
@@ -47,7 +53,36 @@ final readonly class InfluencersController
             'requests' => $requests->map(fn (InfluencerRequest $r) => ['id' => $r->id, 'influencer' => $names[$r->influencer_id] ?? 'Removed', 'status' => $r->status,
                 'rate_bp' => $r->rate_bp, 'new_customer_cents' => $r->new_customer_cents, 'at' => $r->created_at->toIso8601String()])->all(),
             'partnersUrl' => route('tenant.referrals'),
+            // 77: paid collaborations, and how this business can pay for one
+            'collaborations' => $this->collaborations($names),
+            'payMethods' => array_map(fn (string $p) => ['key' => $p, 'name' => app(PlatformPayments::class)->name($p)], app(PlatformPayments::class)->available()),
+            'feePercent' => CreatorCollaborations::feeBp() / 100,
         ]);
+    }
+
+    /**
+     * @param  Collection<string, string>  $names
+     * @return list<array<string, mixed>>
+     */
+    private function collaborations($names): array
+    {
+        $all = Collaboration::query()->where('tenant_id', $this->context->id())->latest()->limit(50)->get();
+        $names = $names->union(Influencer::query()->whereIn('id', $all->pluck('influencer_id'))->pluck('name', 'id'));
+        $audience = app()->bound(SiteAudience::class) ? app(SiteAudience::class) : null;
+
+        $collabs = app(CreatorCollaborations::class);
+
+        return array_values($all->map(function (Collaboration $c) use ($names, $audience, $collabs): array {
+            $from = $c->funded_at ? CarbonImmutable::instance($c->funded_at) : null;
+
+            return ['id' => $c->id, 'creator' => $names[$c->influencer_id] ?? 'Removed', 'title' => $c->title, 'deliverables' => $c->deliverables,
+                'due_on' => $c->due_on->toDateString(), 'price_cents' => $c->price_cents, 'counter_cents' => $c->counter_cents, 'counter_note' => $c->counter_note,
+                'status' => $c->status, 'delivery' => $c->delivery ?? [], 'delivery_note' => $c->delivery_note, 'changes_asked' => $c->changes_asked,
+                // the link they share: visitors and bookings from it are counted on the business's website (76)
+                'link' => $collabs->link($c),
+                'results' => $from === null || $audience === null ? null : $audience->fromSource(ucfirst(strtolower($c->source())), $from, CarbonImmutable::now()),
+                'approve_by' => $c->delivered_at?->copy()->addDays(CreatorCollaborations::APPROVE_WITHIN_DAYS)->toDateString()];
+        })->all());
     }
 
     public function ask(Request $request, string $influencer): RedirectResponse

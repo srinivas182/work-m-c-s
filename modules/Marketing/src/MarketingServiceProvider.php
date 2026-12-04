@@ -7,14 +7,18 @@ namespace Wurk\Marketing;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Wurk\Marketing\Console\ApproveOverdueCollaborationsCommand;
 use Wurk\Marketing\Console\DirectorySamplesCommand;
 use Wurk\Marketing\Console\InfluencerRenewalsCommand;
 use Wurk\Marketing\Console\InfluencerSamplesCommand;
 use Wurk\Marketing\Console\RefreshDirectoryCommand;
 use Wurk\Marketing\Console\WriteGuidesCommand;
 use Wurk\Marketing\Contracts\NearbyPrices;
+use Wurk\Marketing\Models\Collaboration;
+use Wurk\Marketing\Models\Influencer;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Sales\ContactWurkTool;
+use Wurk\Marketing\Support\CreatorCollaborations;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\HeadlineTest;
 use Wurk\Marketing\Support\IndexNowPings;
@@ -72,15 +76,20 @@ final class MarketingServiceProvider extends ModuleServiceProvider
             if ($billing->handles($e->reference)) {
                 $billing->confirm($e->reference);
             }
+            $collabs = $this->app->make(CreatorCollaborations::class); // 77: a business paid for a creator collaboration
+            if ($collabs->handles($e->reference)) {
+                $collabs->confirm($e->reference);
+            }
         });
         // 32: the day's guide drafts, early in the morning (South African time).
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
             $s->command('marketing:write-guides')->dailyAt('05:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
             $s->command('influencers:renewals')->dailyAt('08:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 69
+            $s->command('creators:approve-overdue')->dailyAt('07:40')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 77
             $s->command('marketing:directory-refresh')->dailyAt('02:40')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 34
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class, DirectorySamplesCommand::class, InfluencerSamplesCommand::class, InfluencerRenewalsCommand::class]);
+            $this->commands([WriteGuidesCommand::class, RefreshDirectoryCommand::class, DirectorySamplesCommand::class, InfluencerSamplesCommand::class, InfluencerRenewalsCommand::class, ApproveOverdueCollaborationsCommand::class]);
         }
         // WURK's sales assistant (19.5) hands over to WURK through the contact form.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(ContactWurkTool::class));
@@ -88,6 +97,25 @@ final class MarketingServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(BusinessReports::class, fn (BusinessReports $r) => $r->register('shop-local', 520,
             fn (ReportPeriod $p) => $p->forOwners || Gate::allows('reports.view') ? app(ShopLocalResults::class)->section($p) : null));
         // Today (Sprint 67): the owner's free directory listing — live, or what it still needs.
+        // 77: a paid collaboration waiting for the business: pay to start it, or look at the posts and approve them.
+        $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('collaborations', 310, function (string $identityId): ?array {
+            if (! Gate::allows('referrals.manage')) {
+                return null;
+            }
+            $waiting = Collaboration::query()->where('tenant_id', app(TenantContext::class)->id())->whereIn('status', ['accepted', 'countered', 'delivered'])->latest()->limit(5)->get();
+            if ($waiting->isEmpty()) {
+                return null;
+            }
+            $names = Influencer::query()->whereIn('id', $waiting->pluck('influencer_id'))->pluck('name', 'id');
+
+            return ['title' => __('Creator collaborations'), 'link' => ['label' => __('Open'), 'url' => route('tenant.influencers')],
+                'items' => $waiting->map(fn (Collaboration $c) => ['id' => $c->id, 'title' => match ($c->status) {
+                    'delivered' => __(':name delivered “:title” — approve it', ['name' => $names[$c->influencer_id] ?? '', 'title' => $c->title]),
+                    'countered' => __(':name suggested another price for “:title”', ['name' => $names[$c->influencer_id] ?? '', 'title' => $c->title]),
+                    default => __(':name accepted “:title” — pay to start', ['name' => $names[$c->influencer_id] ?? '', 'title' => $c->title]),
+                }, 'detail' => $c->status === 'delivered' ? __('It’s approved for you on :date if you don’t answer.', ['date' => $c->delivered_at?->copy()->addDays(CreatorCollaborations::APPROVE_WITHIN_DAYS)->format('j F')]) : null,
+                    'time' => null, 'badge' => null, 'url' => route('tenant.influencers').'#collaborations', 'actions' => []])->values()->all()];
+        }));
         $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('directory', 900, function (string $identityId): ?array {
             if (! app(Directories::class)->businessesOn() || ! Gate::allows('website.edit')) {
                 return null;

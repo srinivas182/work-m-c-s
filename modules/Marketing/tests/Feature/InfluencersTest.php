@@ -7,7 +7,9 @@ use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
+use Wurk\Marketing\Mail\CollaborationMail;
 use Wurk\Marketing\Mail\InfluencerPlanMail;
+use Wurk\Marketing\Models\Collaboration;
 use Wurk\Marketing\Models\Influencer;
 use Wurk\Marketing\Models\InfluencerPayment;
 use Wurk\Marketing\Models\InfluencerRequest;
@@ -226,4 +228,89 @@ it('lets HQ edit plans, but Free always stays free and offered', function () {
     expect(DB::table('influencer_plans')->where('key', 'creator')->value('monthly_cents'))->toBe(12900)
         ->and(DB::table('influencer_plans')->where('key', 'free')->value('monthly_cents'))->toBe(0)
         ->and((bool) DB::table('influencer_plans')->where('key', 'free')->value('active'))->toBeTrue();
+});
+
+/* Sprint 77: paid collaborations — brief, price, paid to WURK up front, delivered, approved, paid out less WURK's fee. */
+
+it('runs a paid collaboration from brief to payout, with WURK holding the money until the business approves', function () {
+    Mail::fake();
+    app(Directories::class)->set('influencers', true, null);
+    $fake = new FakeWurkPayments;
+    app()->instance(PlatformPayments::class, $fake);
+    $i = app(Influencers::class)->create('Lerato M', null, 'lerato@example.com', null);
+    completeProfile($i);
+    app(Influencers::class)->approve($i, null);
+    $creator = $this->person(['email' => 'lerato@example.com', 'phone' => '+27825550199']);
+    $i->update(['identity_id' => $creator->id]);
+    $biz = $this->app('/glow-salon/influencers');
+    $due = now()->addDays(10)->toDateString();
+
+    // The business sends a brief; the creator suggests another price; the business agrees and pays.
+    $this->actingAs($this->owner)->post("{$biz}/{$i->id}/collaborate", ['title' => 'December specials', 'deliverables' => '1 Instagram reel', 'due_on' => $due,
+        'brief' => 'Show our knotless braids and the December prices to mums in Soweto.', 'price' => 50])->assertSessionHasErrors('price'); // R100 at least
+    $this->actingAs($this->owner)->post("{$biz}/{$i->id}/collaborate", ['title' => 'December specials', 'deliverables' => '1 Instagram reel', 'due_on' => $due,
+        'brief' => 'Show our knotless braids and the December prices to mums in Soweto.', 'price' => 1500])->assertSessionHas('status');
+    $c = Collaboration::query()->sole();
+    expect($c->status)->toBe('proposed')->and($c->price_cents)->toBe(150000)->and($c->fee_bp)->toBe(1000);
+    Mail::assertSent(CollaborationMail::class, fn ($m) => $m->hasTo('lerato@example.com'));
+
+    $this->actingAs($creator)->get($this->my.'/creator')->assertInertia(fn (Assert $p) => $p->where('collaborations.0.title', 'December specials')->where('collaborations.0.payout_cents', 135000));
+    $this->actingAs($creator)->post($this->my."/creator/collaborations/{$c->id}/counter", ['price' => 1800, 'note' => 'Reels take a full day.'])->assertSessionHas('status');
+    $this->actingAs($creator)->post($this->my."/creator/collaborations/{$c->id}/deliver", ['links' => ['https://instagram.com/p/x']])->assertNotFound(); // not paid yet
+    $this->actingAs($this->owner)->post("{$biz}/collaborations/{$c->id}/take-counter")->assertSessionHas('status');
+    expect($c->refresh()->price_cents)->toBe(180000)->and($c->status)->toBe('accepted');
+    $this->actingAs($this->owner)->post("{$biz}/collaborations/{$c->id}/pay", ['provider' => 'paystack'])->assertRedirectContains('checkout.example');
+    $ref = $c->refresh()->reference;
+    expect($ref)->toStartWith('COL-')->and($fake->started[0]['amount'])->toBe(180000);
+
+    // A short payment is never accepted; the right one starts the work (from the provider's notice).
+    $fake->results[$ref] = ['paid' => true, 'amount_cents' => 100];
+    event(new PlatformPaymentReceived($ref));
+    expect($c->refresh()->status)->toBe('accepted');
+    $fake->results[$ref] = ['paid' => true, 'amount_cents' => 180000];
+    event(new PlatformPaymentReceived($ref));
+    expect($c->refresh()->status)->toBe('funded');
+    $this->actingAs($this->owner)->get("{$biz}/collaborations/paid?reference={$ref}")->assertRedirect()->assertSessionHas('status', fn ($s) => str_contains($s, 'has started'));
+
+    // Delivered; changes asked once; delivered again; approved; HQ pays it out less the fee.
+    $this->actingAs($creator)->post($this->my."/creator/collaborations/{$c->id}/deliver", ['links' => ['ftp://nope']])->assertSessionHasErrors('links.0');
+    $this->actingAs($creator)->post($this->my."/creator/collaborations/{$c->id}/deliver", ['links' => ['https://instagram.com/p/x']])->assertSessionHas('status');
+    $this->actingAs($this->owner)->post("{$biz}/collaborations/{$c->id}/changes", ['what' => 'Please show the price list in the first 3 seconds.'])->assertSessionHas('status');
+    $this->actingAs($creator)->post($this->my."/creator/collaborations/{$c->id}/deliver", ['links' => ['https://instagram.com/p/y']])->assertSessionHas('status');
+    $this->actingAs($this->owner)->post("{$biz}/collaborations/{$c->id}/changes", ['what' => 'And once more, a different song.'])->assertSessionHasErrors('changes');
+    $this->actingAs($this->owner)->get($biz)->assertInertia(fn (Assert $p) => $p->where('collaborations.0.status', 'delivered')
+        ->where('collaborations.0.link', fn ($l) => str_contains((string) $l, 'utm_source=creator-')));
+    $this->actingAs($this->owner)->post("{$biz}/collaborations/{$c->id}/approve")->assertSessionHas('status');
+    expect($c->refresh()->status)->toBe('approved');
+
+    $this->actingAs($this->admin)->get($this->admin('/influencers'))->assertInertia(fn (Assert $p) => $p->where('collaborations.0.status', 'approved')
+        ->where('collaborations.0.payout_cents', 162000)->where('collaborations.0.fee_cents', 18000)->where('collaborations.0.has_bank', true));
+    $this->actingAs($this->admin)->post($this->admin("/influencers/collaborations/{$c->id}/paid-out"), ['reference' => 'FNB 778812'])->assertSessionHas('status');
+    expect($c->refresh()->status)->toBe('paid_out');
+    $this->actingAs($creator)->get($this->my.'/creator')->assertInertia(fn (Assert $p) => $p->where('earned', 162000));
+});
+
+it('approves delivered work after 7 days without an answer, and lets HQ settle a problem', function () {
+    Mail::fake();
+    app(Directories::class)->set('influencers', true, null);
+    $i = app(Influencers::class)->create('Lerato M', null, 'lerato@example.com', null);
+    completeProfile($i);
+    app(Influencers::class)->approve($i, null);
+    $make = fn (string $status, array $more = []) => Collaboration::query()->create(['influencer_id' => $i->id, 'tenant_id' => $this->glow->id, 'business_name' => 'Glow Salon',
+        'title' => 'Reel', 'deliverables' => '1 reel', 'brief' => 'Our braids.', 'due_on' => now()->addDays(3), 'price_cents' => 100000, 'fee_bp' => 1000, 'status' => $status, ...$more]);
+    $late = $make('delivered', ['delivered_at' => now()->subDays(8)]);
+    $recent = $make('delivered', ['delivered_at' => now()->subDays(2)]);
+    $this->artisan('creators:approve-overdue')->assertSuccessful();
+    expect($late->refresh()->status)->toBe('approved')->and($recent->refresh()->status)->toBe('delivered');
+
+    $this->actingAs($this->owner)->post($this->app("/glow-salon/influencers/collaborations/{$recent->id}/problem"), ['what' => 'The video shows another salon’s name.'])->assertSessionHas('status');
+    expect($recent->refresh()->status)->toBe('disputed');
+    $this->actingAs($this->admin)->post($this->admin("/influencers/collaborations/{$recent->id}/settle"), ['outcome' => 'refund'])->assertSessionHas('status');
+    expect($recent->refresh()->status)->toBe('refunded');
+
+    // Another business's collaboration is never theirs to touch.
+    $other = $this->createTenant('kasi-cuts', name: 'Kasi Cuts');
+    $theirs = Collaboration::query()->create([...$late->only(['influencer_id', 'title', 'deliverables', 'brief', 'due_on', 'price_cents', 'fee_bp']), 'tenant_id' => $other->id,
+        'business_name' => 'Kasi Cuts', 'status' => 'delivered', 'delivered_at' => now()]);
+    $this->actingAs($this->owner)->post($this->app("/glow-salon/influencers/collaborations/{$theirs->id}/approve"))->assertNotFound();
 });

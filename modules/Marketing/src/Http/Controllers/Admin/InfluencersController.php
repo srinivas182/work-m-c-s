@@ -10,14 +10,17 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Marketing\Models\Collaboration;
 use Wurk\Marketing\Models\Influencer;
 use Wurk\Marketing\Models\InfluencerPayment;
 use Wurk\Marketing\Models\InfluencerPlan;
 use Wurk\Marketing\Models\InfluencerRequest;
+use Wurk\Marketing\Support\CreatorCollaborations;
 use Wurk\Marketing\Support\Directories;
 use Wurk\Marketing\Support\InfluencerProfile;
 use Wurk\Marketing\Support\Influencers;
 use Wurk\Marketing\Support\SampleInfluencers;
+use Wurk\Security\Contracts\PlatformSettings;
 
 /**
  * Admin → Influencers (Sprint 69): the directory's switch, every influencer (create their account, complete or check
@@ -46,8 +49,52 @@ final class InfluencersController
             'requests' => InfluencerRequest::query()->latest()->limit(20)->get()->map(fn (InfluencerRequest $r) => ['business' => $r->business_name,
                 'influencer' => Influencer::query()->whereKey($r->influencer_id)->value('name'), 'status' => $r->status, 'at' => $r->created_at->toIso8601String()])->all(),
             'nominations' => \DB::table('influencer_nominations')->where('status', 'new')->latest()->limit(50)->get()->map(fn ($n) => (array) $n)->all(),
+            // 77: paid collaborations — what WURK owes creators, problems to settle, the latest, and WURK's fee
+            'collabFeePercent' => CreatorCollaborations::feeBp() / 100,
+            'collaborations' => $this->collaborations(),
             'myUrl' => 'https://'.config('wurk.domains.my').'/creator',
         ]);
+    }
+
+    /** @return list<array<string, mixed>> owed and disputed first, then the latest */
+    private function collaborations(): array
+    {
+        $rows = Collaboration::query()->whereIn('status', ['approved', 'disputed'])->oldest('approved_at')->limit(100)->get()
+            ->concat(Collaboration::query()->whereNotIn('status', ['approved', 'disputed'])->latest()->limit(30)->get());
+        $names = Influencer::query()->whereIn('id', $rows->pluck('influencer_id'))->get(['id', 'name', 'payout'])->keyBy('id');
+
+        return array_values($rows->map(fn (Collaboration $c) => ['id' => $c->id, 'business' => $c->business_name, 'creator' => $names[$c->influencer_id]->name ?? 'Removed',
+            'creator_id' => $c->influencer_id, 'title' => $c->title, 'status' => $c->status, 'price_cents' => $c->price_cents, 'fee_cents' => $c->feeCents(), 'payout_cents' => $c->payoutCents(),
+            'has_bank' => ! empty($names[$c->influencer_id]->payout ?? null), 'problem' => $c->problem, 'delivery' => $c->delivery ?? [], 'reference' => $c->reference,
+            'approved_at' => $c->approved_at?->toIso8601String(), 'paid_out_at' => $c->paid_out_at?->toIso8601String(), 'payout_reference' => $c->payout_reference])->all());
+    }
+
+    /** Sprint 77: WURK's fee on paid collaborations (new ones; agreed ones keep theirs). */
+    public function collabFee(Request $request, AuditLog $audit): RedirectResponse
+    {
+        $percent = (float) $request->validate(['percent' => ['required', 'numeric', 'min:0', 'max:50']])['percent'];
+        app(PlatformSettings::class)->set('creators.collab_fee_bp', (int) round($percent * 100), (string) $request->user()?->getAuthIdentifier());
+        $audit->record('collaborations.fee_set', 'setting', 'creators.collab_fee_bp', ['percent' => $percent], ['platform' => true]);
+
+        return back()->with('status', "WURK’s fee on new collaborations is now {$percent}%.");
+    }
+
+    /** Sprint 77: HQ paid the creator by bank transfer (the creator's bank details are on their profile). */
+    public function collabPaidOut(Request $request, string $collaboration, CreatorCollaborations $collabs): RedirectResponse
+    {
+        $ref = (string) $request->validate(['reference' => ['required', 'string', 'max:120']])['reference'];
+        $collabs->paidOut(Collaboration::query()->findOrFail($collaboration), strip_tags($ref), (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', 'Marked paid. The creator has been told.');
+    }
+
+    /** Sprint 77: a problem settled — pay the creator, or refund the business (refund it in the payment provider's dashboard). */
+    public function collabSettle(Request $request, string $collaboration, CreatorCollaborations $collabs): RedirectResponse
+    {
+        $outcome = (string) $request->validate(['outcome' => ['required', 'in:pay,refund']])['outcome'];
+        $collabs->settle(Collaboration::query()->findOrFail($collaboration), $outcome, (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', $outcome === 'pay' ? 'Settled: the creator will be paid (it’s in “Owed to creators”).' : 'Settled: refund the business in the payment provider’s dashboard, using the payment reference.');
     }
 
     public function switch(Request $request, AuditLog $audit): RedirectResponse

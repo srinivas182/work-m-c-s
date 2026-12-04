@@ -1,4 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
+import { useState } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import {
@@ -13,7 +14,7 @@ import { PageHeader, StatCard } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import AppShell from '@/layouts/AppShell';
-import { __ } from '@/i18n';
+import { __, zar } from '@/i18n';
 
 interface Row {
   id: string;
@@ -43,6 +44,28 @@ interface Props {
     note: string | null;
   }[];
   myUrl: string;
+  /** Sprint 77 */
+  collabFeePercent?: number;
+  collaborations?: AdminCollab[];
+}
+
+interface AdminCollab {
+  id: string;
+  business: string;
+  creator: string;
+  creator_id: string;
+  title: string;
+  status: string;
+  price_cents: number;
+  fee_cents: number;
+  payout_cents: number;
+  has_bank: boolean;
+  problem: string | null;
+  delivery: { url: string }[];
+  reference: string | null;
+  approved_at: string | null;
+  paid_out_at: string | null;
+  payout_reference: string | null;
 }
 
 const TONE: Record<string, 'success' | 'warning' | 'neutral'> = {
@@ -328,7 +351,178 @@ export default function Influencers(props: Props) {
             )}
           </CardContent>
         </Card>
+        <CollabsCard items={props.collaborations ?? []} fee={props.collabFeePercent ?? 10} />
       </div>
     </AppShell>
+  );
+}
+
+/** Sprint 77: paid collaborations — WURK's fee, what's owed to creators, and problems to settle. */
+function CollabsCard({ items, fee }: { items: AdminCollab[]; fee: number }) {
+  const feeForm = useForm({ percent: String(fee) });
+  const [refs, setRefs] = useState<Record<string, string>>({});
+  const owed = items.filter((c) => c.status === 'approved');
+  const disputed = items.filter((c) => c.status === 'disputed');
+  const rest = items.filter((c) => c.status !== 'approved' && c.status !== 'disputed');
+  const rand = (cents: number) => zar(cents);
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{__('Paid collaborations')}</CardTitle>
+        <CardDescription>
+          {__(
+            'Businesses pay WURK up front; WURK pays creators by bank transfer once the work is approved. Problems come here to settle.',
+          )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-6">
+        <form
+          className="flex flex-wrap items-end gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            feeForm.put('/influencers/collaborations/fee', { preserveScroll: true });
+          }}
+        >
+          <Field label={__('WURK’s fee on new collaborations (%)')} error={feeForm.errors.percent}>
+            <Input
+              inputMode="decimal"
+              className="w-28"
+              value={feeForm.data.percent}
+              onChange={(e) => feeForm.setData('percent', e.target.value)}
+            />
+          </Field>
+          <Button type="submit" variant="secondary" loading={feeForm.processing}>
+            {__('Save')}
+          </Button>
+        </form>
+
+        <section aria-labelledby="owed-h" className="grid gap-2">
+          <h3 id="owed-h" className="font-semibold">
+            {__('Owed to creators (:n)', { n: String(owed.length) })}
+          </h3>
+          {owed.length === 0 && <p className="text-fg-muted text-sm">{__('Nothing owed.')}</p>}
+          {owed.map((c) => (
+            <form
+              key={c.id}
+              className="border-border grid gap-2 rounded-lg border p-3 text-sm sm:grid-cols-[1fr_auto] sm:items-end"
+              onSubmit={(e) => {
+                e.preventDefault();
+                router.post(
+                  `/influencers/collaborations/${c.id}/paid-out`,
+                  { reference: refs[c.id] ?? '' },
+                  { preserveScroll: true },
+                );
+              }}
+            >
+              <div className="grid gap-1">
+                <span>
+                  <span className="font-semibold">{rand(c.payout_cents)}</span> {__('to')}{' '}
+                  <Link href={`/influencers/${c.creator_id}`} className="text-link underline">
+                    {c.creator}
+                  </Link>{' '}
+                  · {c.title} · {c.business}
+                </span>
+                <span className="text-fg-muted">
+                  {__('Paid by the business :p, WURK’s fee :f.', {
+                    p: rand(c.price_cents),
+                    f: rand(c.fee_cents),
+                  })}{' '}
+                  {!c.has_bank && <Badge tone="warning">{__('No bank details yet')}</Badge>}
+                </span>
+                <Field label={__('Bank payment reference')}>
+                  <Input
+                    required
+                    value={refs[c.id] ?? ''}
+                    onChange={(e) => setRefs({ ...refs, [c.id]: e.target.value })}
+                  />
+                </Field>
+              </div>
+              <Button type="submit" size="sm">
+                {__('Mark paid')}
+              </Button>
+            </form>
+          ))}
+        </section>
+
+        <section aria-labelledby="disputed-h" className="grid gap-2">
+          <h3 id="disputed-h" className="font-semibold">
+            {__('Problems to settle (:n)', { n: String(disputed.length) })}
+          </h3>
+          {disputed.length === 0 && <p className="text-fg-muted text-sm">{__('None.')}</p>}
+          {disputed.map((c) => (
+            <div key={c.id} className="border-border grid gap-2 rounded-lg border p-3 text-sm">
+              <span>
+                <span className="font-semibold">{c.title}</span> · {c.business} → {c.creator} ·{' '}
+                {rand(c.price_cents)}{' '}
+                {c.reference && <span className="text-fg-muted">({c.reference})</span>}
+              </span>
+              <p className="bg-danger-3 rounded-md p-2">{c.problem}</p>
+              {c.delivery.length > 0 && (
+                <ul className="grid gap-1">
+                  {c.delivery.map((d) => (
+                    <li key={d.url}>
+                      <a
+                        href={d.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-link break-all underline"
+                      >
+                        {d.url}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  onClick={() =>
+                    router.post(
+                      `/influencers/collaborations/${c.id}/settle`,
+                      { outcome: 'pay' },
+                      { preserveScroll: true },
+                    )
+                  }
+                >
+                  {__('Pay the creator')}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() =>
+                    router.post(
+                      `/influencers/collaborations/${c.id}/settle`,
+                      { outcome: 'refund' },
+                      { preserveScroll: true },
+                    )
+                  }
+                >
+                  {__('Refund the business')}
+                </Button>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {rest.length > 0 && (
+          <section aria-labelledby="latest-h" className="grid gap-2">
+            <h3 id="latest-h" className="font-semibold">
+              {__('Latest')}
+            </h3>
+            <ul className="grid gap-1 text-sm">
+              {rest.map((c) => (
+                <li key={c.id}>
+                  {c.title} · {c.business} → {c.creator} · {rand(c.price_cents)} ·{' '}
+                  <Badge>{c.status}</Badge>
+                  {c.payout_reference && (
+                    <span className="text-fg-muted"> · {c.payout_reference}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </CardContent>
+    </Card>
   );
 }

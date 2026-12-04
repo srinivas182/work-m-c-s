@@ -58,6 +58,27 @@ interface Props {
   platforms: string[];
   directoryOn: boolean;
   publicUrl: string;
+  /** Sprint 77: paid collaborations */
+  collaborations?: CreatorCollab[];
+  earned?: number;
+  feePercent?: number;
+}
+
+interface CreatorCollab {
+  id: string;
+  business: string;
+  title: string;
+  deliverables: string;
+  brief: string;
+  due_on: string;
+  price_cents: number;
+  payout_cents: number;
+  counter_cents: number | null;
+  status: string;
+  delivery: { url: string }[];
+  changes_asked: string | null;
+  link: string | null;
+  paid_out_at: string | null;
 }
 
 const date = (iso: string) =>
@@ -129,6 +150,12 @@ export default function CreatorHome(props: Props) {
           )}
         </CardContent>
       </Card>
+
+      <PaidWork
+        items={props.collaborations ?? []}
+        earned={props.earned ?? 0}
+        feePercent={props.feePercent ?? 10}
+      />
 
       <Card>
         <CardHeader>
@@ -417,5 +444,241 @@ function PlanCard({ plan, planUntil, plans, methods, payments, profile }: Props)
         )}
       </CardContent>
     </Card>
+  );
+}
+
+const STEP: Record<string, string> = {
+  proposed: 'New brief — answer it',
+  countered: 'Waiting for them to agree to your price',
+  accepted: 'Waiting for them to pay',
+  funded: 'Paid — make it and add your links',
+  delivered: 'Waiting for their approval',
+  approved: 'Approved — WURK pays you within 5 working days',
+  paid_out: 'Paid to you',
+  disputed: 'WURK is looking at it',
+  refunded: 'Refunded to the business',
+};
+
+/** Sprint 77: briefs to answer, work to deliver, and what WURK has paid them. */
+function PaidWork({
+  items,
+  earned,
+  feePercent,
+}: {
+  items: CreatorCollab[];
+  earned: number;
+  feePercent: number;
+}) {
+  const [countering, setCountering] = useState<string | null>(null);
+  const [delivering, setDelivering] = useState<string | null>(null);
+  const post = (id: string, action: string, data: Record<string, unknown> = {}) =>
+    router.post(`/creator/collaborations/${id}/${action}`, data as never, { preserveScroll: true });
+  return (
+    <Card id="collaborations" className="scroll-mt-20">
+      <CardHeader>
+        <CardTitle>{__('Paid work')}</CardTitle>
+        <CardDescription>
+          {__(
+            'Businesses pay WURK before you start, so the money is there. You get the price less WURK’s :p% once they approve your posts (or 7 days after you deliver).',
+            { p: String(feePercent) },
+          )}{' '}
+          {earned > 0 && __('Paid to you so far: :r.', { r: zar(earned) })}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {items.length === 0 ? (
+          <p className="text-fg-muted text-sm">
+            {__('No paid briefs yet. Keep your profile complete and your rates up to date.')}
+          </p>
+        ) : (
+          <ul className="divide-border grid divide-y">
+            {items.map((c) => (
+              <li key={c.id} className="grid gap-2 py-4 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold">{c.title}</span>
+                  <span className="text-fg-muted">
+                    · {c.business} · {__('by :date', { date: c.due_on })}
+                  </span>
+                  <Badge
+                    tone={c.status === 'proposed' || c.status === 'funded' ? 'warning' : 'neutral'}
+                  >
+                    {__(STEP[c.status] ?? c.status)}
+                  </Badge>
+                </div>
+                <p>
+                  {__(':r — you get :you', { r: zar(c.price_cents), you: zar(c.payout_cents) })}
+                </p>
+                <p className="font-medium">{c.deliverables}</p>
+                <p className="text-fg-muted whitespace-pre-line">{c.brief}</p>
+                {c.changes_asked && c.status === 'funded' && (
+                  <p className="bg-warning-3 rounded-md p-2">
+                    {__('They asked for changes:')} {c.changes_asked}
+                  </p>
+                )}
+                {c.link && ['funded', 'delivered'].includes(c.status) && (
+                  <p>
+                    {__('Share this link in your posts, so they can see what you brought:')}{' '}
+                    <span className="font-mono break-all">{c.link}</span>
+                  </p>
+                )}
+                {c.status === 'proposed' && countering !== c.id && (
+                  <div className="flex flex-wrap gap-2">
+                    <Button size="sm" onClick={() => post(c.id, 'accept')}>
+                      {__('Accept :r', { r: zar(c.price_cents) })}
+                    </Button>
+                    <Button size="sm" variant="secondary" onClick={() => setCountering(c.id)}>
+                      {__('Suggest another price')}
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => post(c.id, 'decline')}>
+                      {__('No thanks')}
+                    </Button>
+                  </div>
+                )}
+                {countering === c.id && (
+                  <CounterForm
+                    onSend={(price, note) => {
+                      post(c.id, 'counter', { price, note });
+                      setCountering(null);
+                    }}
+                    onCancel={() => setCountering(null)}
+                  />
+                )}
+                {c.status === 'funded' &&
+                  (delivering === c.id ? (
+                    <DeliverForm
+                      onSend={(links, note) => {
+                        post(c.id, 'deliver', { links, note });
+                        setDelivering(null);
+                      }}
+                      onCancel={() => setDelivering(null)}
+                    />
+                  ) : (
+                    <Button
+                      size="sm"
+                      className="justify-self-start"
+                      onClick={() => setDelivering(c.id)}
+                    >
+                      {__('Add the links to your posts')}
+                    </Button>
+                  ))}
+                {c.delivery.length > 0 && c.status !== 'funded' && (
+                  <ul className="grid gap-1">
+                    {c.delivery.map((d) => (
+                      <li key={d.url} className="break-all">
+                        {d.url}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function CounterForm({
+  onSend,
+  onCancel,
+}: {
+  onSend: (price: string, note: string) => void;
+  onCancel: () => void;
+}) {
+  const [price, setPrice] = useState('');
+  const [note, setNote] = useState('');
+  return (
+    <form
+      className="grid gap-2 sm:grid-cols-[10rem_1fr_auto]"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(price, note);
+      }}
+    >
+      <label className="grid gap-1 text-sm font-medium">
+        {__('Your price (R)')}
+        <input
+          inputMode="decimal"
+          required
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          className="border-border h-10 rounded-md border px-2"
+        />
+      </label>
+      <label className="grid gap-1 text-sm font-medium">
+        {__('Why (optional)')}
+        <input
+          value={note}
+          maxLength={300}
+          onChange={(e) => setNote(e.target.value)}
+          className="border-border h-10 rounded-md border px-2"
+        />
+      </label>
+      <div className="flex items-end gap-2">
+        <Button type="submit" size="sm">
+          {__('Send')}
+        </Button>
+        <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
+          {__('Cancel')}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function DeliverForm({
+  onSend,
+  onCancel,
+}: {
+  onSend: (links: string[], note: string) => void;
+  onCancel: () => void;
+}) {
+  const [links, setLinks] = useState('');
+  const [note, setNote] = useState('');
+  return (
+    <form
+      className="grid gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSend(
+          links
+            .split(/\s+/)
+            .map((l) => l.trim())
+            .filter(Boolean)
+            .slice(0, 10),
+          note,
+        );
+      }}
+    >
+      <label className="grid gap-1 text-sm font-medium">
+        {__('Links to your posts (one per line)')}
+        <textarea
+          required
+          rows={3}
+          value={links}
+          onChange={(e) => setLinks(e.target.value)}
+          placeholder="https://www.instagram.com/p/…"
+          className="border-border rounded-md border p-2"
+        />
+      </label>
+      <label className="grid gap-1 text-sm font-medium">
+        {__('A note for them (optional)')}
+        <input
+          value={note}
+          maxLength={600}
+          onChange={(e) => setNote(e.target.value)}
+          className="border-border h-10 rounded-md border px-2"
+        />
+      </label>
+      <div className="flex gap-2">
+        <Button type="submit" size="sm">
+          {__('Send for approval')}
+        </Button>
+        <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
+          {__('Cancel')}
+        </Button>
+      </div>
+    </form>
   );
 }
