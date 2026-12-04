@@ -29,7 +29,11 @@ export function SalesChat() {
         const opener = button.current;
         if (!opener) return;
         void import('@/site-chat-panel').then((m) =>
-          m.openChat(opener, { config: '/_sales', message: '/_sales/message' }),
+          m.openChat(opener, {
+            config: '/_sales',
+            message: '/_sales/message',
+            voice: '/_sales/voice',
+          }),
         );
       }}
     >

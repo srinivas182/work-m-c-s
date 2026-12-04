@@ -24,6 +24,13 @@ final class Locales
         'xh' => ['isiXhosa', 'isiXhosa'],
         'af' => ['Afrikaans', 'Afrikaans'],
         'st' => ['Sesotho', 'Sesotho'],
+        // Sprint 75: every written official language of South Africa, on by default (HQ can switch any off).
+        'nso' => ['Sepedi', 'Sesotho sa Leboa'],
+        'tn' => ['Setswana', 'Setswana'],
+        'ts' => ['Xitsonga', 'Xitsonga'],
+        'ss' => ['siSwati', 'siSwati'],
+        've' => ['Tshivenda', 'Tshivenḓa'],
+        'nr' => ['isiNdebele', 'isiNdebele'],
         'sw' => ['Swahili', 'Kiswahili'],
         'fr' => ['French', 'Français'],
         'pt' => ['Portuguese', 'Português'],
@@ -50,7 +57,7 @@ final class Locales
             }
         }
         foreach ($request->getLanguages() as $accept) {
-            $code = strtolower(substr($accept, 0, 2));
+            $code = strtolower((string) strtok(str_replace('-', '_', $accept), '_')); // "nso_ZA" → "nso" (75: Sepedi's code has three letters)
             if (self::supported($code)) {
                 return $code;
             }

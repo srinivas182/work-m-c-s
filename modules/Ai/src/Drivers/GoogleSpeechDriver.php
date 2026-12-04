@@ -33,7 +33,7 @@ final class GoogleSpeechDriver implements SpeechDriver
         if (! is_array($json) || ! is_string($json['text'] ?? null)) {
             throw new ProviderFailed('Google: no transcript returned');
         }
-        $language = is_string($json['language'] ?? null) && preg_match('/^[a-z]{2}$/', strtolower($json['language'])) === 1 ? strtolower($json['language']) : null;
+        $language = is_string($json['language'] ?? null) && preg_match('/^[a-z]{2,3}$/', strtolower($json['language'])) === 1 ? strtolower($json['language']) : null;
 
         return ['text' => trim($json['text']), 'language' => $language, 'confidence' => is_numeric($json['confidence'] ?? null) ? max(0.0, min(1.0, (float) $json['confidence'])) : null];
     }

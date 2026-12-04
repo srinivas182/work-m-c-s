@@ -39,13 +39,15 @@ final class OpenAiSpeechDriver implements SpeechDriver
         return ['text' => trim((string) $r->json('text')), 'language' => is_string($language) ? self::iso($language) : null, 'confidence' => $confidence];
     }
 
-    /** whisper-1 names the language ("zulu"); WURK keeps ISO 639-1 codes. */
+    /** whisper-1 names the language ("zulu"); WURK keeps ISO 639 codes (639-1, or 639-2 for Sepedi). */
     private static function iso(string $language): ?string
     {
         $language = strtolower($language);
 
         return strlen($language) === 2 ? $language : ([
-            'english' => 'en', 'zulu' => 'zu', 'xhosa' => 'xh', 'afrikaans' => 'af', 'sesotho' => 'st', 'sotho' => 'st', 'tswana' => 'tn',
+            'english' => 'en', 'zulu' => 'zu', 'xhosa' => 'xh', 'afrikaans' => 'af', 'sesotho' => 'st', 'sotho' => 'st', 'tswana' => 'tn', 'setswana' => 'tn',
+            'sepedi' => 'nso', 'northern sotho' => 'nso', 'pedi' => 'nso', 'tsonga' => 'ts', 'xitsonga' => 'ts', 'swati' => 'ss', 'siswati' => 'ss', 'swazi' => 'ss',
+            'venda' => 've', 'tshivenda' => 've', 'ndebele' => 'nr', 'southern ndebele' => 'nr',
             'swahili' => 'sw', 'hausa' => 'ha', 'yoruba' => 'yo', 'french' => 'fr', 'portuguese' => 'pt', 'shona' => 'sn', 'lingala' => 'ln',
         ][$language] ?? null);
     }

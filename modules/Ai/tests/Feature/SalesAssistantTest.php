@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -9,6 +10,7 @@ use Tests\Support\InteractsWithIdentity;
 use Wurk\Agents\Mail\AgentLeadMail;
 use Wurk\Agents\Support\AgentRoster;
 use Wurk\Ai\Drivers\SimulatedDriver;
+use Wurk\Ai\Drivers\SimulatedSpeechDriver;
 use Wurk\Ai\Models\SalesConversation;
 use Wurk\Ai\Support\AiSettings;
 use Wurk\Marketing\Mail\ContactMessageMail;
@@ -114,4 +116,16 @@ it('is set in Admin → AI, with its use this month', function () {
     $this->actingAs($staff)->put($this->admin('/settings/ai'), [...$settings, 'sales' => [...$settings['sales'], 'greeting' => '']])->assertSessionHasErrors('sales.greeting');
     $this->actingAs($staff)->put($this->admin('/settings/ai'), $settings)->assertSessionHas('status', 'WURK AI settings saved.');
     expect($this->getJson("{$this->root}/_sales")->json('ai.greeting'))->toBe('Sawubona!');
+});
+
+it('chats in the language the visitor chose and hears what they say (Sprint 75)', function () {
+    ($this->on)();
+    $langs = $this->getJson("{$this->root}/_sales")->json('ai.languages');
+    expect(array_column($langs, 'code'))->toContain('zu', 'nso', 've', 'nr');
+    $this->postJson("{$this->root}/_sales/message", ['visitor' => 'visitor-key-0123456789', 'message' => 'Dumela', 'language' => 'tn'])->assertOk();
+    expect(SimulatedDriver::$seen[0]['system'])->toContain('The visitor chose to chat in Setswana');
+    SimulatedSpeechDriver::$script = [['text' => 'Ke batla website', 'language' => 'tn', 'confidence' => 0.9]];
+    $file = UploadedFile::fake()->createWithContent('speech.webm', str_repeat("\x1a", 4000))->mimeType('audio/webm');
+    $this->post("{$this->root}/_sales/voice", ['visitor' => 'visitor-key-0123456789', 'audio' => $file], ['Accept' => 'application/json'])
+        ->assertOk()->assertJson(['text' => 'Ke batla website', 'language' => 'tn', 'unclear' => false]);
 });

@@ -45,6 +45,11 @@ final class AiAdminController
             'connected' => collect(['anthropic', 'google', 'openai'])->mapWithKeys(fn ($p) => [$p => ($providers->active('ai.'.$p)['credentials']['api_key'] ?? '') !== ''])->all(),
             'usage' => ['byProvider' => $byProvider, 'byBusiness' => $byBusiness, 'totalZar' => round(array_sum(array_column($byProvider, 'zar')), 2)],
             // WURK's sales assistant this month (19.5): its replies, and what they cost WURK.
+            // 75: why AI calls failed in the last 7 days — the provider's own reason, most common first
+            'failures' => AiRequest::query()->where('created_at', '>=', now()->subDays(7))->where('status', 'failed')->toBase()
+                ->selectRaw('provider, model, error, count(*) as n, max(created_at) as last')->groupBy('provider', 'model', 'error')->orderByDesc('n')->limit(8)->get()
+                ->map(fn ($r) => ['provider' => AiSettings::PROVIDERS[$r->provider] ?? (string) $r->provider, 'model' => (string) $r->model, 'error' => (string) ($r->error ?? 'No reason given'),
+                    'count' => (int) $r->n, 'last' => (string) $r->last])->all(),
             'sales' => ['replies' => app(SalesAssistant::class)->repliesThisMonth(),
                 'zar' => round((int) (clone $month)->where('task', SalesAssistant::TASK)->sum('cost_usd_micro') / 1e6 * $fx, 2)],
         ]);
@@ -94,6 +99,46 @@ final class AiAdminController
         $settings->save($data, (string) $request->user()?->getAuthIdentifier());
 
         return back()->with('status', 'WURK AI settings saved.');
+    }
+
+    /**
+     * Sprint 75: "Test all AI features" — one tiny request to each feature's main model (each model asked once), green or
+     * red with the provider's reason. No business's data, no credits.
+     */
+    public function testAll(AiSettings $settings, ProviderCredentials $providers): JsonResponse
+    {
+        Gate::authorize('ai.manage');
+        $all = $settings->all();
+        $asked = [];
+        $out = [];
+        foreach ((array) $all['tasks'] as $task => $step) {
+            $id = $step['provider'].':'.$step['model'];
+            $asked[$id] ??= $this->ask((string) $step['provider'], (string) $step['model'], $providers);
+            $out[] = ['task' => AiSettings::TASKS[$task] ?? $task, 'provider' => AiSettings::PROVIDERS[$step['provider']] ?? $step['provider'], 'model' => $step['model'], ...$asked[$id]];
+        }
+
+        return new JsonResponse(['results' => $out]);
+    }
+
+    /** @return array{ok: bool, reason: string|null, ms: int} */
+    private function ask(string $provider, string $model, ProviderCredentials $providers): array
+    {
+        $key = $provider === 'simulated' ? 'simulated' : (string) ($providers->active('ai.'.$provider)['credentials']['api_key'] ?? '');
+        if ($key === '') {
+            return ['ok' => false, 'reason' => 'No API key for this provider under Providers.', 'ms' => 0];
+        }
+        $driver = match ($provider) {
+            'anthropic' => new AnthropicDriver, 'google' => new GoogleDriver, 'openai' => new OpenAiDriver, default => new SimulatedDriver
+        };
+        $started = microtime(true);
+        try {
+            $r = $driver->complete($model, 'Reply with one word.', 'Say OK.', 20, $key);
+        } catch (ProviderFailed $e) {
+            return ['ok' => false, 'reason' => mb_substr($e->getMessage(), 0, 200), 'ms' => (int) ((microtime(true) - $started) * 1000)];
+        }
+        $ms = (int) ((microtime(true) - $started) * 1000);
+
+        return trim($r['text']) === '' ? ['ok' => false, 'reason' => 'The model answered with nothing.', 'ms' => $ms] : ['ok' => true, 'reason' => null, 'ms' => $ms];
     }
 
     /** Try a provider and model before switching: a small sample with its output and cost. */

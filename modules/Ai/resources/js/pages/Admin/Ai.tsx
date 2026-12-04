@@ -59,6 +59,8 @@ interface Props {
   tasks: Record<string, string>;
   connected: Record<string, boolean>;
   sales: { replies: number; zar: number };
+  /** Sprint 75: why AI calls failed in the last 7 days */
+  failures?: { provider: string; model: string; error: string; count: number; last: string }[];
   usage: {
     byProvider: {
       provider: string;
@@ -119,6 +121,7 @@ export default function AiAdmin({
   connected,
   usage,
   sales,
+  failures = [],
 }: Props) {
   const form = useForm<Settings>({ ...settings, retirements: settings.retirements ?? {} });
   const [trial, setTrial] = useState<Step>({
@@ -171,6 +174,8 @@ export default function AiAdmin({
             'Businesses see one “WURK AI”. Here you choose what runs behind it and see what it costs.',
           )}
         />
+
+        <HealthCard failures={failures} />
 
         <Card>
           <CardHeader>
@@ -630,5 +635,84 @@ export default function AiAdmin({
         </Button>
       </form>
     </AppShell>
+  );
+}
+
+/**
+ * Sprint 75: is every AI feature working? One tiny request per feature's main model, green or red with the reason,
+ * and the most common reasons AI calls failed this week.
+ */
+function HealthCard({ failures }: { failures: NonNullable<Props['failures']> }) {
+  const [results, setResults] = useState<
+    { task: string; provider: string; model: string; ok: boolean; reason: string | null; ms: number }[] | null
+  >(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true);
+    setError(null);
+    const token = decodeURIComponent(document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1] ?? '');
+    const r = await fetch('/settings/ai/test-all', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'X-XSRF-TOKEN': token },
+    }).catch(() => null);
+    if (r?.ok) setResults(((await r.json()) as { results: NonNullable<typeof results> }).results);
+    else setError(__('The test couldn’t run just now. Try again in a minute.'));
+    setBusy(false);
+  };
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{__('Is every AI feature working?')}</CardTitle>
+        <CardDescription>
+          {__(
+            'Sends one tiny request to each feature’s main model (each model once). No business’s data, no credits.',
+          )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        <Button type="button" variant="secondary" className="w-fit" onClick={run} disabled={busy}>
+          {busy ? __('Testing…') : __('Test all AI features')}
+        </Button>
+        {error && (
+          <p role="alert" className="text-danger-11 text-sm">
+            {error}
+          </p>
+        )}
+        {results && (
+          <ul className="grid gap-2 text-sm" aria-label={__('Test results')}>
+            {results.map((t) => (
+              <li key={t.task} className="flex flex-wrap items-baseline gap-x-2">
+                <Badge tone={t.ok ? 'success' : 'danger'}>{t.ok ? __('Working') : __('Failing')}</Badge>
+                <span className="font-medium">{__(t.task)}</span>
+                <span className="text-fg-muted">
+                  {t.provider} · {t.model}
+                  {t.ok ? ` · ${t.ms} ms` : ''}
+                </span>
+                {t.reason && <span className="text-danger-11 basis-full">{t.reason}</span>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div>
+          <h3 className="text-sm font-semibold">{__('Why AI calls failed (last 7 days)')}</h3>
+          {failures.length === 0 ? (
+            <p className="text-fg-muted text-sm">{__('No failed AI calls this week.')}</p>
+          ) : (
+            <ul className="mt-2 grid gap-2 text-sm">
+              {failures.map((f) => (
+                <li key={f.provider + f.model + f.error} className="grid gap-0.5">
+                  <span>
+                    <span className="font-semibold tabular-nums">{f.count}×</span> {f.provider} ·{' '}
+                    {f.model}
+                  </span>
+                  <span className="text-fg-muted [overflow-wrap:anywhere]">{f.error}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </CardContent>
+    </Card>
   );
 }

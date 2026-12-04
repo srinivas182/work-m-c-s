@@ -12,6 +12,7 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::get('/', [AiAdminController::class, 'show']);
     Route::put('/', [AiAdminController::class, 'update'])->name('.update');
     Route::post('/try', [AiAdminController::class, 'try'])->middleware('throttle:10,1,ai-try')->name('.try');
+    Route::post('/test-all', [AiAdminController::class, 'testAll'])->middleware('throttle:3,1,ai-test-all')->name('.test-all'); // 75
 });
 
 // "Ask WURK" (16.2): the assistant panel in every business's back office.
@@ -20,6 +21,7 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
 Route::domain((string) config('wurk.domains.root'))->withoutMiddleware(['web'])->prefix('_sales')->name('marketing.sales')->group(function (): void {
     Route::get('/', [SalesChatController::class, 'config'])->middleware('throttle:60,1,sales-config');
     Route::post('/message', [SalesChatController::class, 'message'])->middleware('throttle:20,1,sales-message')->name('.message');
+    Route::post('/voice', [SalesChatController::class, 'voice'])->middleware('throttle:10,1,sales-voice')->name('.voice'); // 75
 });
 
 Route::tenant(function (): void {
