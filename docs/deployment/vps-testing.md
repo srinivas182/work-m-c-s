@@ -167,11 +167,35 @@ SMS and WhatsApp messages with no provider are **written to the log** instead of
 
 Each backup is reported to Watchtower, so **Admin → System** flags a missed night.
 
-**Restore a backup:**
+**Keep a copy off this server (Sprint 78).** A backup on the same server is lost with the server. Set one line in
+`docker/vps/.env` and every backup is copied after it's taken:
 
 ```bash
-gunzip -c docker/vps/backups/<stamp>/wurk.sql.gz | docker exec -i wurk-test-mysql-1 sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" wurk'
+WURK_BACKUP_COPY_TO=backup@other-server:/backups/wurk   # rsync over SSH (set up an SSH key first)
+WURK_BACKUP_COPY_TO=rclone:b2:wurk-backups               # or any storage rclone knows: S3, Backblaze B2, Google Drive…
 ```
+
+A failed copy prints a warning; the backup on the server is still fine.
+
+**Prove a backup restores — the restore drill (Sprint 78).** Run it once a month, and after any change to the backup:
+
+```bash
+scripts/vps restore-drill            # the latest backup; or: scripts/vps restore-drill 20261204-013000
+```
+
+It restores the backup into scratch databases next to the live ones (never over them) and compares every table's rows
+with live. It also checks that the files archive opens, then removes the scratch databases. A pass is recorded on
+**Admin → System**. A table with fewer rows live than in the backup is listed, so you can check whether that was
+expected.
+
+**Restore a backup (puts it back over the live site):**
+
+```bash
+scripts/vps restore 20261204-013000
+```
+
+It asks you to type the domain, takes a backup of now first (so it can be undone), stops the app, restores the three
+databases and the uploaded files, starts the app and waits until it's healthy.
 
 Do the same for `wurk_shard_1` and `wurk_shard_2`. For uploaded files:
 
