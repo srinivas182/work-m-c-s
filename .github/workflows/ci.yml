@@ -555,10 +555,10 @@ jobs:
           for i in $(seq 1 15); do
             out=$(curl -s -X POST http://localhost:13714/render -H 'Content-Type: application/json' \
               -d '{"component":"Marketing::Faq","props":{"signupUrl":"x","signInUrl":"y","moduleNames":{},"errors":{}},"url":"/faq","version":"1"}' || true)
-            echo "$out" | grep -q 'Questions · WURK' && { echo "SSR renders pages"; break; }
+            echo "$out" | grep -q 'questions · WURK' && { echo "SSR renders pages"; break; } # Sprint 70: "Help & questions"
             sleep 1
           done
-          echo "$out" | grep -q 'Questions · WURK'
+          echo "$out" | grep -q 'questions · WURK'
           docker image ls wurk:ci --format 'Image size: {{.Size}}'
       # The temporary VPS test server (docs/deployment/vps-testing.md): the whole stack from docker/vps, with this
       # image — MySQL with two shards, Redis, Meilisearch, ClamAV, Mailpit — set up, migrated and health-checked by

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Marketing\Support;
 
+use Throwable;
 use Wurk\Security\Contracts\PlatformSettings;
 
 /**
@@ -18,12 +19,22 @@ final readonly class Directories
 
     public function businessesOn(): bool
     {
-        return (bool) $this->settings->get('directory.businesses', true);
+        return $this->on('directory.businesses');
     }
 
     public function influencersOn(): bool
     {
-        return (bool) $this->settings->get('directory.influencers', true);
+        return $this->on('directory.influencers');
+    }
+
+    /** Both start on; with no database yet (a new server, or the image's smoke test) they read as on, never an error page. */
+    private function on(string $key): bool
+    {
+        try {
+            return (bool) $this->settings->get($key, true);
+        } catch (Throwable) {
+            return true;
+        }
     }
 
     public function set(string $which, bool $on, ?string $by): void

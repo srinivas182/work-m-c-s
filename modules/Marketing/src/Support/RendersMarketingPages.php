@@ -7,6 +7,7 @@ namespace Wurk\Marketing\Support;
 use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 use Wurk\Help\Contracts\HelpSearch;
 
 /** A page of WURK's own site: the shell's props and what search engines read in <head> (28.4). */
@@ -39,7 +40,11 @@ trait RendersMarketingPages
 
     private static function helpHasArticles(): bool
     {
-        return app()->bound(HelpSearch::class)
-            && Cache::remember('marketing.help-articles', 600, fn () => app(HelpSearch::class)->publishedCount() > 0);
+        try {
+            return app()->bound(HelpSearch::class)
+                && Cache::remember('marketing.help-articles', 600, fn () => app(HelpSearch::class)->publishedCount() > 0);
+        } catch (Throwable) {
+            return false; // no database yet: no help link, never an error page
+        }
     }
 }
