@@ -255,21 +255,8 @@ export function Site({
           aria-label="Menu"
           className="mx-5 mb-4 rounded-3xl border border-[#ECE5D8] bg-white p-5 lg:hidden"
         >
-          <p className="text-xs font-bold tracking-[.1em] text-[#5A39D8] uppercase">Industries</p>
-          <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
-            {INDUSTRIES.map((i) => (
-              <li key={i.key}>
-                <a
-                  href={industryPage(i.slug)}
-                  onClick={() => rememberIndustry(i.key)}
-                  className="block py-1.5 text-[15px]"
-                >
-                  {i.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-4 grid gap-1 border-t border-[#ECE5D8] pt-4 text-[16px] font-medium">
+          {/* Dec 2026: the main pages first, so Shop Local and Creators aren't buried under 26 industries on a phone. */}
+          <ul className="grid gap-1 text-[16px] font-medium">
             {nav.map((n) => (
               <li key={n.href}>
                 <a href={n.href} className="block py-2">
@@ -295,6 +282,40 @@ export function Site({
               </li>
             )}
           </ul>
+          {/* The same six groups as the desktop menu; each opens to its industries. */}
+          <p className="mt-4 border-t border-[#ECE5D8] pt-4 text-xs font-bold tracking-[.1em] text-[#5A39D8] uppercase">
+            Industries
+          </p>
+          <div className="mt-1 grid divide-y divide-[#ECE5D8]">
+            {GROUPS.map((g) => (
+              <details key={g.key} className="group">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+                  <span>
+                    {g.name}{' '}
+                    <span className="font-normal text-[#4D4766]">({g.industries.length})</span>
+                  </span>
+                  <ChevronDown
+                    aria-hidden
+                    className="size-5 shrink-0 text-[#4D4766] transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <ul className="grid gap-0.5 pb-3">
+                  {g.industries.map((i) => (
+                    <li key={i.key}>
+                      <a
+                        href={industryPage(i.slug)}
+                        onClick={() => rememberIndustry(i.key)}
+                        className="block rounded-xl px-3 py-2 hover:bg-[#F6F1FF]"
+                      >
+                        <span className="block text-[15px] font-medium">{i.name}</span>
+                        <span className="block text-[13px] text-[#4D4766]">{i.hint}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
         </nav>
       )}
       <main id="main">{children}</main>
