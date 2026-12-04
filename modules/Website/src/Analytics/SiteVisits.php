@@ -51,6 +51,22 @@ final readonly class SiteVisits implements SiteAudience
             ->count();
     }
 
+    public function fromSource(string $source, \DateTimeInterface $from, \DateTimeInterface $to): array
+    {
+        if (! $this->context->has()) {
+            return ['visitors' => 0, 'bookings' => 0, 'orders' => 0];
+        }
+        $zone = $this->context->current()->timezone();
+        $days = [CarbonImmutable::instance($from)->setTimezone($zone)->toDateString(), CarbonImmutable::instance($to)->setTimezone($zone)->toDateString()];
+        $db = DB::connection($this->context->connectionName());
+        $t = $this->context->id();
+        $made = $db->table('site_conversions')->where('tenant_id', $t)->where('source', $source)->whereBetween('day', $days)
+            ->groupBy('source_type')->selectRaw('source_type, count(*) as n')->pluck('n', 'source_type');
+
+        return ['visitors' => $db->table('site_visitors')->where('tenant_id', $t)->where('source', $source)->whereBetween('day', $days)->count(),
+            'bookings' => (int) ($made['booking'] ?? 0) + (int) ($made['class'] ?? 0), 'orders' => (int) ($made['order'] ?? 0)];
+    }
+
     /** An order or booking made on the site today: credit where that visitor came from. */
     public function convert(Request $request, string $sourceType, string $sourceId): void
     {
@@ -75,12 +91,18 @@ final readonly class SiteVisits implements SiteAudience
     public function source(Request $request): string
     {
         $utm = trim((string) $request->query('utm_source', ''));
+        if (strtolower($utm) === 'shoplocal') {
+            return self::SHOP_LOCAL; // 76: WURK's Shop Local
+        }
         if ($utm !== '') {
             return mb_substr(ucfirst(strtolower($utm)), 0, 60);
         }
         $host = strtolower((string) parse_url((string) $request->headers->get('referer', ''), PHP_URL_HOST));
         if ($host === '' || $host === strtolower($request->getHost())) {
             return 'Direct';
+        }
+        if ($host === strtolower((string) config('wurk.domains.root'))) {
+            return self::SHOP_LOCAL; // 76: a link on WURK's own site (Shop Local, Creators)
         }
         foreach (['google' => 'Google', 'bing' => 'Bing', 'facebook' => 'Facebook', 'fb.' => 'Facebook', 'instagram' => 'Instagram', 'whatsapp' => 'WhatsApp', 'wa.me' => 'WhatsApp',
             'tiktok' => 'TikTok', 'linkedin' => 'LinkedIn', 't.co' => 'X (Twitter)', 'twitter' => 'X (Twitter)', 'youtube' => 'YouTube'] as $needle => $name) {

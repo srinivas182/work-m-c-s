@@ -63,6 +63,14 @@ interface Props {
   mapStyle?: string;
   /** Sprint 67: WURK has opened the directory to the public. */
   directoryOn?: boolean;
+  /** Sprint 76: the last 30 days, against the 30 before */
+  results?: {
+    totals: Record<string, number>;
+    before: Record<string, number>;
+    daily: { day: string; views: number; shown: number }[];
+    site: { visitors: number; bookings: number; orders: number };
+    siteBefore: { visitors: number; bookings: number; orders: number };
+  };
 }
 
 /** Parts an owner can add to their website as a new section (Sprint 72). */
@@ -80,6 +88,7 @@ export default function Listing({
   strength,
   links = {},
   mapStyle,
+  results,
 }: Props) {
   const form = useForm({
     listed: listing.listed,
@@ -124,6 +133,7 @@ export default function Listing({
             )}
           </p>
         )}
+        {results && listing.visible && <Results r={results} />}
         {strength && <Strength strength={strength} links={links} />}
         {mapStyle && <PinCard pin={listing.pin ?? null} mapStyle={mapStyle} />}
         {listing.trustParts && listing.trustParts.length > 0 && (
@@ -383,6 +393,102 @@ function PinCard({
             </Button>
           )}
         </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+/** Sprint 76: what Shop Local did for the business in the last 30 days, against the 30 before. */
+function Results({ r }: { r: NonNullable<Props['results']> }) {
+  const t = r.totals;
+  const b = r.before;
+  const reach = (x: Record<string, number>) =>
+    (x.book ?? 0) + (x.whatsapp ?? 0) + (x.call ?? 0) + (x.website ?? 0) + (x.directions ?? 0);
+  const tiles: [string, number, number][] = [
+    [__('Shown in searches'), t.shown ?? 0, b.shown ?? 0],
+    [__('Profile views'), t.views ?? 0, b.views ?? 0],
+    [__('Customers who reached out'), reach(t), reach(b)],
+    [
+      __('Bookings and orders'),
+      r.site.bookings + r.site.orders,
+      r.siteBefore.bookings + r.siteBefore.orders,
+    ],
+  ];
+  const max = Math.max(1, ...r.daily.map((d) => d.views));
+  const ways: [string, number][] = [
+    [__('Book'), t.book ?? 0],
+    [__('WhatsApp'), t.whatsapp ?? 0],
+    [__('Call'), t.call ?? 0],
+    [__('Website'), t.website ?? 0],
+    [__('Directions'), t.directions ?? 0],
+    [__('Shared or saved'), (t.share ?? 0) + (t.save ?? 0)],
+  ];
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{__('What Shop Local did for you')}</CardTitle>
+        <CardDescription>
+          {__(
+            'The last 30 days, against the 30 before. Counts only: Shop Local never records who visited. Your weekly or monthly summary email includes this too.',
+          )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="grid gap-5">
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {tiles.map(([label, now, before]) => (
+            <div key={label} className="bg-sunken flex flex-col-reverse rounded-lg p-3">
+              <dt className="text-fg-muted text-sm">{label}</dt>
+              <dd className="text-2xl font-semibold tabular-nums">
+                {now}
+                <span
+                  className={`ml-2 text-xs font-medium ${now >= before ? 'text-success-11' : 'text-danger-11'}`}
+                >
+                  {before === 0
+                    ? now > 0
+                      ? __('new')
+                      : ''
+                    : `${now >= before ? '▲' : '▼'} ${Math.abs(Math.round(((now - before) / before) * 100))}%`}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {r.daily.length > 0 && (
+          <figure>
+            <figcaption className="text-fg-muted mb-2 text-sm">
+              {__('Profile views each day')}
+            </figcaption>
+            <div
+              className="flex h-20 items-end gap-[3px]"
+              role="img"
+              aria-label={__('Profile views each day for the last 30 days')}
+            >
+              {r.daily.map((d) => (
+                <span
+                  key={d.day}
+                  title={`${d.day}: ${d.views}`}
+                  className="bg-brand-9 min-w-[3px] flex-1 rounded-t"
+                  style={{ height: `${Math.max(4, (d.views / max) * 100)}%` }}
+                />
+              ))}
+            </div>
+          </figure>
+        )}
+        <div>
+          <h3 className="text-sm font-semibold">{__('How customers reached you')}</h3>
+          <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+            {ways.map(([label, n]) => (
+              <li key={label} className="bg-sunken rounded-full px-3 py-1">
+                {label} <span className="font-semibold tabular-nums">{n}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {r.site.visitors > 0 && (
+          <p className="text-sm">
+            {__(':n people went from Shop Local to your website.', { n: String(r.site.visitors) })}
+          </p>
+        )}
       </CardContent>
     </Card>
   );

@@ -124,3 +124,8 @@ Route::tenant(function (): void {
         Route::post('/requests/{request}/withdraw', [TenantInfluencersController::class, 'withdraw'])->whereUlid('request')->name('.withdraw');
     });
 });
+
+// Sprint 76: a tap on a way to reach a business on Shop Local (sent with navigator.sendBeacon: no session, no CSRF;
+// counts only, nothing about who).
+Route::domain((string) config('wurk.domains.root'))->withoutMiddleware(['web'])
+    ->post('/b/{handle}/tap', [DirectoryController::class, 'tap'])->where('handle', '[a-z0-9-]{2,63}')->middleware('throttle:120,1,shoplocal-tap')->name('marketing.listing.tap');

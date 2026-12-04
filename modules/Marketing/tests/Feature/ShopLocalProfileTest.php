@@ -10,11 +10,14 @@ use Wurk\Access\Actions\Team;
 use Wurk\Marketing\Jobs\AddSampleBusinesses;
 use Wurk\Marketing\Models\Listing;
 use Wurk\Marketing\Support\Directories;
+use Wurk\Marketing\Support\DirectoryStats;
 use Wurk\Marketing\Support\ProfileStrength;
 use Wurk\Marketing\Support\SampleBusinesses;
+use Wurk\Marketing\Support\ShopLocalResults;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Security\Contracts\PlatformSettings;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\SiteTemplates;
@@ -97,6 +100,15 @@ it('shows the owner their profile strength, where to edit each part on their web
     $this->actingAs($owner)->get($url)->assertInertia(fn (Assert $p) => $p->where('links.accreditations', fn ($l) => $l !== null));
     $this->actingAs($owner)->post($url.'/sections', ['section' => 'nonsense'])->assertSessionHasErrors('section');
     $this->actingAs($owner)->post($url.'/refresh')->assertSessionHas('status');
+
+    // 76: what Shop Local did for them (nothing yet), and Shop Local in their reports
+    $this->actingAs($owner)->get($url)->assertInertia(fn (Assert $p) => $p->where('results.totals.views', 0)->where('results.site.bookings', 0)->has('results.daily'));
+    $listing = Listing::query()->where('handle', 'fresh-cuts')->firstOrFail();
+    $listing->update(['visible' => true]);
+    DirectoryStats::add([(string) $listing->tenant_id], 'views');
+    DirectoryStats::add([(string) $listing->tenant_id], 'book');
+    $section = app(TenantContext::class)->run($shop, fn () => app(ShopLocalResults::class)->section(ReportPeriod::named('this-week', 'Africa/Johannesburg')));
+    expect($section['title'])->toBe('Shop Local')->and($section['metrics'][1]['value'])->toBe(1)->and($section['metrics'][2]['value'])->toBe(1);
 
     // 74: their place on the map
     $this->actingAs($owner)->put($url.'/pin', ['lat' => -26.2401, 'lng' => 27.9089])->assertSessionHas('status');

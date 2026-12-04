@@ -19,6 +19,7 @@ import {
   TrustBadge,
   Verified,
   nextFree,
+  tap,
   type ShopCard as Card,
 } from '../components/ShopLocal';
 
@@ -419,7 +420,9 @@ function ListingCard({ c, saved }: { c: Card; saved: boolean }) {
           type="button"
           aria-pressed={saved}
           aria-label={saved ? `Remove ${c.name} from saved` : `Save ${c.name}`}
-          onClick={() => toggleSaved(c.handle)}
+          onClick={() => {
+            if (toggleSaved(c.handle)) tap(c.handle, 'save');
+          }}
           className="absolute top-2.5 right-2.5 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-[#BE185D] shadow"
         >
           <Heart aria-hidden className={`size-5 ${saved ? 'fill-current' : ''}`} />
@@ -475,6 +478,7 @@ function ListingCard({ c, saved }: { c: Card; saved: boolean }) {
           {(c.book || c.cta) && (
             <a
               href={c.book ?? c.cta?.url}
+              onClick={() => tap(c.handle, c.book ? 'book' : 'website')}
               className="max-w-full truncate rounded-full bg-[#5A39D8] px-4 py-2 text-sm font-semibold text-white"
             >
               {c.book ? 'Book' : c.cta?.label}
@@ -483,6 +487,7 @@ function ListingCard({ c, saved }: { c: Card; saved: boolean }) {
           {c.whatsapp && (
             <a
               href={c.whatsapp}
+              onClick={() => tap(c.handle, 'whatsapp')}
               className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-[#17803F] ring-1 ring-[#BFE3CC]"
             >
               <MessageCircle aria-hidden className="size-4" />

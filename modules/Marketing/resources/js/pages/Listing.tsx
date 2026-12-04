@@ -25,6 +25,7 @@ import {
   TrustBadge,
   Verified,
   nextFree,
+  tap,
   trustTier,
   type ShopCard,
 } from '../components/ShopLocal';
@@ -536,7 +537,13 @@ export default function Listing(props: Props) {
                   <li className="flex gap-2">
                     <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-[#5A39D8]" />
                     {l.map ? (
-                      <a href={l.map} target="_blank" rel="noopener nofollow" className="underline">
+                      <a
+                        href={l.map}
+                        target="_blank"
+                        rel="noopener nofollow"
+                        onClick={() => tap(l.handle, 'directions')}
+                        className="underline"
+                      >
                         {p.address ?? l.area} — directions
                       </a>
                     ) : (
@@ -684,25 +691,41 @@ function Actions({
   return (
     <p className={`${className} flex-wrap gap-3`}>
       {main && (
-        <a href={main.href} className={`${pill} bg-[#5A39D8] text-white`}>
+        <a
+          href={main.href}
+          onClick={() => tap(l.handle, l.book ? 'book' : 'website')}
+          className={`${pill} bg-[#5A39D8] text-white`}
+        >
           <CalendarCheck aria-hidden className="size-4 shrink-0" />
           <span className="truncate">{compact && l.book ? 'Book' : main.label}</span>
         </a>
       )}
       {l.whatsapp && (
-        <a href={l.whatsapp} className={`${pill} bg-[#17803F] text-white`}>
+        <a
+          href={l.whatsapp}
+          onClick={() => tap(l.handle, 'whatsapp')}
+          className={`${pill} bg-[#17803F] text-white`}
+        >
           <MessageCircle aria-hidden className="size-4" />
           WhatsApp
         </a>
       )}
       {l.phone && (
-        <a href={`tel:${l.phone.replace(/\s/g, '')}`} className={`${pill} ${quiet}`}>
+        <a
+          href={`tel:${l.phone.replace(/\s/g, '')}`}
+          onClick={() => tap(l.handle, 'call')}
+          className={`${pill} ${quiet}`}
+        >
           <Phone aria-hidden className="size-4" />
           Call
         </a>
       )}
       {(!compact || (!main && !l.whatsapp && !l.phone)) && (
-        <a href={l.website} className={`${pill} ${compact ? 'bg-[#5A39D8] text-white' : quiet}`}>
+        <a
+          href={l.website}
+          onClick={() => tap(l.handle, 'website')}
+          className={`${pill} ${compact ? 'bg-[#5A39D8] text-white' : quiet}`}
+        >
           <Globe aria-hidden className="size-4" />
           {compact ? 'Visit website' : 'Website'}
         </a>
@@ -717,6 +740,7 @@ function ShareCard({ l }: { l: L }) {
   const [copied, setCopied] = useState(false);
   const text = `${l.name}${l.area ? ` in ${l.area}` : ''} on WURK Shop Local`;
   const share = async () => {
+    tap(l.handle, 'share');
     if (navigator.share) {
       try {
         await navigator.share({ title: l.name, text, url: l.url });
@@ -744,7 +768,9 @@ function ShareCard({ l }: { l: L }) {
         <button
           type="button"
           aria-pressed={saved}
-          onClick={() => toggleSaved(l.handle)}
+          onClick={() => {
+            if (toggleSaved(l.handle)) tap(l.handle, 'save');
+          }}
           className={btn}
         >
           <Heart aria-hidden className={`size-4 text-[#BE185D] ${saved ? 'fill-current' : ''}`} />
@@ -754,7 +780,11 @@ function ShareCard({ l }: { l: L }) {
           <Share2 aria-hidden className="size-4" />
           {copied ? 'Link copied' : 'Share'}
         </button>
-        <a href={`https://wa.me/?text=${encodeURIComponent(`${text}: ${l.url}`)}`} className={btn}>
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(`${text}: ${l.url}`)}`}
+          onClick={() => tap(l.handle, 'share')}
+          className={btn}
+        >
           <MessageCircle aria-hidden className="size-4 text-[#17803F]" />
           WhatsApp
         </a>
