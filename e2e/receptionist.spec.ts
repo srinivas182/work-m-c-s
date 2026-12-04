@@ -51,6 +51,7 @@ test('the owner switches the AI assistant on and tries it; a visitor is told itâ
   await visitor.getByRole('button', { name: 'Chat with us' }).click();
   const chat = visitor.getByRole('dialog', { name: 'Chat with us' });
   await expect(chat).toContainText('Youâ€™re chatting with an AI assistant.');
+  await expect(chat.getByRole('group', { name: 'Choose your language' })).toBeVisible(); // 75
   await chat.getByLabel('Type your question').fill('Are you open on Saturday?');
   await chat.getByRole('button', { name: 'Send', exact: true }).click();
   const log = chat.getByRole('log', { name: 'Conversation' });

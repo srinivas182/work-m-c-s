@@ -98,7 +98,7 @@ it('shows the price of a reply, what the package allows, and saves the owner’s
         ->where('receptionist.settings.enabled', false)->where('receptionist.settings.may', ['book'])
         ->where('receptionist.can', ['book' => true, 'change' => true, 'order' => false]) // no shop in this package
         ->where('receptionist.credits_per_reply', 0.2)->where('receptionist.replies_this_month', 0)
-        ->has('receptionist.languages', 8));
+        ->has('receptionist.languages', 14)); // 75: every written South African language, and three more
 
     // The assistant answers in the chat, so the chat must be on (it is by default since 28.5; here the owner switched it off).
     ($this->in)(fn () => Site::query()->firstOrFail()->update(['settings' => ['chat' => ['enabled' => false]]]));

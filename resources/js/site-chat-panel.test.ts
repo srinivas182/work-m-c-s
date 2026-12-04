@@ -242,4 +242,59 @@ describe('the chat panel with the AI receptionist', () => {
     expect(log()).toContain('Not sure — talk to someone?');
     expect(document.querySelector('[role="status"]')!.textContent).toBe('');
   });
+
+  it('asks the visitor’s language first, chats in it, and offers free times to tap (Sprint 75)', async () => {
+    const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>((url) =>
+      url === '/chat'
+        ? respond({
+            ...config,
+            ai: {
+              ...config.ai,
+              languages: [
+                { code: 'en', name: 'English' },
+                { code: 'zu', name: 'isiZulu' },
+                { code: 'nso', name: 'Sesotho sa Leboa' },
+              ],
+              voice: true,
+            },
+          })
+        : respond({
+            conversation: 'C'.repeat(26),
+            mode: 'ai',
+            reply: 'Ngoloko kukhona isikhathi ngoMsombuluko.',
+            cards: [],
+            choices: [
+              { title: '09:00', description: 'Monday' },
+              { title: '10:00', description: 'Monday' },
+            ],
+          }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const { ask, log } = await fresh();
+    expect(log()).toContain('Which language would you like to chat in?');
+    expect(log()).not.toContain('Hi! I’m the salon’s AI assistant.'); // the greeting comes once they've chosen
+    const group = document.querySelector('[aria-label="Choose your language"]')!;
+    expect([...group.querySelectorAll('button')].map((b) => b.textContent)).toContain(
+      'Sesotho sa Leboa',
+    );
+    [...group.querySelectorAll('button')].find((b) => b.textContent === 'isiZulu')!.click();
+    expect(document.querySelector('[aria-label="Choose your language"]')).toBeNull();
+    expect(log()).toContain('Hi! I’m the salon’s AI assistant.');
+    expect(document.querySelector('[title="Change language"]')!.textContent).toBe('isiZulu');
+
+    ask('Ngifuna ukubhuka');
+    await settle();
+    expect(JSON.parse(String(fetchMock.mock.calls[1]![1]!.body))).toMatchObject({
+      message: 'Ngifuna ukubhuka',
+      language: 'zu',
+    });
+    const times = document.querySelector('[aria-label="Choose one"]')!;
+    expect(times.querySelectorAll('button')).toHaveLength(2);
+    [...times.querySelectorAll('button')].find((b) => b.textContent?.startsWith('10:00'))!.click();
+    await settle();
+    expect(JSON.parse(String(fetchMock.mock.calls[2]![1]!.body))).toMatchObject({
+      message: '10:00 (Monday)',
+      language: 'zu',
+    });
+  });
 });

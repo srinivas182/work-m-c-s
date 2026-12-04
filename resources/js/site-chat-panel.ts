@@ -10,13 +10,20 @@ type Config = {
   buttons: { label: string; answer: string; link: Link }[];
   keywords: { words: string[]; answer: string; link: Link }[];
   reply: string;
-  ai?: { greeting: string; notice: string } | null;
+  ai?: {
+    greeting: string;
+    notice: string;
+    /** Sprint 75: "Which language?" first; each in its own words. */
+    languages?: { code: string; name: string }[];
+    /** Sprint 75: tap the mic and speak. */
+    voice?: boolean;
+  } | null;
   /** "Talk to someone" opens this page instead of the hand-off form (WURK's own chat: the contact page, 19.5b). */
   handoff_url?: string;
 };
 /** Where the chat talks to: a business's website (the default), or WURK's sales assistant on wurk.co.za (19.5b). */
-export type Endpoints = { config: string; message: string };
-const BUSINESS: Endpoints = { config: '/chat', message: '/chat/message' };
+export type Endpoints = { config: string; message: string; voice?: string };
+const BUSINESS: Endpoints = { config: '/chat', message: '/chat/message', voice: '/chat/voice' };
 let endpoints: Endpoints = BUSINESS;
 type Line = { from: 'visitor' | 'bot'; text: string };
 /** A booking, class, table or cart the receptionist made: shown under its reply with one action (pay, check out, change). */
@@ -28,13 +35,22 @@ export type Card = {
   deposit?: string | null;
   action?: { label: string; url: string };
 };
-type Saved = { conversation: string | null; lines: (Line & { cards?: Card[] })[] };
+type Saved = {
+  conversation: string | null;
+  lines: (Line & { cards?: Card[] })[];
+  /** Sprint 75: the language the visitor chose. */
+  language?: string | null;
+};
+/** Free times, services, classes or products to tap (Sprint 75; WhatsApp shows the same as buttons). */
+type Choice = { title: string; description: string };
 type Reply = {
   conversation: string;
   mode: 'ai' | 'person' | 'rules';
   reply: string | null;
   cards: Card[];
+  choices?: Choice[];
 };
+type Heard = { text: string; language?: string | null; unclear: boolean; message: string | null };
 
 const SAVED = 'wurk-chat';
 const VISITOR = 'wurk-chat-visitor';
@@ -66,11 +82,15 @@ function load(): Saved {
   try {
     const raw = JSON.parse(sessionStorage.getItem(SAVED) ?? 'null') as Saved | null;
     if (raw && Array.isArray(raw.lines))
-      return { conversation: raw.conversation ?? null, lines: raw.lines.slice(-60) };
+      return {
+        conversation: raw.conversation ?? null,
+        lines: raw.lines.slice(-60),
+        language: typeof raw.language === 'string' ? raw.language : null,
+      };
   } catch {
     /* storage blocked or junk */
   }
-  return { conversation: null, lines: [] };
+  return { conversation: null, lines: [], language: null };
 }
 function save(saved: Saved): void {
   try {
@@ -121,6 +141,14 @@ const LINK_TEXT: Record<string, string> = {
 };
 
 let panel: HTMLElement | null = null;
+
+/** A voice on this device for the chat's language (en-ZA, af-ZA, zu-ZA…), or none: then read-aloud isn't offered. */
+function voiceFor(code: string): SpeechSynthesisVoice | null {
+  if (typeof window.speechSynthesis === 'undefined') return null;
+  const voices = window.speechSynthesis.getVoices();
+  const mine = voices.filter((v) => v.lang.toLowerCase().split(/[-_]/)[0] === code);
+  return mine.find((v) => /za$/i.test(v.lang)) ?? mine[0] ?? null;
+}
 
 export async function openChat(
   opener: HTMLButtonElement,
@@ -190,6 +218,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     el('h2', { id: 'wurk-chat-title', style: 'margin:0;font-size:1rem' }, 'Chat with us'),
     close,
   );
+  const headTools = el('div', { style: 'display:flex;align-items:center;margin-left:auto' });
   close.style.color = '#fff';
   // A live log (announced) holding a real list of messages — role="log" on the list itself would remove its list meaning.
   const messages = el('ol', { style: 'list-style:none;margin:0;padding:0;display:grid;gap:8px' });
@@ -199,6 +228,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
       role: 'log',
       'aria-live': 'polite',
       'aria-label': 'Conversation',
+      tabindex: '0', // it scrolls, so keyboard users can reach and scroll it (WCAG 2.1.1)
       style: 'padding:16px;overflow-y:auto;flex:1',
     },
     messages,
@@ -300,11 +330,35 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     role: 'status',
     style: 'margin:0;padding:0 16px;font-size:.875rem;color:#4b5563;min-height:1.25em',
   });
-  ask.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const typed = input.value.trim();
+  const choicesRow = el('div', {
+    role: 'group',
+    'aria-label': 'Choose one',
+    style: 'display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px',
+  });
+  const showChoices = (choices: Choice[]) => {
+    choicesRow.replaceChildren();
+    for (const ch of choices.slice(0, 12)) {
+      const label = ch.description ? `${ch.title} · ${ch.description}` : ch.title;
+      const b = el(
+        'button',
+        {
+          type: 'button',
+          style:
+            'border:1px solid #1f2937;background:#fff;color:#111;border-radius:12px;padding:8px 12px;cursor:pointer;text-align:left;min-height:44px',
+        },
+        label,
+      );
+      b.addEventListener('click', () =>
+        sendText(ch.description ? `${ch.title} (${ch.description})` : ch.title),
+      );
+      choicesRow.append(b);
+    }
+  };
+  const sendText = (typed: string) => {
+    typed = typed.trim();
     if (!typed || send.disabled) return;
     input.value = '';
+    choicesRow.replaceChildren();
     say({ from: 'visitor', text: typed });
     if (!saved) {
       onDevice(typed);
@@ -320,6 +374,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
         visitor: visitorKey(),
         message: typed.slice(0, 2000),
         conversation: saved.conversation,
+        language: saved.language ?? null,
       }),
     })
       .then(async (r) => (r.ok ? ((await r.json()) as Reply) : null))
@@ -332,11 +387,204 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
           saved.conversation = r.conversation;
           save(saved);
         }
-        if (r && r.mode !== 'rules' && r.reply)
+        if (r && r.mode !== 'rules' && r.reply) {
           say({ from: 'bot', text: r.reply }, null, r.cards ?? []);
-        else onDevice(typed); // the receptionist isn't available: the business's own answers carry on
+          showChoices(r.choices ?? []);
+          speak(r.reply);
+        } else onDevice(typed); // the receptionist isn't available: the business's own answers carry on
       });
+  };
+  ask.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendText(input.value);
   });
+
+  // Sprint 75: read replies aloud, where this device has a voice for the chosen language.
+  let aloud = false;
+  const speak = (text: string) => {
+    if (!aloud || typeof window.speechSynthesis === 'undefined') return;
+    const u = new SpeechSynthesisUtterance(text);
+    const v = voiceFor(saved?.language ?? 'en');
+    if (v) {
+      u.voice = v;
+      u.lang = v.lang;
+    }
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  };
+
+  // Sprint 75: tap the mic, speak, and it's sent — or, if unclear, put in the box to check first.
+  const canRecord =
+    !!c.ai?.voice &&
+    !!endpoints.voice &&
+    typeof window.MediaRecorder !== 'undefined' &&
+    !!navigator.mediaDevices?.getUserMedia;
+  const mic = el('button', {
+    type: 'button',
+    'aria-label': 'Speak your question',
+    'aria-pressed': 'false',
+    style:
+      'border:1px solid #1f2937;background:#fff;color:#1f2937;border-radius:9999px;width:42px;height:42px;flex:none;cursor:pointer;display:grid;place-items:center',
+  });
+  mic.innerHTML =
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg>';
+  let recorder: MediaRecorder | null = null;
+  let stopTimer = 0;
+  const stopRecording = () => {
+    window.clearTimeout(stopTimer);
+    if (recorder && recorder.state !== 'inactive') recorder.stop();
+  };
+  mic.addEventListener('click', async () => {
+    if (recorder && recorder.state === 'recording') {
+      stopRecording();
+      return;
+    }
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      busy.textContent = 'Allow the microphone for this site to speak, or type your question.';
+      return;
+    }
+    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(
+      (t) => MediaRecorder.isTypeSupported?.(t) ?? false,
+    );
+    const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    recorder = rec;
+    const parts: Blob[] = [];
+    rec.addEventListener('dataavailable', (e) => {
+      if (e.data.size) parts.push(e.data);
+    });
+    rec.addEventListener('stop', async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      mic.setAttribute('aria-pressed', 'false');
+      mic.setAttribute('aria-label', 'Speak your question');
+      mic.style.background = '#fff';
+      mic.style.color = '#1f2937';
+      const blob = new Blob(parts, { type: rec.mimeType || 'audio/webm' });
+      if (blob.size < 1200) {
+        busy.textContent = 'I didn’t catch that. Tap the mic and speak, then tap it again to send.';
+        return;
+      }
+      busy.textContent = 'Listening to what you said…';
+      const form = new FormData();
+      form.append('visitor', visitorKey());
+      form.append('type', blob.type);
+      form.append('audio', blob, blob.type.includes('mp4') ? 'speech.m4a' : 'speech.webm');
+      const heard = await fetch(endpoints.voice ?? '', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: form,
+      })
+        .then(async (r) => (r.ok ? ((await r.json()) as Heard) : null))
+        .catch(() => null);
+      busy.textContent = '';
+      if (!heard || !heard.text) {
+        busy.textContent =
+          heard?.message ?? 'Sorry, I couldn’t hear that. Please try again or type it.';
+        return;
+      }
+      if (saved && !saved.language && heard.language) {
+        saved.language = heard.language; // they spoke before choosing: carry on in what they spoke
+        save(saved);
+        setLanguageLabel();
+      }
+      if (heard.unclear) {
+        input.value = heard.text;
+        input.focus();
+        busy.textContent = 'Check what I heard, then press Send.';
+        return;
+      }
+      sendText(heard.text);
+    });
+    rec.start();
+    mic.setAttribute('aria-pressed', 'true');
+    mic.setAttribute('aria-label', 'Stop and send');
+    mic.style.background = '#b91c1c';
+    mic.style.color = '#fff';
+    busy.textContent = 'Listening… tap the mic again when you’re done.';
+    stopTimer = window.setTimeout(stopRecording, 60000); // a minute at most
+  });
+  if (canRecord) ask.insertBefore(mic, send);
+
+  // Sprint 75: "Which language would you like?" first, in each language's own words.
+  const languages = c.ai?.languages ?? [];
+  const langButton = el('button', {
+    type: 'button',
+    title: 'Change language',
+    style:
+      'border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:9999px;padding:4px 10px;cursor:pointer;font-size:.8rem;margin-left:auto;margin-right:8px',
+  });
+  const setLanguageLabel = () => {
+    const now = languages.find((l) => l.code === saved?.language);
+    langButton.textContent = now ? now.name : 'Language';
+    // The spoken name starts with the visible words (WCAG 2.5.3), then says what it does.
+    langButton.setAttribute('aria-label', `${langButton.textContent}, change language`);
+    langButton.hidden = languages.length < 2;
+    const v = voiceFor(saved?.language ?? 'en');
+    aloudButton.hidden = !v;
+    if (!v && aloud) {
+      aloud = false;
+      aloudButton.setAttribute('aria-pressed', 'false');
+    }
+  };
+  const aloudButton = el(
+    'button',
+    {
+      type: 'button',
+      'aria-pressed': 'false',
+      'aria-label': 'Read replies aloud',
+      title: 'Read replies aloud',
+      style:
+        'border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:9999px;width:32px;height:32px;cursor:pointer;margin-right:8px',
+    },
+    '🔊',
+  );
+  aloudButton.addEventListener('click', () => {
+    aloud = !aloud;
+    aloudButton.setAttribute('aria-pressed', String(aloud));
+    aloudButton.style.background = aloud ? 'rgba(255,255,255,.25)' : 'none';
+    if (!aloud) window.speechSynthesis?.cancel();
+  });
+  const picker = el('div', {
+    role: 'group',
+    'aria-label': 'Choose your language',
+    style: 'display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px',
+  });
+  const choose = (code: string) => {
+    if (!saved) return;
+    const first = !saved.language;
+    saved.language = code;
+    save(saved);
+    picker.remove();
+    setLanguageLabel();
+    if (first) say({ from: 'bot', text: c.ai?.greeting ?? c.greeting });
+    input.focus();
+  };
+  const showPicker = () => {
+    picker.replaceChildren();
+    const browser = (navigator.language || 'en').toLowerCase().split('-')[0];
+    const ordered = [
+      ...languages.filter((l) => l.code === browser),
+      ...languages.filter((l) => l.code !== browser),
+    ];
+    for (const l of ordered) {
+      const b = el(
+        'button',
+        {
+          type: 'button',
+          lang: l.code,
+          style: `${l.code === saved?.language ? 'background:#1f2937;color:#fff;' : 'background:#fff;color:#111;'}border:1px solid #1f2937;border-radius:9999px;padding:8px 14px;cursor:pointer;min-height:40px`,
+        },
+        l.name,
+      );
+      b.addEventListener('click', () => choose(l.code));
+      picker.append(b);
+    }
+    box.insertBefore(picker, quick);
+    (picker.firstElementChild as HTMLElement | null)?.focus();
+  };
+  langButton.addEventListener('click', () => (picker.isConnected ? picker.remove() : showPicker()));
   handoff.addEventListener('click', () => {
     if (c.handoff_url || box.querySelector('[data-handoff]')) return;
     box.insertBefore(handoffForm(c, transcript, say), ask);
@@ -352,11 +600,19 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
         c.ai.notice,
       )
     : null;
-  box.append(head, ...(notice ? [notice] : []), log, busy, quick, ask);
+  if (saved && languages.length > 1) {
+    headTools.append(langButton, aloudButton);
+    head.insertBefore(headTools, close);
+  }
+  box.append(head, ...(notice ? [notice] : []), log, busy, choicesRow, quick, ask);
+  setLanguageLabel();
   const earlier = saved?.lines ?? [];
   if (saved) saved.lines = [];
   if (earlier.length) {
     for (const line of earlier) say({ from: line.from, text: line.text }, null, line.cards ?? []); // carried over from the last page
+  } else if (saved && languages.length > 1 && !saved.language) {
+    say({ from: 'bot', text: 'Hello! Which language would you like to chat in?' }); // 75: their language first
+    showPicker();
   } else {
     say({ from: 'bot', text: c.ai?.greeting ?? c.greeting });
   }

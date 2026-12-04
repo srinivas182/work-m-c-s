@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
 use Tests\Support\InteractsWithShards;
 use Wurk\Ai\Drivers\SimulatedDriver;
+use Wurk\Ai\Drivers\SimulatedSpeechDriver;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Platform\Contracts\ReceptionistRefused;
 use Wurk\Platform\Contracts\ReceptionistTool;
@@ -218,4 +220,41 @@ it('deletes conversations that led nowhere after 30 days, keeping the ones that 
     $this->artisan('website:sweep-conversations')->expectsOutput("Conversations deleted: 1. Voice notes' audio deleted: 0.")->assertSuccessful();
     ($this->in)(fn () => expect(ReceptionistConversation::query()->pluck('id')->all())->toBe([$kept['conversation']])
         ->and(ReceptionistMessage::query()->where('conversation_id', $idle['conversation'])->count())->toBe(0));
+});
+
+/* Sprint 75: the visitor chooses their language first, and can speak instead of typing. */
+
+it('chats in the language the visitor chose, with every South African language on unless the owner narrowed them', function () {
+    $config = $this->getJson($this->base.'/chat')->assertOk()->json('ai');
+    expect(array_column($config['languages'], 'code'))->toContain('en', 'zu', 'xh', 'af', 'nso', 'tn', 'st', 'ts', 'ss', 've', 'nr')
+        ->and(collect($config['languages'])->firstWhere('code', 'nso')['name'])->toBe('Sesotho sa Leboa')->and($config['voice'])->toBeTrue();
+
+    SimulatedDriver::$script = [['text' => 'Sawubona! Ngingakusiza kanjani?']];
+    $r = $this->postJson($this->base.'/chat/message', ['visitor' => 'visitor-key-0123456789', 'message' => 'Sawubona', 'language' => 'zu'])->assertOk()->json();
+    expect(SimulatedDriver::$seen[0]['system'])->toContain('The customer chose to chat in isiZulu: reply in isiZulu');
+    ($this->in)(fn () => expect(ReceptionistConversation::query()->findOrFail($r['conversation'])->language)->toBe('zu'));
+    $this->postJson($this->base.'/chat/message', ['visitor' => 'visitor-key-0123456789', 'message' => 'Hi', 'language' => 'klingon'])->assertUnprocessable();
+
+    // An owner who saved every language there was before Sprint 75 gets the new ones too; one who narrowed them keeps their choice.
+    ($this->in)(function () {
+        app(Receptionist::class)->save(['languages' => ['en', 'zu', 'xh', 'af', 'st', 'sw', 'fr', 'pt']]);
+        expect(app(Receptionist::class)->settings()['languages'])->toContain('nso', 've', 'nr');
+        app(Receptionist::class)->save(['languages' => ['en', 'zu']]);
+        expect(app(Receptionist::class)->settings()['languages'])->toBe(['en', 'zu']);
+    });
+});
+
+it('turns what the visitor says into words for the chat, charged like a voice note, and never keeps the recording', function () {
+    SimulatedSpeechDriver::$script = [['text' => 'Ngicela ukubhuka uSaturday', 'language' => 'zu', 'confidence' => 0.92], ['text' => 'mumble', 'language' => null, 'confidence' => 0.3], 'fail'];
+    $audio = fn () => UploadedFile::fake()->createWithContent('speech.webm', str_repeat("\x1a", 4000))->mimeType('audio/webm');
+    $heard = $this->post($this->base.'/chat/voice', ['visitor' => 'visitor-key-0123456789', 'audio' => $audio()], ['Accept' => 'application/json'])->assertOk()->json();
+    expect($heard)->toMatchArray(['text' => 'Ngicela ukubhuka uSaturday', 'language' => 'zu', 'unclear' => false]);
+    ($this->in)(fn () => expect(collect(app(CreditWallet::class)->usageThisMonth())->toJson())->toContain('ai.transcribe'));
+
+    expect($this->post($this->base.'/chat/voice', ['visitor' => 'visitor-key-0123456789', 'audio' => $audio()], ['Accept' => 'application/json'])->json('unclear'))->toBeTrue();
+    expect($this->post($this->base.'/chat/voice', ['visitor' => 'visitor-key-0123456789', 'audio' => $audio()], ['Accept' => 'application/json'])->json('message'))
+        ->toContain('couldn’t hear that');
+
+    ($this->in)(fn () => app(Receptionist::class)->save(['enabled' => false]));
+    $this->post($this->base.'/chat/voice', ['visitor' => 'visitor-key-0123456789', 'audio' => $audio()], ['Accept' => 'application/json'])->assertNotFound();
 });
