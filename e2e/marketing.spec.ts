@@ -44,9 +44,11 @@ test('the marketing site is accessible and shows live prices, VAT included (Spri
   } else {
     // On a phone, the menu button opens every industry and the pages.
     await page.getByRole('button', { name: 'Open menu' }).click();
-    await expect(
-      page.getByRole('navigation', { name: 'Menu' }).getByRole('link', { name: 'Mechanics' }),
-    ).toBeVisible();
+    // Dec 2026: industries sit in the same six groups as the desktop menu; a group opens to its industries.
+    const phoneMenu = page.getByRole('navigation', { name: 'Menu' });
+    await expect(phoneMenu.getByRole('link', { name: 'Creators' })).toBeVisible();
+    await phoneMenu.getByText('Car & home services').click();
+    await expect(phoneMenu.getByRole('link', { name: /^Mechanics/ })).toBeVisible();
     await expectAccessible(page);
   }
 
