@@ -9,10 +9,10 @@ use Wurk\Marketing\Http\Controllers\Admin\InfluencersController as AdminInfluenc
 use Wurk\Marketing\Http\Controllers\Admin\SiteController;
 use Wurk\Marketing\Http\Controllers\CreatorController;
 use Wurk\Marketing\Http\Controllers\DirectoryController;
-use Wurk\Marketing\Http\Controllers\Tenant\CollaborationsController;
 use Wurk\Marketing\Http\Controllers\InfluencersController;
 use Wurk\Marketing\Http\Controllers\MarketingController;
 use Wurk\Marketing\Http\Controllers\SeoController;
+use Wurk\Marketing\Http\Controllers\Tenant\CollaborationsController;
 use Wurk\Marketing\Http\Controllers\Tenant\InfluencersController as TenantInfluencersController;
 use Wurk\Marketing\Http\Controllers\Tenant\ListingController;
 use Wurk\Marketing\Support\IndustryPages;
@@ -74,9 +74,11 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::delete('/samples', [AdminInfluencersController::class, 'removeSamples'])->name('.samples.remove');
     Route::post('/nominations/{nomination}', [AdminInfluencersController::class, 'nomination'])->whereUlid('nomination')->name('.nomination');
     // 77: paid collaborations — WURK's fee, payouts and problems
-    Route::put('/collaborations/fee', [AdminInfluencersController::class, 'collabFee'])->name('.collabs.fee');
-    Route::post('/collaborations/{collaboration}/paid-out', [AdminInfluencersController::class, 'collabPaidOut'])->whereUlid('collaboration')->name('.collabs.paid-out');
-    Route::post('/collaborations/{collaboration}/settle', [AdminInfluencersController::class, 'collabSettle'])->whereUlid('collaboration')->name('.collabs.settle');
+    Route::middleware('permission:creators.pay')->group(function (): void { // money: its own permission
+        Route::put('/collaborations/fee', [AdminInfluencersController::class, 'collabFee'])->name('.collabs.fee');
+        Route::post('/collaborations/{collaboration}/paid-out', [AdminInfluencersController::class, 'collabPaidOut'])->whereUlid('collaboration')->name('.collabs.paid-out');
+        Route::post('/collaborations/{collaboration}/settle', [AdminInfluencersController::class, 'collabSettle'])->whereUlid('collaboration')->name('.collabs.settle');
+    });
     Route::get('/{influencer}', [AdminInfluencersController::class, 'edit'])->whereUlid('influencer')->name('.edit');
     Route::put('/{influencer}', [AdminInfluencersController::class, 'update'])->whereUlid('influencer')->name('.update');
     Route::post('/{influencer}/photo', [AdminInfluencersController::class, 'photo'])->whereUlid('influencer')->name('.photo');

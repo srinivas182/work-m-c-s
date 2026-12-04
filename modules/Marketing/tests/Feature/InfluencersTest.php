@@ -285,6 +285,8 @@ it('runs a paid collaboration from brief to payout, with WURK holding the money 
 
     $this->actingAs($this->admin)->get($this->admin('/influencers'))->assertInertia(fn (Assert $p) => $p->where('collaborations.0.status', 'approved')
         ->where('collaborations.0.payout_cents', 162000)->where('collaborations.0.fee_cents', 18000)->where('collaborations.0.has_bank', true));
+    $support = $this->staffWithRole('support', 'support@wurk.co.za');
+    $this->actingAs($support)->post($this->admin("/influencers/collaborations/{$c->id}/paid-out"), ['reference' => 'X'])->assertForbidden(); // money: creators.pay only
     $this->actingAs($this->admin)->post($this->admin("/influencers/collaborations/{$c->id}/paid-out"), ['reference' => 'FNB 778812'])->assertSessionHas('status');
     expect($c->refresh()->status)->toBe('paid_out');
     $this->actingAs($creator)->get($this->my.'/creator')->assertInertia(fn (Assert $p) => $p->where('earned', 162000));

@@ -50,7 +50,8 @@ final class MarketingServiceProvider extends ModuleServiceProvider
     /** @return list<array{key: string, label: string, scope?: string}> */
     public function permissions(): array
     {
-        return [['key' => 'site.manage', 'label' => 'Manage WURK’s marketing site: the developer credit, founding offer, WhatsApp number, search engines and guides', 'scope' => 'platform']];
+        return [['key' => 'site.manage', 'label' => 'Manage WURK’s marketing site: the developer credit, founding offer, WhatsApp number, search engines and guides', 'scope' => 'platform'],
+            ['key' => 'creators.pay', 'label' => 'Pay creators for collaborations, settle problems and set WURK’s fee (Sprint 78: money, so its own permission)', 'scope' => 'platform']];
     }
 
     /** @return list<array{label: string, route: string, icon?: string, section?: string, permission?: string, order?: int}> */
