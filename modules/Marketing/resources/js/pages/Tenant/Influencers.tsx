@@ -33,7 +33,46 @@ interface Props {
     at: string;
   }[];
   partnersUrl: string;
+  /** Sprint 77: paid collaborations */
+  collaborations?: Collab[];
+  payMethods?: { key: string; name: string }[];
+  feePercent?: number;
 }
+
+interface Collab {
+  id: string;
+  creator: string;
+  title: string;
+  deliverables: string;
+  due_on: string;
+  price_cents: number;
+  counter_cents: number | null;
+  counter_note: string | null;
+  status: string;
+  delivery: { url: string }[];
+  delivery_note: string | null;
+  changes_asked: string | null;
+  link: string | null;
+  results: { visitors: number; bookings: number; orders: number } | null;
+  approve_by: string | null;
+}
+
+const COLLAB: Record<
+  string,
+  { label: string; tone: 'success' | 'warning' | 'neutral' | 'danger' | 'info' }
+> = {
+  proposed: { label: 'Waiting for them', tone: 'info' },
+  countered: { label: 'They suggested a price', tone: 'warning' },
+  accepted: { label: 'Accepted — pay to start', tone: 'warning' },
+  funded: { label: 'Paid — they’re making it', tone: 'info' },
+  delivered: { label: 'Delivered — check and approve', tone: 'warning' },
+  approved: { label: 'Approved', tone: 'success' },
+  paid_out: { label: 'Done', tone: 'success' },
+  declined: { label: 'Declined', tone: 'neutral' },
+  cancelled: { label: 'Called off', tone: 'neutral' },
+  disputed: { label: 'WURK is looking at it', tone: 'danger' },
+  refunded: { label: 'Refunded', tone: 'neutral' },
+};
 
 const STATUS: Record<
   string,
@@ -49,6 +88,7 @@ const STATUS: Record<
 /** Marketing → Influencers (Sprint 69): find local creators and ask them to promote the business. */
 export default function TenantInfluencers(props: Props) {
   const [asking, setAsking] = useState<string | null>(null);
+  const [hiring, setHiring] = useState<string | null>(null);
   const [suggest, setSuggest] = useState(false);
   const search = (city: string, niche: string | null) =>
     router.get(
@@ -71,6 +111,9 @@ export default function TenantInfluencers(props: Props) {
             </Link>
           }
         />
+        {(props.collaborations ?? []).length > 0 && (
+          <Collaborations items={props.collaborations ?? []} payMethods={props.payMethods ?? []} />
+        )}
         {props.requests.length > 0 && (
           <Card>
             <CardHeader>
@@ -207,10 +250,20 @@ export default function TenantInfluencers(props: Props) {
                   </Badge>
                 ) : asking === i.id ? (
                   <AskForm influencer={i} onDone={() => setAsking(null)} />
-                ) : (
-                  <Button className="justify-self-start" onClick={() => setAsking(i.id)}>
-                    {__('Ask them to promote you')}
-                  </Button>
+                ) : hiring === i.id ? null : (
+                  <div className="flex flex-wrap gap-2">
+                    <Button onClick={() => setAsking(i.id)}>{__('Ask them to promote you')}</Button>
+                    <Button variant="secondary" onClick={() => setHiring(i.id)}>
+                      {__('Pay for posts')}
+                    </Button>
+                  </div>
+                )}
+                {hiring === i.id && (
+                  <HireForm
+                    influencer={i}
+                    feePercent={props.feePercent ?? 10}
+                    onDone={() => setHiring(null)}
+                  />
                 )}
               </li>
             ))}
@@ -336,5 +389,298 @@ function SuggestForm({ onDone }: { onDone: () => void }) {
         {__('Send suggestion')}
       </Button>
     </form>
+  );
+}
+
+/** Sprint 77: a paid brief to a creator — what to make, by when, for how much. */
+function HireForm({
+  influencer,
+  feePercent,
+  onDone,
+}: {
+  influencer: Found;
+  feePercent: number;
+  onDone: () => void;
+}) {
+  const [due] = useState(() => new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)); // once: render stays pure
+  const form = useForm({ title: '', deliverables: '', brief: '', due_on: due, price: '' });
+  return (
+    <form
+      className="border-border grid gap-3 rounded-lg border p-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.post(`${window.location.pathname}/${influencer.id}/collaborate`, {
+          preserveScroll: true,
+          onSuccess: onDone,
+        });
+      }}
+    >
+      <p className="text-sm">
+        {__(
+          'Pay :name a fixed price for posts. You pay WURK once they accept; WURK holds the money and pays them when you approve the posts.',
+          { name: influencer.name.split(' ')[0] ?? influencer.name },
+        )}
+      </p>
+      <Field label={__('Name it')} error={form.errors.title}>
+        <Input
+          value={form.data.title}
+          maxLength={120}
+          placeholder={__('e.g. December specials')}
+          onChange={(e) => form.setData('title', e.target.value)}
+        />
+      </Field>
+      <Field label={__('What should they make?')} error={form.errors.deliverables}>
+        <Input
+          value={form.data.deliverables}
+          maxLength={600}
+          placeholder={__('e.g. 1 Instagram reel and 2 TikTok videos')}
+          onChange={(e) => form.setData('deliverables', e.target.value)}
+        />
+      </Field>
+      <Field label={__('The brief')} error={form.errors.brief}>
+        <Textarea
+          rows={4}
+          maxLength={2000}
+          value={form.data.brief}
+          placeholder={__(
+            'What you sell, who you want to reach, what to say or show, and anything to avoid.',
+          )}
+          onChange={(e) => form.setData('brief', e.target.value)}
+        />
+      </Field>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label={__('Ready by')} error={form.errors.due_on}>
+          <Input
+            type="date"
+            value={form.data.due_on}
+            onChange={(e) => form.setData('due_on', e.target.value)}
+          />
+        </Field>
+        <Field label={__('Price (R)')} error={form.errors.price}>
+          <Input
+            inputMode="decimal"
+            value={form.data.price}
+            placeholder="1500"
+            onChange={(e) => form.setData('price', e.target.value)}
+          />
+        </Field>
+      </div>
+      {influencer.rates && (
+        <p className="text-fg-muted text-sm">
+          {__('Their rates:')} {influencer.rates}
+        </p>
+      )}
+      <p className="text-fg-muted text-sm">
+        {__('WURK keeps :p% of the price for running it safely; the rest goes to them.', {
+          p: String(feePercent),
+        })}
+      </p>
+      <div className="flex gap-2">
+        <Button type="submit" loading={form.processing}>
+          {__('Send the brief')}
+        </Button>
+        <Button type="button" variant="ghost" onClick={onDone}>
+          {__('Cancel')}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+/** Sprint 77: the business's paid collaborations, each with the one thing to do next. */
+function Collaborations({
+  items,
+  payMethods,
+}: {
+  items: Collab[];
+  payMethods: { key: string; name: string }[];
+}) {
+  const [writing, setWriting] = useState<{ id: string; kind: 'changes' | 'problem' } | null>(null);
+  const [text, setText] = useState('');
+  const base = window.location.pathname;
+  const post = (id: string, action: string, data: Record<string, string> = {}) =>
+    router.post(`${base}/collaborations/${id}/${action}`, data, { preserveScroll: true });
+  return (
+    <Card id="collaborations" className="scroll-mt-20">
+      <CardHeader>
+        <CardTitle>{__('Paid collaborations')}</CardTitle>
+        <CardDescription>
+          {__(
+            'WURK holds your payment until you approve the posts. Questions or a problem? Tell WURK from here.',
+          )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ul className="divide-border grid divide-y">
+          {items.map((c) => (
+            <li key={c.id} className="grid gap-2 py-4 text-sm">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold">{c.title}</span>
+                <span className="text-fg-muted">
+                  · {c.creator} · {zar(c.price_cents)} · {__('by :date', { date: c.due_on })}
+                </span>
+                <Badge tone={COLLAB[c.status]?.tone ?? 'neutral'}>
+                  {__(COLLAB[c.status]?.label ?? c.status)}
+                </Badge>
+              </div>
+              <p className="text-fg-muted">{c.deliverables}</p>
+              {c.status === 'countered' && c.counter_cents !== null && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>
+                    {__('They’d do it for :r.', { r: zar(c.counter_cents) })} {c.counter_note}
+                  </span>
+                  <Button size="sm" onClick={() => post(c.id, 'take-counter')}>
+                    {__('Agree to :r', { r: zar(c.counter_cents) })}
+                  </Button>
+                  <Button size="sm" variant="ghost" onClick={() => post(c.id, 'cancel')}>
+                    {__('No thanks')}
+                  </Button>
+                </div>
+              )}
+              {c.status === 'accepted' && (
+                <div className="flex flex-wrap gap-2">
+                  {payMethods.length === 0 ? (
+                    <span className="text-fg-muted">
+                      {__('Online payment isn’t switched on yet — WURK will contact you to pay.')}
+                    </span>
+                  ) : (
+                    payMethods.map((m) => (
+                      <Button
+                        key={m.key}
+                        size="sm"
+                        onClick={() => post(c.id, 'pay', { provider: m.key })}
+                      >
+                        {__('Pay :r with :m', { r: zar(c.price_cents), m: m.name })}
+                      </Button>
+                    ))
+                  )}
+                  <Button size="sm" variant="ghost" onClick={() => post(c.id, 'cancel')}>
+                    {__('Call it off')}
+                  </Button>
+                </div>
+              )}
+              {c.status === 'proposed' && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="justify-self-start"
+                  onClick={() => post(c.id, 'cancel')}
+                >
+                  {__('Call it off')}
+                </Button>
+              )}
+              {c.delivery.length > 0 && (
+                <div>
+                  <p className="font-medium">{__('Their posts')}</p>
+                  <ul className="mt-1 grid gap-1">
+                    {c.delivery.map((d) => (
+                      <li key={d.url}>
+                        <a
+                          href={d.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link break-all underline"
+                        >
+                          {d.url}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  {c.delivery_note && <p className="text-fg-muted mt-1">{c.delivery_note}</p>}
+                </div>
+              )}
+              {c.status === 'delivered' && (
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" onClick={() => post(c.id, 'approve')}>
+                    {__('Approve and pay them')}
+                  </Button>
+                  {!c.changes_asked && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setWriting({ id: c.id, kind: 'changes' })}
+                    >
+                      {__('Ask for changes')}
+                    </Button>
+                  )}
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setWriting({ id: c.id, kind: 'problem' })}
+                  >
+                    {__('Tell WURK about a problem')}
+                  </Button>
+                  {c.approve_by && (
+                    <span className="text-fg-muted basis-full">
+                      {__('If you don’t answer, it’s approved for you on :date.', {
+                        date: c.approve_by,
+                      })}
+                    </span>
+                  )}
+                </div>
+              )}
+              {c.status === 'funded' && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="justify-self-start"
+                  onClick={() => setWriting({ id: c.id, kind: 'problem' })}
+                >
+                  {__('Tell WURK about a problem')}
+                </Button>
+              )}
+              {writing?.id === c.id && (
+                <form
+                  className="grid gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    post(c.id, writing.kind, { what: text });
+                    setWriting(null);
+                    setText('');
+                  }}
+                >
+                  <Field
+                    label={
+                      writing.kind === 'changes'
+                        ? __('What should they change?')
+                        : __('What went wrong?')
+                    }
+                  >
+                    <Textarea
+                      rows={3}
+                      value={text}
+                      maxLength={600}
+                      onChange={(e) => setText(e.target.value)}
+                    />
+                  </Field>
+                  <div className="flex gap-2">
+                    <Button type="submit" size="sm">
+                      {__('Send')}
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setWriting(null)}
+                    >
+                      {__('Cancel')}
+                    </Button>
+                  </div>
+                </form>
+              )}
+              {c.results && ['funded', 'delivered', 'approved', 'paid_out'].includes(c.status) && (
+                <p className="text-fg-muted">
+                  {__('From their link: :v visitors, :b bookings, :o orders.', {
+                    v: String(c.results.visitors),
+                    b: String(c.results.bookings),
+                    o: String(c.results.orders),
+                  })}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+    </Card>
   );
 }
