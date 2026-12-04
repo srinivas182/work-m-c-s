@@ -228,6 +228,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
       role: 'log',
       'aria-live': 'polite',
       'aria-label': 'Conversation',
+      tabindex: '0', // it scrolls, so keyboard users can reach and scroll it (WCAG 2.1.1)
       style: 'padding:16px;overflow-y:auto;flex:1',
     },
     messages,
@@ -510,13 +511,15 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
   const languages = c.ai?.languages ?? [];
   const langButton = el('button', {
     type: 'button',
-    'aria-label': 'Change language',
+    title: 'Change language',
     style:
       'border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:9999px;padding:4px 10px;cursor:pointer;font-size:.8rem;margin-left:auto;margin-right:8px',
   });
   const setLanguageLabel = () => {
     const now = languages.find((l) => l.code === saved?.language);
     langButton.textContent = now ? now.name : 'Language';
+    // The spoken name starts with the visible words (WCAG 2.5.3), then says what it does.
+    langButton.setAttribute('aria-label', `${langButton.textContent}, change language`);
     langButton.hidden = languages.length < 2;
     const v = voiceFor(saved?.language ?? 'en');
     aloudButton.hidden = !v;

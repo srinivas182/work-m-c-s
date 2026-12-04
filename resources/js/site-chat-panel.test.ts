@@ -280,7 +280,7 @@ describe('the chat panel with the AI receptionist', () => {
     [...group.querySelectorAll('button')].find((b) => b.textContent === 'isiZulu')!.click();
     expect(document.querySelector('[aria-label="Choose your language"]')).toBeNull();
     expect(log()).toContain('Hi! I’m the salon’s AI assistant.');
-    expect(document.querySelector('[aria-label="Change language"]')!.textContent).toBe('isiZulu');
+    expect(document.querySelector('[title="Change language"]')!.textContent).toBe('isiZulu');
 
     ask('Ngifuna ukubhuka');
     await settle();

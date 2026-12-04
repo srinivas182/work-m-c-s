@@ -11,6 +11,11 @@ test('a visitor on wurk.co.za chats with WURK’s sales assistant, and can reach
   await page.getByRole('button', { name: 'Chat with us' }).click();
   const chat = page.getByRole('dialog', { name: 'Chat with us' });
   await expect(chat).toContainText('You’re chatting with WURK’s AI assistant.');
+  // Sprint 75: the assistant asks which language first.
+  await chat
+    .getByRole('group', { name: 'Choose your language' })
+    .getByRole('button', { name: 'English' })
+    .click();
   await expect(chat.getByRole('log', { name: 'Conversation' })).toContainText(
     'WURK’s AI assistant',
   );
