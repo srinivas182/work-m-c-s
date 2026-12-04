@@ -6,8 +6,8 @@ namespace Wurk\Marketing\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
-use Wurk\Tenancy\Contracts\CentralModel;
 use Illuminate\Support\Carbon;
+use Wurk\Tenancy\Contracts\CentralModel;
 
 /**
  * Sprint 77: a paid collaboration between a business and a creator (see CreatorCollaborations for the steps).
