@@ -41,6 +41,7 @@ use Wurk\Tenancy\Domains\CloudflareHostnames;
 use Wurk\Tenancy\Domains\CustomDomainManager;
 use Wurk\Tenancy\Http\Middleware\InitializeTenancyByDomain;
 use Wurk\Tenancy\Http\Middleware\InitializeTenancyByPath;
+use Wurk\Tenancy\Http\Middleware\KeepCustomHost;
 use Wurk\Tenancy\Http\Middleware\ServeCustomDomains;
 use Wurk\Tenancy\Listeners\ForgetTenantContext;
 use Wurk\Tenancy\Models\Branch;
@@ -101,6 +102,7 @@ final class TenancyServiceProvider extends ModuleServiceProvider
         $this->registerRouteMacros();
         // 17.3: owners' own domains are served as their WURK address — before the router picks a route.
         $this->app->make(Kernel::class)->prependMiddleware(ServeCustomDomains::class);
+        $this->app->make(Kernel::class)->prependMiddlewareToGroup('web', KeepCustomHost::class); // 73: and the visitor stays on it
         $this->resetContextBetweenUnitsOfWork();
         $this->restoreContextInQueuedJobs();
 

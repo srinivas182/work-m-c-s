@@ -40,6 +40,7 @@ use Wurk\Platform\Events\ReviewsChanged;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Support\Framing;
 use Wurk\Platform\Support\ReportPeriod;
+use Wurk\Tenancy\Contracts\CustomDomains;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Events\CustomDomainChanged;
 use Wurk\Website\Analytics\AssistantSection;
@@ -240,7 +241,8 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         Event::listen(ContactRemembered::class, function (ContactRemembered $e): void {
             $host = strtolower(request()->getHost());
             $root = strtolower((string) config('wurk.domains.root'));
-            if (str_ends_with($host, '.'.$root) && ! in_array($host, [strtolower((string) config('wurk.domains.app')), strtolower((string) config('wurk.domains.admin'))], true)) {
+            $ownDomain = is_string(request()->attributes->get(CustomDomains::REQUEST_HOST)); // 73: the visitor stays on the business's own domain
+            if ($ownDomain || str_ends_with($host, '.'.$root) && ! in_array($host, [strtolower((string) config('wurk.domains.app')), strtolower((string) config('wurk.domains.admin'))], true)) {
                 app(SiteVisits::class)->convert(request(), $e->sourceType, $e->sourceId);
             }
         });

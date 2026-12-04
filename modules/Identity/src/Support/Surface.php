@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Identity\Support;
 
 use Illuminate\Http\Request;
+use Wurk\Tenancy\Contracts\CustomDomains;
 
 /** Which surface a request is for: WURK staff (admin), businesses (app), or a business's customers on its own site (portal). */
 final class Surface
@@ -21,6 +22,10 @@ final class Surface
 
     public static function of(Request $request): string
     {
+        // 73: a business's own domain (ServeCustomDomains noted it): its customer portal, as on {handle}.{root}.
+        if (is_string($request->attributes->get(CustomDomains::REQUEST_HOST))) {
+            return self::PORTAL;
+        }
         $host = strtolower($request->getHost());
 
         return match (true) {
@@ -28,7 +33,6 @@ final class Surface
             $host === strtolower((string) config('wurk.domains.app')) => self::APP,
             $host === strtolower((string) config('wurk.domains.my')) => self::MY,
             // A business's WURK address ({handle}.{root}); sessions are host-only (SESSION_DOMAIN=null).
-            // TODO(13.6): businesses on their own custom domain.
             str_ends_with($host, '.'.strtolower((string) config('wurk.domains.root'))) => self::PORTAL,
             default => self::APP,
         };

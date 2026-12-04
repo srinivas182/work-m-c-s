@@ -183,3 +183,14 @@ it('gives the signed-in customer a full copy of their information, and records a
             ->and(json_encode($events->all()))->not->toContain('Sipho')->not->toContain('sipho@example.com')->not->toContain('825550101'); // decision H (the phone's digits: short fragments can occur by chance in ids and hashes)
     });
 });
+
+it('keeps a customer on the business’s own domain through signing in, consent and signing out (Sprint 73)', function () {
+    $this->glow->domains()->create(['host' => 'glowsalon.co.za', 'type' => 'custom', 'verified_at' => now()]);
+    $site = 'http://glowsalon.co.za/account';
+    $this->get($site)->assertOk()->assertInertia(fn (Assert $p) => $p->component('Portal::SignIn')->where('business', 'Glow Salon'));
+    $code = ($this->code)($site, 'sipho@example.com');
+    $this->post("{$site}/verify", ['code' => $code, 'name' => 'Sipho Ndlovu'])->assertRedirect('http://glowsalon.co.za/account'); // not glow-salon.{root}
+    $this->post("{$site}/consent", ['agree' => '1'])->assertRedirect('http://glowsalon.co.za/account');
+    $this->get($site)->assertInertia(fn (Assert $p) => $p->component('Portal::Home')->where('name', 'Sipho Ndlovu'));
+    $this->post("{$site}/sign-out")->assertRedirect('http://glowsalon.co.za/account');
+});
