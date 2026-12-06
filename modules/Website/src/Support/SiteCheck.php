@@ -34,13 +34,10 @@ final readonly class SiteCheck
         $pages = Page::query()->where('kind', 'page')->orderBy('position')->get();
         $easy = fn (Page $p, ?string $block = null) => route('tenant.website.easy', ['page' => $p->id], false).($block ? '#'.$block : '');
         $issues = [];
-        $add = function (string $key, string $level, string $title, string $detail, ?Page $page, array $fix) use (&$issues): void {
-            $issues[] = ['key' => $key, 'level' => $level, 'title' => $title, 'detail' => $detail, 'page' => $page?->title, 'fix' => $fix];
-        };
 
         $home = $pages->firstWhere('is_home', true);
         if ($home instanceof Page && $home->published_version_id === null) {
-            $add('not-live', 'fix', 'Your website isn’t live yet', 'Visitors can’t see it until you publish your home page.', $home, ['label' => 'Open and publish', 'url' => $easy($home)]);
+            $issues[] = $this->issue('not-live', 'fix', 'Your website isn’t live yet', 'Visitors can’t see it until you publish your home page.', $home, ['label' => 'Open and publish', 'url' => $easy($home)]);
         }
 
         $contact = false;
@@ -73,34 +70,34 @@ final readonly class SiteCheck
 
             $body = array_filter($blocks, fn ($b) => ! in_array($b['type'] ?? '', ['Header', 'Footer'], true));
             if ($body === []) {
-                $add('empty:'.$page->id, 'fix', '“'.$page->title.'” is empty', 'It has no sections yet.', $page,
+                $issues[] = $this->issue('empty:'.$page->id, 'fix', '“'.$page->title.'” is empty', 'It has no sections yet.', $page,
                     ['label' => 'Write it for me', 'ask' => 'Write the “'.$page->title.'” page of my website for me.']);
             }
             if ($tips !== []) {
-                $add('tips:'.$page->id, 'fix', 'Writing tips still on “'.$page->title.'”', 'Some sections still show the design’s tips instead of your own words.', $page,
+                $issues[] = $this->issue('tips:'.$page->id, 'fix', 'Writing tips still on “'.$page->title.'”', 'Some sections still show the design’s tips instead of your own words.', $page,
                     ['label' => 'Write it for me', 'ask' => 'On the “'.$page->title.'” page, replace the design’s writing tips with real words about my business.']);
             }
             if ($prices !== []) {
-                $add('prices:'.$page->id, 'idea', count($prices) === 1 ? '1 price not set on “'.$page->title.'”' : count($prices).' prices not set on “'.$page->title.'”',
+                $issues[] = $this->issue('prices:'.$page->id, 'idea', count($prices) === 1 ? '1 price not set on “'.$page->title.'”' : count($prices).' prices not set on “'.$page->title.'”',
                     'They show “Ask us”: '.implode(', ', array_slice($prices, 0, 4)).(count($prices) > 4 ? '…' : '').'.', $page, ['label' => 'Set the prices', 'url' => $easy($page, $firstPrice)]);
             }
             if ($demo !== []) {
-                $add('photos:'.$page->id, 'idea', 'Sample photos on “'.$page->title.'”', 'Your own photos show customers your real work.', $page, ['label' => 'Change the photos', 'url' => $easy($page, $demo[0])]);
+                $issues[] = $this->issue('photos:'.$page->id, 'idea', 'Sample photos on “'.$page->title.'”', 'Your own photos show customers your real work.', $page, ['label' => 'Change the photos', 'url' => $easy($page, $demo[0])]);
             }
             if ($page->published_version_id !== null && $live !== null && json_decode($live, true) !== $doc) {
-                $add('unpublished:'.$page->id, 'idea', 'Changes on “'.$page->title.'” aren’t published', 'Visitors still see the older version.', $page, ['label' => 'Open and publish', 'url' => $easy($page)]);
+                $issues[] = $this->issue('unpublished:'.$page->id, 'idea', 'Changes on “'.$page->title.'” aren’t published', 'Visitors still see the older version.', $page, ['label' => 'Open and publish', 'url' => $easy($page)]);
             }
             if ($page->published_version_id === null && ! $page->is_home && in_array($page->id, $menuIds, true)) {
-                $add('menu:'.$page->id, 'fix', '“'.$page->title.'” is in your menu but not published', 'Visitors who tap it won’t find it.', $page, ['label' => 'Open and publish', 'url' => $easy($page)]);
+                $issues[] = $this->issue('menu:'.$page->id, 'fix', '“'.$page->title.'” is in your menu but not published', 'Visitors who tap it won’t find it.', $page, ['label' => 'Open and publish', 'url' => $easy($page)]);
             }
         }
 
         if (! $contact) {
-            $add('contact', 'fix', 'No way to reach you', 'Add your phone number, WhatsApp or email so customers can get in touch.', null,
+            $issues[] = $this->issue('contact', 'fix', 'No way to reach you', 'Add your phone number, WhatsApp or email so customers can get in touch.', null,
                 ['label' => 'Add them for me', 'ask' => 'Add my phone number and WhatsApp to the contact section of my website.']);
         }
         if (empty($site->branding['logo'])) {
-            $add('logo', 'idea', 'No logo yet', 'A logo makes your website and messages look like yours.', null, ['label' => 'Add a logo', 'url' => route('tenant.website.branding', [], false)]);
+            $issues[] = $this->issue('logo', 'idea', 'No logo yet', 'A logo makes your website and messages look like yours.', null, ['label' => 'Add a logo', 'url' => route('tenant.website.branding', [], false)]);
         }
 
         usort($issues, fn ($a, $b) => ($a['level'] === 'fix' ? 0 : 1) <=> ($b['level'] === 'fix' ? 0 : 1));
@@ -108,6 +105,15 @@ final readonly class SiteCheck
         $ideas = count($issues) - $fixes;
 
         return ['score' => max(0, 100 - 20 * $fixes - 5 * $ideas), 'issues' => $issues];
+    }
+
+    /**
+     * @param  array{label: string, url?: string, ask?: string}  $fix
+     * @return array{key: string, level: string, title: string, detail: string, page: string|null, fix: array{label: string, url?: string, ask?: string}}
+     */
+    private function issue(string $key, string $level, string $title, string $detail, ?Page $page, array $fix): array
+    {
+        return ['key' => $key, 'level' => $level, 'title' => $title, 'detail' => $detail, 'page' => $page?->title, 'fix' => $fix];
     }
 
     /**
