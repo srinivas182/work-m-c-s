@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Assistant\SiteEdits;
 use Wurk\Website\Contracts\ProductCatalog;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\PageVersion;
@@ -25,15 +26,28 @@ final class PreviewController
         $site = $pages->ensureSite();
         $mode = $request->query('mode') === 'published' ? 'published' : 'draft';
         $slug = (string) $request->query('page', '');
+        // 79: a change Ask WURK suggested, before it's published ("Now" is what visitors see; "After" is with the change).
+        $key = (string) $request->query('proposal', '');
+        $proposal = preg_match('/^[a-f0-9]{32}$/', $key) === 1 ? app(SiteEdits::class)->proposal($key) : null;
         $page = $slug === ''
             ? Page::query()->where('is_home', true)->first()
             : Page::query()->where('slug', $slug)->first();
+        $proposed = $proposal['pages'][$page === null ? 'new:'.$slug : $page->slug] ?? null;
+        if ($page === null && $proposed !== null) {
+            $page = new Page(['title' => $proposed['title'], 'slug' => $slug, 'is_home' => false, 'draft' => '']); // a new page, not saved yet
+        }
         abort_if($page === null, 404);
 
-        $content = $mode === 'draft' ? $page->draft : (string) PageVersion::query()->whereKey((string) $page->published_version_id)->value('content');
+        $published = (string) PageVersion::query()->whereKey((string) $page->published_version_id)->value('content');
+        $content = match (true) {
+            $key !== '' && $mode === 'published' => $published,
+            $key !== '' => $proposed !== null ? (string) json_encode($proposed['doc']) : ($published !== '' ? $published : $page->draft),
+            $mode === 'draft' => $page->draft,
+            default => $published,
+        };
         $base = route('tenant.website.preview', [], false);
         $link = fn (string $href) => str_starts_with($href, '/')
-            ? $base.'?'.http_build_query(array_filter(['page' => ltrim($href, '/'), 'mode' => $mode === 'published' ? 'published' : null]))
+            ? $base.'?'.http_build_query(array_filter(['page' => ltrim($href, '/'), 'mode' => $mode === 'published' ? 'published' : null, 'proposal' => $key !== '' ? $key : null]))
             : $href;
         $resolved = $menus->resolve($site);
         $relink = function (array $items) use (&$relink, $link): array {
@@ -42,13 +56,15 @@ final class PreviewController
 
         return Inertia::render('Website::Preview', [
             'mode' => $mode,
-            'page' => ['title' => $page->title, 'slug' => $page->slug, 'is_home' => $page->is_home, 'published' => $page->published_version_id !== null],
+            'page' => ['title' => $page->title, 'slug' => $page->slug, 'is_home' => (bool) $page->is_home, 'published' => $page->published_version_id !== null],
             'content' => $content === '' ? null : json_decode($content, true),
             'branding' => $site->branding,
             'businessName' => $context->current()->displayName(),
             'menus' => ['header' => $relink($resolved['header']), 'footer' => $relink($resolved['footer'])],
             'products' => app(ProductCatalog::class)->published(),
             'pages' => Page::query()->orderBy('position')->get(['title', 'slug', 'is_home'])->toArray(),
+            'proposal' => $key === '' ? null : ['key' => $key, 'expired' => $proposal === null, 'changes' => $proposal['changes'] ?? [],
+                'pages' => array_values(array_map(fn (string $s) => str_starts_with($s, 'new:') ? substr($s, 4) : $s, array_keys((array) ($proposal['pages'] ?? []))))],
             'urls' => ['preview' => $base, 'pages' => route('tenant.website.pages', [], false), 'editor' => route('tenant.website.pages', [], false).'/'.$page->id.'/edit'],
         ]);
     }

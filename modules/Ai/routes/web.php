@@ -28,6 +28,7 @@ Route::tenant(function (): void {
     Route::prefix('_assistant')->name('tenant.assistant')->group(function (): void {
         Route::get('/', [AssistantController::class, 'show']);
         Route::post('/ask', [AssistantController::class, 'ask'])->middleware('throttle:20,1,assistant-ask')->name('.ask');
+        Route::post('/voice', [AssistantController::class, 'voice'])->middleware('throttle:10,1,assistant-voice')->name('.voice'); // 79: speak instead of typing
         Route::post('/actions/{action}/confirm', [AssistantController::class, 'confirm'])->middleware('throttle:30,1,assistant-act')->name('.confirm');
         Route::post('/actions/{action}/undo', [AssistantController::class, 'undo'])->middleware('throttle:30,1,assistant-act')->name('.undo');
         Route::post('/actions/{action}/cancel', [AssistantController::class, 'cancel'])->name('.cancel');

@@ -23,6 +23,7 @@ use Wurk\Messaging\Events\WhatsAppSent;
 use Wurk\Messaging\Events\WhatsAppStatusChanged;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Contracts\UsageMeter;
+use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
@@ -46,6 +47,8 @@ use Wurk\Tenancy\Events\CustomDomainChanged;
 use Wurk\Website\Analytics\AssistantSection;
 use Wurk\Website\Analytics\SiteVisits;
 use Wurk\Website\Analytics\WebsiteSection;
+use Wurk\Website\Assistant\AddWebsitePageTool;
+use Wurk\Website\Assistant\ChangeWebsiteTool;
 use Wurk\Website\Console\DemoSitesCommand;
 use Wurk\Website\Console\ExpireFormFilesCommand;
 use Wurk\Website\Console\ImportTemplatePhotosCommand;
@@ -162,6 +165,10 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         Framing::allowRoute('website.template-preview'); // signup's live preview of a design (27.3)
         $this->callAfterResolving(OwnerDigest::class, fn (OwnerDigest $d) => $d->register(ChatsDigest::class)); // the owner's evening WhatsApp summary (21.6)
         $this->callAfterResolving(BusinessSetup::class, fn (BusinessSetup $s) => $s->register(WebsiteSetupStep::class)); // set up by talking (23.1)
+        $this->callAfterResolving(AssistantTools::class, function (AssistantTools $t): void { // 79: change the website by talking
+            $t->register(ChangeWebsiteTool::class);
+            $t->register(AddWebsitePageTool::class);
+        });
         // Recently deleted (16.6b): pages.
         $this->callAfterResolving(RecentlyDeleted::class, fn (RecentlyDeleted $d) => $d->register('pages', 'Website pages', 'website.edit',
             fn (\DateTimeInterface $since) => Page::onlyTrashed()->where('deleted_at', '>', $since)->orderByDesc('deleted_at')->get()

@@ -129,7 +129,9 @@ it('sends Monday’s summary to the owner on WhatsApp, once a week, until they r
         }
     };
     $this->app->instance(Messenger::class, $messenger);
-    $this->travelTo(now('Africa/Johannesburg')->next('Monday')->setTime(8, 20));
+    // The coming Monday (today, if it is one): two weeks on from "next Monday" would land on the trial's last day.
+    $monday = now('Africa/Johannesburg');
+    $this->travelTo(($monday->isMonday() ? $monday->copy() : $monday->copy()->next('Monday'))->setTime(8, 20));
     $this->artisan('money:weekly-summaries')->assertSuccessful();
     $this->artisan('money:weekly-summaries')->assertSuccessful(); // once a week
     expect($messenger->sent)->toHaveCount(1)->and($messenger->sent[0][0])->toBe('+27821234567')->and($messenger->sent[0][1])->toBe('wurk_weekly_summary')
