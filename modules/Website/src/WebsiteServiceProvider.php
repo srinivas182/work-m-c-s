@@ -49,10 +49,12 @@ use Wurk\Website\Analytics\SiteVisits;
 use Wurk\Website\Analytics\WebsiteSection;
 use Wurk\Website\Assistant\AddWebsitePageTool;
 use Wurk\Website\Assistant\ChangeWebsiteTool;
+use Wurk\Website\Assistant\WritePostTool;
 use Wurk\Website\Console\DemoSitesCommand;
 use Wurk\Website\Console\ExpireFormFilesCommand;
 use Wurk\Website\Console\ImportTemplatePhotosCommand;
 use Wurk\Website\Console\InstallTemplatesCommand;
+use Wurk\Website\Console\PublishScheduledCommand;
 use Wurk\Website\Console\RerenderDatedPagesCommand;
 use Wurk\Website\Console\SeedCategoriesCommand;
 use Wurk\Website\Console\SeedSampleTemplatesCommand;
@@ -168,6 +170,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(AssistantTools::class, function (AssistantTools $t): void { // 79: change the website by talking
             $t->register(ChangeWebsiteTool::class);
             $t->register(AddWebsitePageTool::class);
+            $t->register(WritePostTool::class); // 81
         });
         // Recently deleted (16.6b): pages.
         $this->callAfterResolving(RecentlyDeleted::class, fn (RecentlyDeleted $d) => $d->register('pages', 'Website pages', 'website.edit',
@@ -288,6 +291,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         RateLimiter::for('quote-form', fn (Request $r) => Limit::perMinutes(10, 10)->by('quote-form|'.(string) $r->route('handle').'|'.$r->ip()));
         // Dated content (promotions, expiring specials) refreshed just after midnight.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
+            $schedule->command('website:publish-scheduled')->everyFiveMinutes()->onOneServer()->withoutOverlapping(); // 81
             $schedule->command('website:write-posts')->weeklyOn(1, '06:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 32
             $schedule->command('website:rerender-dated')->dailyAt('00:05')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
             $schedule->command('website:expire-form-files')->dailyAt('03:15')->onOneServer()->withoutOverlapping();
@@ -295,7 +299,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'website');
         if ($this->app->runningInConsole()) {
-            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class,
+            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class,
                 SweepConversationsCommand::class, SeedCategoriesCommand::class, SeedSampleTemplatesCommand::class, InstallTemplatesCommand::class, ImportTemplatePhotosCommand::class, RerenderDatedPagesCommand::class, DemoSitesCommand::class]);
         }
     }

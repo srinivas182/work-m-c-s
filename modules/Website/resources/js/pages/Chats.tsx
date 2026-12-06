@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
@@ -402,6 +402,25 @@ function WhatsAppReply({ c, base }: { c: Conversation; base: string }) {
     ? ` Each message uses ${page.reply_credits} credit${page.reply_credits === '1' ? '' : 's'}.`
     : '';
   const nudge = useForm<{ text: string }>({ text: '' });
+  const [suggesting, setSuggesting] = useState(false);
+  const [suggestError, setSuggestError] = useState<string | null>(null);
+  const suggest = async () => {
+    setSuggesting(true);
+    setSuggestError(null);
+    const m = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/);
+    const res = await fetch(`${base}/ai/${c.id}/suggest`, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json', 'X-XSRF-TOKEN': decodeURIComponent(m?.[1] ?? '') },
+    }).catch(() => null);
+    const data = ((await res?.json().catch(() => ({}))) ?? {}) as {
+      text?: string;
+      message?: string;
+    };
+    setSuggesting(false);
+    if (res?.ok && data.text) form.setData('text', data.text);
+    else setSuggestError(data.message ?? __('Couldn’t suggest a reply just now.'));
+  };
   if (!c.window_open) {
     return (
       <div className="grid gap-2">
@@ -472,7 +491,22 @@ function WhatsAppReply({ c, base }: { c: Conversation; base: string }) {
         <Button type="submit" size="sm" loading={form.processing}>
           {__('Send on WhatsApp')}
         </Button>
+        {/* Sprint 81: WURK AI drafts it from your own facts; you check, change and send. */}
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          loading={suggesting}
+          onClick={() => void suggest()}
+        >
+          <Sparkles /> {__('Suggest a reply')}
+        </Button>
       </div>
+      {suggestError && (
+        <p role="alert" className="text-danger-11 text-sm">
+          {suggestError}
+        </p>
+      )}
     </form>
   );
 }

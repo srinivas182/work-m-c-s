@@ -111,6 +111,7 @@ it('shows the price of a reply, what the package allows, and saves the owner’s
     ($this->in)(fn () => expect(app(Receptionist::class)->settings())->toBe([
         'enabled' => true, 'whatsapp' => false, 'may' => ['book', 'change'], 'tone' => 'formal', 'greeting' => 'Good day! I’m Glow’s AI assistant.',
         'monthly_cap' => 150, 'languages' => ['en', 'zu'], 'person_hours' => 'Mon–Fri 8:00–17:00', 'away' => Receptionist::AWAY,
+        'topics' => ['prices', 'hours', 'other'], // 81: everything, until the owner switches some off
     ]));
     // The owner's choices reach the assistant's instructions.
     SimulatedDriver::$script = [['text' => 'Sawubona!']];

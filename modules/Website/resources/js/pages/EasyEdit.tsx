@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import {
   ArrowDown,
   ArrowLeft,
+  CalendarClock,
   ArrowUp,
   CheckCircle2,
   ExternalLink,
@@ -53,6 +54,9 @@ interface Props {
   /** The draft differs from what visitors see. */
   unpublishedChanges: boolean;
   canPublish: boolean;
+  /** Sprint 81: when it goes live by itself (publish later), if set. */
+  scheduledAt?: string | null;
+  kind?: 'page' | 'post';
   businessName: string;
   branding: Branding;
   menus: { header: MenuItem[]; footer: MenuItem[] };
@@ -63,6 +67,7 @@ interface Props {
     easy: string;
     draft: string;
     publish: string;
+    schedule: string;
     photos: string;
     advanced: string;
     check: string;
@@ -90,6 +95,8 @@ export default function EasyEdit(props: Props) {
   const [adding, setAdding] = useState<string | null | false>(false); // after which section (null: before the footer)
   const [checking, setChecking] = useState(false);
   const [hint, setHint] = useState(true);
+  const [scheduledAt, setScheduledAt] = useState<string | null>(props.scheduledAt ?? null);
+  const [later, setLater] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pending = useRef<ContentDocument | null>(null);
 
@@ -162,6 +169,26 @@ export default function EasyEdit(props: Props) {
       setMessage(null);
     } else {
       setMessage(firstError(data) ?? __('Couldn’t publish. Please try again.'));
+    }
+  };
+
+  /** Sprint 81: publish later — the draft at that time is what goes live. */
+  const schedule = async (at: string | null) => {
+    if (at !== null) {
+      if (timer.current) clearTimeout(timer.current);
+      await save();
+    }
+    const { status: code, data } = await request<{ at?: string | null; message?: string }>(
+      'POST',
+      urls.schedule,
+      { at },
+    );
+    if (code === 200) {
+      setScheduledAt(data.at ?? null);
+      setLater(false);
+      setMessage(null);
+    } else {
+      setMessage(firstError(data) ?? __('Couldn’t set the time. Please try again.'));
     }
   };
 
@@ -260,6 +287,16 @@ export default function EasyEdit(props: Props) {
             >
               <ListChecks /> {__('Check my site')}
             </Button>
+            {canPublish && !live && (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="min-h-11 text-white hover:bg-white/10"
+                onClick={() => setLater(true)}
+              >
+                <CalendarClock /> {__('Later')}
+              </Button>
+            )}
             {canPublish &&
               (live ? (
                 <a
@@ -296,6 +333,27 @@ export default function EasyEdit(props: Props) {
                 {__('Reload')}
               </button>
             )}
+          </p>
+        )}
+        {scheduledAt && (
+          <p role="status" className="flex flex-wrap items-center gap-2 text-white/90">
+            <CalendarClock className="size-4" aria-hidden />
+            {__('Goes live by itself on :when.', {
+              when: new Date(scheduledAt).toLocaleString(undefined, {
+                weekday: 'short',
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+              }),
+            })}
+            <button
+              type="button"
+              className="font-semibold underline"
+              onClick={() => void schedule(null)}
+            >
+              {__('Don’t publish later')}
+            </button>
           </p>
         )}
         {hint && (
@@ -444,12 +502,54 @@ export default function EasyEdit(props: Props) {
         </SheetContent>
       </Sheet>
 
+      <Sheet open={later} onOpenChange={setLater}>
+        <SheetContent title={__('Publish later')} className="w-[min(32rem,100vw)]">
+          {later && <LaterForm onSave={(at) => void schedule(at)} />}
+        </SheetContent>
+      </Sheet>
+
       <Sheet open={checking} onOpenChange={setChecking}>
         <SheetContent title={__('Check my site')} className="w-[min(32rem,100vw)]">
           {checking && <SiteCheck url={urls.check} onAsk={() => setChecking(false)} />}
         </SheetContent>
       </Sheet>
     </>
+  );
+}
+
+function LaterForm({ onSave }: { onSave: (at: string) => void }) {
+  // Tomorrow at 08:00, worked out once when the form opens.
+  const [at, setAt] = useState(() => {
+    const t = new Date(Date.now() + 86400000);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}T08:00`;
+  });
+  return (
+    <form
+      className="grid gap-4 p-6"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSave(at);
+      }}
+    >
+      <p className="text-sm">
+        {__(
+          'It goes live by itself at this time — with any changes you make before then. We’ll tell you when it’s live.',
+        )}
+      </p>
+      <label className="grid gap-1.5">
+        <span className="text-sm font-semibold">{__('Date and time')}</span>
+        <Input
+          type="datetime-local"
+          className="h-12 text-base"
+          value={at}
+          onChange={(e) => setAt(e.target.value)}
+        />
+      </label>
+      <Button type="submit" className="min-h-11 w-fit">
+        {__('Publish then')}
+      </Button>
+    </form>
   );
 }
 

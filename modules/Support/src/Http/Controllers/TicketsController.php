@@ -87,7 +87,9 @@ final class TicketsController
         return Inertia::render('Support::Ticket', [
             'ticket' => ['number' => $ticket->number, 'subject' => $ticket->subject, 'status' => $ticket->status, 'rating' => $ticket->rating,
                 'opened' => $ticket->created_at?->toIso8601String(), 'due' => $ticket->first_responded_at === null ? $ticket->first_response_due_at->toIso8601String() : null],
-            'messages' => $messages->map(fn ($m) => ['id' => $m->id, 'from' => $m->author_type === 'staff' ? 'WURK support' : ($names[$m->author_id] ?? 'You'), 'staff' => $m->author_type === 'staff',
+            'messages' => $messages->map(fn ($m) => ['id' => $m->id, 'from' => match ($m->author_type) {
+                'staff' => 'WURK support', 'ai' => 'WURK AI (help centre)', default => $names[$m->author_id] ?? 'You'
+            }, 'staff' => $m->author_type !== 'business',
                 'body' => $m->body, 'at' => $m->created_at?->toIso8601String(),
                 'files' => ($files[$m->id] ?? collect())->map(fn ($f) => ['id' => $f->id, 'name' => $f->name])->values()->all()])->all(),
         ]);

@@ -92,7 +92,7 @@ final class InboxController
                 'page' => $t->page, 'browser' => $t->browser, 'last_error' => $t->last_error,
                 'rating' => $t->rating, 'rating_comment' => $t->rating_comment,
                 'opener' => ['name' => $names[$t->opened_by] ?? 'Unknown', 'email' => $contact['email'] ?? null, 'phone' => $contact['phone'] ?? null]],
-            'messages' => $messages->map(fn ($m) => ['id' => $m->id, 'from' => $names[$m->author_id] ?? ($m->author_type === 'staff' ? 'WURK' : 'Business'), 'staff' => $m->author_type === 'staff',
+            'messages' => $messages->map(fn ($m) => ['id' => $m->id, 'from' => $m->author_type === 'ai' ? 'WURK AI (help centre)' : ($names[$m->author_id] ?? ($m->author_type === 'staff' ? 'WURK' : 'Business')), 'staff' => $m->author_type !== 'business',
                 'internal' => $m->internal, 'body' => $m->body, 'at' => $m->created_at?->toIso8601String(),
                 'files' => ($files[$m->id] ?? collect())->map(fn ($f) => ['id' => $f->id, 'name' => $f->name])->values()->all()])->all(),
         ]);
@@ -150,7 +150,7 @@ final class InboxController
     public function suggest(int $number, HelpAnswers $answers): JsonResponse
     {
         $t = SupportTicket::query()->where('number', $number)->firstOrFail();
-        $thread = $t->messages()->where('internal', false)->get()->map(fn ($m) => ($m->author_type === 'staff' ? 'WURK: ' : 'Business: ').$m->body)->implode("\n\n");
+        $thread = $t->messages()->where('internal', false)->get()->map(fn ($m) => ($m->author_type === 'business' ? 'Business: ' : 'WURK: ').$m->body)->implode("\n\n");
         try {
             $s = $answers->answer("Subject: {$t->subject}\n\n".mb_substr($thread, -4000), 'staff', $t->tenant_id);
         } catch (AiUnavailable $e) {

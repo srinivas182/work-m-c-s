@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/design-system/components/card';
+import { Switch } from '@/design-system/components/choice';
 import { Field } from '@/design-system/components/field';
 import { Input, Textarea } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
@@ -19,6 +20,8 @@ interface Settings {
   other: number;
   business_hours: { tz: string; start: number; end: number; days: number[] };
   inbox_email: string | null;
+  /** Sprint 81: how-to tickets answered from the help centre by WURK AI. */
+  ai_answers?: boolean;
 }
 
 interface Props {
@@ -226,6 +229,25 @@ export default function SupportSettings({ settings, fallbackEmail, canned }: Pro
                   onChange={(e) => form.setData('inbox_email', e.target.value || null)}
                 />
               </Field>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Answers from the help centre')}</CardTitle>
+              <CardDescription>
+                {__(
+                  'When a new ticket asks how to do something the help centre covers, WURK AI answers it within a minute, marked as WURK AI. The ticket stays in your inbox; if the business replies, a person picks it up.',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <label className="flex items-center gap-2 text-sm">
+                <Switch
+                  checked={form.data.ai_answers ?? true}
+                  onCheckedChange={(v) => form.setData('ai_answers', v)}
+                />
+                {__('Answer how-to tickets from the help centre')}
+              </label>
             </CardContent>
           </Card>
           <Button type="submit" className="justify-self-start" loading={form.processing}>

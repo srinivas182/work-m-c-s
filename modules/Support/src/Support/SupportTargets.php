@@ -21,6 +21,7 @@ final readonly class SupportTargets
         'other' => 24,           // packages not listed, or no package yet
         'business_hours' => ['tz' => 'Africa/Johannesburg', 'start' => 8, 'end' => 17, 'days' => [1, 2, 3, 4, 5]], // ISO weekdays
         'inbox_email' => null,   // where new tickets and replies are emailed (null: config wurk.support_email)
+        'ai_answers' => true,    // Sprint 81: how-to tickets answered from the help centre by WURK AI (only when it covers them)
     ];
 
     public function __construct(private PlatformSettings $settings, private Catalog $catalog) {}

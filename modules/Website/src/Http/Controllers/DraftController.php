@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Wurk\Website\Http\Controllers;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Exceptions\DraftConflict;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\PageVersion;
 use Wurk\Website\Support\Pages;
+use Wurk\Website\Support\ScheduledPublishing;
 
 /** JSON for the visual editor (4.3): drafts, publishing and versions. */
 final class DraftController
@@ -45,6 +48,17 @@ final class DraftController
         $version = $this->pages->publish(Page::query()->findOrFail($page), $note, (string) $request->user()?->getAuthIdentifier());
 
         return new JsonResponse(['version' => $version->number, 'id' => $version->id]);
+    }
+
+    /** Sprint 81: publish later (`at` in the business's own time), or no longer (`at` empty). */
+    public function schedule(Request $request, string $page, ScheduledPublishing $scheduled, TenantContext $context): JsonResponse
+    {
+        $model = Page::query()->findOrFail($page);
+        $at = $request->validate(['at' => ['nullable', 'date']])['at'] ?? null;
+        $when = $at === null ? null : CarbonImmutable::parse((string) $at, $context->current()->timezone())->utc();
+        $scheduled->schedule($model, $when, (string) $request->user()?->getAuthIdentifier());
+
+        return new JsonResponse(['at' => $when?->toIso8601String()]);
     }
 
     public function unpublish(string $page): JsonResponse

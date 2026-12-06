@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Head, router, useForm } from '@inertiajs/react';
 import { Newspaper } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
@@ -14,10 +15,19 @@ import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import AppShell from '@/layouts/AppShell';
+import { SpeakButton } from '@/components/SpeakButton';
 import { __ } from '@/i18n';
 
 interface Props {
-  posts: { id: string; title: string; slug: string; published: boolean; date: string | null }[];
+  posts: {
+    id: string;
+    title: string;
+    slug: string;
+    published: boolean;
+    date: string | null;
+    /** Sprint 81: goes live by itself then. */
+    scheduled_at?: string | null;
+  }[];
   settings: { weekly: boolean; auto_publish: boolean };
   ideas: string[];
   ideasError: string | null;
@@ -30,6 +40,7 @@ const base = () => '/' + window.location.pathname.split('/')[1] + '/website';
 /** Website → Posts (Sprint 32). */
 export default function Posts({ posts, settings, ideas, ideasError, aiIncluded = true }: Props) {
   const write = useForm({ topic: '' });
+  const [spoken, setSpoken] = useState<string | null>(null);
   const s = useForm(settings);
   return (
     <AppShell title={__('Posts')}>
@@ -69,6 +80,12 @@ export default function Posts({ posts, settings, ideas, ideasError, aiIncluded =
                     <Button type="submit" loading={write.processing}>
                       {__('Write it')}
                     </Button>
+                    {/* Sprint 81: say what it's about instead of typing. */}
+                    <SpeakButton
+                      label="Say what it’s about"
+                      onText={(text) => write.setData('topic', text.slice(0, 200))}
+                      onError={setSpoken}
+                    />
                     <Button
                       type="button"
                       variant="secondary"
@@ -81,6 +98,11 @@ export default function Posts({ posts, settings, ideas, ideasError, aiIncluded =
                   </div>
                 </form>
                 {ideasError && <p className="text-warning-11 text-sm">{ideasError}</p>}
+                {spoken && (
+                  <p role="alert" className="text-warning-11 text-sm">
+                    {spoken}
+                  </p>
+                )}
                 {ideas.length > 0 && (
                   <ul className="grid gap-1 text-sm">
                     {ideas.map((idea) => (
@@ -173,13 +195,24 @@ export default function Posts({ posts, settings, ideas, ideasError, aiIncluded =
                 className="border-border flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3"
               >
                 <span>
-                  <a className="font-medium hover:underline" href={`${base()}/pages/${p.id}/edit`}>
+                  <a className="font-medium hover:underline" href={`${base()}/easy/${p.id}`}>
                     {p.title}
                   </a>
                   <span className="text-fg-muted block text-xs">/{p.slug}</span>
                 </span>
-                <Badge tone={p.published ? 'success' : 'warning'}>
-                  {p.published ? __('Published') : __('Draft — check and publish')}
+                <Badge tone={p.published ? 'success' : p.scheduled_at ? 'info' : 'warning'}>
+                  {p.published
+                    ? __('Published')
+                    : p.scheduled_at
+                      ? __('Goes live :when', {
+                          when: new Date(p.scheduled_at).toLocaleString(undefined, {
+                            day: 'numeric',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          }),
+                        })
+                      : __('Draft — check and publish')}
                 </Badge>
               </li>
             ))}
