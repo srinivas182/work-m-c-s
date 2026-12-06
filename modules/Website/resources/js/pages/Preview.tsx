@@ -14,6 +14,8 @@ interface Props {
   menus: { header: MenuItem[]; footer: MenuItem[] };
   pages: { title: string; slug: string; is_home: boolean }[];
   urls: { preview: string; pages: string; editor: string };
+  /** Sprint 79: a change Ask WURK suggested — "Now" (what visitors see) and "After the change". */
+  proposal?: { key: string; expired: boolean; changes: string[]; pages: string[] } | null;
 }
 
 export default function Preview({
@@ -25,9 +27,73 @@ export default function Preview({
   menus,
   pages,
   urls,
+  proposal = null,
 }: Props) {
   const to = (slug: string, m: Props['mode']) =>
-    `${urls.preview}?${new URLSearchParams({ page: slug, ...(m === 'published' ? { mode: 'published' } : {}) })}`;
+    `${urls.preview}?${new URLSearchParams({ page: slug, ...(m === 'published' ? { mode: 'published' } : {}), ...(proposal ? { proposal: proposal.key } : {}) })}`;
+  if (proposal) {
+    return (
+      <>
+        <Head title={`${__('Preview of the change')} — ${page.title}`} />
+        <div className="sticky top-0 z-50 grid gap-2 bg-[#1B1640] px-4 py-3 text-sm text-white">
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="font-semibold">
+              {proposal.expired
+                ? __(
+                    'This suggestion has expired. Ask WURK again to see it with your website as it is now.',
+                  )
+                : __(
+                    'Your website with the change — nothing is published until you tap Publish in Ask WURK.',
+                  )}
+            </p>
+            {!proposal.expired && (
+              <div
+                role="group"
+                aria-label={__('Compare')}
+                className="inline-flex rounded-md bg-white/10 p-0.5"
+              >
+                {(['published', 'draft'] as const).map((m) => (
+                  <a
+                    key={m}
+                    href={to(page.slug, m)}
+                    aria-current={mode === m ? 'page' : undefined}
+                    className={`rounded px-3 py-1.5 font-semibold ${mode === m ? 'bg-white text-[#1B1640]' : 'text-white/80 hover:text-white'}`}
+                  >
+                    {m === 'published' ? __('Now') : __('After the change')}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          {!proposal.expired && proposal.pages.length > 1 && (
+            <p className="text-white/80">
+              {__('Pages that change:')}{' '}
+              {proposal.pages.map((s, i) => (
+                <a key={s} href={to(s, mode)} className="font-semibold text-white underline">
+                  {i > 0 ? ', ' : ''}
+                  {pages.find((p) => p.slug === s)?.title ?? s}
+                </a>
+              ))}
+            </p>
+          )}
+        </div>
+        {content ? (
+          <SiteRenderer
+            fill
+            document={content}
+            branding={branding}
+            site={{ businessName, editing: false, logo: branding.logo, menus }}
+          />
+        ) : (
+          <main className="grid min-h-[60vh] place-items-center p-8 text-center">
+            <p className="text-lg font-semibold">
+              {__('This page isn’t on your website yet — tap “After the change” to see it.')}
+            </p>
+          </main>
+        )}
+      </>
+    );
+  }
   return (
     <>
       <Head title={`Preview — ${page.title}`} />

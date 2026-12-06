@@ -22,6 +22,7 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string $status
  * @property array<string, mixed>|null $undo
  * @property string|null $link
+ * @property string|null $preview_url Sprint 79: see the change before confirming it
  * @property Carbon|null $applied_at
  * @property Carbon|null $undone_at
  * @property Carbon|null $created_at

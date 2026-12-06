@@ -113,7 +113,7 @@ describe('Ask WURK', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'Your question' }), {
       target: { value: 'Sales this month?' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Ask' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Ask' }).at(-1)!);
     expect(await screen.findByText('This one uses 1 credit (you have 9).')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Ask anyway' }));
     expect(await screen.findByText('Sales were R1 200.')).toBeTruthy();
@@ -121,5 +121,53 @@ describe('Ask WURK', () => {
       { question: 'Sales this month?', screen: 'Campaigns::Index', accept_charge: false },
       { question: 'Sales this month?', screen: 'Campaigns::Index', accept_charge: true },
     ]);
+  });
+
+  // Sprint 79: a website change — see the preview, then Publish, Change something or Cancel.
+  it('shows a website change with its preview, and “Change something” follows on from it', async () => {
+    const bodies: { url: string; body: unknown }[] = [];
+    globalThis.fetch = vi.fn((url: string, init?: { body?: string }) => {
+      bodies.push({ url, body: init?.body ? JSON.parse(init.body) : null });
+      if (url === '/glow/_assistant') return reply({ usage, history: [], suggestions: [] });
+      if (url.endsWith('/ask'))
+        return reply({
+          status: 'answered',
+          id: `q${bodies.length}`,
+          answer: 'Here’s what I’ll change. Look at the preview, then publish.',
+          sources: [],
+          action: {
+            id: 'a1',
+            summary: 'Change your website',
+            changes: ['Services Prices — R300 → R350'],
+            status: 'proposed',
+            link: null,
+            preview: '/glow/website/preview?page=prices&proposal=abc',
+          },
+          usage,
+        });
+      if (url.endsWith('/cancel')) return reply({ status: 'cancelled' });
+      return reply({}, false);
+    }) as never;
+    open();
+    fireEvent.change((await screen.findAllByLabelText('Your question')).at(-1)!, {
+      target: { value: 'Braids are R350 now' },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Ask' }).at(-1)!);
+    expect(
+      (await screen.findByRole('link', { name: 'See the preview' })).getAttribute('href'),
+    ).toBe('/glow/website/preview?page=prices&proposal=abc');
+    expect(screen.getByRole('button', { name: 'Publish' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Change something' }));
+    expect(await screen.findByText(/What should be different\?/)).toBeTruthy();
+    fireEvent.change(screen.getAllByLabelText('Your question').at(-1)!, {
+      target: { value: 'Make it R380' },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Ask' }).at(-1)!);
+    await waitFor(() =>
+      expect(bodies.filter((b) => b.url.endsWith('/ask')).at(-1)?.body).toMatchObject({
+        question: 'Change the suggestion like this: Make it R380',
+      }),
+    );
+    expect(bodies.some((b) => b.url.endsWith('/cancel'))).toBe(true);
   });
 });

@@ -14,7 +14,8 @@ interface AssistantActionTool extends AssistantTool
      * Exactly what will change — checked as the screen would check it, so confirming can't fail on bad input.
      *
      * @param  array<string, mixed>  $params
-     * @return array{summary: string, changes: list<string>}
+     * @return array{summary: string, changes: list<string>, preview?: string|null} preview (Sprint 79): a page showing the
+     *                                                                              result before it's made (the website, before and after)
      *
      * @throws AssistantRefused with what's wrong (e.g. "You have two team members called Sam — which one?")
      */

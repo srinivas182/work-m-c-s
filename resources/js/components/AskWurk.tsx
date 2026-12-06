@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { Sparkles } from 'lucide-react';
+import { Eye, Mic, Sparkles, Square } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Sheet, SheetContent } from '@/design-system/components/dialog';
@@ -18,6 +18,8 @@ interface Action {
   changes: string[];
   status: 'proposed' | 'applied' | 'undone' | 'cancelled';
   link: string | null;
+  /** Sprint 79: see the change before it's made (the website, now and after). */
+  preview?: string | null;
 }
 
 interface Turn {
@@ -84,7 +86,19 @@ export function AskWurk() {
   const [busy, setBusy] = useState(false);
   const [quote, setQuote] = useState<{ question: string; message: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [changing, setChanging] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [hearing, setHearing] = useState(false);
+  const recorder = useRef<MediaRecorder | null>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLDivElement>(null);
+  // Sprint 79: speak instead of typing — where the browser can record.
+  const [canSpeak] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      typeof window.MediaRecorder !== 'undefined' &&
+      !!navigator.mediaDevices?.getUserMedia,
+  );
   if (!base) return null;
 
   const scroll = () => setTimeout(() => end.current?.scrollIntoView?.({ block: 'end' }), 0);
@@ -101,9 +115,11 @@ export function AskWurk() {
     );
   };
 
-  const ask = async (question: string, acceptCharge = false) => {
-    const text = question.trim();
-    if (text.length < 2 || busy) return;
+  const ask = async (question: string, acceptCharge = false, language: string | null = null) => {
+    const said = question.trim();
+    if (said.length < 2 || busy) return;
+    // "Change something": the next words change the suggestion just made (WURK AI sees it in the conversation).
+    const text = changing ? `Change the suggestion like this: ${said}` : said;
     setBusy(true);
     setError(null);
     setQuote(null);
@@ -115,10 +131,15 @@ export function AskWurk() {
       sources?: Source[];
       action?: Action | null;
       usage?: Usage;
-    }>(`${base}/ask`, { question: text, screen: component, accept_charge: acceptCharge });
+    }>(`${base}/ask`, {
+      question: text,
+      screen: component,
+      accept_charge: acceptCharge,
+      ...(language ? { language } : {}),
+    });
     setBusy(false);
     if (data.status === 'quote') {
-      setQuote({ question: text, message: data.message ?? '' });
+      setQuote({ question: said, message: data.message ?? '' });
       return;
     }
     if (data.status !== 'answered') {
@@ -126,11 +147,12 @@ export function AskWurk() {
       return;
     }
     setQ('');
+    setChanging(false);
     setTurns((t) => [
       ...t,
       {
         id: data.id ?? String(t.length),
-        question: text,
+        question: said,
         answer: data.answer ?? '',
         sources: data.sources ?? [],
         action: data.action ?? null,
@@ -162,6 +184,70 @@ export function AskWurk() {
             },
       ),
     );
+  };
+
+  const stopRecording = () => recorder.current?.state === 'recording' && recorder.current.stop();
+
+  const speak = async () => {
+    if (recording) {
+      stopRecording();
+      return;
+    }
+    setError(null);
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      setError(__('Allow the microphone in your browser to speak, or type your question.'));
+      return;
+    }
+    const chunks: Blob[] = [];
+    const r = new MediaRecorder(stream);
+    recorder.current = r;
+    r.ondataavailable = (e) => chunks.push(e.data);
+    r.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      setRecording(false);
+      const type = r.mimeType || 'audio/webm';
+      const body = new FormData();
+      body.append(
+        'audio',
+        new Blob(chunks, { type }),
+        type.includes('mp4') ? 'voice.mp4' : 'voice.webm',
+      );
+      body.append('type', type.split(';')[0] ?? type);
+      setHearing(true);
+      void fetch(`${base}/voice`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json', 'X-XSRF-TOKEN': csrf() },
+        body,
+      })
+        .then(
+          (res) =>
+            res.json() as Promise<{
+              text?: string;
+              language?: string | null;
+              message?: string | null;
+            }>,
+        )
+        .catch(() => ({
+          text: '',
+          language: null,
+          message: __('Sorry, I couldn’t hear that just now. Please try again or type it.'),
+        }))
+        .then((heard: { text?: string; language?: string | null; message?: string | null }) => {
+          setHearing(false);
+          if (!heard.text) {
+            setError(heard.message ?? __('I didn’t catch that. Please try again.'));
+            return;
+          }
+          void ask(heard.text, false, heard.language ?? null);
+        });
+    };
+    r.start();
+    setRecording(true);
+    setTimeout(stopRecording, 60000); // a minute at most
   };
 
   return (
@@ -227,7 +313,33 @@ export function AskWurk() {
                           <li key={c}>{c}</li>
                         ))}
                       </ul>
-                      {t.action.status === 'proposed' && (
+                      {t.action.status === 'proposed' && t.action.preview && (
+                        // Sprint 79: see it first, then Publish / Change something / Cancel — big, plain choices.
+                        <div className="grid gap-2">
+                          <Button asChild variant="secondary">
+                            <a href={t.action.preview} target="_blank" rel="noreferrer">
+                              <Eye /> {__('See the preview')}
+                            </a>
+                          </Button>
+                          <div className="flex flex-wrap gap-2">
+                            <Button onClick={() => void act(t, 'confirm')}>{__('Publish')}</Button>
+                            <Button
+                              variant="secondary"
+                              onClick={() => {
+                                void act(t, 'cancel');
+                                setChanging(true);
+                                setTimeout(() => input.current?.focus(), 0);
+                              }}
+                            >
+                              {__('Change something')}
+                            </Button>
+                            <Button variant="ghost" onClick={() => void act(t, 'cancel')}>
+                              {__('Cancel')}
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                      {t.action.status === 'proposed' && !t.action.preview && (
                         <div className="flex gap-2">
                           <Button size="sm" onClick={() => void act(t, 'confirm')}>
                             {__('Confirm')}
@@ -268,6 +380,7 @@ export function AskWurk() {
                   )}
                 </div>
               ))}
+              {hearing && <p className="text-fg-muted">{__('Listening back…')}</p>}
               {busy && <p className="text-fg-muted">{__('Thinking…')}</p>}
               <div ref={end} />
             </div>
@@ -304,9 +417,22 @@ export function AskWurk() {
                 void ask(q);
               }}
             >
+              {changing && (
+                <p className="text-fg-muted">
+                  {__('What should be different? Say it or type it.')}{' '}
+                  <button type="button" className="underline" onClick={() => setChanging(false)}>
+                    {__('Never mind')}
+                  </button>
+                </p>
+              )}
               <Textarea
+                ref={input}
                 aria-label={__('Your question')}
-                placeholder={__('e.g. How many bookings do we have tomorrow?')}
+                placeholder={
+                  changing
+                    ? __('e.g. Make it R380 instead')
+                    : __('e.g. Change my braids price to R350 on my website')
+                }
                 rows={2}
                 maxLength={500}
                 value={q}
@@ -320,9 +446,23 @@ export function AskWurk() {
               />
               <div className="flex items-center justify-between gap-2">
                 <span className="text-fg-muted text-xs">{usage ? usageLine(usage) : ''}</span>
-                <Button type="submit" size="sm" loading={busy}>
-                  {__('Ask')}
-                </Button>
+                <span className="flex gap-2">
+                  {canSpeak && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={recording ? 'danger' : 'secondary'}
+                      aria-pressed={recording}
+                      disabled={busy || hearing}
+                      onClick={() => void speak()}
+                    >
+                      {recording ? <Square /> : <Mic />} {recording ? __('Stop') : __('Speak')}
+                    </Button>
+                  )}
+                  <Button type="submit" size="sm" loading={busy}>
+                    {__('Ask')}
+                  </Button>
+                </span>
               </div>
             </form>
           </div>

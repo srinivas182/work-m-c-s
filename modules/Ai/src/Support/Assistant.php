@@ -366,6 +366,8 @@ final readonly class Assistant implements AskWurk
             'draft_campaign' => ['Draft a win-back email for customers we haven’t seen in a while'],
             'book_customer' => ['Book Thandi for braids on Saturday at 10'],
             'mark_order_paid' => ['Mark order 1042 paid cash'],
+            'change_website' => ['Change my braids price to R350 on my website'], // 79
+            'add_website_page' => ['Add a page about our wedding packages'],
         ];
         $out = [];
         foreach (array_keys($this->toolsFor($user)) as $name) {
@@ -409,9 +411,11 @@ final readonly class Assistant implements AskWurk
             try {
                 $preview = $tool->preview($reply['tool']['params']);
                 $a = AssistantAction::query()->create(['question_id' => $q->id, 'user_id' => $q->user_id, 'tool' => $used, 'params' => $reply['tool']['params'],
-                    'summary' => mb_substr($preview['summary'], 0, 300), 'changes' => $preview['changes'], 'status' => 'proposed']);
+                    'summary' => mb_substr($preview['summary'], 0, 300), 'changes' => $preview['changes'], 'status' => 'proposed',
+                    'preview_url' => isset($preview['preview']) ? mb_substr((string) $preview['preview'], 0, 500) : null]);
                 $action = $this->present($a);
-                $reply['answer'] = $reply['answer'] !== '' ? $reply['answer'] : 'Here’s what I’ll change. Check it, then confirm.';
+                $reply['answer'] = $reply['answer'] !== '' ? $reply['answer']
+                    : (isset($preview['preview']) ? 'Here’s what I’ll change. Look at the preview, then publish.' : 'Here’s what I’ll change. Check it, then confirm.');
             } catch (AssistantRefused $e) {
                 $reply['answer'] = $e->getMessage();
             }
@@ -453,7 +457,7 @@ final readonly class Assistant implements AskWurk
     /** @param array<string, AssistantTool> $tools */
     private function system(array $tools, ?string $language = null): string
     {
-        $lang = Locales::SUPPORTED[(string) $language][0] ?? 'English';
+        $lang = Locales::SUPPORTED[(string) $language][0] ?? null; // 79: else the language the person used
         $tenant = $this->context->current();
         $now = CarbonImmutable::now($tenant->timezone());
         $list = [];
@@ -464,7 +468,8 @@ final readonly class Assistant implements AskWurk
 
         return 'You are "Ask WURK", the assistant inside WURK, the back office of the business "'.$tenant->displayName().'". '
             .'Today is '.$now->format('l j F Y').", {$now->format('H:i')} ({$tenant->timezone()}).\n"
-            ."Answer in plain, friendly {$lang}, briefly (about 120 words at most)".($lang !== 'English' ? ', whatever language the help articles are in' : '').".\n"
+            .($lang === null ? 'Answer in the language of the QUESTION (English when unsure), plainly and in a friendly way, briefly (about 120 words at most), whatever language the help articles are in.'."\n"
+                : "Answer in plain, friendly {$lang}, briefly (about 120 words at most)".($lang !== 'English' ? ', whatever language the help articles are in' : '').".\n")
             ."For how-to questions, answer only from the HELP ARTICLES given and list the slugs you used in \"articles\".\n"
             ."For questions about this business's own figures, use a tool that looks up data — never guess or invent numbers.\n"
             .'To change something, choose the tool that makes that change and fill in its parameters. The person sees exactly what will change and confirms it '
@@ -486,7 +491,10 @@ final readonly class Assistant implements AskWurk
         $earlier = AssistantQuestion::query()->where('user_id', $q->user_id)->where('status', 'answered')->whereKeyNot($q->id)
             ->where('created_at', '>=', now()->subMinutes(30))->orderByDesc('created_at')->limit(3)->get()->reverse();
         if ($earlier->isNotEmpty()) {
-            $parts[] = "EARLIER IN THIS CONVERSATION:\n".$earlier->map(fn (AssistantQuestion $e) => 'Q: '.$e->question."\nA: ".mb_substr((string) $e->answer, 0, 400))->implode("\n");
+            // 79: with the change suggested, so "make it R380 instead" follows on from it.
+            $suggested = AssistantAction::query()->whereIn('question_id', $earlier->pluck('id'))->get()->keyBy('question_id');
+            $parts[] = "EARLIER IN THIS CONVERSATION:\n".$earlier->map(fn (AssistantQuestion $e) => 'Q: '.$e->question."\nA: ".mb_substr((string) $e->answer, 0, 400)
+                .(($a = $suggested[$e->id] ?? null) !== null ? "\nSUGGESTED CHANGE ({$a->status}): {$a->summary} — ".mb_substr(implode('; ', (array) $a->changes), 0, 600) : ''))->implode("\n");
         }
         $parts[] = "HELP ARTICLES:\n".($articles === [] ? '(none matched)' : implode("\n---\n", array_map(
             fn (array $a) => "[{$a['slug']}] {$a['title']}".($a['summary'] ? " — {$a['summary']}" : '')."\n{$a['text']}", $articles)));
@@ -521,7 +529,7 @@ final readonly class Assistant implements AskWurk
     /** @return array<string, mixed> */
     private function present(AssistantAction $a): array
     {
-        return ['id' => $a->id, 'summary' => $a->summary, 'changes' => $a->changes, 'status' => $a->status, 'link' => $a->link,
+        return ['id' => $a->id, 'summary' => $a->summary, 'changes' => $a->changes, 'status' => $a->status, 'link' => $a->link, 'preview' => $a->preview_url,
             'expires_at' => $a->created_at?->addMinutes(self::CONFIRM_WITHIN_MINUTES)->toIso8601String()];
     }
 
