@@ -1,6 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { Eye, Mic, Sparkles, Square } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Sheet, SheetContent } from '@/design-system/components/dialog';
 import { Textarea } from '@/design-system/components/input';
@@ -68,6 +68,11 @@ function usageLine(u: Usage): string {
   return `Each question now uses ${u.credits_each} credit · you have ${u.balance}`;
 }
 
+/** Sprint 80: open Ask WURK and ask this ("Check my site" → "Write it for me"). */
+export function askWurk(question: string): void {
+  window.dispatchEvent(new CustomEvent('wurk:ask', { detail: { question } }));
+}
+
 /**
  * "Ask WURK" (Sprint 16.2): ask how to do something, ask about the business's own figures, or ask for a change —
  * which is shown exactly and only made when confirmed (with undo). Loads when opened.
@@ -99,11 +104,10 @@ export function AskWurk() {
       typeof window.MediaRecorder !== 'undefined' &&
       !!navigator.mediaDevices?.getUserMedia,
   );
-  if (!base) return null;
-
   const scroll = () => setTimeout(() => end.current?.scrollIntoView?.({ block: 'end' }), 0);
 
   const load = () => {
+    if (!base) return;
     void call<{ usage: Usage; history: Turn[]; suggestions: string[] }>(base).then(
       ({ ok, data }) => {
         if (!ok) return;
@@ -117,7 +121,7 @@ export function AskWurk() {
 
   const ask = async (question: string, acceptCharge = false, language: string | null = null) => {
     const said = question.trim();
-    if (said.length < 2 || busy) return;
+    if (!base || said.length < 2 || busy) return;
     // "Change something": the next words change the suggestion just made (WURK AI sees it in the conversation).
     const text = changing ? `Change the suggestion like this: ${said}` : said;
     setBusy(true);
@@ -163,7 +167,7 @@ export function AskWurk() {
   };
 
   const act = async (turn: Turn, verb: 'confirm' | 'undo' | 'cancel') => {
-    if (!turn.action) return;
+    if (!base || !turn.action) return;
     const { ok, data } = await call<{ status: string; message?: string; action?: Action }>(
       `${base}/actions/${turn.action.id}/${verb}`,
       {},
@@ -249,6 +253,24 @@ export function AskWurk() {
     setRecording(true);
     setTimeout(stopRecording, 60000); // a minute at most
   };
+
+  // Sprint 80: asked from elsewhere on the page.
+  const latest = useRef(ask);
+  useEffect(() => {
+    latest.current = ask;
+  });
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const question = (e as CustomEvent<{ question?: string }>).detail?.question ?? '';
+      setOpen(true);
+      load();
+      if (question) void latest.current(question);
+    };
+    window.addEventListener('wurk:ask', onAsk);
+    return () => window.removeEventListener('wurk:ask', onAsk);
+  });
+
+  if (!base) return null;
 
   return (
     <>

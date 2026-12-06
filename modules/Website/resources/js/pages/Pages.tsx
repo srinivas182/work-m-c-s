@@ -1,6 +1,7 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import {
   ArrowDown,
+  ListChecks,
   ArrowUp,
   CheckCircle2,
   Circle,
@@ -22,7 +23,13 @@ import {
   CardTitle,
   CardDescription,
 } from '@/design-system/components/card';
-import { Dialog, DialogContent, DialogFooter } from '@/design-system/components/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  Sheet,
+  SheetContent,
+} from '@/design-system/components/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,6 +40,7 @@ import { Field } from '@/design-system/components/field';
 import { Input, Textarea } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
+import { SiteCheck } from '../easy/SiteCheck';
 import { __ } from '@/i18n';
 
 interface PageRow {
@@ -416,6 +424,9 @@ function LaunchChecklist({
 export default function Pages({ pages, deleted, base, design, returns, checklist = [] }: Props) {
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<PageRow | null>(null);
+  const [checking, setChecking] = useState(false);
+  const site = base.replace(/\/pages$/, '');
+  const easy = `${site}/easy`;
   const move = (index: number, delta: number) => {
     const order = pages.map((p) => p.id);
     const [moved] = order.splice(index, 1);
@@ -444,6 +455,25 @@ export default function Pages({ pages, deleted, base, design, returns, checklist
           }
         />
         <LaunchChecklist steps={checklist} base={base} />
+        {/* 80: what stops the website working, with a fix for each. */}
+        <Card>
+          <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <p className="text-sm">
+              <span className="font-semibold">{__('Check my site')}</span>{' '}
+              <span className="text-fg-muted">
+                {__('Find what’s missing — and let WURK fix it for you.')}
+              </span>
+            </p>
+            <Button variant="secondary" onClick={() => setChecking(true)}>
+              <ListChecks /> {__('Check my site')}
+            </Button>
+          </CardContent>
+        </Card>
+        <Sheet open={checking} onOpenChange={setChecking}>
+          <SheetContent title={__('Check my site')} className="w-[min(32rem,100vw)]">
+            {checking && <SiteCheck url={`${site}/check`} onAsk={() => setChecking(false)} />}
+          </SheetContent>
+        </Sheet>
         <Card>
           <CardContent className="p-0">
             <ul className="divide-border divide-y" aria-label={__('Pages')}>
@@ -462,9 +492,18 @@ export default function Pages({ pages, deleted, base, design, returns, checklist
                     <p className="text-fg-muted truncate text-sm">/{p.is_home ? '' : p.slug}</p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Button size="sm" variant="secondary" asChild>
-                      <Link href={`${base}/${p.id}/edit`} aria-label={`Edit ${p.title}`}>
+                    {/* 80: Easy edit first (tap the words on the page); the full editor as "Advanced". */}
+                    <Button size="sm" asChild>
+                      <a href={`${easy}/${p.id}`} aria-label={`Edit ${p.title}`}>
                         <PencilLine /> {__('Edit')}
+                      </a>
+                    </Button>
+                    <Button size="sm" variant="ghost" asChild>
+                      <Link
+                        href={`${base}/${p.id}/edit`}
+                        aria-label={`Edit ${p.title} in the advanced editor`}
+                      >
+                        {__('Advanced')}
                       </Link>
                     </Button>
                     <Badge tone={p.published ? 'success' : 'neutral'} dot>

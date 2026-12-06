@@ -150,7 +150,11 @@ test('add and move a section in the page editor without dragging', async ({ page
   // The skip link jumps past the navigation, as keyboard users do.
   await tabTo(page, page.getByRole('link', { name: 'Skip to content' }));
   await page.keyboard.press('Enter');
-  await tabTo(page, page.getByRole('link', { name: /^Edit / }).first(), 40);
+  await tabTo(
+    page,
+    page.getByRole('link', { name: /^Edit .* in the advanced editor$/ }).first(),
+    40,
+  );
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/edit$/);
   // Escape closes the first-use tips, which never stand in the way.

@@ -13,7 +13,7 @@ test('a published page is complete HTML (no JavaScript needed), accessible, and 
   const handle = await signUpBusiness(page, testInfo, 'live');
 
   await page.goto(`/${handle}/website/pages`);
-  await page.getByRole('link', { name: 'Edit Home' }).click();
+  await page.getByRole('link', { name: 'Edit Home in the advanced editor' }).click();
   await page.getByRole('button', { name: 'Publish', exact: true }).click();
   await page.getByLabel(/What changed/).fill('Launch');
   await page.getByRole('button', { name: 'Publish now' }).click();
