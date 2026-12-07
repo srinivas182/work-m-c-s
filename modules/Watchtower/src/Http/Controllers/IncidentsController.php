@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Watchtower\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 use Wurk\Watchtower\Jobs\AnalyseIncident;
@@ -33,12 +35,7 @@ final class IncidentsController
     public function index(Request $request, Alerts $alerts): Response
     {
         $f = $this->filters($request);
-        $rows = Incident::query()
-            ->when($f['view'] === 'open', fn ($q) => $q->whereIn('status', Incident::OPEN), fn ($q) => $f['view'] === 'all' ? $q : $q->where('status', $f['view']))
-            ->when($f['severity'] !== '', fn ($q) => $q->where('severity', $f['severity']))
-            ->when($f['kind'] !== '', fn ($q) => $q->where('kind', $f['kind']))
-            ->orderByRaw("case severity when 'critical' then 0 when 'high' then 1 else 2 end")->orderByDesc('last_seen_at')
-            ->paginate(50)->withQueryString();
+        $rows = $this->filtered($f)->paginate(50)->withQueryString();
         $open = Incident::query()->whereIn('status', Incident::OPEN)->toBase()->selectRaw('severity, count(*) as n')->groupBy('severity')->pluck('n', 'severity')->all();
         $pulse = Heartbeats::pulse();
 
@@ -59,6 +56,59 @@ final class IncidentsController
             'can_manage' => Gate::allows('watchtower.manage'),
             'rows' => ['data' => collect($rows->items())->map(fn (Incident $i) => $this->row($i))->all(), 'total' => $rows->total(), 'next' => $rows->nextPageUrl(), 'prev' => $rows->previousPageUrl()],
         ]);
+    }
+
+    /** The most problems one export holds, worst first. */
+    public const EXPORT_LIMIT = 1000;
+
+    /**
+     * Sprint 92: the problems the filters show, as a spreadsheet (one row each, with its fix request) or as one text
+     * file of fix requests to hand to whoever fixes them.
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $f = $this->filters($request);
+        $format = $request->query('format') === 'md' ? 'md' : 'csv';
+        $incidents = $this->filtered($f)->limit(self::EXPORT_LIMIT)->get();
+        $name = 'watchtower-'.implode('-', array_filter([$f['view'], $f['severity'], $f['kind']])).'-'.now()->format('Y-m-d-Hi');
+        app(AuditLog::class)->record('watchtower.exported', 'watchtower', null, ['format' => $format, 'count' => $incidents->count(), ...$f], ['platform' => true]);
+
+        if ($format === 'md') {
+            return response()->streamDownload(function () use ($incidents, $f): void {
+                echo '# WURK Watchtower — '.self::VIEWS[$f['view']].' problems'.($f['severity'] !== '' ? ', '.Incident::SEVERITIES[$f['severity']] : '').($f['kind'] !== '' ? ', '.Incident::KINDS[$f['kind']] : '')
+                    .' ('.$incidents->count().', exported '.now()->setTimezone('Africa/Johannesburg')->format('j M Y H:i')." SAST)\n\n";
+                foreach ($incidents as $i) {
+                    echo FixRequest::for($i)."\n\n---\n\n";
+                }
+            }, "{$name}.md", ['Content-Type' => 'text/markdown; charset=UTF-8']);
+        }
+
+        return response()->streamDownload(function () use ($incidents): void {
+            $out = fopen('php://output', 'w') ?: throw new \RuntimeException('Could not write the file.');
+            fwrite($out, "\xEF\xBB\xBF"); // so Excel reads it as UTF-8
+            $safe = fn (?string $v) => preg_match('/^[=+\-@\t\r]/', (string) $v) === 1 ? "'".$v : (string) $v; // no spreadsheet formulas
+            fputcsv($out, ['Reference', 'Severity', 'Kind', 'Status', 'Problem', 'Where', 'Times', 'Businesses', 'First seen (SAST)', 'Last seen (SAST)', 'Last release', 'Fix request'], escape: '');
+            foreach ($incidents as $i) {
+                fputcsv($out, array_map($safe, [$i->reference(), Incident::SEVERITIES[$i->severity] ?? $i->severity, Incident::KINDS[$i->kind] ?? $i->kind,
+                    Incident::STATUSES[$i->status] ?? $i->status, $i->title, $i->location, (string) $i->occurrences, (string) $i->businesses,
+                    $i->first_seen_at->setTimezone('Africa/Johannesburg')->format('Y-m-d H:i'), $i->last_seen_at->setTimezone('Africa/Johannesburg')->format('Y-m-d H:i'),
+                    $i->last_release, FixRequest::for($i)]), escape: '');
+            }
+            fclose($out);
+        }, "{$name}.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /**
+     * @param  array{view: string, severity: string, kind: string}  $f
+     * @return Builder<Incident>
+     */
+    private function filtered(array $f): Builder
+    {
+        return Incident::query()
+            ->when($f['view'] === 'open', fn ($q) => $q->whereIn('status', Incident::OPEN), fn ($q) => $f['view'] === 'all' ? $q : $q->where('status', $f['view']))
+            ->when($f['severity'] !== '', fn ($q) => $q->where('severity', $f['severity']))
+            ->when($f['kind'] !== '', fn ($q) => $q->where('kind', $f['kind']))
+            ->orderByRaw("case severity when 'critical' then 0 when 'high' then 1 else 2 end")->orderByDesc('last_seen_at');
     }
 
     public function show(Request $request, Incident $incident, TenantDirectory $tenants): Response

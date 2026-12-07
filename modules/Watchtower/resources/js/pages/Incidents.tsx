@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { Radar } from 'lucide-react';
+import { Download, FileText, Radar } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
@@ -113,6 +113,17 @@ export default function Incidents({
     const q = new URLSearchParams(p as Record<string, string>).toString();
     return q ? `${base}?${q}` : base;
   };
+  /** The same filters as the list, for the export (Sprint 92). */
+  const exportHref = (format: 'csv' | 'md') => {
+    const p = new URLSearchParams(
+      Object.fromEntries(Object.entries(filters).filter(([, v]) => v !== '')) as Record<
+        string,
+        string
+      >,
+    );
+    p.set('format', format);
+    return `${base}/export?${p.toString()}`;
+  };
   const settings = useForm({ recipients: recipients.join(', ') });
   const failing = checks.filter((c) => !c.ok);
   return (
@@ -204,6 +215,21 @@ export default function Incidents({
             </Button>
           ))}
         </nav>
+        <div className="flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-fg-muted">
+            {__('Export what’s shown (up to 1,000, each with its fix request):')}
+          </span>
+          <Button asChild size="sm" variant="secondary">
+            <a href={exportHref('csv')} download>
+              <Download aria-hidden /> {__('Spreadsheet (CSV)')}
+            </a>
+          </Button>
+          <Button asChild size="sm" variant="secondary">
+            <a href={exportHref('md')} download>
+              <FileText aria-hidden /> {__('Fix requests (one text file)')}
+            </a>
+          </Button>
+        </div>
 
         {rows.data.length === 0 ? (
           <EmptyState
