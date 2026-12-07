@@ -97,7 +97,7 @@ final class AssistantController
         abort_unless((bool) $request->user()?->can('assistant.rules'), 403);
         $rule = (string) $request->validate(['rule' => ['required', 'string', 'min:4', 'max:200']])['rule'];
         try {
-            $rules->add($rule, (string) $request->user()?->getAuthIdentifier());
+            $rules->add($rule, (string) $request->user()->getAuthIdentifier());
         } catch (AssistantRefused $e) {
             return new JsonResponse(['message' => $e->getMessage()], 422);
         }
