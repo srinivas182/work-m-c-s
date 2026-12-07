@@ -36,6 +36,8 @@ final class TenantContextManager implements TenantContext
     public function enter(CurrentTenant $tenant): void
     {
         if ($this->tenant?->tenantId() === $tenant->tenantId()) {
+            $this->shards->ensure($tenant->shardId()); // still registered in this request's configuration (Octane)
+
             return;
         }
         // Being moved or restored (18.4a): web requests wait a few minutes; background work isn't stopped here.
