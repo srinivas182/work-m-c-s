@@ -43,6 +43,7 @@ Route::tenant(function (): void {
 Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'])->middleware(['signed', 'throttle:60,1,money-public'])->prefix('invoice')->name('money.public.')->group(function (): void {
     Route::get('/{invoice}', [PublicInvoiceController::class, 'show'])->whereUlid('invoice')->name('invoice');
     Route::post('/{invoice}/pay', [PublicInvoiceController::class, 'pay'])->whereUlid('invoice')->name('pay');
+    Route::post('/{invoice}/accept', [PublicInvoiceController::class, 'accept'])->whereUlid('invoice')->name('accept'); // 86: a quote
 });
 Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'])->middleware('throttle:60,1,money-public')->prefix('invoice')->name('money.public.')->group(function (): void {
     Route::get('/{invoice}/paid', [PublicInvoiceController::class, 'returned'])->whereUlid('invoice')->name('returned'); // signed, checked in the controller (the provider adds its reference)

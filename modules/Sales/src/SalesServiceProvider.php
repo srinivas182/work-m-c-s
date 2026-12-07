@@ -6,10 +6,12 @@ namespace Wurk\Sales;
 
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Messaging\Contracts\MessageTemplates;
+use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\TeamTakings;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Sales\Assistant\RecordSaleTool;
 use Wurk\Sales\Contracts\SalesTotals;
 use Wurk\Sales\Digest\SalesDigest;
 use Wurk\Sales\Models\Sale;
@@ -21,6 +23,7 @@ final class SalesServiceProvider extends ModuleServiceProvider
     {
         parent::register();
         $this->app->bind(SalesTotals::class, Sales::class); // 23.5b
+        $this->callAfterResolving(AssistantTools::class, fn (AssistantTools $t) => $t->register(RecordSaleTool::class)); // 86: "sold braids to Thandi, R450 cash"
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('sale.receipt', Sales::RECEIPT)); // Settings → Messages
         $this->callAfterResolving(OwnerDigest::class, fn (OwnerDigest $d) => $d->register(SalesDigest::class)); // the owner's evening WhatsApp summary (21.6)
         // Who owes me (23.5): sales on account, not yet paid.

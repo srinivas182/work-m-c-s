@@ -21,6 +21,7 @@ use Wurk\Money\Models\Invoice;
 use Wurk\Payments\Contracts\BusinessPayments;
 use Wurk\Payments\Contracts\InPersonPayments;
 use Wurk\Payments\Contracts\Refunds;
+use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Money\Money;
 use Wurk\Regions\Contracts\Countries;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -40,6 +41,9 @@ final readonly class Invoices
 
     /** Days after the due date that a reminder goes out. */
     public const REMINDER_DAYS = [1, 7, 14];
+
+    /** An accepted quote is due this many days later (86). */
+    public const PAY_DAYS = 7;
 
     public function __construct(private TenantContext $context, private BusinessPayments $payments, private InPersonPayments $inPerson, private WhatsAppBusiness $whatsapp,
         private Messenger $messenger, private CreditWallet $wallet, private AuditLog $audit, private Countries $countries) {}
@@ -77,6 +81,7 @@ final readonly class Invoices
                 'lines' => $lines, 'vat_bp' => $vatBp, 'vat_number' => $vatBp > 0 ? (trim((string) ($data['vat_number'] ?? '')) ?: null) : null,
                 'subtotal_cents' => $subtotal, 'vat_cents' => $vat, 'total_cents' => $subtotal + $vat,
                 'issued_on' => $today, 'due_on' => max($today, $data['due_on']), 'status' => 'draft', 'created_by' => $by,
+                'quote' => (bool) ($data['quote'] ?? false), // 86: the customer accepts it first; due_on is "valid until"
             ]);
             $invoice->update(['payment_reference' => 'inv_'.$this->context->id().'_'.$invoice->id]); // routes the provider's webhook to the business
             $this->audit->record('money.invoice_created', 'invoice', $invoice->id, ['number' => $number, 'total_cents' => $subtotal + $vat]);
@@ -102,7 +107,7 @@ final readonly class Invoices
             throw ValidationException::withMessages(['invoice' => 'This invoice is '.($invoice->status === 'paid' ? 'paid' : 'cancelled').'.']);
         }
         $how = $this->deliver($invoice, false);
-        $invoice->update(['status' => 'sent', 'sent_at' => $invoice->sent_at ?? now(), 'sent_by' => $how]);
+        $invoice->update(['status' => $invoice->quote ? 'quote' : 'sent', 'sent_at' => $invoice->sent_at ?? now(), 'sent_by' => $how]);
         $this->audit->record('money.invoice_sent', 'invoice', $invoice->id, ['how' => $how, 'by' => $by]);
 
         return $how;
@@ -144,6 +149,9 @@ final readonly class Invoices
     /** Paid in person (cash, card machine, QR at the counter) or by EFT the owner has seen arrive. */
     public function markPaid(Invoice $invoice, string $how, ?string $by, string $byName): void
     {
+        if ($invoice->quote) {
+            throw ValidationException::withMessages(['invoice' => 'This is a quote — it can be paid once the customer accepts it.']);
+        }
         if ($invoice->status === 'paid' || $invoice->status === 'void') {
             throw ValidationException::withMessages(['invoice' => 'This invoice is already '.($invoice->status === 'paid' ? 'paid' : 'cancelled').'.']);
         }
@@ -196,8 +204,8 @@ final readonly class Invoices
     /** The customer is paying online: where to send them (null when the business takes no online payments). */
     public function pay(Invoice $invoice, string $returnUrl): ?string
     {
-        if ($invoice->status !== 'sent' && $invoice->status !== 'draft') {
-            return null;
+        if ($invoice->quote || ($invoice->status !== 'sent' && $invoice->status !== 'draft')) {
+            return null; // a quote is paid once accepted
         }
 
         return $this->payments->start((string) $invoice->payment_reference, $invoice->total_cents, $this->context->current()->displayName().' '.$invoice->label(),
@@ -230,6 +238,26 @@ final readonly class Invoices
         $this->audit->record('money.invoice_voided', 'invoice', $invoice->id, []);
     }
 
+    /**
+     * The customer accepts a quote (Sprint 86): it becomes an invoice with the same number, issued today, due in
+     * PAY_DAYS, with the pay link — and the business hears about it. False when it can't be accepted any more.
+     */
+    public function accept(Invoice $invoice): bool
+    {
+        if (! $invoice->quote || ! in_array($invoice->status, ['quote', 'draft'], true) || $invoice->due_on->endOfDay()->isPast()) {
+            return false; // already accepted, cancelled, or no longer valid
+        }
+        $today = CarbonImmutable::now($this->context->current()->timezone());
+        $invoice->update(['quote' => false, 'accepted_at' => now(), 'status' => 'sent', 'issued_on' => $today->toDateString(),
+            'due_on' => $today->addDays(self::PAY_DAYS)->toDateString(), 'sent_at' => $invoice->sent_at ?? now()]);
+        $this->audit->record('money.quote_accepted', 'invoice', $invoice->id, ['total_cents' => $invoice->total_cents]);
+        app(PushNotifications::class)->notify('payment', __(':customer accepted your quote', ['customer' => $invoice->customer_name]),
+            __(':label for :amount is now an invoice, due :date.', ['label' => $invoice->label(), 'amount' => self::rand($invoice->total_cents), 'date' => $invoice->due_on->format('j M')]),
+            route('tenant.money.owed'), 'money.manage');
+
+        return true;
+    }
+
     /** A customer replied STOP: no more payment reminders to that number from this business. */
     public function stop(string $phone): void
     {
@@ -248,6 +276,12 @@ final readonly class Invoices
     public function words(Invoice $invoice, bool $reminder): string
     {
         $locale = $this->customerLocale($invoice); // the customer's language (24.2)
+        if ($invoice->quote) { // 86
+            return __('Hi :name, :business has sent you quote :label for :amount, valid until :date. You can view and accept it here: :link Thank you.', [
+                'name' => self::first($invoice->customer_name), 'business' => $this->context->current()->displayName(), 'label' => $invoice->label(),
+                'amount' => self::rand($invoice->total_cents), 'date' => $invoice->due_on->format('j M'), 'link' => $this->link($invoice),
+            ], $locale);
+        }
         $what = $invoice->label().($reminder ? ', '.__('due :date', ['date' => $invoice->due_on->format('j M')], $locale) : '');
 
         return __('Hi :name, :business has sent you a request to pay :amount for :what. You can view and pay it here: :link Thank you.', [
@@ -272,7 +306,7 @@ final readonly class Invoices
         $stopped = $reminder && $phone !== null && $this->stopped($phone);
         if ($phone !== null && ! $stopped) {
             try {
-                if ($this->whatsapp->templateReady(WhatsAppBusiness::PAYMENT_REQUEST)
+                if (! $invoice->quote && $this->whatsapp->templateReady(WhatsAppBusiness::PAYMENT_REQUEST) // the payment-request template isn't for quotes (86)
                     && $this->whatsapp->sendTemplate(ltrim($phone, '+'), WhatsAppBusiness::PAYMENT_REQUEST, [self::first($invoice->customer_name), $this->context->current()->displayName(),
                         self::rand($invoice->total_cents), $invoice->label().($reminder ? ', due '.$invoice->due_on->format('j M') : ''), $link])->ok) {
                     return 'whatsapp';
@@ -293,7 +327,7 @@ final readonly class Invoices
         }
         if ($invoice->customer_email !== null) {
             Mail::to($invoice->customer_email)->send(new InvoiceMail($this->context->current()->displayName(), $invoice->label(), self::rand($invoice->total_cents),
-                $invoice->due_on->format('j F Y'), $link, $reminder));
+                $invoice->due_on->format('j F Y'), $link, $reminder, $invoice->quote));
 
             return 'email';
         }

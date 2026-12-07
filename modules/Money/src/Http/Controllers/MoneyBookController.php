@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Money\Http\Controllers;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
@@ -87,7 +88,7 @@ final class MoneyBookController
         return back()->with('status', MoneyBook::rand($e->amount_cents).' added to '.strtolower(MoneyBook::CATEGORIES[$e->category]).'.');
     }
 
-    public function readSlip(Request $request): RedirectResponse
+    public function readSlip(Request $request): RedirectResponse|JsonResponse
     {
         $request->validate(['slip' => ['required', 'file', 'max:10240', 'mimetypes:image/jpeg,image/png,image/webp']]);
         try {
@@ -96,6 +97,10 @@ final class MoneyBookController
             throw ValidationException::withMessages(['slip' => $e->getMessage().' You can still type the expense in.']);
         } catch (AiUnavailable) {
             throw ValidationException::withMessages(['slip' => 'WURK AI couldn’t read it right now. Type the expense in, or try again in a minute.']);
+        }
+
+        if ($request->expectsJson()) {
+            return new JsonResponse($read); // 86: from Ask WURK's 🧾 — WURK then asks to add it
         }
 
         return back()->with('slip', $read)->with('status', 'Check what WURK read, then add it.');

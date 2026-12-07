@@ -16,7 +16,7 @@ use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 
-/** The customer's invoice page on the business's own address (23.5a): signed links only; pay online or by EFT. */
+/** The customer's invoice page on the business's own address (23.5a): signed links only; pay online or by EFT. A quote is accepted here first (86). */
 final class PublicInvoiceController
 {
     public function __construct(private TenantDirectory $tenants, private TenantContext $context) {}
@@ -34,6 +34,17 @@ final class PublicInvoiceController
             $url = app(Invoices::class)->pay($model, $back);
 
             return $url === null ? $this->page($t, $model, 'Online payment isn’t available right now. Pay by EFT, or ask the business.') : redirect()->away($url);
+        });
+    }
+
+    /** The customer accepts a quote (86): it becomes an invoice they can pay right here. */
+    public function accept(Request $request, string $handle, string $invoice): Response
+    {
+        return $this->within($handle, function (CurrentTenant $t) use ($invoice) {
+            $model = Invoice::query()->findOrFail($invoice);
+            $ok = app(Invoices::class)->accept($model);
+
+            return $this->page($t, $model->refresh(), $ok ? __('Thank you — the quote is accepted. Here is your invoice.') : __('This quote can’t be accepted any more. Please ask the business.'));
         });
     }
 
@@ -64,6 +75,8 @@ final class PublicInvoiceController
             'refundedVat' => (int) $i->refunded_cents > 0 && $i->vat_bp > 0 ? $rand(Invoices::refundVat($i, (int) $i->refunded_cents)) : null,
             'canPayOnline' => app(BusinessPayments::class)->available() !== [], 'eft' => $eft,
             'payUrl' => URL::signedRoute('money.public.pay', ['handle' => $t->handle(), 'invoice' => $i->id]),
+            'quote' => $i->quote, 'expired' => $i->quote && $i->due_on->endOfDay()->isPast(), // 86
+            'acceptUrl' => URL::signedRoute('money.public.accept', ['handle' => $t->handle(), 'invoice' => $i->id]),
         ])->render(), 200, ['Cache-Control' => 'private, no-store', 'X-Robots-Tag' => 'noindex']);
     }
 

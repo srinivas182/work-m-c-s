@@ -6,8 +6,10 @@ namespace Wurk\Shifts;
 
 use Carbon\CarbonImmutable;
 use Wurk\Access\Contracts\TeamDirectory;
+use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Shifts\Assistant\AddShiftTool;
 use Wurk\Shifts\Support\Clock;
 use Wurk\Shifts\Support\Roster;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -20,6 +22,7 @@ final class ShiftsServiceProvider extends ModuleServiceProvider
 {
     protected function bootModule(): void
     {
+        $this->callAfterResolving(AssistantTools::class, fn (AssistantTools $t) => $t->register(AddShiftTool::class)); // 86: "Lindiwe works Saturday 9 to 5"
         // Today: my shift and the clock button.
         $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('shifts', 50, function (string $identityId): ?array {
             $member = collect(app(TeamDirectory::class)->roster())->first(fn (array $m) => $m['identity_id'] === $identityId && $m['active']);
