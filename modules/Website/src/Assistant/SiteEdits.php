@@ -10,6 +10,7 @@ use Illuminate\Validation\ValidationException;
 use Wurk\Ai\Contracts\Ai;
 use Wurk\Ai\Contracts\AiUnavailable;
 use Wurk\Platform\Contracts\AssistantRefused;
+use Wurk\Platform\Contracts\HouseRules;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\PageSlug;
@@ -355,7 +356,8 @@ final class SiteEdits
             ."Photos: when you add or change a section, fill its photo places with the best-matching photo from PHOTOS, by id only. Prefer the owner's own photos; "
             .'design photos and AI-made photos only for decoration (banners, backgrounds). Sections that show real work, people or the place (team, gallery, '
             ."portfolio, before-and-after, accreditations, menus, rooms) get only the owner's own real photos — if none fits, leave the place empty. "
-            .'Don\'t replace a photo the owner already chose unless they ask.'."\n";
+            .'Don\'t replace a photo the owner already chose unless they ask.'."\n"
+            .app(HouseRules::class)->forPrompt(); // 84
     }
 
     /** @param array<string, array{title: string, doc: array<string, mixed>, page_id: string|null, revision: int}> $pages */

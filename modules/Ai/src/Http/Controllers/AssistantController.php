@@ -12,6 +12,7 @@ use Illuminate\Support\Str;
 use Wurk\Ai\Contracts\Ai;
 use Wurk\Ai\Contracts\AiUnavailable;
 use Wurk\Ai\Support\Assistant;
+use Wurk\Ai\Support\HouseRulesBook;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Credits\Contracts\InsufficientCredits;
 use Wurk\Credits\Contracts\SpendingLimitReached;
@@ -81,6 +82,35 @@ final class AssistantController
 
         return new JsonResponse(['text' => mb_substr($text, 0, 500), 'language' => Locales::supported((string) $heard->language) ? $heard->language : null,
             'message' => $text === '' ? 'I didn’t catch that. Please try again, a little closer to the phone.' : null]);
+    }
+
+    /** Sprint 84: the house rules WURK AI keeps to, and whether this person may change them. */
+    public function rules(Request $request, HouseRulesBook $rules): JsonResponse
+    {
+        $this->user($request);
+
+        return new JsonResponse(['rules' => $rules->list(), 'can_change' => (bool) $request->user()?->can('assistant.rules')]);
+    }
+
+    public function addRule(Request $request, HouseRulesBook $rules): JsonResponse
+    {
+        abort_unless((bool) $request->user()?->can('assistant.rules'), 403);
+        $rule = (string) $request->validate(['rule' => ['required', 'string', 'min:4', 'max:200']])['rule'];
+        try {
+            $rules->add($rule, (string) $request->user()?->getAuthIdentifier());
+        } catch (AssistantRefused $e) {
+            return new JsonResponse(['message' => $e->getMessage()], 422);
+        }
+
+        return new JsonResponse(['rules' => $rules->list()]);
+    }
+
+    public function removeRule(Request $request, HouseRulesBook $rules, string $rule): JsonResponse
+    {
+        abort_unless((bool) $request->user()?->can('assistant.rules'), 403);
+        $rules->remove($rule);
+
+        return new JsonResponse(['rules' => $rules->list()]);
     }
 
     public function confirm(Request $request, string $action): JsonResponse
