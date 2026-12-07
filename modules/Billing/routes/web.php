@@ -20,6 +20,7 @@ Route::tenant(function (): void {
         Route::get('/', [BillingController::class, 'show']);
         Route::put('/account', [BillingController::class, 'saveAccount'])->name('.account');
         Route::post('/pay', [BillingController::class, 'pay'])->middleware('throttle:10,1,.pay')->name('.pay');
+        Route::post('/eft-sent', [BillingController::class, 'eftSent'])->middleware('throttle:3,60,.eft-sent')->name('.eft-sent'); // Sprint 90
         Route::post('/credits', [BillingController::class, 'buyCredits'])->middleware('throttle:10,1,.credits')->name('.credits');
         Route::put('/credit-settings', [BillingController::class, 'saveCreditSettings'])->name('.credit-settings'); // 15.5b
         Route::post('/card', [BillingController::class, 'updateCard'])->middleware('throttle:10,1,.card')->name('.card');

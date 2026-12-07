@@ -25,6 +25,7 @@ import { __ } from '@/i18n';
 
 interface Cash {
   id: string;
+  method: 'cash' | 'eft';
   at: string;
   payer: string;
   receipt: string;
@@ -39,6 +40,12 @@ interface Props {
   packs: { id: string; name: string; credits: number; price_cents: number }[];
   canRecord: boolean;
   cash: Cash[];
+  /** The reference owners use on a bank transfer (their WURK handle). */
+  reference: string;
+  /** Whether WURK's bank details are saved in Payment methods → EFT, so owners can see them. */
+  eftReady: boolean;
+  /** The owner said they've paid by EFT (Sprint 90). */
+  eftSent: { at: string; total_cents: number } | null;
 }
 
 function Approve({ businessId, item }: { businessId: string; item: Cash }) {
@@ -81,8 +88,18 @@ function Approve({ businessId, item }: { businessId: string; item: Cash }) {
   );
 }
 
-export default function CashPayments({ business, subscription, packs, canRecord, cash }: Props) {
+export default function CashPayments({
+  business,
+  subscription,
+  packs,
+  canRecord,
+  cash,
+  reference,
+  eftReady,
+  eftSent,
+}: Props) {
   const form = useForm({
+    method: eftSent ? 'eft' : 'cash',
     purpose: 'subscription',
     pack_id: packs[0]?.id ?? '',
     payer_name: '',
@@ -90,8 +107,8 @@ export default function CashPayments({ business, subscription, packs, canRecord,
     notes: '',
   });
   return (
-    <AppShell title={`${business.name} — cash`}>
-      <Head title={`${business.name} — cash`} />
+    <AppShell title={`${business.name} — payments by hand`}>
+      <Head title={`${business.name} — payments by hand`} />
       <div className="grid max-w-4xl gap-8">
         <Link
           href={`/businesses/${business.id}`}
@@ -100,15 +117,29 @@ export default function CashPayments({ business, subscription, packs, canRecord,
           <ArrowLeft className="size-4" aria-hidden /> {business.name}
         </Link>
         <PageHeader
-          title={__('Cash payments')}
+          title={__('Cash and bank transfers')}
           eyebrow={business.name}
           description={__(
-            'Record cash paid at a WURK office. It counts only once another approver confirms it with the code we send them.',
+            'Record cash paid at a WURK office, or a bank transfer (EFT) that has reached WURK’s account. It counts only once another approver confirms it with the code we send them.',
           )}
         />
+        {eftSent && (
+          <p role="status" className="border-warning-6 bg-warning-3 rounded-2xl border p-4 text-sm">
+            {`The owner said on ${new Date(eftSent.at).toLocaleString()} that they paid ${rand(eftSent.total_cents)} by EFT with reference “${reference}”. Check WURK’s bank account, then record it below.`}
+          </p>
+        )}
+        {!eftReady && (
+          <p className="bg-sunken text-fg-muted rounded-2xl p-4 text-sm">
+            {__('Owners can’t see WURK’s bank details yet. Add them in')}{' '}
+            <Link href="/payment-methods" className="font-semibold underline underline-offset-4">
+              {__('Payment methods → EFT / bank transfer')}
+            </Link>
+            .
+          </p>
+        )}
         <Card>
           <CardHeader>
-            <CardTitle>{__('Record cash')}</CardTitle>
+            <CardTitle>{__('Record a payment')}</CardTitle>
             <CardDescription>
               {subscription
                 ? `${subscription.package}, ${subscription.period}: ${rand(subscription.period_cents)} excl. VAT.`
@@ -122,7 +153,7 @@ export default function CashPayments({ business, subscription, packs, canRecord,
                 <Link href="/security" className="font-semibold underline underline-offset-4">
                   {__('Settings → Security')}
                 </Link>{' '}
-                {__('before recording cash.')}
+                {__('before recording a payment.')}
               </p>
             ) : (
               <form
@@ -136,6 +167,22 @@ export default function CashPayments({ business, subscription, packs, canRecord,
                 className="grid gap-5 sm:grid-cols-2"
                 noValidate
               >
+                <Field label={__('How it was paid')} error={form.errors.method}>
+                  {(control) => (
+                    <Select
+                      value={form.data.method}
+                      onValueChange={(v) => form.setData('method', v)}
+                    >
+                      <SelectTrigger {...control}>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="eft">{__('Bank transfer (EFT)')}</SelectItem>
+                        <SelectItem value="cash">{__('Cash at a WURK office')}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  )}
+                </Field>
                 <Field label={__('Paying for')} error={form.errors.purpose}>
                   {(control) => (
                     <Select
@@ -183,7 +230,11 @@ export default function CashPayments({ business, subscription, packs, canRecord,
                   />
                 </Field>
                 <Field
-                  label={__('Receipt book number')}
+                  label={
+                    form.data.method === 'eft'
+                      ? __('Reference on the bank statement')
+                      : __('Receipt book number')
+                  }
                   error={form.errors.receipt_number}
                   required
                 >
@@ -220,8 +271,10 @@ export default function CashPayments({ business, subscription, packs, canRecord,
                     {c.total_cents !== null ? rand(c.total_cents) : ''}
                   </span>{' '}
                   <span className="text-fg-muted">
-                    · {c.purpose === 'credits' ? 'WURK Credits' : 'Subscription'} {__('· paid by')}{' '}
-                    {c.payer} {__('· receipt')} {c.receipt} · {new Date(c.at).toLocaleString()}
+                    · {c.purpose === 'credits' ? 'WURK Credits' : 'Subscription'} ·{' '}
+                    {c.method === 'eft' ? __('EFT') : __('cash')} {__('· paid by')} {c.payer} ·{' '}
+                    {c.method === 'eft' ? __('reference') : __('receipt')} {c.receipt} ·{' '}
+                    {new Date(c.at).toLocaleString()}
                   </span>
                 </p>
                 <Badge

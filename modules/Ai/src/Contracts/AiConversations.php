@@ -34,4 +34,12 @@ interface AiConversations
      * @return array{steps: int, failed: int, slow: int, slowest_ms: int}
      */
     public function health(string $task, \DateTimeInterface $from, \DateTimeInterface $to, int $slowMs): array;
+
+    /**
+     * Every AI task, by provider and model, over a period (Sprint 90, for Watchtower): its steps, the failed and slow
+     * ones, and the latest error — so a bad key, an empty balance or a retired model shows up whichever feature hit it.
+     *
+     * @return list<array{task: string, task_name: string, provider: string, model: string, steps: int, failed: int, slow: int, slowest_ms: int, last_error: string|null}>
+     */
+    public function usage(\DateTimeInterface $from, \DateTimeInterface $to, int $slowMs): array;
 }

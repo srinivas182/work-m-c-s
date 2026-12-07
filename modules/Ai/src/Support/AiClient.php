@@ -91,6 +91,23 @@ final readonly class AiClient implements Ai, AiConversations
         return ['steps' => (int) ($r->steps ?? 0), 'failed' => (int) ($r->failed ?? 0), 'slow' => (int) ($r->slow ?? 0), 'slowest_ms' => (int) ($r->slowest ?? 0)];
     }
 
+    public function usage(\DateTimeInterface $from, \DateTimeInterface $to, int $slowMs): array
+    {
+        $rows = AiRequest::query()->where('created_at', '>=', $from)->where('created_at', '<', $to)->toBase()
+            ->selectRaw("task, provider, model, count(*) as steps, sum(case when status = 'failed' then 1 else 0 end) as failed, sum(case when duration_ms > ? then 1 else 0 end) as slow, max(duration_ms) as slowest", [$slowMs])
+            ->groupBy('task', 'provider', 'model')->orderBy('task')->orderBy('provider')->get();
+
+        return array_values($rows->map(function (object $r) use ($from, $to): array {
+            $failed = (int) $r->failed;
+            $error = $failed === 0 ? null : AiRequest::query()->where('created_at', '>=', $from)->where('created_at', '<', $to)
+                ->where('task', $r->task)->where('provider', $r->provider)->where('model', $r->model)->where('status', 'failed')
+                ->latest('created_at')->value('error');
+
+            return ['task' => (string) $r->task, 'task_name' => AiSettings::TASKS[(string) $r->task] ?? (string) $r->task, 'provider' => (string) $r->provider, 'model' => (string) $r->model,
+                'steps' => (int) $r->steps, 'failed' => $failed, 'slow' => (int) $r->slow, 'slowest_ms' => (int) $r->slowest, 'last_error' => $error === null ? null : (string) $error];
+        })->all());
+    }
+
     public function converse(string $task, string $system, array $items, array $tools, callable $runTool, ?string $tenantId = null, int $maxSteps = 6, int $maxTokens = 1200): ChatReply
     {
         $this->checkCaps($tenantId);

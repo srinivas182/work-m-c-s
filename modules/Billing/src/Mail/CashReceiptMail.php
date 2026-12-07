@@ -9,7 +9,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Wurk\Platform\Money\Money;
 
-/** Payment receipt for cash; the tax invoice follows from invoicing (Sprint 3.4). */
+/** Payment receipt for cash or a bank transfer recorded by hand; the tax invoice follows from invoicing (Sprint 3.4). */
 final class CashReceiptMail extends Mailable
 {
     public function __construct(
@@ -19,6 +19,7 @@ final class CashReceiptMail extends Mailable
         public readonly int $totalCents,
         public readonly int $vatCents,
         public readonly string $purpose,
+        public readonly string $method = 'cash',
     ) {}
 
     public function envelope(): Envelope

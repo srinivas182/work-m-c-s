@@ -70,8 +70,10 @@ test('WURK staff sign in with an authenticator and run the admin', async ({ page
   await expect(page.getByText(`${handle}.wurk.test`).first()).toBeVisible();
   await expectAccessible(page);
 
-  await page.getByRole('link', { name: 'Cash payment' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Cash payments' })).toBeVisible();
+  await page.getByRole('link', { name: 'Cash or EFT payment' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Cash and bank transfers' }),
+  ).toBeVisible();
   await expectAccessible(page);
 
   // Find it as staff would: the list is newest first, 25 a page, and setup also creates the demo sites.

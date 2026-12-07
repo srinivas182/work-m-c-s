@@ -261,6 +261,8 @@ return [
         // Backups (18.4c): the targets that must have a recent backup (e.g. "central,shard-1,files"), how old the latest
         // may be before it's a problem, and WURK's recovery targets (PRD §15): data lost ≤ 15 min, back within 4 hours.
         'backup_targets' => array_values(array_filter(array_map('trim', explode(',', (string) env('BACKUP_TARGETS', ''))))),
+        // Sprint 90: disk and memory on the server itself — on AWS, CloudWatch alarms do this instead.
+        'server_checks' => (bool) env('WATCHTOWER_SERVER_CHECKS', true),
         'backup_max_age_hours' => (int) env('BACKUP_MAX_AGE_HOURS', 26),
         'rpo_minutes' => 15,
         'rto_minutes' => 240,

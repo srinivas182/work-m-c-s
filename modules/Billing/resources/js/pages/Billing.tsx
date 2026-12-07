@@ -110,6 +110,8 @@ interface Props {
   gatewayReady: boolean;
   payMethods: { provider: string; name: string }[];
   wurkEft: string | null;
+  /** When the owner last said they'd paid by EFT, and how much (Sprint 90); cleared once WURK approves it. */
+  eftSent: { at: string; total_cents: number } | null;
   reference: string;
   stage: 'none' | 'grace' | 'restricted' | 'suspended';
   /** Pay as you go: the plan is paid day by day from credits (Sprint 22.5). */
@@ -870,6 +872,62 @@ function CancelOrKeep({ cancelAt, trial }: { cancelAt: string | null; trial: boo
   );
 }
 
+/** Paying WURK by bank transfer (Sprint 90): the bank details, the reference, and "I've paid" so finance checks. */
+function EftBox({
+  instructions,
+  reference,
+  sent,
+  only,
+  dueCents,
+}: {
+  instructions: string;
+  reference: string;
+  sent: { at: string; total_cents: number } | null;
+  only: boolean;
+  dueCents: number | null;
+}) {
+  const form = useForm({ amount: dueCents ? (dueCents / 100).toFixed(2) : '' });
+  return (
+    <div className="border-border grid gap-3 rounded-2xl border p-4 text-sm">
+      <div>
+        <p className="font-semibold">
+          {only ? __('Pay WURK by bank transfer (EFT)') : __('Or pay WURK by EFT')}
+        </p>
+        <p className="mt-1 whitespace-pre-line">{instructions}</p>
+        <p className="mt-1">
+          {__('Use')} <strong>{reference}</strong>{' '}
+          {__('as the reference. We’ll confirm it once it reaches our account.')}
+        </p>
+      </div>
+      {sent ? (
+        <p role="status" className="bg-success-3 rounded-xl p-3">
+          {`Thanks — you told us on ${date(sent.at)} that you paid ${rand(sent.total_cents)}. We’ll switch everything on as soon as it reaches our account, usually within one working day.`}
+        </p>
+      ) : (
+        <form
+          className="flex flex-wrap items-end gap-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            form.post('billing/eft-sent', { preserveScroll: true });
+          }}
+          noValidate
+        >
+          <Field label={__('Amount you paid (R)')} error={form.errors.amount} className="w-44">
+            <Input
+              inputMode="decimal"
+              value={form.data.amount}
+              onChange={(e) => form.setData('amount', e.target.value)}
+            />
+          </Field>
+          <Button type="submit" variant="secondary" loading={form.processing}>
+            {__('I’ve paid — let WURK know')}
+          </Button>
+        </form>
+      )}
+    </div>
+  );
+}
+
 export default function Billing({
   subscription,
   needsPayment,
@@ -886,6 +944,7 @@ export default function Billing({
   gatewayReady,
   payMethods,
   wurkEft,
+  eftSent = null,
   reference,
   debitOrders,
   stage,
@@ -956,9 +1015,11 @@ export default function Billing({
               </p>
             )}
             <p className="text-fg-muted mt-1 text-sm">
-              {account.saved
-                ? 'Pay by card below — everything switches back on as soon as the payment is confirmed, exactly as you left it.'
-                : 'Add your billing details below, then pay by card. Everything switches back on as soon as the payment is confirmed.'}
+              {!gatewayReady && payMethods.length === 0 && wurkEft
+                ? 'Pay by bank transfer (EFT) below and tell us when you have — everything switches back on as soon as WURK confirms the payment, exactly as you left it.'
+                : account.saved
+                  ? 'Pay by card below — everything switches back on as soon as the payment is confirmed, exactly as you left it.'
+                  : 'Add your billing details below, then pay by card. Everything switches back on as soon as the payment is confirmed.'}
             </p>
             {closed?.export_url && (
               <a className="text-link mt-2 inline-block text-sm underline" href={closed.export_url}>
@@ -969,7 +1030,9 @@ export default function Billing({
         )}
         {!gatewayReady && payMethods.length === 0 && (
           <p role="status" className="bg-sunken text-fg-muted rounded-2xl p-4 text-sm">
-            {__('Card payments are being set up and open shortly.')}
+            {wurkEft
+              ? __('Card payments open shortly. Until then, pay WURK by bank transfer (EFT).')
+              : __('Card payments are being set up and open shortly.')}
           </p>
         )}
         {(gatewayReady ? 1 : 0) + payMethods.length > 1 && (
@@ -1000,14 +1063,13 @@ export default function Billing({
           </fieldset>
         )}
         {wurkEft && (
-          <div className="border-border rounded-2xl border p-4 text-sm">
-            <p className="font-semibold">{__('Or pay WURK by EFT')}</p>
-            <p className="mt-1 whitespace-pre-line">{wurkEft}</p>
-            <p className="mt-1">
-              {__('Use')} <strong>{reference}</strong>{' '}
-              {__('as the reference. We’ll confirm it once it reaches our account.')}
-            </p>
-          </div>
+          <EftBox
+            instructions={wurkEft}
+            reference={reference}
+            sent={eftSent}
+            only={!gatewayReady && payMethods.length === 0}
+            dueCents={subscription?.charge_total_cents ?? subscription?.period_total_cents ?? null}
+          />
         )}
 
         {subscription && (

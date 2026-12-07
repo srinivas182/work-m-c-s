@@ -13,6 +13,7 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property string $id
  * @property string $payment_id
  * @property string $tenant_id
+ * @property string $method cash (at a WURK office) or eft (a bank transfer into WURK's account)
  * @property string $recorded_by
  * @property string $payer_name
  * @property string $receipt_number

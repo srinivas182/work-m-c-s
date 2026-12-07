@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Mail;
 use Wurk\Ai\Models\AiRequest;
 use Wurk\Watchtower\Models\Incident;
 
-/** Sprint 19.7: Watchtower watches the AI receptionist's and the sales assistant's replies, an hour at a time. */
+/** Sprint 19.7: Watchtower watches AI replies, an hour at a time (every feature since Sprint 90). */
 beforeEach(function () {
     Mail::fake();
     config(['wurk.watchtower.recipients' => ['hq@example.test']]);
@@ -28,10 +28,10 @@ it('raises a problem when many AI replies fail or are very slow in the hour that
 
     $this->artisan('watchtower:check')->assertSuccessful();
     $this->artisan('watchtower:check')->assertSuccessful(); // the same hour isn't counted twice
-    $failing = Incident::query()->where('title', 'Replies failing: the AI receptionist')->sole();
+    $failing = Incident::query()->where('title', 'AI failing: AI receptionist (answers and books for a business)')->sole();
     expect($failing)->kind->toBe('check')->severity->toBe('high')->occurrences->toBe(1)
         ->and($failing->message)->toContain('4 of 12 AI steps failed')
-        ->and(Incident::query()->where('title', 'Slow replies: WURK’s sales assistant')->value('kind'))->toBe('slow')
+        ->and(Incident::query()->where('title', 'Slow replies: WURK’s sales assistant (wurk.co.za)')->value('kind'))->toBe('slow')
         ->and(Incident::query()->where('title', 'like', '%sales assistant%')->where('kind', 'check')->exists())->toBeFalse();
 });
 
