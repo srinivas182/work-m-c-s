@@ -97,7 +97,7 @@ nano docker/vps/.env                 # paste the token into CLOUDFLARE_TUNNEL_TO
 The other settings worth knowing about:
 
 - `WATCHTOWER_EMAIL`: who is emailed about problems.
-- `MAIL_*`: an SMTP provider, if testers should receive real emails instead of reading them in Mailpit.
+- `MAIL_*`: leave as Mailpit. For real emails, switch on a provider in **Admin → Providers → Email** instead (Brevo API recommended — see step 6).
 - `WURK_HTTP_PORT` and `MAILPIT_HTTP_PORT`: change these if the ports are taken.
 
 ### On a busy server
@@ -143,8 +143,9 @@ That person signs in at `https://admin.<domain>`. The sign-in code arrives in **
 **Set up for testing in Admin:**
 
 - **Providers:** test-mode keys only (Paystack test keys, sandbox SMS).
+- **Email (Sprint 91):** Admin → Providers → Email → **Brevo (API)**. Paste a Brevo API key (Brevo → SMTP & API → API keys), set the From address to a sender verified in Brevo, press **Test**, then **Use this provider**. From then on every email — sign-in codes, invitations, receipts, Watchtower alerts — goes to real inboxes instead of Mailpit. SendGrid, Mailgun, Postmark, Resend, Amazon SES and plain SMTP work the same way.
 - **WURK AI:** real AI keys, if you want to test the receptionist. Until then, AI answers are simulated.
-- **Watchtower:** the people to tell about problems. Their emails only reach real inboxes once `MAIL_*` points at a real SMTP provider (step 4); until then they land in Mailpit.
+- **Watchtower:** the people to tell about problems. Their emails only reach real inboxes once an email provider is switched on (below); until then they land in Mailpit.
 - **Bank transfers (EFT), until the payment gateways are live** (Sprint 90):
   1. **Admin → Payment methods → EFT / bank transfer**: save WURK's bank details, and switch it on. Owners then see them on **Settings → Billing**, with their business's handle as the reference.
   2. **Settings → Security**: add at least two approvers. Payments recorded by hand need someone other than the person recording them to approve them with a code.
@@ -227,7 +228,7 @@ The team may want real mailboxes on the test domain, e.g. for applying to paymen
 3. In cPanel → **Email Routing**, choose **Local Mail Exchanger**.
 4. Run AutoSSL in WHM so `mail.` and `webmail.` get certificates. Webmail is then at `https://webmail.<domain>`.
 
-This doesn't change WURK: on the test server, every email WURK sends still goes to Mailpit.
+This doesn't change WURK: its emails go to Mailpit until an email provider is switched on in Admin → Providers.
 
 ## 8. What can't be tested here
 

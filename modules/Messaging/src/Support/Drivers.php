@@ -35,6 +35,7 @@ final class Drivers
     private static function providers(): array
     {
         $smsSettings = ['sender' => 'Sender ID or number'];
+        $from = ['from_address' => 'From address (a sender verified with the provider)', 'from_name' => 'From name'];
 
         return [
             'sms' => [
@@ -52,9 +53,22 @@ final class Drivers
                     'app_id' => 'Meta app ID (businesses connect their own numbers)', 'signup_config_id' => 'Embedded Signup configuration ID (v4: Facebook Login for Business → Configurations → Embedded Signup, WhatsApp products ticked)',
                 ]],
             ],
+            // Sprint 91: a provider's HTTP API (over HTTPS, so blocked SMTP ports don't matter), or SMTP for any other.
             'email' => [
-                'smtp' => ['name' => 'SMTP (Brevo relay or any provider)', 'fields' => ['username' => ['label' => 'SMTP username', 'secret' => false], 'password' => ['label' => 'SMTP password / key', 'secret' => true]], 'settings' => [
-                    'host' => 'Host (Brevo: smtp-relay.brevo.com)', 'port' => 'Port (587)', 'from_address' => 'From address', 'from_name' => 'From name',
+                'brevo' => ['name' => 'Brevo (API)', 'fields' => ['api_key' => ['label' => 'API key (Brevo → SMTP & API → API keys)', 'secret' => true]], 'settings' => $from],
+                'sendgrid' => ['name' => 'SendGrid (API)', 'fields' => ['api_key' => ['label' => 'API key (Mail Send permission)', 'secret' => true]], 'settings' => $from],
+                'mailgun' => ['name' => 'Mailgun (API)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => [
+                    'domain' => 'Sending domain (e.g. mg.wurk.co.za)', 'region' => 'Region: us or eu (default us)', ...$from,
+                ]],
+                'postmark' => ['name' => 'Postmark (API)', 'fields' => ['api_key' => ['label' => 'Server API token', 'secret' => true]], 'settings' => [
+                    ...$from, 'stream' => 'Message stream (default outbound)',
+                ]],
+                'resend' => ['name' => 'Resend (API)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => $from],
+                'ses' => ['name' => 'Amazon SES (API)', 'fields' => ['access_key_id' => ['label' => 'Access key ID', 'secret' => false], 'secret_access_key' => ['label' => 'Secret access key', 'secret' => true]], 'settings' => [
+                    'region' => 'Region (default af-south-1, Cape Town)', ...$from,
+                ]],
+                'smtp' => ['name' => 'SMTP (any provider)', 'fields' => ['username' => ['label' => 'SMTP username', 'secret' => false], 'password' => ['label' => 'SMTP password / key', 'secret' => true]], 'settings' => [
+                    'host' => 'Host (Brevo: smtp-relay.brevo.com)', 'port' => 'Port (587)', ...$from,
                 ]],
             ],
             // WURK's USSD code (Reach, 25.2): one code for every business. The gateway posts each step to
