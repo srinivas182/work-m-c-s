@@ -30,6 +30,7 @@ use Wurk\Bookings\Events\ClassJoined;
 use Wurk\Bookings\Events\ClassLeft;
 use Wurk\Bookings\Events\ReservationCancelled;
 use Wurk\Bookings\Events\ReservationConfirmed;
+use Wurk\Bookings\Growth\BookingsFinders;
 use Wurk\Bookings\Listeners\ConfirmPaymentOnWhatsApp;
 use Wurk\Bookings\Listeners\PushBookingNews;
 use Wurk\Bookings\Listeners\SendBookingMessages;
@@ -65,11 +66,13 @@ use Wurk\Messaging\Contracts\WhatsAppActions;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
+use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
@@ -191,6 +194,15 @@ final class BookingsServiceProvider extends ModuleServiceProvider
         }));
         $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('bookings', 100,
             fn (string $identityId) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(MyBookings::class)->section($identityId) : null)); // 26.2
+        // 87: money waiting in the diary — free time tomorrow, regulars due back (also a campaign audience), no-shows without deposits.
+        $this->callAfterResolving(MoneyFinders::class, function (MoneyFinders $f): void {
+            $on = fn (): bool => Gate::allows('bookings.view') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings');
+            $f->register('gaps', fn () => $on() ? app(BookingsFinders::class)->gaps() : null);
+            $f->register('due_back', fn () => $on() ? app(BookingsFinders::class)->dueBack() : null);
+            $f->register('no_shows', fn () => $on() && Gate::allows('bookings.settings') ? app(BookingsFinders::class)->noShows() : null);
+        });
+        $this->callAfterResolving(AudienceSegments::class, fn (AudienceSegments $a) => $a->register('due_back', 'Due back for their usual visit',
+            fn (): ?array => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(BookingsFinders::class)->dueBackContacts() : null));
         // 85: bookings customers made themselves count towards what WURK brought; a new business adds its services first.
         $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('bookings',
             fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(BookingsResults::class)->between($from, $to) : []));

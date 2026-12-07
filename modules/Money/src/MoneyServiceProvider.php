@@ -16,14 +16,17 @@ use Wurk\Money\Assistant\SendInvoiceTool;
 use Wurk\Money\Console\DeadlineRemindersCommand;
 use Wurk\Money\Console\RemindInvoicesCommand;
 use Wurk\Money\Console\WeeklySummariesCommand;
+use Wurk\Money\Growth\QuotesFinder;
 use Wurk\Money\Models\Invoice;
 use Wurk\Money\Support\Invoices;
 use Wurk\Money\Support\MoneyBook;
 use Wurk\Money\Support\WeeklySummary;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -36,6 +39,12 @@ final class MoneyServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        // 87: money waiting in unanswered quotes and overdue invoices.
+        $this->callAfterResolving(MoneyFinders::class, function (MoneyFinders $f): void {
+            $on = fn (): bool => Gate::allows('money.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'money');
+            $f->register('quotes', fn () => $on() ? app(QuotesFinder::class)->quotes() : null);
+            $f->register('overdue', fn () => $on() ? app(QuotesFinder::class)->overdue() : null);
+        });
         $this->callAfterResolving(AssistantTools::class, function (AssistantTools $t): void { // 86: run the money by voice
             $t->register(SendInvoiceTool::class);
             $t->register(AddExpenseTool::class);
