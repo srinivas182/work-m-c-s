@@ -20,6 +20,7 @@ use Wurk\Watchtower\Console\BackupTakenCommand;
 use Wurk\Watchtower\Console\CheckCommand;
 use Wurk\Watchtower\Console\DigestCommand;
 use Wurk\Watchtower\Console\DrillRecordedCommand;
+use Wurk\Watchtower\Console\FixesReleasedCommand;
 use Wurk\Watchtower\Console\ReleaseFinishedCommand;
 use Wurk\Watchtower\Console\ReleaseTasksCommand;
 use Wurk\Watchtower\Console\SweepCommand;
@@ -67,7 +68,7 @@ final class WatchtowerServiceProvider extends ModuleServiceProvider
         $this->loadViewsFrom($this->modulePath('resources/views'), 'watchtower');
         if ($this->app->runningInConsole()) {
             $this->commands([CheckCommand::class, DigestCommand::class, SweepCommand::class, BackupTakenCommand::class, DrillRecordedCommand::class,
-                ReleaseTasksCommand::class, ReleaseFinishedCommand::class]);
+                ReleaseTasksCommand::class, ReleaseFinishedCommand::class, FixesReleasedCommand::class]);
         }
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
             $s->command('watchtower:check')->everyMinute()->onOneServer()->withoutOverlapping(5);

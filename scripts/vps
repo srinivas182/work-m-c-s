@@ -112,6 +112,9 @@ cmd_up() {
   echo "Migrating the shards, then this version's release steps…"
   artisan shards:migrate --no-interaction
   artisan release:tasks --no-interaction
+  # Sprint 93: commits that say "Fixes WT-…" mark those Watchtower problems fixed in this release (each only once).
+  git -C "${ROOT}" log --since='90 days ago' -i -E --grep='fix(es|ed)?:? *WT-' --format='%H%x1f%B%x1e' 2>/dev/null \
+    | artisan watchtower:fixes-released --no-interaction || echo "Couldn't mark fixed problems in Watchtower — mark them by hand."
 
   # shellcheck disable=SC2046 # profiles() is empty or two words, on purpose
   compose $(profiles) up -d --remove-orphans
