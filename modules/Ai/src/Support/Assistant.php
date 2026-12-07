@@ -57,13 +57,13 @@ final readonly class Assistant implements AskWurk
     /** The permission to give WURK instructions on WhatsApp (26.1). Owners have it; other roles when the owner adds it. */
     public const WHATSAPP_PERMISSION = 'assistant.whatsapp';
 
-    /** @return array{enabled: bool, free: int, cap: int, whatsapp_daily: int} */
+    /** @return array{enabled: bool, free: int, cap: int, whatsapp_daily: int, whatsapp_free: int} */
     public function settings(): array
     {
         $s = (array) ($this->settings->all()['assistant'] ?? []);
 
         return ['enabled' => (bool) ($s['enabled'] ?? true), 'free' => max(0, (int) ($s['free_questions'] ?? 50)), 'cap' => max(0, (int) ($s['monthly_cap'] ?? 500)),
-            'whatsapp_daily' => max(0, (int) ($s['whatsapp_daily_cap'] ?? 50))];
+            'whatsapp_daily' => max(0, (int) ($s['whatsapp_daily_cap'] ?? 50)), 'whatsapp_free' => max(0, (int) ($s['whatsapp_free_instructions'] ?? 20))];
     }
 
     /** @return array{used: int, free: int, free_left: int, cap: int, credits_each: float|null, balance: float} */
@@ -163,7 +163,10 @@ final readonly class Assistant implements AskWurk
         $by = (string) $user->getAuthIdentifier();
         $s = $this->settings();
         $freeLeft = $this->usedThisMonth() < $s['free'];
-        $canPay = $price !== null && (int) $this->wallet->balance()['balance_milli'] >= $price;
+        // 88: the first instructions each month are free; after that each uses credits at the AI receptionist's rate.
+        $freeInstructions = AssistantQuestion::query()->where('channel', 'owner')->where('status', 'answered')->where('charged_milli', 0)
+            ->where('created_at', '>=', now()->startOfMonth())->count() < $s['whatsapp_free'];
+        $canPay = $freeInstructions || ($price !== null && (int) $this->wallet->balance()['balance_milli'] >= $price);
         if (! $canPay && ! $freeLeft) {
             return ['status' => 'refused', 'message' => 'Instructions on WhatsApp use AI credits, and your business has run out. Top up in the app (Credits) to keep going.'];
         }
@@ -176,15 +179,17 @@ final readonly class Assistant implements AskWurk
         }
         // Using the business's data or proposing a change is an instruction, at the receptionist's rate; a plain help
         // answer is one of the month's free Ask WURK questions while they last (25.6).
-        $paid = $result['tool'] !== null || ! $freeLeft;
-        if ($paid && $price !== null) {
+        $instruction = $result['tool'] !== null || ! $freeLeft;
+        $charged = $instruction && ! $freeInstructions && $price !== null;
+        if ($charged) {
             $this->wallet->charge('ai.receptionist', 'assistant:'.$q->id, 'Ask WURK on WhatsApp: an instruction', $by);
         }
-        $q->fill(['answer' => $result['answer'], 'sources' => $result['sources'], 'tool' => $result['tool'], 'status' => 'answered', 'free' => ! $paid,
-            'channel' => $paid ? 'owner' : 'whatsapp', 'charged_milli' => $paid ? (int) $price : 0])->save();
+        $q->fill(['answer' => $result['answer'], 'sources' => $result['sources'], 'tool' => $result['tool'], 'status' => 'answered', 'free' => ! $charged,
+            'channel' => $instruction ? 'owner' : 'whatsapp', 'charged_milli' => $charged ? (int) $price : 0])->save();
         $this->audit->record('assistant.whatsapp_instruction', 'assistant_question', $q->id, ['by' => $by, 'tool' => $result['tool'], 'proposed' => $result['action'] !== null]);
 
-        return ['status' => $result['action'] !== null ? 'proposed' : 'answered', 'answer' => $result['answer'], 'sources' => $result['sources'], 'action' => $result['action']];
+        return ['status' => $result['action'] !== null ? 'proposed' : 'answered', 'answer' => $result['answer'], 'sources' => $result['sources'], 'action' => $result['action'],
+            'choices' => $result['choices'] ?? []];
     }
 
     public function canInstruct(string $identityId): bool
@@ -207,18 +212,20 @@ final readonly class Assistant implements AskWurk
                 $out['sources'] = array_values(array_map(fn (array $s) => ['title' => (string) $s['title'], 'url' => (string) $s['url']], (array) $r['sources']));
             }
             if (($r['action'] ?? null) !== null) {
-                $out['action'] = ['id' => (string) $r['action']['id'], 'summary' => (string) $r['action']['summary'], 'changes' => array_values(array_map('strval', (array) $r['action']['changes']))];
+                $out['action'] = ['id' => (string) $r['action']['id'], 'summary' => (string) $r['action']['summary'], 'changes' => array_values(array_map('strval', (array) $r['action']['changes'])),
+                    'preview' => isset($r['action']['preview']) ? (string) $r['action']['preview'] : null, 'modes' => (bool) ($r['action']['offer']['modes'] ?? false)]; // 88
             }
+            $out['choices'] = array_values(array_map('strval', (array) ($r['choices'] ?? []))); // 84 → 88: tap answers on WhatsApp too
 
             return $out;
         });
     }
 
-    public function confirmFromWhatsApp(string $identityId, string $actionId): array
+    public function confirmFromWhatsApp(string $identityId, string $actionId, array $options = []): array
     {
-        return $this->asPerson($identityId, function (Authenticatable $user) use ($actionId): array {
+        return $this->asPerson($identityId, function (Authenticatable $user) use ($actionId, $options): array {
             try {
-                $r = $this->confirm($user, $actionId);
+                $r = $this->confirm($user, $actionId, $options);
                 $link = $r['action']['link'] ?? null;
 
                 return ['status' => 'applied', 'message' => (string) $r['message'].($link ? "\n".$link : '')];

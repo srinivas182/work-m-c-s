@@ -7,6 +7,9 @@ namespace Wurk\Messaging\Http\Webhooks;
 use DateTimeImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Wurk\Messaging\Events\WhatsAppContactsSynced;
+use Wurk\Messaging\Events\WhatsAppEchoed;
+use Wurk\Messaging\Events\WhatsAppHistorySynced;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Messaging\Events\WhatsAppStatusChanged;
 use Wurk\Messaging\Events\WurkWhatsAppReceived;
@@ -94,19 +97,25 @@ final readonly class DeliveryWebhooks
                     $text = (string) ($m['text']['body'] ?? $m['button']['text'] ?? $m['interactive']['button_reply']['title'] ?? '');
                     $from = (string) preg_replace('/\D/', '', (string) ($m['from'] ?? ''));
                     $voice = ($m['type'] ?? '') === 'audio' ? (string) ($m['audio']['id'] ?? '') : '';
-                    if ($from === '' || ($text === '' && $voice === '')) {
+                    // 88: a photo to WURK's number (a till slip, a picture for the website), its caption as the words.
+                    $photo = ($m['type'] ?? '') === 'image' ? (string) ($m['image']['id'] ?? '') : '';
+                    if ($photo !== '') {
+                        $text = (string) ($m['image']['caption'] ?? '');
+                    }
+                    if ($from === '' || ($text === '' && $voice === '' && $photo === '')) {
                         continue;
                     }
                     $answered = false;
                     $button = isset($m['interactive']['button_reply']['id']) ? (string) $m['interactive']['button_reply']['id'] : null;
                     // A tap on "Yes" to an owner's instruction (26.1, ids "act:…") is never a summary reply.
-                    if ($text !== '' && ! str_starts_with((string) $button, 'act:') && strtoupper(trim($text)) !== 'STOP'
+                    if ($text !== '' && $photo === '' && $button === null && strtoupper(trim($text)) !== 'STOP'
                         && ($answer = app(OwnerSummaries::class)->reply($from, $text)) !== null) {
                         app(OwnerSummaries::class)->answer($from, $answer);
                         $answered = true;
                     }
-                    event(new WurkWhatsAppReceived($from, $text, $voice !== '' ? $voice : null, $voice !== '' ? (string) ($m['audio']['mime_type'] ?? 'audio/ogg') : null,
-                        $answered, (string) ($m['id'] ?? ''), $button));
+                    $media = $voice !== '' ? $voice : ($photo !== '' ? $photo : null);
+                    event(new WurkWhatsAppReceived($from, $text, $media, $voice !== '' ? (string) ($m['audio']['mime_type'] ?? 'audio/ogg')
+                        : ($photo !== '' ? (string) ($m['image']['mime_type'] ?? 'image/jpeg') : null), $answered, (string) ($m['id'] ?? ''), $button));
                 }
                 foreach ((array) ($value['statuses'] ?? []) as $status) {
                     $this->update((string) ($status['id'] ?? ''), match ($status['status'] ?? '') {
@@ -165,6 +174,86 @@ final readonly class DeliveryWebhooks
                 event(new WhatsAppStatusChanged($tenantId, (string) $status['id'], (string) $status['status'], $status['errors'][0]['title'] ?? null));
             }
         }
+        $this->coexistence($tenantId, $value);
+    }
+
+    /**
+     * Coexistence (Sprint 88): what the business does in the WhatsApp Business app on the same number — its replies
+     * (smb_message_echoes), its contacts (smb_app_state_sync) and, once, its past chats (history).
+     *
+     * @param  array<string, mixed>  $value
+     */
+    private function coexistence(string $tenantId, array $value): void
+    {
+        foreach ((array) ($value['message_echoes'] ?? []) as $m) {
+            if (! is_array($m) || ! isset($m['id'], $m['to'])) {
+                continue;
+            }
+            $type = (string) ($m['type'] ?? 'unsupported');
+            event(new WhatsAppEchoed($tenantId, preg_replace('/\D/', '', (string) $m['to']) ?? '', mb_substr(self::words($m), 0, 4096), (string) $m['id'], $type,
+                (new DateTimeImmutable)->setTimestamp((int) ($m['timestamp'] ?? time()))));
+        }
+        $contacts = [];
+        foreach ((array) ($value['state_sync'] ?? []) as $s) {
+            $phone = preg_replace('/\D/', '', (string) ($s['contact']['phone_number'] ?? '')) ?? '';
+            if (is_array($s) && ($s['type'] ?? '') === 'contact' && $phone !== '') {
+                $contacts[] = ['name' => mb_substr(trim((string) ($s['contact']['full_name'] ?? $s['contact']['first_name'] ?? '')), 0, 80), 'phone' => $phone,
+                    'removed' => ($s['action'] ?? 'add') === 'remove'];
+            }
+        }
+        if ($contacts !== []) {
+            event(new WhatsAppContactsSynced($tenantId, $contacts));
+        }
+        $business = preg_replace('/\D/', '', (string) ($value['metadata']['display_phone_number'] ?? '')) ?? '';
+        foreach ((array) ($value['history'] ?? []) as $h) {
+            if (! is_array($h)) {
+                continue;
+            }
+            $meta = (array) ($h['metadata'] ?? []);
+            if (isset($h['errors'])) { // the owner chose not to share past chats (2593109)
+                event(new WhatsAppHistorySynced($tenantId, [], (int) ($meta['phase'] ?? 0), 100, true));
+
+                continue;
+            }
+            $threads = [];
+            foreach ((array) ($h['threads'] ?? []) as $t) {
+                $messages = [];
+                foreach ((array) ($t['messages'] ?? []) as $m) {
+                    $text = is_array($m) ? self::words($m) : '';
+                    if ($text === '' || ! isset($m['id'])) {
+                        continue;
+                    }
+                    $from = preg_replace('/\D/', '', (string) ($m['from'] ?? '')) ?? '';
+                    $messages[] = ['id' => (string) $m['id'], 'from_business' => $from !== '' && $from === $business, 'text' => mb_substr($text, 0, 4096),
+                        'at' => (new DateTimeImmutable)->setTimestamp((int) ($m['timestamp'] ?? time()))];
+                }
+                $phone = preg_replace('/\D/', '', (string) ($t['id'] ?? '')) ?? '';
+                if ($phone !== '' && $messages !== []) {
+                    $threads[] = ['phone' => $phone, 'messages' => $messages];
+                }
+            }
+            event(new WhatsAppHistorySynced($tenantId, $threads, (int) ($meta['phase'] ?? 0), (int) ($meta['progress'] ?? 0)));
+        }
+    }
+
+    /**
+     * A message's words, or what it was ("[Photo]") when it has none.
+     *
+     * @param  array<string, mixed>  $m
+     */
+    private static function words(array $m): string
+    {
+        $type = (string) ($m['type'] ?? '');
+        $part = is_array($m[$type] ?? null) ? $m[$type] : [];
+
+        return match ($type) {
+            'text' => (string) ($part['body'] ?? ''),
+            'image', 'video', 'document' => (string) ($part['caption'] ?? '') !== '' ? (string) $part['caption'] : ['image' => '[Photo]', 'video' => '[Video]', 'document' => '[Document]'][$type],
+            'audio' => '[Voice note]',
+            'sticker' => '[Sticker]',
+            'location' => '[Location]',
+            default => '',
+        };
     }
 
     private function update(string $providerId, ?string $status, ?string $error): void

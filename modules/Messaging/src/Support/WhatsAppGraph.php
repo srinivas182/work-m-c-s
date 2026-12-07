@@ -55,6 +55,10 @@ final readonly class WhatsAppGraph
 
     /**
      * Meta's Embedded Signup dialog. `coexistence` onboards a number already used with the WhatsApp Business app.
+     *
+     * Sprint 88 — Embedded Signup v4: the version comes from the Facebook Login for Business configuration (HQ makes a
+     * new one with the WhatsApp products ticked — docs/sprints/sprint-88.md), not from `extras`; v2/v3's `version` is
+     * gone, and `featureType` still turns on the WhatsApp Business app (coexistence) flow.
      */
     public function signupUrl(string $redirectUri, string $state, bool $coexistence): string
     {
@@ -121,6 +125,15 @@ final readonly class WhatsAppGraph
     public function subscribe(string $wabaId, string $token): void
     {
         $this->ok(Http::withToken($token)->timeout(15)->post($this->url($wabaId.'/subscribed_apps')));
+    }
+
+    /**
+     * Coexistence (Sprint 88): asks Meta for the WhatsApp Business app's contacts (`smb_app_state_sync`) or past chats
+     * (`history`). Allowed once each, within 24 hours of connecting; they arrive as webhooks.
+     */
+    public function syncAppData(string $phoneNumberId, string $token, string $type): void
+    {
+        $this->ok(Http::withToken($token)->timeout(15)->post($this->url($phoneNumberId.'/smb_app_data'), ['messaging_product' => 'whatsapp', 'sync_type' => $type]));
     }
 
     public function unsubscribe(string $wabaId, string $token): void

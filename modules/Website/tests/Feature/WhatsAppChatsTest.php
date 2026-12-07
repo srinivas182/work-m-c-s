@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -11,6 +12,7 @@ use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Crm\Contracts\Audiences;
+use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Messaging\Models\WhatsAppConnection;
 use Wurk\Messaging\Support\ProviderSettings;
 use Wurk\Plans\Actions\PackageCatalog;
@@ -199,4 +201,55 @@ it('stops marketing messages when a customer replies STOP', function () {
         expect(app(Audiences::class)->hasConsent($contact))->toBeFalse();
     });
     Http::assertSent(fn ($r) => str_contains((string) ($r['text']['body'] ?? ''), 'You won’t get marketing messages from us any more.'));
+});
+
+/*
+ * Sprint 88: coexistence — the owner keeps the WhatsApp Business app on the same number. Their replies from the app
+ * show in Chats (and the AI receptionist steps back), the app's contacts become customers, and past chats come over once.
+ */
+it('shows the owner’s replies from the WhatsApp Business app, and the AI receptionist steps back', function () {
+    ($this->inbound)('wamid.c1', ['type' => 'text', 'text' => ['body' => 'Are you open on Sunday?']]);
+    ($this->webhook)(['messaging_product' => 'whatsapp', 'metadata' => ['display_phone_number' => '27825550000', 'phone_number_id' => 'pn-glow'],
+        'message_echoes' => [['from' => '27825550000', 'to' => '27825550101', 'id' => 'wamid.e1', 'timestamp' => (string) now()->getTimestamp(), 'type' => 'text', 'text' => ['body' => 'Yes, 9 to 1!']]]])->assertOk();
+    ($this->webhook)(['metadata' => ['display_phone_number' => '27825550000', 'phone_number_id' => 'pn-glow'],
+        'message_echoes' => [['to' => '27825550101', 'id' => 'wamid.e1', 'type' => 'text', 'text' => ['body' => 'Yes, 9 to 1!']]]]); // repeated: once only
+
+    ($this->in)(function () {
+        $c = ReceptionistConversation::query()->sole();
+        $lines = ReceptionistMessage::query()->where('conversation_id', $c->id)->orderBy('position')->get();
+        expect($c->status)->toBe('person')
+            ->and($lines->map(fn ($m) => [$m->role, $m->content['content']])->all())->toBe([['user', 'Are you open on Sunday?'], ['person', 'Yes, 9 to 1!']])
+            ->and($lines[1]->content['from_phone'])->toBeTrue();
+    });
+});
+
+it('brings the WhatsApp Business app’s contacts in as customers, and its past chats once', function () {
+    ($this->webhook)(['messaging_product' => 'whatsapp', 'metadata' => ['display_phone_number' => '27825550000', 'phone_number_id' => 'pn-glow'], 'state_sync' => [
+        ['type' => 'contact', 'contact' => ['full_name' => 'Thandi Mokoena', 'phone_number' => '27825550111'], 'action' => 'add', 'metadata' => ['timestamp' => '1739321024']],
+        ['type' => 'contact', 'contact' => ['phone_number' => '27825550112'], 'action' => 'remove', 'metadata' => ['timestamp' => '1739321024']],
+    ]])->assertOk();
+    ($this->in)(fn () => expect(app(ContactBook::class)->find('+27825550111')['name'] ?? null)->toBe('Thandi Mokoena')
+        ->and(app(ContactBook::class)->find('+27825550112'))->toBeNull());
+
+    $history = ['messaging_product' => 'whatsapp', 'metadata' => ['display_phone_number' => '27825550000', 'phone_number_id' => 'pn-glow'], 'history' => [[
+        'metadata' => ['phase' => 1, 'chunk_order' => 1, 'progress' => 100],
+        'threads' => [['id' => '27825550111', 'messages' => [
+            ['from' => '27825550111', 'id' => 'wamid.h1', 'timestamp' => '1777000000', 'type' => 'text', 'text' => ['body' => 'Can I book for Friday?'], 'history_context' => ['status' => 'read']],
+            ['from' => '27825550000', 'id' => 'wamid.h2', 'timestamp' => '1777000600', 'type' => 'text', 'text' => ['body' => 'Yes, 10:00 is free'], 'history_context' => ['status' => 'read']],
+            ['from' => '27825550111', 'id' => 'wamid.h3', 'timestamp' => '1777000700', 'type' => 'errors', 'errors' => [['code' => 131051]]],
+        ]]],
+    ]]];
+    ($this->webhook)($history)->assertOk();
+    ($this->webhook)($history); // a repeat adds nothing
+    ($this->in)(function () {
+        $c = ReceptionistConversation::query()->sole();
+        $lines = ReceptionistMessage::query()->where('conversation_id', $c->id)->orderBy('position')->get();
+        expect($c->only(['status', 'phone', 'name']))->toBe(['status' => 'closed', 'phone' => '+27825550111', 'name' => 'Thandi Mokoena'])
+            ->and($lines->map(fn ($m) => [$m->role, $m->content['content']])->all())->toBe([['user', 'Can I book for Friday?'], ['person', 'Yes, 10:00 is free']])
+            ->and($lines[0]->created_at->getTimestamp())->toBe(1777000000);
+    });
+
+    // The owner chose not to share past chats: nothing comes over, and it's noted.
+    ($this->webhook)(['metadata' => ['phone_number_id' => 'pn-glow'], 'history' => [['metadata' => ['phase' => 0], 'errors' => [['code' => 2593109, 'title' => 'History sync is turned off']]]]])->assertOk();
+    ($this->in)(fn () => expect(DB::connection(app(TenantContext::class)->connectionName())->table('audit_events')->where('action', 'website.whatsapp_history_declined')->count())->toBe(1));
 });

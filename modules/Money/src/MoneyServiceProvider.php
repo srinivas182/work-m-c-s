@@ -13,6 +13,7 @@ use Wurk\Messaging\Events\WurkWhatsAppReceived;
 use Wurk\Money\Assistant\AddExpenseTool;
 use Wurk\Money\Assistant\ProfitTool;
 use Wurk\Money\Assistant\SendInvoiceTool;
+use Wurk\Money\Assistant\WhatsAppSlips;
 use Wurk\Money\Console\DeadlineRemindersCommand;
 use Wurk\Money\Console\RemindInvoicesCommand;
 use Wurk\Money\Console\WeeklySummariesCommand;
@@ -26,6 +27,7 @@ use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\ExpenseSlips;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
@@ -39,6 +41,7 @@ final class MoneyServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        $this->app->bind(ExpenseSlips::class, WhatsAppSlips::class); // 88: a till slip sent to WURK's WhatsApp number
         // 87: money waiting in unanswered quotes and overdue invoices.
         $this->callAfterResolving(MoneyFinders::class, function (MoneyFinders $f): void {
             $on = fn (): bool => Gate::allows('money.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'money');

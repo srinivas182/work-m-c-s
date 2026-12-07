@@ -132,7 +132,7 @@ final readonly class MoneyBook
      * A photo of the slip, read by WURK AI (decision E: AI credits per slip). Kept privately; nothing is added until
      * the owner confirms what was read.
      *
-     * @return array{id: string, amount: string, spent_on: string, category: string, note: string}
+     * @return array{id: string, amount: string, vat: string, spent_on: string, category: string, note: string}
      */
     public function readSlip(UploadedFile $photo, ?string $by): array
     {
