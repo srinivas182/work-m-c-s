@@ -9,6 +9,7 @@ use Wurk\Watchtower\Http\Controllers\SystemController;
 // Admin → Watchtower (18.0).
 Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff', 'permission:watchtower.view'])->prefix('watchtower')->name('admin.watchtower')->group(function (): void {
     Route::get('/', [IncidentsController::class, 'index']);
+    Route::get('/export', [IncidentsController::class, 'export'])->middleware('throttle:20,1,watchtower-export')->name('.export'); // Sprint 92
     Route::get('/{incident}', [IncidentsController::class, 'show'])->whereUlid('incident')->name('.show');
     Route::middleware('permission:watchtower.manage')->group(function (): void {
         Route::put('/settings', [IncidentsController::class, 'settings'])->name('.settings');
