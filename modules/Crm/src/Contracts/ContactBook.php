@@ -72,4 +72,10 @@ interface ContactBook
 
     /** Set a customer's language (the business knows it, or the customer chose it on a page). */
     public function setLocale(string $contactId, ?string $locale): void;
+
+    /**
+     * Sprint 89: the customer's birthday (day and month only), for a birthday treat. With a consent source, it's also
+     * their agreement to marketing (e.g. "Send me a birthday treat" on the booking form). Null clears it.
+     */
+    public function setBirthday(string $contactId, ?int $month, ?int $day, ?string $consentSource = null): void;
 }

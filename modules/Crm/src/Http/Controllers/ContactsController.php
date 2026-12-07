@@ -12,11 +12,13 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Crm\Models\Contact;
+use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Phone;
 use Wurk\Tenancy\Contracts\BranchDirectory;
@@ -68,7 +70,7 @@ final class ContactsController
         $tz = $this->context->current()->timezone();
 
         return Inertia::render('Crm::Contact', [
-            'contact' => ['id' => $c->id, 'name' => $c->name, 'phone' => $c->phone, 'email' => $c->email, 'tags' => $c->tags ?? [], 'notes' => $c->notes,
+            'contact' => ['id' => $c->id, 'name' => $c->name, 'phone' => $c->phone, 'email' => $c->email, 'tags' => $c->tags ?? [], 'notes' => $c->notes, 'birth_month' => $c->birth_month, 'birth_day' => $c->birth_day, // 89
                 'consent' => $c->marketing_consent_at === null ? null : ['at' => $c->marketing_consent_at->setTimezone($tz)->format('j M Y'), 'source' => $c->marketing_consent_source]],
             'history' => DB::connection($this->context->connectionName())->table('contact_links')->where('contact_id', $c->id)->orderByDesc('occurred_at')->limit(200)->get()
                 ->map(fn ($l) => ['type' => (string) $l->source_type, 'summary' => (string) $l->summary, 'branch' => $names[(string) $l->branch_id] ?? null,
@@ -83,9 +85,14 @@ final class ContactsController
         Gate::authorize('contacts.manage');
         $c = $this->visible($request)->whereKey($contact)->firstOrFail();
         $d = $request->validate(['name' => ['required', 'string', 'max:160'], 'phone' => ['nullable', 'string', 'max:30'], 'email' => ['nullable', 'email', 'max:160'],
-            'tags' => ['array', 'max:20'], 'tags.*' => ['string', 'max:40'], 'notes' => ['nullable', 'string', 'max:5000']]);
+            'tags' => ['array', 'max:20'], 'tags.*' => ['string', 'max:40'], 'notes' => ['nullable', 'string', 'max:5000'],
+            'birth_month' => ['nullable', 'integer', 'between:1,12', 'required_with:birth_day'], 'birth_day' => ['nullable', 'integer', 'between:1,31', 'required_with:birth_month']]);
+        if (isset($d['birth_month']) && ! Birthdays::valid((int) $d['birth_month'], (int) $d['birth_day'])) {
+            throw ValidationException::withMessages(['birth_day' => 'That day isn’t in that month.']);
+        }
         $c->update(['name' => trim($d['name']), 'phone' => Phone::normalise($d['phone'] ?? null), 'email' => isset($d['email']) ? mb_strtolower($d['email']) : null,
-            'tags' => array_values(array_unique(array_map('trim', $d['tags'] ?? []))), 'notes' => $d['notes'] ?? null]);
+            'tags' => array_values(array_unique(array_map('trim', $d['tags'] ?? []))), 'notes' => $d['notes'] ?? null,
+            'birth_month' => $d['birth_month'] ?? null, 'birth_day' => isset($d['birth_month']) ? $d['birth_day'] : null]);
         $this->audit->record('contacts.updated', 'contact', $c->id, []);
 
         return back()->with('status', 'Contact saved.');

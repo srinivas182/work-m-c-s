@@ -16,8 +16,27 @@ interface Data {
   email: string | null;
   tags: string[];
   notes: string | null;
+  /** Sprint 89: day and month only. */
+  birth_month: number | null;
+  birth_day: number | null;
   consent: { at: string; source: string | null } | null;
 }
+
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+const selectClass = 'border-border bg-bg h-10 rounded-md border px-2 text-sm';
 
 const KIND: Record<string, string> = {
   booking: 'Booking',
@@ -52,6 +71,8 @@ export default function Contact({
     email: c.email ?? '',
     tags: c.tags.join(', '),
     notes: c.notes ?? '',
+    birth_month: c.birth_month ? String(c.birth_month) : '',
+    birth_day: c.birth_day ? String(c.birth_day) : '',
   });
   const find = async () => {
     const r = await fetch(`${list}/search?q=${encodeURIComponent(mergeQ)}`, {
@@ -99,6 +120,13 @@ export default function Contact({
                 ? `Agreed to marketing on ${c.consent.at}${c.consent.source ? ` (${c.consent.source})` : ''}.`
                 : 'Hasn’t agreed to marketing messages.'}
             </p>
+            {c.birth_month && c.birth_day && (
+              <p>
+                {__('Birthday: :date', {
+                  date: `${c.birth_day} ${__(MONTHS[c.birth_month - 1] ?? '')}`,
+                })}
+              </p>
+            )}
             {c.notes && <p className="whitespace-pre-wrap">{c.notes}</p>}
             {canManage && !editing && (
               <Button
@@ -135,6 +163,8 @@ export default function Contact({
                   e.preventDefault();
                   form.transform((d) => ({
                     ...d,
+                    birth_month: d.birth_month === '' ? null : Number(d.birth_month),
+                    birth_day: d.birth_day === '' ? null : Number(d.birth_day),
                     tags: d.tags
                       .split(',')
                       .map((t) => t.trim())
@@ -168,6 +198,39 @@ export default function Contact({
                     value={form.data.tags}
                     onChange={(e) => form.setData('tags', e.target.value)}
                   />
+                </Field>
+                <Field
+                  label={__('Birthday (day and month)')}
+                  error={form.errors.birth_day ?? form.errors.birth_month}
+                >
+                  <span className="flex gap-2">
+                    <select
+                      aria-label={__('Day')}
+                      className={selectClass}
+                      value={form.data.birth_day}
+                      onChange={(e) => form.setData('birth_day', e.target.value)}
+                    >
+                      <option value="">{__('Day')}</option>
+                      {Array.from({ length: 31 }, (_, i) => (
+                        <option key={i + 1} value={String(i + 1)}>
+                          {i + 1}
+                        </option>
+                      ))}
+                    </select>
+                    <select
+                      aria-label={__('Month')}
+                      className={selectClass}
+                      value={form.data.birth_month}
+                      onChange={(e) => form.setData('birth_month', e.target.value)}
+                    >
+                      <option value="">{__('Month')}</option>
+                      {MONTHS.map((m, i) => (
+                        <option key={m} value={String(i + 1)}>
+                          {__(m)}
+                        </option>
+                      ))}
+                    </select>
+                  </span>
                 </Field>
                 <Field label={__('Notes')}>
                   <textarea

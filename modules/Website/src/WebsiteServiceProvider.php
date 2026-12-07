@@ -65,6 +65,7 @@ use Wurk\Website\Console\ExpireFormFilesCommand;
 use Wurk\Website\Console\ImportTemplatePhotosCommand;
 use Wurk\Website\Console\InstallTemplatesCommand;
 use Wurk\Website\Console\PublishScheduledCommand;
+use Wurk\Website\Console\RenderProductsCommand;
 use Wurk\Website\Console\RerenderDatedPagesCommand;
 use Wurk\Website\Console\SeedCategoriesCommand;
 use Wurk\Website\Console\SeedSampleTemplatesCommand;
@@ -324,6 +325,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('website:describe-photos')->dailyAt('02:20')->onOneServer()->withoutOverlapping(); // 82
             $schedule->command('website:publish-scheduled')->everyFiveMinutes()->onOneServer()->withoutOverlapping(); // 81
+            $schedule->command('website:render-products')->weeklyOn(1, '03:40')->onOneServer()->withoutOverlapping(); // 89: often bought together
             $schedule->command('website:write-posts')->weeklyOn(1, '06:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 32
             $schedule->command('website:rerender-dated')->dailyAt('00:05')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
             $schedule->command('website:expire-form-files')->dailyAt('03:15')->onOneServer()->withoutOverlapping();
@@ -331,7 +333,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'website');
         if ($this->app->runningInConsole()) {
-            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class, DescribePhotosCommand::class,
+            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class, RenderProductsCommand::class, DescribePhotosCommand::class,
                 SweepConversationsCommand::class, SeedCategoriesCommand::class, SeedSampleTemplatesCommand::class, InstallTemplatesCommand::class, ImportTemplatePhotosCommand::class, RerenderDatedPagesCommand::class, DemoSitesCommand::class]);
         }
     }

@@ -167,4 +167,20 @@ final readonly class Contacts implements ContactBook
             $merged->update(['merged_into' => null]);
         });
     }
+
+    public function setBirthday(string $contactId, ?int $month, ?int $day, ?string $consentSource = null): void
+    {
+        if ($month !== null && ! Birthdays::valid($month, (int) $day)) {
+            throw new \InvalidArgumentException('Not a real day of the year.');
+        }
+        $contact = Contact::query()->find($contactId);
+        if ($contact === null) {
+            return;
+        }
+        $contact->fill(['birth_month' => $month, 'birth_day' => $month === null ? null : $day]);
+        if ($consentSource !== null && $contact->marketing_consent_at === null) {
+            $contact->fill(['marketing_consent_at' => now(), 'marketing_consent_source' => $consentSource]);
+        }
+        $contact->save();
+    }
 }

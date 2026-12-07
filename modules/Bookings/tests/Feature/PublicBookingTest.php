@@ -16,6 +16,7 @@ use Wurk\Bookings\Models\BookingSettings;
 use Wurk\Bookings\Models\MeetingConnection;
 use Wurk\Bookings\Models\MemberMeetingLink;
 use Wurk\Bookings\Models\MemberRegistration;
+use Wurk\Crm\Models\Contact;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
@@ -168,4 +169,20 @@ it('at a health practice, books online consultations only with the patient’s c
 
     // In person needs no video consent.
     $this->postJson("{$this->site}", [...$this->booking, 'starts_at' => '2027-05-03T09:00:00+00:00'])->assertCreated()->assertJsonPath('practitioner', null);
+});
+
+it('keeps a birthday given on the booking form, and takes the birthday treat as agreeing to hear from the business (Sprint 89)', function () {
+    ($this->subscribe)(['website', 'bookings', 'crm']);
+    $this->postJson($this->site, [...$this->booking, 'birth_day' => 14, 'birth_month' => 5, 'birthday_treat' => true])->assertCreated();
+    $this->postJson($this->site, [...$this->booking, 'starts_at' => '2027-05-03T09:00:00+00:00', 'name' => 'Lerato', 'phone' => '082 555 0102', 'birth_day' => 3, 'birth_month' => 9])->assertCreated();
+    $this->postJson($this->site, [...$this->booking, 'starts_at' => '2027-05-03T10:00:00+00:00', 'name' => 'Ayanda', 'phone' => '082 555 0103', 'birth_day' => 31, 'birth_month' => 2, 'birthday_treat' => true])
+        ->assertCreated(); // not a real day: the booking still goes through, the birthday is left out
+    $this->postJson($this->site, [...$this->booking, 'birth_day' => 14])->assertJsonValidationErrors(['birth_month']);
+
+    $this->ctx->run($this->glow, function () {
+        $c = fn (string $phone) => Contact::query()->where('phone', $phone)->sole();
+        expect($c('+27825550101')->only(['birth_day', 'birth_month', 'marketing_consent_source']))->toBe(['birth_day' => 14, 'birth_month' => 5, 'marketing_consent_source' => 'Birthday treat (booking form)'])
+            ->and($c('+27825550102')->only(['birth_day', 'birth_month', 'marketing_consent_at']))->toBe(['birth_day' => 3, 'birth_month' => 9, 'marketing_consent_at' => null])
+            ->and($c('+27825550103')->birth_month)->toBeNull()->and($c('+27825550103')->marketing_consent_at)->toBeNull();
+    });
 });

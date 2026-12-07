@@ -18,15 +18,18 @@ use Wurk\Crm\Contracts\LeadBook;
 use Wurk\Crm\Contracts\PurchaseMade;
 use Wurk\Crm\Contracts\PurchaseRefunded;
 use Wurk\Crm\Contracts\Takings;
+use Wurk\Crm\Growth\BirthdayFinder;
 use Wurk\Crm\Growth\WinBackFinder;
 use Wurk\Crm\Models\Contact;
 use Wurk\Crm\Reports\CustomersSection;
 use Wurk\Crm\Reports\LeadsSection;
+use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Leads;
 use Wurk\Crm\Support\MarketingAudiences;
 use Wurk\Crm\Support\SignedCustomerIdentity;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DataExports;
@@ -51,6 +54,12 @@ final class CrmServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        // 89: birthdays this week — a campaign audience, and money waiting for a birthday treat.
+        $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('birthdays',
+            fn () => Gate::allows('campaigns.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing') ? app(BirthdayFinder::class)->find() : null));
+        $this->callAfterResolving(AudienceSegments::class, fn (AudienceSegments $a) => $a->register('birthdays', 'Birthdays in the next 7 days',
+            fn (): ?array => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing') && app(Birthdays::class)->any()
+                ? array_column(app(Birthdays::class)->upcoming(BirthdayFinder::DAYS), 'id') : null)); // offered once customers have birthdays
         // 87: money waiting with customers not seen in 60 days — for the people who send campaigns.
         $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('win_back',
             fn () => Gate::allows('campaigns.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing') ? app(WinBackFinder::class)->find() : null));

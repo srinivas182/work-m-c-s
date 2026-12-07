@@ -89,9 +89,9 @@ test('book an appointment with the keyboard', async ({ page }, testInfo) => {
   await tabTo(page, page.getByRole('radio', { name: 'In person' }));
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('radio', { name: 'Online (video call)' })).toBeChecked();
-  await tabTo(page, page.getByLabel('Day'));
+  await tabTo(page, page.getByLabel('Day', { exact: true }));
   await page.keyboard.type(tomorrow.split('-').reverse().join('')); // a date field takes the digits as typed
-  await page.getByLabel('Day').evaluate((el, v) => {
+  await page.getByLabel('Day', { exact: true }).evaluate((el, v) => {
     // Locales differ in a date field's typing order; the value a keyboard user ends with is what matters.
     if ((el as HTMLInputElement).value !== v) {
       (el as HTMLInputElement).value = v;

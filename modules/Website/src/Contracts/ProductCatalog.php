@@ -18,9 +18,9 @@ interface ProductCatalog
     public function published(): array;
 
     /**
-     * Full details of each published product, for its own page.
+     * Full details of each published product, for its own page — with what's often bought with it (Sprint 89).
      *
-     * @return list<array{id: string, name: string, slug: string, description: string|null, photos: list<string>, options: list<string>, price_cents: int, varies: bool, compare_at_cents: int|null, in_stock: bool, variants: list<array{id: string, label: string|null, price_cents: int, compare_at_cents: int|null, in_stock: bool}>}>
+     * @return list<array{id: string, name: string, slug: string, description: string|null, photos: list<string>, options: list<string>, price_cents: int, varies: bool, compare_at_cents: int|null, in_stock: bool, variants: list<array{id: string, label: string|null, price_cents: int, compare_at_cents: int|null, in_stock: bool}>, together?: list<array{name: string, slug: string, price_cents: int, photo: string|null}>}>
      */
     public function pages(): array;
 

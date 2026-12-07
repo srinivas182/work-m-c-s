@@ -347,6 +347,7 @@ async function booking(root: HTMLElement): Promise<void> {
   const email = el('input', { type: 'email', class: field, autocomplete: 'email' });
   const consent = el('input', { type: 'checkbox', required: true });
   consent.id = `${uid}-consent`;
+  const birthday = birthdayRow(uid); // 89: optional, for a birthday treat
   const trap = el('input', { type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off' });
   const trapWrap = el('div', { class: 'absolute -left-[9999px]' }, trap);
   trapWrap.setAttribute('aria-hidden', 'true');
@@ -371,6 +372,7 @@ async function booking(root: HTMLElement): Promise<void> {
       consent,
       el('label', { htmlFor: consent.id }, 'I agree to be contacted about my booking.'),
     ),
+    birthday.row,
     bookCoupon.row,
     bookWallet.row,
     trapWrap,
@@ -398,6 +400,7 @@ async function booking(root: HTMLElement): Promise<void> {
         phone: phone.value,
         email: email.value || null,
         consent: consent.checked ? '1' : null,
+        ...birthday.payload(),
         wallet: bookWallet.payload(),
         coupon: bookCoupon.value(),
         website: trap.value,
@@ -925,6 +928,61 @@ function walletOption(fieldId: string, wording: (cents: number) => string) {
       .catch(() => undefined); // not signed in, or the portal isn't available: book as usual
   };
   return { row, update, payload: () => (box.checked && pass ? pass : null) };
+}
+
+/*
+ * Sprint 89: an optional birthday (day and month) on the booking form, and whether the customer would like a
+ * birthday treat — ticking it is agreeing to hear from the business, so it's never ticked for them.
+ */
+function birthdayRow(uid: string): {
+  row: HTMLElement;
+  payload: () => { birth_day: number | null; birth_month: number | null; birthday_treat: boolean };
+} {
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+  const day = el('select', { class: field }, el('option', { value: '' }, 'Day'));
+  for (let d = 1; d <= 31; d++) day.append(el('option', { value: String(d) }, String(d)));
+  const month = el('select', { class: field }, el('option', { value: '' }, 'Month'));
+  months.forEach((m, i) => month.append(el('option', { value: String(i + 1) }, m)));
+  day.setAttribute('aria-label', 'Birthday: day');
+  month.setAttribute('aria-label', 'Birthday: month');
+  const treat = el('input', { type: 'checkbox' });
+  treat.id = `${uid}-birthday-treat`;
+  const row = el(
+    'fieldset',
+    { class: 'grid gap-2' },
+    el('legend', { class: 'font-medium' }, 'Birthday (optional)'),
+    el('div', { class: 'flex gap-2' }, day, month),
+    el(
+      'div',
+      { class: 'flex items-start gap-2' },
+      treat,
+      el('label', { htmlFor: treat.id }, 'Send me a birthday treat and the odd special offer.'),
+    ),
+  );
+  return {
+    row,
+    payload: () => {
+      const both = day.value !== '' && month.value !== '';
+      return {
+        birth_day: both ? Number(day.value) : null,
+        birth_month: both ? Number(month.value) : null,
+        birthday_treat: both && treat.checked,
+      };
+    },
+  };
 }
 
 /* Add to cart (product pages). */

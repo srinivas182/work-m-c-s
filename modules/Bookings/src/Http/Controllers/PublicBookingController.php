@@ -20,6 +20,7 @@ use Wurk\Bookings\Support\Deposits;
 use Wurk\Bookings\Support\HealthPractice;
 use Wurk\Bookings\Support\ManageLink;
 use Wurk\Bookings\Support\SlotTaken;
+use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Payments\Contracts\StoreCredit;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\BranchDirectory;
@@ -91,6 +92,9 @@ final class PublicBookingController
                 'consent' => ['accepted'],
                 'wallet' => ['nullable', 'array'], 'wallet.pass' => ['required_with:wallet', 'string', 'max:600'], 'wallet.cents' => ['required_with:wallet', 'integer', 'min:1'],
                 'coupon' => ['nullable', 'string', 'max:40'],
+                // 89: a birthday (day and month) for a birthday treat — ticking the box is agreeing to hear from the business.
+                'birth_day' => ['nullable', 'integer', 'between:1,31', 'required_with:birth_month'], 'birth_month' => ['nullable', 'integer', 'between:1,12', 'required_with:birth_day'],
+                'birthday_treat' => ['nullable', 'boolean'],
                 'website' => ['nullable', 'string'], // hidden from people: only bots fill it in
             ], ['consent.accepted' => 'Please agree to be contacted about your booking.']);
             if (($data['website'] ?? '') !== '') {
@@ -115,6 +119,7 @@ final class PublicBookingController
             } catch (SlotTaken $e) {
                 return new JsonResponse(['message' => $e->getMessage()], 409);
             }
+            $this->birthday($booking->id, $data);
             if ($consented) { // what they agreed to, and when — the wording's version is never rewritten
                 $booking->update(['consent_version' => HealthPractice::CONSENT_VERSION, 'consent_at' => now()]);
             }
@@ -179,5 +184,25 @@ final class PublicBookingController
         $w = $data['wallet'] ?? null;
 
         return is_array($w) ? ['pass' => (string) ($w['pass'] ?? ''), 'cents' => (int) ($w['cents'] ?? 0)] : null;
+    }
+
+    /**
+     * 89: the birthday given on the form goes on the customer, with their agreement to a birthday treat (marketing) when
+     * they ticked it. A day that isn't in that month is ignored rather than failing the booking.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function birthday(string $bookingId, array $data): void
+    {
+        $month = isset($data['birth_month']) ? (int) $data['birth_month'] : null;
+        $day = isset($data['birth_day']) ? (int) $data['birth_day'] : null;
+        if ($month === null || $day === null || ! checkdate($month, $day, 2028)) {
+            return;
+        }
+        $contacts = app(ContactBook::class);
+        $contact = $contacts->contactFor('booking', $bookingId);
+        if ($contact !== null) {
+            $contacts->setBirthday($contact, $month, $day, ($data['birthday_treat'] ?? false) ? 'Birthday treat (booking form)' : null);
+        }
     }
 }

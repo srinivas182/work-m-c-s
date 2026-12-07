@@ -10,8 +10,8 @@ test('a guest reserves a table on a published restaurant site', async ({ page },
     timeZone: 'Africa/Johannesburg',
   });
   await page.getByLabel('Guests').selectOption('4');
-  await page.getByLabel('Day').fill(tomorrow);
-  await page.getByLabel('Day').dispatchEvent('change');
+  await page.getByLabel('Day', { exact: true }).fill(tomorrow);
+  await page.getByLabel('Day', { exact: true }).dispatchEvent('change');
   const times = page.getByRole('group', { name: 'Free times' });
   await expect(times.getByRole('button').first()).toBeVisible();
   await expectAccessible(page);
