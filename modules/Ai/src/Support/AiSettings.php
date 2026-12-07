@@ -15,7 +15,7 @@ final readonly class AiSettings
 {
     public const PROVIDERS = ['anthropic' => 'Anthropic (Claude)', 'google' => 'Google (Gemini)', 'openai' => 'OpenAI', 'simulated' => 'Simulated (development only)'];
 
-    public const TASKS = ['site_generation' => 'Write a website', 'rewrite' => 'Rewrite a section', 'assistant' => 'Ask WURK (assistant)', 'watchtower' => 'Watchtower (explains platform problems)', 'receptionist' => 'AI receptionist (answers and books for a business)', 'sales' => 'WURK’s sales assistant (wurk.co.za)', 'slip' => 'Reads expense slips (photos)', 'content' => 'Writes guides and blog posts (WURK’s site and businesses’ sites)', 'coach' => 'Weekly coach (three things to do, on WhatsApp)'];
+    public const TASKS = ['site_generation' => 'Write a website', 'rewrite' => 'Rewrite a section', 'assistant' => 'Ask WURK (assistant)', 'watchtower' => 'Watchtower (explains platform problems)', 'receptionist' => 'AI receptionist (answers and books for a business)', 'sales' => 'WURK’s sales assistant (wurk.co.za)', 'slip' => 'Reads expense slips (photos)', 'photos' => 'Describes uploaded photos (so Ask WURK can place them)', 'content' => 'Writes guides and blog posts (WURK’s site and businesses’ sites)', 'coach' => 'Weekly coach (three things to do, on WhatsApp)'];
 
     /** Image providers (Google is added once WURK's key lets us verify its API). */
     public const IMAGE_PROVIDERS = ['openai' => 'OpenAI', 'simulated' => 'Simulated (development only)'];
@@ -34,6 +34,7 @@ final readonly class AiSettings
             'receptionist' => ['provider' => 'anthropic', 'model' => 'claude-sonnet-5-5'],
             'sales' => ['provider' => 'anthropic', 'model' => 'claude-haiku-5-5'],
             'slip' => ['provider' => 'anthropic', 'model' => 'claude-haiku-5-5'], // 23.5b
+            'photos' => ['provider' => 'anthropic', 'model' => 'claude-haiku-5-5'], // 82: a sentence about each uploaded photo
             // Long, careful writing that people will read (Sprint 32): the stronger model; a few a day.
             'content' => ['provider' => 'anthropic', 'model' => 'claude-sonnet-5-5'],
             // The weekly coach (Sprint 39): judgement over a business's figures; once a week per business.

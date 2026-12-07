@@ -20,9 +20,10 @@ interface MediaLibrary
     public function library(): array;
 
     /**
-     * Store an uploaded photo; returns it as the photo picker expects.
+     * Store an uploaded photo; returns it as the photo picker expects. Sprint 82: `$describeNow` describes it straight
+     * away (Ask WURK places it next); otherwise it's described in the background.
      *
      * @return array<string, mixed>
      */
-    public function upload(UploadedFile $file, ?string $by, string $alt = ''): array;
+    public function upload(UploadedFile $file, ?string $by, string $alt = '', bool $describeNow = false): array;
 }

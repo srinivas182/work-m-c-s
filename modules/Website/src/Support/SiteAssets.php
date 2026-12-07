@@ -14,6 +14,7 @@ use Symfony\Component\Process\Process;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Jobs\DescribePhoto;
 use Wurk\Website\Models\SiteAsset;
 
 /**
@@ -43,6 +44,9 @@ final readonly class SiteAssets
             'bytes' => $bytes, 'variants' => $variants, 'ai_generated' => $aiGenerated, 'uploaded_by' => $by,
         ]);
         $this->audit->record($aiGenerated ? 'website.ai_image_created' : 'website.photo_uploaded', 'site_asset', $asset->id, ['name' => $asset->name, 'bytes' => $bytes]);
+        if ($asset->description === null) {
+            DescribePhoto::dispatch($this->context->id(), $asset->id)->afterCommit(); // 82: so Ask WURK can place it
+        }
 
         return $asset;
     }
