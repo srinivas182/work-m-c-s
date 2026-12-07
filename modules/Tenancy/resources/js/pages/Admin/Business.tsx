@@ -182,7 +182,7 @@ export default function Business({ business, canManage, auditUrl }: Props) {
           </Button>
           <Button variant="secondary" asChild>
             <Link href={`/businesses/${business.id}/cash`}>
-              <Banknote /> {__('Cash payment')}
+              <Banknote /> {__('Cash or EFT payment')}
             </Link>
           </Button>
           <Button variant="secondary" asChild>

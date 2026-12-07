@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Billing\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Wurk\Tenancy\Contracts\CentralModel;
 
 /**
@@ -25,6 +26,8 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property string|null $prepaid_charged_on pay as you go: the last day taken from credits (Y-m-d)
  * @property string|null $prepaid_ran_out_on the day credits ran out (Y-m-d)
  * @property int|null $prepaid_warned_days the last "N days left" warning sent
+ * @property Carbon|null $eft_sent_at when the owner last said they paid WURK by EFT (Sprint 90)
+ * @property int|null $eft_sent_cents how much they said they paid
  */
 final class BillingAccount extends Model implements CentralModel
 {
@@ -38,6 +41,6 @@ final class BillingAccount extends Model implements CentralModel
 
     protected function casts(): array
     {
-        return ['auto_top_up' => 'boolean', 'auto_top_up_cap_cents' => 'integer', 'usage_summary' => 'boolean', 'prepaid_warned_days' => 'integer'];
+        return ['auto_top_up' => 'boolean', 'auto_top_up_cap_cents' => 'integer', 'usage_summary' => 'boolean', 'prepaid_warned_days' => 'integer', 'eft_sent_at' => 'datetime', 'eft_sent_cents' => 'integer'];
     }
 }

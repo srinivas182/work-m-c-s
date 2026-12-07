@@ -32,6 +32,14 @@ final readonly class SystemChecks
     /** A scheduled task this late counts as missed (allows for slow servers and onOneServer hand-offs). */
     public const SCHEDULE_GRACE_MINUTES = 10;
 
+    /** Sprint 90: the server itself. Less free disk than this (percent or GB, whichever is reached first) is a problem. */
+    public const DISK_MIN_FREE_PERCENT = 10;
+
+    public const DISK_MIN_FREE_GB = 2;
+
+    /** Less memory available than this percent of the total is a problem. */
+    public const MEMORY_MIN_FREE_PERCENT = 5;
+
     public function __construct(private Container $app, private Recorder $recorder, private Alerts $alerts) {}
 
     /** @return array<string, array{ok: bool, message: string|null}> */
@@ -91,6 +99,10 @@ final readonly class SystemChecks
 
             return $back === 'ok' ? null : 'Files can’t be written and read back';
         };
+        if ((bool) config('wurk.watchtower.server_checks', true)) { // Sprint 90: off where the cloud watches the machines
+            $checks['server:disk'] = fn (): ?string => self::disk((string) storage_path());
+            $checks['server:memory'] = fn (): ?string => self::memory(@file_get_contents('/proc/meminfo') ?: null);
+        }
         if ((array) config('wurk.watchtower.backup_targets', []) !== []) {
             $checks['backups'] = fn (): ?string => Backups::stale(); // 18.4c
         }
@@ -99,6 +111,37 @@ final readonly class SystemChecks
         }
 
         return $checks;
+    }
+
+    /** Null when the disk holding $path has room; otherwise what's wrong. */
+    public static function disk(string $path, ?float $free = null, ?float $total = null): ?string
+    {
+        $free ??= @disk_free_space($path) ?: null;
+        $total ??= @disk_total_space($path) ?: null;
+        if ($free === null || $total === null || $total <= 0) {
+            return null; // can't tell here (some containers hide it)
+        }
+        $percent = $free / $total * 100;
+        $gb = $free / 1024 ** 3;
+        if ($percent >= self::DISK_MIN_FREE_PERCENT && $gb >= self::DISK_MIN_FREE_GB) {
+            return null;
+        }
+
+        return sprintf('Only %.1f GB (%d%%) of disk left. Uploads, logs and backups will start failing when it fills — clear old logs and backups, or add space.', $gb, (int) floor($percent));
+    }
+
+    /** Null when the server has memory to spare; otherwise what's wrong. Reads Linux's /proc/meminfo. */
+    public static function memory(?string $meminfo): ?string
+    {
+        if ($meminfo === null || ! preg_match('/^MemTotal:\s+(\d+)/m', $meminfo, $t) || ! preg_match('/^MemAvailable:\s+(\d+)/m', $meminfo, $a) || (int) $t[1] === 0) {
+            return null;
+        }
+        $percent = (int) $a[1] / (int) $t[1] * 100;
+        if ($percent >= self::MEMORY_MIN_FREE_PERCENT) {
+            return null;
+        }
+
+        return sprintf('Only %d MB (%d%%) of memory free. Pages slow down and workers may be killed — check what’s using it (scripts/vps status), or add memory.', intdiv((int) $a[1], 1024), (int) floor($percent));
     }
 
     /** @return list<string> */
@@ -172,6 +215,8 @@ final readonly class SystemChecks
             $name === 'database' => 'Central database',
             $name === 'cache' => 'Cache (Redis)',
             $name === 'storage' => 'File storage',
+            $name === 'server:disk' => 'Server disk space',
+            $name === 'server:memory' => 'Server memory',
             $name === 'backups' => 'Backups overdue',
             str_starts_with($name, 'shard:') => 'Database shard '.substr($name, 6),
             str_starts_with($name, 'queue:') => 'Queue “'.substr($name, 6).'” backed up',

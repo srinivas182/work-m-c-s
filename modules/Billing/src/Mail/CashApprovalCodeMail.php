@@ -10,11 +10,11 @@ use Illuminate\Mail\Mailables\Envelope;
 
 final class CashApprovalCodeMail extends Mailable
 {
-    public function __construct(public readonly string $business, public readonly string $amount, public readonly string $receipt, public readonly string $code) {}
+    public function __construct(public readonly string $business, public readonly string $amount, public readonly string $receipt, public readonly string $code, public readonly string $method = 'cash') {}
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: "Approve cash payment: {$this->amount} from {$this->business}");
+        return new Envelope(subject: ($this->method === 'eft' ? 'Approve bank transfer' : 'Approve cash payment').": {$this->amount} from {$this->business}");
     }
 
     public function content(): Content

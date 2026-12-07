@@ -25,6 +25,7 @@ use Wurk\Billing\Models\Payment;
 use Wurk\Billing\Support\AutoTopUp;
 use Wurk\Billing\Support\BillingSettings;
 use Wurk\Billing\Support\BillingStatus;
+use Wurk\Billing\Support\CashPayments;
 use Wurk\Billing\Support\CreditTopUpService;
 use Wurk\Billing\Support\Dunning;
 use Wurk\Billing\Support\Payments;
@@ -119,6 +120,7 @@ final class BillingController
             'gatewayReady' => $providers->active('payments.paystack') !== null,
             'payMethods' => array_map(fn (string $p) => ['provider' => $p, 'name' => app(PlatformPayments::class)->name($p)], app(PlatformPayments::class)->available()),
             'wurkEft' => app(PlatformPayments::class)->eftInstructions(),
+            'eftSent' => CashPayments::eftSent($tenantId),
             'reference' => $this->context->current()->handle(),
             'stage' => app(Dunning::class)->stage($tenantId),
             'prepaid' => app(PrepaidPlans::class)->status($tenantId), // pay as you go: about how many days the credits last
@@ -169,6 +171,16 @@ final class BillingController
     }
 
     /** Pay for the subscription (first payment, end of trial, or catching up). */
+    /** Sprint 90: the owner says they've paid WURK by bank transfer; finance records and approves it. */
+    public function eftSent(Request $request, CashPayments $cash): RedirectResponse
+    {
+        abort_if(app(PlatformPayments::class)->eftInstructions() === null, 404);
+        $amount = (string) $request->validate(['amount' => ['required', 'numeric', 'min:1', 'max:1000000']])['amount'];
+        $cash->ownerPaidByEft($this->context->id(), (int) round((float) $amount * 100), (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', 'Thanks — we’ll confirm your payment as soon as it reaches our account.');
+    }
+
     public function pay(): HttpResponse
     {
         $sub = $this->catalog->subscriptionOf($this->context->id()) ?? abort(404);

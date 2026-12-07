@@ -144,7 +144,11 @@ That person signs in at `https://admin.<domain>`. The sign-in code arrives in **
 
 - **Providers:** test-mode keys only (Paystack test keys, sandbox SMS).
 - **WURK AI:** real AI keys, if you want to test the receptionist. Until then, AI answers are simulated.
-- **Watchtower:** the people to tell about problems.
+- **Watchtower:** the people to tell about problems. Their emails only reach real inboxes once `MAIL_*` points at a real SMTP provider (step 4); until then they land in Mailpit.
+- **Bank transfers (EFT), until the payment gateways are live** (Sprint 90):
+  1. **Admin → Payment methods → EFT / bank transfer**: save WURK's bank details, and switch it on. Owners then see them on **Settings → Billing**, with their business's handle as the reference.
+  2. **Settings → Security**: add at least two approvers. Payments recorded by hand need someone other than the person recording them to approve them with a code.
+  3. When an owner taps **I've paid — let WURK know**, the approvers get an email. Once the money is in WURK's account, open the business in Admin → **Cash or EFT payment**, choose **Bank transfer (EFT)**, enter the reference from the bank statement, and send it for approval. The business is up to date as soon as the code is entered.
 
 SMS and WhatsApp messages with no provider are **written to the log** instead of sent: `scripts/vps logs worker`.
 

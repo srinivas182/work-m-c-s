@@ -76,7 +76,7 @@ final class BillingServiceProvider extends ModuleServiceProvider
     {
         return [
             ['key' => 'billing.manage', 'label' => 'Manage billing, payments and credit purchases'],
-            ['key' => 'payments.record-cash', 'label' => 'Record cash payments at a WURK office', 'scope' => 'platform'],
+            ['key' => 'payments.record-cash', 'label' => 'Record cash paid at a WURK office and bank transfers (EFT) into WURK’s account', 'scope' => 'platform'],
             ['key' => 'costs.manage', 'label' => 'Set what things cost WURK (profitability)', 'scope' => 'platform'],
             ['key' => 'invoices.view', 'label' => 'See invoices, payments and failed payments', 'scope' => 'platform'],
             ['key' => 'invoices.manage', 'label' => 'Issue credit notes, retry payments, set invoice details and dunning', 'scope' => 'platform'],

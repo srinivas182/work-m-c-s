@@ -2,7 +2,7 @@ Payment received with thanks.
 
 Business: {{ $business }}
 Paid by: {{ $payer }}
-Receipt: {{ $receiptNumber }}
+{{ $method === 'eft' ? 'Paid by bank transfer, reference' : 'Receipt' }}: {{ $receiptNumber }}
 Amount: {{ $total }} (includes VAT of {{ $vat }})
 For: {{ $purpose === 'credits' ? 'WURK Credits' : 'WURK subscription' }}
 

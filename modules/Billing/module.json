@@ -2,7 +2,7 @@
     "name": "Billing",
     "key": "billing",
     "version": "0.1.0",
-    "description": "Collecting WURK subscriptions and credit purchases: cards (Paystack), DebiCheck debit orders, cash at a WURK office.",
+    "description": "Collecting WURK subscriptions and credit purchases: cards (Paystack), DebiCheck debit orders, cash at a WURK office, and bank transfers (EFT) recorded by finance.",
     "core": true,
     "entitlement": null,
     "depends_on": [

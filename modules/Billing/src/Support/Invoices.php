@@ -94,7 +94,7 @@ final readonly class Invoices
             $payment = $locked->payment_id === null ? null : Payment::query()->find($locked->payment_id);
             $refund = match ($payment?->gateway) {
                 'paystack' => 'card',
-                'cash', 'debicheck' => 'eft',
+                'cash', 'eft', 'debicheck' => 'eft',
                 default => 'none',
             };
 
