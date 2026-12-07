@@ -31,13 +31,19 @@ interface AskWurk
      * An instruction or question on WhatsApp (26.1), acting as that person. A change is only proposed: read back,
      * made after confirmFromWhatsApp().
      *
-     * @return array{status: string, answer?: string, message?: string, sources?: list<array{title: string, url: string}>, action?: array{id: string, summary: string, changes: list<string>}}
-     *                                                                                                                                                                                         status: answered | proposed | refused | failed
+     * Sprint 88: `choices` are answers to tap (WURK asked a question); an action's `preview` is a page showing the change,
+     * and `modes` means it can also be kept as a draft instead of published now.
+     *
+     * @return array{status: string, answer?: string, message?: string, sources?: list<array{title: string, url: string}>, choices?: list<string>, action?: array{id: string, summary: string, changes: list<string>, preview: string|null, modes: bool}}
+     *                                                                                                                                                                                                                                                    status: answered | proposed | refused | failed
      */
     public function instruct(string $identityId, string $message, string $language): array;
 
-    /** @return array{status: string, message: string} status: applied | refused */
-    public function confirmFromWhatsApp(string $identityId, string $actionId): array;
+    /**
+     * @param  array{mode?: string}  $options  88: ['mode' => 'draft'] keeps a website change as a draft
+     * @return array{status: string, message: string} status: applied | refused
+     */
+    public function confirmFromWhatsApp(string $identityId, string $actionId, array $options = []): array;
 
     public function cancelFromWhatsApp(string $identityId, string $actionId): void;
 }

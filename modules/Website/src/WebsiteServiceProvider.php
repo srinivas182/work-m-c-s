@@ -19,6 +19,9 @@ use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\ContactRemembered;
 use Wurk\Crm\Contracts\ContactsBackfillRequested;
 use Wurk\Messaging\Contracts\MessageTemplates;
+use Wurk\Messaging\Events\WhatsAppContactsSynced;
+use Wurk\Messaging\Events\WhatsAppEchoed;
+use Wurk\Messaging\Events\WhatsAppHistorySynced;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Messaging\Events\WhatsAppSent;
 use Wurk\Messaging\Events\WhatsAppStatusChanged;
@@ -37,6 +40,7 @@ use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\SitePhotos;
+use Wurk\Platform\Contracts\SitePhotoUploads;
 use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Events\BadgeChanged;
@@ -53,6 +57,7 @@ use Wurk\Website\Analytics\WebsiteSection;
 use Wurk\Website\Assistant\AddWebsitePageTool;
 use Wurk\Website\Assistant\ChangeWebsiteTool;
 use Wurk\Website\Assistant\ReviewPageTool;
+use Wurk\Website\Assistant\WhatsAppPhotos;
 use Wurk\Website\Assistant\WritePostTool;
 use Wurk\Website\Console\DemoSitesCommand;
 use Wurk\Website\Console\DescribePhotosCommand;
@@ -84,6 +89,7 @@ use Wurk\Website\Models\SiteAsset;
 use Wurk\Website\Setup\WebsiteSetupStep;
 use Wurk\Website\Support\Branding;
 use Wurk\Website\Support\ChatBot;
+use Wurk\Website\Support\CoexistenceSync;
 use Wurk\Website\Support\DesignSampleSites;
 use Wurk\Website\Support\DomainNotices;
 use Wurk\Website\Support\EloquentSiteTemplates;
@@ -113,6 +119,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     {
         $this->app->bind(BusinessFacts::class, SiteFacts::class); // 31: compared with the Google listing
         $this->app->bind(SitePhotos::class, MediaPhotos::class); // 33: photos for social posts
+        $this->app->bind(SitePhotoUploads::class, WhatsAppPhotos::class); // 88: a photo sent to WURK's WhatsApp number
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages
         // CLAMAV_HOST=off: a test server without ClamAV releases files unscanned — never in production (VPS test server).
         $this->app->bind(VirusScanner::class, fn ($app) => config('wurk.clamav.host') === 'off' && ! $app->environment('production')
@@ -268,6 +275,10 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         Event::listen(WhatsAppReceived::class, fn (WhatsAppReceived $e) => app(WhatsAppChats::class)->received($e));
         Event::listen(WhatsAppStatusChanged::class, fn (WhatsAppStatusChanged $e) => app(WhatsAppChats::class)->status($e));
         Event::listen(WhatsAppSent::class, fn (WhatsAppSent $e) => app(WhatsAppChats::class)->sent($e)); // 21.5
+        // 88: coexistence — the owner's replies from the WhatsApp Business app, its contacts and past chats.
+        Event::listen(WhatsAppEchoed::class, fn (WhatsAppEchoed $e) => app(CoexistenceSync::class)->echoed($e));
+        Event::listen(WhatsAppContactsSynced::class, fn (WhatsAppContactsSynced $e) => app(CoexistenceSync::class)->contacts($e));
+        Event::listen(WhatsAppHistorySynced::class, fn (WhatsAppHistorySynced $e) => app(CoexistenceSync::class)->history($e));
         Event::listen(ContactRemembered::class, function (ContactRemembered $e): void {
             $host = strtolower(request()->getHost());
             $root = strtolower((string) config('wurk.domains.root'));

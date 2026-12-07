@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Access\Models\Member;
 use Wurk\Access\Models\Role;
+use Wurk\Ai\Contracts\AskWurk;
 use Wurk\Ai\Drivers\SimulatedDriver;
 use Wurk\Ai\Drivers\SimulatedSpeechDriver;
 use Wurk\Ai\Models\AssistantAction;
@@ -19,6 +21,7 @@ use Wurk\Bookings\Models\BookingService;
 use Wurk\Bookings\Support\Booker;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Messaging\Contracts\WurkWhatsApp;
+use Wurk\Money\Models\Expense;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
@@ -55,10 +58,11 @@ beforeEach(function () {
         'key' => 'growth', 'name' => 'Growth', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 59900, 'yearly_price_cents' => 599000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 7,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings', 'shop', 'marketing', 'reports', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'ai-posts', 'phone-bookings', 'patient-records', 'shipping', 'social', 'missed-calls', 'whatsapp-commands', 'owner-summary', 'memberships'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings', 'shop', 'marketing', 'reports', 'chatbot', 'loyalty', 'reviews', 'money', 'shifts', 'customer-portal', 'ai-posts', 'phone-bookings', 'patient-records', 'shipping', 'social', 'missed-calls', 'whatsapp-commands', 'owner-summary', 'memberships', 'ai-assistant'],
     ], null);
     app(Catalog::class)->subscribe($this->glow->id, $pkg->id, 'monthly', allowTrial: true);
     app(Entitlements::class)->flush();
+    $this->pkg = $pkg;
     $this->in = fn (callable $f) => app(TenantContext::class)->run($this->glow, $f);
 
     $this->owner = $this->person(['phone' => '+27831000000', 'email' => 'owner@glow.co.za']);
@@ -111,6 +115,14 @@ beforeEach(function () {
 
         public function media(string $mediaId): ?array
         {
+            if (str_starts_with($mediaId, 'img')) { // 88: a photo
+                $img = imagecreatetruecolor(400, 600);
+                ob_start();
+                imagejpeg($img);
+
+                return ['contents' => (string) ob_get_clean(), 'mime' => 'image/jpeg'];
+            }
+
             return ['contents' => 'ogg', 'mime' => 'audio/ogg'];
         }
     };
@@ -120,6 +132,8 @@ beforeEach(function () {
 });
 
 it('reads back a booking from a message, makes it only after Yes, and audits it — charged at the receptionist’s rate', function () {
+    $s = app(AiSettings::class)->all();
+    app(AiSettings::class)->save([...$s, 'assistant' => [...$s['assistant'], 'whatsapp_free_instructions' => 0]], null); // 88: past the month's free ones
     instructionReplies(['answer' => 'Sure.', 'tool' => $this->booking]);
     ($this->say)('Book Thandi for braids Saturday 10am');
 
@@ -218,4 +232,106 @@ it('answers questions straight away; keeps changes to people with permission; an
     ($this->in)(fn () => AssistantQuestion::query()->update(['channel' => 'owner'])); // as if today's were instructions
     ($this->say)('How many bookings on Friday?');
     expect(end($this->wa->texts)[1])->toContain('the most for one day');
+});
+
+/*
+ * Sprint 88: the first instructions each month are free; WURK's questions come as buttons; someone in two businesses
+ * says which one; a photo becomes an expense (from a till slip) or a website photo; a website change can stay a draft.
+ */
+it('gives each business its first instructions free each month, then uses credits', function () {
+    $s = app(AiSettings::class)->all();
+    app(AiSettings::class)->save([...$s, 'assistant' => [...$s['assistant'], 'whatsapp_free_instructions' => 1]], null);
+    instructionReplies(['tool' => $this->booking], ['tool' => $this->booking]);
+    ($this->say)('Book Thandi for braids Saturday 10am');
+    ($this->say)('Book Thandi for braids Saturday 10am');
+    ($this->in)(fn () => expect(AssistantQuestion::query()->orderBy('created_at')->orderBy('id')->get()->map(fn ($q) => [$q->free, $q->charged_milli])->all())
+        ->toBe([[true, 0], [false, app(CreditWallet::class)->rateFor('ai.receptionist')]]));
+});
+
+it('asks its questions with buttons — or numbers when the answers are long — and goes on with the one tapped', function () {
+    instructionReplies(['answer' => 'For which day?', 'choices' => ['Saturday', 'Sunday']], ['answer' => 'Saturday is full; Sunday has 10:00 free.']);
+    ($this->say)('Is there space for braids this weekend?');
+    [, $body, $buttons] = end($this->wa->buttons);
+    expect($body)->toBe('For which day?')->and($buttons)->toBe(['ask:0' => 'Saturday', 'ask:1' => 'Sunday']);
+    ($this->say)('Sunday', button: 'ask:1');
+    expect(($this->in)(fn () => AssistantQuestion::query()->orderByDesc('created_at')->orderByDesc('id')->value('question')))->toBe('Sunday')
+        ->and(end($this->wa->texts)[1])->toBe('Saturday is full; Sunday has 10:00 free.');
+
+    instructionReplies(['answer' => 'What should the special be?', 'choices' => ['10% off braids on weekdays', 'A free treatment with every cut', 'Two-for-one on Tuesdays']],
+        ['answer' => 'Done thinking.']);
+    ($this->say)('Help me plan a special');
+    expect(end($this->wa->texts)[1])->toContain("1) 10% off braids on weekdays\n2) A free treatment with every cut")->toContain('Reply with the number');
+    ($this->say)('2');
+    expect(($this->in)(fn () => AssistantQuestion::query()->orderByDesc('created_at')->orderByDesc('id')->value('question')))->toBe('A free treatment with every cut');
+});
+
+it('answers for the business the person chooses, when they run more than one', function () {
+    $kasi = $this->createTenant('kasi-cuts', name: 'Kasi Cuts');
+    app(Catalog::class)->subscribe($kasi->id, $this->pkg->id, 'monthly', allowTrial: true);
+    $this->member($this->owner, $kasi);
+    app(TenantContext::class)->run($kasi, fn () => app(Team::class)->add($this->owner->id, 'Zodwa', 'owner'));
+    app(Entitlements::class)->flush();
+
+    ($this->say)('BUSINESS');
+    [, $body, $buttons] = end($this->wa->buttons);
+    expect($body)->toBe('Which business should I answer for?')->and(array_values($buttons))->toBe(['Glow Salon', 'Kasi Cuts']);
+    ($this->say)('Kasi Cuts', button: array_keys($buttons)[1]);
+    expect(end($this->wa->texts)[1])->toBe('Now answering for Kasi Cuts. Reply BUSINESS to switch again.');
+
+    instructionReplies(['answer' => 'You have no bookings tomorrow.']);
+    ($this->say)('How many bookings tomorrow?');
+    expect(app(TenantContext::class)->run($kasi, fn () => AssistantQuestion::query()->count()))->toBe(1)
+        ->and(($this->in)(fn () => AssistantQuestion::query()->count()))->toBe(0);
+});
+
+it('turns a photo of a till slip into an expense after Yes, and puts another photo on the website', function () {
+    Storage::fake('local');
+    Storage::fake((string) config('wurk.site_assets_disk'));
+    $photo = fn (string $id, string $caption = '', ?string $button = null) => app(HelpLine::class)->handle('27831000000', $caption, $button === null ? $id : null, $button === null ? 'image/jpeg' : null, $button);
+
+    $photo('img-1');
+    [, $body, $buttons] = end($this->wa->buttons);
+    expect($body)->toBe('What is this photo for?')->and(array_keys($buttons))->toBe(['photo:slip', 'photo:site']);
+
+    SimulatedDriver::$nextAnswer = '{"amount": 189.5, "date": "2027-05-04", "category": "stock", "note": "Makro: braiding hair"}';
+    instructionReplies(['answer' => 'Let me check that slip.']);
+    $slipIds = fn () => ($this->in)(fn () => DB::connection(app(TenantContext::class)->connectionName())->table('money_slips')->pluck('id')->all());
+    $before = count($this->wa->buttons);
+    $photo('', '', 'photo:slip');
+    $asked = ($this->in)(fn () => AssistantQuestion::query()->orderByDesc('created_at')->orderByDesc('id')->value('question'));
+    $slip = $slipIds()[0];
+    expect($asked)->toBe("Add this expense from my till slip: R189.50 (Makro: braiding hair, stock, 2027-05-04; slip {$slip})");
+
+    // The read slip waits for Yes like any change (here planned again with its id).
+    instructionReplies(['tool' => ['name' => 'add_expense', 'params' => ['amount' => 189.5, 'category' => 'stock', 'date' => '2027-05-04', 'note' => 'Makro: braiding hair', 'slip' => $slip]]]);
+    ($this->say)($asked);
+    [, $body, $buttons] = end($this->wa->buttons);
+    expect(count($this->wa->buttons))->toBeGreaterThan($before)->and($body)->toContain('Add an expense of R189.50')->toContain('The slip photo is kept with it');
+    ($this->say)('Yes, do it', button: array_key_first($buttons));
+    expect(end($this->wa->texts)[1])->toStartWith('✅ Expense added: R189.50 (stock).')
+        ->and(($this->in)(fn () => Expense::query()->sole()->from_slip))->toBeTrue();
+
+    // With words, it's a photo for the website: added, described as said, and the next instruction knows about it.
+    $photo('img-2', 'Our new braiding chair');
+    expect(end($this->wa->texts)[1])->toBe('Added to your website photos (Our new braiding chair). Where should it go? E.g. “Use it on my home page”.');
+    instructionReplies(['answer' => 'Which section?', 'choices' => ['The top', 'Gallery']]);
+    ($this->say)('Use it on my home page');
+    expect(($this->in)(fn () => AssistantQuestion::query()->orderByDesc('created_at')->orderByDesc('id')->value('question')))
+        ->toBe('I just added a photo (Our new braiding chair). Use it on my home page');
+});
+
+it('shows a website change’s preview, and can keep it as a draft instead of publishing', function () {
+    $ask = Mockery::mock(AskWurk::class);
+    $ask->shouldReceive('canInstruct')->andReturn(true);
+    $ask->shouldReceive('instruct')->andReturn(['status' => 'proposed', 'answer' => 'Here’s the new price.', 'action' => ['id' => '01JACT0000000000000000000A',
+        'summary' => 'Change your website', 'changes' => ['Braids: R300 → R350'], 'preview' => 'https://glow.example/preview/1', 'modes' => true]]);
+    $ask->shouldReceive('confirmFromWhatsApp')->with($this->owner->id, '01JACT0000000000000000000A', ['mode' => 'draft'])->once()->andReturn(['status' => 'applied', 'message' => 'Kept as a draft.']);
+    app()->instance(AskWurk::class, $ask);
+
+    ($this->say)('Change braids to R350 on my website');
+    [, $body, $buttons] = end($this->wa->buttons);
+    expect($body)->toContain('See it first: https://glow.example/preview/1')->toContain('Publish it now, or keep it as a draft')
+        ->and(array_values($buttons))->toBe(['Publish now', 'Keep as draft', 'Cancel']);
+    ($this->say)('Keep as draft', button: array_keys($buttons)[1]);
+    expect(end($this->wa->texts)[1])->toBe('✅ Kept as a draft.');
 });

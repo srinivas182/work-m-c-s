@@ -129,6 +129,16 @@ final class WhatsAppConnectionController
         ]);
         $context->run($tenant, fn () => $this->audit->record('messaging.whatsapp_connected', 'whatsapp_connection', $tenant->tenantId(),
             ['phone' => $number['display_phone'], 'coexistence' => $coexistence]));
+        if ($coexistence) {
+            // 88: the app's contacts and past chats come over now — Meta allows it once, within 24 hours of connecting.
+            foreach (['smb_app_state_sync', 'history'] as $sync) {
+                try {
+                    $this->graph->syncAppData($number['id'], $token, $sync);
+                } catch (Throwable $e) {
+                    report($e); // chats still work; only the old ones and the contacts don't come over
+                }
+            }
+        }
 
         return redirect($settings)->with('status', 'WhatsApp is connected'.($number['display_phone'] ? ' ('.$number['display_phone'].')' : '').'. Customers’ messages now come to Chats.');
     }

@@ -39,6 +39,7 @@ beforeEach(function () {
             'quality_rating' => 'GREEN', 'messaging_limit_tier' => 'TIER_1K', 'name_status' => 'APPROVED', 'platform_type' => 'CLOUD_API']]]),
         GRAPH.'/waba-1/subscribed_apps' => Http::response(['success' => true]),
         GRAPH.'/pn-1/register' => Http::response(['success' => true]),
+        GRAPH.'/pn-1/smb_app_data' => Http::response(['success' => true]), // 88: coexistence sync
         GRAPH.'/waba-1/message_templates*' => fn ($r) => $r->method() === 'POST' ? Http::response(['id' => 'tpl-1', 'status' => 'PENDING', 'category' => 'UTILITY']) : Http::response(['data' => []]),
         ...$extra,
     ]);
@@ -73,6 +74,10 @@ it('connects the owner’s number with Embedded Signup, keeping the WhatsApp Bus
         ->and($c->token)->toBe('biz-token')
         ->and(DB::table('whatsapp_connections')->value('token'))->not->toContain('biz-token'); // encrypted at rest
     Http::assertSent(fn ($r) => str_ends_with($r->url(), '/waba-1/subscribed_apps') && $r->hasHeader('Authorization', 'Bearer biz-token'));
+    // 88: the WhatsApp Business app's contacts and past chats are asked for straight away (once, within Meta's 24 hours).
+    foreach (['smb_app_state_sync', 'history'] as $sync) {
+        Http::assertSent(fn ($r) => $r->method() === 'POST' && str_ends_with($r->url(), '/pn-1/smb_app_data') && $r['sync_type'] === $sync && $r['messaging_product'] === 'whatsapp');
+    }
     Http::assertNotSent(fn ($r) => str_contains($r->url(), '/register')); // the app's number is already registered
     // The follow-up message for after the 24-hour window goes to Meta for review on the business's own account.
     Http::assertSent(fn ($r) => $r->method() === 'POST' && str_ends_with($r->url(), '/waba-1/message_templates') && $r['name'] === 'wurk_follow_up'
@@ -93,6 +98,7 @@ it('registers a new number with a two-step PIN when the owner isn’t keeping th
     expect(json_decode($q['extras'], true))->not->toHaveKey('featureType');
     $this->actingAs($this->owner)->get($this->app('/whatsapp/connected').'?code=good&state='.urlencode($q['state']))->assertSessionHas('status');
     Http::assertSent(fn ($r) => str_ends_with($r->url(), '/pn-1/register') && preg_match('/^\d{6}$/', (string) $r['pin']) === 1);
+    Http::assertNotSent(fn ($r) => str_ends_with($r->url(), '/smb_app_data')); // a new number has no app to sync
     expect(WhatsAppConnection::query()->sole()->pin)->toMatch('/^\d{6}$/')->and(WhatsAppConnection::query()->sole()->coexistence)->toBeFalse();
 });
 

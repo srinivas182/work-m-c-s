@@ -45,6 +45,8 @@ interface Settings {
     monthly_cap: number;
     /** 26.1: instructions on WhatsApp, per business per day */
     whatsapp_daily_cap?: number;
+    /** 88: instructions on WhatsApp free each month (per business), before credits */
+    whatsapp_free_instructions?: number;
   };
   sales: { enabled: boolean; greeting: string; monthly_cap: number };
   speech: Step;
@@ -570,6 +572,24 @@ export default function AiAdmin({
                   form.setData('assistant', {
                     ...form.data.assistant,
                     whatsapp_daily_cap: Number(e.target.value) || 0,
+                  })
+                }
+              />
+            </Field>
+            <Field
+              label={__('Free instructions on WhatsApp a month (per business)')}
+              hint={__(
+                'After these, each instruction uses credits at the AI receptionist’s price.',
+              )}
+              error={form.errors['assistant.whatsapp_free_instructions']}
+            >
+              <Input
+                inputMode="numeric"
+                value={String(form.data.assistant.whatsapp_free_instructions ?? 20)}
+                onChange={(e) =>
+                  form.setData('assistant', {
+                    ...form.data.assistant,
+                    whatsapp_free_instructions: Number(e.target.value) || 0,
                   })
                 }
               />
