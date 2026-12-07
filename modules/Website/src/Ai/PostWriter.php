@@ -76,8 +76,9 @@ final readonly class PostWriter
         $page->update(['kind' => 'post', 'seo_description' => mb_substr($article['description'], 0, 170),
             'draft' => (string) json_encode(self::document($article))]);
         $this->audit->record('website.post_written', 'page', $page->id, ['topic' => $topic, 'by' => $by ?? 'weekly']);
+        app(PostCovers::class)->add($page, $article); // 82: a cover photo that fits
 
-        return $page;
+        return $page->refresh();
     }
 
     /**

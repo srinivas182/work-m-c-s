@@ -30,6 +30,7 @@ final class AssetsController
     {
         $request->validate(['photo' => ['required', 'file']], ['photo.required' => 'Choose a photo to upload.']);
 
-        return new JsonResponse($this->media->upload($request->file('photo'), (string) $request->user()?->getAuthIdentifier(), (string) $request->input('alt', '')), 201);
+        return new JsonResponse($this->media->upload($request->file('photo'), (string) $request->user()?->getAuthIdentifier(), (string) $request->input('alt', ''),
+            $request->boolean('describe')), 201); // 82: from Ask WURK, described straight away so it can be placed
     }
 }

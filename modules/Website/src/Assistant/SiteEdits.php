@@ -14,6 +14,7 @@ use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\PageVersion;
 use Wurk\Website\Support\ContentDocument;
+use Wurk\Website\Support\PhotoCatalogue;
 
 /**
  * Sprint 79: "change my website by talking". The owner's words become a small list of checked edits to their pages —
@@ -25,14 +26,20 @@ use Wurk\Website\Support\ContentDocument;
  * are already there, never photos, videos or logos; it can add only ordinary sections (never reviews or testimonials,
  * which must come from real customers); links must pass the editor's own link check.
  */
-final readonly class SiteEdits
+final class SiteEdits
 {
     /** Sections WURK AI may add. Reviews and testimonials are left out on purpose: they must be real customers' words. */
-    public const ADDABLE = ['Text', 'ImageText', 'ServicesPrices', 'OpeningHours', 'Faq', 'Contact', 'Team', 'Gallery', 'CallToAction', 'FeatureGrid',
+    public const ADDABLE = ['Hero', 'Text', 'ImageText', 'ServicesPrices', 'OpeningHours', 'Faq', 'Contact', 'Team', 'Gallery', 'CallToAction', 'FeatureGrid',
         'Steps', 'Accreditations', 'Directions', 'PromotionBanner', 'Statement', 'BookOnline', 'QuoteForm', 'ServiceAreas', 'Packages'];
 
     /** Settings that hold pictures and video: WURK AI never changes them (the owner chooses their own photos). */
     private const MEDIA = '/(image|images|photo|photos|src|video|logo|poster|avatar|media|picture)/i';
+
+    /**
+     * Sections whose settings have changed shape since version 1 (mirrors `version` in each section's file; a test keeps
+     * them in step). A section WURK AI adds is written in today's shape, so it must be stored at today's version.
+     */
+    public const VERSIONS = ['Hero' => 2, 'Testimonials' => 2];
 
     public const KEEP_MINUTES = 60;
 
@@ -40,7 +47,13 @@ final readonly class SiteEdits
 
     private const MAX_CONTEXT = 14000;
 
-    public function __construct(private Ai $ai, private TenantContext $context) {}
+    /** @var array<string, array{src: string, about: string, own: bool, ai: bool}>|null photos Ask WURK may use (82), by id */
+    private ?array $photos;
+
+    public function __construct(private Ai $ai, private TenantContext $context, private PhotoCatalogue $catalogue)
+    {
+        $this->photos = null;
+    }
 
     /**
      * Pages WURK AI may change for $page ("" or "all": every page; a title or address: that one, else null).
@@ -103,6 +116,7 @@ final readonly class SiteEdits
         }
 
         $changes = [];
+        $this->photos = $this->catalogue->all();
         $docs = array_map(fn (array $p) => $p['doc'], $pages);
         foreach ($ops as $op) {
             $slug = (string) ($op['page'] ?? '');
@@ -117,6 +131,7 @@ final readonly class SiteEdits
                 $changes[] = (count($pages) > 1 ? $pages[$slug]['title'].': ' : '').$line;
             }
         }
+        $changes = [...$changes, ...$this->missingPhotos($pages, $docs)];
         if ($changes === []) {
             throw new AssistantRefused('That would change nothing that I’m allowed to change. I can change words, prices, hours and lists, and add or remove sections — photos you choose yourself in the editor.');
         }
@@ -226,10 +241,16 @@ final readonly class SiteEdits
             ."  {\"op\":\"remove_item\",\"page\":p,\"section\":id,\"path\":\"items.3\"} — remove a line from a list\n"
             ."  {\"op\":\"add_section\",\"page\":p,\"type\":T,\"after\":id or null,\"settings\":{...}} — add a section (null: just before the footer)\n"
             ."  {\"op\":\"remove_section\",\"page\":p,\"section\":id} — remove a section\n"
+            ."  {\"op\":\"photo\",\"page\":p,\"section\":id,\"path\":photoPath,\"photo\":photoId} — put a photo from PHOTOS in a photo place (e.g. \"image\" or \"images.0.src\")\n"
+            ."  add_section may also carry \"photos\": {photoPath: photoId} for the new section's photo places.\n"
+            ."Photos: when you add or change a section, fill its photo places with the best-matching photo from PHOTOS, by id only. Prefer the owner's own photos; "
+            .'design photos and AI-made photos only for decoration (banners, backgrounds). Sections that show real work, people or the place (team, gallery, '
+            ."portfolio, before-and-after, accreditations, menus, rooms) get only the owner's own real photos — if none fits, leave the place empty. "
+            .'Don\'t replace a photo the owner already chose unless they ask.'."\n"
             .'Reply with ONLY one JSON object: {"ops": [...], "question": "" or one short question when you cannot tell what to change}';
 
         try {
-            $reply = $this->ai->run('assistant', $system, $text."\n\nOWNER ASKED: ".$request, 3000, $this->context->id());
+            $reply = $this->ai->run('assistant', $system, $text."\n\nPHOTOS (refer to them only by id):\n".$this->catalogue->forPrompt()."\n\nOWNER ASKED: ".$request, 3000, $this->context->id());
         } catch (AiUnavailable) {
             throw new AssistantRefused('WURK AI couldn’t work out that change just now. Please try again in a minute.');
         }
@@ -241,7 +262,7 @@ final readonly class SiteEdits
     }
 
     /**
-     * Settings without pictures or video, and long texts shortened (enough for WURK AI to find what to change).
+     * Settings with photo places marked (not their addresses), and long texts shortened (enough for WURK AI to find what to change).
      *
      * @param  array<string, mixed>  $props
      * @return array<string, mixed>
@@ -250,7 +271,9 @@ final readonly class SiteEdits
     {
         $out = [];
         foreach ($props as $k => $v) {
-            if (is_string($k) && preg_match(self::MEDIA, $k) === 1) {
+            if (is_string($k) && preg_match(self::MEDIA, $k) === 1 && ! is_array($v)) {
+                $out[$k] = is_string($v) && $v !== '' ? '(a photo)' : '(empty photo place)'; // 82: where photos go, never their addresses
+
                 continue;
             }
             $out[$k] = is_array($v) ? $this->readable($v) : (is_string($v) ? mb_substr($v, 0, 600) : $v);
@@ -307,6 +330,16 @@ final readonly class SiteEdits
                 }
                 $settings = $this->clean((array) ($op['settings'] ?? []));
                 $new = ContentDocument::starter([[$type, $settings]])['blocks'][0];
+                $new['version'] = self::VERSIONS[$type] ?? 1;
+                $placed = [];
+                foreach ((array) ($op['photos'] ?? []) as $path => $photo) {
+                    $props = (array) $new['props'];
+                    $line = $this->placePhoto($props, $type, array_values(array_filter(explode('.', (string) $path), fn ($s) => $s !== '')), (string) $photo);
+                    if ($line !== null) {
+                        $new['props'] = $props;
+                        $placed[] = $line;
+                    }
+                }
                 $at = ($after = $find($op['after'] ?? null)) !== null ? $after + 1 : null;
                 if ($at === null) {
                     $at = count($blocks);
@@ -318,7 +351,21 @@ final readonly class SiteEdits
                     }
                 }
                 array_splice($blocks, $at, 0, [$new]);
-                $line = 'Adds a new section: '.$this->label($new);
+                $line = 'Adds a new section: '.$this->label($new).($placed === [] ? '' : ', with '.implode(' and ', $placed));
+                break;
+            case 'photo':
+                $i = $find($op['section'] ?? null);
+                $path = array_values(array_filter(explode('.', (string) ($op['path'] ?? '')), fn ($s) => $s !== ''));
+                if ($i === null || $path === []) {
+                    return null;
+                }
+                $props = (array) ($blocks[$i]['props'] ?? []);
+                $placed = $this->placePhoto($props, (string) ($blocks[$i]['type'] ?? ''), $path, (string) ($op['photo'] ?? ''));
+                if ($placed === null) {
+                    return null;
+                }
+                $blocks[$i]['props'] = $props;
+                $line = $this->label($blocks[$i]).' — '.$placed;
                 break;
             case 'remove_section':
                 $i = $find($op['section'] ?? null);
@@ -334,6 +381,93 @@ final readonly class SiteEdits
         $doc['blocks'] = $blocks;
 
         return $line;
+    }
+
+    /**
+     * Sprint 82: a photo from the catalogue in a photo place — only by id, only where photos go, and in sections that show
+     * real work only the owner's own real photos. Its description goes in the neighbouring "alt" when there is one.
+     *
+     * @param  array<string, mixed>  $props
+     * @param  list<string>  $path
+     */
+    private function placePhoto(array &$props, string $type, array $path, string $id): ?string
+    {
+        $photo = $this->photos[$id] ?? null;
+        $last = $path[count($path) - 1] ?? '';
+        if ($photo === null || ! $this->isMedia([$last]) || ! PhotoCatalogue::allowed($photo, $type) || count($path) > 4) {
+            return null;
+        }
+        $ref = &$props;
+        foreach (array_slice($path, 0, -1) as $seg) {
+            if (! is_array($ref)) {
+                return null;
+            }
+            $k = $this->key($ref, $seg);
+            if (! array_key_exists($k, $ref)) {
+                $newLine = array_is_list($ref) && is_int($k) && $k === count($ref) && $k < 12; // a new line only at the end of a photo list
+                $newList = is_string($k) && preg_match(self::MEDIA, $k) === 1; // or a photo list not started yet
+                if (! $newLine && ! $newList) {
+                    return null;
+                }
+                $ref[$k] = [];
+            }
+            $ref = &$ref[$k];
+        }
+        if (! is_array($ref) || (array_key_exists($last, $ref) && ! is_string($ref[$last]) && $ref[$last] !== null)) {
+            return null;
+        }
+        $ref[$last] = $photo['src'];
+        if ($last === 'src' || array_key_exists('alt', $ref)) {
+            $ref['alt'] = $photo['about'];
+        }
+
+        return 'photo: “'.Str::limit($photo['about'], 60).'”'.($photo['own'] ? ($photo['ai'] ? ' (your AI image)' : ' (your photo)') : ' (design photo — swap in your own any time)');
+    }
+
+    /**
+     * Sections that show real work, people or the place, changed here, still without the owner's photo: say so, so they
+     * can take one (Easy edit → the section → Photo).
+     *
+     * @param  array<string, array{title: string, doc: array<string, mixed>, page_id: string|null, revision: int}>  $pages
+     * @param  array<string, array<string, mixed>>  $docs
+     * @return list<string>
+     */
+    private function missingPhotos(array $pages, array $docs): array
+    {
+        $out = [];
+        foreach ($docs as $slug => $doc) {
+            $before = array_column((array) ($pages[$slug]['doc']['blocks'] ?? []), null, 'id');
+            foreach ((array) ($doc['blocks'] ?? []) as $b) {
+                $type = (string) ($b['type'] ?? '');
+                if (! in_array($type, PhotoCatalogue::OWN_ONLY, true) || ($before[$b['id'] ?? ''] ?? null) === $b) {
+                    continue; // unchanged, or not a real-work section
+                }
+                $has = false; // any photo at all (a new section's lines may not have a photo place yet)
+                $this->walkMedia((array) ($b['props'] ?? []), function (mixed $v) use (&$has): void {
+                    $has = $has || (is_string($v) && $v !== '');
+                });
+                if (! $has) {
+                    $out[] = '📷 Add your own photo to '.$this->label($b).' — it shows your real work, so only your photos go there';
+                }
+            }
+        }
+
+        return array_slice($out, 0, 5);
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $props
+     * @param  callable(mixed): void  $visit
+     */
+    private function walkMedia(array $props, callable $visit): void
+    {
+        foreach ($props as $k => $v) {
+            if (is_array($v)) {
+                $this->walkMedia($v, $visit);
+            } elseif (is_string($k) && preg_match(self::MEDIA, $k) === 1) {
+                $visit($v);
+            }
+        }
     }
 
     /**

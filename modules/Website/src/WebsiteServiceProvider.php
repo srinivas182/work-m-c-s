@@ -51,6 +51,7 @@ use Wurk\Website\Assistant\AddWebsitePageTool;
 use Wurk\Website\Assistant\ChangeWebsiteTool;
 use Wurk\Website\Assistant\WritePostTool;
 use Wurk\Website\Console\DemoSitesCommand;
+use Wurk\Website\Console\DescribePhotosCommand;
 use Wurk\Website\Console\ExpireFormFilesCommand;
 use Wurk\Website\Console\ImportTemplatePhotosCommand;
 use Wurk\Website\Console\InstallTemplatesCommand;
@@ -291,6 +292,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         RateLimiter::for('quote-form', fn (Request $r) => Limit::perMinutes(10, 10)->by('quote-form|'.(string) $r->route('handle').'|'.$r->ip()));
         // Dated content (promotions, expiring specials) refreshed just after midnight.
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
+            $schedule->command('website:describe-photos')->dailyAt('02:20')->onOneServer()->withoutOverlapping(); // 82
             $schedule->command('website:publish-scheduled')->everyFiveMinutes()->onOneServer()->withoutOverlapping(); // 81
             $schedule->command('website:write-posts')->weeklyOn(1, '06:20')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping(); // 32
             $schedule->command('website:rerender-dated')->dailyAt('00:05')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping();
@@ -299,7 +301,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'website');
         if ($this->app->runningInConsole()) {
-            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class,
+            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class, DescribePhotosCommand::class,
                 SweepConversationsCommand::class, SeedCategoriesCommand::class, SeedSampleTemplatesCommand::class, InstallTemplatesCommand::class, ImportTemplatePhotosCommand::class, RerenderDatedPagesCommand::class, DemoSitesCommand::class]);
         }
     }

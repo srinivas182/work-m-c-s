@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { Eye, Mic, Sparkles, Square } from 'lucide-react';
+import { Camera, Eye, Mic, Sparkles, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Sheet, SheetContent } from '@/design-system/components/dialog';
@@ -92,6 +92,8 @@ export function AskWurk() {
   const [quote, setQuote] = useState<{ question: string; message: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [changing, setChanging] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const photoInput = useRef<HTMLInputElement>(null);
   const [recording, setRecording] = useState(false);
   const [hearing, setHearing] = useState(false);
   const recorder = useRef<MediaRecorder | null>(null);
@@ -188,6 +190,43 @@ export function AskWurk() {
             },
       ),
     );
+  };
+
+  // Sprint 82: add a photo in the conversation — it goes in the website's photos, described, ready to place.
+  const addPhoto = async (file: File) => {
+    if (!base) return;
+    setError(null);
+    setUploading(true);
+    const body = new FormData();
+    body.append('photo', file);
+    body.append('describe', '1');
+    const res = await fetch(base.replace(/\/_assistant$/, '/website/photos'), {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json', 'X-XSRF-TOKEN': csrf() },
+      body,
+    }).catch(() => null);
+    const data = ((await res?.json().catch(() => ({}))) ?? {}) as {
+      alt?: string;
+      message?: string;
+      errors?: Record<string, string[]>;
+    };
+    setUploading(false);
+    if (!res?.ok) {
+      setError(
+        res?.status === 403
+          ? __('Only people who may edit the website can add photos.')
+          : (Object.values(data.errors ?? {})[0]?.[0] ??
+              data.message ??
+              __('Couldn’t add the photo. Please try again.')),
+      );
+      return;
+    }
+    const about = data.alt ? ` (${data.alt})` : '';
+    setQ(
+      (now) => `${now ? `${now} ` : ''}${__('I just added a photo')}${about}. ${__('Use it for')} `,
+    );
+    setTimeout(() => input.current?.focus(), 0);
   };
 
   const stopRecording = () => recorder.current?.state === 'recording' && recorder.current.stop();
@@ -469,6 +508,29 @@ export function AskWurk() {
               <div className="flex items-center justify-between gap-2">
                 <span className="text-fg-muted text-xs">{usage ? usageLine(usage) : ''}</span>
                 <span className="flex gap-2">
+                  <input
+                    ref={photoInput}
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    tabIndex={-1}
+                    aria-hidden
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = '';
+                      if (file) void addPhoto(file);
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    loading={uploading}
+                    aria-label={__('Add a photo')}
+                    onClick={() => photoInput.current?.click()}
+                  >
+                    <Camera />
+                  </Button>
                   {canSpeak && (
                     <Button
                       type="button"

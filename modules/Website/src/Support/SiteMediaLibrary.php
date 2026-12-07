@@ -8,6 +8,7 @@ use Illuminate\Http\UploadedFile;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\MediaLibrary;
+use Wurk\Website\Jobs\DescribePhoto;
 use Wurk\Website\Models\SiteAsset;
 
 /** The business's photo library — used by the website editor and, through the contract, by other modules. */
@@ -25,8 +26,15 @@ final readonly class SiteMediaLibrary implements MediaLibrary
         ];
     }
 
-    public function upload(UploadedFile $file, ?string $by, string $alt = ''): array
+    public function upload(UploadedFile $file, ?string $by, string $alt = '', bool $describeNow = false): array
     {
-        return $this->assets->photo($this->assets->store($file, $by), $alt);
+        // 82: what the owner said about the photo is its description; otherwise WURK AI describes it (now, when asked from Ask WURK).
+        $asset = $this->assets->store($file, $by, false, trim($alt) === '' ? null : $alt);
+        if ($describeNow && $asset->description === null) {
+            $context = app(TenantContext::class);
+            $asset->update(['description' => DescribePhoto::describe($asset, $context->id(), $context->current()->displayName())]);
+        }
+
+        return $this->assets->photo($asset, $alt !== '' ? $alt : (string) ($asset->description ?? ''));
     }
 }
