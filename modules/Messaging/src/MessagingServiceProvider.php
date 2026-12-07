@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Messaging;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Mail;
 use Wurk\Identity\Contracts\TextMessenger;
 use Wurk\Messaging\Console\SendOwnerSummariesCommand;
 use Wurk\Messaging\Console\SyncWhatsAppTemplatesCommand;
@@ -15,6 +16,7 @@ use Wurk\Messaging\Contracts\ProviderCredentials;
 use Wurk\Messaging\Contracts\WhatsAppActions;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Messaging\Contracts\WurkWhatsApp;
+use Wurk\Messaging\Drivers\Email\ApiMailTransport;
 use Wurk\Messaging\Otp\PhoneOtpChannel;
 use Wurk\Messaging\Otp\SmsTextMessenger;
 use Wurk\Messaging\Support\Deliveries;
@@ -79,6 +81,9 @@ final class MessagingServiceProvider extends ModuleServiceProvider
         });
         // Sign-in codes to mobile numbers go through the active WhatsApp / SMS provider.
         config(['wurk.identity.otp.channels.phone' => PhoneOtpChannel::class]);
+
+        // Sprint 91: email through a provider's HTTP API (Brevo, SendGrid, Mailgun, Postmark, Resend).
+        Mail::extend('wurk-api', fn (array $config) => new ApiMailTransport((string) $config['provider'], (array) ($config['credentials'] ?? []), (array) ($config['settings'] ?? [])));
 
         // Use the email provider WURK staff switched on, once the database is reachable.
         $this->app->booted(function (): void {
