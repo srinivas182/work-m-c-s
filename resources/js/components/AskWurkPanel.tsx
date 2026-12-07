@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { Camera, Mic, Square } from 'lucide-react';
+import { Camera, Mic, Receipt, Square } from 'lucide-react';
 import { type Finish, WebsiteChoices } from './AskWurkChoices';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/design-system/components/button';
@@ -108,6 +108,7 @@ export default function AskWurkPanel({
   const [changing, setChanging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const photoInput = useRef<HTMLInputElement>(null);
+  const slipInput = useRef<HTMLInputElement>(null);
   const [recording, setRecording] = useState(false);
   const [hearing, setHearing] = useState(false);
   const recorder = useRef<MediaRecorder | null>(null);
@@ -243,6 +244,52 @@ export default function AskWurkPanel({
       (now) => `${now ? `${now} ` : ''}${__('I just added a photo')}${about}. ${__('Use it for')} `,
     );
     setTimeout(() => input.current?.focus(), 0);
+  };
+
+  // Sprint 86: a photo of a till slip — WURK reads it, then asks to add it as an expense (one tap to confirm).
+  const addSlip = async (file: File) => {
+    if (!base) return;
+    setError(null);
+    setUploading(true);
+    const body = new FormData();
+    body.append('slip', file);
+    const res = await fetch(base.replace(/\/_assistant$/, '/money/expenses/slip'), {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json', 'X-XSRF-TOKEN': csrf() },
+      body,
+    }).catch(() => null);
+    const data = ((await res?.json().catch(() => ({}))) ?? {}) as {
+      id?: string;
+      amount?: string;
+      vat?: string;
+      spent_on?: string;
+      category?: string;
+      note?: string;
+      message?: string;
+      errors?: Record<string, string[]>;
+    };
+    setUploading(false);
+    if (!res?.ok || !data.id) {
+      setError(
+        res?.status === 403 || res?.status === 404
+          ? __('Only people who look after the money can add expenses.')
+          : (Object.values(data.errors ?? {})[0]?.[0] ??
+              data.message ??
+              __('Couldn’t read the slip. Please try again.')),
+      );
+      return;
+    }
+    const what = [data.note, data.category, data.spent_on].filter(Boolean).join(', ');
+    const vat = data.vat ? `, ${__('VAT')} R${data.vat}` : '';
+    if (!data.amount) {
+      setQ(`${__('Add this expense from my till slip')} (${what}; slip ${data.id}): R`);
+      setTimeout(() => input.current?.focus(), 0);
+      return;
+    }
+    void ask(
+      `${__('Add this expense from my till slip')}: R${data.amount}${vat} (${what}; slip ${data.id})`,
+    );
   };
 
   const stopRecording = () => recorder.current?.state === 'recording' && recorder.current.stop();
@@ -549,6 +596,30 @@ export default function AskWurkPanel({
                     onClick={() => photoInput.current?.click()}
                   >
                     <Camera />
+                  </Button>
+                  <input
+                    ref={slipInput}
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    className="sr-only"
+                    tabIndex={-1}
+                    aria-hidden
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = '';
+                      if (file) void addSlip(file);
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    loading={uploading}
+                    aria-label={__('Add a till slip as an expense')}
+                    onClick={() => slipInput.current?.click()}
+                  >
+                    <Receipt />
                   </Button>
                   {canSpeak && (
                     <Button

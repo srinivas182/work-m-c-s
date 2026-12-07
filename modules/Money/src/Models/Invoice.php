@@ -36,6 +36,8 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property Carbon|null $last_reminded_at
  * @property bool $reminders_on
  * @property string|null $created_by
+ * @property bool $quote a quote waiting to be accepted (86)
+ * @property Carbon|null $accepted_at when the customer accepted the quote it was
  * @property Carbon $created_at
  */
 final class Invoice extends Model
@@ -49,11 +51,11 @@ final class Invoice extends Model
     protected function casts(): array
     {
         return ['lines' => 'array', 'issued_on' => 'date', 'due_on' => 'date', 'sent_at' => 'datetime', 'paid_at' => 'datetime', 'last_reminded_at' => 'datetime',
-            'reminders_on' => 'boolean', 'number' => 'integer', 'vat_bp' => 'integer', 'subtotal_cents' => 'integer', 'vat_cents' => 'integer', 'total_cents' => 'integer', 'reminders_sent' => 'integer', 'refunded_cents' => 'integer'];
+            'reminders_on' => 'boolean', 'quote' => 'boolean', 'accepted_at' => 'datetime', 'number' => 'integer', 'vat_bp' => 'integer', 'subtotal_cents' => 'integer', 'vat_cents' => 'integer', 'total_cents' => 'integer', 'reminders_sent' => 'integer', 'refunded_cents' => 'integer'];
     }
 
     public function label(): string
     {
-        return 'INV-'.str_pad((string) $this->number, 4, '0', STR_PAD_LEFT);
+        return ($this->quote ? 'QUO-' : 'INV-').str_pad((string) $this->number, 4, '0', STR_PAD_LEFT);
     }
 }

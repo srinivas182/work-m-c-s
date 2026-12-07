@@ -380,6 +380,11 @@ final readonly class Assistant implements AskWurk
             'write_post' => ['Write a post about our December specials and publish it on Friday at 8am'], // 81
             'review_page' => ['Check my home page for more bookings'], // 83
             'remember_rule' => ['Remember that we never discount on Saturdays'], // 84
+            'record_sale' => ['Sold braids to Thandi, R450 cash'], // 86
+            'send_invoice' => ['Send Sipho a quote for tiling the bathroom, R2 400'],
+            'add_expense' => ['I spent R350 on airtime today'],
+            'profit' => ['How much did I make this month?'],
+            'add_shift' => ['Lindiwe works Saturday 9 to 5'],
         ];
         $out = [];
         foreach (array_keys($this->toolsFor($user)) as $name) {

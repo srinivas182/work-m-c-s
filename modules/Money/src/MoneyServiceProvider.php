@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Messaging\Events\WurkWhatsAppReceived;
+use Wurk\Money\Assistant\AddExpenseTool;
+use Wurk\Money\Assistant\ProfitTool;
+use Wurk\Money\Assistant\SendInvoiceTool;
 use Wurk\Money\Console\DeadlineRemindersCommand;
 use Wurk\Money\Console\RemindInvoicesCommand;
 use Wurk\Money\Console\WeeklySummariesCommand;
@@ -18,6 +21,7 @@ use Wurk\Money\Support\Invoices;
 use Wurk\Money\Support\MoneyBook;
 use Wurk\Money\Support\WeeklySummary;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
+use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
 use Wurk\Platform\Contracts\MoneyOwed;
@@ -32,6 +36,11 @@ final class MoneyServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        $this->callAfterResolving(AssistantTools::class, function (AssistantTools $t): void { // 86: run the money by voice
+            $t->register(SendInvoiceTool::class);
+            $t->register(AddExpenseTool::class);
+            $t->register(ProfitTool::class);
+        });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'money');
         // Who owes me (23.5a): invoices sent and not yet paid.
         // Home's "Needs you now" (26.3): what customers owe, with "Paid: cash" right there when it can be settled in person.

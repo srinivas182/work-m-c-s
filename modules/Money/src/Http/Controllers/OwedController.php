@@ -33,7 +33,7 @@ final class OwedController
             'invoices' => Invoice::query()->orderByDesc('number')->limit(50)->get()->map(fn (Invoice $i) => [
                 'id' => $i->id, 'label' => $i->label(), 'customer' => $i->customer_name, 'total_cents' => $i->total_cents, 'status' => $i->status,
                 'due_on' => $i->due_on->toDateString(), 'overdue' => $i->status === 'sent' && $i->due_on->isPast() && ! $i->due_on->isToday(),
-                'sent_by' => $i->sent_by, 'reminders_sent' => $i->reminders_sent, 'reminders_on' => $i->reminders_on, 'paid_how' => $i->paid_how, 'refunded_cents' => $i->refunded_cents,
+                'sent_by' => $i->sent_by, 'reminders_sent' => $i->reminders_sent, 'reminders_on' => $i->reminders_on, 'paid_how' => $i->paid_how, 'refunded_cents' => $i->refunded_cents, 'quote' => $i->quote,
                 'link' => $this->invoices->link($i), 'whatsapp' => 'https://wa.me/'.ltrim((string) $i->customer_phone, '+').'?text='.rawurlencode($this->invoices->words($i, false)),
                 'has_phone' => $i->customer_phone !== null,
             ])->all(),
@@ -50,7 +50,7 @@ final class OwedController
             'customer_name' => ['required', 'string', 'max:120'], 'customer_phone' => ['nullable', 'string', 'max:30'], 'customer_email' => ['nullable', 'email:rfc', 'max:255'],
             'lines' => ['required', 'array', 'min:1', 'max:'.Invoices::MAX_LINES], 'lines.*.description' => ['required', 'string', 'max:200'],
             'lines.*.quantity' => ['required', 'integer', 'min:1', 'max:10000'], 'lines.*.unit' => ['required', 'numeric', 'min:0.01', 'max:1000000'],
-            'due_on' => ['required', 'date_format:Y-m-d'], 'vat' => ['boolean'], 'vat_number' => ['nullable', 'string', 'max:30'], 'send' => ['boolean'],
+            'due_on' => ['required', 'date_format:Y-m-d'], 'vat' => ['boolean'], 'vat_number' => ['nullable', 'string', 'max:30'], 'send' => ['boolean'], 'quote' => ['boolean'],
         ], ['lines.*.unit.min' => 'Each line needs a price.']);
         $by = (string) $request->user()?->getAuthIdentifier();
         $invoice = $this->invoices->create($data, $by);

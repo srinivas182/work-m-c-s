@@ -23,8 +23,8 @@
 <body>
 <main>
   <p>{{ $business }}@if (($badge['verified'] ?? false)) · <a href="{{ $badge['url'] }}" rel="noopener">{{ $badge['registered'] ? __('Verified by WURK · Registered business') : __('Verified by WURK') }}</a>@endif</p>
-  <h1>{{ __('Invoice :number', ['number' => $label]) }}</h1>
-  <p>{{ __('For :customer · issued :issued · due :due', ['customer' => $customer, 'issued' => $issued, 'due' => $due]) }}@if ($vatNumber) · {{ __('VAT number :number', ['number' => $vatNumber]) }}@endif</p>
+  <h1>{{ $quote ? __('Quote :number', ['number' => $label]) : __('Invoice :number', ['number' => $label]) }}</h1>
+  <p>{{ $quote ? __('For :customer · issued :issued · valid until :due', ['customer' => $customer, 'issued' => $issued, 'due' => $due]) : __('For :customer · issued :issued · due :due', ['customer' => $customer, 'issued' => $issued, 'due' => $due]) }}@if ($vatNumber) · {{ __('VAT number :number', ['number' => $vatNumber]) }}@endif</p>
   @if ($paid)<p><span class="status paid">{{ __('Paid :date', ['date' => $paidOn]) }}</span></p>@elseif ($void)<p><span class="status">{{ __('Cancelled') }}</span></p>@endif
   <table>
     <thead><tr><th>{{ __('Item') }}</th><th class="n">{{ __('Qty') }}</th><th class="n">{{ __('Amount') }}</th></tr></thead>
@@ -42,7 +42,15 @@
     </tbody>
   </table>
   @if ($message)<p role="status">{{ $message }}</p>@endif
-  @if (! $paid && ! $void)
+  @if ($quote && ! $void)
+    @if ($expired)
+      <p>{{ __('This quote has expired. Please ask :business for a new one.', ['business' => $business]) }}</p>
+    @else
+      <form method="post" action="{{ $acceptUrl }}">
+        <button type="submit">{{ __('Accept quote') }}</button>
+      </form>
+    @endif
+  @elseif (! $paid && ! $void)
     @if ($canPayOnline)
       <form method="post" action="{{ $payUrl }}">
         <button type="submit">{{ __('Pay :amount', ['amount' => $total]) }}</button>

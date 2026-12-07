@@ -58,6 +58,8 @@ final readonly class Sales implements SalesTotals
             if (($d['contact_id'] ?? null) !== null) { // proven by their code: exactly this customer
                 $this->contacts->link($d['contact_id'], 'sale', $sale->id, $d['branch_id'], $summary);
                 $contact = $d['contact_id'];
+            } elseif (trim((string) $d['name']) === '' && ($d['phone'] ?? null) === null && ($d['email'] ?? null) === null) {
+                $contact = null; // a walk-in (86: recorded by voice with nobody named) — no nameless contact
             } else {
                 $contact = $this->contacts->remember($d['name'], $d['phone'], $d['email'], 'sale', $sale->id, $d['branch_id'], $summary);
             }

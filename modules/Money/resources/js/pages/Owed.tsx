@@ -25,7 +25,9 @@ interface InvoiceRow {
   label: string;
   customer: string;
   total_cents: number;
-  status: 'draft' | 'sent' | 'paid' | 'void';
+  status: 'draft' | 'sent' | 'quote' | 'paid' | 'void';
+  /** A quote the customer accepts first (Sprint 86). */
+  quote: boolean;
   due_on: string;
   overdue: boolean;
   sent_by: string | null;
@@ -209,6 +211,7 @@ function NewInvoice({ today, tax }: { today: string; tax: Props['tax'] }) {
     vat: false,
     vat_number: '',
     send: true,
+    quote: false,
   });
   const errors = form.errors as Record<string, string | undefined>;
   const total =
@@ -299,7 +302,10 @@ function NewInvoice({ today, tax }: { today: string; tax: Props['tax'] }) {
         </Button>
       </fieldset>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={__('Due on')} error={form.errors.due_on}>
+        <Field
+          label={form.data.quote ? __('Valid until') : __('Due on')}
+          error={form.errors.due_on}
+        >
           <Input
             type="date"
             value={form.data.due_on}
@@ -307,6 +313,14 @@ function NewInvoice({ today, tax }: { today: string; tax: Props['tax'] }) {
           />
         </Field>
         <div className="grid content-end gap-2 text-sm">
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={form.data.quote}
+              onChange={(e) => form.setData('quote', e.target.checked)}
+            />
+            {__('It’s a quote — the customer accepts it first')}
+          </label>
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
@@ -447,8 +461,12 @@ export default function Owed({
                           : i.status === 'void'
                             ? 'Cancelled'
                             : i.status === 'draft'
-                              ? 'Draft'
-                              : `${i.overdue ? 'Overdue' : 'Due'} ${i.due_on}${i.reminders_sent > 0 ? ` · ${i.reminders_sent} reminder${i.reminders_sent === 1 ? '' : 's'}` : ''}`}
+                              ? i.quote
+                                ? __('Draft quote')
+                                : 'Draft'
+                              : i.status === 'quote'
+                                ? __('Quote sent · valid until :date', { date: i.due_on })
+                                : `${i.overdue ? 'Overdue' : 'Due'} ${i.due_on}${i.reminders_sent > 0 ? ` · ${i.reminders_sent} reminder${i.reminders_sent === 1 ? '' : 's'}` : ''}`}
                       </span>
                     </p>
                     {i.status === 'paid' && (
@@ -456,9 +474,9 @@ export default function Owed({
                         <RefundInvoice invoice={i} methods={refundMethods} />
                       </div>
                     )}
-                    {(i.status === 'draft' || i.status === 'sent') && (
+                    {(i.status === 'draft' || i.status === 'sent' || i.status === 'quote') && (
                       <div className="flex flex-wrap gap-2">
-                        {i.status === 'draft' ? (
+                        {i.status === 'quote' ? null : i.status === 'draft' ? (
                           <Button
                             size="sm"
                             aria-label={`Send ${i.label}`}
@@ -496,11 +514,13 @@ export default function Owed({
                         >
                           {__('Copy link')}
                         </Button>
-                        <PaidButton
-                          path={`/money/invoices/${i.id}/paid`}
-                          label={i.label}
-                          methods={paidMethods}
-                        />
+                        {!i.quote && (
+                          <PaidButton
+                            path={`/money/invoices/${i.id}/paid`}
+                            label={i.label}
+                            methods={paidMethods}
+                          />
+                        )}
                         {i.status === 'sent' && (
                           <label className="flex items-center gap-2">
                             <input
