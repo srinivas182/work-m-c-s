@@ -18,6 +18,7 @@ use Wurk\Crm\Contracts\LeadBook;
 use Wurk\Crm\Contracts\PurchaseMade;
 use Wurk\Crm\Contracts\PurchaseRefunded;
 use Wurk\Crm\Contracts\Takings;
+use Wurk\Crm\Growth\WinBackFinder;
 use Wurk\Crm\Models\Contact;
 use Wurk\Crm\Reports\CustomersSection;
 use Wurk\Crm\Reports\LeadsSection;
@@ -25,9 +26,11 @@ use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Leads;
 use Wurk\Crm\Support\MarketingAudiences;
 use Wurk\Crm\Support\SignedCustomerIdentity;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DataExports;
+use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Support\ReportPeriod;
@@ -48,6 +51,9 @@ final class CrmServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        // 87: money waiting with customers not seen in 60 days — for the people who send campaigns.
+        $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('win_back',
+            fn () => Gate::allows('campaigns.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing') ? app(WinBackFinder::class)->find() : null));
         // Recently deleted (16.6c): customers — after 30 days their details are erased, as for a customer's own request.
         $this->callAfterResolving(RecentlyDeleted::class, fn (RecentlyDeleted $d) => $d->register('customers', 'Customers', 'contacts.manage',
             fn (\DateTimeInterface $since) => Contact::onlyTrashed()->whereNull('erased_at')->where('deleted_at', '>', $since)->orderByDesc('deleted_at')->get()

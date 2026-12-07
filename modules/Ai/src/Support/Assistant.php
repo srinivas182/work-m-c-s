@@ -385,6 +385,7 @@ final readonly class Assistant implements AskWurk
             'add_expense' => ['I spent R350 on airtime today'],
             'profit' => ['How much did I make this month?'],
             'add_shift' => ['Lindiwe works Saturday 9 to 5'],
+            'money_finders' => ['Where can I find more money this week?'], // 87
         ];
         $out = [];
         foreach (array_keys($this->toolsFor($user)) as $name) {

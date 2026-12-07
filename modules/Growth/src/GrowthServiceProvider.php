@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Wurk\Growth;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Wurk\Growth\Assistant\MoneyFindersTool;
 use Wurk\Growth\Console\BriefCommand;
 use Wurk\Growth\Console\CoachCommand;
 use Wurk\Growth\Support\DailyBrief;
+use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\HouseRules;
 use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\TodayList;
@@ -31,8 +33,10 @@ final class GrowthServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(TodayList::class, function (TodayList $t): void {
             $t->register('brief', 5, fn (string $identityId) => app(DailyBrief::class)->section($identityId));
             $t->register('quick_wins', 8, fn (string $identityId) => app(DailyBrief::class)->quickWinsSection($identityId));
+            $t->register('money_finders', 9, fn (string $identityId) => app(DailyBrief::class)->findersSection($identityId)); // 87
             $t->register('wurk_results', 950, fn (string $identityId) => app(DailyBrief::class)->resultsSection($identityId));
         });
+        $this->callAfterResolving(AssistantTools::class, fn (AssistantTools $t) => $t->register(MoneyFindersTool::class)); // 87: "where can I make more money?"
         $this->callAfterResolving(QuickWins::class, function (QuickWins $w): void {
             $w->register('review_page', 30, ['title' => __('Let WURK check your home page'), 'detail' => __('Ideas that bring more customers, each with why. You choose which go live.'),
                 'ask' => __('Review my home page and suggest changes to get more customers.')]);

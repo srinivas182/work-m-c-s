@@ -19,6 +19,7 @@ use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\LoyaltyCards;
+use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\NextOpening;
@@ -51,6 +52,7 @@ use Wurk\Platform\Support\ExportRegistry;
 use Wurk\Platform\Support\FinishedVisitsRegistry;
 use Wurk\Platform\Support\HealthRegistry;
 use Wurk\Platform\Support\MetricsRegistry;
+use Wurk\Platform\Support\MoneyFindersRegistry;
 use Wurk\Platform\Support\MoneyOwedRegistry;
 use Wurk\Platform\Support\NeedsYouRegistry;
 use Wurk\Platform\Support\NoBusinessFacts;
@@ -87,6 +89,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(TodayList::class, TodayRegistry::class); // 26.2: the team's Today
         $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
         $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins
+        $this->app->singleton(MoneyFinders::class, MoneyFindersRegistry::class); // 87: money waiting to be found
         $this->app->singleton(NeedsYouNow::class, NeedsYouRegistry::class); // 26.3: Home's "Needs you now"
         $this->app->singleton(TeamHours::class, TeamHoursRegistry::class); // 26.4: the roster
         $this->app->singleton(TeamTakings::class, TeamTakingsRegistry::class); // 26.4: commission

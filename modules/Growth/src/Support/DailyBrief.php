@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use Throwable;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Crm\Contracts\Takings;
+use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
@@ -130,7 +131,7 @@ final readonly class DailyBrief
             $items[] = self::item('needs', trans_choice('{1} 1 thing needs you|[2,*] :count things need you', $waiting, ['count' => $waiting]),
                 __('Deposits, chats, orders and more, each with its button.'), $this->link('tenant.home'));
         }
-        $next = $this->nextStep((int) ($yesterday['tomorrow_bookings'] ?? -1), $now);
+        $next = $this->nextStep((int) ($yesterday['tomorrow_bookings'] ?? -1), $now, $this->bestFinding());
         $items[] = self::item('next', __('One thing to do today'), $next['why'], null, [['label' => $next['label'], 'url' => '', 'data' => [], 'tone' => 'primary', 'ask' => $next['ask']]]);
 
         return ['title' => __('Good morning — your day'), 'items' => $items];
@@ -164,16 +165,20 @@ final readonly class DailyBrief
     }
 
     /**
-     * One thing to do, worked out from the day: a quiet day gets a special; otherwise it rotates through the habits that
-     * bring customers back, so it's fresh every morning.
+     * One thing to do, worked out from the day: a quiet day gets a special; otherwise the most valuable money waiting to
+     * be found that Ask WURK can go after (Sprint 87); otherwise it rotates through the habits that bring customers back.
      *
+     * @param  array{key: string, title: string, detail: string, cents: int, label: string, ask: string|null, url: string|null}|null  $finding
      * @return array{label: string, why: string, ask: string}
      */
-    public function nextStep(int $bookingsToday, CarbonImmutable $now): array
+    public function nextStep(int $bookingsToday, CarbonImmutable $now, ?array $finding = null): array
     {
         if ($bookingsToday >= 0 && $bookingsToday <= 2) {
             return ['label' => __('Write today’s special'), 'why' => __('Today is quiet. A special on your website and WhatsApp status brings people in.'),
                 'ask' => __('Today is quiet. Write a special for today and post it on my website.')];
+        }
+        if ($finding !== null && $finding['ask'] !== null) {
+            return ['label' => $finding['label'], 'why' => $finding['title'].'. '.$finding['detail'], 'ask' => $finding['ask']];
         }
         $ideas = [
             ['label' => __('Check my home page'), 'why' => __('WURK reads your home page and suggests changes that bring more customers.'),
@@ -185,6 +190,41 @@ final readonly class DailyBrief
         ];
 
         return $ideas[$now->dayOfYear % count($ideas)];
+    }
+
+    /**
+     * Money waiting for you (Sprint 87): what the modules found, most valuable first, each with its one tap.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function findersSection(string $identityId): ?array
+    {
+        if ($this->isFor($identityId) === null) {
+            return null;
+        }
+        $found = array_slice(app(MoneyFinders::class)->all(), 0, 5);
+        if ($found === []) {
+            return null;
+        }
+        $total = array_sum(array_column($found, 'cents'));
+
+        return ['title' => $total > 0 ? __('Money waiting for you — about :amount', ['amount' => Money::format($total)]) : __('Money waiting for you'),
+            'items' => array_map(fn (array $f) => self::item('find:'.$f['key'], $f['title'], $f['detail'], null, [$f['ask'] !== null
+                ? ['label' => $f['label'], 'url' => '', 'data' => [], 'tone' => 'primary', 'ask' => $f['ask']]
+                : ['label' => $f['label'], 'url' => (string) $f['url'], 'data' => [], 'tone' => 'primary', 'link' => true]],
+                $f['cents'] > 0 ? Money::format($f['cents']) : null), $found)];
+    }
+
+    /** @return array{key: string, title: string, detail: string, cents: int, label: string, ask: string|null, url: string|null}|null the most valuable finding Ask WURK can go after */
+    public function bestFinding(): ?array
+    {
+        foreach (app(MoneyFinders::class)->all() as $f) {
+            if ($f['ask'] !== null) {
+                return $f;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -288,7 +328,7 @@ final readonly class DailyBrief
             if ($waiting > 0) {
                 $parts[] = trans_choice('{1} 1 thing needs you|[2,*] :count things need you', $waiting, ['count' => $waiting]);
             }
-            $parts[] = __('One thing to do: :what', ['what' => $this->nextStep((int) ($f['tomorrow_bookings'] ?? -1), $now)['label']]);
+            $parts[] = __('One thing to do: :what', ['what' => $this->nextStep((int) ($f['tomorrow_bookings'] ?? -1), $now, $this->bestFinding())['label']]);
             $this->push(__('Your day at :business', ['business' => $this->context->current()->displayName()]), implode(' · ', $parts));
             $sent[] = 'morning';
             if ($now->isMonday() && $this->claim('weekly', $now)) {
