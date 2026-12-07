@@ -368,6 +368,7 @@ final readonly class Assistant implements AskWurk
             'mark_order_paid' => ['Mark order 1042 paid cash'],
             'change_website' => ['Change my braids price to R350 on my website'], // 79
             'add_website_page' => ['Add a page about our wedding packages'],
+            'write_post' => ['Write a post about our December specials and publish it on Friday at 8am'], // 81
         ];
         $out = [];
         foreach (array_keys($this->toolsFor($user)) as $name) {

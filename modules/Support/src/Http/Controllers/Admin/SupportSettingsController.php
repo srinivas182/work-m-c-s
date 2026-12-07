@@ -37,8 +37,10 @@ final class SupportSettingsController
             'business_hours.days' => ['required', 'array', 'min:1'],
             'business_hours.days.*' => ['integer', 'between:1,7'],
             'inbox_email' => ['nullable', 'email', 'max:160'],
+            'ai_answers' => ['sometimes', 'boolean'], // 81
         ], ['business_hours.end.gt' => 'Closing must be after opening.']);
         $d['business_hours']['tz'] = $this->targets->all()['business_hours']['tz'];
+        $d['ai_answers'] = (bool) ($d['ai_answers'] ?? $this->targets->all()['ai_answers']);
         $d['business_hours']['days'] = array_values(array_unique(array_map('intval', $d['business_hours']['days'])));
         $this->targets->save($d, (string) $request->user()?->getAuthIdentifier());
 

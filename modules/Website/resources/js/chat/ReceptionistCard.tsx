@@ -21,6 +21,8 @@ export interface ReceptionistProps {
     languages: string[];
     person_hours: string;
     away: string;
+    /** Sprint 81: what it answers by itself. */
+    topics?: string[];
   };
   can: Record<May, boolean>;
   languages: Record<string, string>;
@@ -42,6 +44,13 @@ const MAY: [May, string, string][] = [
   ],
   ['order', 'Help customers order from the shop', 'It sends a link to check out on your website.'],
 ];
+
+const TOPICS: [string, string][] = [
+  ['prices', 'Prices and services'],
+  ['hours', 'Opening hours, address and directions'],
+  ['other', 'Other questions about the business'],
+];
+const TOPIC_KEYS = TOPICS.map(([k]) => k);
 
 /** Website → Chat: the AI receptionist (Sprint 19.4a) — what it may do, how it sounds, its monthly limit, and "Try it". */
 export function ReceptionistCard({ r, base }: { r: ReceptionistProps; base: string }) {
@@ -133,6 +142,28 @@ export function ReceptionistCard({ r, base }: { r: ReceptionistProps; base: stri
                 </span>
               </label>
             ))}
+          </fieldset>
+          {/* Sprint 81: the owner decides what it answers by itself. */}
+          <fieldset className="grid gap-2">
+            <legend className="text-sm font-medium">{__('It answers by itself about')}</legend>
+            {TOPICS.map(([key, label]) => (
+              <label key={key} className="flex items-start gap-2 text-sm">
+                <Checkbox
+                  className="mt-0.5"
+                  checked={(f.data.topics ?? TOPIC_KEYS).includes(key)}
+                  onCheckedChange={(on) => {
+                    const now = f.data.topics ?? TOPIC_KEYS;
+                    f.setData('topics', on === true ? [...now, key] : now.filter((t) => t !== key));
+                  }}
+                />
+                {label}
+              </label>
+            ))}
+            <p className="text-fg-muted text-sm">
+              {__(
+                'Anything you switch off goes straight to you. Complaints and refunds always come to a person.',
+              )}
+            </p>
           </fieldset>
           <fieldset className="grid gap-2">
             <legend className="text-sm font-medium">{__('How it sounds')}</legend>

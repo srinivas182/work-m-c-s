@@ -13,6 +13,7 @@ use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Ai\PostWriter;
 use Wurk\Website\Models\Page;
+use Wurk\Website\Support\ScheduledPublishing;
 
 /** Website → Posts (Sprint 32): ideas, a post written by WURK AI as a draft to check, and a draft every week if wanted. */
 final readonly class PostsController
@@ -32,10 +33,12 @@ final readonly class PostsController
             }
         }
 
+        $posts = Page::query()->where('kind', 'post')->orderByRaw('posted_at is null desc')->orderByDesc('posted_at')->orderByDesc('created_at')->get();
+        $scheduled = app(ScheduledPublishing::class)->forPages(array_values(array_map('strval', $posts->pluck('id')->all()))); // 81
+
         return Inertia::render('Website::Posts', [
-            'posts' => Page::query()->where('kind', 'post')->orderByRaw('posted_at is null desc')->orderByDesc('posted_at')->orderByDesc('created_at')->get()
-                ->map(fn (Page $p) => ['id' => $p->id, 'title' => $p->title, 'slug' => $p->slug, 'published' => $p->published_version_id !== null,
-                    'date' => ($p->posted_at ?? $p->created_at)?->toIso8601String()])->all(),
+            'posts' => $posts->map(fn (Page $p) => ['id' => $p->id, 'title' => $p->title, 'slug' => $p->slug, 'published' => $p->published_version_id !== null,
+                'date' => ($p->posted_at ?? $p->created_at)?->toIso8601String(), 'scheduled_at' => $scheduled[$p->id] ?? null])->all(),
             'settings' => $this->writer->settings(),
             'ideas' => $ideas,
             'ideasError' => $ideasError,
@@ -58,7 +61,8 @@ final readonly class PostsController
             return back()->with('warning', 'The post came back too short to use. Try a more specific topic.');
         }
 
-        return redirect()->route('tenant.website.editor', ['page' => $page->id])->with('status', 'Your post is ready to check. Change anything, then publish it.');
+        // 81: straight to Easy edit, where they tap to change anything, then publish now or later.
+        return redirect()->route('tenant.website.easy', ['page' => $page->id])->with('status', 'Your post is ready to check. Change anything, then publish it now or later.');
     }
 
     public function settings(Request $request): RedirectResponse

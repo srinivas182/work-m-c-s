@@ -19,6 +19,7 @@ use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Contracts\ReceptionistRefused;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\ChatAnswer;
 use Wurk\Website\Models\ChatHandoff;
@@ -95,6 +96,7 @@ final class WebsiteChatController
             'languages' => ['required', 'array', 'min:1'], 'languages.*' => ['string', Rule::in(array_keys(Receptionist::LANGUAGES))],
             'person_hours' => ['nullable', 'string', 'max:160'],
             'monthly_cap' => ['required', 'integer', 'min:0', 'max:100000'],
+            'topics' => ['sometimes', 'array'], 'topics.*' => ['string', Rule::in(array_keys(Receptionist::TOPICS))], // 81
         ], ['languages.required' => 'Choose at least one language.']);
         if ($d['enabled'] && ! $this->bot->settings()['enabled']) {
             throw ValidationException::withMessages(['enabled' => 'Switch the chat on first (Settings above): the assistant answers in it.']);
@@ -105,6 +107,7 @@ final class WebsiteChatController
         $this->receptionist->save([
             'enabled' => (bool) $d['enabled'], 'whatsapp' => (bool) ($d['whatsapp'] ?? false), 'away' => trim((string) ($d['away'] ?? '')), 'may' => array_values(array_unique($d['may'])), 'tone' => $d['tone'], 'greeting' => trim($d['greeting']),
             'languages' => array_values(array_unique($d['languages'])), 'person_hours' => trim((string) ($d['person_hours'] ?? '')), 'monthly_cap' => (int) $d['monthly_cap'],
+            ...(isset($d['topics']) ? ['topics' => array_values(array_unique($d['topics']))] : []),
         ]);
         $this->audit->record('website.receptionist_settings', 'site', $this->context->id(), ['enabled' => (bool) $d['enabled'], 'whatsapp' => (bool) ($d['whatsapp'] ?? false), 'may' => $d['may'], 'monthly_cap' => (int) $d['monthly_cap']]);
 
@@ -249,6 +252,17 @@ final class WebsiteChatController
         $chats->reply($c, trim((string) ($d['text'] ?? '')), $request->file('file'), (string) $request->user()?->getAuthIdentifier(), $whatsapp, $scanner);
 
         return back()->with('status', 'Sent on WhatsApp.');
+    }
+
+    /** Sprint 81: a reply for the team to check, edit and send — from the business's own facts and answers. */
+    public function suggest(string $conversation): JsonResponse
+    {
+        $c = ReceptionistConversation::query()->where('channel', '!=', Receptionist::TRY)->whereKey($conversation)->firstOrFail();
+        try {
+            return new JsonResponse(['text' => $this->receptionist->suggest($c)]);
+        } catch (ReceptionistRefused $e) {
+            return new JsonResponse(['message' => $e->getMessage()], 422);
+        }
     }
 
     /** After the 24-hour window: the business's approved follow-up message (21.2). */

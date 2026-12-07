@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\PeopleDirectory;
 use Wurk\Messaging\Contracts\WurkWhatsApp;
+use Wurk\Support\Jobs\AnswerTicketFromHelp;
 use Wurk\Support\Mail\TicketMail;
 use Wurk\Support\Models\SupportAttachment;
 use Wurk\Support\Models\SupportMessage;
@@ -25,6 +26,9 @@ final readonly class Tickets
 {
     /** Where a ticket opened from the WhatsApp help line says it came from (25.6). */
     public const HELP_LINE = 'WhatsApp help line';
+
+    /** Sprint 81: who wrote an answer from the help centre (not a person). */
+    public const AI_AUTHOR = '00000000000000000000000000';
 
     public function __construct(
         private SupportTargets $targets,
@@ -55,6 +59,9 @@ final readonly class Tickets
         $this->addMessage($ticket, 'business', $by, $body, $files);
         $this->audit->record('support.ticket_opened', 'support_ticket', $ticket->id, ['number' => $ticket->number]);
         $this->tellWurk($ticket, "New ticket {$ticket->reference()} from {$this->business($ticket)}: {$ticket->subject}", $body);
+        if (($context['page'] ?? null) !== self::HELP_LINE) {
+            AnswerTicketFromHelp::dispatch($ticket->id)->afterCommit(); // 81: how-to questions answered from the help centre
+        }
 
         return $ticket;
     }
@@ -81,6 +88,23 @@ final readonly class Tickets
         if ($ticket->page === self::HELP_LINE) {
             $this->whatsAppReply($ticket, $body);
         }
+    }
+
+    /**
+     * Sprint 81: an answer from the help centre, marked as WURK AI's. The ticket waits for the business; if it doesn't
+     * help, their reply opens it again for a person (and the first-reply target still counts a person's reply).
+     *
+     * @param  list<array{title: string, url: string}>  $sources
+     */
+    public function answerFromHelp(SupportTicket $ticket, string $answer, array $sources): void
+    {
+        $body = $answer
+            .($sources === [] ? '' : "\n\nFrom the help centre:\n".implode("\n", array_map(fn (array $s) => '• '.$s['title'].': '.$s['url'], array_slice($sources, 0, 3))))
+            ."\n\n— WURK AI, from the help centre. Not what you needed? Reply here and a person from WURK will pick it up.";
+        $this->addMessage($ticket, 'ai', self::AI_AUTHOR, $body, []);
+        $ticket->update(['status' => 'pending', 'last_activity_at' => now()]);
+        $this->audit->record('support.answered_from_help', 'support_ticket', $ticket->id, ['number' => $ticket->number], ['platform' => true]);
+        $this->tellBusiness($ticket, "An answer to: {$ticket->subject} ({$ticket->reference()})", [$body, '', 'Reply from your back office if you still need help.']);
     }
 
     /**

@@ -15,6 +15,7 @@ use Wurk\Website\Models\Page;
 use Wurk\Website\Models\PageVersion;
 use Wurk\Website\Support\Menus;
 use Wurk\Website\Support\Pages;
+use Wurk\Website\Support\ScheduledPublishing;
 use Wurk\Website\Support\SiteCheck;
 
 /**
@@ -42,16 +43,19 @@ final class EasyEditController
             'published' => $model->published_version_id !== null,
             'unpublishedChanges' => $live === null || json_decode($live, true) !== json_decode($model->draft, true),
             'canPublish' => (bool) $request->user()?->can('website.publish'),
+            'scheduledAt' => app(ScheduledPublishing::class)->when($model->id)?->toIso8601String(), // 81
+            'kind' => $model->kind,
             'businessName' => $context->current()->displayName(),
             'branding' => $site->branding,
             'menus' => app(Menus::class)->resolve($site),
             'products' => app(ProductCatalog::class)->published(),
-            'pages' => Page::query()->where('kind', 'page')->orderBy('position')->get(['id', 'title', 'is_home'])->toArray(),
+            'pages' => Page::query()->where(fn ($q) => $q->where('kind', 'page')->orWhereKey($model->id))->orderBy('position')->get(['id', 'title', 'is_home'])->toArray(),
             'urls' => [
                 'pages' => route('tenant.website.pages', [], false),
                 'easy' => route('tenant.website.easy', [], false),
                 'draft' => $base.'/draft',
                 'publish' => $base.'/publish',
+                'schedule' => $base.'/schedule',
                 'photos' => route('tenant.website.photos', [], false),
                 'advanced' => route('tenant.website.editor', ['page' => $model->id], false),
                 'check' => route('tenant.website.check', [], false),

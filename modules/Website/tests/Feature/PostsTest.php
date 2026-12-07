@@ -53,10 +53,10 @@ beforeEach(function () {
     app()->instance(PushNotifications::class, $push);
 });
 
-it('writes a post as a draft page and opens it in the editor; nothing published', function () {
+it('writes a post as a draft page and opens it in Easy edit; nothing published', function () {
     $r = $this->actingAs($this->owner)->post($this->app('/glow-salon/website/posts'), ['topic' => 'How to make braids last longer']);
     $page = ($this->in)(fn () => Page::query()->where('kind', 'post')->firstOrFail());
-    $r->assertRedirect(route('tenant.website.editor', ['tenant' => 'glow-salon', 'page' => $page->id]));
+    $r->assertRedirect(route('tenant.website.easy', ['tenant' => 'glow-salon', 'page' => $page->id])); // 81
 
     $types = array_column((array) json_decode($page->draft, true)['blocks'], 'type');
     expect($page->published_version_id)->toBeNull()->and($page->slug)->toBe('how-to-make-braids-last-longer')
