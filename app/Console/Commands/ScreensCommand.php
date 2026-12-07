@@ -49,7 +49,7 @@ final class ScreensCommand extends Command
         'records.public.file' => 'file', 'tenant.records.file' => 'file', 'admin.support.file' => 'file', 'tenant.support.file' => 'file', 'tenant.website.enquiries.file' => 'file',
         'admin.businesses.check-handle' => 'JSON', 'signup.check-handle' => 'JSON', 'tenant.contacts.search' => 'JSON', 'tenant.campaigns.estimate' => 'JSON',
         'tenant.sales.find' => 'JSON', 'tenant.billing.change.quote' => 'JSON', 'tenant.website.ai.quote' => 'JSON', 'tenant.website.draft' => 'JSON',
-        'tenant.assistant' => 'JSON for Ask WURK', 'website.public.chat' => 'JSON for the chat widget', 'marketing.sales' => 'JSON for WURK’s sales chat (19.5)', 'tenant.website.versions' => 'JSON for the editor',
+        'tenant.assistant' => 'JSON for Ask WURK', 'tenant.assistant.rules' => 'JSON for Ask WURK’s house rules (84)', 'website.public.chat' => 'JSON for the chat widget', 'marketing.sales' => 'JSON for WURK’s sales chat (19.5)', 'tenant.website.versions' => 'JSON for the editor',
         'tenant.website.photos' => 'JSON for the photo picker', 'tenant.website.setup.photo' => 'image: a photo found online, for its thumbnail (23.2)',
         'tenant.website.share.status' => 'image: a WhatsApp Status picture (23.3)', 'tenant.website.share.poster' => 'PDF: a poster or table card (23.3)',
         'agent.onboard.show' => 'needs a business being set up (covered by the Agents feature tests, 23.4)', 'agent.onboard.paid' => 'redirect back from the payment provider',

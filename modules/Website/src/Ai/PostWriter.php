@@ -7,6 +7,7 @@ namespace Wurk\Website\Ai;
 use Wurk\Ai\Contracts\Ai;
 use Wurk\Ai\Contracts\AiUnavailable;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Platform\Contracts\HouseRules;
 use Wurk\Platform\Support\ArticleText;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\Page;
@@ -67,7 +68,8 @@ final readonly class PostWriter
     public function write(string $topic, ?string $by): ?Page
     {
         $system = 'You write blog posts for a small business’s own website, as the business ("we"), for its customers. Mention only services, '
-            .'prices and details given below; invite readers to book or get in touch at the end. '.ArticleText::rules();
+            .'prices and details given below; invite readers to book or get in touch at the end. '.ArticleText::rules()
+            ."\n".app(HouseRules::class)->forPrompt(); // 84
         $article = ArticleText::fromAi($this->ai->run('content', $system, 'Topic: '.mb_substr($topic, 0, 200)."\n".$this->about(), 5000, $this->context->id()));
         if ($article === null) {
             return null;
