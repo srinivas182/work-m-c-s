@@ -25,6 +25,7 @@ interface PushNotifications
         'deadline' => 'Tax and paperwork deadlines', // 37
         'stock' => 'Stock running low', // 38
         'funding' => 'Funding requests', // 39
+        'brief' => 'Morning brief and end-of-day check', // 85
     ];
 
     /**

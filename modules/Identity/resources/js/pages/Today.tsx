@@ -5,6 +5,7 @@ import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { askWurk } from '@/components/AskWurk';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -13,6 +14,10 @@ interface Action {
   url: string;
   data: Record<string, unknown>;
   tone: 'primary' | 'secondary' | 'danger';
+  /** Sprint 85: opens Ask WURK with these words, instead of posting. */
+  ask?: string;
+  /** Opens the page, instead of posting. */
+  link?: boolean;
 }
 interface Item {
   id: string;
@@ -40,12 +45,22 @@ const variant = (tone: Action['tone']) =>
 
 /**
  * Today (Sprint 26.2): where the WURK app opens. What this person has to do today — their next bookings, chats
- * waiting, orders to pack — each with its buttons, big enough for a thumb. Works with lite mode: on a weak signal,
+ * waiting, orders to pack — each with its buttons, big enough for a thumb. Sprint 85: it opens with the brief (the day
+ * ahead, or from 17:00 how the day went), the first week's quick wins and what WURK brought this week; some buttons
+ * open Ask WURK with the words already in. Works with lite mode: on a weak signal,
  * the buttons queue and send when the phone is back online.
  */
 export default function Today({ date, sections }: Props) {
   const [busy, setBusy] = useState<string | null>(null);
   const run = (key: string, a: Action) => {
+    if (a.ask) {
+      askWurk(a.ask);
+      return;
+    }
+    if (a.link) {
+      router.visit(a.url);
+      return;
+    }
     setBusy(key);
     router.post(a.url, a.data as Record<string, string>, {
       preserveScroll: true,

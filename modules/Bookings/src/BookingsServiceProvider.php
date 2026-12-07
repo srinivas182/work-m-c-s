@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Bookings;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
@@ -21,6 +22,7 @@ use Wurk\Bookings\Console\ExpireHoldsCommand;
 use Wurk\Bookings\Console\SendRemindersCommand;
 use Wurk\Bookings\Contracts\HealthPracticeStatus;
 use Wurk\Bookings\Digest\BookingsDigest;
+use Wurk\Bookings\Digest\BookingsResults;
 use Wurk\Bookings\Events\BookingCancelled;
 use Wurk\Bookings\Events\BookingConfirmed;
 use Wurk\Bookings\Events\BookingMoved;
@@ -71,12 +73,14 @@ use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
+use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Contracts\StarterBookings;
 use Wurk\Platform\Contracts\TeamHours;
 use Wurk\Platform\Contracts\TeamTakings;
 use Wurk\Platform\Contracts\TodayList;
+use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -187,6 +191,16 @@ final class BookingsServiceProvider extends ModuleServiceProvider
         }));
         $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('bookings', 100,
             fn (string $identityId) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(MyBookings::class)->section($identityId) : null)); // 26.2
+        // 85: bookings customers made themselves count towards what WURK brought; a new business adds its services first.
+        $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('bookings',
+            fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(BookingsResults::class)->between($from, $to) : []));
+        $this->callAfterResolving(QuickWins::class, function (QuickWins $w): void {
+            if (! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings')) {
+                return;
+            }
+            $w->register('services', 10, ['title' => __('Add your services and prices'), 'detail' => __('So customers can book online and WURK can quote them.'),
+                'url' => route('tenant.bookings.settings'), 'done' => fn (): bool => BookingService::query()->where('active', true)->where('price_cents', '>', 0)->exists()]);
+        });
         $this->callAfterResolving(AssistantTools::class, function (AssistantTools $t): void {
             $t->register(BookingsOnDayTool::class);
             $t->register(AddBookingHoursTool::class);

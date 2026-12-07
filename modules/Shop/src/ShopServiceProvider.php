@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Shop;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
@@ -29,6 +30,7 @@ use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Contracts\TodayList;
+use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Money\Money;
 use Wurk\Platform\Support\ReportPeriod;
@@ -38,6 +40,7 @@ use Wurk\Shop\Assistant\MarkOrderPaidTool;
 use Wurk\Shop\Console\DemoShopCommand;
 use Wurk\Shop\Console\ExpireOrdersCommand;
 use Wurk\Shop\Digest\ShopDigest;
+use Wurk\Shop\Digest\ShopResults;
 use Wurk\Shop\Listeners\MarkDeliveredOrders;
 use Wurk\Shop\Mail\OrderUpdateMail;
 use Wurk\Shop\Models\Order;
@@ -153,6 +156,9 @@ final class ShopServiceProvider extends ModuleServiceProvider
                 'actions' => [$o->status === 'paid' ? ['label' => __('Packed'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'packed'], 'tone' => 'primary']
                     : ['label' => __('Collected'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'done'], 'tone' => 'primary']]])->all());
         }));
+        // 85: online orders count towards what WURK brought.
+        $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('shop',
+            fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop') ? app(ShopResults::class)->between($from, $to) : []));
         // Today (26.2): paid orders still to pack, for the people who handle orders (only their branches').
         $this->callAfterResolving(TodayList::class, fn (TodayList $t) => $t->register('orders', 300, function (string $identityId): ?array {
             $user = Auth::getProvider()->retrieveById($identityId);

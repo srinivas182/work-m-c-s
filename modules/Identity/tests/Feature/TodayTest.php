@@ -91,9 +91,11 @@ it('opens on the stylist’s own bookings for today, and lets them start, finish
 it('keeps other people’s bookings to those who manage bookings, and shows the owner chats and orders too', function () {
     $this->actingAs($this->stylist)->post($this->app('/glow-salon/bookings/today/'.$this->theirs->id.'/status'), ['status' => 'no_show'])->assertNotFound();
 
+    // Sprint 85: the owner's Today opens with the brief and, for a new business, the first week's quick wins.
     $this->actingAs($this->owner)->get($this->today)->assertInertia(fn (Assert $p) => $p
-        ->where('sections.0.key', 'chats')->where('sections.0.items.0.title', 'Ayanda')->where('sections.0.items.0.badge', 'Waiting')
-        ->where('sections.1.key', 'orders')->where('sections.1.items.0.title', '#1042 · Sipho Dlamini')->where('sections.1.items.0.actions.0.label', 'Packed'));
+        ->where('sections.0.key', 'brief')->where('sections.1.key', 'quick_wins')
+        ->where('sections.2.key', 'chats')->where('sections.2.items.0.title', 'Ayanda')->where('sections.2.items.0.badge', 'Waiting')
+        ->where('sections.3.key', 'orders')->where('sections.3.items.0.title', '#1042 · Sipho Dlamini')->where('sections.3.items.0.actions.0.label', 'Packed'));
     $this->actingAs($this->owner)->post($this->app('/glow-salon/bookings/today/'.$this->theirs->id.'/status'), ['status' => 'no_show'])->assertSessionHas('status', 'Marked as a no-show.');
     $this->actingAs($this->owner)->post($this->app('/glow-salon/shop/orders/'.($this->in)(fn () => Order::query()->value('id')).'/advance'), ['to' => 'packed'])->assertSessionHas('status', 'Marked as packed.');
 });

@@ -13,7 +13,7 @@ import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
 interface Props {
-  settings: { enabled: boolean; whatsapp: boolean };
+  settings: { enabled: boolean; whatsapp: boolean; brief: boolean };
   hasPhone: boolean;
   notes: { id: string; week_of: string; tips: string[]; helpful: string | null }[];
 }
@@ -118,6 +118,13 @@ export default function Coach({ settings, hasPhone, notes }: Props) {
                   onCheckedChange={(v) => form.setData('whatsapp', v)}
                 />
                 {__('Send it on WhatsApp too')}
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <Switch
+                  checked={form.data.brief}
+                  onCheckedChange={(v) => form.setData('brief', v)}
+                />
+                {__('Morning brief and end-of-day check on Today')}
               </label>
               <Button type="submit" variant="secondary" className="w-fit" loading={form.processing}>
                 {__('Save')}
