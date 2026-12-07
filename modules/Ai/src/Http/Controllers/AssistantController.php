@@ -85,7 +85,13 @@ final class AssistantController
 
     public function confirm(Request $request, string $action): JsonResponse
     {
-        return $this->attempt(fn () => $this->assistant->confirm($this->user($request), $action));
+        // 83: publish now, later (a time in the business's own time) or keep a draft; and which ideas, by number.
+        $o = $request->validate(['mode' => ['sometimes', 'in:now,later,draft'], 'at' => ['required_if:mode,later', 'nullable', 'date'],
+            'only' => ['sometimes', 'array', 'max:20'], 'only.*' => ['integer', 'min:0', 'max:19']]);
+        $options = array_filter(['mode' => $o['mode'] ?? null, 'at' => $o['at'] ?? null, 'only' => isset($o['only']) ? array_values(array_map('intval', $o['only'])) : null],
+            fn ($v) => $v !== null);
+
+        return $this->attempt(fn () => $this->assistant->confirm($this->user($request), $action, $options));
     }
 
     public function undo(Request $request, string $action): JsonResponse

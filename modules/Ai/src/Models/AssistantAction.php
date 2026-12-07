@@ -23,6 +23,7 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property array<string, mixed>|null $undo
  * @property string|null $link
  * @property string|null $preview_url Sprint 79: see the change before confirming it
+ * @property array{choosable?: int, modes?: bool}|null $offer Sprint 83: ideas to tick; publish later or keep a draft
  * @property Carbon|null $applied_at
  * @property Carbon|null $undone_at
  * @property Carbon|null $created_at
@@ -38,6 +39,6 @@ final class AssistantAction extends Model
 
     protected function casts(): array
     {
-        return ['params' => 'array', 'changes' => 'array', 'undo' => 'array', 'applied_at' => 'datetime', 'undone_at' => 'datetime'];
+        return ['params' => 'array', 'changes' => 'array', 'undo' => 'array', 'offer' => 'array', 'applied_at' => 'datetime', 'undone_at' => 'datetime'];
     }
 }

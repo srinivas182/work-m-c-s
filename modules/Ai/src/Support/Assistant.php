@@ -304,7 +304,11 @@ final readonly class Assistant implements AskWurk
     }
 
     /** @return array<string, mixed> */
-    public function confirm(Authenticatable $user, string $actionId): array
+    /**
+     * @param  array{mode?: string, at?: string|null, only?: list<int>|null}  $options  Sprint 83: publish now, later or as a draft; which ideas
+     * @return array<string, mixed>
+     */
+    public function confirm(Authenticatable $user, string $actionId, array $options = []): array
     {
         $a = AssistantAction::query()->whereKey($actionId)->where('user_id', (string) $user->getAuthIdentifier())->first()
             ?? throw new AssistantRefused('That suggestion isn’t there any more.');
@@ -319,7 +323,11 @@ final readonly class Assistant implements AskWurk
         if (! $tool instanceof AssistantActionTool) {
             throw new AssistantRefused('You can’t make this change any more — your role or package has changed.');
         }
-        $result = $tool->apply($a->params);
+        $params = $options === [] ? $a->params : [...$a->params, '_options' => $options];
+        $result = $tool->apply($params);
+        if ($options !== []) {
+            $a->params = $params; // what they chose, kept with the change
+        }
         $a->update(['status' => 'applied', 'undo' => $result['undo'], 'link' => $result['link'], 'applied_at' => now()]);
         $this->audit->record('assistant.change_made', 'assistant_action', $a->id, ['tool' => $a->tool, 'summary' => $a->summary]);
 
@@ -413,7 +421,9 @@ final readonly class Assistant implements AskWurk
                 $preview = $tool->preview($reply['tool']['params']);
                 $a = AssistantAction::query()->create(['question_id' => $q->id, 'user_id' => $q->user_id, 'tool' => $used, 'params' => $reply['tool']['params'],
                     'summary' => mb_substr($preview['summary'], 0, 300), 'changes' => $preview['changes'], 'status' => 'proposed',
-                    'preview_url' => isset($preview['preview']) ? mb_substr((string) $preview['preview'], 0, 500) : null]);
+                    'preview_url' => isset($preview['preview']) ? mb_substr((string) $preview['preview'], 0, 500) : null,
+                    // 83: ideas the owner ticks; website changes can also go live later or stay a draft
+                    'offer' => isset($preview['preview']) || isset($preview['choosable']) ? ['choosable' => (int) ($preview['choosable'] ?? 0), 'modes' => (bool) ($preview['modes'] ?? false)] : null]);
                 $action = $this->present($a);
                 $reply['answer'] = $reply['answer'] !== '' ? $reply['answer']
                     : (isset($preview['preview']) ? 'Here’s what I’ll change. Look at the preview, then publish.' : 'Here’s what I’ll change. Check it, then confirm.');
@@ -530,7 +540,7 @@ final readonly class Assistant implements AskWurk
     /** @return array<string, mixed> */
     private function present(AssistantAction $a): array
     {
-        return ['id' => $a->id, 'summary' => $a->summary, 'changes' => $a->changes, 'status' => $a->status, 'link' => $a->link, 'preview' => $a->preview_url,
+        return ['id' => $a->id, 'summary' => $a->summary, 'changes' => $a->changes, 'status' => $a->status, 'link' => $a->link, 'preview' => $a->preview_url, 'offer' => $a->offer,
             'expires_at' => $a->created_at?->addMinutes(self::CONFIRM_WITHIN_MINUTES)->toIso8601String()];
     }
 

@@ -49,6 +49,7 @@ use Wurk\Website\Analytics\SiteVisits;
 use Wurk\Website\Analytics\WebsiteSection;
 use Wurk\Website\Assistant\AddWebsitePageTool;
 use Wurk\Website\Assistant\ChangeWebsiteTool;
+use Wurk\Website\Assistant\ReviewPageTool;
 use Wurk\Website\Assistant\WritePostTool;
 use Wurk\Website\Console\DemoSitesCommand;
 use Wurk\Website\Console\DescribePhotosCommand;
@@ -172,6 +173,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
             $t->register(ChangeWebsiteTool::class);
             $t->register(AddWebsitePageTool::class);
             $t->register(WritePostTool::class); // 81
+            $t->register(ReviewPageTool::class); // 83
         });
         // Recently deleted (16.6b): pages.
         $this->callAfterResolving(RecentlyDeleted::class, fn (RecentlyDeleted $d) => $d->register('pages', 'Website pages', 'website.edit',

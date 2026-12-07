@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
-import { Camera, Eye, Mic, Sparkles, Square } from 'lucide-react';
+import { Camera, Mic, Sparkles, Square } from 'lucide-react';
+import { type Finish, WebsiteChoices } from './AskWurkChoices';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Sheet, SheetContent } from '@/design-system/components/dialog';
@@ -20,6 +21,8 @@ interface Action {
   link: string | null;
   /** Sprint 79: see the change before it's made (the website, now and after). */
   preview?: string | null;
+  /** Sprint 83: ideas to tick (the first N changes); publish later or keep a draft. */
+  offer?: { choosable?: number; modes?: boolean } | null;
 }
 
 interface Turn {
@@ -168,11 +171,11 @@ export function AskWurk() {
     scroll();
   };
 
-  const act = async (turn: Turn, verb: 'confirm' | 'undo' | 'cancel') => {
+  const act = async (turn: Turn, verb: 'confirm' | 'undo' | 'cancel', how: Finish = {}) => {
     if (!base || !turn.action) return;
     const { ok, data } = await call<{ status: string; message?: string; action?: Action }>(
       `${base}/actions/${turn.action.id}/${verb}`,
-      {},
+      verb === 'confirm' ? how : {},
     );
     setTurns((ts) =>
       ts.map((t) =>
@@ -369,36 +372,32 @@ export function AskWurk() {
                       aria-label={__('Proposed change')}
                     >
                       <p className="font-semibold">{t.action.summary}</p>
-                      <ul className="list-disc pl-5">
-                        {t.action.changes.map((c) => (
-                          <li key={c}>{c}</li>
-                        ))}
-                      </ul>
+                      {!(
+                        t.action.status === 'proposed' &&
+                        t.action.preview &&
+                        (t.action.offer?.choosable ?? 0) > 0
+                      ) && (
+                        <ul className="list-disc pl-5">
+                          {t.action.changes.map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      )}
                       {t.action.status === 'proposed' && t.action.preview && (
-                        // Sprint 79: see it first, then Publish / Change something / Cancel — big, plain choices.
-                        <div className="grid gap-2">
-                          <Button asChild variant="secondary">
-                            <a href={t.action.preview} target="_blank" rel="noreferrer">
-                              <Eye /> {__('See the preview')}
-                            </a>
-                          </Button>
-                          <div className="flex flex-wrap gap-2">
-                            <Button onClick={() => void act(t, 'confirm')}>{__('Publish')}</Button>
-                            <Button
-                              variant="secondary"
-                              onClick={() => {
-                                void act(t, 'cancel');
-                                setChanging(true);
-                                setTimeout(() => input.current?.focus(), 0);
-                              }}
-                            >
-                              {__('Change something')}
-                            </Button>
-                            <Button variant="ghost" onClick={() => void act(t, 'cancel')}>
-                              {__('Cancel')}
-                            </Button>
-                          </div>
-                        </div>
+                        // Sprints 79 and 83: see it first, then Publish / Later / Edit first / Change something / Discard.
+                        <WebsiteChoices
+                          changes={(t.action.offer?.choosable ?? 0) > 0 ? t.action.changes : []}
+                          preview={t.action.preview}
+                          choosable={t.action.offer?.choosable ?? 0}
+                          modes={t.action.offer?.modes ?? false}
+                          onFinish={(how) => void act(t, 'confirm', how)}
+                          onChange={() => {
+                            void act(t, 'cancel');
+                            setChanging(true);
+                            setTimeout(() => input.current?.focus(), 0);
+                          }}
+                          onDiscard={() => void act(t, 'cancel')}
+                        />
                       )}
                       {t.action.status === 'proposed' && !t.action.preview && (
                         <div className="flex gap-2">

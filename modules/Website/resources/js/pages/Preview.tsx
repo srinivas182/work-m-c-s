@@ -15,7 +15,14 @@ interface Props {
   pages: { title: string; slug: string; is_home: boolean }[];
   urls: { preview: string; pages: string; editor: string };
   /** Sprint 79: a change Ask WURK suggested — "Now" (what visitors see) and "After the change". */
-  proposal?: { key: string; expired: boolean; changes: string[]; pages: string[] } | null;
+  proposal?: {
+    key: string;
+    expired: boolean;
+    changes: string[];
+    pages: string[];
+    /** Sprint 83: only the ideas the owner ticked. */
+    only?: number[] | null;
+  } | null;
 }
 
 export default function Preview({
@@ -30,7 +37,7 @@ export default function Preview({
   proposal = null,
 }: Props) {
   const to = (slug: string, m: Props['mode']) =>
-    `${urls.preview}?${new URLSearchParams({ page: slug, ...(m === 'published' ? { mode: 'published' } : {}), ...(proposal ? { proposal: proposal.key } : {}) })}`;
+    `${urls.preview}?${new URLSearchParams({ page: slug, ...(m === 'published' ? { mode: 'published' } : {}), ...(proposal ? { proposal: proposal.key } : {}), ...(proposal?.only ? { only: proposal.only.join(',') } : {}) })}`;
   if (proposal) {
     return (
       <>
