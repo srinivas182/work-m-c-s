@@ -6,6 +6,7 @@ namespace Wurk\Shop\Support;
 
 use Wurk\Payments\Contracts\BusinessPayments;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Shop\Growth\BoughtTogether;
 use Wurk\Shop\Models\Product;
 use Wurk\Shop\Models\ShopCategory;
 use Wurk\Shop\Models\Variant;
@@ -51,6 +52,7 @@ final class ShopCatalog implements ProductCatalog
             $summaries[$p['id']] = $p;
         }
         $out = [];
+        $together = app(BoughtTogether::class); // 89: "Often bought together"
         foreach (Product::query()->whereIn('id', array_keys($summaries))->orderBy('position')->orderBy('name')->get() as $p) {
             $s = $summaries[$p->id];
             $out[] = [
@@ -61,6 +63,7 @@ final class ShopCatalog implements ProductCatalog
                     'id' => $v->id, 'label' => $v->label, 'price_cents' => $v->price_cents, 'compare_at_cents' => $v->compare_at_cents,
                     'in_stock' => $v->stock === null || $v->stock > 0,
                 ])->all()),
+                'together' => $together->forPage($p->id, $summaries),
             ];
         }
 

@@ -18,6 +18,8 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string|null $email
  * @property list<string>|null $tags
  * @property string|null $notes
+ * @property int|null $birth_month 1–12 (89; day and month only)
+ * @property int|null $birth_day 1–31
  * @property Carbon|null $marketing_consent_at
  * @property string|null $marketing_consent_source
  * @property string|null $merged_into
@@ -35,6 +37,6 @@ final class Contact extends Model
 
     protected function casts(): array
     {
-        return ['tags' => 'array', 'marketing_consent_at' => 'datetime', 'last_seen_at' => 'datetime', 'erased_at' => 'datetime'];
+        return ['tags' => 'array', 'marketing_consent_at' => 'datetime', 'last_seen_at' => 'datetime', 'erased_at' => 'datetime', 'birth_month' => 'integer', 'birth_day' => 'integer'];
     }
 }

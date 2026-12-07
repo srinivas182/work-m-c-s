@@ -146,6 +146,43 @@ export const ProductDetail: BlockDefinition<Record<string, never>> = {
             )}
           </div>
         </div>
+        {x.together && x.together.length > 0 && (
+          <section aria-labelledby="bought-together" className="mt-12 grid gap-4">
+            <h2 id="bought-together" className="text-xl font-semibold">
+              Often bought together
+            </h2>
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {x.together.map((t) => (
+                <li key={t.slug}>
+                  <a
+                    href={site.editing ? undefined : `/shop/${t.slug}`}
+                    className="grid gap-2 rounded-[var(--s-radius)] focus-visible:outline-2"
+                  >
+                    {t.photo ? (
+                      <img
+                        src={t.photo}
+                        srcSet={photoSrcSet(t.photo)}
+                        sizes="(min-width: 640px) 33vw, 50vw"
+                        alt=""
+                        loading="lazy"
+                        width={300}
+                        height={300}
+                        className="aspect-square w-full rounded-[var(--s-radius)] object-cover"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="aspect-square w-full rounded-[var(--s-radius)] bg-[var(--s-surface)]"
+                      />
+                    )}
+                    <span className="font-medium">{t.name}</span>
+                    <span className="text-[var(--s-fg-muted)]">{rand(t.price_cents)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </Section>
     );
   },

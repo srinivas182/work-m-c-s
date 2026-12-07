@@ -11,8 +11,8 @@ test('a customer books online on a published site', async ({ page }, testInfo) =
   const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString('en-CA', {
     timeZone: 'Africa/Johannesburg',
   });
-  await page.getByLabel('Day').fill(tomorrow);
-  await page.getByLabel('Day').dispatchEvent('change');
+  await page.getByLabel('Day', { exact: true }).fill(tomorrow);
+  await page.getByLabel('Day', { exact: true }).dispatchEvent('change');
   const times = page.getByRole('group', { name: 'Free times' });
   await expect(times.getByRole('button').first()).toBeVisible();
   await expectAccessible(page);

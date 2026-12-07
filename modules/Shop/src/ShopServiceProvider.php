@@ -20,10 +20,12 @@ use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
+use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
@@ -41,6 +43,7 @@ use Wurk\Shop\Console\DemoShopCommand;
 use Wurk\Shop\Console\ExpireOrdersCommand;
 use Wurk\Shop\Digest\ShopDigest;
 use Wurk\Shop\Digest\ShopResults;
+use Wurk\Shop\Growth\BoughtTogether;
 use Wurk\Shop\Listeners\MarkDeliveredOrders;
 use Wurk\Shop\Mail\OrderUpdateMail;
 use Wurk\Shop\Models\Order;
@@ -156,6 +159,19 @@ final class ShopServiceProvider extends ModuleServiceProvider
                 'actions' => [$o->status === 'paid' ? ['label' => __('Packed'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'packed'], 'tone' => 'primary']
                     : ['label' => __('Collected'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'done'], 'tone' => 'primary']]])->all());
         }));
+        // 89: upsells — customers who bought a product but not what's usually bought with it (a money-finder and a campaign audience).
+        $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('upsell',
+            fn () => Gate::allows('campaigns.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop') ? app(BoughtTogether::class)->finding() : null));
+        $this->callAfterResolving(AudienceSegments::class, fn (AudienceSegments $a) => $a->register('upsell', 'Bought one of your best pairs, not yet the other',
+            function (): ?array {
+                if (! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')) {
+                    return null;
+                }
+                $contacts = app(ContactBook::class);
+
+                return array_values(array_unique(array_filter(array_map(fn (array $c) => $contacts->find($c['phone'], $c['email'])['id'] ?? null,
+                    app(BoughtTogether::class)->bestUpsell()['customers'] ?? []))));
+            }));
         // 85: online orders count towards what WURK brought.
         $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('shop',
             fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop') ? app(ShopResults::class)->between($from, $to) : []));
