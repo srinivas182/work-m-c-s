@@ -25,6 +25,8 @@ test('Home shows what needs the owner now, and Today and phone notifications ope
 
   await page.goto(`/${salon}/today`);
   await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible();
+  // Sprint 85: the owner's day opens with the brief — the day ahead, or from 17:00 how the day went.
+  await expect(page.getByText(/^(Good morning — your day|End of day)$/)).toBeVisible();
   await expectAccessible(page);
 
   await page.goto(`/${salon}/settings/notifications`);

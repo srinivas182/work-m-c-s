@@ -26,6 +26,7 @@ use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\PlatformMetrics;
 use Wurk\Platform\Contracts\PushNotifications;
+use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Contracts\SalesTools;
@@ -35,6 +36,7 @@ use Wurk\Platform\Contracts\SupportSessions;
 use Wurk\Platform\Contracts\TeamHours;
 use Wurk\Platform\Contracts\TeamTakings;
 use Wurk\Platform\Contracts\TodayList;
+use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Database\AppTimezoneSQLiteConnection;
 use Wurk\Platform\Database\DatesPast2038Connection;
 use Wurk\Platform\I18n\StoreAwareLoader;
@@ -59,6 +61,7 @@ use Wurk\Platform\Support\NoSearchPings;
 use Wurk\Platform\Support\NoSitePhotos;
 use Wurk\Platform\Support\NoSupportSessions;
 use Wurk\Platform\Support\OwnerDigestRegistry;
+use Wurk\Platform\Support\QuickWinsRegistry;
 use Wurk\Platform\Support\ReceptionistRegistry;
 use Wurk\Platform\Support\ReportRegistry;
 use Wurk\Platform\Support\SalesRegistry;
@@ -66,6 +69,7 @@ use Wurk\Platform\Support\TeamHoursRegistry;
 use Wurk\Platform\Support\TeamTakingsRegistry;
 use Wurk\Platform\Support\TileRegistry;
 use Wurk\Platform\Support\TodayRegistry;
+use Wurk\Platform\Support\WurkResultsRegistry;
 
 /**
  * Registered in bootstrap/providers.php. Boots the Platform module itself and then
@@ -81,6 +85,8 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         Connection::resolverFor('sqlite', fn ($pdo, string $database, string $prefix, array $config) => new AppTimezoneSQLiteConnection($pdo, $database, $prefix, $config));
         $this->app->singleton(DashboardTiles::class, TileRegistry::class);
         $this->app->singleton(TodayList::class, TodayRegistry::class); // 26.2: the team's Today
+        $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
+        $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins
         $this->app->singleton(NeedsYouNow::class, NeedsYouRegistry::class); // 26.3: Home's "Needs you now"
         $this->app->singleton(TeamHours::class, TeamHoursRegistry::class); // 26.4: the roster
         $this->app->singleton(TeamTakings::class, TeamTakingsRegistry::class); // 26.4: commission

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Website;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
@@ -33,9 +34,11 @@ use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\ProfileSections;
 use Wurk\Platform\Contracts\PushNotifications;
+use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\SitePhotos;
 use Wurk\Platform\Contracts\TodayList;
+use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Events\BadgeChanged;
 use Wurk\Platform\Events\ReviewsChanged;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -70,6 +73,7 @@ use Wurk\Website\Contracts\SiteAudience;
 use Wurk\Website\Contracts\SiteLaunches;
 use Wurk\Website\Contracts\SiteTemplates;
 use Wurk\Website\Digest\ChatsDigest;
+use Wurk\Website\Digest\ChatsResults;
 use Wurk\Website\Listeners\RerenderAllPages;
 use Wurk\Website\Listeners\RerenderReviewPages;
 use Wurk\Website\Listeners\RerenderShopPages;
@@ -246,6 +250,19 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
                     'badge' => $c->status === 'waiting' ? __('Waiting') : null, 'url' => route('tenant.website.chats', ['open' => $c->id]), 'actions' => []])->all())];
         }));
         ReceptionistConversation::updated(fn (ReceptionistConversation $c) => $c->wasChanged('status') ? $waiting($c) : null);
+        // 85: chats the AI receptionist answered count towards what WURK did; a new business puts its site live with real photos.
+        $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('chats',
+            fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website') ? app(ChatsResults::class)->between($from, $to) : []));
+        $this->callAfterResolving(QuickWins::class, function (QuickWins $w): void {
+            if (! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website')) {
+                return;
+            }
+            $step = fn (string $key): bool => (bool) (collect(app(LaunchChecklist::class)->steps())->firstWhere('key', $key)['done'] ?? false);
+            $w->register('publish', 20, ['title' => __('Put your website live'), 'detail' => __('Check the steps on Pages, then publish — you can keep editing after.'),
+                'url' => route('tenant.website.pages'), 'done' => fn (): bool => $step('publish')]);
+            $w->register('photos', 25, ['title' => __('Use photos of your real work'), 'detail' => __('Tap 📷 in Ask WURK, add a few photos, and say where they go.'),
+                'ask' => __('Put my own photos on my home page instead of the design photos.'), 'done' => fn (): bool => $step('photos')]);
+        });
         // 17.3: the owner hears when their domain starts working, stops pointing at WURK, or is let go unused.
         Event::listen(CustomDomainChanged::class, fn (CustomDomainChanged $e) => app(DomainNotices::class)->changed($e));
         Event::listen(WhatsAppReceived::class, fn (WhatsAppReceived $e) => app(WhatsAppChats::class)->received($e));

@@ -5,7 +5,12 @@ declare(strict_types=1);
 namespace Wurk\Growth;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Wurk\Growth\Console\BriefCommand;
 use Wurk\Growth\Console\CoachCommand;
+use Wurk\Growth\Support\DailyBrief;
+use Wurk\Platform\Contracts\HouseRules;
+use Wurk\Platform\Contracts\QuickWins;
+use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 
 /** Growth (Sprint 39): funding, the weekly coach and prices near you. */
@@ -15,10 +20,27 @@ final class GrowthServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         $this->loadViewsFrom($this->modulePath('resources/views'), 'growth');
-        $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('growth:coach')->hourlyAt(5)->onOneServer()->withoutOverlapping());
+        $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
+            $s->command('growth:coach')->hourlyAt(5)->onOneServer()->withoutOverlapping();
+            $s->command('growth:brief')->everyFifteenMinutes()->onOneServer()->withoutOverlapping(); // 85
+        });
         if ($this->app->runningInConsole()) {
-            $this->commands([CoachCommand::class]);
+            $this->commands([CoachCommand::class, BriefCommand::class]);
         }
+        // Sprint 85: Today opens with the brief (the day ahead, or how it went), the first week's quick wins, and what WURK brought.
+        $this->callAfterResolving(TodayList::class, function (TodayList $t): void {
+            $t->register('brief', 5, fn (string $identityId) => app(DailyBrief::class)->section($identityId));
+            $t->register('quick_wins', 8, fn (string $identityId) => app(DailyBrief::class)->quickWinsSection($identityId));
+            $t->register('wurk_results', 950, fn (string $identityId) => app(DailyBrief::class)->resultsSection($identityId));
+        });
+        $this->callAfterResolving(QuickWins::class, function (QuickWins $w): void {
+            $w->register('review_page', 30, ['title' => __('Let WURK check your home page'), 'detail' => __('Ideas that bring more customers, each with why. You choose which go live.'),
+                'ask' => __('Review my home page and suggest changes to get more customers.')]);
+            $w->register('house_rule', 40, ['title' => __('Tell WURK one rule for your business'), 'detail' => __('E.g. “we never discount colour” — WURK follows it in everything it writes.'),
+                'ask' => __('I want to add a house rule.'), 'done' => fn (): bool => app(HouseRules::class)->all() !== []]);
+            $w->register('share_link', 60, ['title' => __('Share your website on WhatsApp status'), 'detail' => __('The quickest way to tell everyone you know that you take bookings online.'),
+                'ask' => __('Write a short WhatsApp status message inviting people to my website.')]);
+        });
     }
 
     public function permissions(): array
