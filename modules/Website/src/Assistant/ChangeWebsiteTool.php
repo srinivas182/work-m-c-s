@@ -4,13 +4,8 @@ declare(strict_types=1);
 
 namespace Wurk\Website\Assistant;
 
-use Illuminate\Support\Facades\Auth;
 use Wurk\Platform\Contracts\AssistantActionTool;
 use Wurk\Platform\Contracts\AssistantRefused;
-use Wurk\Tenancy\Contracts\TenantContext;
-use Wurk\Website\Exceptions\DraftConflict;
-use Wurk\Website\Jobs\RenderProductPages;
-use Wurk\Website\Jobs\RenderPublishedPage;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Support\Pages;
 
@@ -21,7 +16,7 @@ use Wurk\Website\Support\Pages;
  */
 final readonly class ChangeWebsiteTool implements AssistantActionTool
 {
-    public function __construct(private SiteEdits $edits, private Pages $pages, private TenantContext $context) {}
+    public function __construct(private SiteEdits $edits, private Pages $pages, private ProposalPublisher $publisher) {}
 
     public function name(): string
     {
@@ -82,52 +77,28 @@ final readonly class ChangeWebsiteTool implements AssistantActionTool
             'summary' => count($proposal['changes']) === 1 ? 'Change your website' : 'Change your website ('.count($proposal['changes']).' changes)',
             'changes' => $changes,
             'preview' => route('tenant.website.preview', ['page' => $proposal['first'], 'proposal' => $proposal['key']], false),
+            'modes' => true, // 83: publish now, later, or keep a draft
         ];
     }
 
     public function apply(array $params): array
     {
         $key = $this->key($params);
+        $how = $this->publisher->options($params);
         $proposal = $this->edits->proposal($key) ?? throw new AssistantRefused('Your website changed since I suggested this, or it’s more than an hour old. Ask again and I’ll start from what’s there now.');
-        $by = Auth::id() === null ? null : (string) Auth::id();
-        $undo = [];
-        foreach ($proposal['pages'] as $slug => $p) {
-            $page = Page::query()->whereKey((string) $p['page_id'])->first() ?? throw new AssistantRefused('The “'.$p['title'].'” page isn’t there any more.');
-            $before = ['page' => $page->id, 'draft' => $page->draft, 'published' => $page->published_version_id];
-            try {
-                $revision = $this->pages->saveDraft($page, $p['doc'], $p['revision'], $by);
-            } catch (DraftConflict) {
-                throw new AssistantRefused('Someone changed the “'.$p['title'].'” page a moment ago. Ask again and I’ll start from what’s there now.');
-            }
-            $this->pages->publish($page->refresh(), 'Changed with Ask WURK', $by);
-            $undo[] = [...$before, 'revision' => $revision];
-        }
+        $undo = $this->publisher->finish($proposal['pages'], $how, 'Changed with Ask WURK');
         $this->edits->forget($key);
+        $first = Page::query()->whereKey((string) ($proposal['pages'][$proposal['first']]['page_id'] ?? ''))->first();
 
-        return ['done' => 'Done — your website is updated.', 'link' => route('tenant.website.preview', ['page' => $proposal['first'], 'mode' => 'published'], false), 'undo' => ['pages' => $undo]];
+        return ['done' => $how['mode'] === 'now' ? 'Done — your website is updated.' : $this->publisher->done($how, 'the change'),
+            'link' => $how['mode'] === 'draft' && $first !== null ? route('tenant.website.easy', ['page' => $first->id], false)
+                : route('tenant.website.preview', ['page' => $proposal['first'], 'mode' => $how['mode'] === 'now' ? 'published' : null], false),
+            'undo' => ['pages' => $undo]];
     }
 
     public function undo(array $undo): bool
     {
-        $pages = [];
-        foreach ((array) ($undo['pages'] ?? []) as $u) {
-            $page = Page::query()->whereKey((string) ($u['page'] ?? ''))->first();
-            if ($page === null || $page->draft_revision !== (int) ($u['revision'] ?? -1)) {
-                return false; // changed again since: putting it back would lose that
-            }
-            $pages[] = [$page, $u];
-        }
-        foreach ($pages as [$page, $u]) {
-            $page->update(['draft' => (string) $u['draft'], 'draft_revision' => $page->draft_revision + 1, 'published_version_id' => $u['published'] ?? null]);
-            if (($u['published'] ?? null) !== null) {
-                RenderPublishedPage::dispatch($this->context->id(), (string) $u['published']);
-            }
-            if ($page->is_home) {
-                RenderProductPages::dispatch($this->context->id());
-            }
-        }
-
-        return true;
+        return $this->publisher->undo(array_values((array) ($undo['pages'] ?? [])));
     }
 
     /**

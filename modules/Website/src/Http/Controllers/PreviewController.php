@@ -7,6 +7,7 @@ namespace Wurk\Website\Http\Controllers;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Platform\Contracts\AssistantRefused;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Assistant\SiteEdits;
 use Wurk\Website\Contracts\ProductCatalog;
@@ -28,7 +29,13 @@ final class PreviewController
         $slug = (string) $request->query('page', '');
         // 79: a change Ask WURK suggested, before it's published ("Now" is what visitors see; "After" is with the change).
         $key = (string) $request->query('proposal', '');
-        $proposal = preg_match('/^[a-f0-9]{32}$/', $key) === 1 ? app(SiteEdits::class)->proposal($key) : null;
+        // 83: only the ideas the owner ticked ("only=0,2")
+        $only = $request->filled('only') ? array_values(array_map('intval', array_filter(explode(',', (string) $request->query('only')), 'is_numeric'))) : null;
+        try {
+            $proposal = preg_match('/^[a-f0-9]{32}$/', $key) === 1 ? app(SiteEdits::class)->proposal($key, $only) : null;
+        } catch (AssistantRefused) {
+            $proposal = null;
+        }
         $page = $slug === ''
             ? Page::query()->where('is_home', true)->first()
             : Page::query()->where('slug', $slug)->first();
@@ -47,7 +54,8 @@ final class PreviewController
         };
         $base = route('tenant.website.preview', [], false);
         $link = fn (string $href) => str_starts_with($href, '/')
-            ? $base.'?'.http_build_query(array_filter(['page' => ltrim($href, '/'), 'mode' => $mode === 'published' ? 'published' : null, 'proposal' => $key !== '' ? $key : null]))
+            ? $base.'?'.http_build_query(array_filter(['page' => ltrim($href, '/'), 'mode' => $mode === 'published' ? 'published' : null, 'proposal' => $key !== '' ? $key : null,
+                'only' => $only === null ? null : implode(',', $only)]))
             : $href;
         $resolved = $menus->resolve($site);
         $relink = function (array $items) use (&$relink, $link): array {
@@ -63,7 +71,7 @@ final class PreviewController
             'menus' => ['header' => $relink($resolved['header']), 'footer' => $relink($resolved['footer'])],
             'products' => app(ProductCatalog::class)->published(),
             'pages' => Page::query()->orderBy('position')->get(['title', 'slug', 'is_home'])->toArray(),
-            'proposal' => $key === '' ? null : ['key' => $key, 'expired' => $proposal === null, 'changes' => $proposal['changes'] ?? [],
+            'proposal' => $key === '' ? null : ['key' => $key, 'expired' => $proposal === null, 'changes' => $proposal['changes'] ?? [], 'only' => $only,
                 'pages' => array_values(array_map(fn (string $s) => str_starts_with($s, 'new:') ? substr($s, 4) : $s, array_keys((array) ($proposal['pages'] ?? []))))],
             'urls' => ['preview' => $base, 'pages' => route('tenant.website.pages', [], false), 'editor' => route('tenant.website.pages', [], false).'/'.$page->id.'/edit'],
         ]);
