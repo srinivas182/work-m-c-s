@@ -25,7 +25,7 @@ test('an owner edits a page on the page itself, it autosaves, and they publish i
   await page.getByRole('button', { name: 'Add page' }).click();
   await page.getByLabel(/^Page title/).fill('Specials');
   await page.getByRole('dialog').getByRole('button', { name: 'Add page' }).click();
-  await page.getByRole('link', { name: 'Edit Specials' }).click();
+  await page.getByRole('link', { name: 'Edit Specials in the advanced editor' }).click();
   await expect(page).toHaveURL(/\/edit$/);
 
   const canvas = page.frameLocator('iframe').first();

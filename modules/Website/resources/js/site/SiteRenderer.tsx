@@ -1,5 +1,5 @@
 import './site.css';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { MainHeading } from './blocks/shared';
 import { INTERNAL_BLOCKS } from './internal';
 import { BLOCKS } from './registry';
@@ -29,17 +29,22 @@ export function upgradeBlock(block: StoredBlock): Record<string, unknown> | null
 const HEAD = new Set(['PromotionBanner', 'Header']);
 const FOOT = new Set(['Footer']);
 
-function renderBlock(block: StoredBlock, site: SiteContext) {
+function renderBlock(block: StoredBlock, site: SiteContext, wrap?: Wrap) {
   const def = BLOCKS[block.type] ?? INTERNAL_BLOCKS[block.type];
   const props = upgradeBlock(block);
   const out = def && props ? def.render(props as never, site) : null;
   // A block with nothing to show (e.g. an empty gallery on a live site) leaves no trace.
-  return out === null || out === undefined ? null : (
+  if (out === null || out === undefined) return null;
+  const node = (
     <div key={block.id} data-block={block.type} className={blockClass(block.type)}>
       {out}
     </div>
   );
+  return wrap ? <Fragment key={block.id}>{wrap(block, node)}</Fragment> : node;
 }
+
+/** Sprint 80 (Easy edit): puts each rendered section inside the owner's edit controls. */
+type Wrap = (block: StoredBlock, section: ReactNode) => ReactNode;
 
 /**
  * Renders a page the same way in the editor, the preview and (Sprint 5) the
@@ -53,6 +58,7 @@ export function SiteRenderer({
   site,
   children,
   fill = false,
+  wrap,
 }: {
   document: ContentDocument;
   branding: Branding;
@@ -60,6 +66,8 @@ export function SiteRenderer({
   children?: ReactNode;
   /** Fill the screen with the site's background (whole-page views), not just its content. */
   fill?: boolean;
+  /** Sprint 80: wraps each section (Easy edit's controls). */
+  wrap?: Wrap;
 }) {
   // On the live site, a section with nothing in it yet is not shown (the editor shows a prompt instead).
   const shown = (b: StoredBlock) => {
@@ -98,20 +106,20 @@ export function SiteRenderer({
           Skip to content
         </a>
       )}
-      {head.map((b) => renderBlock(b, site))}
+      {head.map((b) => renderBlock(b, site, wrap))}
       <main id="content">
         {body.map((b, i) =>
           i === mainHeadingAt ? (
             <MainHeading.Provider key={b.id} value>
-              {renderBlock(b, site)}
+              {renderBlock(b, site, wrap)}
             </MainHeading.Provider>
           ) : (
-            renderBlock(b, site)
+            renderBlock(b, site, wrap)
           ),
         )}
         {children}
       </main>
-      {foot.map((b) => renderBlock(b, site))}
+      {foot.map((b) => renderBlock(b, site, wrap))}
     </div>
   );
 }

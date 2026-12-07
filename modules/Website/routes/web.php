@@ -13,6 +13,7 @@ use Wurk\Website\Http\Controllers\BlockBoardController;
 use Wurk\Website\Http\Controllers\BrandingController;
 use Wurk\Website\Http\Controllers\DomainController;
 use Wurk\Website\Http\Controllers\DraftController;
+use Wurk\Website\Http\Controllers\EasyEditController;
 use Wurk\Website\Http\Controllers\EditorController;
 use Wurk\Website\Http\Controllers\EnquiriesController;
 use Wurk\Website\Http\Controllers\MediaController;
@@ -87,6 +88,9 @@ Route::tenant(function (): void {
         Route::get('/share/poster', [ShareKitController::class, 'poster'])->middleware('throttle:20,1,website-share-poster')->name('share.poster');
 
         Route::get('/pages/{page}/edit', EditorController::class)->name('editor');
+        // 80: Easy edit (tap the words on the page) and "Check my site".
+        Route::get('/easy/{page?}', [EasyEditController::class, 'show'])->whereUlid('page')->name('easy');
+        Route::get('/check', [EasyEditController::class, 'check'])->middleware('throttle:30,1,website-check')->name('check');
         Route::get('/pages/{page}/draft', [DraftController::class, 'show'])->name('draft');
         Route::put('/pages/{page}/draft', [DraftController::class, 'save'])->middleware('throttle:120,1,website-draft')->name('draft.save');
         Route::get('/pages/{page}/versions', [DraftController::class, 'versions'])->name('versions');
