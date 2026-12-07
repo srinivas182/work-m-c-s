@@ -65,7 +65,7 @@ final class FixRequest
         if ($i->trace !== null && $i->trace !== '') {
             $lines = [...$lines, '', '### Stack trace (top frames, arguments removed)', '```', $i->trace, '```'];
         }
-        $lines = [...$lines, '', 'Please find the root cause and fix it in the WURK repository, with a test that fails before the fix. Personal data has been removed from this report.'];
+        $lines = [...$lines, '', 'Please find the root cause and fix it in the WURK repository, with a test that fails before the fix, and put "Fixes '.$i->reference().'" in the commit message so it is marked fixed when released. Personal data has been removed from this report.'];
 
         return implode("\n", $lines);
     }
