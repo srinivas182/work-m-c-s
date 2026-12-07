@@ -10,10 +10,17 @@ use Wurk\Tenancy\Models\Shard;
 /**
  * Registers one database connection per shard (not per tenant), so many tenants
  * on the same shard share a connection pool.
+ *
+ * The configuration is looked up on every call, never kept: under Octane each request gets its own copy of the
+ * configuration, so a copy kept from when the worker started would register shards where the database layer never
+ * looks ("Database connection [shard_…] not configured").
  */
 final readonly class ShardConnections
 {
-    public function __construct(private Repository $config) {}
+    private function config(): Repository
+    {
+        return app('config');
+    }
 
     public static function nameFor(string $shardId): string
     {
@@ -25,7 +32,7 @@ final readonly class ShardConnections
     {
         $name = self::nameFor($shardId);
 
-        if (! $this->config->has("database.connections.{$name}")) {
+        if (! $this->config()->has("database.connections.{$name}")) {
             $this->register(Shard::query()->findOrFail($shardId));
         }
 
@@ -35,7 +42,7 @@ final readonly class ShardConnections
     public function register(Shard $shard): string
     {
         $name = self::nameFor($shard->id);
-        $this->config->set("database.connections.{$name}", $this->settingsFor($shard->connection));
+        $this->config()->set("database.connections.{$name}", $this->settingsFor($shard->connection));
 
         return $name;
     }
@@ -50,7 +57,7 @@ final readonly class ShardConnections
     public function settingsFor(array $connection): array
     {
         $driver = (string) ($connection['driver'] ?? 'mysql');
-        $base = (array) $this->config->get("database.connections.{$driver}", []);
+        $base = (array) $this->config()->get("database.connections.{$driver}", []);
 
         return array_merge($base, ['url' => null], $connection);
     }
