@@ -47,6 +47,11 @@
       ],
       "footer": [
         {
+          "label": "Track my job",
+          "type": "link",
+          "href": "/track"
+        },
+        {
           "label": "Site assessment",
           "type": "page",
           "page": "assessment"

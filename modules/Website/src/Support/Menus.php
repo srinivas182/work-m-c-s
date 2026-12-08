@@ -17,8 +17,8 @@ final class Menus
 {
     public const LIMITS = ['header' => 8, 'footer' => 12, 'children' => 8];
 
-    /** Web, email, phone and on-page links only — never javascript: or data: URLs. Shared with templates. */
-    public const SAFE_LINK = '#^(https://[^\s]+|mailto:[^\s]+|tel:\+?[0-9 ]{6,20}|\#[A-Za-z][\w-]*)$#';
+    /** Web, email, phone, on-page and this site’s own paths (/track, 105) — never javascript: or data: URLs. Shared with templates. */
+    public const SAFE_LINK = '#^(https://[^\s]+|mailto:[^\s]+|tel:\+?[0-9 ]{6,20}|/[a-z0-9][a-z0-9/-]{0,60}|\#[A-Za-z][\w-]*)$#';
 
     /**
      * @param  array<string, mixed>  $input
@@ -120,7 +120,7 @@ final class Menus
             } elseif ($type === 'link') {
                 $href = trim((string) ($item['href'] ?? ''));
                 if (preg_match(self::SAFE_LINK, $href) !== 1) {
-                    $fail("“{$label}” needs a link starting with https://, mailto:, tel: or #.");
+                    $fail("“{$label}” needs a link starting with https://, mailto:, tel:, / or #.");
                 }
                 $entry['href'] = $href;
             } else {

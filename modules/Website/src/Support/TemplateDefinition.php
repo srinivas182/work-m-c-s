@@ -177,7 +177,7 @@ final class TemplateDefinition
             $entry['page'] = $item['page'];
         } elseif ($entry['type'] === 'link') {
             if (preg_match(Menus::SAFE_LINK, trim((string) ($item['href'] ?? ''))) !== 1) {
-                $fail("“{$label}” needs a link starting with https://, mailto:, tel: or #.");
+                $fail("“{$label}” needs a link starting with https://, mailto:, tel:, / or #.");
             }
             $entry['href'] = trim((string) $item['href']);
         } else {

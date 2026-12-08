@@ -33,6 +33,11 @@ Route::tenant(function (): void {
     });
 });
 
+// "Track my job" on the business's website (105): the job number plus the last digits of the phone or the registration.
+Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'])->middleware('throttle:20,10,jobs-track')->group(function (): void {
+    Route::match(['get', 'post'], '/track', [PublicJobController::class, 'track'])->name('jobs.track');
+});
+
 // The customer's job page on the business's own address: signed links only, no login (103).
 Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'])->middleware(['signed', 'throttle:60,1,jobs-public'])->prefix('job')->name('jobs.public.')->group(function (): void {
     Route::get('/{job}', [PublicJobController::class, 'show'])->whereUlid('job')->name('show');
