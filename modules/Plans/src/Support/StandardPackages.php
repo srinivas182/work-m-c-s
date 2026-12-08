@@ -25,7 +25,7 @@ final class StandardPackages
         $base = ['type' => 'self_managed', 'visibility' => 'public', 'multi_branch' => false, 'max_branches' => 1, 'referral_max_levels' => 7,
             'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'trial_days' => 14, 'staff_limit' => 0, 'custom_domain' => true];
         // Sprint 67, the agreed table: Start is complete for one business; Grow sells more and markets; Pro runs a team and branches.
-        $everyone = ['website', 'bookings', 'chatbot', 'missed-calls', 'ai-assistant', 'crm', 'money', 'reviews', 'customer-portal', 'reports', 'referrals'];
+        $everyone = ['website', 'bookings', 'chatbot', 'missed-calls', 'ai-assistant', 'crm', 'money', 'reviews', 'customer-portal', 'reports', 'referrals', 'jobs']; // jobs: 103
         $grow = [...$everyone, 'shop', 'shipping', 'loyalty', 'memberships', 'marketing', 'social', 'phone-bookings', 'whatsapp-commands', 'owner-summary', 'ai-posts', 'partner-businesses', 'influencer-directory'];
 
         return array_values(array_map(fn (array $p) => [...$base, ...$p], [

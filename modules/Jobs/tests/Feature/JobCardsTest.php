@@ -1,0 +1,220 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\Mail;
+use Inertia\Testing\AssertableInertia as Assert;
+use Tests\Support\InteractsWithIdentity;
+use Tests\Support\InteractsWithShards;
+use Wurk\Access\Actions\Team;
+use Wurk\Credits\Contracts\CreditWallet;
+use Wurk\Jobs\Models\Job;
+use Wurk\Jobs\Models\JobItem;
+use Wurk\Jobs\Receptionist\JobStatusTool;
+use Wurk\Jobs\Receptionist\RequestJobTool;
+use Wurk\Jobs\Support\Jobs;
+use Wurk\Jobs\Support\JobSettingsStore;
+use Wurk\Messaging\Contracts\Messenger;
+use Wurk\Messaging\Contracts\SendResult;
+use Wurk\Money\Models\Invoice;
+use Wurk\Plans\Actions\PackageCatalog;
+use Wurk\Plans\Contracts\Catalog;
+use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Contracts\BusinessFacts;
+use Wurk\Platform\Contracts\ReceptionistRefused;
+use Wurk\Tenancy\Contracts\TenantContext;
+
+/*
+ * Sprint 103: job cards. A request (back office, or the AI receptionist in the chat), a quote the customer approves line
+ * by line on a link with no login, assigning, stages the customer is told about, a conversation both ways, an invoice.
+ */
+
+uses(InteractsWithIdentity::class, InteractsWithShards::class);
+
+function workshopFacts(string $category): void
+{
+    app()->instance(BusinessFacts::class, new class($category) implements BusinessFacts
+    {
+        public function __construct(private string $category) {}
+
+        public function collect(): array
+        {
+            return [];
+        }
+
+        public function category(): ?string
+        {
+            return $this->category;
+        }
+
+        public function template(): ?string
+        {
+            return null;
+        }
+    });
+}
+
+beforeEach(function () {
+    Mail::fake();
+    workshopFacts('car-mechanics');
+    $this->createShards(1);
+    $this->shop = $this->createTenant('zulu-motors', name: 'Zulu Motors');
+    $this->owner = $this->person(['email' => 'owner@zulu.co.za', 'phone' => '+27821110000', 'first_name' => 'Bongani']);
+    $this->member($this->owner, $this->shop);
+    $this->sipho = $this->person(['email' => 'sipho@zulu.co.za', 'phone' => '+27821110001', 'first_name' => 'Sipho']);
+    $this->member($this->sipho, $this->shop);
+    $this->thabo = $this->person(['email' => 'thabo@zulu.co.za', 'phone' => '+27821110002', 'first_name' => 'Thabo']);
+    $this->member($this->thabo, $this->shop);
+    $pkg = app(PackageCatalog::class)->create([
+        'key' => 'start', 'name' => 'Start', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
+        'monthly_price_cents' => 26000, 'yearly_price_cents' => 260000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
+        'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 1,
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'crm', 'chatbot', 'money', 'jobs'],
+    ], null);
+    app(Catalog::class)->subscribe($this->shop->id, $pkg->id, 'monthly', allowTrial: true);
+    app(Entitlements::class)->flush();
+    $this->in = fn (callable $f) => app(TenantContext::class)->run($this->shop, $f);
+    ($this->in)(function () {
+        app(Team::class)->add($this->owner->id, 'Bongani', 'owner');
+        app(Team::class)->add($this->sipho->id, 'Sipho', 'staff');
+        app(Team::class)->add($this->thabo->id, 'Thabo', 'staff');
+        app(CreditWallet::class)->grant('purchase', 100000, 'buy:1', 'Purchase');
+    });
+    $this->messenger = new class implements Messenger
+    {
+        /** @var list<array{0: string, 1: string}> */
+        public array $sms = [];
+
+        public function sms(string $to, string $text, string $purpose): SendResult
+        {
+            $this->sms[] = [$to, $text];
+
+            return SendResult::sent('s1');
+        }
+
+        public function whatsappTemplate(string $to, string $template, array $parameters, string $purpose, string $language = 'en'): SendResult
+        {
+            return SendResult::failed('none');
+        }
+
+        public function channelActive(string $channel): bool
+        {
+            return $channel === 'sms';
+        }
+    };
+    $this->app->instance(Messenger::class, $this->messenger);
+    $this->jobsPage = $this->app('/zulu-motors/jobs');
+    $this->newJob = fn (array $data = []) => $this->actingAs($this->owner)->post($this->jobsPage, [
+        'customer_name' => 'Lerato Dube', 'customer_phone' => '082 555 1234', 'kind' => 'bring_in',
+        'subject' => 'VW Polo 2016', 'registration' => 'CA 123-456', 'problem' => 'Brakes squeal when stopping', ...$data,
+    ]);
+});
+
+it('opens a job from the back office, tells the customer with their link, and shows it on the board', function () {
+    ($this->newJob)()->assertRedirect()->assertSessionHas('status');
+    $job = ($this->in)(fn () => Job::query()->sole());
+    expect($job->label())->toBe('JOB-0001')->and($job->customer_phone)->toBe('+27825551234')->and($job->details)->toBe(['registration' => 'CA 123-456'])
+        ->and($job->stage)->toBe('received')->and($job->contact_id)->not->toBeNull();
+    expect($this->messenger->sms)->toHaveCount(1)->and($this->messenger->sms[0][1])->toContain('Zulu Motors', 'JOB-0001', '/job/'.$job->id);
+
+    $this->actingAs($this->owner)->get($this->jobsPage)->assertInertia(fn (Assert $p) => $p->component('Jobs::Board')
+        ->where('enabled', true)->where('jobs.0.label', 'JOB-0001')->where('stages.5.label', 'Ready for collection'));
+});
+
+it('lets the customer approve part of the quote on their link, with no login, and starts the work', function () {
+    ($this->newJob)();
+    [$job, $link, $brakes, $discs] = ($this->in)(function () {
+        $job = Job::query()->sole();
+        $jobs = app(Jobs::class);
+        $brakes = $jobs->addItem($job, ['description' => 'Front brake pads', 'kind' => 'part', 'unit_cents' => 85000]);
+        $discs = $jobs->addItem($job, ['description' => 'Skim discs', 'kind' => 'labour', 'quantity' => 1.5, 'unit_cents' => 40000]);
+
+        return [$job, $jobs->link($job), $brakes, $discs];
+    });
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/quote")->assertSessionHas('status');
+    expect(end($this->messenger->sms)[1])->toContain('R1 450.00');
+
+    auth()->logout();
+    $page = $this->get($link)->assertOk()->assertSee('Front brake pads')->assertSee('R600.00')->assertSee('Approve');
+    $approveUrl = html_entity_decode((string) Str::between($page->getContent(), 'action="', '" class="card"'));
+    $this->post($approveUrl, ['approve' => [$brakes->id]])->assertOk()->assertSee('approved');
+
+    ($this->in)(function () use ($job, $brakes, $discs) {
+        expect($job->refresh()->quote_status)->toBe('partly')->and($job->stage)->toBe('in_progress')
+            ->and(JobItem::query()->find($brakes->id)->status)->toBe('approved')->and(JobItem::query()->find($discs->id)->status)->toBe('declined')
+            ->and(app(Jobs::class)->due($job))->toBe(85000);
+    });
+    expect($this->get(str_replace('zulu-motors.', 'zulu-motorz.', $link))->status())->toBeIn([403, 404]); // the link only works as sent
+});
+
+it('assigns a job: staff see only their own; the customer hears at the stages that matter, and can message', function () {
+    ($this->newJob)();
+    $job = ($this->in)(fn () => Job::query()->sole());
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/assign", ['assigned_to' => $this->sipho->id])->assertRedirect();
+
+    $this->actingAs($this->sipho)->get($this->jobsPage)->assertInertia(fn (Assert $p) => $p->where('mine', true)->has('jobs', 1));
+    $this->actingAs($this->thabo)->get($this->jobsPage)->assertInertia(fn (Assert $p) => $p->has('jobs', 0));
+    $this->actingAs($this->thabo)->get($this->jobsPage."/{$job->id}")->assertForbidden();
+
+    $sent = count($this->messenger->sms);
+    $this->actingAs($this->sipho)->post($this->jobsPage."/{$job->id}/stage", ['stage' => 'checking'])->assertRedirect(); // not a "tell" stage for workshops
+    expect($this->messenger->sms)->toHaveCount($sent);
+    $this->actingAs($this->sipho)->post($this->jobsPage."/{$job->id}/stage", ['stage' => 'parts', 'note' => 'Pads arrive tomorrow'])->assertRedirect();
+    expect(end($this->messenger->sms)[1])->toContain('Waiting for parts');
+
+    $link = ($this->in)(fn () => app(Jobs::class)->link($job));
+    auth()->logout();
+    $page = $this->get($link)->assertSee('Waiting for parts')->assertSee('Pads arrive tomorrow');
+    $this->post(html_entity_decode((string) Str::between($page->getContent(), '<form method="post" action="', '">'."\n".'    <label for="text"')), ['text' => 'Can I fetch it Friday?'])->assertOk()->assertSee('Can I fetch it Friday?');
+    $this->actingAs($this->sipho)->get($this->jobsPage."/{$job->id}")->assertInertia(fn (Assert $p) => $p->where('events', fn ($events) => collect($events)->contains(fn ($e) => $e['from_customer'] && $e['body'] === 'Can I fetch it Friday?')));
+});
+
+it('turns the approved work into an invoice the customer can pay from their job page', function () {
+    ($this->newJob)();
+    $job = ($this->in)(function () {
+        $job = Job::query()->sole();
+        app(Jobs::class)->addItem($job, ['description' => 'Service', 'unit_cents' => 120000]);
+        app(Jobs::class)->addItem($job, ['description' => 'Labour', 'quantity' => 1.5, 'unit_cents' => 50000]);
+
+        return $job;
+    });
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/invoice", ['send' => true])->assertSessionHas('status');
+
+    ($this->in)(function () use ($job) {
+        $invoice = Invoice::query()->sole();
+        expect($job->refresh()->invoice_id)->toBe($invoice->id)->and($invoice->total_cents)->toBe(195000)
+            ->and($invoice->lines[1]['description'])->toBe('Labour (1.5 × R500.00)');
+    });
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/invoice")->assertSessionHasErrors('invoice');
+});
+
+it('lets the business’s AI receptionist open a job and tell customers where theirs is', function () {
+    [$opened, $status] = ($this->in)(function () {
+        $opened = app(RequestJobTool::class)->run(['name' => 'Lerato Dube', 'phone' => '0825551234', 'subject' => 'Toyota Corolla', 'problem' => 'Service due', 'agreed_to_be_contacted' => true],
+            ['conversation' => 'c1', 'channel' => 'web', 'customer' => []]);
+        $status = app(JobStatusTool::class)->run(['job_number' => 'job-0001', 'check' => '1234'], ['conversation' => 'c1', 'channel' => 'web', 'customer' => []]); // last 4 digits
+        $onWhatsApp = app(JobStatusTool::class)->run([], ['conversation' => 'c3', 'channel' => 'whatsapp', 'customer' => ['phone' => '+27825551234', 'verified' => true]]);
+        expect($onWhatsApp['jobs'][0]['job'])->toBe('JOB-0001');
+
+        return [$opened, $status];
+    });
+    expect($opened['job'])->toBe('JOB-0001')->and($opened['card']['action']['url'])->toContain('/job/')
+        ->and($status['jobs'][0]['stage'])->toBe('Booked in')
+        ->and(($this->in)(fn () => Job::query()->sole()->source))->toBe('chat');
+
+    ($this->in)(fn () => expect(fn () => app(JobStatusTool::class)->run(['job_number' => 'JOB-0001', 'check' => '9999'], ['conversation' => 'c2', 'channel' => 'web', 'customer' => []]))
+        ->toThrow(ReceptionistRefused::class)); // the number alone isn't enough: someone else's job stays private
+    ($this->in)(fn () => expect(fn () => app(JobStatusTool::class)->run(['job_number' => 'JOB-0001'], ['conversation' => 'c2', 'channel' => 'web', 'customer' => []]))
+        ->toThrow(ReceptionistRefused::class));
+});
+
+it('is on by default for workshops and trades, off for a salon until the owner switches it on, with its own stage names', function () {
+    expect(($this->in)(fn () => app(JobSettingsStore::class)->enabled()))->toBeTrue();
+    workshopFacts('salon-beauty');
+    expect(($this->in)(fn () => app(JobSettingsStore::class)->enabled()))->toBeFalse();
+    $this->actingAs($this->owner)->get($this->app('/zulu-motors'))->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($nav) => ! str_contains(json_encode($nav), '"Jobs","href"')));
+
+    $this->actingAs($this->owner)->put($this->jobsPage.'/settings', ['enabled' => true, 'stages' => [['key' => 'ready', 'label' => 'Ready to fetch', 'tell' => true]]])->assertSessionHas('status');
+    expect(($this->in)(fn () => app(JobSettingsStore::class)->stage('ready')['label']))->toBe('Ready to fetch')
+        ->and(($this->in)(fn () => app(JobSettingsStore::class)->enabled()))->toBeTrue();
+});

@@ -239,7 +239,8 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
       'aria-live': 'polite',
       'aria-label': 'Conversation',
       tabindex: '0', // it scrolls, so keyboard users can reach and scroll it (WCAG 2.1.1)
-      style: 'padding:16px;overflow-y:auto;flex:1',
+      class: 'wurk-chat-log', // a slim scrollbar (Dec 2026), styled below
+      style: 'padding:16px;overflow-y:auto;flex:1;overscroll-behavior:contain',
     },
     messages,
   );
@@ -311,24 +312,37 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     'aria-label': 'Type your question',
     placeholder: 'Type your question…',
     autocomplete: 'off',
+    // One rounded box with the mic and send inside it (Dec 2026); the box shows the focus ring.
     style:
-      'flex:1;min-width:0;border:1px solid #d1d5db;border-radius:9999px;padding:8px 12px;font:inherit',
+      'flex:1;min-width:0;border:0;outline:none;background:transparent;padding:10px 4px 10px 14px;font:inherit;color:#111',
   });
   input.setAttribute('data-first', '');
-  const send = el(
-    'button',
+  const send = el('button', {
+    type: 'submit',
+    'aria-label': 'Send',
+    title: 'Send',
+    style:
+      'border:0;background:#1f2937;color:#fff;border-radius:9999px;width:36px;height:36px;flex:none;cursor:pointer;display:grid;place-items:center;margin:4px',
+  });
+  send.innerHTML =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  const field = el(
+    'div',
     {
-      type: 'submit',
+      class: 'wurk-chat-field',
       style:
-        'border:0;background:#1f2937;color:#fff;border-radius:9999px;padding:8px 14px;cursor:pointer',
+        'flex:1;display:flex;align-items:center;min-width:0;border:1px solid #d1d5db;border-radius:9999px;background:#fff',
     },
-    'Send',
+    input,
+    send,
   );
   const ask = el(
     'form',
-    { 'aria-label': 'Ask a question', style: 'display:flex;gap:8px;padding:8px 16px 16px' },
-    input,
-    send,
+    {
+      'aria-label': 'Ask a question',
+      style: 'display:flex;padding:8px 12px 14px;border-top:1px solid #f1f5f9',
+    },
+    field,
   );
   const onDevice = (typed: string) => {
     const hit = matchAnswer(typed, c.keywords); // on the visitor's device
@@ -433,8 +447,9 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     type: 'button',
     'aria-label': 'Speak your question',
     'aria-pressed': 'false',
+    title: 'Speak your question',
     style:
-      'border:1px solid #1f2937;background:#fff;color:#1f2937;border-radius:9999px;width:42px;height:42px;flex:none;cursor:pointer;display:grid;place-items:center',
+      'border:0;background:transparent;color:#4b5563;border-radius:9999px;width:36px;height:36px;flex:none;cursor:pointer;display:grid;place-items:center',
   });
   mic.innerHTML =
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/></svg>';
@@ -469,8 +484,8 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
       stream.getTracks().forEach((t) => t.stop());
       mic.setAttribute('aria-pressed', 'false');
       mic.setAttribute('aria-label', 'Speak your question');
-      mic.style.background = '#fff';
-      mic.style.color = '#1f2937';
+      mic.style.background = 'transparent';
+      mic.style.color = '#4b5563';
       const blob = new Blob(parts, { type: rec.mimeType || 'audio/webm' });
       if (blob.size < 1200) {
         busy.textContent = 'I didn’t catch that. Tap the mic and speak, then tap it again to send.';
@@ -515,7 +530,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     busy.textContent = 'Listening… tap the mic again when you’re done.';
     stopTimer = window.setTimeout(stopRecording, 60000); // a minute at most
   });
-  if (canRecord) ask.insertBefore(mic, send);
+  if (canRecord) field.insertBefore(mic, send);
 
   // Sprint 75: "Which language would you like?" first, in each language's own words.
   const languages = c.ai?.languages ?? [];
@@ -614,7 +629,20 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     headTools.append(langButton, aloudButton);
     head.insertBefore(headTools, close);
   }
-  box.append(head, ...(notice ? [notice] : []), log, busy, choicesRow, quick, ask);
+  // A slim scrollbar that only darkens while in use, and the focus ring on the whole input box (Dec 2026).
+  const look = el(
+    'style',
+    {},
+    '.wurk-chat-log{scrollbar-width:thin;scrollbar-color:#d1d5db transparent}' +
+      '.wurk-chat-log::-webkit-scrollbar{width:6px}' +
+      '.wurk-chat-log::-webkit-scrollbar-track{background:transparent}' +
+      '.wurk-chat-log::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:9999px}' +
+      '.wurk-chat-log::-webkit-scrollbar-thumb:hover{background:#9ca3af}' +
+      '.wurk-chat-log::-webkit-scrollbar-button{display:none;height:0}' +
+      '.wurk-chat-field:focus-within{border-color:#1f2937;box-shadow:0 0 0 3px rgba(31,41,55,.15)}' +
+      '.wurk-chat-field button:focus-visible{outline:2px solid #1f2937;outline-offset:2px}',
+  );
+  box.append(look, head, ...(notice ? [notice] : []), log, busy, choicesRow, quick, ask);
   setLanguageLabel();
   const earlier = saved?.lines ?? [];
   if (saved) saved.lines = [];

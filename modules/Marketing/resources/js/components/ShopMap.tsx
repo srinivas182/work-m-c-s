@@ -150,7 +150,7 @@ export function ShopMap({
     >
       <div ref={box} role="region" aria-label={label} className="absolute inset-0" />
       {failed && (
-        <p className="absolute inset-x-4 top-4 rounded-xl bg-white p-3 text-sm shadow">
+        <p className="absolute inset-x-4 top-4 rounded-xl bg-white p-3 text-sm text-neutral-900 shadow">
           The map couldn’t load just now. The list still shows every business.
         </p>
       )}
