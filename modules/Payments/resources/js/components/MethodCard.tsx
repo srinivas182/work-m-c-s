@@ -86,6 +86,100 @@ const FIELDS: Record<Method['provider'], [string, string, boolean][]> = {
   eft: [['instructions', 'How to pay (bank, account number, branch code)', false]],
 };
 
+/**
+ * Sprint 94: where each provider keeps these keys. Menus change, so the link goes to the provider's own page and the
+ * steps name what to look for. Test keys first; live keys once the provider has approved the account.
+ */
+const GUIDES: Record<Method['provider'], { link: string; label: string; steps: string[] }> = {
+  yoco: {
+    link: 'https://app.yoco.com/',
+    label: 'Yoco App',
+    steps: [
+      'Sign in to the Yoco App (or open a Yoco account — approval takes a few days).',
+      'Go to Sales (or Sell Online) → Payment Gateway.',
+      'Copy the Test secret key (sk_test_…) while testing, the Live secret key (sk_live_…) to take real payments.',
+    ],
+  },
+  payfast: {
+    link: 'https://payfast.io/',
+    label: 'Payfast (sign in to your dashboard)',
+    steps: [
+      'Sign in to Payfast (or open and verify a Payfast account).',
+      'Open Settings → Developer Settings (or Account → Personal Information): the Merchant ID and Merchant Key are shown there.',
+      'Set a Security Passphrase on the same page, Save, and copy it here.',
+      'For testing, use a Payfast sandbox account (sandbox.payfast.co.za) — its ID and key are different.',
+    ],
+  },
+  ozow: {
+    link: 'https://dash.ozow.com/',
+    label: 'Ozow merchant dashboard',
+    steps: [
+      'Open an Ozow merchant account and sign in to the dashboard.',
+      'Under Merchant Admin → Sites, find your Site code.',
+      'Under Merchant Admin → Merchant Details, copy the Private key and API key (ask support@ozow.com if they are not shown).',
+    ],
+  },
+  peach: {
+    link: 'https://dashboard.peachpayments.com/',
+    label: 'Peach Payments dashboard',
+    steps: [
+      'Open a Peach Payments merchant account (Peach sends sandbox details first).',
+      'In the dashboard, open Checkout: its API keys section has the Entity ID, Secret token, Client ID, Client secret and Merchant ID.',
+      'Copy each into the fields here (the secret token goes in “Webhook secret token”). Contact Peach support if Checkout isn’t shown.',
+    ],
+  },
+  paystack: {
+    link: 'https://dashboard.paystack.com/#/settings/developers',
+    label: 'Paystack → Settings → API keys & webhooks',
+    steps: [
+      'Open and verify a Paystack business account.',
+      'In Settings → API Keys & Webhooks, copy the Test secret key (Live once approved).',
+      'Paste the webhook address shown on this card into the same Paystack page.',
+    ],
+  },
+  flutterwave: {
+    link: 'https://app.flutterwave.com/dashboard/settings/apis',
+    label: 'Flutterwave → Settings → API keys',
+    steps: [
+      'Sign in to Flutterwave and open Settings → API Keys; copy the secret key.',
+      'Under Settings → Webhooks, set a secret hash (any long random text) and copy it here.',
+    ],
+  },
+  mpesa: {
+    link: 'https://developer.safaricom.co.ke/',
+    label: 'Safaricom Daraja',
+    steps: [
+      'Create an app on Safaricom Daraja with Lipa na M-Pesa Online (M-Pesa Express).',
+      'Copy the app’s consumer key and consumer secret.',
+      'Safaricom sends the Lipa na M-Pesa passkey for your Paybill or till when you go live.',
+    ],
+  },
+  mtn_momo: {
+    link: 'https://momodeveloper.mtn.com/',
+    label: 'MTN MoMo developer portal',
+    steps: [
+      'Subscribe to the Collections product on the MTN MoMo developer portal and copy the subscription key.',
+      'Your MTN country team issues the live API user and API key, and the market name (for example mtnghana).',
+    ],
+  },
+  airtel_money: {
+    link: 'https://developers.airtel.africa/',
+    label: 'Airtel Africa developer portal',
+    steps: [
+      'Create an application on the Airtel Africa developer portal with the Collection API.',
+      'Copy its client ID and client secret (live ones once Airtel approves you).',
+    ],
+  },
+  eft: {
+    link: '',
+    label: '',
+    steps: [
+      'Type the bank, account name, account number, branch code and account type exactly as on a bank statement.',
+      'Customers see this with their own reference to use; you mark the payment received when it arrives.',
+    ],
+  },
+};
+
 function KeysForm({
   m,
   mode,
@@ -115,6 +209,26 @@ function KeysForm({
         });
       }}
     >
+      <details className="bg-sunken rounded-md p-3 text-sm sm:col-span-2">
+        <summary className="cursor-pointer font-medium">
+          {m.provider === 'eft' ? __('What to write here') : __('How to get these keys')}
+        </summary>
+        {GUIDES[m.provider].link && (
+          <a
+            href={GUIDES[m.provider].link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block font-semibold underline underline-offset-4"
+          >
+            {GUIDES[m.provider].label} ↗
+          </a>
+        )}
+        <ol className="mt-2 grid list-decimal gap-1 pl-5">
+          {GUIDES[m.provider].steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </details>
       {FIELDS[m.provider].map(([key, label, secret]) =>
         m.provider === 'eft' ? (
           <Field key={key} label={label} error={errors[key]}>
