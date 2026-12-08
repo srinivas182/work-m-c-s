@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import { Copy, Send, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { Camera, Clock, Copy, Mic, Send, Square, Trash2 } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
@@ -36,6 +36,7 @@ interface Event {
   customer_sees: boolean;
   by: string;
   at: string;
+  photo: string | null;
 }
 
 interface Props {
@@ -60,6 +61,8 @@ interface Props {
   events: Event[];
   stages: { key: string; label: string; tell: boolean }[];
   team: { id: string; name: string }[];
+  suggested: { id: string; name: string; open: number } | null;
+  late: boolean;
   canManage: boolean;
 }
 
@@ -67,7 +70,16 @@ const NOBODY = '_nobody';
 const opts = { preserveScroll: true };
 
 /** A job card (Sprint 103): move it on, quote, assign, talk to the customer, invoice. Built for a phone in a workshop. */
-export default function Show({ job, items, events, stages, team, canManage }: Props) {
+export default function Show({
+  job,
+  items,
+  events,
+  stages,
+  team,
+  suggested,
+  late,
+  canManage,
+}: Props) {
   const base = '/' + window.location.pathname.split('/')[1] + '/jobs/' + job.id;
   const at = stages.findIndex((s) => s.key === job.stage);
   const next = stages[at + 1];
@@ -75,6 +87,51 @@ export default function Show({ job, items, events, stages, team, canManage }: Pr
   const msg = useForm({ text: '', to_customer: true });
   const [copied, setCopied] = useState(false);
   const proposed = items.filter((i) => i.status === 'proposed');
+  const camera = useRef<HTMLInputElement>(null);
+  const [share, setShare] = useState(true);
+  const [recording, setRecording] = useState<MediaRecorder | null>(null);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const canRecord =
+    typeof window !== 'undefined' &&
+    typeof window.MediaRecorder !== 'undefined' &&
+    !!navigator.mediaDevices?.getUserMedia;
+
+  const sendPhoto = (file: File | undefined) => {
+    if (!file) return;
+    router.post(`${base}/photos`, { photo: file, share }, { ...opts, forceFormData: true });
+  };
+
+  // Hold nothing: tap to start, tap again to stop; WURK AI writes it down (a note, or a message when "to the customer").
+  const toggleVoice = async () => {
+    setVoiceError(null);
+    if (recording) {
+      recording.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream);
+      const chunks: Blob[] = [];
+      rec.addEventListener('dataavailable', (e) => chunks.push(e.data));
+      rec.addEventListener('stop', () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setRecording(null);
+        const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+        router.post(
+          `${base}/voice`,
+          {
+            audio: new File([blob], 'note.webm', { type: blob.type }),
+            to_customer: msg.data.to_customer,
+          },
+          { ...opts, forceFormData: true, onError: (e) => setVoiceError(e.audio ?? null) },
+        );
+      });
+      rec.start();
+      setRecording(rec);
+    } catch {
+      setVoiceError(__('Allow the microphone to record a voice note.'));
+    }
+  };
 
   return (
     <AppShell title={`${job.label} · ${job.subject}`}>
@@ -108,6 +165,19 @@ export default function Show({ job, items, events, stages, team, canManage }: Pr
               {job.quote === 'partly' && <Badge tone="warning">{__('Partly approved')}</Badge>}
               {job.quote === 'declined' && <Badge tone="danger">{__('Quote declined')}</Badge>}
             </div>
+            {late && (
+              <div className="bg-danger-3 text-danger-11 flex flex-wrap items-center gap-3 rounded-lg p-3 text-sm">
+                <Clock className="size-4" aria-hidden />
+                <span className="flex-1 font-medium">{__('This job is running late.')}</span>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => router.post(`${base}/late`, {}, opts)}
+                >
+                  {__('Tell the customer')}
+                </Button>
+              </div>
+            )}
             {next && (
               <Button
                 size="lg"
@@ -134,7 +204,17 @@ export default function Show({ job, items, events, stages, team, canManage }: Pr
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {canManage && (
-                <Field label={__('Who’s doing it')}>
+                <Field
+                  label={__('Who’s doing it')}
+                  hint={
+                    suggested
+                      ? __('Suggested: :name, with :n open jobs.', {
+                          name: suggested.name,
+                          n: String(suggested.open),
+                        })
+                      : undefined
+                  }
+                >
                   {(control) => (
                     <Select
                       value={job.assigned_to ?? NOBODY}
@@ -311,6 +391,50 @@ export default function Show({ job, items, events, stages, team, canManage }: Pr
             <CardTitle>{__('Conversation and history')}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                ref={camera}
+                type="file"
+                accept="image/*"
+                capture="environment"
+                className="sr-only"
+                tabIndex={-1}
+                aria-hidden
+                onChange={(e) => {
+                  sendPhoto(e.target.files?.[0]);
+                  e.target.value = '';
+                }}
+              />
+              <Button type="button" variant="secondary" onClick={() => camera.current?.click()}>
+                <Camera /> {__('Add a photo')}
+              </Button>
+              {canRecord && (
+                <Button
+                  type="button"
+                  variant={recording ? 'danger' : 'secondary'}
+                  aria-pressed={!!recording}
+                  onClick={() => void toggleVoice()}
+                >
+                  {recording ? <Square /> : <Mic />}{' '}
+                  {recording ? __('Stop and save') : __('Voice note')}
+                </Button>
+              )}
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="share-photo"
+                  checked={share}
+                  onCheckedChange={(v) => setShare(v === true)}
+                />
+                <Label htmlFor="share-photo" className="font-normal">
+                  {__('Show photos to the customer')}
+                </Label>
+              </div>
+            </div>
+            {voiceError && (
+              <p role="alert" className="text-danger-11 text-sm">
+                {voiceError}
+              </p>
+            )}
             <form
               className="grid gap-3"
               onSubmit={(e) => {
@@ -360,6 +484,14 @@ export default function Show({ job, items, events, stages, team, canManage }: Pr
                     {e.by} · {e.at}
                     {!e.customer_sees && ` · ${__('team only')}`}
                   </p>
+                  {e.photo && (
+                    <img
+                      src={e.photo}
+                      alt={e.body ?? __('Photo on :job', { job: job.label })}
+                      className="mt-1 max-h-64 rounded-lg"
+                      loading="lazy"
+                    />
+                  )}
                   {e.body && <p className="break-words whitespace-pre-line">{e.body}</p>}
                 </li>
               ))}

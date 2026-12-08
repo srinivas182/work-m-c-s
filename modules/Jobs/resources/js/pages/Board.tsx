@@ -1,8 +1,9 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { AlertTriangle, Plus, Wrench } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
-import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
+import { EmptyState, PageHeader, StatCard } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -24,7 +25,18 @@ interface JobRow {
   late: boolean;
 }
 
+interface FollowUp {
+  id: string;
+  label: string;
+  customer: string;
+  subject: string;
+  declined: string[];
+  total: string;
+}
+
 interface Props {
+  stats: { on_time: number | null; approved: number | null; done: number } | null;
+  followUps: FollowUp[];
   enabled: boolean;
   stages: Stage[];
   mine: boolean;
@@ -36,7 +48,21 @@ interface Props {
 const base = () => '/' + window.location.pathname.split('/')[1] + '/jobs';
 
 /** Jobs (Sprint 103): every job by stage — or "My jobs" for the team — late ones first to see. */
-export default function Board({ enabled, stages, mine, canManage, late, jobs }: Props) {
+export default function Board({
+  enabled,
+  stages,
+  mine,
+  canManage,
+  late,
+  jobs,
+  stats,
+  followUps,
+}: Props) {
+  const pct = (n: number | null) => (n === null ? '—' : `${n}%`);
+  const nextOf = (stage: string) => {
+    const i = stages.findIndex((s) => s.key === stage);
+    return i >= 0 ? stages[i + 1] : undefined;
+  };
   return (
     <AppShell title={mine ? __('My jobs') : __('Jobs')}>
       <Head title={mine ? __('My jobs') : __('Jobs')} />
@@ -71,6 +97,25 @@ export default function Board({ enabled, stages, mine, canManage, late, jobs }: 
             </Link>
           </p>
         )}
+        {stats && (
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatCard
+              label={__('Ready on time')}
+              value={pct(stats.on_time)}
+              hint={__('Last 30 days, jobs with a promised time')}
+            />
+            <StatCard
+              label={__('Quotes approved')}
+              value={pct(stats.approved)}
+              hint={__('Last 30 days, fully or in part')}
+            />
+            <StatCard
+              label={__('Jobs done')}
+              value={String(stats.done)}
+              hint={__('Last 30 days')}
+            />
+          </div>
+        )}
         {late > 0 && (
           <p className="bg-danger-3 text-danger-11 flex items-center gap-2 rounded-lg p-3 text-sm font-medium">
             <AlertTriangle className="size-4" aria-hidden />
@@ -78,6 +123,39 @@ export default function Board({ enabled, stages, mine, canManage, late, jobs }: 
               n: String(late),
             })}
           </p>
+        )}
+        {followUps.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Worth asking again')}</CardTitle>
+              <p className="text-fg-muted text-sm">
+                {__('Work these customers said “not now” to, a month or more ago.')}
+              </p>
+            </CardHeader>
+            <CardContent>
+              <ul className="divide-border grid divide-y">
+                {followUps.map((f) => (
+                  <li key={f.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <span>
+                      <span className="font-medium">{f.customer}</span> · {f.subject}
+                      <span className="text-fg-muted block text-sm">
+                        {f.declined.join(', ')} · {f.total}
+                      </span>
+                    </span>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() =>
+                        router.post(`${base()}/${f.id}/follow-up`, {}, { preserveScroll: true })
+                      }
+                    >
+                      {__('Ask them')}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
         )}
         {jobs.length === 0 ? (
           <EmptyState
@@ -114,7 +192,7 @@ export default function Board({ enabled, stages, mine, canManage, late, jobs }: 
                               <span className="text-fg-muted text-xs">{j.label}</span>
                             </span>
                             <span className="text-fg-muted block">{j.customer}</span>
-                            <span className="mt-2 flex flex-wrap gap-1.5">
+                            <span className="mt-2 flex flex-wrap items-center gap-1.5">
                               {j.late && <Badge tone="danger">{__('Late')}</Badge>}
                               {j.quote === 'sent' && <Badge tone="info">{__('Quote sent')}</Badge>}
                               {j.quote === 'approved' && (
@@ -127,6 +205,21 @@ export default function Board({ enabled, stages, mine, canManage, late, jobs }: 
                               {j.assigned && <Badge tone="brand">{j.assigned}</Badge>}
                             </span>
                           </Link>
+                          {nextOf(j.stage) && (
+                            <button
+                              type="button"
+                              className="text-brand-11 mt-1 w-full rounded-md py-1 text-left text-xs font-medium hover:underline"
+                              onClick={() =>
+                                router.post(
+                                  `${base()}/${j.id}/stage`,
+                                  { stage: nextOf(j.stage)?.key },
+                                  { preserveScroll: true },
+                                )
+                              }
+                            >
+                              {__('→ :stage', { stage: nextOf(j.stage)?.label ?? '' })}
+                            </button>
+                          )}
                         </li>
                       ))}
                     </ul>

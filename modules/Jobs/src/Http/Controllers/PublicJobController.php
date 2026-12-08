@@ -14,6 +14,7 @@ use Wurk\Jobs\Models\JobEvent;
 use Wurk\Jobs\Models\JobItem;
 use Wurk\Jobs\Support\Jobs;
 use Wurk\Jobs\Support\JobSettingsStore;
+use Wurk\Jobs\Support\JobTeam;
 use Wurk\Platform\Contracts\JobInvoices;
 use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -28,12 +29,12 @@ final class PublicJobController
 {
     public function __construct(private TenantDirectory $tenants, private TenantContext $context) {}
 
-    public function show(Request $request, string $handle, string $job): Response
+    public function show(Request $request, string $handle, string $job): \Symfony\Component\HttpFoundation\Response
     {
         return $this->within($handle, fn (CurrentTenant $t) => $this->page($t, Job::query()->findOrFail($job), null));
     }
 
-    public function approve(Request $request, string $handle, string $job): Response
+    public function approve(Request $request, string $handle, string $job): \Symfony\Component\HttpFoundation\Response
     {
         return $this->within($handle, function (CurrentTenant $t) use ($request, $job) {
             $j = Job::query()->findOrFail($job);
@@ -44,7 +45,18 @@ final class PublicJobController
         });
     }
 
-    public function message(Request $request, string $handle, string $job): Response
+    /** A photo the team shared on the job (104). */
+    public function photo(Request $request, string $handle, string $job, string $event): \Symfony\Component\HttpFoundation\Response
+    {
+        return $this->within($handle, function () use ($job, $event) {
+            $file = app(JobTeam::class)->photoFile(Job::query()->findOrFail($job), $event, true);
+            abort_if($file === null, 404);
+
+            return new Response($file['bytes'], 200, ['Content-Type' => $file['mime'], 'Cache-Control' => 'private, max-age=3600', 'X-Content-Type-Options' => 'nosniff']);
+        });
+    }
+
+    public function message(Request $request, string $handle, string $job): \Symfony\Component\HttpFoundation\Response
     {
         return $this->within($handle, function (CurrentTenant $t) use ($request, $job) {
             $j = Job::query()->findOrFail($job);
@@ -87,6 +99,7 @@ final class PublicJobController
             'timeline' => $j->events->filter(fn (JobEvent $e) => $e->customer_sees)->map(fn (JobEvent $e) => [
                 'who' => $e->from_customer ? __('You') : $t->displayName(), 'mine' => $e->from_customer, 'text' => (string) $e->body,
                 'type' => $e->type, 'at' => $e->created_at->setTimezone($tz)->isoFormat('D MMM, HH:mm'),
+                'photo' => $e->type === 'photo' ? URL::signedRoute('jobs.public.photo', ['handle' => $t->handle(), 'job' => $j->id, 'event' => $e->id]) : null,
             ])->reverse()->values()->all(),
             'invoiceLink' => $invoiceLink, 'paid' => $j->invoice_id !== null && app(JobInvoices::class)->paid($j->invoice_id),
             'approveUrl' => URL::signedRoute('jobs.public.approve', ['handle' => $t->handle(), 'job' => $j->id]),
@@ -96,8 +109,8 @@ final class PublicJobController
         ])->render(), 200, ['Cache-Control' => 'private, no-store', 'X-Robots-Tag' => 'noindex', 'Referrer-Policy' => 'no-referrer']);
     }
 
-    /** @param Closure(CurrentTenant): Response $fn */
-    private function within(string $handle, Closure $fn): Response
+    /** @param Closure(CurrentTenant): \Symfony\Component\HttpFoundation\Response $fn */
+    private function within(string $handle, Closure $fn): \Symfony\Component\HttpFoundation\Response
     {
         $t = $this->tenants->findByHandle($handle);
         abort_if($t === null || ! $t->isActive(), 404);

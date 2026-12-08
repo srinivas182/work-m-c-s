@@ -84,7 +84,7 @@
   </form>
   <ul class="chat">
     @foreach ($timeline as $e)
-      <li class="{{ $e['mine'] ? 'mine' : '' }}"><span class="muted">{{ $e['who'] }} · {{ $e['at'] }}</span><br><span class="bubble">{{ $e['text'] }}</span></li>
+      <li class="{{ $e['mine'] ? 'mine' : '' }}"><span class="muted">{{ $e['who'] }} · {{ $e['at'] }}</span><br><span class="bubble">@if ($e['photo'])<img src="{{ $e['photo'] }}" alt="{{ $e['text'] !== '' ? $e['text'] : __('A photo from :business', ['business' => $business]) }}" style="display:block;max-width:100%;border-radius:.5rem;margin-bottom:.25rem" loading="lazy">@endif{{ $e['text'] }}</span></li>
     @endforeach
   </ul>
   <p class="muted"><a href="{{ $selfUrl }}">{{ __('Refresh') }}</a> · {{ __('Keep this link: it’s how you follow your job.') }}</p>

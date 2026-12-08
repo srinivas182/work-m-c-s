@@ -34,6 +34,9 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string|null $invoice_id
  * @property Carbon|null $late_warned_at
  * @property Carbon|null $closed_at
+ * @property Carbon|null $quote_reminded_at
+ * @property Carbon|null $followed_up_at
+ * @property Carbon|null $ready_at
  * @property string|null $created_by
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -48,7 +51,7 @@ final class Job extends Model
 
     protected function casts(): array
     {
-        return ['details' => 'array', 'ready_by' => 'datetime', 'quote_sent_at' => 'datetime', 'late_warned_at' => 'datetime', 'closed_at' => 'datetime', 'number' => 'integer'];
+        return ['details' => 'array', 'ready_by' => 'datetime', 'quote_sent_at' => 'datetime', 'late_warned_at' => 'datetime', 'closed_at' => 'datetime', 'quote_reminded_at' => 'datetime', 'followed_up_at' => 'datetime', 'ready_at' => 'datetime', 'number' => 'integer'];
     }
 
     public function label(): string
