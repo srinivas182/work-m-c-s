@@ -44,9 +44,7 @@ final class DemoSitesCommand extends Command
             }
             $context->run($tenant, function () use ($key): void {
                 app(SiteBuilder::class)->apply($key);
-                foreach (Page::query()->get() as $page) {
-                    app(Pages::class)->publish($page, 'Demo', null);
-                }
+                app(Pages::class)->publishAll('Demo', null); // each page drawn once, with every page in the menus
             });
             $this->line("{$handle}: published");
         }

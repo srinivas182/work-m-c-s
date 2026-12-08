@@ -67,7 +67,7 @@ final readonly class PageRenderer
             'site' => [
                 'businessName' => $this->context->current()->displayName(),
                 'logo' => $record->branding['logo'] ?? null,
-                'menus' => $this->menus->resolve($record),
+                'menus' => $this->menus->resolve($record, publishedOnly: true), // never a link to a page visitors can't open
                 'products' => app(ProductCatalog::class)->published(),
                 // The business's reviews (25.3b), when the Reviews module is installed.
                 'reviews' => app()->bound(PublicReviews::class) ? app(PublicReviews::class)->summary() : null,

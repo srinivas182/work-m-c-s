@@ -40,12 +40,15 @@ final class Menus
      *
      * @return array{header: list<array{label: string, href: string, children?: list<array{label: string, href: string}>}>, footer: list<array{label: string, href: string}>}
      */
-    public function resolve(Site $site): array
+    public function resolve(Site $site, bool $publishedOnly = false): array
     {
-        $pages = Page::query()->get(['id', 'slug', 'is_home'])->keyBy('id');
+        $pages = Page::query()->get(['id', 'slug', 'is_home', 'published_version_id'])->keyBy('id');
+        // The public site (publishedOnly) never links to a page visitors can't open: a page that isn't published,
+        // or a link into one ("/menu#braids" while the Menu page is a draft). The editor and previews show them all.
+        $hidden = $publishedOnly ? array_values(array_map('strval', $pages->whereNull('published_version_id')->reject(fn (Page $p) => $p->is_home)->pluck('slug')->all())) : [];
         $href = fn (array $item): ?string => match ($item['type'] ?? '') {
-            'page' => ($p = $pages->get($item['page_id'] ?? '')) ? ($p->is_home ? '/' : '/'.$p->slug) : null,
-            'link' => (string) ($item['href'] ?? ''),
+            'page' => ($p = $pages->get($item['page_id'] ?? '')) && ! ($publishedOnly && $p->published_version_id === null && ! $p->is_home) ? ($p->is_home ? '/' : '/'.$p->slug) : null,
+            'link' => self::linksInto((string) ($item['href'] ?? ''), $hidden) ? null : (string) ($item['href'] ?? ''),
             default => null,
         };
         $resolve = function (array $items, bool $nested) use (&$resolve, $href): array {
@@ -53,11 +56,14 @@ final class Menus
             foreach ($items as $item) {
                 $url = $href($item);
                 if ($url === null) {
-                    continue; // its page was deleted
+                    continue; // its page was deleted (or, on the public site, isn't published)
                 }
                 $entry = ['label' => (string) $item['label'], 'href' => $url];
                 if ($nested && ! empty($item['children'])) {
                     $entry['children'] = $resolve($item['children'], false);
+                    if ($entry['children'] === []) {
+                        unset($entry['children']); // nothing left to open: a plain link
+                    }
                 }
                 $out[] = $entry;
             }
@@ -66,6 +72,21 @@ final class Menus
         };
 
         return ['header' => $resolve($site->menus['header'] ?? [], true), 'footer' => $resolve($site->menus['footer'] ?? [], false)];
+    }
+
+    /**
+     * Whether a site-relative link ("/menu", "/menu#braids", "/menu?x") opens one of these page addresses.
+     *
+     * @param  list<string>  $slugs
+     */
+    private static function linksInto(string $href, array $slugs): bool
+    {
+        if ($slugs === [] || ! str_starts_with($href, '/') || str_starts_with($href, '//')) {
+            return false;
+        }
+        $slug = trim((string) strtok(substr($href, 1), '/#?'), '/');
+
+        return $slug !== '' && in_array($slug, $slugs, true);
     }
 
     /**

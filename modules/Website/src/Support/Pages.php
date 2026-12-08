@@ -21,11 +21,14 @@ use Wurk\Website\Models\Site;
 use Wurk\Website\Models\SiteLaunch;
 
 /** Pages of the current business's website: drafts, publishing, versions. */
-final readonly class Pages
+final class Pages
 {
     public const RESTORE_DAYS = 30;
 
-    public function __construct(private TenantContext $context, private AuditLog $audit, private Branding $branding) {}
+    /** Sprint 98: set while publishAll runs, so each page is drawn once at the end rather than as it is published. */
+    private bool $deferRender = false;
+
+    public function __construct(private readonly TenantContext $context, private readonly AuditLog $audit, private readonly Branding $branding) {}
 
     /** Every business gets a site with a home page the first time it's needed. */
     public function ensureSite(): Site
@@ -153,8 +156,13 @@ final readonly class Pages
         });
     }
 
-    public function publish(Page $page, ?string $note, ?string $by): PageVersion
+    /**
+     * @param  bool  $refreshOthers  a page going live for the first time appears in the other pages' menus, which are
+     *                               baked into their HTML, so they're rendered again (off when publishing many at once)
+     */
+    public function publish(Page $page, ?string $note, ?string $by, bool $refreshOthers = true): PageVersion
     {
+        $first = $page->published_version_id === null;
         $version = DB::connection($this->context->connectionName())->transaction(function () use ($page, $note, $by): PageVersion {
             $locked = Page::query()->whereKey($page->id)->lockForUpdate()->firstOrFail();
             $version = PageVersion::query()->create([
@@ -164,19 +172,24 @@ final readonly class Pages
             ]);
             $locked->update(['published_version_id' => $version->id, ...($locked->kind === 'post' && $locked->posted_at === null ? ['posted_at' => now()] : [])]);
 
-            // Rendered once, after the publish commits; visitors get the stored HTML.
-            RenderPublishedPage::dispatch($this->context->id(), $version->id)->afterCommit();
+            // Rendered once, after the publish commits; visitors get the stored HTML (publishAll renders them all at the end).
+            if (! $this->deferRender) {
+                RenderPublishedPage::dispatch($this->context->id(), $version->id)->afterCommit();
+            }
             $this->recordLaunch($page);
 
-            if ($page->is_home) {
+            if ($page->is_home && ! $this->deferRender) {
                 RenderProductPages::dispatch($this->context->id()); // product pages use the home page's header and footer
             }
 
             return $version;
         });
         $this->audit->record('website.page_published', 'page', $page->id, ['title' => $page->title, 'version' => $version->number, 'note' => $note]);
+        if ($first && $refreshOthers && ! $this->deferRender && ! $page->is_home && $this->inMenus($page)) { // the home page's link is always shown
+            $this->rerenderPublished(); // Sprint 98: its link now appears in every page's menu
+        }
         $this->tellSearchEngines($page);
-        if ($page->kind === 'post') {
+        if ($page->kind === 'post' && ! $this->deferRender) {
             $this->rerenderShowing('LatestPosts'); // 32: the pages listing posts show the new one
         }
 
@@ -217,6 +230,9 @@ final readonly class Pages
     {
         $page->update(['published_version_id' => null]);
         $this->audit->record('website.page_unpublished', 'page', $page->id, ['title' => $page->title]);
+        if ($this->inMenus($page)) {
+            $this->rerenderPublished(); // Sprint 98: and its link leaves every page's menu
+        }
     }
 
     /** Makes an old version the draft again (publishing it is a separate, deliberate step). */
@@ -270,6 +286,35 @@ final readonly class Pages
      * Branding and menus are baked into published HTML: re-render every published page
      * (queued). Returns how many were queued.
      */
+    /**
+     * Sprint 98: publishes every page of the site at once (a new business at sign-up, or "Publish all pages"), then
+     * renders them all again so each page's menu links to every other. Returns how many pages were published.
+     */
+    public function publishAll(?string $note, ?string $by): int
+    {
+        $pages = Page::query()->get();
+        // Publish them all first, then draw each page once — every menu then already links to every page.
+        $this->deferRender = true;
+        try {
+            foreach ($pages as $page) {
+                $this->publish($page, $note, $by, refreshOthers: false);
+            }
+        } finally {
+            $this->deferRender = false;
+        }
+        $this->rerenderPublished();
+
+        return $pages->count();
+    }
+
+    /** Whether the site's header or footer menu links to this page (menus are baked into every published page). */
+    private function inMenus(Page $page): bool
+    {
+        $menus = Site::query()->whereKey($this->context->id())->value('menus');
+
+        return str_contains(is_string($menus) ? $menus : (string) json_encode($menus), '"'.$page->id.'"');
+    }
+
     public function rerenderPublished(): int
     {
         RenderProductPages::dispatch($this->context->id()); // they share the header, footer and branding

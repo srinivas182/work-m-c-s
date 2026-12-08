@@ -75,7 +75,7 @@ it('re-renders every published page when branding or menus change', function () 
         Process::fake(['*' => Process::result(output: json_encode(['html' => '<h1>New look</h1>']))]);
         expect($pages->rerenderPublished())->toBe(2);
     });
-    Process::assertRanTimes(fn ($p) => true, 4); // two publishes, then two re-renders
+    Process::assertRanTimes(fn ($p) => true, 6); // two publishes (Services joining the menu re-renders both — Sprint 98), then two re-renders
     $this->get($this->site)->assertSee('<h1>New look</h1>', false);
 });
 
@@ -95,7 +95,7 @@ it('re-renders pages with dated content (a promotion with an end date) each nigh
 
     Process::fake(['*' => Process::result(output: json_encode(['html' => '<h1>Re-rendered</h1>']))]);
     $this->artisan('website:rerender-dated')->expectsOutputToContain('1 dated page(s) queued')->assertSuccessful();
-    Process::assertRanTimes(fn ($p) => true, 3); // two publishes, then one nightly re-render
+    Process::assertRanTimes(fn ($p) => true, 5); // two publishes (Services joining the menu re-renders both — Sprint 98), then one nightly re-render
     $this->get($this->site)->assertSee('<h1>Re-rendered</h1>', false);
 });
 
