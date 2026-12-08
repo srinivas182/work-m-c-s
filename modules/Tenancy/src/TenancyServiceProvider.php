@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Laravel\Octane\Events\RequestReceived;
 use Laravel\Octane\Events\RequestTerminated;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Tenancy\Actions\TenantProvisioning;
 use Wurk\Tenancy\Console\CheckCustomDomainsCommand;
@@ -96,6 +97,11 @@ final class TenancyServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // Sprint 99: businesses in WURK HQ's top bar search — by name or web address.
+        app(GlobalSearch::class)->register('hq', 'Businesses', 20, fn (string $q): array => Tenant::query()
+            ->where(fn ($w) => $w->where('name', 'like', '%'.$q.'%')->orWhere('handle', 'like', '%'.mb_strtolower($q).'%'))
+            ->orderBy('name')->limit(6)->get()
+            ->map(fn (Tenant $t) => ['title' => (string) $t->name, 'detail' => $t->handle.' · '.$t->status, 'href' => route('admin.businesses.show', ['tenant' => $t->id], false)])->all());
         Gate::policy(Tenant::class, TenantPolicy::class);
         Gate::policy(Branch::class, BranchPolicy::class);
 

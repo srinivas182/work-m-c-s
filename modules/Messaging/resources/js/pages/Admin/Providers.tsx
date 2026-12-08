@@ -137,6 +137,10 @@ const TITLES: Record<string, [string, string]> = {
   ],
   whatsapp: ['WhatsApp', 'Sign-in codes and business messages through approved templates.'],
   email: ['Email', 'Sign-in codes, invitations and receipts.'],
+  'domains.cloudflare': [
+    'Owners’ own domains',
+    'Lets businesses show their website on a domain they own (Website → Your domain), with its own certificate.',
+  ],
   'errors.sentry': [
     'Error tracking',
     'Server errors also go to Sentry, already masked by Watchtower (no personal data or keys). Optional.',

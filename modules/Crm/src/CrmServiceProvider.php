@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace Wurk\Crm;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Crm\Console\FollowUpsCommand;
 use Wurk\Crm\Console\LinkExistingCommand;
@@ -27,12 +29,14 @@ use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Leads;
 use Wurk\Crm\Support\MarketingAudiences;
+use Wurk\Crm\Support\Phone;
 use Wurk\Crm\Support\SignedCustomerIdentity;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DataExports;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -54,6 +58,22 @@ final class CrmServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        // Sprint 99: customers in the top bar's search — by name, email or number, as far as this person may see.
+        app(GlobalSearch::class)->register('business', 'Customers', 20, function (string $q, Request $request): array {
+            if (! Gate::forUser($request->user())->allows('contacts.view')) {
+                return [];
+            }
+            $limit = app(BranchRestriction::class)->branchRestriction((string) $request->user()?->getAuthIdentifier());
+            $phone = Phone::normalise($q);
+            $context = app(TenantContext::class);
+
+            return Contact::query()->whereNull('merged_into')
+                ->when($limit !== null, fn ($b) => $b->whereIn('id', DB::connection($context->connectionName())->table('contact_links')->where('tenant_id', $context->id())->whereIn('branch_id', (array) $limit)->select('contact_id')))
+                ->where(fn ($w) => $w->where('name', 'like', '%'.$q.'%')->orWhere('email', 'like', '%'.mb_strtolower($q).'%')
+                    ->when($phone !== null && strlen($phone) > 5, fn ($w) => $w->orWhere('phone', 'like', '%'.ltrim((string) $phone, '+').'%')))
+                ->orderBy('name')->limit(6)->get()
+                ->map(fn (Contact $c) => ['title' => (string) $c->name, 'detail' => $c->phone ?? $c->email, 'href' => route('tenant.contacts.show', ['contact' => $c->id], false)])->all();
+        });
         // 89: birthdays this week — a campaign audience, and money waiting for a birthday treat.
         $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('birthdays',
             fn () => Gate::allows('campaigns.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing') ? app(BirthdayFinder::class)->find() : null));

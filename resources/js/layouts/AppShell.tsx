@@ -12,7 +12,7 @@ import {
   Sun,
   User,
 } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Avatar } from '@/design-system/components/avatar';
 import { Button } from '@/design-system/components/button';
 import { cn } from '@/design-system/lib/cn';
@@ -31,6 +31,8 @@ import { Tooltip, TooltipProvider } from '@/design-system/components/tooltip';
 import { useTheme } from '@/design-system/theme/use-theme';
 import { type ThemePreference } from '@/design-system/theme/theme';
 import { AskWurk } from '@/components/AskWurk';
+
+const GlobalSearch = lazy(() => import('@/components/GlobalSearch')); // 99: loaded when search first opens
 import { HelpPanel } from '@/components/HelpPanel';
 import { OfflineBar } from '@/components/OfflineBar';
 import { icon } from '@/design-system/icons';
@@ -78,9 +80,9 @@ function Logo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-const GROUPS_KEY = 'wurk-nav-groups';
+const GROUPS_KEY = 'wurk-nav-groups-2'; // Sprint 99: groups start closed (the old key remembered them open)
 
-/** Which menu groups are open (Sprint 67), remembered per browser; the group with the current page is always open. */
+/** Which menu groups are open (Sprint 67), remembered per browser; the group with the current page is always open. Closed until opened (99). */
 function useOpenGroups(): [Record<string, boolean>, (section: string, open: boolean) => void] {
   const [open, setOpen] = useState<Record<string, boolean>>(() => {
     try {
@@ -109,12 +111,14 @@ function NavLinks({ items, collapsed = false }: { items: NavigationItem[]; colla
     <nav aria-label={__('Main')} className={cn('flex flex-col', collapsed ? 'gap-6' : 'gap-1')}>
       {groups.map(([section, sectionItems]) => {
         const current = sectionItems.some((i) => i.active);
-        // Every group starts open; closed ones stay closed until opened again (the one you're in never closes).
-        const isOpen = collapsed || current || (openGroups[section] ?? true);
+        // Sprint 99: every group starts closed, so the whole menu fits; opened ones stay open, and the one you're in is
+        // always open. A group of one item with its own name (Dashboard) is just that link.
+        const single = sectionItems.length === 1 && sectionItems[0]?.label === section;
+        const isOpen = collapsed || current || single || (openGroups[section] ?? false);
         const id = `nav-${section.replace(/\W+/g, '-').toLowerCase()}`;
         return (
           <div key={section}>
-            {!collapsed && groups.length > 1 && (
+            {!collapsed && groups.length > 1 && !single && (
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -209,6 +213,7 @@ function ThemeMenu() {
 
 function SearchButton() {
   const [open, setOpen] = useState(false);
+  const searchUrl = usePage<{ search?: string | null }>().props.search ?? null;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -244,14 +249,19 @@ function SearchButton() {
         <Search />
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          title={__('Search')}
-          description={__('Find customers, bookings, orders and settings.')}
-        >
-          <Input autoFocus placeholder={__('Type to search…')} aria-label={__('Search')} />
-          <p className="text-fg-muted mt-4 text-sm">
-            {__('Global search becomes available as modules are added.')}
-          </p>
+        <DialogContent title={__('Search')} description={__('Find screens and customers.')}>
+          {searchUrl ? (
+            <Suspense fallback={null}>
+              <GlobalSearch url={searchUrl} done={() => setOpen(false)} />
+            </Suspense>
+          ) : (
+            <Input
+              autoFocus
+              placeholder={__('Type to search…')}
+              aria-label={__('Search')}
+              disabled
+            />
+          )}
         </DialogContent>
       </Dialog>
     </>

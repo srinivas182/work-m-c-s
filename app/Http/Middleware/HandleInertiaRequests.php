@@ -13,6 +13,7 @@ use Wurk\Platform\I18n\Lite;
 use Wurk\Platform\I18n\Locales;
 use Wurk\Platform\Money\Money;
 use Wurk\Platform\Navigation\NavigationBuilder;
+use Wurk\Tenancy\Contracts\TenantContext;
 
 final class HandleInertiaRequests extends Middleware
 {
@@ -66,6 +67,13 @@ final class HandleInertiaRequests extends Middleware
             'banner' => fn () => $request->attributes->get('wurk.banner'),
             // "Ask WURK" in a business's back office (Sprint 16.2), when on.
             'assistant' => fn () => $request->attributes->get('wurk.assistant'),
+            // Sprint 99: where the top bar's search asks — this business's back office, or WURK HQ.
+            'search' => fn () => match (true) {
+                $request->user() === null || Surface::of($request) === Surface::PORTAL => null,
+                app(TenantContext::class)->has() => route('tenant.search', [], false),
+                strtolower($request->getHost()) === strtolower((string) config('wurk.domains.admin')) => route('admin.search', [], false),
+                default => null,
+            },
             // "Contact support" in a business's back office (Sprint 16.3).
             'support' => fn () => $request->attributes->get('wurk.support'),
         ];

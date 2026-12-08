@@ -56,6 +56,13 @@ final class ProviderGuides
                 'Open API keys, press Create new secret key, name it “WURK production”, and choose the WURK project.',
                 'Copy the key (it starts with sk-) — it is shown only once — and paste it here, then press Save and Test.',
             ], 'note' => 'OpenAI is also used for images and speech; choose those models in Admin → WURK AI.'],
+            'domains.cloudflare.cloudflare' => ['link' => 'https://dash.cloudflare.com/', 'link_label' => 'Cloudflare dashboard', 'steps' => [
+                'WURK’s own domain must be on Cloudflare (its nameservers pointed there). Open it in the Cloudflare dashboard and copy the Zone ID from its Overview page.',
+                'Under DNS, add the two names below: the origin as an A record to this server’s IP address (proxied), and the name owners point at as a CNAME to the origin (proxied).',
+                'Under SSL/TLS → Custom Hostnames, turn on Cloudflare for SaaS and set the fallback origin to the origin below.',
+                'Under My Profile → API Tokens, create a token for this zone with Zone → SSL and Certificates: Edit (it covers custom hostnames). Paste it and the Zone ID here, Save, Test, then switch it on.',
+                'Each business then adds its domain in Website → Your domain and points it at the name below; WURK checks it and Cloudflare issues the certificate.',
+            ], 'note' => 'Cloudflare for SaaS includes a number of custom hostnames free; check Cloudflare’s current pricing for more.'],
             'places.google.google' => ['link' => 'https://console.cloud.google.com/apis/credentials', 'link_label' => 'Google Cloud → Credentials', 'steps' => [
                 'In Google Cloud, pick WURK’s project (with billing on).',
                 'Under APIs & Services → Library, enable “Places API (New)”.',
@@ -207,6 +214,7 @@ final class ProviderGuides
             'ussd.africastalking' => [['USSD callback URL', $url('webhooks.ussd', ['provider' => 'africastalking', 'token' => $token])], ['SMS incoming messages URL', $url('webhooks.sms-booking', ['token' => $token])]],
             'voice.africastalking' => [['Voice callback URL', $url('webhooks.voice', ['token' => $token])]],
             'meetings.google.google' => [['Authorised redirect URI', $url('bookings.video.callback', ['provider' => 'google'])]],
+            'domains.cloudflare.cloudflare' => [['Name owners point their domain at (CNAME)', (string) config('wurk.custom_domains.target')], ['Fallback origin', (string) config('wurk.custom_domains.origin')]],
             'meetings.zoom.zoom' => [['OAuth redirect URL', $url('bookings.video.callback', ['provider' => 'zoom'])]],
             'google.business.google' => [['Authorised redirect URI', $url('reviews.google.callback')]],
             'social.meta.meta' => [['Valid OAuth redirect URI', $url('social.callback')]],

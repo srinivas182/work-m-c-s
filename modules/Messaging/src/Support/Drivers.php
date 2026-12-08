@@ -103,6 +103,10 @@ final class Drivers
             'ai.anthropic' => ['anthropic' => ['name' => 'Anthropic (Claude)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],
             'ai.google' => ['google' => ['name' => 'Google (Gemini)', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],
             'ai.openai' => ['openai' => ['name' => 'OpenAI', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],
+            // Sprint 99: owners' own domains (Sprint 17.3) through Cloudflare for SaaS — set here instead of the server's settings file.
+            'domains.cloudflare' => ['cloudflare' => ['name' => 'Cloudflare for SaaS (owners’ own domains)', 'fields' => ['api_token' => ['label' => 'API token (Zone → SSL and Certificates: Edit, Custom Hostnames)', 'secret' => true]], 'settings' => [
+                'zone_id' => 'Zone ID of WURK’s domain (the zone’s Overview page, right-hand side)', 'target' => 'Name owners point their domain at (default sites.<your domain>)', 'origin' => 'Fallback origin (default origin.<your domain>)',
+            ]]],
             // Setting a business up from its Google listing (Sprint 23.2): Places API (New), one lookup per setup.
             'places.google' => ['google' => ['name' => 'Google Places', 'fields' => ['api_key' => ['label' => 'API key', 'secret' => true]], 'settings' => []]],
         ];

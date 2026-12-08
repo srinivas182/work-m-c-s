@@ -13,6 +13,7 @@ use Wurk\Identity\Http\Controllers\SignInController;
 use Wurk\Identity\Http\Controllers\TodayController;
 use Wurk\Identity\Http\Controllers\WorkspaceController;
 use Wurk\Identity\Http\Middleware\EnsureTenantMember;
+use Wurk\Platform\Http\Controllers\GlobalSearchController;
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/sign-in', [SignInController::class, 'show'])->name('identity.sign-in');
@@ -59,9 +60,11 @@ Route::middleware('auth')->group(function (): void {
 Route::tenant(function (): void {
     Route::get('/', WorkspaceController::class)->middleware(EnsureTenantMember::class)->name('tenant.home');
     Route::get('/today', TodayController::class)->middleware(EnsureTenantMember::class)->name('tenant.today'); // 26.2
+    Route::get('/_search', GlobalSearchController::class)->middleware([EnsureTenantMember::class, 'throttle:60,1,search'])->name('tenant.search'); // 99
 });
 
 // The bare staff and app addresses open where people work (signed out: the sign-in, which returns them here), instead
 // of falling through to the placeholder page.
 Route::domain((string) config('wurk.domains.admin'))->get('/', fn () => redirect()->route('admin.home'))->name('identity.admin-root');
+Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff', 'throttle:60,1,search'])->get('/_search', GlobalSearchController::class)->name('admin.search'); // 99
 Route::domain((string) config('wurk.domains.app'))->get('/', fn () => redirect()->route('identity.businesses'))->name('identity.app-root');

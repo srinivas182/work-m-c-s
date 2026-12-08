@@ -11,14 +11,16 @@ declare(strict_types=1);
 return [
     'groups' => [
         // The business's back office.
+        // Sprint 99 (agreed 8 Dec 2026): Dashboard first, then Today, Website and Bookings.
+        'Dashboard' => ['tenant.home'],
         'Today' => ['tenant.today', 'tenant.shifts.mine'],
+        'Website' => ['tenant.website.pages', 'tenant.website.posts', 'tenant.website.menus', 'tenant.website.media', 'tenant.website.branding', 'tenant.website.chat', 'tenant.website.ai', 'tenant.website.setup', 'tenant.website.domain'],
         'Bookings' => ['tenant.bookings.calendar', 'tenant.bookings.classes', 'tenant.bookings.tables', 'tenant.records', 'tenant.bookings.settings', 'tenant.reach.settings'],
         'Shop' => ['tenant.shop.orders', 'tenant.shop.products', 'tenant.shop.stock', 'tenant.shipping', 'tenant.shop.settings'],
         'Sell' => ['tenant.sales', 'tenant.regulars', 'tenant.coupons', 'tenant.counter.settings'],
         'Customers' => ['tenant.contacts', 'tenant.leads', 'tenant.website.chats', 'tenant.website.enquiries', 'tenant.calls', 'tenant.reviews', 'tenant.loyalty', 'tenant.customer-accounts', 'tenant.data-requests'],
         'Partners' => ['tenant.referrals', 'tenant.referral-reports', 'tenant.payouts', 'tenant.referrals.settings'],
         'Marketing' => ['tenant.campaigns', 'tenant.influencers', 'tenant.social', 'tenant.google', 'tenant.listing', 'tenant.website.share'],
-        'Website' => ['tenant.website.pages', 'tenant.website.posts', 'tenant.website.menus', 'tenant.website.media', 'tenant.website.branding', 'tenant.website.chat', 'tenant.website.ai', 'tenant.website.setup', 'tenant.website.domain'],
         'Money' => ['tenant.money.owed', 'tenant.money.cash-up', 'tenant.money.expenses', 'tenant.money.paperwork', 'tenant.vat', 'tenant.funding', 'tenant.payments.settings'],
         'Team' => ['tenant.team', 'tenant.branches', 'tenant.shifts.roster', 'tenant.shifts.earnings', 'tenant.shifts.payslips', 'tenant.security'],
         'Reports' => ['tenant.reports', 'tenant.coach', 'tenant.prices'],

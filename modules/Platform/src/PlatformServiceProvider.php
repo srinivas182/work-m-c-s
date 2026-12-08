@@ -6,6 +6,7 @@ namespace Wurk\Platform;
 
 use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Database\Connection;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\ValidateSignature;
 use Wurk\Platform\Console\ListModulesCommand;
 use Wurk\Platform\Console\MakeModuleCommand;
@@ -17,6 +18,7 @@ use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\DashboardTiles;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\LoyaltyCards;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -43,6 +45,7 @@ use Wurk\Platform\Database\DatesPast2038Connection;
 use Wurk\Platform\I18n\StoreAwareLoader;
 use Wurk\Platform\Modules\ModuleRegistry;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Platform\Navigation\NavigationBuilder;
 use Wurk\Platform\Support\AssistantRegistry;
 use Wurk\Platform\Support\AudienceRegistry;
 use Wurk\Platform\Support\BusinessSetupRegistry;
@@ -50,6 +53,7 @@ use Wurk\Platform\Support\ConfiguredPlatformCredit;
 use Wurk\Platform\Support\DeletedRegistry;
 use Wurk\Platform\Support\ExportRegistry;
 use Wurk\Platform\Support\FinishedVisitsRegistry;
+use Wurk\Platform\Support\GlobalSearchRegistry;
 use Wurk\Platform\Support\HealthRegistry;
 use Wurk\Platform\Support\MetricsRegistry;
 use Wurk\Platform\Support\MoneyFindersRegistry;
@@ -89,6 +93,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(TodayList::class, TodayRegistry::class); // 26.2: the team's Today
         $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
         $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins
+        $this->app->singleton(GlobalSearch::class, GlobalSearchRegistry::class); // 99: the top bar's search
         $this->app->singleton(MoneyFinders::class, MoneyFindersRegistry::class); // 87: money waiting to be found
         $this->app->singleton(NeedsYouNow::class, NeedsYouRegistry::class); // 26.3: Home's "Needs you now"
         $this->app->singleton(TeamHours::class, TeamHoursRegistry::class); // 26.4: the roster
@@ -148,6 +153,16 @@ final class PlatformServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // Sprint 99: the top bar's search finds the back office's own screens ("leads" → Leads), on both back offices.
+        foreach (['business', 'hq'] as $surface) {
+            app(GlobalSearch::class)->register($surface, 'Screens', 10, function (string $q, Request $request): array {
+                $needle = mb_strtolower($q);
+
+                return array_values(array_map(fn (array $i) => ['title' => (string) $i['label'], 'detail' => (string) $i['section'], 'href' => (string) $i['href']],
+                    array_filter(app(NavigationBuilder::class)->build($request),
+                        fn (array $i) => str_contains(mb_strtolower((string) $i['label']), $needle) || str_contains(mb_strtolower((string) $i['section']), $needle))));
+            });
+        }
         $this->loadViewsFrom($this->modulePath('resources/views'), 'platform');
         // A signed link stays valid when the customer picks their language (24.3) or it's tagged by where it was shared (23.3).
         ValidateSignature::except(['lang', 'utm_source']);

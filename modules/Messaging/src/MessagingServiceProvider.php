@@ -22,6 +22,7 @@ use Wurk\Messaging\Drivers\Email\ApiMailTransport;
 use Wurk\Messaging\Drivers\Email\CopyTransport;
 use Wurk\Messaging\Otp\PhoneOtpChannel;
 use Wurk\Messaging\Otp\SmsTextMessenger;
+use Wurk\Messaging\Support\CustomDomainSettings;
 use Wurk\Messaging\Support\Deliveries;
 use Wurk\Messaging\Support\EloquentProviderCredentials;
 use Wurk\Messaging\Support\MailConfigurator;
@@ -102,6 +103,16 @@ final class MessagingServiceProvider extends ModuleServiceProvider
                 // the .env mail settings stand
             }
         });
+        // Sprint 99: owners' own domains use the Cloudflare details WURK staff saved in Admin → Providers (the server's
+        // settings file is still used where nothing is saved there).
+        $this->app->booted(function (): void {
+            try {
+                CustomDomainSettings::apply();
+            } catch (\Throwable) {
+                // no database yet (installing, building): the settings file's values stand
+            }
+        });
+
         // Use the email provider WURK staff switched on, once the database is reachable.
         $this->app->booted(function (): void {
             try {

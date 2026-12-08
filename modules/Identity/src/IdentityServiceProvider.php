@@ -79,6 +79,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
+            ['label' => 'Dashboard', 'route' => 'tenant.home', 'icon' => 'layout-dashboard', 'section' => 'Dashboard', 'order' => 0], // 99: the back office's front page
             ['label' => 'Today', 'route' => 'tenant.today', 'icon' => 'sun', 'section' => 'Overview', 'order' => 1], // 26.2: where the app opens
         ];
     }
