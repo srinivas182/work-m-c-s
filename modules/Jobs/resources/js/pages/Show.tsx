@@ -67,6 +67,11 @@ interface Props {
 }
 
 const NOBODY = '_nobody';
+const DETAIL_LABELS: Record<string, string> = {
+  registration: 'Registration',
+  mileage: 'Mileage',
+  address: 'Address',
+};
 const opts = { preserveScroll: true };
 
 /** A job card (Sprint 103): move it on, quote, assign, talk to the customer, invoice. Built for a phone in a workshop. */
@@ -267,7 +272,7 @@ export default function Show({
             {Object.entries(job.details).length > 0 && (
               <p className="text-fg-muted text-sm">
                 {Object.entries(job.details)
-                  .map(([k, v]) => `${__(k)}: ${v}`)
+                  .map(([k, v]) => `${__(DETAIL_LABELS[k] ?? k)}: ${v}`)
                   .join(' · ')}
               </p>
             )}
