@@ -26,6 +26,17 @@ final readonly class MailConfigurator
 
     public function apply(ProviderSetting $setting): void
     {
+        $this->applyProvider($setting);
+        // Sprint 100 (test servers): also a copy of every email in the server's own mailbox (Mailpit).
+        if (($setting->settings['copy_to_mailpit'] ?? '') === '1') {
+            $primary = (string) config('mail.default');
+            config(['mail.default' => 'wurk-copy', 'mail.mailers.wurk-copy' => ['transport' => 'wurk-copy', 'primary' => $primary, 'copy' => 'mailpit']]);
+            $this->mail->purge('wurk-copy');
+        }
+    }
+
+    private function applyProvider(ProviderSetting $setting): void
+    {
         $settings = $setting->settings ?? [];
         $credentials = $setting->credentials ?? [];
         config([

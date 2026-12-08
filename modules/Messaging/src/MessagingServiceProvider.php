@@ -17,6 +17,7 @@ use Wurk\Messaging\Contracts\WhatsAppActions;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Messaging\Contracts\WurkWhatsApp;
 use Wurk\Messaging\Drivers\Email\ApiMailTransport;
+use Wurk\Messaging\Drivers\Email\CopyTransport;
 use Wurk\Messaging\Otp\PhoneOtpChannel;
 use Wurk\Messaging\Otp\SmsTextMessenger;
 use Wurk\Messaging\Support\Deliveries;
@@ -83,6 +84,11 @@ final class MessagingServiceProvider extends ModuleServiceProvider
         config(['wurk.identity.otp.channels.phone' => PhoneOtpChannel::class]);
 
         // Sprint 91: email through a provider's HTTP API (Brevo, SendGrid, Mailgun, Postmark, Resend).
+        // Sprint 100: the provider plus a copy in the server's own mailbox (test servers).
+        Mail::extend('wurk-copy', fn (array $config) => new CopyTransport(
+            Mail::mailer((string) $config['primary'])->getSymfonyTransport(),
+            Mail::mailer((string) $config['copy'])->getSymfonyTransport(),
+        ));
         Mail::extend('wurk-api', fn (array $config) => new ApiMailTransport((string) $config['provider'], (array) ($config['credentials'] ?? []), (array) ($config['settings'] ?? [])));
 
         // Use the email provider WURK staff switched on, once the database is reachable.
