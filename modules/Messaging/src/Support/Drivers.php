@@ -35,7 +35,8 @@ final class Drivers
     private static function providers(): array
     {
         $smsSettings = ['sender' => 'Sender ID or number'];
-        $from = ['from_address' => 'From address (a sender verified with the provider)', 'from_name' => 'From name'];
+        $from = ['from_address' => 'From address (a sender verified with the provider)', 'from_name' => 'From name',
+            'copy_to_mailpit' => 'Also copy every email to Mailpit — test servers only (1 = on)']; // Sprint 100
 
         return [
             'sms' => [

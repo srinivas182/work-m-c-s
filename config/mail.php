@@ -51,6 +51,17 @@ return [
             'local_domain' => env('MAIL_EHLO_DOMAIN', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
         ],
 
+        // Sprint 100: the server's own mailbox (Mailpit on the test server, from MAIL_HOST/MAIL_PORT) — kept as it is
+        // when an email provider is switched on in Admin → Providers, so a copy of every email can still land there.
+        'mailpit' => [
+            'transport' => 'smtp',
+            'host' => env('MAIL_HOST', '127.0.0.1'),
+            'port' => env('MAIL_PORT', 2525),
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
+            'timeout' => 10,
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Http\Client\Request;
 use Illuminate\Mail\Message;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Tests\Support\InteractsWithIdentity;
@@ -104,4 +106,33 @@ it('points the mailer at Amazon SES or SMTP as chosen', function () {
     useEmail('smtp', ['username' => 'u', 'password' => 'p'], ['host' => 'smtp-relay.brevo.com', 'port' => '587']);
     expect(config('mail.default'))->toBe('smtp')->and(config('mail.mailers.smtp.host'))->toBe('smtp-relay.brevo.com')
         ->and(config('mail.from.address'))->toBe('hello@wurk.co.za');
+});
+
+it('also copies every email to Mailpit when asked — and a made-up address Brevo refuses still lands there (Sprint 100)', function () {
+    config(['mail.mailers.mailpit' => ['transport' => 'array']]);
+    $mailpit = fn () => app('mail.manager')->mailer('mailpit')->getSymfonyTransport()->messages();
+    Http::fake(['api.brevo.com/*' => Http::sequence()
+        ->push(['messageId' => '<1@brevo>'], 201)
+        ->push(['code' => 'invalid_parameter', 'message' => 'email is not valid'], 400)]);
+    Exceptions::fake();
+    useEmail('brevo', ['api_key' => 'xkeysib-1'], ['copy_to_mailpit' => '1']);
+
+    sendInvoiceEmail();
+    Http::assertSentCount(1);
+    expect($mailpit())->toHaveCount(1)->and($mailpit()->first()->getOriginalMessage()->getSubject())->toBe('Your invoice');
+
+    Mail::raw('Your code is 123456', fn (Message $m) => $m->to('nobody@dummy.test')->subject('Your code')); // Brevo refuses it
+    expect($mailpit())->toHaveCount(2);
+    Http::assertSentCount(2);
+    expect(collect(app(ExceptionHandler::class)->reported())->contains(fn ($e) => str_contains($e->getMessage(), 'Brevo: email is not valid')))->toBeTrue(); // told to Watchtower
+});
+
+it('sends only through the provider when the copy is off', function () {
+    config(['mail.mailers.mailpit' => ['transport' => 'array']]);
+    Http::fake(['api.brevo.com/*' => Http::response(['messageId' => '<1@brevo>'], 201)]);
+    useEmail('brevo', ['api_key' => 'xkeysib-1']);
+
+    sendInvoiceEmail();
+    expect(app('mail.manager')->mailer('mailpit')->getSymfonyTransport()->messages())->toHaveCount(0)
+        ->and(config('mail.default'))->toBe('wurk-api');
 });

@@ -34,7 +34,7 @@ final class ProviderGuides
     /** @return array<string, array{link: string, link_label: string, steps: list<string>, note?: string}> */
     private static function all(): array
     {
-        $from = 'Set the From address to an address on a domain you have verified with the provider (add the DNS records it gives you), or emails will be refused or land in spam.';
+        $from = 'Set the From address to an address on a domain you have verified with the provider (add the DNS records it gives you), or emails will be refused or land in spam. On the test server, put 1 in “Also copy every email to Mailpit” to read every email there too.';
 
         return [
             // WURK AI
