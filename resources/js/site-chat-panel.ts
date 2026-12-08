@@ -158,6 +158,16 @@ export async function openChat(
     show(opener);
     return;
   }
+  if (loading) return loading; // a second click while it first loads
+  loading = firstOpen(opener, where).finally(() => {
+    loading = null;
+  });
+  return loading;
+}
+
+let loading: Promise<void> | null = null;
+
+async function firstOpen(opener: HTMLButtonElement, where: Endpoints): Promise<void> {
   endpoints = where;
   const r = await fetch(endpoints.config, { headers: { Accept: 'application/json' } }).catch(
     () => null,

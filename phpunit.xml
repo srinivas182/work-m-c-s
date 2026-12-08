@@ -33,6 +33,7 @@
         <env name="DB_DATABASE" value=":memory:"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
+        <env name="MAIL_HOST" value="127.0.0.1"/> <!-- Sprint 101: "mailpit" switches the Mailpit copy on by default -->
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="WATCHTOWER_TIMING_SAMPLE" value="0"/>
         <env name="WATCHTOWER_SERVER_CHECKS" value="false"/>
