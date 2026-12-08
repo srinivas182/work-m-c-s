@@ -151,9 +151,9 @@ it('checks the number with Meta again, and disconnects (forgetting the token)', 
         GRAPH.'/waba-1/message_templates*' => Http::response(['data' => [['name' => 'wurk_follow_up', 'status' => 'APPROVED', 'language' => 'en'],
             ['name' => 'wurk_reminder', 'status' => 'REJECTED', 'language' => 'en'], ['name' => 'wurk_payment_request', 'status' => 'APPROVED', 'language' => 'en'],
             ['name' => 'wurk_review_request', 'status' => 'APPROVED', 'language' => 'en'], ['name' => 'wurk_loyalty_progress', 'status' => 'APPROVED', 'language' => 'en'],
-            ['name' => 'wurk_missed_call', 'status' => 'APPROVED', 'language' => 'en'], ['name' => 'someone_elses', 'status' => 'APPROVED', 'language' => 'en']]])]);
+            ['name' => 'wurk_missed_call', 'status' => 'APPROVED', 'language' => 'en'], ['name' => 'wurk_job_update', 'status' => 'APPROVED', 'language' => 'en'], ['name' => 'someone_elses', 'status' => 'APPROVED', 'language' => 'en']]])]);
     $this->actingAs($this->owner)->post("{$this->base}/refresh")->assertSessionHas('status', 'Checked with Meta just now.');
-    expect(WhatsAppConnection::query()->sole()->only(['quality', 'messaging_limit', 'templates']))->toEqual(['quality' => 'YELLOW', 'messaging_limit' => 'TIER_10K', 'templates' => ['wurk_follow_up' => 'APPROVED', 'wurk_reminder' => 'REJECTED', 'wurk_payment_request' => 'APPROVED', 'wurk_review_request' => 'APPROVED', 'wurk_loyalty_progress' => 'APPROVED', 'wurk_missed_call' => 'APPROVED', 'wurk_job_update' => 'PENDING']]);
+    expect(WhatsAppConnection::query()->sole()->only(['quality', 'messaging_limit', 'templates']))->toEqual(['quality' => 'YELLOW', 'messaging_limit' => 'TIER_10K', 'templates' => ['wurk_follow_up' => 'APPROVED', 'wurk_reminder' => 'REJECTED', 'wurk_payment_request' => 'APPROVED', 'wurk_review_request' => 'APPROVED', 'wurk_loyalty_progress' => 'APPROVED', 'wurk_missed_call' => 'APPROVED', 'wurk_job_update' => 'APPROVED']]);
     Http::assertNotSent(fn ($r) => $r->method() === 'POST' && str_contains($r->url(), 'message_templates')); // already there: not submitted twice
     $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p->where('connection.follow_up_status', 'APPROVED'));
 

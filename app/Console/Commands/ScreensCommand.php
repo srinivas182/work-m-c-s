@@ -64,7 +64,7 @@ final class ScreensCommand extends Command
         'webhooks.meta.verify' => 'webhook', 'health.live' => 'health check', 'health.ready' => 'health check', 'health.heartbeat' => 'health check',
         'website.block-board' => 'internal design board', 'platform.design' => 'internal design showcase', 'tenant.website.preview' => 'the business’s own site (covered by the public site)', 'tenant.website.easy' => 'the business’s own site with edit controls (covered by e2e/easy-edit.spec.ts, accessibility checked there) (80)', 'tenant.website.check' => 'JSON for Check my site (80)',
         'campaigns.stop' => 'needs a sent campaign message (covered by the Campaigns feature tests)', 'identity.invitation' => 'needs an invitation token (covered by the team e2e)',
-        'signup.claim' => 'needs a demo claim token (covered by the agent e2e)', 'signup.done' => 'only for whoever just signed up (covered by the signup e2e)', 'tenant.search' => 'JSON for the search box (covered by GlobalSearchTest)', 'admin.ideas.export' => 'a download (covered by OwnerIdeasTest)', 'admin.search' => 'JSON for the search box (covered by GlobalSearchTest)', 'website.template-preview' => 'a template’s site (covered by the templates e2e)',
+        'signup.claim' => 'needs a demo claim token (covered by the agent e2e)', 'signup.done' => 'only for whoever just signed up (covered by the signup e2e)', 'tenant.search' => 'JSON for the search box (covered by GlobalSearchTest)', 'admin.ideas.export' => 'a download (covered by OwnerIdeasTest)', 'jobs.public.show' => 'the customer’s signed job link (covered by JobCardsTest, 103)', 'admin.search' => 'JSON for the search box (covered by GlobalSearchTest)', 'website.template-preview' => 'a template’s site (covered by the templates e2e)',
         'identity.confirm' => 'only for a signed-in person mid-action (covered by Identity feature tests)', 'identity.forgot.code' => 'only mid-reset', 'identity.forgot.new' => 'only mid-reset',
         'identity.code' => 'only mid-sign-in (covered by the sign-in e2e)', 'identity.mfa' => 'only mid-sign-in (covered by the admin e2e)', 'identity.mfa.setup' => 'only mid-sign-in',
         'identity.password' => 'only mid-sign-in (covered by the sign-in e2e)', 'records.public.show' => 'the patient’s link (covered by the health-practice e2e)',
@@ -210,6 +210,14 @@ final class ScreensCommand extends Command
             $db->table('payment_attempts')->insert(['reference' => $id(), 'tenant_id' => $tenantId, 'provider' => 'payfast', 'amount_cents' => 15000, 'created_at' => $now, 'updated_at' => $now]);
             $db->table('enquiries')->insert(['id' => $id(), 'tenant_id' => $tenantId, 'name' => 'Customer 4', 'message' => 'Do you have time on Saturday?',
                 'consented_at' => $now, 'ip_hash' => hash('sha256', '127.0.0.1'), 'created_at' => $now]);
+            // A job card with a quote line and a message (103).
+            $db->table('work_jobs')->insert(['id' => $job = $id(), 'tenant_id' => $tenantId, 'number' => 1, 'customer_name' => 'Customer 5', 'customer_phone' => '+27820000005',
+                'kind' => 'bring_in', 'subject' => 'VW Polo 2016', 'details' => json_encode(['registration' => 'CA 123-456']), 'problem' => 'Brakes squeal when stopping',
+                'source' => 'back_office', 'stage' => 'quote', 'quote_status' => 'sent', 'created_at' => $now, 'updated_at' => $now]);
+            $db->table('work_job_items')->insert(['id' => $id(), 'tenant_id' => $tenantId, 'job_id' => $job, 'kind' => 'part', 'description' => 'Front brake pads', 'quantity' => 1,
+                'unit_cents' => 85000, 'status' => 'proposed', 'position' => 1, 'created_at' => $now, 'updated_at' => $now]);
+            $db->table('work_job_events')->insert(['id' => $id(), 'tenant_id' => $tenantId, 'job_id' => $job, 'type' => 'message', 'from_customer' => true, 'customer_sees' => true,
+                'body' => 'Can I fetch it on Friday?', 'created_at' => $now]);
             unset($service, $member);
             // Patient records are part of a health practice.
             $db->table('booking_settings')->updateOrInsert(['tenant_id' => $tenantId], ['health_practice' => true, 'created_at' => $now, 'updated_at' => $now]);
@@ -219,7 +227,7 @@ final class ScreensCommand extends Command
         return array_filter(['contact' => $contact, 'lead' => (string) $first('leads'), 'campaign' => (string) $first('campaigns'), 'patient' => (string) $first('record_patients'),
             'order' => (string) $first('shop_orders'),
             'booking' => (string) $db->table('bookings')->where('tenant_id', $tenantId)->where('starts_at', '>', now()->addHour())->orderBy('starts_at')->value('id'), 'attendee' => (string) $first('class_attendees'),
-            'reservation' => (string) $first('reservations'), 'page' => (string) $first('pages'), 'reference' => (string) $first('payment_attempts', 'reference')]);
+            'reservation' => (string) $first('reservations'), 'page' => (string) $first('pages'), 'job' => (string) $first('work_jobs'), 'reference' => (string) $first('payment_attempts', 'reference')]);
     }
 
     /**
