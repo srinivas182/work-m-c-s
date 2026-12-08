@@ -18,9 +18,27 @@ final readonly class MailConfigurator
 
     public function applyActive(): void
     {
+        // Sprint 101: never while the settings cache is built (`optimize` at container start). The provider and its key
+        // would be baked into the cache file, so switching it off or changing it in Admin did nothing until a restart.
+        if (app()->runningConsoleCommand('config:cache', 'optimize')) {
+            return;
+        }
+        // Sprint 101: remember the server's own mail settings, so switching the provider off goes back to them in a
+        // long-running process (the queue worker re-applies before every job).
+        if (! app()->bound('wurk.mail.server')) {
+            app()->instance('wurk.mail.server', ['default' => config('mail.default'), 'from' => config('mail.from')]);
+        }
         $active = $this->providers->active('email');
         if ($active !== null) {
             $this->apply($active);
+
+            return;
+        }
+        /** @var array{default: mixed, from: mixed} $server */
+        $server = app('wurk.mail.server');
+        if (config('mail.default') !== $server['default']) {
+            config(['mail.default' => $server['default'], 'mail.from' => $server['from']]);
+            $this->mail->forgetMailers();
         }
     }
 

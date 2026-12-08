@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Contracts\Queue\Job;
 use Illuminate\Http\Client\Request;
 use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\Exceptions;
@@ -145,4 +146,26 @@ it('copies to Mailpit by default on the test server, unless turned off with 0 (S
 
     useEmail('brevo', ['api_key' => 'xkeysib-1'], ['copy_to_mailpit' => '0']);
     expect(config('mail.default'))->toBe('wurk-api');
+});
+
+it('keeps the email provider out of the cached settings, so a change in Admin takes effect without a restart (Sprint 101)', function () {
+    $argv = $_SERVER['argv'] ?? null;
+    $_SERVER['argv'] = ['artisan', 'optimize'];
+    try {
+        useEmail('brevo', ['api_key' => 'xkeysib-secret']);
+        expect(config('mail.default'))->toBe('array')
+            ->and(json_encode(config('mail.mailers')))->not->toContain('xkeysib-secret');
+    } finally {
+        $_SERVER['argv'] = $argv;
+    }
+});
+
+it('goes back to the server’s own mail settings when the provider is switched off, without a restart (Sprint 101)', function () {
+    Http::fake(['api.brevo.com/*' => Http::response(['messageId' => '<1@brevo>'], 201)]);
+    useEmail('brevo', ['api_key' => 'xkeysib-1']);
+    expect(config('mail.default'))->toBe('wurk-api');
+
+    ProviderSetting::query()->where('channel', 'email')->update(['active' => false]);
+    dispatch(fn () => null); // any queued job (the test queue runs them at once)
+    expect(config('mail.default'))->toBe('array');
 });

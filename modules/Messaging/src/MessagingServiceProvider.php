@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Wurk\Messaging;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Queue\Events\JobProcessing;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Wurk\Identity\Contracts\TextMessenger;
 use Wurk\Messaging\Console\SendOwnerSummariesCommand;
@@ -91,6 +93,15 @@ final class MessagingServiceProvider extends ModuleServiceProvider
         ));
         Mail::extend('wurk-api', fn (array $config) => new ApiMailTransport((string) $config['provider'], (array) ($config['credentials'] ?? []), (array) ($config['settings'] ?? [])));
 
+        // Sprint 101: and again before every queued job, so a change in Admin → Providers reaches the queue worker
+        // (which sends most emails) without a restart.
+        Event::listen(JobProcessing::class, function (): void {
+            try {
+                $this->app->make(MailConfigurator::class)->applyActive();
+            } catch (\Throwable) {
+                // the .env mail settings stand
+            }
+        });
         // Use the email provider WURK staff switched on, once the database is reachable.
         $this->app->booted(function (): void {
             try {
