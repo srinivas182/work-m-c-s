@@ -9,6 +9,7 @@ use Wurk\Website\Http\Controllers\Admin\TemplatesController;
 use Wurk\Website\Http\Controllers\AiImageController;
 use Wurk\Website\Http\Controllers\AiWriterController;
 use Wurk\Website\Http\Controllers\AssetsController;
+use Wurk\Website\Http\Controllers\BackOfficeLinkController;
 use Wurk\Website\Http\Controllers\BlockBoardController;
 use Wurk\Website\Http\Controllers\BrandingController;
 use Wurk\Website\Http\Controllers\DomainController;
@@ -183,6 +184,9 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'
     Route::get('/llms.txt', PublicSeoController::class)->defaults('type', 'llms')->name('website.public.llms');
     // IndexNow (28.4): the key search engines fetch to check WURK's pings for this site.
     Route::get('/{key}.txt', [PublicSeoController::class, 'indexNowKey'])->where('key', '[a-f0-9]{32}')->name('website.public.indexnow');
+    // Sprint 96: owners and staff only need their website's address — /admin takes them to the back office (signing
+    // in there first if needed). Customers' own sign-in is /account. Also on a business's own domain.
+    Route::get('/admin', BackOfficeLinkController::class)->middleware('throttle:60,1,website-admin-link')->name('website.public.admin');
     Route::get('/', PublicSiteController::class)->name('website.public.home');
     // A fallback, so more specific routes on business subdomains always win.
     Route::fallback(PublicSiteController::class)->name('website.public.page');
