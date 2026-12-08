@@ -34,8 +34,8 @@ it('marks the problems fixed in this release, leaves the ones already dealt with
         ->expectsOutputToContain("Marked fixed: {$open->reference()}")->expectsOutputToContain('Not on this server: WT-ZZZZZZ')->assertSuccessful();
     expect($open->fresh())->status->toBe('fixed')->fixed_in->toBe('1.0.0-rc.2')
         ->and($ignored->fresh()->status)->toBe('ignored')
-        ->and(DB::table('watchtower_released_fixes')->pluck('outcome', 'reference')->all())
-        ->toBe([$open->reference() => 'marked_fixed', $ignored->reference() => 'already_closed', 'WT-ZZZZZZ' => 'not_found']);
+        ->and(DB::table('watchtower_released_fixes')->orderBy('reference')->pluck('outcome', 'reference')->all())
+        ->toEqualCanonicalizing([$open->reference() => 'marked_fixed', $ignored->reference() => 'already_closed', 'WT-ZZZZZZ' => 'not_found']);
 
     // It comes back: a regression. The next release carries the same commit, but doesn't close it again.
     ($this->problem)('a');

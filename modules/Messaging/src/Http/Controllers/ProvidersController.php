@@ -19,6 +19,7 @@ use Wurk\Messaging\Models\ProviderSetting;
 use Wurk\Messaging\Support\ConnectionCheck;
 use Wurk\Messaging\Support\Drivers;
 use Wurk\Messaging\Support\MailConfigurator;
+use Wurk\Messaging\Support\ProviderGuides;
 use Wurk\Messaging\Support\ProviderSettings;
 
 /** WURK staff: choose and configure providers per channel; send a test. */
@@ -33,7 +34,8 @@ final class ProvidersController
         return Inertia::render('Messaging::Admin/Providers', [
             'channels' => array_map(fn (array $drivers, string $channel) => [
                 'channel' => $channel,
-                'drivers' => array_map(fn (array $d, string $key) => ['key' => $key, 'name' => $d['name'], 'fields' => $d['fields'], 'settings' => $d['settings']], $drivers, array_keys($drivers)),
+                'drivers' => array_map(fn (array $d, string $key) => ['key' => $key, 'name' => $d['name'], 'fields' => $d['fields'], 'settings' => $d['settings'],
+                    'guide' => ProviderGuides::for($channel, $key)], $drivers, array_keys($drivers)), // Sprint 94: how to get the keys
                 'current' => $this->providers->present($channel),
             ], Drivers::catalogue(), array_keys(Drivers::catalogue())),
             'recent' => MessageDelivery::query()->whereNull('tenant_id')->latest()->limit(15)->get()

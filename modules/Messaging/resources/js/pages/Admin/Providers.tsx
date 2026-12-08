@@ -1,6 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 import { CheckCircle2, CircleAlert, Send } from 'lucide-react';
-import type { FormEvent } from 'react';
+import { type FormEvent, useState } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import {
@@ -37,6 +37,83 @@ interface Driver {
   name: string;
   fields: Record<string, { label: string; secret: boolean }>;
   settings: Record<string, string>;
+  /** Sprint 94: where to get the keys, step by step, and what to paste back into the provider. */
+  guide: Guide | null;
+}
+
+interface Guide {
+  link: string;
+  link_label: string;
+  steps: string[];
+  paste: { label: string; value: string }[];
+  note: string | null;
+}
+
+/** "How to get these keys" — shown on request, so the page stays short. */
+function KeysGuide({ guide }: { guide: Guide }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = (value: string) => {
+    void navigator.clipboard?.writeText(value).then(() => setCopied(value));
+  };
+  return (
+    <div className="bg-sunken rounded-2xl p-4 text-sm">
+      <Button
+        type="button"
+        size="sm"
+        variant="ghost"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {open ? __('Hide how to get these keys') : __('How to get these keys')}
+      </Button>
+      {open && (
+        <div className="mt-3 grid gap-3">
+          <p>
+            <a
+              href={guide.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4"
+            >
+              {guide.link_label} ↗
+            </a>
+          </p>
+          <ol className="grid list-decimal gap-1.5 pl-5">
+            {guide.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          {guide.paste.length > 0 && (
+            <div className="grid gap-2">
+              <p className="font-semibold">{__('Paste into the provider')}</p>
+              {guide.paste.map((p) => (
+                <div key={p.label} className="grid gap-1">
+                  <span className="text-fg-muted text-xs">{p.label}</span>
+                  <div className="flex items-center gap-2">
+                    <code className="bg-surface min-w-0 flex-1 rounded px-2 py-1 text-xs break-all">
+                      {p.value}
+                    </code>
+                    {p.value.startsWith('http') && (
+                      <Button type="button" size="sm" variant="ghost" onClick={() => copy(p.value)}>
+                        {copied === p.value ? __('Copied') : __('Copy')}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+          {guide.paste.some((p) => p.value.includes('YOUR-WEBHOOK-TOKEN')) && (
+            <p className="text-fg-muted">
+              {__('Save a webhook token first: it replaces YOUR-WEBHOOK-TOKEN in these addresses.')}
+            </p>
+          )}
+          {guide.note && <p className="text-fg-muted">{guide.note}</p>}
+        </div>
+      )}
+    </div>
+  );
 }
 
 interface Current {
@@ -138,6 +215,7 @@ function ChannelCard({ channel }: { channel: Channel }) {
               )}
             </Field>
           )}
+          {driver.guide && <KeysGuide guide={driver.guide} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {Object.entries(driver.fields).map(([key, f]) => {
               const saved = sameDriver ? channel.current?.credentials[key] : undefined;
