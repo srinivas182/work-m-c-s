@@ -29,10 +29,11 @@ test('a workshop job: quote, the customer approves part of it on their link, and
   await expectAccessible(page);
 
   // The quote: two lines, sent.
-  for (const [what, price] of [
+  const lines: [string, string][] = [
     ['Front brake pads', '850'],
     ['Skim discs', '400'],
-  ]) {
+  ];
+  for (const [what, price] of lines) {
     await page.getByLabel('Description').fill(what);
     await page.getByLabel('Price each (R)').fill(price);
     await page.getByRole('button', { name: 'Add', exact: true }).click();
