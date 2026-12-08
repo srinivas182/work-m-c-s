@@ -63,7 +63,7 @@ interface Props {
   uptime: Uptime[];
   slow: Slow[];
   ai: { enabled: boolean; today: number; cap: number };
-  filters: { view: string; severity: string; kind: string };
+  filters: { view: string; severity: string; kind: string; new: string; sort: string };
   views: Record<string, string>;
   severities: Record<string, string>;
   kinds: Record<string, string>;
@@ -132,13 +132,48 @@ export default function Incidents({
       <div className="grid max-w-6xl gap-6">
         <PageHeader
           title={__('Watchtower')}
-          description={`Everything that goes wrong on WURK — grouped into problems, worst first. Running ${release}. Scheduler ${scheduler ? `last checked in ${at(scheduler)}` : 'hasn’t checked in yet'}.`}
+          description={`Everything that goes wrong on WURK — grouped into problems, latest first. Running ${release}. Scheduler ${scheduler ? `last checked in ${at(scheduler)}` : 'hasn’t checked in yet'}.`}
         />
         <div className="grid gap-4 sm:grid-cols-4">
-          <StatCard label={__('Critical — open')} value={String(summary.critical)} />
-          <StatCard label={__('High — open')} value={String(summary.high)} />
-          <StatCard label={__('Normal — open')} value={String(summary.normal)} />
-          <StatCard label={__('New today')} value={String(summary.today)} />
+          {(
+            [
+              [
+                __('Critical — open'),
+                summary.critical,
+                { view: 'open', severity: 'critical', kind: '', new: '' },
+              ],
+              [
+                __('High — open'),
+                summary.high,
+                { view: 'open', severity: 'high', kind: '', new: '' },
+              ],
+              [
+                __('Normal — open'),
+                summary.normal,
+                { view: 'open', severity: 'normal', kind: '', new: '' },
+              ],
+              [
+                __('New today'),
+                summary.today,
+                { view: 'all', severity: '', kind: '', new: 'today' },
+              ],
+            ] as [string, number, Partial<Props['filters']>][]
+          ).map(([label, value, over]) => {
+            const on = Object.entries(over).every(
+              ([k, v]) => filters[k as keyof Props['filters']] === v,
+            );
+            return (
+              <Link
+                key={label}
+                href={`${href(over)}#problems`}
+                aria-current={on ? 'true' : undefined}
+                aria-label={`${label}: ${value} — show them`}
+                className={`focus-visible:ring-brand-8 rounded-2xl transition hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none ${on ? 'ring-brand-8 ring-2' : ''}`}
+              >
+                <StatCard label={label} value={String(value)} hint={__('Show them →')} />
+              </Link>
+            );
+          })}
         </div>
 
         <Card>
@@ -179,7 +214,11 @@ export default function Incidents({
           </CardContent>
         </Card>
 
-        <nav aria-label={__('Show')} className="flex flex-wrap items-center gap-2">
+        <nav
+          id="problems"
+          aria-label={__('Show')}
+          className="flex scroll-mt-4 flex-wrap items-center gap-2"
+        >
           {Object.entries(views).map(([v, label]) => (
             <Button
               key={v}
@@ -214,6 +253,27 @@ export default function Incidents({
               <Link href={href({ kind: k ?? '' })}>{label}</Link>
             </Button>
           ))}
+          <span className="text-fg-muted px-1 text-sm">{__('Order:')}</span>
+          {(
+            [
+              ['', __('Latest first')],
+              ['worst', __('Worst first')],
+            ] as [string, string][]
+          ).map(([o, label]) => (
+            <Button
+              key={o || 'latest'}
+              asChild
+              size="sm"
+              variant={filters.sort === o ? 'soft' : 'ghost'}
+            >
+              <Link href={href({ sort: o })}>{label}</Link>
+            </Button>
+          ))}
+          {filters.new === 'today' && (
+            <Button asChild size="sm" variant="soft">
+              <Link href={href({ new: '' })}>{__('New today ✕')}</Link>
+            </Button>
+          )}
         </nav>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-fg-muted">

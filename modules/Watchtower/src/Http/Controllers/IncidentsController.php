@@ -58,7 +58,7 @@ final class IncidentsController
         ]);
     }
 
-    /** The most problems one export holds, worst first. */
+    /** The most problems one export holds, newest first (or worst first, as the list is sorted). */
     public const EXPORT_LIMIT = 1000;
 
     /**
@@ -70,7 +70,7 @@ final class IncidentsController
         $f = $this->filters($request);
         $format = $request->query('format') === 'md' ? 'md' : 'csv';
         $incidents = $this->filtered($f)->limit(self::EXPORT_LIMIT)->get();
-        $name = 'watchtower-'.implode('-', array_filter([$f['view'], $f['severity'], $f['kind']])).'-'.now()->format('Y-m-d-Hi');
+        $name = 'watchtower-'.implode('-', array_filter([$f['view'], $f['severity'], $f['kind'], $f['new'] === 'today' ? 'new-today' : ''])).'-'.now()->format('Y-m-d-Hi');
         app(AuditLog::class)->record('watchtower.exported', 'watchtower', null, ['format' => $format, 'count' => $incidents->count(), ...$f], ['platform' => true]);
 
         if ($format === 'md') {
@@ -99,7 +99,7 @@ final class IncidentsController
     }
 
     /**
-     * @param  array{view: string, severity: string, kind: string}  $f
+     * @param  array{view: string, severity: string, kind: string, new: string, sort: string}  $f
      * @return Builder<Incident>
      */
     private function filtered(array $f): Builder
@@ -108,7 +108,9 @@ final class IncidentsController
             ->when($f['view'] === 'open', fn ($q) => $q->whereIn('status', Incident::OPEN), fn ($q) => $f['view'] === 'all' ? $q : $q->where('status', $f['view']))
             ->when($f['severity'] !== '', fn ($q) => $q->where('severity', $f['severity']))
             ->when($f['kind'] !== '', fn ($q) => $q->where('kind', $f['kind']))
-            ->orderByRaw("case severity when 'critical' then 0 when 'high' then 1 else 2 end")->orderByDesc('last_seen_at');
+            ->when($f['new'] === 'today', fn ($q) => $q->where('first_seen_at', '>=', now()->startOfDay()))
+            ->when($f['sort'] === 'worst', fn ($q) => $q->orderByRaw("case severity when 'critical' then 0 when 'high' then 1 else 2 end"))
+            ->orderByDesc('last_seen_at')->orderByDesc('first_seen_at');
     }
 
     public function show(Request $request, Incident $incident, TenantDirectory $tenants): Response
@@ -191,7 +193,7 @@ final class IncidentsController
             'first_seen_at' => $i->first_seen_at->toIso8601String(), 'last_seen_at' => $i->last_seen_at->toIso8601String()];
     }
 
-    /** @return array{view: string, severity: string, kind: string} */
+    /** @return array{view: string, severity: string, kind: string, new: string, sort: string} */
     private function filters(Request $request): array
     {
         $view = (string) $request->query('view', 'open');
@@ -199,6 +201,9 @@ final class IncidentsController
         $kind = (string) $request->query('kind', '');
 
         return ['view' => array_key_exists($view, self::VIEWS) ? $view : 'open', 'severity' => array_key_exists($severity, Incident::SEVERITIES) ? $severity : '',
-            'kind' => array_key_exists($kind, Incident::KINDS) ? $kind : ''];
+            'kind' => array_key_exists($kind, Incident::KINDS) ? $kind : '',
+            // Sprint 95: "New today" from its count card, and newest first unless asked for worst first.
+            'new' => $request->query('new') === 'today' ? 'today' : '',
+            'sort' => $request->query('sort') === 'worst' ? 'worst' : ''];
     }
 }
