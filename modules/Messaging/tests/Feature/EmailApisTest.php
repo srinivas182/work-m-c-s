@@ -136,3 +136,13 @@ it('sends only through the provider when the copy is off', function () {
     expect(app('mail.manager')->mailer('mailpit')->getSymfonyTransport()->messages())->toHaveCount(0)
         ->and(config('mail.default'))->toBe('wurk-api');
 });
+
+it('copies to Mailpit by default on the test server, unless turned off with 0 (Sprint 101)', function () {
+    config(['mail.mailers.mailpit' => ['transport' => 'array', 'host' => 'mailpit']]);
+    Http::fake(['api.brevo.com/*' => Http::response(['messageId' => '<1@brevo>'], 201)]);
+    useEmail('brevo', ['api_key' => 'xkeysib-1']);
+    expect(config('mail.default'))->toBe('wurk-copy');
+
+    useEmail('brevo', ['api_key' => 'xkeysib-1'], ['copy_to_mailpit' => '0']);
+    expect(config('mail.default'))->toBe('wurk-api');
+});

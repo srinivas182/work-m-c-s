@@ -28,7 +28,7 @@ final readonly class MailConfigurator
     {
         $this->applyProvider($setting);
         // Sprint 100 (test servers): also a copy of every email in the server's own mailbox (Mailpit).
-        if (($setting->settings['copy_to_mailpit'] ?? '') === '1') {
+        if ($this->copyToMailpit((string) ($setting->settings['copy_to_mailpit'] ?? ''))) {
             $primary = (string) config('mail.default');
             config(['mail.default' => 'wurk-copy', 'mail.mailers.wurk-copy' => ['transport' => 'wurk-copy', 'primary' => $primary, 'copy' => 'mailpit']]);
             $this->mail->purge('wurk-copy');
@@ -69,5 +69,11 @@ final readonly class MailConfigurator
             'mail.mailers.smtp.password' => $credentials['password'] ?? null,
         ]);
         $this->mail->purge('smtp');
+    }
+
+    /** Sprint 101: on by default on the test server (its mail host is the Mailpit container); "0" turns it off. */
+    private function copyToMailpit(string $setting): bool
+    {
+        return $setting === '1' || ($setting !== '0' && config('mail.mailers.mailpit.host') === 'mailpit');
     }
 }
