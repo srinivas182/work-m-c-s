@@ -2,11 +2,15 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
+use Wurk\Ai\Contracts\Ai;
+use Wurk\Ai\Contracts\Transcript;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Models\JobItem;
@@ -14,6 +18,7 @@ use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
 use Wurk\Jobs\Support\Jobs;
 use Wurk\Jobs\Support\JobSettingsStore;
+use Wurk\Jobs\Support\JobTeam;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\SendResult;
 use Wurk\Money\Models\Invoice;
@@ -217,4 +222,106 @@ it('is on by default for workshops and trades, off for a salon until the owner s
     $this->actingAs($this->owner)->put($this->jobsPage.'/settings', ['enabled' => true, 'stages' => [['key' => 'ready', 'label' => 'Ready to fetch', 'tell' => true]]])->assertSessionHas('status');
     expect(($this->in)(fn () => app(JobSettingsStore::class)->stage('ready')['label']))->toBe('Ready to fetch')
         ->and(($this->in)(fn () => app(JobSettingsStore::class)->enabled()))->toBeTrue();
+});
+
+// ── Sprint 104: the team's phone, nudges and follow-ups ─────────────────────────────────────────────────────────────
+
+it('takes photos from the phone: the team sees them all, the customer only the shared ones', function () {
+    Storage::fake('local');
+    ($this->newJob)();
+    $job = ($this->in)(fn () => Job::query()->sole());
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/photos", ['photo' => UploadedFile::fake()->image('pads.jpg'), 'caption' => 'Worn pads', 'share' => true])->assertRedirect();
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/photos", ['photo' => UploadedFile::fake()->image('inside.jpg'), 'share' => false])->assertRedirect();
+
+    $events = $this->actingAs($this->owner)->get($this->jobsPage."/{$job->id}")->viewData('page')['props']['events'];
+    $photos = collect($events)->whereNotNull('photo')->values();
+    expect($photos)->toHaveCount(2);
+    $this->actingAs($this->owner)->get($this->app($photos[0]['photo']))->assertOk();
+
+    $link = ($this->in)(fn () => app(Jobs::class)->link($job));
+    auth()->logout();
+    $page = $this->get($link)->assertSee('Worn pads');
+    preg_match_all('#src="([^"]+/photos/[^"]+)"#', $page->getContent(), $m);
+    expect($m[1])->toHaveCount(1);
+    $this->get(html_entity_decode($m[1][0]))->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+});
+
+it('writes down a mechanic’s voice note with WURK AI, as a note or a message to the customer', function () {
+    app()->instance(Ai::class, new class implements Ai
+    {
+        public function run(string $task, string $system, string $prompt, int $maxTokens = 4000, ?string $tenantId = null): string
+        {
+            return '';
+        }
+
+        public function see(string $task, string $system, string $prompt, string $image, string $mime, int $maxTokens = 1000, ?string $tenantId = null): string
+        {
+            return '';
+        }
+
+        public function image(string $prompt, ?string $tenantId = null): string
+        {
+            return '';
+        }
+
+        public function transcribe(string $audio, string $mime, ?float $seconds = null, ?string $tenantId = null): Transcript
+        {
+            return new Transcript('Front pads are down to two millimetres, discs are fine.', 'en', 0.95);
+        }
+    });
+    ($this->newJob)();
+    $job = ($this->in)(fn () => Job::query()->sole());
+    $sent = count($this->messenger->sms);
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/voice", ['audio' => UploadedFile::fake()->create('note.webm', 20, 'audio/webm'), 'to_customer' => true])->assertSessionHasNoErrors();
+    expect($this->messenger->sms)->toHaveCount($sent + 1)->and(end($this->messenger->sms)[1])->toContain('two millimetres');
+});
+
+it('suggests the team member with the fewest open jobs, and nudges before a job runs late or a quote is forgotten', function () {
+    ($this->newJob)();
+    ($this->newJob)(['subject' => 'Toyota Hilux']);
+    [$polo, $hilux] = ($this->in)(fn () => Job::query()->orderBy('number')->get()->all());
+    ($this->in)(fn () => app(Jobs::class)->assign($polo, $this->sipho->id, $this->owner->id));
+    $suggested = ($this->in)(fn () => app(JobTeam::class)->suggest());
+    expect($suggested['id'])->not->toBe($this->sipho->id)->and($suggested['open'])->toBe(0);
+
+    ($this->in)(function () use ($polo, $hilux) {
+        $polo->forceFill(['ready_by' => now()->addMinutes(20)])->save();
+        app(Jobs::class)->addItem($hilux, ['description' => 'Clutch', 'unit_cents' => 450000]);
+        app(Jobs::class)->sendQuote($hilux, null);
+    });
+    $sent = count($this->messenger->sms);
+    $this->travel(25)->hours();
+    $this->artisan('jobs:nudges')->expectsOutput('1 late warning(s), 1 quote reminder(s).')->assertSuccessful();
+    $this->artisan('jobs:nudges')->expectsOutput('0 late warning(s), 0 quote reminder(s).')->assertSuccessful(); // once each
+    expect($this->messenger->sms)->toHaveCount($sent + 1)->and(end($this->messenger->sms)[1])->toContain('waiting for your OK');
+
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$polo->id}/late", ['ready_by' => now()->addHours(3)->format('Y-m-d H:i')])->assertSessionHas('status');
+    expect(end($this->messenger->sms)[1])->toContain('taking longer than we said');
+});
+
+it('lists work the customer said “not now” to a month ago, and follows it up with one tap; and keeps score', function () {
+    ($this->newJob)();
+    $job = ($this->in)(function () {
+        $job = Job::query()->sole();
+        $jobs = app(Jobs::class);
+        $pads = $jobs->addItem($job, ['description' => 'Brake pads', 'unit_cents' => 85000]);
+        $jobs->addItem($job, ['description' => 'New tyres', 'unit_cents' => 400000]);
+        $jobs->promise($job, now()->addDay(), null);
+        $jobs->sendQuote($job, null);
+        $jobs->decide($job->refresh(), [$pads->id], true, null);
+        $jobs->moveTo($job, 'ready', null);
+        $jobs->moveTo($job, 'done', null);
+
+        $job->forceFill(['closed_at' => now()->subDays(31)])->save(); // finished a month ago
+
+        return $job;
+    });
+    $board = $this->actingAs($this->owner)->get($this->jobsPage)->viewData('page')['props'];
+    expect($board['followUps'][0]['declined'])->toBe(['New tyres'])->and($board['followUps'][0]['total'])->toBe('R4 000.00');
+
+    $this->actingAs($this->owner)->post($this->jobsPage."/{$job->id}/follow-up")->assertSessionHas('status');
+    expect(end($this->messenger->sms)[1])->toContain('Last time we suggested');
+    expect($this->actingAs($this->owner)->get($this->jobsPage)->viewData('page')['props']['followUps'])->toBe([]);
+
+    expect(($this->in)(fn () => app(JobTeam::class)->stats()))->toBe(['on_time' => 100, 'approved' => 100, 'done' => 0]); // ready on time, quote (partly) approved; finished over 30 days ago
 });

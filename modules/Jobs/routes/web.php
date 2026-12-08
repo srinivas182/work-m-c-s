@@ -24,6 +24,12 @@ Route::tenant(function (): void {
         Route::post('/{job}/decide', [JobsController::class, 'decide'])->whereUlid('job')->name('.decide');
         Route::post('/{job}/message', [JobsController::class, 'message'])->whereUlid('job')->middleware('throttle:60,1,jobs-message')->name('.message');
         Route::post('/{job}/invoice', [JobsController::class, 'invoice'])->whereUlid('job')->name('.invoice');
+        // 104: from the phone, and the nudges.
+        Route::post('/{job}/photos', [JobsController::class, 'photo'])->whereUlid('job')->middleware('throttle:60,10,jobs-photos')->name('.photos');
+        Route::get('/{job}/photos/{event}', [JobsController::class, 'showPhoto'])->whereUlid('job')->whereUlid('event')->name('.photo');
+        Route::post('/{job}/voice', [JobsController::class, 'voice'])->whereUlid('job')->middleware('throttle:30,10,jobs-voice')->name('.voice');
+        Route::post('/{job}/late', [JobsController::class, 'late'])->whereUlid('job')->name('.late');
+        Route::post('/{job}/follow-up', [JobsController::class, 'followUp'])->whereUlid('job')->name('.follow-up');
     });
 });
 
@@ -31,5 +37,6 @@ Route::tenant(function (): void {
 Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'])->middleware(['signed', 'throttle:60,1,jobs-public'])->prefix('job')->name('jobs.public.')->group(function (): void {
     Route::get('/{job}', [PublicJobController::class, 'show'])->whereUlid('job')->name('show');
     Route::post('/{job}/approve', [PublicJobController::class, 'approve'])->whereUlid('job')->name('approve');
+    Route::get('/{job}/photos/{event}', [PublicJobController::class, 'photo'])->whereUlid('job')->whereUlid('event')->name('photo'); // 104: shared photos
     Route::post('/{job}/message', [PublicJobController::class, 'message'])->whereUlid('job')->middleware('throttle:10,10,jobs-public-message')->name('message');
 });

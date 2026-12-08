@@ -17,7 +17,13 @@ import { __ } from '@/i18n';
 const NOBODY = '_nobody';
 
 /** Jobs → New job (Sprint 103): a walk-in, a phone call or a WhatsApp, as a job card in under a minute. */
-export default function Create({ team }: { team: { id: string; name: string }[] }) {
+export default function Create({
+  team,
+  suggested,
+}: {
+  team: { id: string; name: string }[];
+  suggested: { id: string; name: string; open: number } | null;
+}) {
   const form = useForm({
     customer_name: '',
     customer_phone: '',
@@ -29,7 +35,7 @@ export default function Create({ team }: { team: { id: string; name: string }[] 
     address: '',
     problem: '',
     source: 'walk_in',
-    assigned_to: '',
+    assigned_to: suggested?.id ?? '',
     ready_by: '',
   });
   const base = '/' + window.location.pathname.split('/')[1] + '/jobs';
@@ -137,7 +143,17 @@ export default function Create({ team }: { team: { id: string; name: string }[] 
                 />
               </Field>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={__('Who’s doing it?')}>
+                <Field
+                  label={__('Who’s doing it?')}
+                  hint={
+                    suggested
+                      ? __('Suggested: :name, with :n open jobs.', {
+                          name: suggested.name,
+                          n: String(suggested.open),
+                        })
+                      : undefined
+                  }
+                >
                   {(control) => (
                     <Select
                       value={form.data.assigned_to || NOBODY}

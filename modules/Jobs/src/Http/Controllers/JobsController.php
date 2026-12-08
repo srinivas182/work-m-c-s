@@ -17,6 +17,7 @@ use Wurk\Jobs\Models\JobEvent;
 use Wurk\Jobs\Models\JobItem;
 use Wurk\Jobs\Support\Jobs;
 use Wurk\Jobs\Support\JobSettingsStore;
+use Wurk\Jobs\Support\JobTeam;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /**
@@ -25,7 +26,7 @@ use Wurk\Tenancy\Contracts\TenantContext;
  */
 final class JobsController
 {
-    public function __construct(private Jobs $jobs, private JobSettingsStore $settings, private TenantContext $context, private TeamDirectory $team) {}
+    public function __construct(private Jobs $jobs, private JobSettingsStore $settings, private TenantContext $context, private TeamDirectory $team, private JobTeam $jobTeam) {}
 
     public function index(Request $request): Response
     {
@@ -42,6 +43,8 @@ final class JobsController
             'mine' => $mine,
             'canManage' => Gate::allows('jobs.manage'),
             'late' => $this->jobs->late(),
+            'stats' => Gate::allows('jobs.manage') ? $this->jobTeam->stats() : null, // 104
+            'followUps' => Gate::allows('jobs.manage') && ! $mine ? $this->jobTeam->followUps() : [],
             'jobs' => $jobs->map(fn (Job $j) => [
                 'id' => $j->id, 'label' => $j->label(), 'subject' => $j->subject, 'customer' => $j->customer_name, 'stage' => $j->stage,
                 'assigned' => $j->assigned_to !== null ? ($names[$j->assigned_to] ?? '—') : null, 'quote' => $j->quote_status,
@@ -53,7 +56,7 @@ final class JobsController
 
     public function create(): Response
     {
-        return Inertia::render('Jobs::Create', ['team' => $this->teamOptions()]);
+        return Inertia::render('Jobs::Create', ['team' => $this->teamOptions(), 'suggested' => $this->jobTeam->suggest()]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -98,12 +101,59 @@ final class JobsController
             'events' => $j->events->reject(fn (JobEvent $e) => $e->type === 'told')->map(fn (JobEvent $e) => [
                 'id' => $e->id, 'type' => $e->type, 'body' => $e->body, 'from_customer' => $e->from_customer, 'customer_sees' => $e->customer_sees,
                 'by' => $e->from_customer ? $j->customer_name : ($e->by !== null ? ($names[$e->by] ?? __('Team')) : 'WURK'),
+                'photo' => $e->type === 'photo' ? route('tenant.jobs.photo', ['job' => $j->id, 'event' => $e->id], false) : null,
                 'at' => $e->created_at->setTimezone($tz)->isoFormat('D MMM HH:mm'),
             ])->values(),
             'stages' => $this->settings->stages(),
             'team' => $this->teamOptions(),
+            'suggested' => $j->assigned_to === null ? $this->jobTeam->suggest() : null,
+            'late' => $j->ready_by !== null && $j->ready_by->lt(now()->addMinutes(30)) && ! in_array($j->stage, ['ready', 'done'], true),
             'canManage' => Gate::allows('jobs.manage'),
         ]);
+    }
+
+    /** A photo from the phone (104); shared ones show on the customer's page. */
+    public function photo(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['photo' => ['required', 'image', 'max:12288'], 'caption' => ['nullable', 'string', 'max:300'], 'share' => ['boolean']]);
+        $this->jobTeam->photo($this->find($request), $request->file('photo'), $request->boolean('share'), $data['caption'] ?? null, (string) $request->user()?->getAuthIdentifier());
+
+        return back();
+    }
+
+    public function showPhoto(Request $request): \Symfony\Component\HttpFoundation\Response
+    {
+        $file = $this->jobTeam->photoFile($this->find($request), (string) $request->route('event'), false);
+        abort_if($file === null, 404);
+
+        return response($file['bytes'], 200, ['Content-Type' => $file['mime'], 'Cache-Control' => 'private, max-age=3600', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    /** A voice note from the phone (104): written down by WURK AI, as a note or a message to the customer. */
+    public function voice(Request $request): RedirectResponse
+    {
+        $request->validate(['audio' => ['required', 'file', 'max:10240', 'mimetypes:audio/webm,audio/ogg,audio/mpeg,audio/mp4,audio/wav,audio/x-wav,audio/aac,video/webm'], 'to_customer' => ['boolean']]);
+        $this->jobTeam->voice($this->find($request), $request->file('audio'), $request->boolean('to_customer'), (string) $request->user()?->getAuthIdentifier());
+
+        return back();
+    }
+
+    /** One tap: "sorry, it's running late", with the new time if there is one (104). */
+    public function late(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['ready_by' => ['nullable', 'date']]);
+        $this->jobTeam->runningLate($this->find($request), isset($data['ready_by']) ? CarbonImmutable::parse($data['ready_by'], $this->context->current()->timezone()) : null, (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', __('The customer has been told.'));
+    }
+
+    /** One tap: ask again about work the customer said "not now" to (104). */
+    public function followUp(Request $request): RedirectResponse
+    {
+        Gate::authorize('jobs.manage');
+        $this->jobTeam->followUp($this->find($request), (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', __('Sent.'));
     }
 
     public function stage(Request $request): RedirectResponse

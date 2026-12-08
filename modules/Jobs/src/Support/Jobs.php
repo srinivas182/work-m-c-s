@@ -89,7 +89,8 @@ final readonly class Jobs
             return $job;
         }
         $was = $job->stage;
-        $job->forceFill(['stage' => $stage, 'closed_at' => $stage === 'done' ? now() : null])->save();
+        $job->forceFill(['stage' => $stage, 'closed_at' => $stage === 'done' ? now() : null,
+            'ready_at' => in_array($stage, ['ready', 'done'], true) ? ($job->ready_at ?? now()) : null])->save();
         $s = $this->settings->stage($stage);
         $words = $s['label'].($note !== null && trim($note) !== '' ? ' — '.trim($note) : '');
         $this->event($job, 'stage', true, $by, $words, ['from' => $was, 'to' => $stage]);

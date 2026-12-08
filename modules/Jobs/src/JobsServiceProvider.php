@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Wurk\Jobs;
 
+use Illuminate\Console\Scheduling\Schedule;
+use Wurk\Jobs\Console\JobNudgesCommand;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
 use Wurk\Jobs\Support\JobsShown;
@@ -21,6 +23,12 @@ final class JobsServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         $this->loadViewsFrom($this->modulePath('resources/views'), 'jobs');
+        $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
+            $s->command('jobs:nudges')->everyFifteenMinutes()->onOneServer()->withoutOverlapping(); // 104
+        });
+        if ($this->app->runningInConsole()) {
+            $this->commands([JobNudgesCommand::class]);
+        }
         $this->callAfterResolving(ReceptionistTools::class, function (ReceptionistTools $t): void {
             $t->register(RequestJobTool::class);
             $t->register(JobStatusTool::class);
