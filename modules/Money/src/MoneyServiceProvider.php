@@ -21,6 +21,7 @@ use Wurk\Money\Growth\QuotesFinder;
 use Wurk\Money\Models\Invoice;
 use Wurk\Money\Support\Invoices;
 use Wurk\Money\Support\MoneyBook;
+use Wurk\Money\Support\MoneyJobInvoices;
 use Wurk\Money\Support\WeeklySummary;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
 use Wurk\Plans\Contracts\Entitlements;
@@ -28,6 +29,7 @@ use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
 use Wurk\Platform\Contracts\ExpenseSlips;
+use Wurk\Platform\Contracts\JobInvoices;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
@@ -41,6 +43,7 @@ final class MoneyServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        $this->app->bind(JobInvoices::class, MoneyJobInvoices::class); // 103: a job becomes an invoice
         $this->app->bind(ExpenseSlips::class, WhatsAppSlips::class); // 88: a till slip sent to WURK's WhatsApp number
         // 87: money waiting in unanswered quotes and overdue invoices.
         $this->callAfterResolving(MoneyFinders::class, function (MoneyFinders $f): void {

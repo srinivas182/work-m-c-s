@@ -29,6 +29,9 @@ interface WhatsAppBusiness
     /** Sprint 35: to someone whose call wasn't taken — the business's name and its booking link. */
     public const MISSED_CALL = 'wurk_missed_call';
 
+    /** Sprint 103: a job card moved on — "Hi {{1}}, an update from {{2}} on {{3}}: {{4}} Follow it here: {{5}}". */
+    public const JOB_UPDATE = 'wurk_job_update';
+
     /** Whether the current business has connected its own number. */
     public function connected(): bool;
 

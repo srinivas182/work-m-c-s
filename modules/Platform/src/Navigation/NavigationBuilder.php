@@ -60,6 +60,11 @@ final readonly class NavigationBuilder
                     continue;
                 }
 
+                // Sprint 103: an item the business has switched off (e.g. Jobs in a salon), decided by the module.
+                if (isset($entry['shown']) && is_string($entry['shown']) && class_exists($entry['shown']) && ! (bool) app($entry['shown'])()) {
+                    continue;
+                }
+
                 // A business's item on a page outside any business has no {tenant} to link to.
                 if (array_diff($route->parameterNames(), array_keys(array_filter($this->url->getDefaultParameters(), fn ($v) => $v !== null && $v !== ''))) !== []) {
                     continue;

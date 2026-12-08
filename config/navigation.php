@@ -15,6 +15,7 @@ return [
         'Dashboard' => ['tenant.home'],
         'Today' => ['tenant.today', 'tenant.shifts.mine'],
         'Website' => ['tenant.website.pages', 'tenant.website.posts', 'tenant.website.menus', 'tenant.website.media', 'tenant.website.branding', 'tenant.website.chat', 'tenant.website.ai', 'tenant.website.setup', 'tenant.website.domain'],
+        'Jobs' => ['tenant.jobs', 'tenant.jobs.settings'], // 103
         'Bookings' => ['tenant.bookings.calendar', 'tenant.bookings.classes', 'tenant.bookings.tables', 'tenant.records', 'tenant.bookings.settings', 'tenant.reach.settings'],
         'Shop' => ['tenant.shop.orders', 'tenant.shop.products', 'tenant.shop.stock', 'tenant.shipping', 'tenant.shop.settings'],
         'Sell' => ['tenant.sales', 'tenant.regulars', 'tenant.coupons', 'tenant.counter.settings'],

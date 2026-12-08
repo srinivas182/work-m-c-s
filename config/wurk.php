@@ -163,6 +163,7 @@ return [
         'whatsapp-commands' => ['name' => 'Tell WURK what to do on WhatsApp', 'sprint' => 26, 'about' => 'Owners tell WURK what to do on WhatsApp (“block Friday 2pm”).'],
         'owner-summary' => ['name' => 'Evening WhatsApp summary', 'sprint' => 21, 'about' => 'The owner’s evening WhatsApp: tomorrow’s bookings, today’s takings, requests to approve.'],
         'phone-bookings' => ['name' => 'Bookings by phone (USSD)', 'sprint' => 25, 'about' => 'Booking by USSD and SMS for customers without smartphones or data.'],
+        'jobs' => ['name' => 'Job cards', 'sprint' => 103, 'about' => 'Job cards for workshops and trades: quote, customer approval on a link, assign, stages, updates and invoice.'],
         'patient-records' => ['name' => 'Patient records', 'sprint' => 9, 'about' => 'Encrypted patient documents for health practices, every access logged.'],
         'memberships' => ['name' => 'Memberships, vouchers & session packs', 'sprint' => 36, 'about' => 'Monthly memberships, gift vouchers and packs of sessions.'],
         'social' => ['name' => 'Social media calendar', 'sprint' => 33, 'about' => 'A month of social media posts written by WURK AI.'],

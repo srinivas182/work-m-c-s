@@ -1,0 +1,18 @@
+{
+    "name": "Jobs",
+    "key": "jobs",
+    "version": "0.1.0",
+    "description": "Job cards (Sprint 103) for workshops and trades: a customer asks (website chat, WhatsApp, form, walk-in, phone), the business quotes, the customer approves line by line on a link with no login, the job is assigned and moves through stages, the customer is told at each step, and it becomes an invoice.",
+    "core": false,
+    "entitlement": "jobs",
+    "depends_on": [
+        "platform",
+        "tenancy",
+        "audit",
+        "access",
+        "identity",
+        "messaging",
+        "crm",
+        "money"
+    ]
+}
