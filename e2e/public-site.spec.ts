@@ -12,12 +12,8 @@ test('a published page is complete HTML (no JavaScript needed), accessible, and 
   test.setTimeout(120_000);
   const handle = await signUpBusiness(page, testInfo, 'live');
 
+  // Sprint 97: the website is live from sign-up — no Publish needed (publishing from the editor: editor.spec).
   await page.goto(`/${handle}/website/pages`);
-  await page.getByRole('link', { name: 'Edit Home in the advanced editor' }).click();
-  await page.getByRole('button', { name: 'Publish', exact: true }).click();
-  await page.getByLabel(/What changed/).fill('Launch');
-  await page.getByRole('button', { name: 'Publish now' }).click();
-  await expect(page.getByText('Published — version 1 is live.')).toBeVisible();
 
   const port = new URL(page.url()).port;
   const site = `http://${handle}.wurk.test:${port}/`;

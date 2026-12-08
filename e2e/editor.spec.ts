@@ -70,8 +70,8 @@ test('an owner edits a page on the page itself, it autosaves, and they publish i
   await page.getByLabel(/What changed/).fill('December prices');
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Publish now' }).click();
-  await expect(page.getByText('Published — version 1 is live.')).toBeVisible();
+  await expect(page.getByText(/Published — version \d+ is live\./)).toBeVisible(); // 97: version 1 went live at sign-up
   await headerAction(page, 'Versions');
-  await expect(page.getByRole('dialog').getByText('Version 1')).toBeVisible();
+  await expect(page.getByRole('dialog').getByText('Version 1', { exact: true })).toBeVisible();
   await expect(page.getByRole('dialog').getByText('December prices')).toBeVisible();
 });
