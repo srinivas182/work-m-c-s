@@ -21,11 +21,14 @@ use Wurk\Website\Models\Site;
 use Wurk\Website\Models\SiteLaunch;
 
 /** Pages of the current business's website: drafts, publishing, versions. */
-final readonly class Pages
+final class Pages
 {
     public const RESTORE_DAYS = 30;
 
-    public function __construct(private TenantContext $context, private AuditLog $audit, private Branding $branding) {}
+    /** Sprint 98: set while publishAll runs, so each page is drawn once at the end rather than as it is published. */
+    private bool $deferRender = false;
+
+    public function __construct(private readonly TenantContext $context, private readonly AuditLog $audit, private readonly Branding $branding) {}
 
     /** Every business gets a site with a home page the first time it's needed. */
     public function ensureSite(): Site
@@ -169,22 +172,24 @@ final readonly class Pages
             ]);
             $locked->update(['published_version_id' => $version->id, ...($locked->kind === 'post' && $locked->posted_at === null ? ['posted_at' => now()] : [])]);
 
-            // Rendered once, after the publish commits; visitors get the stored HTML.
-            RenderPublishedPage::dispatch($this->context->id(), $version->id)->afterCommit();
+            // Rendered once, after the publish commits; visitors get the stored HTML (publishAll renders them all at the end).
+            if (! $this->deferRender) {
+                RenderPublishedPage::dispatch($this->context->id(), $version->id)->afterCommit();
+            }
             $this->recordLaunch($page);
 
-            if ($page->is_home) {
+            if ($page->is_home && ! $this->deferRender) {
                 RenderProductPages::dispatch($this->context->id()); // product pages use the home page's header and footer
             }
 
             return $version;
         });
         $this->audit->record('website.page_published', 'page', $page->id, ['title' => $page->title, 'version' => $version->number, 'note' => $note]);
-        if ($first && $refreshOthers && ! $page->is_home && $this->inMenus($page)) { // the home page's link is always shown
+        if ($first && $refreshOthers && ! $this->deferRender && ! $page->is_home && $this->inMenus($page)) { // the home page's link is always shown
             $this->rerenderPublished(); // Sprint 98: its link now appears in every page's menu
         }
         $this->tellSearchEngines($page);
-        if ($page->kind === 'post') {
+        if ($page->kind === 'post' && ! $this->deferRender) {
             $this->rerenderShowing('LatestPosts'); // 32: the pages listing posts show the new one
         }
 
@@ -288,8 +293,14 @@ final readonly class Pages
     public function publishAll(?string $note, ?string $by): int
     {
         $pages = Page::query()->get();
-        foreach ($pages as $page) {
-            $this->publish($page, $note, $by, refreshOthers: false);
+        // Publish them all first, then draw each page once — every menu then already links to every page.
+        $this->deferRender = true;
+        try {
+            foreach ($pages as $page) {
+                $this->publish($page, $note, $by, refreshOthers: false);
+            }
+        } finally {
+            $this->deferRender = false;
         }
         $this->rerenderPublished();
 
