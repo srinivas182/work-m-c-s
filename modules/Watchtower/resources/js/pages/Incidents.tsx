@@ -167,7 +167,6 @@ export default function Incidents({
                 key={label}
                 href={`${href(over)}#problems`}
                 aria-current={on ? 'true' : undefined}
-                aria-label={`${label}: ${value} — show them`}
                 className={`focus-visible:ring-brand-8 rounded-2xl transition hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none ${on ? 'ring-brand-8 ring-2' : ''}`}
               >
                 <StatCard label={label} value={String(value)} hint={__('Show them →')} />
