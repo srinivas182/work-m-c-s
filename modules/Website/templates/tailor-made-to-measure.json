@@ -47,6 +47,11 @@
       ],
       "footer": [
         {
+          "label": "Track my job",
+          "type": "link",
+          "href": "/track"
+        },
+        {
           "label": "How it works",
           "type": "page",
           "page": "process"

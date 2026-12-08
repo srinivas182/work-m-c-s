@@ -47,7 +47,7 @@ final readonly class JobStatusTool implements ReceptionistTool
     }
 
     /** The last 4 (or more) digits of the job's phone number, or its registration, ignoring spaces and dashes. */
-    private static function matches(Job $job, string $check): bool
+    public static function matches(Job $job, string $check): bool
     {
         $digits = preg_replace('/\D/', '', $check) ?? '';
         $phone = preg_replace('/\D/', '', (string) $job->customer_phone) ?? '';

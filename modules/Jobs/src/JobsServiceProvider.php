@@ -9,6 +9,8 @@ use Wurk\Jobs\Console\JobNudgesCommand;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
 use Wurk\Jobs\Support\JobsShown;
+use Wurk\Jobs\Support\WebsiteJobRequests;
+use Wurk\Platform\Contracts\JobRequests;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 
@@ -19,6 +21,11 @@ use Wurk\Platform\Modules\ModuleServiceProvider;
  */
 final class JobsServiceProvider extends ModuleServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(JobRequests::class, WebsiteJobRequests::class); // 105
+    }
+
     public function boot(): void
     {
         parent::boot();

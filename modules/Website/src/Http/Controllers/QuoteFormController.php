@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\LeadBook;
+use Wurk\Platform\Contracts\JobRequests;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 use Wurk\Website\Mail\EnquiryMail;
@@ -65,7 +66,8 @@ final class QuoteFormController
         }
         RateLimiter::hit($capKey, 86400);
 
-        $notify = $context->run($tenant, function () use ($data, $request): ?string {
+        $job = null;
+        $notify = $context->run($tenant, function () use ($data, $request, &$job): ?string {
             // Every file is checked before anything is saved: a bad file refuses the whole reply, clearly.
             $files = array_values(array_filter((array) $request->file('files', []), fn ($f) => $f instanceof UploadedFile));
             foreach ($files as $f) {
@@ -100,6 +102,12 @@ final class QuoteFormController
                 app(FormFiles::class)->store($f, $enquiry->id); // encrypted; held until scanned clean
             }
 
+            // Sprint 105: at a workshop or trade, a quote request is also a job the customer can follow and approve.
+            if (($data['form'] ?? 'quote') === 'quote' && app()->bound(JobRequests::class)) {
+                $job = app(JobRequests::class)->fromWebsite($data['name'], $data['phone'] ?? null, $data['email'] ?? null,
+                    mb_substr((string) ($data['service'] ?? '') ?: 'Quote request', 0, 160), $note !== '' ? $note : (string) ($data['message'] ?? ''));
+            }
+
             return Site::query()->first()?->settings['enquiry_email'] ?? null;
         });
 
@@ -107,11 +115,12 @@ final class QuoteFormController
             Mail::to($notify)->send(new EnquiryMail($tenant->displayName(), $data));
         }
 
-        return $this->thanks($tenant->displayName());
+        return $this->thanks($tenant->displayName(), $job);
     }
 
-    private function thanks(string $business): Response
+    /** @param array{label: string, link: string}|null $job */
+    private function thanks(string $business, ?array $job = null): Response
     {
-        return new Response(view('website::enquiry-thanks', ['business' => $business])->render());
+        return new Response(view('website::enquiry-thanks', ['business' => $business, 'job' => $job])->render());
     }
 }

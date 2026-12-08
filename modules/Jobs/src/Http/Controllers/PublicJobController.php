@@ -12,6 +12,7 @@ use Illuminate\Validation\ValidationException;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Models\JobEvent;
 use Wurk\Jobs\Models\JobItem;
+use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Support\Jobs;
 use Wurk\Jobs\Support\JobSettingsStore;
 use Wurk\Jobs\Support\JobTeam;
@@ -42,6 +43,26 @@ final class PublicJobController
             app(Jobs::class)->decide($j, $approved, true, null);
 
             return $this->page($t, $j->refresh(), $approved === [] ? __('Thank you — we’ve noted that you don’t want this work now.') : __('Thank you — approved. We’re on it.'));
+        });
+    }
+
+    /** "Track my job" on the business's website (105): the job number and something only the customer knows. */
+    public function track(Request $request, string $handle): \Symfony\Component\HttpFoundation\Response
+    {
+        return $this->within($handle, function (CurrentTenant $t) use ($request) {
+            $error = null;
+            if ($request->isMethod('post')) {
+                $number = (int) preg_replace('/\D/', '', (string) $request->input('number', ''));
+                $check = (string) $request->input('check', '');
+                $job = $number > 0 && trim($check) !== '' ? Job::query()->where('number', $number)->first() : null;
+                if ($job !== null && JobStatusTool::matches($job, $check)) {
+                    return redirect()->away(app(Jobs::class)->link($job));
+                }
+                $error = __('We couldn’t find that job. Check the number and the last 4 digits of the phone number you gave us.');
+            }
+
+            return new Response(view('jobs::public.track', ['business' => $t->displayName(), 'error' => $error, 'number' => (string) $request->input('number', ''),
+                'action' => route('jobs.track', ['handle' => $t->handle()])])->render(), $error === null ? 200 : 422, ['Cache-Control' => 'private, no-store', 'X-Robots-Tag' => 'noindex']);
         });
     }
 

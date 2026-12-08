@@ -15,7 +15,13 @@
 <body>
 <main>
   <h1>{{ __('Thank you — your request was sent') }}</h1>
+  @if (! empty($job))
+    <p>{{ __(':business will look at it and send you a quote to approve. Your job number is :job.', ['business' => $business, 'job' => $job['label']]) }}</p>
+    <p><a href="{{ $job['link'] }}" style="display:inline-block;background:#1B1640;color:#fff;padding:.8rem 1.4rem;border-radius:.6rem;text-decoration:none">{{ __('Follow your job') }}</a></p>
+    <p>{{ __('We’ve also sent you this link — keep it to approve the quote and see progress.') }}</p>
+  @else
   <p>{{ $business }} will get back to you soon.</p>
+  @endif
   <p><a href="/">{{ __('Back to the website') }}</a></p>
 </main>
 </body>

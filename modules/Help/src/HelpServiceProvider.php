@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Help;
 
+use Wurk\Help\Console\JobArticlesCommand;
 use Wurk\Help\Contracts\HelpSearch;
 use Wurk\Help\Contracts\VideoCaptions;
 use Wurk\Help\Support\Captions;
@@ -32,5 +33,8 @@ final class HelpServiceProvider extends ModuleServiceProvider
     protected function bootModule(): void
     {
         $this->loadViewsFrom($this->modulePath('resources/views'), 'help');
+        if ($this->app->runningInConsole()) {
+            $this->commands([JobArticlesCommand::class]); // 105
+        }
     }
 }

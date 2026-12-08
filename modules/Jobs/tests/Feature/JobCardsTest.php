@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -12,6 +13,7 @@ use Wurk\Access\Actions\Team;
 use Wurk\Ai\Contracts\Ai;
 use Wurk\Ai\Contracts\Transcript;
 use Wurk\Credits\Contracts\CreditWallet;
+use Wurk\Help\Contracts\HelpSearch;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Models\JobItem;
 use Wurk\Jobs\Receptionist\JobStatusTool;
@@ -324,4 +326,50 @@ it('lists work the customer said “not now” to a month ago, and follows it up
     expect($this->actingAs($this->owner)->get($this->jobsPage)->viewData('page')['props']['followUps'])->toBe([]);
 
     expect(($this->in)(fn () => app(JobTeam::class)->stats()))->toBe(['on_time' => 100, 'approved' => 100, 'done' => 0]); // ready on time, quote (partly) approved; finished over 30 days ago
+});
+
+// ── Sprint 105: on the website ──────────────────────────────────────────────────────────────────────────────────────
+
+it('opens a job from the website’s quote form, with the link on the thank-you page', function () {
+    $this->post($this->app('/forms/zulu-motors/quote'), ['name' => 'Lerato Dube', 'phone' => '082 555 1234', 'service' => 'Brakes',
+        'message' => 'Squealing when I stop', 'answers' => [['q' => 'Registration', 'a' => 'CA 123-456']], 'consent' => '1'])
+        ->assertOk()->assertSee('JOB-0001')->assertSee('Follow your job');
+    $job = ($this->in)(fn () => Job::query()->sole());
+    expect($job->source)->toBe('form')->and($job->subject)->toBe('Brakes')->and($job->problem)->toContain('Registration: CA 123-456', 'Squealing');
+
+    workshopFacts('salon-beauty'); // a salon's quote form stays an enquiry
+    $this->post($this->app('/forms/zulu-motors/quote'), ['name' => 'Thandi', 'phone' => '0821234567', 'message' => 'Bridal hair for 6', 'consent' => '1'])
+        ->assertOk()->assertDontSee('Follow your job');
+    expect(($this->in)(fn () => Job::query()->count()))->toBe(1);
+});
+
+it('finds a job on “Track my job” with its number and the last digits of the phone, and nothing else', function () {
+    ($this->newJob)();
+    $track = 'http://zulu-motors.'.config('wurk.domains.root').'/track';
+    $this->get($track)->assertOk()->assertSee('Track my job');
+    $this->post($track, ['number' => 'JOB-0001', 'check' => '9999'])->assertStatus(422)->assertSee('couldn’t find that job');
+    $this->post($track, ['number' => 'JOB-0001'])->assertStatus(422);
+    $to = $this->post($track, ['number' => 'job 1', 'check' => '1234'])->assertRedirect()->headers->get('Location');
+    expect($to)->toContain('/job/')->toContain('signature=');
+    $this->post($track, ['number' => '1', 'check' => 'ca123456'])->assertRedirect(); // or the registration
+});
+
+it('puts “Track my job” in the footer of the 16 workshop and trade templates', function () {
+    $with = [];
+    foreach (glob(base_path('modules/Website/templates/*.json')) as $f) {
+        $t = json_decode((string) file_get_contents($f), true);
+        if (collect($t['definition']['menus']['footer'] ?? [])->contains('href', '/track')) {
+            $with[] = $t['key'];
+        }
+    }
+    expect($with)->toHaveCount(16)->toContain('mechanics-workshop', 'trades-solar-electrical', 'alterations-repairs', 'transport-couriers-removals');
+});
+
+it('publishes help articles on jobs, once, which the back office, Ask WURK and the website chat answer from', function () {
+    $this->artisan('help:job-articles')->expectsOutput('3 articles added.')->assertSuccessful();
+    $this->artisan('help:job-articles')->expectsOutput('Already added.')->assertSuccessful();
+    $articles = DB::table('help_articles')->whereIn('slug', ['jobs-from-request-to-collection', 'how-customers-follow-a-job', 'job-settings-stages-and-messages'])
+        ->where('status', 'published')->pluck('title')->all();
+    expect($articles)->toHaveCount(3);
+    expect(collect(app(HelpSearch::class)->relevant('can customers approve a quote for my workshop', 3))->pluck('title')->implode(' | '))->toContain('Jobs');
 });
