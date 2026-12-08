@@ -33,6 +33,7 @@ import { type ThemePreference } from '@/design-system/theme/theme';
 import { AskWurk } from '@/components/AskWurk';
 
 const GlobalSearch = lazy(() => import('@/components/GlobalSearch')); // 99: loaded when search first opens
+const IdeaNotices = lazy(() => import('@/components/IdeaNotices')); // 102: loaded only when there's a thank-you to show
 import { HelpPanel } from '@/components/HelpPanel';
 import { OfflineBar } from '@/components/OfflineBar';
 import { icon } from '@/design-system/icons';
@@ -432,6 +433,7 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
                 <SearchButton />
               </div>
               <AskWurk />
+              <IdeaThanks />
               <HelpPanel />
               <Tooltip content="Notifications">
                 <Button variant="ghost" size="icon" aria-label={__('Notifications')}>
@@ -485,5 +487,16 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
 
       <Toaster theme={resolved} />
     </TooltipProvider>
+  );
+}
+
+/** Sprint 102: the thank-you pop-ups for owners' ideas, when this person has one to see. */
+function IdeaThanks() {
+  const { props } = usePage<{ notices?: { items: unknown[] } | null }>();
+  if (!props.notices?.items?.length) return null;
+  return (
+    <Suspense fallback={null}>
+      <IdeaNotices />
+    </Suspense>
   );
 }

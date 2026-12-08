@@ -57,7 +57,7 @@ it('recommends a package from the live prices, opens signup with it chosen, and 
     SimulatedDriver::$script = [['tool' => 'packages'], ['text' => 'Starter fits a one-chair salon: R299 a month, excluding VAT, with a 14-day free trial.']];
     $r = ($this->say)('I run a small salon. Which package?');
     expect($r['mode'])->toBe('ai')->and($r['reply'])->toContain('R299')
-        ->and(SimulatedDriver::$seen[0]['tools'])->toBe(['packages', 'help_centre', 'start_signup', 'contact_wurk']) // no agent: no agent tool
+        ->and(SimulatedDriver::$seen[0]['tools'])->toBe(['packages', 'help_centre', 'start_signup', 'contact_wurk', 'note_missing_feature']) // no agent: no agent tool; 102: what WURK doesn't do goes to Owner ideas
         ->and(json_encode(SimulatedDriver::$seen[1]['items'], JSON_UNESCAPED_UNICODE))->toContain('"monthly":"R599"');
 
     SimulatedDriver::$script = [['tool' => 'start_signup', 'arguments' => ['package_key' => 'starter']], ['text' => 'Here you go!']];

@@ -1,0 +1,17 @@
+{
+    "name": "Ideas",
+    "key": "ideas",
+    "version": "0.1.0",
+    "description": "Ideas for WURK (Sprint 102): owners say what their business needs; WURK HQ groups them by industry into numbered ideas (IDEA-…), exports build requests, rewards the owners with credits when an idea ships, and drafts the announcement. A release that says \"Ships IDEA-…\" marks it live and tells everyone who asked.",
+    "core": false,
+    "depends_on": [
+        "platform",
+        "tenancy",
+        "audit",
+        "access",
+        "identity",
+        "credits",
+        "ai",
+        "security"
+    ]
+}

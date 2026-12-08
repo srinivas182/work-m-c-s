@@ -67,6 +67,8 @@ final class HandleInertiaRequests extends Middleware
             'banner' => fn () => $request->attributes->get('wurk.banner'),
             // "Ask WURK" in a business's back office (Sprint 16.2), when on.
             'assistant' => fn () => $request->attributes->get('wurk.assistant'),
+            // Sprint 102: thank-you pop-ups for owners' ideas, looked up only when the page renders.
+            'notices' => fn () => ($n = $request->attributes->get('wurk.notices')) instanceof \Closure ? $n() : null,
             // Sprint 99: where the top bar's search asks — this business's back office, or WURK HQ.
             'search' => fn () => match (true) {
                 $request->user() === null || Surface::of($request) === Surface::PORTAL => null,

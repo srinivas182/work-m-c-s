@@ -72,6 +72,7 @@
             "Wurk\\Reach\\": "modules/Reach/src/",
             "Wurk\\Reviews\\": "modules/Reviews/src/",
             "Wurk\\Trust\\": "modules/Trust/src/",
+            "Wurk\\Ideas\\": "modules/Ideas/src/",
             "Wurk\\Push\\": "modules/Push/src/",
             "Wurk\\Shifts\\": "modules/Shifts/src/",
             "Wurk\\Loyalty\\": "modules/Loyalty/src/",
@@ -106,6 +107,7 @@
             "Wurk\\Reach\\Tests\\": "modules/Reach/tests/",
             "Wurk\\Reviews\\Tests\\": "modules/Reviews/tests/",
             "Wurk\\Trust\\Tests\\": "modules/Trust/tests/",
+            "Wurk\\Ideas\\Tests\\": "modules/Ideas/tests/",
             "Wurk\\Push\\Tests\\": "modules/Push/tests/",
             "Wurk\\Shifts\\Tests\\": "modules/Shifts/tests/",
             "Wurk\\Loyalty\\Tests\\": "modules/Loyalty/tests/"

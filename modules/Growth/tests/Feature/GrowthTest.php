@@ -67,6 +67,11 @@ final class GrowthFacts implements BusinessFacts
     {
         return 'salon-beauty';
     }
+
+    public function template(): ?string
+    {
+        return null;
+    }
 }
 
 beforeEach(function () {

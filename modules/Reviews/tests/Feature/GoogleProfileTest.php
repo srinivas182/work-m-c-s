@@ -48,6 +48,11 @@ beforeEach(function () {
             return 'salon-beauty';
         }
 
+        public function template(): ?string
+        {
+            return null;
+        }
+
         public function collect(): array
         {
             return ['name' => 'Glow Salon', 'description' => 'Braids, colour and cuts in the city centre.', 'image' => null,
