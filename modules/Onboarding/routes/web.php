@@ -19,4 +19,5 @@ Route::domain((string) config('wurk.domains.app'))
         Route::get('/check-handle', [SignupController::class, 'checkHandle'])->name('check-handle');
         Route::post('/back/{step}', [SignupController::class, 'back'])->name('back');
         Route::post('/complete', [SignupController::class, 'complete'])->name('complete');
+        Route::get('/done/{handle}', [SignupController::class, 'done'])->middleware('auth')->where('handle', '[a-z0-9-]{1,63}')->name('done'); // Sprint 97
     });

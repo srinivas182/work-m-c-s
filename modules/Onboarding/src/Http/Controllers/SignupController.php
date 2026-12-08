@@ -296,17 +296,48 @@ final class SignupController
 
         // The chosen template becomes the website. Outside the signup transaction, and never
         // fatal: if it fails the business still exists and gets the starter layout instead.
+        // Sprint 97: and it goes live straight away — the design's own wording, published. The design's example services
+        // are added switched off, so no example price is shown until the owner has checked it.
         if (! empty($d['template']) && empty($d['claim_tenant_id']) && isset($result['tenant']) && ($templates = $this->templates()) !== null) {
             try {
-                app(TenantContext::class)->run($result['tenant'], fn () => $templates->apply((string) $d['template'], isset($d['style']) ? (string) $d['style'] : null));
+                app(TenantContext::class)->run($result['tenant'], function () use ($templates, $d): void {
+                    $templates->apply((string) $d['template'], isset($d['style']) ? (string) $d['style'] : null, servicesOn: false);
+                    $templates->publishAll('Live at sign-up');
+                });
             } catch (\Throwable $e) {
                 report($e);
             }
         }
 
-        $onTrial = $trial && ($this->catalog->subscriptionOf((string) $signup->fresh()?->tenant_id)['status'] ?? '') === 'trial';
+        // Sprint 97: "You're live" — the website, the back office, and the first things to check.
+        return $accounts->signIn($request, $result['identity'], '/signup/done/'.$result['handle']);
+    }
 
-        return $accounts->signIn($request, $result['identity'], $onTrial ? '/'.$result['handle'].'?welcome=1' : '/'.$result['handle'].'/settings/billing');
+    /** Sprint 97: the page after "Create my business" — only for the person who just signed this business up. */
+    public function done(Request $request, string $handle, TenantDirectory $tenants): Response
+    {
+        $tenant = $tenants->findByHandle($handle);
+        $signup = $tenant === null ? null : Signup::query()->where('tenant_id', $tenant->tenantId())->whereNotNull('completed_at')->latest('completed_at')->first();
+        abort_if($tenant === null || $signup === null || ($signup->data['identity_id'] ?? null) !== (string) $request->user()?->getAuthIdentifier(), 404);
+        $sub = $this->catalog->subscriptionOf($tenant->tenantId());
+        $site = $request->getScheme().'://'.$tenant->handle().'.'.config('wurk.domains.root');
+        $office = '/'.$tenant->handle();
+
+        return Inertia::render('Onboarding::Done', [
+            'business' => $tenant->displayName(),
+            'site' => $site,
+            'shortcut' => $site.'/admin',
+            'backOffice' => $office.'?welcome=1',
+            'designed' => ! empty($signup->data['template']) && empty($signup->data['claim_tenant_id']),
+            'trialEnds' => ($sub['status'] ?? '') === 'trial' ? $sub['trial_ends_at'] : null,
+            'payFirst' => ($sub['status'] ?? '') !== 'trial' ? $office.'/settings/billing' : null,
+            'steps' => [
+                ['title' => 'Check your services and prices', 'text' => 'We added your design’s usual services, switched off. Set your own prices and switch each one on — then customers can book.', 'href' => $office.'/bookings/settings'],
+                ['title' => 'Add your logo and colours', 'text' => 'Your logo, colours and fonts appear on every page.', 'href' => $office.'/website/branding'],
+                ['title' => 'Make the words yours', 'text' => 'Your website uses your design’s wording. Change anything that isn’t quite you — or ask WURK to rewrite it.', 'href' => $office.'/website/pages'],
+                ['title' => 'Add your own photos', 'text' => 'Real photos of your place and work win customers’ trust.', 'href' => $office.'/website/photos'],
+            ],
+        ]);
     }
 
     private function current(Request $request): ?Signup

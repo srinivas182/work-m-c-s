@@ -28,7 +28,7 @@ final readonly class EloquentSiteTemplates implements SiteTemplates
         return false;
     }
 
-    public function apply(string $templateKey, ?string $style = null, bool $starterBookings = true): void
+    public function apply(string $templateKey, ?string $style = null, bool $starterBookings = true, bool $servicesOn = true): void
     {
         $this->builder->apply($templateKey, $style);
         // 70: the design's sample services and hours become the business's starting booking setup (only for a business
@@ -40,7 +40,7 @@ final readonly class EloquentSiteTemplates implements SiteTemplates
                 if ($setup['generic']) {
                     return; // a design with no price list of its own: the owner adds their services (nothing invented)
                 }
-                app(StarterBookings::class)->seed(['mode' => $setup['mode'], 'services' => $setup['services'], 'hours' => $setup['hours']]);
+                app(StarterBookings::class)->seed(['mode' => $setup['mode'], 'services' => $setup['services'], 'hours' => $setup['hours'], 'active' => $servicesOn]);
             } catch (\Throwable $e) {
                 report($e);
             }

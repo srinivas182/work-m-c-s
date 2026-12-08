@@ -96,6 +96,13 @@ test('a new owner signs up from the pricing page and lands in their back office'
   await expect(page.getByText('14-day free trial starts now')).toBeVisible();
   await page.getByRole('button', { name: 'Create my business' }).click();
 
+  // Sprint 97: "You're live" — the website and the back office, with the first steps.
+  await expect(page).toHaveURL(new RegExp(`/signup/done/${handle}$`));
+  await expect(
+    page.getByRole('heading', { level: 1, name: `E2E Studio ${digits} is live!` }),
+  ).toBeVisible();
+  await expectAccessible(page);
+  await page.getByRole('link', { name: 'Go to my back office' }).click();
   await expect(page).toHaveURL(new RegExp(`/${handle}\\?welcome=1$`));
   await expect(page.getByRole('heading', { level: 1, name: `E2E Studio ${digits}` })).toBeVisible();
 

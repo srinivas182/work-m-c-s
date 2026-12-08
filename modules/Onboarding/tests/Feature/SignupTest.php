@@ -62,7 +62,7 @@ it('takes a new owner from signup to a working back office on a free trial', fun
 
     signUpTo($this);
     $this->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'plan')->where('steps', Signup::STEPS)->where('data.period', 'yearly'));
-    goLive($this)->assertRedirect('/glow-salon?welcome=1');
+    goLive($this)->assertRedirect('/signup/done/glow-salon');
 
     $tenant = Tenant::query()->where('handle', 'glow-salon')->firstOrFail();
     $owner = Identity::query()->where('email', 'thandi@glow.co.za')->firstOrFail();
@@ -104,7 +104,7 @@ it('gives each email or number one free trial; a second business starts unpaid a
     $this->travel(2)->minutes(); // codes to the same address are spaced out
 
     signUpTo($this, handle: 'glow-salon-two');
-    goLive($this)->assertRedirect('/glow-salon-two/settings/billing');
+    goLive($this)->assertRedirect('/signup/done/glow-salon-two');
 
     $second = Tenant::query()->where('handle', 'glow-salon-two')->firstOrFail();
     expect(TenantSubscription::query()->find($second->id)->status)->toBe('pending_payment')
@@ -209,14 +209,27 @@ it('lets a new owner choose an industry and design, and builds their website fro
     $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'template')->where('data.template', 'salon-hair'));
     $this->post($app('/signup/template'), ['template' => 'salon-hair', 'style' => 'luxury']);
     $this->post($app('/signup/complete'), ['package_id' => 'not-a-package', 'period' => 'monthly'])->assertSessionHasErrors('package_id');
-    goLive($this)->assertRedirect('/glow-salon?welcome=1');
+    goLive($this)->assertRedirect('/signup/done/glow-salon');
 
     $tenant = Tenant::query()->where('handle', 'glow-salon')->firstOrFail();
     app(TenantContext::class)->run($tenant, function () {
         expect(Site::query()->firstOrFail()->only(['category_key', 'template_key']))->toBe(['category_key' => 'salon-beauty', 'template_key' => 'salon-hair'])
             ->and(Site::query()->firstOrFail()->branding)->toMatchArray(['style' => 'luxury', 'font_pairing' => 'elegant', 'corners' => 'square', 'primary' => '#9D174D'])
-            ->and(Page::query()->orderBy('position')->pluck('slug')->all())->toBe(['home', 'prices']);
+            ->and(Page::query()->orderBy('position')->pluck('slug')->all())->toBe(['home', 'prices'])
+            // Sprint 97: live at sign-up — every page published, without the owner pressing Publish.
+            ->and(Page::query()->whereNull('published_version_id')->count())->toBe(0);
     });
+
+    // Sprint 97: "You're live" — only for the person who signed this business up.
+    $this->get($app('/signup/done/glow-salon'))->assertInertia(fn (Assert $p) => $p->component('Onboarding::Done')
+        ->where('business', 'Glow Hair Studio')->where('designed', true)->where('payFirst', null)
+        ->where('site', fn ($site) => str_ends_with($site, '://glow-salon.'.config('wurk.domains.root')))
+        ->where('shortcut', fn ($s) => str_ends_with($s, 'glow-salon.'.config('wurk.domains.root').'/admin'))
+        ->where('backOffice', '/glow-salon?welcome=1')->where('trialEnds', fn ($d) => $d !== null)
+        ->where('steps.0.href', '/glow-salon/bookings/settings'));
+    $this->get($app('/signup/done/no-such-business'))->assertNotFound();
+    auth()->logout();
+    $this->get($app('/signup/done/glow-salon'))->assertRedirect(); // signed out: sign in first
 });
 
 it('never blocks signup when the chosen template disappears before finishing', function () {
@@ -228,7 +241,7 @@ it('never blocks signup when the chosen template disappears before finishing', f
     $this->post($app('/signup/template'), ['template' => 'salon-hair']);
 
     app(Templates::class)->retire(SiteTemplate::query()->where('key', 'salon-hair')->firstOrFail(), null);
-    goLive($this)->assertRedirect('/glow-salon?welcome=1'); // the business exists; the starter layout is used
+    goLive($this)->assertRedirect('/signup/done/glow-salon'); // the business exists; the starter layout is used
 
     expect(Tenant::query()->where('handle', 'glow-salon')->exists())->toBeTrue();
 });
@@ -268,7 +281,7 @@ it('carries an unfinished sign-up from the old seven steps on at the nearest new
         $signup->update(['step' => $old]);
         $this->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', $new));
     }
-    goLive($this)->assertRedirect('/glow-salon?welcome=1'); // "finish" from before the release goes live as it was
+    goLive($this)->assertRedirect('/signup/done/glow-salon'); // "finish" from before the release goes live as it was
 });
 
 it('shows a design live with the business name, framed only by WURK itself (27.3)', function () {
