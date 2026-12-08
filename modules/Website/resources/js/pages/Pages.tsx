@@ -443,7 +443,7 @@ export default function Pages({ pages, deleted, base, design, returns, checklist
           title={__('Website pages')}
           description={__('Add pages, choose your home page and put them in order.')}
           actions={
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="secondary" asChild>
                 <a href={`${base.replace(/\/pages$/, '')}/preview`}>{__('Preview site')}</a>
               </Button>
