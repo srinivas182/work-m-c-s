@@ -26,6 +26,7 @@ const QUEUEABLE = [
   /^\/[^/]+\/bookings\/today\/[^/]+\/(start|status|paid)$/, // Today's buttons (26.2)
   /^\/[^/]+\/shop\/orders\/[^/]+\/advance$/,
   /^\/[^/]+\/shop\/stock$/, // counts and deliveries during load-shedding (38)
+  /^\/[^/]+\/jobs\/[^/]+\/(stage|message|promise|items)$/, // job cards from the workshop floor or a customer's site (106)
 ];
 const LABELS: [RegExp, string][] = [
   [/\/sales$/, 'Sale'],
@@ -38,6 +39,10 @@ const LABELS: [RegExp, string][] = [
   [/\/today\/[^/]+\/status$/, 'Booking done or no-show'],
   [/\/advance$/, 'Order packed'],
   [/\/shop\/stock$/, 'Stock count'],
+  [/\/jobs\/[^/]+\/stage$/, 'Job moved on'],
+  [/\/jobs\/[^/]+\/message$/, 'Job message or note'],
+  [/\/jobs\/[^/]+\/promise$/, 'Job ready-by time'],
+  [/\/jobs\/[^/]+\/items$/, 'Job quote line'],
 ];
 
 const listeners = new Set<() => void>();

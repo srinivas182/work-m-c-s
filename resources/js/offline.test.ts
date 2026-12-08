@@ -12,6 +12,10 @@ describe('offline outbox (24.5)', () => {
       '/glow/money/expenses',
       '/glow/money/cash-up',
       '/glow/website/chats/ai/01J/reply',
+      '/zulu/jobs/01J/stage', // job cards from the workshop floor (106)
+      '/zulu/jobs/01J/message',
+      '/zulu/jobs/01J/promise',
+      '/zulu/jobs/01J/items',
     ]) {
       expect(queueable(ok)).toBe(true);
     }
@@ -21,6 +25,10 @@ describe('offline outbox (24.5)', () => {
       '/glow/settings/billing/credits',
       '/glow/money/invoices',
       '/glow/bookings/settings',
+      '/zulu/jobs/01J/invoice', // invoicing and sending quotes wait for a signal
+      '/zulu/jobs/01J/quote',
+      '/zulu/jobs/01J/photos',
+      '/zulu/jobs',
     ]) {
       expect(queueable(no)).toBe(false);
     }
