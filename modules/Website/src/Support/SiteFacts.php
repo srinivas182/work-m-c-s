@@ -26,6 +26,11 @@ final readonly class SiteFacts implements BusinessFacts
         return Site::query()->find($this->context->id())?->category_key;
     }
 
+    public function template(): ?string
+    {
+        return Site::query()->find($this->context->id())?->template_key;
+    }
+
     /**
      * @return array{name: string, description: string, image: string|null, contact: array{address: string, phone: string, whatsapp: string, email: string},
      *   hours: list<array{opens: string, closes: string}>|null, services: list<array{name: string, description: string, price: int, from: bool}>,

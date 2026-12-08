@@ -25,12 +25,12 @@ return [
         'Team' => ['tenant.team', 'tenant.branches', 'tenant.shifts.roster', 'tenant.shifts.earnings', 'tenant.shifts.payslips', 'tenant.security'],
         'Reports' => ['tenant.reports', 'tenant.coach', 'tenant.prices'],
         'Messages' => ['tenant.messages', 'tenant.whatsapp', 'tenant.push.settings'],
-        'Account' => ['tenant.credits', 'tenant.billing', 'tenant.verified', 'tenant.features', 'tenant.support', 'tenant.support.access', 'tenant.data', 'tenant.data.deleted', 'tenant.audit'],
+        'Account' => ['tenant.credits', 'tenant.billing', 'tenant.verified', 'tenant.features', 'tenant.support', 'tenant.ideas', 'tenant.support.access', 'tenant.data', 'tenant.data.deleted', 'tenant.audit'],
 
         // WURK HQ.
         'Overview' => ['admin.home', 'admin.metrics', 'admin.health', 'admin.launch-times'],
         'Businesses' => ['admin.businesses.index', 'admin.domains', 'admin.verification', 'admin.support', 'admin.support.settings'],
-        'Products' => ['admin.modules', 'admin.packages.index', 'admin.templates', 'admin.features'],
+        'Products' => ['admin.modules', 'admin.packages.index', 'admin.templates', 'admin.ideas', 'admin.features'],
         'Directories' => ['admin.directory', 'admin.influencers'],
         'Revenue' => ['admin.billing.settings', 'admin.billing.bonuses', 'admin.credits.packs', 'admin.credits.rates', 'admin.payment-methods', 'admin.profitability', 'admin.reconciliation', 'admin.billing.failed'],
         'Agents & partners' => ['admin.agents.index', 'admin.agents.commission', 'admin.agents.payouts', 'admin.funding'],

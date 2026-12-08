@@ -21,4 +21,7 @@ interface BusinessFacts
 
     /** The kind of business its website was set up as (a design category key, e.g. "salon-beauty"), or null (Sprint 34). */
     public function category(): ?string;
+
+    /** The design (template) its website was built from, e.g. "salon-hair-braids", or null (Sprint 102: owners' ideas). */
+    public function template(): ?string;
 }

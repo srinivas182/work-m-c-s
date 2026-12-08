@@ -18,4 +18,9 @@ final class NoBusinessFacts implements BusinessFacts
     {
         return null;
     }
+
+    public function template(): ?string
+    {
+        return null;
+    }
 }

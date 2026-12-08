@@ -31,6 +31,11 @@ function directoryFacts(array $facts): void
             return $this->facts['category'] ?? null;
         }
 
+        public function template(): ?string
+        {
+            return null;
+        }
+
         public function collect(): array
         {
             $handle = app(TenantContext::class)->current()->handle();
