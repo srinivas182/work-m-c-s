@@ -203,7 +203,7 @@ jobs:
     needs: [changes, backend-quick]
     if: needs.changes.outputs.backend == 'true' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14 # ~9 min normally with ~3,900 tests; a slow runner passed 10 (Sprint 103, Dec 2026)
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
