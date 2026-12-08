@@ -55,3 +55,31 @@ it('re-registers the shard when the same business is entered again in a later re
     expect(config("database.connections.{$name}"))->toBeArray()
         ->and(DB::connection($name)->table('contacts')->count())->toBe(0);
 });
+
+it('builds the business’s links in the request’s own URL generator (Fixes WT-MZGHQ4)', function () {
+    $this->createShards(1);
+    $glow = $this->createTenant('glow-salon', name: 'Glow Salon');
+    $context = app(TenantContext::class); // resolved once per worker, as in Octane
+
+    app()->instance('url', clone app('url')); // what Octane's CreateUrlGeneratorSandbox does per request
+    $context->enter($glow);
+    expect(route('tenant.assistant'))->toEndWith('/glow-salon/_assistant');
+
+    $context->forget();
+    app()->instance('url', clone app('url')); // the next request…
+    app('url')->defaults(['tenant' => null]);
+    $context->run($glow, fn () => expect(route('tenant.assistant'))->toEndWith('/glow-salon/_assistant'));
+});
+
+it('puts the link default back when the same business is entered again in a later request', function () {
+    $this->createShards(1);
+    $glow = $this->createTenant('glow-salon', name: 'Glow Salon');
+    $context = app(TenantContext::class);
+    $context->enter($glow);
+
+    app()->instance('url', clone app('url'));
+    app('url')->defaults(['tenant' => null]); // a fresh request's generator
+    $context->enter($glow); // same business: used to return early
+
+    expect(route('tenant.assistant'))->toEndWith('/glow-salon/_assistant');
+});

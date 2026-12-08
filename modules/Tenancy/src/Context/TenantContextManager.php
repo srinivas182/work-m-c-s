@@ -30,13 +30,25 @@ final class TenantContextManager implements TenantContext
     public function __construct(
         private readonly ShardConnections $shards,
         private readonly Dispatcher $events,
-        private readonly UrlGenerator $url,
     ) {}
+
+    /**
+     * Looked up on every call, never kept: Octane gives each request its own copy of the URL generator, so defaults
+     * set on the copy from when the worker started never reach the request's links ("Missing parameter: tenant").
+     */
+    private function url(): UrlGenerator
+    {
+        return app('url');
+    }
 
     public function enter(CurrentTenant $tenant): void
     {
         if ($this->tenant?->tenantId() === $tenant->tenantId()) {
-            $this->shards->ensure($tenant->shardId()); // still registered in this request's configuration (Octane)
+            // Already here — but a later Octane request starts with fresh configuration, context and URL generator,
+            // so the shard connection, the log context and the link default are put back on this request's copies.
+            $this->shards->ensure($tenant->shardId());
+            Context::add(self::CONTEXT_KEY, $tenant->tenantId());
+            $this->url()->defaults(['tenant' => $tenant->handle()]);
 
             return;
         }
@@ -54,7 +66,7 @@ final class TenantContextManager implements TenantContext
         // Resolved per call: the context repository is a scoped binding that is
         // replaced between requests and jobs, so it must never be captured.
         Context::add(self::CONTEXT_KEY, $tenant->tenantId());
-        $this->url->defaults(['tenant' => $tenant->handle()]);
+        $this->url()->defaults(['tenant' => $tenant->handle()]);
 
         $this->events->dispatch(new TenantEntered($tenant));
     }
@@ -70,7 +82,7 @@ final class TenantContextManager implements TenantContext
         $this->connection = null;
 
         Context::forget(self::CONTEXT_KEY);
-        $this->url->defaults(['tenant' => null]);
+        $this->url()->defaults(['tenant' => null]);
 
         $this->events->dispatch(new TenantLeft($previous));
     }
