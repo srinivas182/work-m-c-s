@@ -38,6 +38,8 @@ final class ConnectionCheck
                     : $this->keyResult('Sentry', Http::timeout(15)->withHeaders($dsn->headers())->withBody(SentryDsn::envelope(['event_id' => bin2hex(random_bytes(16)),
                         'timestamp' => gmdate('Y-m-d\TH:i:s\Z'), 'platform' => 'php', 'level' => 'info', 'message' => ['formatted' => 'WURK connection test — safe to ignore'],
                         'tags' => ['test' => 'yes']]), 'application/x-sentry-envelope')->post($dsn->endpoint)),
+                'domains.cloudflare' => $this->keyResult('Cloudflare', Http::timeout(15)->withToken($c['api_token'] ?? '')->acceptJson()
+                    ->get('https://api.cloudflare.com/client/v4/zones/'.rawurlencode((string) ($setting->settings['zone_id'] ?? '')).'/custom_hostnames', ['per_page' => 5])), // 99
                 'payments.paystack' => $this->keyResult('Paystack', Http::timeout(15)->withToken($c['secret_key'] ?? '')->get('https://api.paystack.co/balance')),
                 // OAuth apps can't be fully tried without someone signing in; a made-up code tells a wrong client
                 // ("invalid_client") from right credentials with a bad code ("invalid_grant").

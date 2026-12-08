@@ -1,5 +1,5 @@
 import { usePage } from '@inertiajs/react';
-import { Camera, Mic, Receipt, Square } from 'lucide-react';
+import { Camera, Mic, Receipt, Sparkles, Square } from 'lucide-react';
 import { type Finish, WebsiteChoices } from './AskWurkChoices';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/design-system/components/button';
@@ -383,17 +383,31 @@ export default function AskWurkPanel({
                 'Ask how to do something, ask about your figures, or ask me to make a change — you’ll see exactly what changes before anything happens.',
               )}
             </p>
-            <div aria-live="polite" className="grid flex-1 content-start gap-4 overflow-y-auto">
+            <div
+              aria-live="polite"
+              className="grid flex-1 content-start gap-4 overflow-x-hidden overflow-y-auto"
+            >
               {turns.length === 0 && suggestions.length > 0 && (
-                <ul aria-label={__('Things you can ask')} className="flex flex-wrap gap-2">
-                  {suggestions.map((s) => (
-                    <li key={s}>
-                      <Button variant="secondary" size="sm" onClick={() => void ask(s)}>
-                        {s}
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
+                // Sprint 99: one suggestion per line, wrapping — never a sideways scroll.
+                <div className="grid gap-2">
+                  <p className="text-fg-muted text-xs font-semibold tracking-wide uppercase">
+                    {__('Try asking')}
+                  </p>
+                  <ul aria-label={__('Things you can ask')} className="grid gap-1.5">
+                    {suggestions.map((s) => (
+                      <li key={s}>
+                        <button
+                          type="button"
+                          onClick={() => void ask(s)}
+                          className="border-border hover:border-brand-7 hover:bg-brand-2 focus-visible:ring-brand-8 flex w-full items-start gap-2 rounded-lg border px-3 py-2 text-left transition focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                          <Sparkles className="text-brand-11 mt-0.5 size-4 shrink-0" aria-hidden />
+                          <span>{s}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {turns.map((t) => (
                 <div key={t.id} className="grid gap-2">
@@ -571,9 +585,10 @@ export default function AskWurkPanel({
                   }
                 }}
               />
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-fg-muted text-xs">{usage ? usageLine(usage) : ''}</span>
-                <span className="flex gap-2">
+              {/* Sprint 99: the allowance on its own line, the buttons on theirs. */}
+              {usage && <p className="text-fg-muted text-xs">{usageLine(usage)}</p>}
+              <div className="flex items-center justify-end gap-2">
+                <span className="flex flex-wrap justify-end gap-2">
                   <input
                     ref={photoInput}
                     type="file"

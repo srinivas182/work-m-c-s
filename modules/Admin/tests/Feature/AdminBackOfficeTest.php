@@ -58,5 +58,5 @@ it('shows each back office only its own navigation', function () {
     app(TenantContext::class)->run($this->glow, fn () => app(Team::class)->add($owner->id, 'Owner', 'owner'));
 
     $this->actingAs($owner)->get($this->app('/glow-salon'))
-        ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($n) => ! collect($n)->pluck('label')->contains('Businesses') && ! collect($n)->pluck('label')->contains('Dashboard')));
+        ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($n) => ! collect($n)->pluck('label')->contains('Businesses') && ! collect($n)->pluck('label')->contains('WURK staff') && collect($n)->firstWhere('label', 'Dashboard')['href'] === '/glow-salon'));
 });

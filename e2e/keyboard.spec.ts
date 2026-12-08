@@ -181,7 +181,7 @@ test('add and move a section in the page editor without dragging', async ({ page
 test('ask WURK with the keyboard, and Escape returns focus', async ({ page }) => {
   await signInWithCode(page, '+27829000004');
   await page.goto(`/${data.handle}`);
-  const open = page.getByRole('button', { name: 'Ask WURK' });
+  const open = page.getByRole('button', { name: 'Ask WURK', exact: true });
   await tabTo(page, open);
   await page.keyboard.press('Enter');
   const panel = page.getByRole('dialog', { name: 'Ask WURK' });

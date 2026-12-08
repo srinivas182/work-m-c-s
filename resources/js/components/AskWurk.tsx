@@ -1,6 +1,7 @@
 import { usePage } from '@inertiajs/react';
 import { Sparkles } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '@/design-system/components/button';
 import { Tooltip } from '@/design-system/components/tooltip';
 import { __ } from '@/i18n';
@@ -50,6 +51,25 @@ export function AskWurk() {
           <Sparkles />
         </Button>
       </Tooltip>
+      {/* Sprint 99: also a floating button, bottom right, on every screen (above the phone's bottom menu). Rendered on the
+          page body: inside the header (which blurs what's behind it) "fixed" meant the header, and it covered the account menu. */}
+      {!open &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <button
+            type="button"
+            aria-label={__('Ask WURK assistant')}
+            onClick={() => {
+              setWanted(true);
+              setOpen(true);
+            }}
+            className="bg-brand-9 hover:bg-brand-10 focus-visible:ring-brand-8 fixed right-4 bottom-20 z-40 inline-flex h-12 items-center gap-2 rounded-full px-4 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:right-6 md:bottom-6"
+          >
+            <Sparkles className="size-5" aria-hidden />
+            <span className="sr-only sm:not-sr-only">{__('Ask WURK')}</span>
+          </button>,
+          document.body,
+        )}
       {wanted && (
         <Suspense fallback={null}>
           <AskWurkPanel open={open} setOpen={setOpen} queued={queued} onQueued={clear} />

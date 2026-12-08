@@ -38,7 +38,7 @@ test('an owner asks "Ask WURK" from any back-office page (Sprint 16.2)', async (
   test.setTimeout(90_000);
   const handle = await signUpBusiness(page, testInfo, 'ask');
   await page.goto(`/${handle}/website/ai`);
-  await page.getByRole('button', { name: 'Ask WURK' }).click();
+  await page.getByRole('button', { name: 'Ask WURK', exact: true }).click();
   const panel = page.getByRole('dialog', { name: 'Ask WURK' });
   await expect(panel.getByRole('list', { name: 'Things you can ask' })).toBeVisible();
   await expectAccessible(page);
