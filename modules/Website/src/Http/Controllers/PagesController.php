@@ -22,6 +22,14 @@ final class PagesController
 {
     public function __construct(private readonly Pages $pages) {}
 
+    /** Sprint 98: every page live at once — the design as it stands; any page can be edited and published again. */
+    public function publishAll(Request $request, Pages $pages): RedirectResponse
+    {
+        $count = $pages->publishAll('Published all pages', (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', $count === 1 ? 'Your page is live.' : "All {$count} pages are live. Edit any of them whenever you like.");
+    }
+
     public function index(Request $request): Response
     {
         $this->pages->ensureSite();

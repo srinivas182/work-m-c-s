@@ -6,7 +6,6 @@ namespace Wurk\Website\Support;
 
 use Wurk\Platform\Contracts\StarterBookings;
 use Wurk\Website\Contracts\SiteTemplates;
-use Wurk\Website\Models\Page;
 
 final readonly class EloquentSiteTemplates implements SiteTemplates
 {
@@ -49,8 +48,6 @@ final readonly class EloquentSiteTemplates implements SiteTemplates
 
     public function publishAll(string $note): void
     {
-        foreach (Page::query()->get() as $page) {
-            app(Pages::class)->publish($page, $note, null);
-        }
+        app(Pages::class)->publishAll($note, null);
     }
 }

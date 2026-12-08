@@ -67,6 +67,7 @@ Route::tenant(function (): void {
         Route::put('/posts/settings', [PostsController::class, 'settings'])->name('posts.settings');
         Route::post('/pages', [PagesController::class, 'store'])->name('pages.store');
         Route::put('/pages/order', [PagesController::class, 'reorder'])->name('pages.reorder');
+        Route::post('/pages/publish-all', [PagesController::class, 'publishAll'])->middleware('throttle:6,1,website-publish-all')->name('pages.publish-all'); // 98
         Route::put('/pages/{page}', [PagesController::class, 'update'])->name('pages.update');
         Route::post('/pages/{page}/home', [PagesController::class, 'home'])->name('pages.home');
         Route::delete('/pages/{page}', [PagesController::class, 'destroy'])->name('pages.destroy');

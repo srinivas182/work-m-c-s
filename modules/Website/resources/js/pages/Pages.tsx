@@ -447,6 +447,14 @@ export default function Pages({ pages, deleted, base, design, returns, checklist
               <Button variant="secondary" asChild>
                 <a href={`${base.replace(/\/pages$/, '')}/preview`}>{__('Preview site')}</a>
               </Button>
+              {pages.some((p) => !p.published) && (
+                <Button
+                  variant="secondary"
+                  onClick={() => router.post(`${base}/publish-all`, {}, { preserveScroll: true })}
+                >
+                  {__('Publish all pages')}
+                </Button>
+              )}
               <Button onClick={() => setAdding(true)}>
                 <FilePlus2 />
                 {__('Add page')}

@@ -39,8 +39,6 @@ final readonly class DesignSampleSites implements SampleSites
             $site = Site::query()->find(app(TenantContext::class)->id());
             $site?->update(['settings' => [...(array) $site->settings, 'checklist' => [...(array) ($site->settings['checklist'] ?? []), 'hours' => true], 'hours' => $hours]]);
         }
-        foreach (Page::query()->get() as $page) {
-            app(Pages::class)->publish($page, 'Sample', null);
-        }
+        app(Pages::class)->publishAll('Sample', null);
     }
 }

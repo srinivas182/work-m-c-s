@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Bus;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Jobs\RenderPublishedPage;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\Site;
 use Wurk\Website\Support\Menus;
@@ -81,4 +83,53 @@ it('follows a renamed page and drops a deleted one', function () {
 
     $this->ctx->run($this->glow, fn () => app(Pages::class)->delete($this->prices->fresh()));
     expect($this->ctx->run($this->glow, fn () => app(Menus::class)->resolve(Site::query()->firstOrFail()))['header'])->toBe([['label' => 'Home', 'href' => '/']]);
+});
+
+it('never links the public site to a page visitors can’t open, and shows them all in the editor (Sprint 98)', function () {
+    $this->actingAs($this->owner)->put($this->url, [
+        'header' => [
+            ['label' => 'Home', 'type' => 'page', 'page_id' => $this->home->id],
+            ['label' => 'Menu', 'type' => 'page', 'page_id' => $this->prices->id, 'children' => [
+                ['label' => 'The menu', 'type' => 'page', 'page_id' => $this->prices->id],
+                ['label' => 'Prices section', 'type' => 'link', 'href' => '#prices'],
+            ]],
+            ['label' => 'Instagram', 'type' => 'link', 'href' => 'https://instagram.com/glowsalon'],
+        ],
+        'footer' => [],
+    ])->assertSessionHasNoErrors();
+
+    $this->ctx->run($this->glow, function () {
+        app(Pages::class)->publish($this->home->fresh(), null, null);
+        $site = Site::query()->firstOrFail();
+        expect(collect(app(Menus::class)->resolve($site, publishedOnly: true)['header'])->pluck('label')->all())->toBe(['Home', 'Instagram'])
+            ->and(collect(app(Menus::class)->resolve($site)['header'])->pluck('label')->all())->toBe(['Home', 'Menu', 'Instagram']); // the editor
+
+        app(Pages::class)->publish($this->prices->fresh(), null, null); // goes live: in every page's menu
+        $menu = app(Menus::class)->resolve($site, publishedOnly: true)['header'][1];
+        expect($menu['label'])->toBe('Menu')->and(collect($menu['children'])->pluck('href')->all())->toBe(['/prices', '#prices']);
+    });
+});
+
+it('renders every published page again when a page in the menu goes live for the first time, or is taken down', function () {
+    $this->actingAs($this->owner)->put($this->url, ['header' => [['label' => 'Prices', 'type' => 'page', 'page_id' => $this->prices->id]], 'footer' => []]);
+    $this->ctx->run($this->glow, function () {
+        app(Pages::class)->publish($this->home->fresh(), null, null);
+        Bus::fake();
+        app(Pages::class)->publish($this->prices->fresh(), null, null);
+        Bus::assertDispatched(RenderPublishedPage::class, 3); // itself, then home and itself again
+
+        Bus::fake();
+        app(Pages::class)->publish($this->prices->fresh(), null, null); // a new version: only itself
+        Bus::assertDispatched(RenderPublishedPage::class, 1);
+
+        Bus::fake();
+        app(Pages::class)->unpublish($this->prices->fresh());
+        Bus::assertDispatched(RenderPublishedPage::class, 1); // home, without its link
+    });
+});
+
+it('publishes every page at once from “Publish all pages”', function () {
+    $this->actingAs($this->owner)->post($this->app('/glow-salon/website/pages/publish-all'))->assertSessionHas('status', 'All 2 pages are live. Edit any of them whenever you like.');
+
+    $this->ctx->run($this->glow, fn () => expect(Page::query()->whereNull('published_version_id')->count())->toBe(0));
 });
