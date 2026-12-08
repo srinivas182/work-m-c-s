@@ -102,3 +102,21 @@ it('gives a business that signs up with a design its sample services and hours, 
         expect(BookingService::query()->count())->toBe(6)->and(BookingService::query()->where('name', 'Classic cut')->value('price_cents'))->toBe(20000);
     });
 });
+
+it('adds the design’s services switched off when the website goes live at sign-up, so no example price is shown (Sprint 97)', function () {
+    $this->createShards(1);
+    $shop = $this->createTenant('fresh-cuts', name: 'Fresh Cuts');
+    $p = app(PackageCatalog::class)->create(['key' => 'start', 'name' => 'Start', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
+        'monthly_price_cents' => 30000, 'yearly_price_cents' => 300000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 0, 'multi_branch' => false,
+        'max_branches' => 1, 'custom_domain' => true, 'monthly_credits' => 0, 'managed_fee_cents' => null, 'modules' => ['website', 'bookings']], null);
+    app(Catalog::class)->subscribe($shop->id, $p->id, 'monthly', allowTrial: true);
+    app(Entitlements::class)->flush();
+    $owner = $this->person();
+    $this->member($owner, $shop);
+    app(TenantContext::class)->run($shop, function () use ($owner) {
+        app(Team::class)->add($owner->id, 'Owner', 'owner');
+        app(SiteTemplates::class)->apply('barbershop-classic', servicesOn: false);
+        expect(BookingService::query()->count())->toBe(6)
+            ->and(BookingService::query()->where('active', true)->count())->toBe(0);
+    });
+});

@@ -20,9 +20,11 @@ interface SiteTemplates
     /**
      * Builds the business's website from a design. With `$starterBookings` (70), the design's sample services and hours
      * become its starting booking setup — off when the owner has named their own services (setting up by talking).
+     * With `$servicesOn` false (Sprint 97: a site that goes live at sign-up) those services are added switched off,
+     * so the design's example prices are never shown until the owner has checked them.
      */
-    public function apply(string $templateKey, ?string $style = null, bool $starterBookings = true): void;
+    public function apply(string $templateKey, ?string $style = null, bool $starterBookings = true, bool $servicesOn = true): void;
 
-    /** Publishes every page of the current business's site at once (an agent's demo — Sprint 14.8). */
+    /** Publishes every page of the current business's site at once (an agent's demo — 14.8; a new business — 97). */
     public function publishAll(string $note): void;
 }

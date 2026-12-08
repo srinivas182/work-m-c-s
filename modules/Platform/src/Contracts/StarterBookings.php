@@ -11,8 +11,11 @@ namespace Wurk\Platform\Contracts;
 interface StarterBookings
 {
     /**
-     * @param  array{mode: string, services: list<array{name: string, minutes: int, price_cents: int, description?: string|null}>, hours: list<array{opens: string, closes: string}>}  $setup
-     * @return int how many services became bookable
+     * Sprint 97: with `active` false the services are added switched off — the design's example prices are never
+     * shown to customers until the owner has checked them and switched each service on.
+     *
+     * @param  array{mode: string, services: list<array{name: string, minutes: int, price_cents: int, description?: string|null}>, hours: list<array{opens: string, closes: string}>, active?: bool}  $setup
+     * @return int how many services were added
      */
     public function seed(array $setup): int;
 }

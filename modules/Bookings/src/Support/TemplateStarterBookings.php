@@ -30,7 +30,7 @@ final readonly class TemplateStarterBookings implements StarterBookings
         $db->transaction(function () use ($setup, $owner, $db): void {
             foreach (array_slice($setup['services'], 0, 30) as $i => $s) {
                 $service = BookingService::query()->create(['name' => mb_substr($s['name'], 0, 120), 'description' => $s['description'] ?? null,
-                    'duration_minutes' => max(5, min(480, $s['minutes'])), 'price_cents' => max(0, $s['price_cents']), 'active' => true, 'position' => $i]);
+                    'duration_minutes' => max(5, min(480, $s['minutes'])), 'price_cents' => max(0, $s['price_cents']), 'active' => (bool) ($setup['active'] ?? true), 'position' => $i]);
                 if ($owner !== null) {
                     $db->table('booking_service_member')->insert(['service_id' => $service->id, 'member_id' => $owner, 'tenant_id' => $this->context->id()]);
                 }

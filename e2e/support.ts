@@ -94,6 +94,8 @@ export async function signUpBusiness(
     page.getByRole('heading', { level: 1, name: 'Choose a package and go live' }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Create my business' }).click();
+  await expect(page).toHaveURL(new RegExp(`/signup/done/${handle}$`)); // Sprint 97: "You're live"
+  await page.getByRole('link', { name: 'Go to my back office' }).click();
   await expect(page).toHaveURL(new RegExp(`/${handle}\\?welcome=1$`));
 
   return handle;
