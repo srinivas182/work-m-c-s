@@ -882,7 +882,7 @@
               "version": 2,
               "props": {
                 "layout": "panel",
-                "heading": "About Ikhwezi",
+                "heading": "About {{business}}",
                 "text": "A Black-owned cleaning company built one contract at a time since 2009.",
                 "primaryLabel": "Book a site survey",
                 "primaryHref": "/quote",

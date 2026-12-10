@@ -74,7 +74,7 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Youth ministry — Ignite | {{business}}",
+        "seo_title": "Youth ministry | {{business}}",
         "seo_description": "Ignite is a youth ministry: Friday worship nights, Saturday street outreach, small groups and a family for young people aged 16 to 30.",
         "content": {
           "schema": 1,

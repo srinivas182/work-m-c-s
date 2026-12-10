@@ -34,6 +34,8 @@ final class EditorController
             'products' => app(ProductCatalog::class)->published(),
             'urls' => [
                 'pages' => route('tenant.website.pages', [], false),
+                'dashboard' => route('tenant.home', [], false), // Sprint 111: a way back from the editor
+
                 'draft' => $base.'/draft',
                 'publish' => $base.'/publish',
                 'versions' => $base.'/versions',

@@ -30,6 +30,7 @@ interface Props {
   menus: { header: MenuItem[]; footer: MenuItem[] };
   urls: {
     pages: string;
+    dashboard?: string;
     draft: string;
     publish: string;
     versions: string;
@@ -436,7 +437,20 @@ export default function Editor({
   return (
     // The editor is light-only (Puck's own interface is), so WURK's buttons in its header are too (18.5a: in a
     // dark theme they were light text on Puck's white header). Dialogs are portals and follow the theme.
-    <div data-theme="light" className="contents">
+    <div
+      data-theme="light"
+      className="contents"
+      // Sprint 111: the Outline's section names were pale grey on white (barely readable, the selected one invisible).
+      style={
+        {
+          '--puck-outline-color-text': '#1f2937',
+          '--puck-outline-color-text-hover': '#111827',
+          '--puck-outline-color-icon': '#4b5563',
+          '--puck-outline-color-bg-selected': '#ede9fe',
+          '--puck-outline-color-border-selected': '#6d4aff',
+        } as React.CSSProperties
+      }
+    >
       <Head title={`Edit ${page.title}`} />
       <EditorTips />
       <Puck
@@ -464,6 +478,14 @@ export default function Editor({
             >
               <ArrowLeft className="size-4" aria-hidden /> {__('Pages')}
             </a>
+            {urls.dashboard && (
+              <a
+                href={urls.dashboard}
+                className="hidden items-center gap-1 rounded-md px-2 py-1.5 text-sm font-medium text-[#5b5776] hover:bg-[#f2f0f9] sm:inline-flex"
+              >
+                {__('Dashboard')}
+              </a>
+            )}
             <span
               role="status"
               aria-live="polite"

@@ -51,7 +51,7 @@ it('counts down the last 3 days on every page, then opens only Billing, with whe
         ->assertInertia(fn (Assert $p) => $p->where('banner.tone', 'warning')->where('banner.message', fn ($m) => str_starts_with($m, 'Your free trial ends in 2 days.')));
 
     $this->travel(3)->days();
-    $this->actingAs($this->owner)->get($this->app('/glow-salon'))->assertRedirect(route('tenant.billing', ['tenant' => 'glow-salon']));
+    $this->actingAs($this->owner)->get($this->app('/glow-salon'))->assertRedirect(route('tenant.billing', ['tenant' => 'glow-salon']))->assertSessionHas('warning');
     $this->actingAs($this->owner)->get($this->app('/glow-salon/settings/billing'))->assertInertia(fn (Assert $p) => $p->where('reason', 'trial_ended')
         ->where('website.paused', false)->where('website.pauses_at', fn ($at) => now()->addDays(6)->isSameDay($at)));
     expect(($this->onHold)())->toBeFalse();

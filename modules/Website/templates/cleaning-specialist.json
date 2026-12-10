@@ -1103,7 +1103,7 @@
               "version": 2,
               "props": {
                 "layout": "reveal",
-                "heading": "About Revive",
+                "heading": "About {{business}}",
                 "text": "A Pretoria East family business with two vans and a lot of patience for stains.",
                 "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",

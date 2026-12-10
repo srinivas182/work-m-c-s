@@ -764,7 +764,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "We started Loud because African brands were being designed to look like everyone else. Our work is proudly from here — and built to compete anywhere.",
+                "text": "We started {{business}} because African brands were being designed to look like everyone else. Our work is proudly from here — and built to compete anywhere.",
                 "signature": "Thabo Ndlovu",
                 "linkLabel": "",
                 "linkHref": ""
@@ -868,7 +868,7 @@
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Working at Loud",
+                "heading": "Working at {{business}}",
                 "text": "We hire for curiosity and craft. Juniors get a mentor, a real project in their first month and Friday afternoons for their own work. Everyone gets a learning budget, two studio days a week and a proper December break. Send your portfolio any time — we read every one."
               }
             },

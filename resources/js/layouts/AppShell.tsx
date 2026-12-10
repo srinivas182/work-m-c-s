@@ -1,5 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import {
+  ArrowLeft,
   Bell,
   ChevronDown,
   ChevronsLeft,
@@ -12,7 +13,15 @@ import {
   Sun,
   User,
 } from 'lucide-react';
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { Avatar } from '@/design-system/components/avatar';
 import { Button } from '@/design-system/components/button';
 import { cn } from '@/design-system/lib/cn';
@@ -52,6 +61,7 @@ interface AppShellProps {
 }
 
 const SIDEBAR_KEY = 'wurk-sidebar-collapsed';
+const SIDEBAR_SCROLL_KEY = 'wurk-sidebar-scroll';
 
 function groupBySection(items: NavigationItem[]) {
   const groups = new Map<string, NavigationItem[]>();
@@ -269,7 +279,48 @@ function SearchButton() {
   );
 }
 
+/** The business a person last worked in ("/glow-salon"), for pages outside any business (Account & security). */
+const LAST_BUSINESS_KEY = 'wurk-last-business';
+function lastBusiness(): string | null {
+  try {
+    return window.localStorage.getItem(LAST_BUSINESS_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Sprint 111: the bell opens a panel (it did nothing): news for the business, and where to choose what reaches your
+ * phone. In a business's back office only.
+ */
+function NotificationsMenu({ base }: { base: string | null }) {
+  if (!base) return null;
+  return (
+    <DropdownMenu>
+      <Tooltip content={__('Notifications')}>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label={__('Notifications')}>
+            <Bell />
+          </Button>
+        </DropdownMenuTrigger>
+      </Tooltip>
+      <DropdownMenuContent align="end" className="w-72">
+        <DropdownMenuLabel>{__('Notifications')}</DropdownMenuLabel>
+        <p className="text-fg-muted px-2 pb-2 text-sm">{__('No new notifications.')}</p>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link href={`${base}/settings/features`}>{__('What’s new in WURK')}</Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <Link href={`${base}/settings/notifications`}>{__('Notifications on my phone')}</Link>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function UserMenu({ user }: { user: ShellUser }) {
+  const back = typeof window === 'undefined' ? null : lastBusiness();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -287,6 +338,13 @@ function UserMenu({ user }: { user: ShellUser }) {
           <span className="block truncate font-normal">{user.email}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {back && (
+          <DropdownMenuItem asChild>
+            <Link href={back}>
+              <ArrowLeft /> {__('Back to your business')}
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem asChild>
           <Link href="/account/security">
             <User /> Account &amp; security
@@ -372,6 +430,32 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
     });
   };
 
+  // Sprint 111: remember the business being worked in, for the way back from Account & security.
+  const firstSegment = navigation[0]?.href.split('/')[1] ?? '';
+  const businessBase = firstSegment !== '' ? `/${firstSegment}` : null; // HQ's menu starts at "/": no business
+  const [back] = useState<string | null>(() =>
+    typeof window === 'undefined' ? null : lastBusiness(),
+  );
+  useEffect(() => {
+    try {
+      if (businessBase) window.localStorage.setItem(LAST_BUSINESS_KEY, businessBase);
+    } catch {
+      // private mode
+    }
+  }, [businessBase]);
+  // Sprint 111: the menu keeps its place from page to page, and the open page's item is always in view.
+  const sideScroll = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = sideScroll.current;
+    if (!el) return;
+    try {
+      el.scrollTop = Number(sessionStorage.getItem(SIDEBAR_SCROLL_KEY) ?? 0);
+    } catch {
+      // private mode
+    }
+    el.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView?.({ block: 'nearest' });
+  }, []);
+
   return (
     <TooltipProvider delayDuration={300}>
       <a
@@ -383,15 +467,35 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
       <div className="flex min-h-dvh">
         <aside
           className={cn(
-            'border-border bg-surface sticky top-0 hidden h-dvh shrink-0 flex-col border-r transition-[width] duration-300 ease-[var(--ease-out-expo)] md:flex',
+            'border-border bg-sidebar sticky top-0 hidden h-dvh shrink-0 flex-col border-r transition-[width] duration-300 ease-[var(--ease-out-expo)] md:flex',
             collapsed ? 'w-[4.5rem]' : 'w-64',
           )}
         >
           <div className={cn('flex h-16 items-center px-5', collapsed && 'justify-center px-0')}>
             <Logo compact={collapsed} />
           </div>
-          <div className={cn('flex-1 overflow-y-auto px-3 py-4', collapsed && 'px-2')}>
+          <div
+            ref={sideScroll}
+            onScroll={(e) => {
+              try {
+                sessionStorage.setItem(SIDEBAR_SCROLL_KEY, String(e.currentTarget.scrollTop));
+              } catch {
+                // private mode: the menu just starts at the top
+              }
+            }}
+            className={cn('flex-1 overflow-y-auto px-3 py-4', collapsed && 'px-2')}
+          >
             <NavLinks items={navigation} collapsed={collapsed} />
+            {navigation.length === 0 && back && (
+              // Sprint 111: Account & security had an empty menu and no way back.
+              <Link
+                href={back}
+                className="text-fg-muted hover:bg-neutral-4 hover:text-fg flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium"
+              >
+                <ArrowLeft className="size-[1.125rem]" aria-hidden />
+                {!collapsed && __('Back to your business')}
+              </Link>
+            )}
           </div>
           <div className={cn('border-border border-t p-3', collapsed && 'flex justify-center')}>
             <Button
@@ -435,11 +539,7 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
               <AskWurk />
               <IdeaThanks />
               <HelpPanel />
-              <Tooltip content="Notifications">
-                <Button variant="ghost" size="icon" aria-label={__('Notifications')}>
-                  <Bell />
-                </Button>
-              </Tooltip>
+              <NotificationsMenu base={businessBase} />
               <ThemeMenu />
               {user && (
                 <div className="ml-2">

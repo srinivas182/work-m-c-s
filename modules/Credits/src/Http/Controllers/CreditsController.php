@@ -22,6 +22,7 @@ use Wurk\Credits\Models\CreditRate;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\CreditPricing;
 use Wurk\Plans\Contracts\UsageMeter;
+use Wurk\Platform\Navigation\NavigationBuilder;
 use Wurk\Regions\Contracts\Countries;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
@@ -100,6 +101,8 @@ final class CreditsController
     public function mine(): Response
     {
         return Inertia::render('Credits::Business', [...$this->summary(),
+            // Sprint 111: what the package includes that the menu leaves out (Tables in a salon), so it can still be found.
+            'extras' => app(NavigationBuilder::class)->hidden(request()),
             // Sprint 107: Plan & usage leads to Billing → Change package, for whoever may change it.
             'upgrade' => Route::has('tenant.billing') && Gate::allows('billing.manage')
                 ? route('tenant.billing', ['tenant' => $this->context->current()->handle()]).'#change' : null,

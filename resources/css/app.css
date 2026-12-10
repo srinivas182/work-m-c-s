@@ -97,6 +97,7 @@
 
   /* Semantic colours */
   --color-canvas: var(--wurk-canvas);
+  --color-sidebar: var(--wurk-sidebar, var(--wurk-surface));
   --color-surface: var(--wurk-surface);
   --color-surface-raised: var(--wurk-surface-raised);
   --color-sunken: var(--wurk-sunken);
@@ -251,7 +252,9 @@
 
   :root,
   [data-theme='light'] {
-    --wurk-canvas: var(--wurk-neutral-2);
+    /* Sprint 111: a light tint of the brand behind the page and the menu, so white cards stand out (it looked flat). */
+    --wurk-canvas: color-mix(in oklab, var(--wurk-brand-3) 45%, var(--wurk-neutral-2));
+    --wurk-sidebar: color-mix(in oklab, var(--wurk-brand-2) 70%, #ffffff);
     --wurk-surface: #ffffff;
     --wurk-surface-raised: #ffffff;
     --wurk-sunken: var(--wurk-neutral-3);
@@ -260,6 +263,7 @@
 
   [data-theme='dark'] {
     --wurk-canvas: var(--wurk-neutral-1);
+    --wurk-sidebar: var(--wurk-neutral-2);
     --wurk-surface: var(--wurk-neutral-2);
     --wurk-surface-raised: var(--wurk-neutral-3);
     --wurk-sunken: var(--wurk-neutral-1);
@@ -269,6 +273,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
       --wurk-canvas: var(--wurk-neutral-1);
+      --wurk-sidebar: var(--wurk-neutral-2);
       --wurk-surface: var(--wurk-neutral-2);
       --wurk-surface-raised: var(--wurk-neutral-3);
       --wurk-sunken: var(--wurk-neutral-1);

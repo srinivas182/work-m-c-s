@@ -645,7 +645,7 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Faces of Bright Waters",
+                "heading": "Faces of {{business}}",
                 "intro": "",
                 "images": [
                   {
@@ -1127,7 +1127,7 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Give to Bright Waters",
+                "heading": "Give to {{business}}",
                 "intro": "Tell us how you’d like to give — we’ll send the details and a receipt.",
                 "services": [
                   {

@@ -61,7 +61,9 @@ function Meter({
   );
 }
 
-export default function Business(summary: CreditSummary & { upgrade?: string | null }) {
+export default function Business(
+  summary: CreditSummary & { upgrade?: string | null; extras?: { label: string; href: string }[] },
+) {
   const alert = useForm({ low_balance: summary.lowBalance });
   const limit = useForm<{ monthly: number | '' }>({ monthly: summary.limits?.monthly ?? '' });
   const base = window.location.pathname;
@@ -87,6 +89,25 @@ export default function Business(summary: CreditSummary & { upgrade?: string | n
           }
         />
 
+        {(summary.extras ?? []).length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Also in your package')}</CardTitle>
+              <CardDescription>
+                {__(
+                  'Kept out of your menu because most businesses like yours don’t use them. Open one to set it up, and it joins your menu.',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-2">
+              {(summary.extras ?? []).map((x) => (
+                <Button key={x.href} variant="secondary" size="sm" asChild>
+                  <a href={x.href}>{x.label}</a>
+                </Button>
+              ))}
+            </CardContent>
+          </Card>
+        )}
         <Card>
           <CardHeader>
             <CardTitle>{__('Your plan this month')}</CardTitle>

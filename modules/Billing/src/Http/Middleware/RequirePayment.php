@@ -26,7 +26,8 @@ final readonly class RequirePayment
         // Owners can always download their data (POPIA), even when closed or unpaid (30b).
         $open = str_starts_with($route, 'tenant.billing') || in_array($route, ['tenant.data', 'tenant.data.export', 'tenant.data.download'], true);
         if ($this->context->has() && ! $open && $this->status->needsPayment($this->context->id())) {
-            return redirect()->route('tenant.billing');
+            // Sprint 111: say why — clicking Dashboard and landing back on Billing looked like a broken link.
+            return redirect()->route('tenant.billing')->with('warning', __('That page opens once your business is paid up. Pay or choose a package below, and everything opens straight away.'));
         }
 
         // Paused (30b): everything but the website rests; say so on every page, with the way back.

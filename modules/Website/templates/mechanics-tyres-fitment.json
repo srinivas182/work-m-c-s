@@ -218,7 +218,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Tread",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -840,7 +840,7 @@
               "version": 2,
               "props": {
                 "layout": "chooser",
-                "heading": "About Tread",
+                "heading": "About {{business}}",
                 "text": "A Polokwane tyre centre, open seven days since 2014.",
                 "primaryLabel": "Get a tyre quote",
                 "primaryHref": "/quote",

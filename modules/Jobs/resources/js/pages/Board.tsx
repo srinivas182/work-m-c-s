@@ -103,7 +103,7 @@ export default function Board({
             ) : undefined
           }
         />
-        {!enabled && canManage && (
+        {!enabled && canManage && jobs.length === 0 && (
           <p className="bg-warning-3 text-warning-11 rounded-lg p-3 text-sm">
             {__('Jobs are switched off for your business.')}{' '}
             <Link className="underline" href={`${base()}/settings`}>

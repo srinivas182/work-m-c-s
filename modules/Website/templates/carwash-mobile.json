@@ -855,7 +855,7 @@
               "version": 2,
               "props": {
                 "layout": "bleed",
-                "heading": "About Splash & Go",
+                "heading": "About {{business}}",
                 "text": "Started with a bucket and a bakkie in 2019.",
                 "primaryLabel": "Book a wash",
                 "primaryHref": "/booking",

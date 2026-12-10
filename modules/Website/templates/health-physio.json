@@ -300,7 +300,7 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "At MoveWell",
+                "heading": "At {{business}}",
                 "intro": "",
                 "images": [
                   {
@@ -861,7 +861,7 @@
               "version": 2,
               "props": {
                 "layout": "chooser",
-                "heading": "About MoveWell",
+                "heading": "About {{business}}",
                 "text": "Three physiotherapists, one approach: find the cause.",
                 "primaryLabel": "Book an assessment",
                 "primaryHref": "/booking",

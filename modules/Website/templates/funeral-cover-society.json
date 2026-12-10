@@ -169,7 +169,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Ubuntu",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -814,7 +814,7 @@
               "version": 2,
               "props": {
                 "layout": "practice",
-                "heading": "About Ubuntu",
+                "heading": "About {{business}}",
                 "text": "Started by a burial society in Soweto in 2008.",
                 "primaryLabel": "Get covered",
                 "primaryHref": "/join",

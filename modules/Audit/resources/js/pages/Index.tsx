@@ -98,14 +98,23 @@ export default function Index({ scope, filters, events }: Props) {
     to: filters.to ?? '',
   });
 
-  const apply = (e: FormEvent) => {
-    e.preventDefault();
+  const run = (f: typeof form) => {
     const query = Object.fromEntries(
-      Object.entries({ ...form, action: form.action === 'all' ? '' : form.action }).filter(
+      Object.entries({ ...f, action: f.action === 'all' ? '' : f.action }).filter(
         ([, v]) => v !== '',
       ),
     );
     router.get(window.location.pathname, query, { preserveState: true, preserveScroll: true });
+  };
+  const apply = (e: FormEvent) => {
+    e.preventDefault();
+    run(form);
+  };
+  // Sprint 111: an activity or a date filters at once; the name filters on Enter or with the button.
+  const choose = (patch: Partial<typeof form>) => {
+    const next = { ...form, ...patch };
+    setForm(next);
+    run(next);
   };
 
   const exportUrl = `${window.location.pathname}?${new URLSearchParams({ ...Object.fromEntries(Object.entries(filters).filter(([, v]) => v)), format: 'csv' }).toString()}`;
@@ -137,10 +146,7 @@ export default function Index({ scope, filters, events }: Props) {
         >
           <Field label={__('Activity')}>
             {(control) => (
-              <Select
-                value={form.action}
-                onValueChange={(v) => setForm((f) => ({ ...f, action: v }))}
-              >
+              <Select value={form.action} onValueChange={(v) => choose({ action: v })}>
                 <SelectTrigger {...control}>
                   <SelectValue />
                 </SelectTrigger>
@@ -165,15 +171,11 @@ export default function Index({ scope, filters, events }: Props) {
             <Input
               type="date"
               value={form.from}
-              onChange={(e) => setForm((f) => ({ ...f, from: e.target.value }))}
+              onChange={(e) => choose({ from: e.target.value })}
             />
           </Field>
           <Field label={__('To')}>
-            <Input
-              type="date"
-              value={form.to}
-              onChange={(e) => setForm((f) => ({ ...f, to: e.target.value }))}
-            />
+            <Input type="date" value={form.to} onChange={(e) => choose({ to: e.target.value })} />
           </Field>
           <Button type="submit">
             <Search /> {__('Filter')}

@@ -228,7 +228,7 @@
               "version": 1,
               "props": {
                 "heading": "A teacher, not just a tutor",
-                "text": "Mrs Zulu taught maths for 18 years before starting Bright Minds. She knows the CAPS curriculum inside out, marks like an examiner and has a way of making algebra feel obvious.",
+                "text": "Mrs Zulu taught maths for 18 years before starting {{business}}. She knows the CAPS curriculum inside out, marks like an examiner and has a way of making algebra feel obvious.",
                 "image": "/images/templates/education-tutor/smile-1600.webp",
                 "imageAlt": "Our tutor smiling with her lesson books",
                 "imageSide": "right",
@@ -952,7 +952,7 @@
               "version": 2,
               "props": {
                 "layout": "blueprint",
-                "heading": "About Bright Minds",
+                "heading": "About {{business}}",
                 "text": "Started in a dining room in 2015; now four tutors and a centre.",
                 "primaryLabel": "Book a free assessment",
                 "primaryHref": "/assessment",

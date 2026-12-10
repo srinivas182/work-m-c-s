@@ -848,7 +848,7 @@
               "version": 1,
               "props": {
                 "heading": "My story",
-                "text": "After years in day spas I started Restore so busy people could get a proper massage without the drive. Today a small team of qualified therapists covers the Southern Suburbs and CBD, seven days a week."
+                "text": "After years in day spas I started {{business}} so busy people could get a proper massage without the drive. Today a small team of qualified therapists covers the Southern Suburbs and CBD, seven days a week."
               }
             },
             {

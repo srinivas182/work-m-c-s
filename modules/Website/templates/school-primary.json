@@ -204,7 +204,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Thabang",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -1048,7 +1048,7 @@
               "version": 2,
               "props": {
                 "layout": "bakery",
-                "heading": "About Thabang",
+                "heading": "About {{business}}",
                 "text": "“Thabang” means rejoice. We’ve taught Polokwane’s children since 1998.",
                 "primaryLabel": "Apply for 2027",
                 "primaryHref": "/admissions",

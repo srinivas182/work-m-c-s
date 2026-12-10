@@ -228,7 +228,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why couples choose Zuri",
+                "heading": "Why couples choose {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -849,7 +849,7 @@
               "version": 2,
               "props": {
                 "layout": "runway",
-                "heading": "About Zuri",
+                "heading": "About {{business}}",
                 "text": "“Zuri” means beautiful. That’s what we look for in every frame.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/enquire",

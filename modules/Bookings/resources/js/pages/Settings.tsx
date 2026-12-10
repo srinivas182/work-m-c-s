@@ -438,6 +438,23 @@ function HoursEditor({
                       )
                     }
                   />
+                  {i > 0 && (
+                    // Sprint 111: a break added by mistake can be taken away again.
+                    <Button
+                      type="button"
+                      size="icon"
+                      variant="ghost"
+                      aria-label={`Remove the break on ${day}`}
+                      onClick={() =>
+                        set(
+                          d,
+                          stretches.filter((_, j) => j !== i),
+                        )
+                      }
+                    >
+                      ×
+                    </Button>
+                  )}
                 </span>
               ))}
               {stretches.length === 1 && (

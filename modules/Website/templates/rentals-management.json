@@ -926,7 +926,7 @@
               "version": 2,
               "props": {
                 "layout": "practice",
-                "heading": "About Keystone",
+                "heading": "About {{business}}",
                 "text": "A Pretoria rental agency since 2012.",
                 "primaryLabel": "List your property",
                 "primaryHref": "/landlords",
@@ -959,7 +959,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I started Keystone after renting out my first flat in Hatfield and finding no one to trust with it. Twelve years later we look after 640 homes — and still answer the phone ourselves.",
+                "text": "I started {{business}} after renting out my first flat in Hatfield and finding no one to trust with it. Twelve years later we look after 640 homes — and still answer the phone ourselves.",
                 "signature": "Nomvula Sithole, founder",
                 "linkLabel": "",
                 "linkHref": ""

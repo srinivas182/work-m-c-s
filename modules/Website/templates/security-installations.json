@@ -79,7 +79,7 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Alarms, CCTV and electric fencing — Ironclad | {{business}}",
+        "seo_title": "Alarms, CCTV and electric fencing | {{business}}",
         "seo_description": "Alarms, CCTV, electric fencing, gate motors and battery backup installed and serviced by certified technicians. Free site survey.",
         "content": {
           "schema": 1,
@@ -202,7 +202,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Ironclad",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -914,7 +914,7 @@
               "version": 2,
               "props": {
                 "layout": "blueprint",
-                "heading": "About Ironclad",
+                "heading": "About {{business}}",
                 "text": "Certified installers in Pretoria East since 2011.",
                 "primaryLabel": "Free site survey",
                 "primaryHref": "/survey",
@@ -947,7 +947,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I was an electrician who kept fixing other people’s messy security installations. So I started Ironclad to do it properly the first time — designed, neat and backed up.",
+                "text": "I was an electrician who kept fixing other people’s messy security installations. So I started {{business}} to do it properly the first time — designed, neat and backed up.",
                 "signature": "Pieter Mahlangu, founder",
                 "linkLabel": "",
                 "linkHref": ""
