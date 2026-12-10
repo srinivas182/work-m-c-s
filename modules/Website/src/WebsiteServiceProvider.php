@@ -25,6 +25,7 @@ use Wurk\Messaging\Events\WhatsAppHistorySynced;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Messaging\Events\WhatsAppSent;
 use Wurk\Messaging\Events\WhatsAppStatusChanged;
+use Wurk\Payments\Contracts\PaymentMethodsChanged;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Contracts\UsageMeter;
 use Wurk\Platform\Contracts\AssistantTools;
@@ -301,6 +302,8 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->app->bind(MediaLibrary::class, SiteMediaLibrary::class);
         $this->app->bind(MediaLibrary::class, SiteMediaLibrary::class);
         Event::listen(CatalogChanged::class, RerenderShopPages::class);
+        // Sprint 107: once customers can pay, product pages get Add to cart (they kept "Ask about this product").
+        Event::listen(PaymentMethodsChanged::class, fn (PaymentMethodsChanged $e) => RerenderShopPages::dispatchFor($e->tenantId));
         Event::listen(ReviewsChanged::class, RerenderReviewPages::class); // 25.3b
         Event::listen(BadgeChanged::class, RerenderAllPages::class); // 25.4
         Event::listen(ContactsBackfillRequested::class, function (): void { // past enquiries → contacts (the 12.1 release step)

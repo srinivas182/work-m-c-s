@@ -7,6 +7,7 @@ namespace Wurk\Team\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -28,6 +29,8 @@ final class BranchesController
         return Inertia::render('Team::Branches', [
             'branches' => $this->branches->all(), 'limit' => $limit, 'open' => count($this->branches->open()),
             'canManage' => Gate::allows('branches.manage'),
+            // Sprint 107: the way to more branches, for whoever may change the package.
+            'upgrade' => Route::has('tenant.billing') && Gate::allows('billing.manage') ? route('tenant.billing', ['tenant' => $this->context->current()->handle()]).'#change' : null,
         ]);
     }
 

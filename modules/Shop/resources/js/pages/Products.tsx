@@ -517,7 +517,13 @@ function Editor({
   );
 }
 
-export default function Products({ categories, products, branches, missingWeights }: Props) {
+export default function Products({
+  categories,
+  products,
+  branches,
+  missingWeights,
+  canOrder = true,
+}: Props & { canOrder?: boolean }) {
   const [editing, setEditing] = useState<ProductRow | 'new' | null>(null);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const unweighed = (p: ProductRow) =>
@@ -539,6 +545,20 @@ export default function Products({ categories, products, branches, missingWeight
             )
           }
         />
+        {!canOrder && products.some((p) => p.status === 'published') && (
+          // Sprint 107: say why the website shows "Ask about this product" and no Add to cart.
+          <p role="status" className="bg-warning-3 text-warning-12 rounded-lg p-3 text-sm">
+            {__(
+              'Customers can’t order online yet: connect card payments or add your EFT details, and Add to cart appears on your website.',
+            )}{' '}
+            <a
+              className="font-medium underline"
+              href={`${window.location.pathname.split('/').slice(0, 2).join('/')}/settings/payments`}
+            >
+              {__('Set up payments')}
+            </a>
+          </p>
+        )}
         {editing && (
           <Editor
             product={editing === 'new' ? null : editing}

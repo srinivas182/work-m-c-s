@@ -17,6 +17,12 @@ final readonly class RerenderShopPages
 {
     public function __construct(private TenantDirectory $tenants, private TenantContext $context) {}
 
+    /** Sprint 107: the same, when how customers pay changed (Add to cart appears or goes). */
+    public static function dispatchFor(string $tenantId): void
+    {
+        app(self::class)->handle(new CatalogChanged($tenantId));
+    }
+
     public function handle(CatalogChanged $event): void
     {
         $tenant = $this->tenants->find($event->tenantId);

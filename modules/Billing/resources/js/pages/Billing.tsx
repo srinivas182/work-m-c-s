@@ -262,7 +262,7 @@ function ChangePackage({
   const shown = unchanged ? null : quote;
 
   return (
-    <Card>
+    <Card id="change">
       <CardHeader>
         <CardTitle>{__('Change package')}</CardTitle>
         <CardDescription>

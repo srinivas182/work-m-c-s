@@ -59,11 +59,13 @@ export default function Branches({
   limit,
   open,
   canManage,
+  upgrade = null,
 }: {
   branches: Branch[];
   limit: number;
   open: number;
   canManage: boolean;
+  upgrade?: string | null;
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const [editing, setEditing] = useState<string | null>(null);
@@ -76,6 +78,14 @@ export default function Branches({
           title={__('Branches')}
           description={`${open} of ${limit} ${limit === 1 ? 'branch' : 'branches'} open on your package. Each branch can have its own team, hours, stock and payment accounts.`}
         />
+        {open >= limit && upgrade && (
+          <p className="bg-sunken rounded-xl p-4 text-sm">
+            {__('Need another branch?')}{' '}
+            <a className="font-medium underline" href={upgrade}>
+              {__('Change to a package with more branches')}
+            </a>
+          </p>
+        )}
         {open > 1 && (
           <p className="text-sm">
             <a

@@ -19,6 +19,7 @@ use Wurk\Shop\Models\ShopCategory;
 use Wurk\Shop\Models\Variant;
 use Wurk\Shop\Support\BranchStock;
 use Wurk\Shop\Support\DeletedCatalog;
+use Wurk\Shop\Support\ShopCatalog;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\CatalogChanged;
@@ -35,6 +36,8 @@ final class ProductsController
         $stock = app(BranchStock::class);
 
         return Inertia::render('Shop::Products', [
+            // Sprint 107: without a way to pay, product pages show "Ask about this product" instead of Add to cart.
+            'canOrder' => app(ShopCatalog::class)->canOrder(),
             'branches' => array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], app(BranchDirectory::class)->open()),
             // Courier delivery on: how many products use the default weight (no weight on the product or any variant).
             'missingWeights' => app(Couriers::class)->options(null)['courier'] ? Product::query()->whereNull('weight_g')

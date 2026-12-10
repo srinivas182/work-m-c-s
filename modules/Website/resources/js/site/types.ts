@@ -149,6 +149,8 @@ export interface ProductPage {
   }[];
   /** Whether customers can order online now (Add to cart), otherwise "Ask about this product". */
   can_order?: boolean;
+  /** Sprint 107: the site's contact page, if it has one ("Ask about this product" opens the chat first). */
+  contact_href?: string | null;
   /** Sprint 89: what customers often buy with it, from the business's own orders. */
   together?: { name: string; slug: string; price_cents: number; photo: string | null }[];
 }

@@ -7,6 +7,7 @@ namespace Wurk\Credits\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -98,7 +99,11 @@ final class CreditsController
     /** Business owners: Settings → WURK Credits. */
     public function mine(): Response
     {
-        return Inertia::render('Credits::Business', $this->summary());
+        return Inertia::render('Credits::Business', [...$this->summary(),
+            // Sprint 107: Plan & usage leads to Billing → Change package, for whoever may change it.
+            'upgrade' => Route::has('tenant.billing') && Gate::allows('billing.manage')
+                ? route('tenant.billing', ['tenant' => $this->context->current()->handle()]).'#change' : null,
+        ]);
     }
 
     public function threshold(Request $request): RedirectResponse

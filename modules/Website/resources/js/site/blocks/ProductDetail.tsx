@@ -130,7 +130,8 @@ export const ProductDetail: BlockDefinition<Record<string, never>> = {
               >
                 {/* Without JavaScript: */}
                 <a
-                  href="/contact"
+                  href={x.contact_href ?? '/'}
+                  data-chat-ask={`Hi, I'd like to ask about ${x.name}.`}
                   className="s-btn inline-flex min-h-12 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-7 font-semibold text-[var(--s-on-brand)]"
                 >
                   Ask about this product
@@ -138,7 +139,8 @@ export const ProductDetail: BlockDefinition<Record<string, never>> = {
               </div>
             ) : (
               <a
-                href={site.editing ? undefined : '/contact'}
+                href={site.editing ? undefined : (x.contact_href ?? '/')}
+                data-chat-ask={site.editing ? undefined : `Hi, I'd like to ask about ${x.name}.`}
                 className="s-btn inline-flex min-h-12 items-center justify-self-start rounded-[var(--s-radius)] bg-[var(--s-brand)] px-7 font-semibold text-[var(--s-on-brand)]"
               >
                 Ask about this product

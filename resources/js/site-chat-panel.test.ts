@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { matchAnswer, openChat } from './site-chat-panel';
+import { matchAnswer, openChat, prefill } from './site-chat-panel';
 
 const keywords = [
   { words: ['price', 'cost', 'how much'], answer: 'Braids: R450', link: null },
@@ -20,6 +20,11 @@ describe('matching', () => {
     );
     expect(matchAnswer('do you do weddings', keywords)).toBeNull();
     expect(matchAnswer('parking', [{ words: ['par'], answer: 'x', link: null }])).toBeNull(); // whole words only
+  });
+
+  it('sends "where’s my car" to Track my job, not to the address (Sprint 107)', () => {
+    const track = { words: ['my car', 'where s my', 'track'], answer: 'Track it', link: null };
+    expect(matchAnswer('Where’s my car?', [...keywords, track])?.answer).toBe('Track it');
   });
 });
 
@@ -57,6 +62,10 @@ describe('the chat panel', () => {
     expect(dialog.getAttribute('aria-labelledby')).toBe('wurk-chat-title');
     const log = () => document.querySelector('[role="log"]')!.textContent;
     expect(log()).toContain('Hi! How can we help?');
+    prefill('Hi, I’d like to ask about the Braids kit.'); // "Ask about this product" (Sprint 107)
+    expect(
+      document.querySelector<HTMLInputElement>('input[aria-label="Type your question"]')!.value,
+    ).toBe('Hi, I’d like to ask about the Braids kit.');
 
     [...document.querySelectorAll('button')].find((b) => b.textContent === 'Prices')!.click();
     expect(log()).toContain('Braids: R450');
@@ -80,6 +89,8 @@ describe('the chat panel', () => {
     const form = document.querySelector<HTMLFormElement>(
       'form[aria-label="Ask someone to get back to you"]',
     )!;
+    // Sprint 107: inside the scrolling conversation, so it can't squash the panel or push the header out.
+    expect(form.closest('[role="log"]')).not.toBeNull();
     (form.elements.namedItem('name') as HTMLInputElement).value = 'Sipho';
     (form.elements.namedItem('phone') as HTMLInputElement).value = '082 555 0101';
     (form.elements.namedItem('consent') as HTMLInputElement).checked = true;

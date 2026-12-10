@@ -201,6 +201,8 @@ it('lets a new owner choose an industry and design, and builds their website fro
     $this->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon', 'category' => 'salon-beauty'])->assertSessionHasNoErrors();
     $this->post($app('/signup/template'), ['template' => 'someone-elses'])->assertSessionHasErrors('template');
     $this->post($app('/signup/template'), ['template' => 'salon-hair', 'style' => 'gaudy'])->assertSessionHasErrors('style');
+    $this->post($app('/signup/template'), ['template' => 'salon-hair', 'style' => 'dark'])->assertSessionHasNoErrors(); // Sprint 107: Dark carries on too
+    $this->post($app('/signup/back/template'))->assertSessionHasNoErrors();
     $this->post($app('/signup/template'), ['template' => 'salon-hair', 'style' => 'luxury'])->assertSessionHasNoErrors(); // 20.1: one of its three styles
     $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'plan')->where('data.style', 'luxury'));
 
