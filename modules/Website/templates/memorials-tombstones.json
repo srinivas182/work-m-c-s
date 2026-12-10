@@ -823,7 +823,7 @@
               "version": 2,
               "props": {
                 "layout": "arch",
-                "heading": "About Khumbulani",
+                "heading": "About {{business}}",
                 "text": "“Khumbulani” means remember. We’ve made memorials since 1998.",
                 "primaryLabel": "Get a quote",
                 "primaryHref": "/quote",

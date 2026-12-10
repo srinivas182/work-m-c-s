@@ -180,7 +180,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why sell with Thula",
+                "heading": "Why sell with {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -924,7 +924,7 @@
               "version": 2,
               "props": {
                 "layout": "search",
-                "heading": "About Thula",
+                "heading": "About {{business}}",
                 "text": "An independent agency in Fourways since 2009.",
                 "primaryLabel": "Search homes",
                 "primaryHref": "/properties",

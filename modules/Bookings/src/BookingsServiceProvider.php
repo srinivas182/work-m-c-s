@@ -56,6 +56,7 @@ use Wurk\Bookings\Support\BookingsNextOpening;
 use Wurk\Bookings\Support\Deposits;
 use Wurk\Bookings\Support\HealthPractice;
 use Wurk\Bookings\Support\MessageWording;
+use Wurk\Bookings\Support\Shown\TablesShown;
 use Wurk\Bookings\Support\TemplateStarterBookings;
 use Wurk\Bookings\Today\MyBookings;
 use Wurk\Bookings\WhatsApp\ReminderButtons;
@@ -104,7 +105,7 @@ final class BookingsServiceProvider extends ModuleServiceProvider
         return [
             ['label' => 'Calendar', 'route' => 'tenant.bookings.calendar', 'icon' => 'calendar', 'section' => 'Bookings', 'permission' => 'bookings.view', 'entitlement' => 'bookings', 'order' => 200],
             ['label' => 'Classes', 'route' => 'tenant.bookings.classes', 'icon' => 'calendar', 'section' => 'Bookings', 'permission' => 'bookings.manage', 'entitlement' => 'bookings', 'order' => 203],
-            ['label' => 'Tables', 'route' => 'tenant.bookings.tables', 'icon' => 'users', 'section' => 'Bookings', 'permission' => 'bookings.manage', 'entitlement' => 'bookings', 'order' => 205],
+            ['label' => 'Tables', 'route' => 'tenant.bookings.tables', 'icon' => 'users', 'section' => 'Bookings', 'permission' => 'bookings.manage', 'entitlement' => 'bookings', 'shown' => TablesShown::class, 'order' => 205],
             ['label' => 'Booking settings', 'route' => 'tenant.bookings.settings', 'icon' => 'settings', 'section' => 'Bookings', 'permission' => 'bookings.manage', 'entitlement' => 'bookings', 'order' => 210],
         ];
     }

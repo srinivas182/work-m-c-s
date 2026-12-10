@@ -200,7 +200,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Ndlela",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -857,7 +857,7 @@
               "version": 2,
               "props": {
                 "layout": "impact",
-                "heading": "About Ndlela",
+                "heading": "About {{business}}",
                 "text": "“Ndlela” means road. We’ve been on it since 2003.",
                 "primaryLabel": "Get a freight quote",
                 "primaryHref": "/quote",
@@ -890,7 +890,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "My father drove trucks to Zambia for thirty years. I started Ndlela with two of his old trucks and his rule: know the road, respect the driver, and never make a promise you can’t keep.",
+                "text": "My father drove trucks to Zambia for thirty years. I started {{business}} with two of his old trucks and his rule: know the road, respect the driver, and never make a promise you can’t keep.",
                 "signature": "Mandla Khoza, managing director",
                 "linkLabel": "",
                 "linkHref": ""

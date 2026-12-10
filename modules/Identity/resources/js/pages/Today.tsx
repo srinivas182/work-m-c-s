@@ -71,7 +71,8 @@ export default function Today({ date, sections }: Props) {
   return (
     <AppShell title={__('Today')}>
       <Head title={__('Today')} />
-      <div className="mx-auto grid max-w-2xl gap-6">
+      {/* Sprint 111: on wide screens the cards sit side by side instead of one long narrow column. */}
+      <div className="mx-auto grid max-w-6xl gap-6">
         <PageHeader title={__('Today')} description={date} />
         {sections.length === 0 && (
           <EmptyState
@@ -80,66 +81,71 @@ export default function Today({ date, sections }: Props) {
             description={__('Your bookings, chats and orders show here when there are some.')}
           />
         )}
-        {sections.map((s) => (
-          <Card key={s.key}>
-            <CardHeader className="flex flex-row items-center justify-between gap-3">
-              <CardTitle>{s.title}</CardTitle>
-              {s.link && (
-                <Link href={s.link.url} className="text-sm font-medium underline">
-                  {s.link.label}
-                </Link>
-              )}
-            </CardHeader>
-            <CardContent>
-              {s.items.length === 0 ? (
-                <p className="text-fg-muted text-sm">{s.empty}</p>
-              ) : (
-                <ul className="divide-border grid divide-y" aria-label={s.title}>
-                  {s.items.map((item) => (
-                    <li key={item.id} className="grid gap-3 py-3 first:pt-0 last:pb-0">
-                      <div className="flex items-start gap-3">
-                        {item.time && (
-                          <span className="w-12 shrink-0 font-semibold tabular-nums">
-                            {item.time}
-                          </span>
+        <div className="grid items-start gap-6 lg:grid-cols-2 2xl:grid-cols-3">
+          {sections.map((s) => (
+            <Card key={s.key}>
+              <CardHeader className="flex flex-row items-center justify-between gap-3">
+                <CardTitle>{s.title}</CardTitle>
+                {s.link && (
+                  <Link href={s.link.url} className="text-sm font-medium underline">
+                    {s.link.label}
+                  </Link>
+                )}
+              </CardHeader>
+              <CardContent>
+                {s.items.length === 0 ? (
+                  <p className="text-fg-muted text-sm">{s.empty}</p>
+                ) : (
+                  <ul className="divide-border grid divide-y" aria-label={s.title}>
+                    {s.items.map((item) => (
+                      <li key={item.id} className="grid gap-3 py-3 first:pt-0 last:pb-0">
+                        <div className="flex items-start gap-3">
+                          {item.time && (
+                            <span className="w-12 shrink-0 font-semibold tabular-nums">
+                              {item.time}
+                            </span>
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <p className="font-medium">
+                              {item.url ? (
+                                <Link
+                                  href={item.url}
+                                  className="underline-offset-2 hover:underline"
+                                >
+                                  {item.title}
+                                </Link>
+                              ) : (
+                                item.title
+                              )}
+                            </p>
+                            {item.detail && <p className="text-fg-muted text-sm">{item.detail}</p>}
+                          </div>
+                          {item.badge && <Badge>{item.badge}</Badge>}
+                        </div>
+                        {item.actions.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {item.actions.map((a, i) => (
+                              <Button
+                                key={i}
+                                size="sm"
+                                variant={variant(a.tone)}
+                                disabled={busy !== null}
+                                aria-label={`${a.label}: ${item.title}`}
+                                onClick={() => run(`${item.id}:${i}`, a)}
+                              >
+                                {a.label}
+                              </Button>
+                            ))}
+                          </div>
                         )}
-                        <div className="min-w-0 flex-1">
-                          <p className="font-medium">
-                            {item.url ? (
-                              <Link href={item.url} className="underline-offset-2 hover:underline">
-                                {item.title}
-                              </Link>
-                            ) : (
-                              item.title
-                            )}
-                          </p>
-                          {item.detail && <p className="text-fg-muted text-sm">{item.detail}</p>}
-                        </div>
-                        {item.badge && <Badge>{item.badge}</Badge>}
-                      </div>
-                      {item.actions.length > 0 && (
-                        <div className="flex flex-wrap gap-2">
-                          {item.actions.map((a, i) => (
-                            <Button
-                              key={i}
-                              size="sm"
-                              variant={variant(a.tone)}
-                              disabled={busy !== null}
-                              aria-label={`${a.label}: ${item.title}`}
-                              onClick={() => run(`${item.id}:${i}`, a)}
-                            >
-                              {a.label}
-                            </Button>
-                          ))}
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </CardContent>
-          </Card>
-        ))}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
     </AppShell>
   );

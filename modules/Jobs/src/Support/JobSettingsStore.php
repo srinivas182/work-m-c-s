@@ -43,8 +43,16 @@ final readonly class JobSettingsStore
 
     public function onByDefault(): bool
     {
-        return in_array($this->facts->category(), self::INDUSTRIES, true) || in_array($this->facts->template(), self::TEMPLATES, true);
+        $template = (string) $this->facts->template();
+
+        // Sprint 111: also by the design's own name, for a site whose design came without its industry (a workshop
+        // showed "Jobs are switched off" and lost its Jobs link).
+        return in_array($this->facts->category(), self::INDUSTRIES, true) || in_array($template, self::TEMPLATES, true)
+            || collect(self::TEMPLATE_PREFIXES)->contains(fn (string $p) => str_starts_with($template, $p));
     }
+
+    /** Designs of the job industries, by name (car mechanics, car wash, trades & home, cleaning). */
+    public const TEMPLATE_PREFIXES = ['mechanics-', 'carwash-', 'trades-', 'cleaning-'];
 
     /** @return list<array{key: string, label: string, tell: bool}> */
     public function stages(): array

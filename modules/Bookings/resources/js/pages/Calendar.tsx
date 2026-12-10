@@ -130,7 +130,7 @@ function BookingItem({
         <p className="font-medium">
           {hm(b.starts_at)}–{hm(b.ends_at)} · {b.customer}
         </p>
-        <span className="flex gap-1">
+        <span className="flex min-w-0 flex-wrap gap-1">
           {b.source === 'website' && <Badge tone="info">{__('Booked online')}</Badge>}
           {b.source === 'chat' && <Badge tone="info">{__('Booked by the AI assistant')}</Badge>}
           {b.source === 'whatsapp' && <Badge tone="info">{__('Booked on WhatsApp')}</Badge>}

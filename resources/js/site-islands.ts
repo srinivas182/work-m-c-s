@@ -371,7 +371,7 @@ async function booking(root: HTMLElement): Promise<void> {
     times,
     labelled('Your name', name),
     labelled('Phone', phone),
-    labelled('Email (optional)', email),
+    labelled('Email (optional: we also send your confirmation here)', email),
     healthBox,
     el(
       'div',
@@ -609,7 +609,7 @@ async function tables(root: HTMLElement): Promise<void> {
     times,
     labelled('Your name', name),
     labelled('Phone', phone),
-    labelled('Email (optional)', email),
+    labelled('Email (optional: we also send your confirmation here)', email),
     el(
       'div',
       { class: 'flex items-start gap-2' },
@@ -793,7 +793,7 @@ async function classes(root: HTMLElement): Promise<void> {
     picker,
     labelled('Your name', name),
     labelled('Phone', phone),
-    labelled('Email (optional)', email),
+    labelled('Email (optional: we also send your confirmation here)', email),
     healthBox,
     el(
       'div',

@@ -221,7 +221,7 @@
               "type": "ClassTimetable",
               "version": 1,
               "props": {
-                "heading": "This week at Forge",
+                "heading": "This week at {{business}}",
                 "intro": "Book online up to seven days ahead. Late cancellations lose the credit.",
                 "classes": [],
                 "note": "",
@@ -379,7 +379,7 @@
                   }
                 ],
                 "layout": "editorial",
-                "kicker": "Inside Forge"
+                "kicker": "Inside {{business}}"
               }
             },
             {
@@ -908,7 +908,7 @@
               "version": 2,
               "props": {
                 "layout": "impact",
-                "heading": "Your first month at Forge",
+                "heading": "Your first month at {{business}}",
                 "text": "A simple plan so the first four weeks stick.",
                 "primaryLabel": "Book a free class",
                 "primaryHref": "/trial",

@@ -1229,7 +1229,7 @@
         "title": "About",
         "slug": "about",
         "is_home": false,
-        "seo_title": "About Nala, bridal makeup artist",
+        "seo_title": "About {{business}}, bridal makeup artist",
         "seo_description": "Nine years of bridal, matric and editorial makeup across KwaZulu-Natal.",
         "content": {
           "schema": 1,

@@ -18,20 +18,36 @@ use Wurk\Platform\Modules\ModuleServiceProvider;
  * for a route that is only registered in some environments or packages.
  * Items with a permission are shown only to people who hold it (via the Gate).
  */
-final readonly class NavigationBuilder
+final class NavigationBuilder
 {
     public function __construct(
-        private Application $app,
-        private Router $router,
-        private UrlGenerator $url,
-        private Gate $gate,
+        private readonly Application $app,
+        private readonly Router $router,
+        private readonly UrlGenerator $url,
+        private readonly Gate $gate,
     ) {}
+
+    /** @var list<array{label: string, href: string}> */
+    private array $hidden = [];
+
+    /**
+     * Sprint 111: what the business's package includes but its menu leaves out, as not fitting it (Tables in a salon).
+     *
+     * @return list<array{label: string, href: string}>
+     */
+    public function hidden(Request $request): array
+    {
+        $this->build($request);
+
+        return $this->hidden;
+    }
 
     /**
      * @return list<array{label: string, href: string, icon: string, section: string, active: bool}>
      */
     public function build(Request $request): array
     {
+        $this->hidden = [];
         $items = [];
         $routes = []; // each item's route name, by position (Sprint 108)
         $placed = self::placed();
@@ -63,6 +79,11 @@ final readonly class NavigationBuilder
 
                 // Sprint 103: an item the business has switched off (e.g. Jobs in a salon), decided by the module.
                 if (isset($entry['shown']) && is_string($entry['shown']) && class_exists($entry['shown']) && ! (bool) app($entry['shown'])()) {
+                    // Sprint 111: kept out of the menu, but listed in Plan & usage so the owner can still find it.
+                    if (array_diff($route->parameterNames(), array_keys(array_filter($this->url->getDefaultParameters(), fn ($v) => $v !== null && $v !== ''))) === []) {
+                        $this->hidden[] = ['label' => __($entry['label']), 'href' => $this->url->route($entry['route'], [], false)];
+                    }
+
                     continue;
                 }
 

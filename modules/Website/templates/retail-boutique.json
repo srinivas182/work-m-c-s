@@ -726,7 +726,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I opened Nala with forty dresses and a lot of nerve. Seven years later we have two hundred pieces, three stylists and customers who drive in from Polokwane — but we still buy every piece as if we were buying it for a friend.",
+                "text": "I opened {{business}} with forty dresses and a lot of nerve. Seven years later we have two hundred pieces, three stylists and customers who drive in from Polokwane — but we still buy every piece as if we were buying it for a friend.",
                 "signature": "Nala Dube, owner",
                 "linkLabel": "",
                 "linkHref": ""

@@ -271,7 +271,7 @@
                   }
                 ],
                 "layout": "numbered",
-                "kicker": "Why Ukhanyo"
+                "kicker": "Why {{business}}"
               }
             },
             {
@@ -906,7 +906,7 @@
               "version": 2,
               "props": {
                 "layout": "checklist",
-                "heading": "About Ukhanyo",
+                "heading": "About {{business}}",
                 "text": "Ukhanyo means “light” — the feeling of walking into a clean home.",
                 "primaryLabel": "Book a clean",
                 "primaryHref": "/booking",
@@ -946,7 +946,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I cleaned homes for eight years before starting Ukhanyo. I wanted cleaners to be employed properly and clients to have someone they could trust with their keys — so that’s what we built.",
+                "text": "I cleaned homes for eight years before starting {{business}}. I wanted cleaners to be employed properly and clients to have someone they could trust with their keys — so that’s what we built.",
                 "signature": "Zanele Mbeki, founder",
                 "linkLabel": "",
                 "linkHref": ""

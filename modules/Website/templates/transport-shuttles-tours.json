@@ -249,7 +249,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Mopane",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -874,7 +874,7 @@
               "version": 2,
               "props": {
                 "layout": "polaroid",
-                "heading": "About Mopane",
+                "heading": "About {{business}}",
                 "text": "A Hoedspruit family business since 2013.",
                 "primaryLabel": "Book a transfer",
                 "primaryHref": "/booking",

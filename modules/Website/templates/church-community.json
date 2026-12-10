@@ -258,7 +258,7 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Sundays at Grace",
+                "heading": "Sundays at {{business}}",
                 "intro": "",
                 "images": [
                   {
@@ -728,7 +728,7 @@
               "props": {
                 "layout": "arch",
                 "heading": "Events",
-                "text": "What’s happening at Grace this month.",
+                "text": "What’s happening at {{business}} this month.",
                 "primaryLabel": "Plan your visit",
                 "primaryHref": "/visit",
                 "secondaryLabel": "Watch a sermon",

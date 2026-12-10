@@ -202,7 +202,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Sentinel",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -819,7 +819,7 @@
               "version": 2,
               "props": {
                 "layout": "ledger",
-                "heading": "About Sentinel",
+                "heading": "About {{business}}",
                 "text": "A Centurion company, protecting neighbours since 2010.",
                 "primaryLabel": "Get protected",
                 "primaryHref": "/sign-up",
@@ -852,7 +852,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I spent fifteen years in the police before starting Sentinel with two cars and a control room in my garage. Our rule is simple: get there fast, and tell the client exactly what happened.",
+                "text": "I spent fifteen years in the police before starting {{business}} with two cars and a control room in my garage. Our rule is simple: get there fast, and tell the client exactly what happened.",
                 "signature": "Johannes Molefe, founder",
                 "linkLabel": "",
                 "linkHref": ""

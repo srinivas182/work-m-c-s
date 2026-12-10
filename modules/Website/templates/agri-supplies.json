@@ -216,7 +216,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Vhembe Agri",
+                "heading": "Why choose {{business}}",
                 "intro": "",
                 "items": [
                   {

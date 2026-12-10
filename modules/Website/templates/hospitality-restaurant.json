@@ -301,7 +301,7 @@
               "version": 1,
               "props": {
                 "heading": "Chef Ayanda Zulu",
-                "text": "Ayanda trained in Cape Town and cooked in Lagos and Accra before opening Kwela in 2019. Her menu follows the seasons and the markets — and always finishes at the fire.",
+                "text": "Ayanda trained in Cape Town and cooked in Lagos and Accra before opening {{business}} in 2019. Her menu follows the seasons and the markets — and always finishes at the fire.",
                 "image": "/images/templates/hospitality-restaurant/chef-1600.webp",
                 "imageAlt": "Chef Ayanda in her whites in the kitchen",
                 "imageSide": "left",
@@ -1012,7 +1012,7 @@
               "version": 2,
               "props": {
                 "layout": "table",
-                "heading": "About Kwela",
+                "heading": "About {{business}}",
                 "text": "A dining room in Maboneng since 2019.",
                 "primaryLabel": "Book a table",
                 "primaryHref": "/booking",
@@ -1150,7 +1150,7 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "A Friday at Kwela",
+                "heading": "A Friday at {{business}}",
                 "intro": "",
                 "items": [
                   {

@@ -186,7 +186,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why SunSure",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {

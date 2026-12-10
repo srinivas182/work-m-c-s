@@ -16,6 +16,7 @@ use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Records\Console\FlagDueCommand;
 use Wurk\Records\Models\Document;
 use Wurk\Records\Support\Records;
+use Wurk\Records\Support\RecordsShown;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 final class RecordsServiceProvider extends ModuleServiceProvider
@@ -37,7 +38,7 @@ final class RecordsServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
-            ['label' => 'Patient records', 'route' => 'tenant.records', 'icon' => 'file-lock', 'section' => 'Bookings', 'permission' => 'records.view', 'entitlement' => 'patient-records', 'order' => 260],
+            ['label' => 'Patient records', 'route' => 'tenant.records', 'icon' => 'file-lock', 'section' => 'Bookings', 'permission' => 'records.view', 'entitlement' => 'patient-records', 'shown' => RecordsShown::class, 'order' => 260],
         ];
     }
 

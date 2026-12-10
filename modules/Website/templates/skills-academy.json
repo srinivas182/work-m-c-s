@@ -224,7 +224,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Ikamva",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -854,7 +854,7 @@
               "version": 2,
               "props": {
                 "layout": "measure",
-                "heading": "About Ikamva",
+                "heading": "About {{business}}",
                 "text": "“Ikamva” means the future. We’ve trained Durban’s young people since 2012.",
                 "primaryLabel": "Apply now",
                 "primaryHref": "/apply",
@@ -890,7 +890,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I was unemployed for two years after matric. A learnership changed my life, so I started Ikamva to do the same for others — and to make sure every learner leaves with a job, not just a certificate.",
+                "text": "I was unemployed for two years after matric. A learnership changed my life, so I started {{business}} to do the same for others — and to make sure every learner leaves with a job, not just a certificate.",
                 "signature": "Sipho Ngubane, founder",
                 "linkLabel": "",
                 "linkHref": ""

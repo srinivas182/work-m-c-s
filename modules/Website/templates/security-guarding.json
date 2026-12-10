@@ -201,7 +201,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "The Ubhaqa standard",
+                "heading": "The {{business}} standard",
                 "intro": "",
                 "items": [
                   {
@@ -898,7 +898,7 @@
               "version": 2,
               "props": {
                 "layout": "portrait",
-                "heading": "About Ubhaqa",
+                "heading": "About {{business}}",
                 "text": "“Ubhaqa” means the torch. We’ve lit the way since 2005.",
                 "primaryLabel": "Book a site assessment",
                 "primaryHref": "/assessment",

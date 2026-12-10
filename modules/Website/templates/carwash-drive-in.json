@@ -246,7 +246,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Shine Time",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -928,7 +928,7 @@
               "version": 2,
               "props": {
                 "layout": "poster",
-                "heading": "About Shine Time",
+                "heading": "About {{business}}",
                 "text": "A Mamelodi car wash with a cool-drink counter and a radio that’s always on.",
                 "primaryLabel": "See the wash board",
                 "primaryHref": "/prices",

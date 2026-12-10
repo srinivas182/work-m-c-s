@@ -34,7 +34,8 @@ interface Props {
   settings: { vouchers_on: boolean; amounts: number[] };
   giftUrl: string;
   plans: Plan[];
-  members: {
+  // Sprint 111: the names the server sends (the page read "members"/"vouchers", found nothing and went blank).
+  regulars_members: {
     id: string;
     name: string;
     phone: string | null;
@@ -44,7 +45,7 @@ interface Props {
     sessions_left: number | null;
     paid_until: string | null;
   }[];
-  vouchers: {
+  gift_vouchers: {
     code: string;
     amount_cents: number;
     balance_cents: number;
@@ -152,8 +153,8 @@ export default function Regulars({
   settings,
   giftUrl,
   plans,
-  members,
-  vouchers,
+  regulars_members: members,
+  gift_vouchers: vouchers,
 }: Props) {
   const s = useForm({
     vouchers_on: settings.vouchers_on,

@@ -205,7 +205,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Soundwave",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -865,7 +865,7 @@
               "version": 2,
               "props": {
                 "layout": "impact",
-                "heading": "About Soundwave",
+                "heading": "About {{business}}",
                 "text": "From school discos to stadium afterparties since 2014.",
                 "primaryLabel": "Check my date",
                 "primaryHref": "/booking",

@@ -796,7 +796,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "We started QuickStart after spending three weeks — and three trips to an office — registering our own first company. Now it takes 48 hours, and nobody has to leave home.",
+                "text": "We started {{business}} after spending three weeks — and three trips to an office — registering our own first company. Now it takes 48 hours, and nobody has to leave home.",
                 "signature": "Zinhle & Tumi, founders",
                 "linkLabel": "",
                 "linkHref": ""

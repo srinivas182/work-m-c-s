@@ -140,3 +140,7 @@ it('shows the owner their plans, members and vouchers; only with the loyalty fea
 it('opens Memberships & vouchers for a brand-new business with nothing set up (Sprint 109)', function () {
     $this->actingAs($this->owner)->get($this->app('/glow-salon/regulars'))->assertOk()->assertInertia(fn ($p) => $p->component('Regulars::Regulars'));
 });
+
+it('sends the screen the members and vouchers under the names it reads (Sprint 111: the page went blank)', function () {
+    $this->actingAs($this->owner)->get($this->app('/glow-salon/regulars'))->assertInertia(fn ($p) => $p->has('regulars_members')->has('gift_vouchers')->has('plans')->has('settings'));
+});

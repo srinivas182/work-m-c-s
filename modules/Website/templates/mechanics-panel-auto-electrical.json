@@ -79,7 +79,7 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Panel beater and auto electrician — Voltz | {{business}}",
+        "seo_title": "Panel beater and auto electrician | {{business}}",
         "seo_description": "Insurance-approved panel beater and auto electrician: dents, resprays with computer-matched paint, wiring, batteries and alternators. Quotes from photos.",
         "content": {
           "schema": 1,
@@ -692,7 +692,7 @@
                 "items": [
                   {
                     "title": "Report it",
-                    "text": "Call your insurer and ask for Voltz."
+                    "text": "Call your insurer and ask for {{business}}."
                   },
                   {
                     "title": "Assessment",
@@ -860,7 +860,7 @@
               "version": 2,
               "props": {
                 "layout": "diptych",
-                "heading": "About Voltz",
+                "heading": "About {{business}}",
                 "text": "Two brothers, two trades, one workshop — since 2011.",
                 "primaryLabel": "Get a quote from photos",
                 "primaryHref": "/quote",
@@ -988,7 +988,7 @@
                 "items": [
                   {
                     "question": "Can I choose you for my insurance claim?",
-                    "answer": "Usually yes — ask your insurer for Voltz."
+                    "answer": "Usually yes — ask your insurer for {{business}}."
                   },
                   {
                     "question": "Do you quote from photos?",

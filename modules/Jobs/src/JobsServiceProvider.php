@@ -64,8 +64,8 @@ final class JobsServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Jobs', 'route' => 'tenant.jobs', 'icon' => 'wrench', 'section' => 'Jobs', 'permission' => 'jobs.work', 'entitlement' => 'jobs', 'shown' => JobsShown::class, 'order' => 150],
-            // Always reachable for owners, so a business outside the trades can switch jobs on.
-            ['label' => 'Job settings', 'route' => 'tenant.jobs.settings', 'icon' => 'settings', 'section' => 'Jobs', 'permission' => 'jobs.manage', 'entitlement' => 'jobs', 'order' => 151],
+            // Sprint 111: only where jobs are used (a salon saw Jobs in its menu); others switch them on from Plan & usage.
+            ['label' => 'Job settings', 'route' => 'tenant.jobs.settings', 'icon' => 'settings', 'section' => 'Jobs', 'permission' => 'jobs.manage', 'entitlement' => 'jobs', 'shown' => JobsShown::class, 'order' => 151],
         ];
     }
 }

@@ -202,7 +202,7 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Why Tsela",
+                "heading": "Why {{business}}",
                 "intro": "",
                 "items": [
                   {
@@ -795,7 +795,7 @@
               "version": 2,
               "props": {
                 "layout": "ticket",
-                "heading": "About Tsela",
+                "heading": "About {{business}}",
                 "text": "“Tsela” means road. We’ve taught Bloemfontein to drive since 2008.",
                 "primaryLabel": "Book a lesson",
                 "primaryHref": "/booking",
@@ -828,7 +828,7 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I learnt to drive in my uncle’s bakkie on farm roads. When I opened Tsela I wanted every learner to feel as safe and calm as I did — and to pass the first time.",
+                "text": "I learnt to drive in my uncle’s bakkie on farm roads. When I opened {{business}} I wanted every learner to feel as safe and calm as I did — and to pass the first time.",
                 "signature": "Thabo Molefe, founder",
                 "linkLabel": "",
                 "linkHref": ""

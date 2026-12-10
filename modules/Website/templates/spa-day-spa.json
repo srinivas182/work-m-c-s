@@ -178,7 +178,7 @@
               "type": "Statement",
               "version": 1,
               "props": {
-                "kicker": "The Serenity way",
+                "kicker": "The {{business}} way",
                 "text": "Your time here is yours: no rushing between guests, no selling at the end — just skilled hands, natural oils and a quiet room.",
                 "signature": "",
                 "linkLabel": "Our story",
@@ -1133,7 +1133,7 @@
               "version": 2,
               "props": {
                 "layout": "arch",
-                "heading": "Inside Serenity",
+                "heading": "Inside {{business}}",
                 "text": "A quiet place to switch off.",
                 "primaryLabel": "Book a treatment",
                 "primaryHref": "/booking",
@@ -1240,7 +1240,7 @@
               "version": 2,
               "props": {
                 "layout": "arch",
-                "heading": "About Serenity",
+                "heading": "About {{business}}",
                 "text": "A small, independent day spa since 2014.",
                 "primaryLabel": "Book a treatment",
                 "primaryHref": "/booking",

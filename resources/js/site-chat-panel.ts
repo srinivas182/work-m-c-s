@@ -674,6 +674,13 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     opener.focus();
   };
   close.addEventListener('click', hide);
+  // Sprint 111: coming back to the page (Back, or a restored tab) starts with the chat closed, not as it was left.
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && !box.hidden) {
+      box.hidden = true;
+      opener.setAttribute('aria-expanded', 'false');
+    }
+  });
   // Escape closes the chat wherever focus is while it's open.
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !box.hidden) hide();
