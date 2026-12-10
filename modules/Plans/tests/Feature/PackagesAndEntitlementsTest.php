@@ -103,7 +103,7 @@ it('shows a friendly page instead of a module the business does not have, and hi
     Route::getRoutes()->refreshNameLookups();
 
     $this->get($this->app('/glow-salon/bookings-probe'))->assertStatus(403)
-        ->assertInertia(fn (Assert $p) => $p->component('Plans::NotIncluded')->where('module', 'Appointments'));
+        ->assertInertia(fn (Assert $p) => $p->component('Plans::NotIncluded')->where('module', 'Appointments')->where('upgrade', null)); // a visitor can't change the package
 
     $this->subs->assign($this->glow->id, $this->catalog->create(packageData(), null));
     $this->get($this->app('/glow-salon/bookings-probe'))->assertOk()->assertSee('bookings');
@@ -190,4 +190,22 @@ it('lists every module with its packages and businesses, and switches one off fo
 
     $finance = $this->staffWithRole('finance', 'finance@wurk.co.za');
     $this->actingAs($finance)->put($this->admin('/modules/shop'), ['on' => false])->assertForbidden();
+});
+
+it('gives a trial the most complete package’s branches, own domain and team size, but not its credits (Sprint 107)', function () {
+    config(['wurk.trials.all_features' => true]);
+    $starter = $this->catalog->create(packageData(), null);
+    $this->catalog->create(packageData(['key' => 'pro', 'name' => 'Pro', 'staff_limit' => 0, 'multi_branch' => true, 'max_branches' => 5,
+        'custom_domain' => true, 'monthly_credits' => 900, 'storage_mb' => 10240, 'modules' => [...packageData()['modules'], 'shop', 'multi-branch']]), null);
+    $this->subs->assign($this->glow->id, $starter);
+    $limits = app(Entitlements::class)->limits($this->glow->id);
+
+    expect($limits['multi_branch'])->toBeTrue()->and($limits['max_branches'])->toBe(5)->and($limits['custom_domain'])->toBeTrue()
+        ->and($limits['staff_limit'])->toBe(0)->and($limits['storage_mb'])->toBe(10240)->and($limits['monthly_credits'])->toBe(100);
+
+    // Once paying, the business has its own package's limits.
+    TenantSubscription::query()->whereKey($this->glow->id)->update(['status' => 'active']);
+    app(Entitlements::class)->flush();
+    $limits = app(Entitlements::class)->limits($this->glow->id);
+    expect($limits['multi_branch'])->toBeFalse()->and($limits['max_branches'])->toBe(1)->and($limits['custom_domain'])->toBeFalse()->and($limits['staff_limit'])->toBe(3);
 });

@@ -910,6 +910,20 @@ export default function Settings({
                 description={__('Add your first bookable service.')}
               />
             )}
+            {cardPayments.length === 0 && services.some((s) => s.deposit_type !== 'none') && (
+              // Sprint 107: a deposit set with no way to take it is easy to miss — customers book without paying.
+              <p role="status" className="bg-warning-3 text-warning-12 rounded-lg p-3 text-sm">
+                {__(
+                  'Deposits aren’t being taken yet: customers book without paying because no card payments are connected.',
+                )}{' '}
+                <a
+                  className="font-medium underline"
+                  href={`${window.location.pathname.split('/').slice(0, 2).join('/')}/settings/payments`}
+                >
+                  {__('Connect card payments')}
+                </a>
+              </p>
+            )}
             <ul className="grid gap-2">
               {services.map((s) =>
                 editing !== 'new' && editing?.id === s.id ? (

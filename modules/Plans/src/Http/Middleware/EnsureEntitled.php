@@ -6,6 +6,8 @@ namespace Wurk\Plans\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 use Wurk\Plans\Contracts\Entitlements;
@@ -25,6 +27,10 @@ final readonly class EnsureEntitled
         if ($this->context->has() && ! $this->entitlements->entitled($this->context->id(), $module)) {
             return Inertia::render('Plans::NotIncluded', [
                 'module' => $this->catalogue->all()[$module]['name'] ?? $module,
+                // Sprint 107: straight to Billing → Change package, for whoever may change it; others are told who can.
+                'upgrade' => Route::has('tenant.billing') && Gate::allows('billing.manage')
+                    ? route('tenant.billing', ['tenant' => $this->context->current()->handle()]).'#change'
+                    : null,
             ])->toResponse($request)->setStatusCode(403);
         }
 

@@ -6,10 +6,12 @@ namespace Wurk\Payments\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Wurk\Payments\Contracts\PaymentMethodsChanged;
 use Wurk\Tenancy\Contracts\BelongsToTenant;
 
 /**
  * @property string $id
+ * @property string $tenant_id
  * @property string $provider
  * @property string $mode
  * @property array<string, string> $credentials the current mode's keys (read-only)
@@ -29,6 +31,14 @@ final class PaymentAccount extends Model
     use HasUlids;
 
     protected $guarded = [];
+
+    protected static function booted(): void
+    {
+        // Sprint 107: how customers can pay changed, so the website's Add to cart and deposits follow at once.
+        $changed = fn (self $account) => event(new PaymentMethodsChanged($account->tenant_id));
+        self::saved($changed);
+        self::deleted($changed);
+    }
 
     protected $hidden = ['test_credentials', 'live_credentials', 'webhook_secret'];
 

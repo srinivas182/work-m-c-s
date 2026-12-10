@@ -215,11 +215,11 @@ final class SignupController
         return back();
     }
 
-    /** Your look: one of the industry's designs, in one of its three styles (20.1). */
+    /** Your look: one of the industry's designs, in one of its four styles (20.1; Dark from Sprint 43, accepted here from 107). */
     public function template(Request $request): RedirectResponse
     {
         $signup = $this->require($request, 'template');
-        $d = $request->validate(['template' => ['required', 'string'], 'style' => ['nullable', 'in:luxury,minimal,bold']]);
+        $d = $request->validate(['template' => ['required', 'string'], 'style' => ['nullable', 'in:luxury,minimal,bold,dark']]);
         $key = (string) $d['template'];
         if (! ($this->templates()?->offers((string) ($signup->data['category'] ?? ''), $key) ?? false)) {
             throw ValidationException::withMessages(['template' => 'Choose one of the designs shown.']);

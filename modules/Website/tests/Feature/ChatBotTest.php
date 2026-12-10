@@ -235,3 +235,17 @@ it('puts the chat on published pages when on (not where hidden), and switching i
     });
     expect($this->get($this->base.'/')->getContent())->not->toContain('data-chat-open'); // hidden on the home page
 });
+
+it('sends "can I book" to the booking page and "where’s my car" to Track my job (Sprint 107)', function () {
+    ($this->launch)();
+    ($this->turnOn)();
+    $c = ($this->config)();
+    $book = collect($c['keywords'])->first(fn ($k) => in_array('book', $k['words'], true));
+    expect($book)->not->toBeNull()->and($book['link']['kind'])->toBe('page')
+        ->and(collect($c['keywords'])->first(fn ($k) => in_array('my car', $k['words'], true)))->toBeNull(); // no Jobs in this package
+
+    DB::table('entitlement_overrides')->insert(['tenant_id' => $this->glow->id, 'module_key' => 'jobs', 'granted' => true, 'reason' => 'test', 'created_at' => now(), 'updated_at' => now()]);
+    app(Entitlements::class)->flush();
+    $track = collect(($this->config)()['keywords'])->first(fn ($k) => in_array('my car', $k['words'], true));
+    expect($track['link'])->toBe(['kind' => 'page', 'href' => '/track'])->and($track['answer'])->toContain('job number');
+});

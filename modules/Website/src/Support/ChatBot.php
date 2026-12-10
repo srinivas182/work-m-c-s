@@ -32,7 +32,7 @@ final readonly class ChatBot
         ['whatsapp', 'WhatsApp us', 'whatsapp, message, text, chat'],
     ];
 
-    public function __construct(private SiteFacts $facts) {}
+    public function __construct(private SiteFacts $facts, private TenantContext $context) {}
 
     /** The optional "We got your message" email (decision C, Sprint 12.5): standard wording. */
     public const AUTO_REPLY = [
@@ -115,8 +115,23 @@ final readonly class ChatBot
             }
         }
 
+        // Sprint 107: "Can I book…?" and "Where's my car?" got "I'm not sure" from the rule-based chat. They now lead to
+        // the booking page and Track my job (the owner's own answers still win: they come first).
+        if (is_string($facts['book_path'] ?? null) && $facts['book_path'] !== '') {
+            $keywords[] = ['words' => self::BOOK_WORDS, 'answer' => 'You can book online: choose a service and a time that suits you.', 'link' => ['kind' => 'page', 'href' => $facts['book_path']]];
+        }
+        if (app(Entitlements::class)->entitled($this->context->id(), 'jobs')) {
+            $keywords[] = ['words' => self::TRACK_WORDS, 'answer' => 'You can follow your job online: enter your job number and the last 4 digits of your phone number.', 'link' => ['kind' => 'page', 'href' => '/track']];
+        }
+
         return ['greeting' => $s['greeting'], 'fallback' => $s['fallback'], 'hidden' => $s['hidden'], 'buttons' => $buttons, 'keywords' => $keywords, 'reply' => $this->replyTime($facts)];
     }
+
+    /** Words that lead to the booking page (Sprint 107). */
+    public const BOOK_WORDS = ['book', 'booking', 'appointment', 'reserve', 'slot', 'available', 'availability'];
+
+    /** Words that lead to Track my job (Sprint 107): two-word ones outscore "where" (the address). */
+    public const TRACK_WORDS = ['my car', 'my job', 'job number', 'track', 'status', 'ready', 'where s my', 'my vehicle', 'my order', 'collect'];
 
     /**
      * Decision C: confirmed hours if the site has them; otherwise "as soon as we can".

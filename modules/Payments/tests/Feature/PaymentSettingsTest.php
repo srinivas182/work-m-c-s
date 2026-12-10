@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Payments\Contracts\BusinessPayments;
+use Wurk\Payments\Contracts\PaymentMethodsChanged;
 use Wurk\Payments\Models\PaymentAccount;
 use Wurk\Payments\Support\PlatformMethods;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -57,4 +59,13 @@ it('connects PayFast with a passphrase, EFT with instructions, and disconnects',
     ($this->in)(fn () => expect(PaymentAccount::query()->where('provider', 'payfast')->sole()->label)->toBe('Merchant ••••0100'));
     $this->actingAs($this->owner)->delete("{$this->base}/payfast")->assertSessionHas('status', 'PayFast is disconnected. Customers can’t pay with it any more.');
     ($this->in)(fn () => expect(PaymentAccount::query()->pluck('provider')->all())->toBe(['eft']));
+});
+
+it('tells the website when how customers pay changes, so Add to cart follows (Sprint 107)', function () {
+    Event::fake([PaymentMethodsChanged::class]);
+    $this->actingAs($this->owner)->put("{$this->base}/eft/keys/live", ['instructions' => 'FNB, account 62000000000']);
+    $this->actingAs($this->owner)->put("{$this->base}/eft", ['active' => true, 'mode' => 'live']);
+    $this->actingAs($this->owner)->delete("{$this->base}/eft");
+    Event::assertDispatchedTimes(PaymentMethodsChanged::class, 3);
+    Event::assertDispatched(PaymentMethodsChanged::class, fn (PaymentMethodsChanged $e) => $e->tenantId === $this->shop->id);
 });

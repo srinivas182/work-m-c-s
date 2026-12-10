@@ -51,12 +51,14 @@ final readonly class ProductPages
         $header = array_values(array_filter($frame, fn ($b) => $b['type'] === 'Header'))[0] ?? null;
         $footer = array_values(array_filter($frame, fn ($b) => $b['type'] === 'Footer'))[0] ?? null;
         $business = $this->context->current()->displayName();
+        // Sprint 107: "Ask about this product" went to /contact, which most sites don't have (Page not found).
+        $contact = Page::query()->whereNotNull('published_version_id')->whereIn('slug', ['contact', 'contact-us', 'get-in-touch', 'enquire'])->value('slug');
 
         foreach ($products as $product) {
             $out = $this->renderer->renderDocument([
                 ...$document,
                 'blocks' => array_values(array_filter([$header, ['id' => 'product', 'type' => 'ProductDetail', 'version' => 1, 'props' => []], $footer])),
-            ], ['product' => [...$product, 'can_order' => $canOrder]]);
+            ], ['product' => [...$product, 'can_order' => $canOrder, 'contact_href' => $contact === null ? null : '/'.$contact]]);
             $path = 'rendered/'.$this->context->id().'/products/'.$product['id'].'.json';
             $disk->put($path, (string) json_encode([
                 'body' => $out['html'], 'fonts' => $out['fonts'], 'blocks' => $out['blocks'],

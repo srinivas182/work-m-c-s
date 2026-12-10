@@ -61,7 +61,7 @@ function Meter({
   );
 }
 
-export default function Business(summary: CreditSummary) {
+export default function Business(summary: CreditSummary & { upgrade?: string | null }) {
   const alert = useForm({ low_balance: summary.lowBalance });
   const limit = useForm<{ monthly: number | '' }>({ monthly: summary.limits?.monthly ?? '' });
   const base = window.location.pathname;
@@ -78,6 +78,13 @@ export default function Business(summary: CreditSummary) {
           description={__(
             'What your package includes, what you’ve used this month, and what things cost.',
           )}
+          actions={
+            summary.upgrade ? (
+              <Button asChild>
+                <a href={summary.upgrade}>{__('Change package')}</a>
+              </Button>
+            ) : undefined
+          }
         />
 
         <Card>

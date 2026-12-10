@@ -167,6 +167,14 @@ export async function openChat(
 
 let loading: Promise<void> | null = null;
 
+/** Sprint 107: put a question in the box, ready to send (e.g. from "Ask about this product"). */
+export function prefill(text: string): void {
+  const input = panel?.querySelector<HTMLInputElement>('input[data-first]');
+  if (!input || text === '') return;
+  input.value = text;
+  input.focus();
+}
+
 async function firstOpen(opener: HTMLButtonElement, where: Endpoints): Promise<void> {
   endpoints = where;
   const r = await fetch(endpoints.config, { headers: { Accept: 'application/json' } }).catch(
@@ -223,7 +231,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     'div',
     {
       style:
-        'display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#1f2937;color:#fff',
+        'display:flex;flex:none;align-items:center;justify-content:space-between;padding:12px 16px;background:#1f2937;color:#fff',
     },
     el('h2', { id: 'wurk-chat-title', style: 'margin:0;font-size:1rem' }, 'Chat with us'),
     close,
@@ -240,7 +248,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
       'aria-label': 'Conversation',
       tabindex: '0', // it scrolls, so keyboard users can reach and scroll it (WCAG 2.1.1)
       class: 'wurk-chat-log', // a slim scrollbar (Dec 2026), styled below
-      style: 'padding:16px;overflow-y:auto;flex:1;overscroll-behavior:contain',
+      style: 'padding:16px;overflow-y:auto;flex:1;min-height:0;overscroll-behavior:contain',
     },
     messages,
   );
@@ -340,7 +348,7 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     'form',
     {
       'aria-label': 'Ask a question',
-      style: 'display:flex;padding:8px 12px 14px;border-top:1px solid #f1f5f9',
+      style: 'display:flex;flex:none;padding:8px 12px 14px;border-top:1px solid #f1f5f9',
     },
     field,
   );
@@ -612,8 +620,12 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
   langButton.addEventListener('click', () => (picker.isConnected ? picker.remove() : showPicker()));
   handoff.addEventListener('click', () => {
     if (c.handoff_url || box.querySelector('[data-handoff]')) return;
-    box.insertBefore(handoffForm(c, transcript, say), ask);
-    box.querySelector<HTMLInputElement>('[data-handoff] input')?.focus();
+    // Sprint 107: the form goes in the conversation, which scrolls — below the box it squashed the messages and
+    // pushed the header and question box out of the panel.
+    const form = handoffForm(c, transcript, say);
+    log.append(form);
+    form.querySelector<HTMLInputElement>('input')?.focus();
+    form.scrollIntoView?.({ block: 'nearest' });
   });
   const notice = c.ai
     ? el(
@@ -767,7 +779,7 @@ function handoffForm(c: Config, transcript: Line[], say: (l: Line) => void): HTM
     {
       'data-handoff': '',
       'aria-label': 'Ask someone to get back to you',
-      style: 'display:grid;gap:8px;padding:8px 16px;border-top:1px solid #e5e7eb',
+      style: 'display:grid;gap:8px;margin-top:12px;padding:12px 0 0;border-top:1px solid #e5e7eb',
     },
     field('name', 'Your name', 'text', { required: '', maxlength: '80', autocomplete: 'name' }),
     field('phone', 'Phone', 'tel', { maxlength: '20', autocomplete: 'tel' }),

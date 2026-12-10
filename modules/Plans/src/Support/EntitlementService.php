@@ -56,10 +56,16 @@ final class EntitlementService implements Entitlements
     /** @return list<string> the modules of the public package on sale with the most of them */
     private function everything(): array
     {
-        $best = [];
+        return $this->mostComplete()->modules ?? [];
+    }
+
+    /** The public package on sale with the most modules: what a trial is (30.3), its limits included (Sprint 107). */
+    private function mostComplete(): ?PackageVersion
+    {
+        $best = null;
         foreach (PackageVersion::query()->whereIn('id', Package::query()->where('status', 'active')->where('visibility', 'public')->pluck('current_version_id'))->get() as $v) {
-            if (count($v->modules) > count($best)) {
-                $best = $v->modules;
+            if ($best === null || count($v->modules) > count($best->modules)) {
+                $best = $v;
             }
         }
 
@@ -107,18 +113,47 @@ final class EntitlementService implements Entitlements
             $modules = []; // 30.4: closed; Billing stays open to start again
         }
 
-        $limits = $version === null ? null : [
-            'storage_mb' => $version->storage_mb,
-            'staff_limit' => $version->staff_limit,
-            'multi_branch' => $version->multi_branch || in_array('multi-branch', $modules, true),
-            'max_branches' => $version->max_branches,
-            'custom_domain' => $version->custom_domain,
-            'monthly_credits' => $version->monthly_credits,
-            'credit_packs_allowed' => (bool) $version->credit_packs_allowed,
-            'referral_max_levels' => $version->referral_max_levels,
-            'referral_max_commission_bp' => $version->referral_max_commission_bp,
-        ];
+        $limits = $version === null ? null : self::limitsOf($version, $modules);
+        // Sprint 107: a trial tries the most complete package's limits too (branches, own domain, staff, storage), so
+        // nothing it shows is locked behind "upgrade". Credits stay the business's own package's: they cost WURK money.
+        if ($limits !== null && $subscription?->status === 'trial' && self::trialHasEverything() && ($best = $this->mostComplete()) !== null) {
+            $top = self::limitsOf($best, $modules);
+            $limits = [...$limits,
+                'storage_mb' => max($limits['storage_mb'], $top['storage_mb']),
+                'staff_limit' => self::higher($limits['staff_limit'], $top['staff_limit']),
+                'multi_branch' => $limits['multi_branch'] || $top['multi_branch'],
+                'max_branches' => max($limits['max_branches'], $top['max_branches']),
+                'custom_domain' => $limits['custom_domain'] || $top['custom_domain'],
+                'referral_max_levels' => max($limits['referral_max_levels'], $top['referral_max_levels']),
+                'referral_max_commission_bp' => max($limits['referral_max_commission_bp'], $top['referral_max_commission_bp']),
+            ];
+        }
 
         return $this->memo[$tenantId] = ['modules' => array_values($modules), 'limits' => $limits];
+    }
+
+    /**
+     * @param  array<string>  $modules
+     * @return array{storage_mb: int, staff_limit: int, multi_branch: bool, max_branches: int, custom_domain: bool, monthly_credits: int, credit_packs_allowed: bool, referral_max_levels: int, referral_max_commission_bp: int}
+     */
+    private static function limitsOf(PackageVersion $version, array $modules): array
+    {
+        return [
+            'storage_mb' => (int) $version->storage_mb,
+            'staff_limit' => (int) $version->staff_limit,
+            'multi_branch' => (bool) $version->multi_branch || in_array('multi-branch', $modules, true),
+            'max_branches' => (int) $version->max_branches,
+            'custom_domain' => (bool) $version->custom_domain,
+            'monthly_credits' => (int) $version->monthly_credits,
+            'credit_packs_allowed' => (bool) $version->credit_packs_allowed,
+            'referral_max_levels' => (int) $version->referral_max_levels,
+            'referral_max_commission_bp' => (int) $version->referral_max_commission_bp,
+        ];
+    }
+
+    /** The more generous of two staff limits, where 0 means no limit. */
+    private static function higher(int $a, int $b): int
+    {
+        return $a === 0 || $b === 0 ? 0 : max($a, $b);
     }
 }
