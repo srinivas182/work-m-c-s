@@ -158,7 +158,10 @@ cmd_backup() {
     compose exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --routines --triggers --no-tablespaces "$1"' -- "${db}" \
       | gzip > "${target}/${db}.sql.gz"
   done
-  compose exec -T web tar -C /app/storage -czf - app > "${target}/files.tar.gz"
+  # A file written while the archive is made (a page re-rendered in the background) is fine: tar says so with exit 1;
+  # only 2 (it couldn't read the files) fails the backup.
+  rc=0; compose exec -T web tar -C /app/storage -czf - app > "${target}/files.tar.gz" || rc=$?
+  [ "${rc}" -le 1 ] || { echo "Backup of files failed (tar exit ${rc})." >&2; exit 1; }
   size="$(du -sb "${target}" | cut -f1)"
   echo "Backed up to docker/vps/backups/${stamp} ($(du -sh "${target}" | cut -f1))"
   # Tell Watchtower (Admin → System), so a missed backup is flagged.
