@@ -373,3 +373,35 @@ it('publishes help articles on jobs, once, which the back office, Ask WURK and t
     expect($articles)->toHaveCount(3);
     expect(collect(app(HelpSearch::class)->relevant('can customers approve a quote for my workshop', 3))->pluck('title')->implode(' | '))->toContain('Jobs');
 });
+
+it('keeps Jobs in the menu on the Jobs pages, for the owner and for staff (Sprint 108)', function () {
+    foreach (['', '/settings'] as $page) {
+        $this->actingAs($this->owner)->get($this->jobsPage.$page)->assertOk()
+            ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($nav) => collect($nav)->pluck('label')->contains('Jobs')));
+    }
+    $this->actingAs($this->sipho)->get($this->jobsPage)->assertOk()
+        ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($nav) => collect($nav)->pluck('label')->contains('Jobs')));
+});
+
+it('marks only Job settings as the current page on Job settings (Sprint 108)', function () {
+    $this->actingAs($this->owner)->get($this->jobsPage.'/settings')->assertInertia(fn (Assert $p) => $p->where('navigation', function ($nav) {
+        $nav = collect($nav)->keyBy('label');
+
+        return $nav['Job settings']['active'] === true && $nav['Jobs']['active'] === false;
+    }));
+});
+
+it('lets the board find a job by registration or the phone’s last digits (Sprint 108)', function () {
+    ($this->newJob)();
+    $this->actingAs($this->owner)->get($this->jobsPage)->assertInertia(fn (Assert $p) => $p
+        ->where('jobs.0.find', fn (string $f) => str_contains($f, 'ca 123-456') && str_contains($f, '1234') && str_contains($f, 'job-0001')));
+});
+
+it('opens an on-site job with the address from a cleaner’s quote form (Sprint 108)', function () {
+    workshopFacts('cleaning');
+    $this->post($this->app('/forms/zulu-motors/quote'), ['name' => 'Naledi', 'phone' => '082 555 7777', 'service' => 'Deep clean',
+        'answers' => [['q' => 'Street address', 'a' => '12 Oak Rd'], ['q' => 'Suburb', 'a' => 'Durbanville'], ['q' => 'Bedrooms', 'a' => '3']],
+        'message' => '', 'consent' => '1'])->assertOk()->assertSee('Follow your job');
+    $job = ($this->in)(fn () => Job::query()->sole());
+    expect($job->kind)->toBe('on_site')->and($job->details)->toBe(['address' => '12 Oak Rd, Durbanville'])->and($job->problem)->toContain('Bedrooms: 3');
+});

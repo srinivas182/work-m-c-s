@@ -1180,6 +1180,12 @@
                 "askNews": "yes",
                 "questions": [
                   {
+                    "label": "Street address",
+                    "type": "short",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
                     "label": "Suburb",
                     "type": "short",
                     "choices": "",

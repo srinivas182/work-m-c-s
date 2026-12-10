@@ -45,7 +45,8 @@ final class QuoteFormController
             'email' => ['nullable', 'email', 'max:120', 'required_without:phone'],
             'service' => ['nullable', 'string', 'max:80'],
             'form' => ['nullable', 'in:quote,enquiry,waiting_list,interest'],
-            'message' => [$request->input('form', 'quote') === 'quote' ? 'required' : 'nullable', 'string', 'max:2000'], // only quote forms require it
+            // Only quote forms require it, and (Sprint 108) only when the form's own questions weren't answered.
+            'message' => [$request->input('form', 'quote') === 'quote' && ! collect((array) $request->input('answers', []))->contains(fn ($a) => trim((string) (is_array($a) ? ($a['a'] ?? '') : '')) !== '') ? 'required' : 'nullable', 'string', 'max:2000'],
             'files' => ['nullable', 'array', 'max:'.FormFiles::MAX_FILES],
             'files.*' => ['file', 'max:'.FormFiles::MAX_KB],
             'answers' => ['nullable', 'array', 'max:15'],
@@ -105,7 +106,8 @@ final class QuoteFormController
             // Sprint 105: at a workshop or trade, a quote request is also a job the customer can follow and approve.
             if (($data['form'] ?? 'quote') === 'quote' && app()->bound(JobRequests::class)) {
                 $job = app(JobRequests::class)->fromWebsite($data['name'], $data['phone'] ?? null, $data['email'] ?? null,
-                    mb_substr((string) ($data['service'] ?? '') ?: 'Quote request', 0, 160), $note !== '' ? $note : (string) ($data['message'] ?? ''));
+                    mb_substr((string) ($data['service'] ?? '') ?: 'Quote request', 0, 160), $note !== '' ? $note : (string) ($data['message'] ?? ''),
+                    array_column($answers, 'a', 'q'));
             }
 
             return Site::query()->first()?->settings['enquiry_email'] ?? null;

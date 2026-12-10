@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Wurk\Jobs\Support;
 
 use Carbon\CarbonInterface;
+use Illuminate\Auth\GenericUser;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -112,6 +114,10 @@ final readonly class Jobs
             $member = collect($this->team->roster())->firstWhere('identity_id', $identityId);
             if ($member === null || ! $member['active']) {
                 throw ValidationException::withMessages(['assigned_to' => __('Choose someone on the team.')]);
+            }
+            // Sprint 108: assigned to someone whose role can't open jobs, the job was invisible to them.
+            if (! self::canWork($identityId)) {
+                throw ValidationException::withMessages(['assigned_to' => __(':name’s role can’t open jobs. In Team, give them the Staff role, or a role with “Jobs: work on the jobs assigned to them”.', ['name' => $member['name']])]);
             }
             $name = $member['name'];
         }
@@ -310,5 +316,11 @@ final readonly class Jobs
         if ($how !== 'none') {
             JobEvent::query()->create(['job_id' => $job->id, 'type' => 'told', 'customer_sees' => false, 'body' => $how, 'data' => ['key' => $key], 'created_at' => now()]);
         }
+    }
+
+    /** Whether this person's role lets them open the jobs assigned to them (Sprint 108). */
+    public static function canWork(string $identityId): bool
+    {
+        return Gate::forUser(new GenericUser(['id' => $identityId]))->allows('jobs.work');
     }
 }
