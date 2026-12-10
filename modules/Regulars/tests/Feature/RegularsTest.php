@@ -136,3 +136,7 @@ it('shows the owner their plans, members and vouchers; only with the loyalty fea
     $this->actingAs($this->owner)->get($this->app('/glow-salon/regulars'))->assertInertia(fn (Assert $p) => $p->component('Regulars::Regulars')
         ->where('canTakePayments', true)->where('giftUrl', $this->site.'/gift')->where('settings.amounts', [20000, 50000]));
 });
+
+it('opens Memberships & vouchers for a brand-new business with nothing set up (Sprint 109)', function () {
+    $this->actingAs($this->owner)->get($this->app('/glow-salon/regulars'))->assertOk()->assertInertia(fn ($p) => $p->component('Regulars::Regulars'));
+});

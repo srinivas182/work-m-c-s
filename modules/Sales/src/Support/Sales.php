@@ -13,6 +13,7 @@ use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Payments\Contracts\InPersonPayments;
 use Wurk\Payments\Contracts\Refunds;
 use Wurk\Payments\Contracts\RefundWindow;
+use Wurk\Platform\Contracts\CounterStock;
 use Wurk\Platform\Money\Money;
 use Wurk\Sales\Contracts\SalesTotals;
 use Wurk\Sales\Models\Sale;
@@ -52,7 +53,9 @@ final readonly class Sales implements SalesTotals
     {
         $needsApproval = ! $canApprove && $this->threshold() > 0 && $d['amount_cents'] > $this->threshold();
         $sale = DB::connection($this->context->connectionName())->transaction(function () use ($d, $byId, $byName, $device, $needsApproval) {
-            $sale = Sale::query()->create(['amount_cents' => $d['amount_cents'], 'method' => $d['method'], 'note' => $d['note'], 'branch_id' => $d['branch_id'],
+            // Sprint 109: products sold come off the branch's stock (all or nothing; "only 2 left" stops the sale).
+            $items = ($d['items'] ?? []) !== [] && app()->bound(CounterStock::class) ? app(CounterStock::class)->sell($d['items'], $d['branch_id']) : null;
+            $sale = Sale::query()->create(['amount_cents' => $d['amount_cents'], 'method' => $d['method'], 'note' => $d['note'], 'branch_id' => $d['branch_id'], 'items' => $items,
                 'status' => $needsApproval ? 'pending' : 'recorded', 'recorded_by' => $byId, 'recorded_by_name' => $byName, 'device' => $device, 'recorded_at' => now()]);
             $summary = 'In-store sale: '.Money::format((int) $d['amount_cents']);
             if (($d['contact_id'] ?? null) !== null) { // proven by their code: exactly this customer
@@ -84,6 +87,9 @@ final readonly class Sales implements SalesTotals
     public function decline(Sale $sale, string $byId, string $byName): void
     {
         $this->decide($sale, 'declined', $byId, $byName);
+        if ($sale->items !== null && $sale->items !== [] && app()->bound(CounterStock::class)) { // 109: back on the shelf
+            app(CounterStock::class)->putBack(array_map(fn (array $i) => ['id' => $i['id'], 'quantity' => $i['quantity']], $sale->items), $sale->branch_id);
+        }
     }
 
     public function totals(\DateTimeInterface $from, \DateTimeInterface $to, ?string $branchId = null): array
