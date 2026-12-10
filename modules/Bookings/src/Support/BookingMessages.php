@@ -85,6 +85,10 @@ final readonly class BookingMessages
                 }
             } catch (InsufficientCredits $e) {
                 $outcome['detail'] = 'Fell back to email: '.($e instanceof SpendingLimitReached ? 'spending limit reached' : 'not enough credits');
+            } catch (\Throwable $e) { // Sprint 110: a provider that can't send never stops the booking
+                report($e);
+                $this->wallet->refund($charge, 'Message not delivered');
+                $outcome['detail'] = "Fell back to email: the {$channel} didn’t send";
             }
         } elseif ($channel !== 'email') {
             $outcome['detail'] = $phone === '' ? 'Fell back to email: no phone number' : "Fell back to email: {$channel} isn’t available";
