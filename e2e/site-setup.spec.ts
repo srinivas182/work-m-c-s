@@ -15,9 +15,10 @@ test('an owner sets up menus and branding, then previews the site', async ({ pag
   // Menus: link the header to the Specials page.
   await page.goto(`/${handle}/website/menus`);
   await expect(page.getByRole('heading', { level: 1, name: 'Menus' })).toBeVisible();
-  await page.getByRole('button', { name: 'Add a link' }).first().click();
-  await page.getByRole('textbox', { name: 'Menu label' }).last().fill('Our prices');
-  await page.getByRole('combobox', { name: 'Page' }).last().click();
+  const header = page.getByRole('region', { name: 'Header menu' }); // the footer has links of its own (My account, 110)
+  await header.getByRole('button', { name: 'Add a link' }).click();
+  await header.getByRole('textbox', { name: 'Menu label' }).last().fill('Our prices');
+  await header.getByRole('combobox', { name: 'Page' }).last().click();
   await page.getByRole('option', { name: 'Specials' }).click();
   await expectAccessible(page);
   await page.getByRole('button', { name: 'Save menus' }).click();
