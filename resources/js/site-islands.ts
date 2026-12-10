@@ -492,11 +492,13 @@ async function booking(root: HTMLElement): Promise<void> {
  * same booking section — the class list opens in its place.
  */
 async function offerClasses(root: HTMLElement, api: string): Promise<void> {
-  const r = await fetch(`${api}/classes`, { headers: { Accept: 'application/json' } }).catch(
-    () => null,
-  );
-  if (!r?.ok) return;
-  const body = (await r.json().catch(() => null)) as { classes?: unknown[] } | null;
+  let body: { classes?: unknown[] } | null;
+  try {
+    const r = await fetch(`${api}/classes`, { headers: { Accept: 'application/json' } });
+    body = r.ok ? ((await r.json()) as { classes?: unknown[] }) : null;
+  } catch {
+    return; // no classes to offer: the booking form stays as it is
+  }
   if (!body?.classes?.length) return;
   const open = el(
     'button',
