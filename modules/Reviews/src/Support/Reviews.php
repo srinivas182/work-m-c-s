@@ -14,12 +14,12 @@ use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Credits\Contracts\InsufficientCredits;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
-use Wurk\Messaging\Mail\CustomerMessageMail;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Platform\Events\ReviewsChanged;
 use Wurk\Regions\Contracts\Countries;
+use Wurk\Reviews\Mail\ReviewRequestMail;
 use Wurk\Reviews\Models\GoogleProfile;
 use Wurk\Reviews\Models\Review;
 use Wurk\Reviews\Models\ReviewRequest;
@@ -239,7 +239,7 @@ final class Reviews implements PublicReviews
         $first = (string) (preg_split('/\s+/', trim($request->customer_name))[0] ?? '');
         $business = $this->context->current()->displayName();
         try {
-            Mail::to($email)->send(new CustomerMessageMail(__('How was your visit to :business?', ['business' => $business]),
+            Mail::to($email)->send(new ReviewRequestMail(__('How was your visit to :business?', ['business' => $business]),
                 (string) __("Hi :name,\n\nThank you for choosing :business. How was your :what? It takes a few seconds:\n:link\n\nThank you!", ['name' => $first, 'business' => $business, 'what' => $request->title, 'link' => $this->link($request)])));
 
             return 'email';

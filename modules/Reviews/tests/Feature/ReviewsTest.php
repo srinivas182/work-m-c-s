@@ -17,8 +17,8 @@ use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\SendResult;
 use Wurk\Messaging\Events\WhatsAppReceived;
-use Wurk\Messaging\Mail\CustomerMessageMail;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Reviews\Mail\ReviewRequestMail;
 use Wurk\Reviews\Models\Review;
 use Wurk\Reviews\Models\ReviewRequest;
 use Wurk\Reviews\Support\Reviews;
@@ -166,6 +166,6 @@ it('asks by email when there’s no phone, or SMS isn’t on (Sprint 110)', func
         'finished_at' => now()->subHours(3)->utc()->toIso8601String()];
     expect(($this->in)(fn () => app(Reviews::class)->askDue()))->toBe(1)
         ->and(($this->in)(fn () => ReviewRequest::query()->sole()->channel))->toBe('email');
-    Mail::assertSent(CustomerMessageMail::class, fn ($m) => $m->hasTo('lerato@example.com')
+    Mail::assertSent(ReviewRequestMail::class, fn ($m) => $m->hasTo('lerato@example.com')
         && $m->subjectLine === 'How was your visit to Glow Salon?' && str_contains($m->body, 'How was your Colour?'));
 });
