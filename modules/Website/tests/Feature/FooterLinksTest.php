@@ -39,9 +39,9 @@ it('adds Track my job to the footer of businesses that use jobs, once, and leave
     });
     Queue::fake();
 
-    $this->artisan('website:track-links')->expectsOutputToContain('added to 1 website')->assertSuccessful();
-    $this->artisan('website:track-links')->expectsOutputToContain('added to 0 websites')->assertSuccessful();
+    $this->artisan('website:footer-links')->expectsOutputToContain('Footer links added to 1 website')->assertSuccessful();
+    $this->artisan('website:footer-links')->expectsOutputToContain('Footer links added to 0 websites')->assertSuccessful();
 
     $footer = fn ($t) => $ctx->run($t, fn () => collect(Site::query()->first()->menus['footer'] ?? [])->pluck('href')->all());
-    expect($footer($motors))->toContain('/track')->and($footer($salon))->not->toContain('/track');
+    expect($footer($motors))->toContain('/track', '/account')->and($footer($salon))->not->toContain('/track')->and($footer($salon))->toContain('/account'); // My account (110): customer accounts are on
 });

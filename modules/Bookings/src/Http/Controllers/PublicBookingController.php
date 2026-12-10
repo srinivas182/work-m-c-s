@@ -95,6 +95,7 @@ final class PublicBookingController
                 // 89: a birthday (day and month) for a birthday treat — ticking the box is agreeing to hear from the business.
                 'birth_day' => ['nullable', 'integer', 'between:1,31', 'required_with:birth_month'], 'birth_month' => ['nullable', 'integer', 'between:1,12', 'required_with:birth_day'],
                 'birthday_treat' => ['nullable', 'boolean'],
+                'news' => ['nullable', 'boolean'], // Sprint 110: "Send me news and offers" — never ticked for them
                 'website' => ['nullable', 'string'], // hidden from people: only bots fill it in
             ], ['consent.accepted' => 'Please agree to be contacted about your booking.']);
             if (($data['website'] ?? '') !== '') {
@@ -120,6 +121,10 @@ final class PublicBookingController
                 return new JsonResponse(['message' => $e->getMessage()], 409);
             }
             $this->birthday($booking->id, $data);
+            if ($data['news'] ?? false) { // Sprint 110: they agreed to hear from the business (campaigns)
+                app(ContactBook::class)->remember($booking->customer_name, $booking->customer_phone, $booking->customer_email, 'booking', $booking->id,
+                    $booking->branch_id, 'Booking', 'Booking form: news and offers');
+            }
             if ($consented) { // what they agreed to, and when — the wording's version is never rewritten
                 $booking->update(['consent_version' => HealthPractice::CONSENT_VERSION, 'consent_at' => now()]);
             }

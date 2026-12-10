@@ -6,10 +6,12 @@ namespace Wurk\Jobs;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Wurk\Jobs\Console\JobNudgesCommand;
+use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
 use Wurk\Jobs\Support\JobsShown;
 use Wurk\Jobs\Support\WebsiteJobRequests;
+use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\JobRequests;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -36,6 +38,11 @@ final class JobsServiceProvider extends ModuleServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([JobNudgesCommand::class]);
         }
+        // Sprint 110: a finished job is a finished visit — Reviews asks the customer how it went, a few hours later.
+        $this->callAfterResolving(FinishedVisits::class, fn (FinishedVisits $v) => $v->register('jobs', fn (\DateTimeInterface $from, \DateTimeInterface $until) => Job::query()
+            ->where('stage', 'done')->where('closed_at', '>=', $from)->where('closed_at', '<', $until)->get()
+            ->map(fn (Job $j) => ['key' => 'job:'.$j->id, 'kind' => 'job', 'title' => $j->subject, 'customer' => $j->customer_name,
+                'phone' => $j->customer_phone, 'email' => $j->customer_email, 'finished_at' => $j->closed_at?->toIso8601String()])));
         $this->callAfterResolving(ReceptionistTools::class, function (ReceptionistTools $t): void {
             $t->register(RequestJobTool::class);
             $t->register(JobStatusTool::class);

@@ -352,6 +352,9 @@ async function booking(root: HTMLElement): Promise<void> {
   const consent = el('input', { type: 'checkbox', required: true });
   consent.id = `${uid}-consent`;
   const birthday = birthdayRow(uid); // 89: optional, for a birthday treat
+  // Sprint 110: news and offers (campaigns) — the customer's choice, never ticked for them.
+  const news = el('input', { type: 'checkbox' });
+  news.id = `${uid}-news`;
   const trap = el('input', { type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off' });
   const trapWrap = el('div', { class: 'absolute -left-[9999px]' }, trap);
   trapWrap.setAttribute('aria-hidden', 'true');
@@ -375,6 +378,12 @@ async function booking(root: HTMLElement): Promise<void> {
       { class: 'flex items-start gap-2' },
       consent,
       el('label', { htmlFor: consent.id }, 'I agree to be contacted about my booking.'),
+    ),
+    el(
+      'div',
+      { class: 'flex items-start gap-2' },
+      news,
+      el('label', { htmlFor: news.id }, 'Send me news and offers (optional).'),
     ),
     birthday.row,
     bookCoupon.row,
@@ -404,6 +413,7 @@ async function booking(root: HTMLElement): Promise<void> {
         phone: phone.value,
         email: email.value || null,
         consent: consent.checked ? '1' : null,
+        news: news.checked,
         ...birthday.payload(),
         wallet: bookWallet.payload(),
         coupon: bookCoupon.value(),
@@ -474,6 +484,38 @@ async function booking(root: HTMLElement): Promise<void> {
   where.addEventListener('change', refreshHealth);
   root.replaceChildren(form);
   void refreshTimes();
+  void offerClasses(root, api);
+}
+
+/**
+ * Sprint 110: a business with group classes as well as appointments (a physio's Pilates class) shows them from the
+ * same booking section — the class list opens in its place.
+ */
+async function offerClasses(root: HTMLElement, api: string): Promise<void> {
+  const r = await fetch(`${api}/classes`, { headers: { Accept: 'application/json' } }).catch(
+    () => null,
+  );
+  if (!r?.ok) return;
+  const body = (await r.json().catch(() => null)) as { classes?: unknown[] } | null;
+  if (!body?.classes?.length) return;
+  const open = el(
+    'button',
+    { type: 'button', class: `${button} justify-self-start` },
+    'See our group classes',
+  );
+  const row = el(
+    'p',
+    { class: 'mt-6 grid gap-2 border-t border-[var(--s-border)] pt-4' },
+    el('span', {}, 'We run group classes too.'),
+    open,
+  );
+  open.addEventListener('click', () => {
+    const list = el('div', {});
+    list.dataset.api = api;
+    root.replaceChildren(list);
+    void classes(list);
+  });
+  root.append(row);
 }
 
 /* Tables: guests → day → free time → details → confirmation (restaurants). Same safeguards as booking. */

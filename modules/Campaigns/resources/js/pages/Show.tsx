@@ -68,6 +68,15 @@ export default function Show({ campaign: c, segment, estimate }: Props) {
                   : ' · free'}
                 {estimate.enough ? '' : ' — not enough credits'}
               </p>
+              {estimate.recipients === 0 && (
+                // Sprint 110: why "Send" can't be pressed — only customers who agreed to hear from you get campaigns.
+                <p className="bg-warning-3 text-warning-12 rounded-lg p-3">
+                  {__(
+                    'Nobody in this group can receive it yet. Campaigns only go to customers who agreed to hear from you (the “Send me news and offers” box on your forms and bookings, or ticked on their contact), and who have',
+                  )}{' '}
+                  {c.channel === 'sms' ? __('a phone number.') : __('an email address.')}
+                </p>
+              )}
               {c.status === 'scheduled' && (
                 <p>
                   {__('Scheduled for')} {c.scheduled_at}.

@@ -58,6 +58,10 @@ final readonly class BookingMessages
         $vars = $this->vars($booking, $kind);
         $phone = self::international((string) $booking->customer_phone);
         $locale = app(ContactBook::class)->locale($booking->customer_phone, $booking->customer_email); // the customer's language (24.2)
+        // Sprint 109: a customer who gave only a phone number still hears from the business — by WhatsApp, else SMS.
+        if ($channel === 'email' && $phone !== '' && filter_var($booking->customer_email, FILTER_VALIDATE_EMAIL) === false) {
+            $channel = collect(['whatsapp', 'sms'])->first(fn (string $c) => $this->messenger->channelActive($c)) ?? 'email';
+        }
 
         $outcome = ['channel' => null, 'status' => 'failed', 'detail' => null];
         // 21.5: an appointment's reminder comes from the business's own WhatsApp number, with Confirm / Move / Cancel,

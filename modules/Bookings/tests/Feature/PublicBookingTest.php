@@ -186,3 +186,14 @@ it('keeps a birthday given on the booking form, and takes the birthday treat as 
             ->and($c('+27825550103')->birth_month)->toBeNull()->and($c('+27825550103')->marketing_consent_at)->toBeNull();
     });
 });
+
+it('takes "Send me news and offers" on the booking form as agreeing to campaigns — only when ticked (Sprint 110)', function () {
+    ($this->subscribe)(['website', 'bookings', 'crm']);
+    $this->postJson($this->site, [...$this->booking, 'news' => true])->assertCreated();
+    $this->postJson($this->site, [...$this->booking, 'starts_at' => '2027-05-03T09:00:00+00:00', 'name' => 'Lerato', 'phone' => '082 555 0102'])->assertCreated();
+    $this->ctx->run($this->glow, function () {
+        $c = fn (string $phone) => Contact::query()->where('phone', $phone)->sole();
+        expect($c('+27825550101')->marketing_consent_source)->toBe('Booking form: news and offers')
+            ->and($c('+27825550102')->marketing_consent_at)->toBeNull();
+    });
+});
