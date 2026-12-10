@@ -186,7 +186,7 @@ export function QuoteFormView({
           <textarea
             id={`${id}-message`}
             name="message"
-            required={kind === 'quote'}
+            required={kind === 'quote' && (p.questions ?? []).length === 0}
             rows={4}
             maxLength={2000}
             className={input}

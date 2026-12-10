@@ -1,4 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
+import { useState } from 'react';
 import { AlertTriangle, Plus, Wrench } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
@@ -23,6 +24,7 @@ interface JobRow {
   quote: string;
   ready_by: string | null;
   late: boolean;
+  find?: string;
 }
 
 interface FollowUp {
@@ -59,6 +61,18 @@ export default function Board({
   followUps,
 }: Props) {
   const pct = (n: number | null) => (n === null ? '—' : `${n}%`);
+  // Sprint 108: find a job by number, registration, name or phone digits; narrow by person or by what needs attention.
+  const [query, setQuery] = useState('');
+  const [person, setPerson] = useState('');
+  const [only, setOnly] = useState<'' | 'late' | 'waiting'>('');
+  const people = [...new Set(jobs.map((j) => j.assigned).filter((a): a is string => !!a))].sort();
+  const q = query.trim().toLowerCase();
+  const shown = jobs.filter(
+    (j) =>
+      (q === '' || (j.find ?? `${j.label} ${j.subject} ${j.customer}`.toLowerCase()).includes(q)) &&
+      (person === '' || (person === '-' ? !j.assigned : j.assigned === person)) &&
+      (only === '' || (only === 'late' ? j.late : j.quote === 'sent')),
+  );
   const nextOf = (stage: string) => {
     const i = stages.findIndex((s) => s.key === stage);
     return i >= 0 ? stages[i + 1] : undefined;
@@ -157,6 +171,61 @@ export default function Board({
             </CardContent>
           </Card>
         )}
+        {jobs.length > 0 && (
+          <div
+            className="flex flex-wrap items-end gap-3"
+            role="search"
+            aria-label={__('Find a job')}
+          >
+            <label className="grid gap-1 text-sm">
+              <span className="font-medium">{__('Find')}</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={__('Job number, registration, name or phone')}
+                className="border-border bg-surface h-10 w-72 max-w-full rounded-lg border px-3"
+              />
+            </label>
+            {canManage && !mine && people.length > 0 && (
+              <label className="grid gap-1 text-sm">
+                <span className="font-medium">{__('Person')}</span>
+                <select
+                  value={person}
+                  onChange={(e) => setPerson(e.target.value)}
+                  className="border-border bg-surface h-10 rounded-lg border px-3"
+                >
+                  <option value="">{__('Everyone')}</option>
+                  <option value="-">{__('Nobody yet')}</option>
+                  {people.map((p) => (
+                    <option key={p} value={p}>
+                      {p}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <div className="flex gap-2" role="group" aria-label={__('Show')}>
+              {(
+                [
+                  ['', __('All')],
+                  ['late', __('Late')],
+                  ['waiting', __('Waiting for the customer’s OK')],
+                ] as const
+              ).map(([key, label]) => (
+                <Button
+                  key={key}
+                  size="sm"
+                  variant={only === key ? 'primary' : 'secondary'}
+                  aria-pressed={only === key}
+                  onClick={() => setOnly(key)}
+                >
+                  {label}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
         {jobs.length === 0 ? (
           <EmptyState
             icon={Wrench}
@@ -169,7 +238,7 @@ export default function Board({
           <div className="-mx-4 overflow-x-auto px-4 pb-2">
             <div className="flex min-w-max gap-4">
               {stages.map((s) => {
-                const here = jobs.filter((j) => j.stage === s.key);
+                const here = shown.filter((j) => j.stage === s.key);
                 return (
                   <section
                     key={s.key}
@@ -185,7 +254,13 @@ export default function Board({
                         <li key={j.id}>
                           <Link
                             href={`${base()}/${j.id}`}
-                            className="border-border bg-surface hover:border-border-strong block rounded-lg border p-3 text-sm"
+                            className={`bg-surface hover:border-border-strong block rounded-lg border p-3 text-sm ${
+                              j.late
+                                ? 'border-danger-7 border-l-danger-9 border-l-4'
+                                : j.quote === 'sent'
+                                  ? 'border-warning-7 border-l-warning-9 border-l-4'
+                                  : 'border-border'
+                            }`}
                           >
                             <span className="flex items-center justify-between gap-2">
                               <span className="font-semibold">{j.subject}</span>
@@ -194,7 +269,9 @@ export default function Board({
                             <span className="text-fg-muted block">{j.customer}</span>
                             <span className="mt-2 flex flex-wrap items-center gap-1.5">
                               {j.late && <Badge tone="danger">{__('Late')}</Badge>}
-                              {j.quote === 'sent' && <Badge tone="info">{__('Quote sent')}</Badge>}
+                              {j.quote === 'sent' && (
+                                <Badge tone="warning">{__('Waiting for OK')}</Badge>
+                              )}
                               {j.quote === 'approved' && (
                                 <Badge tone="success">{__('Approved')}</Badge>
                               )}
