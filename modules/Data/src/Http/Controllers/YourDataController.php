@@ -52,9 +52,14 @@ final class YourDataController
         return back()->with('status', 'We’re building your export. We’ll email you a download link (it works for '.Exporter::HOURS.' hours).');
     }
 
-    public function download(string $export, AuditLog $audit): StreamedResponse
+    public function download(string $export, AuditLog $audit): StreamedResponse|RedirectResponse
     {
-        $e = DataExport::query()->whereKey($export)->where('status', 'ready')->where('expires_at', '>', now())->firstOrFail();
+        $e = DataExport::query()->whereKey($export)->where('status', 'ready')->where('expires_at', '>', now())->first();
+        // Sprint 109: an old or deleted export said "Page not found"; say what happened and where to get a new one.
+        if ($e === null || ! $this->context->disk()->exists((string) $e->path)) {
+            return redirect()->route('tenant.data', ['tenant' => $this->context->current()->handle()])
+                ->with('warning', 'That download link has expired (they work for 24 hours). Make a new export below.');
+        }
         $e->increment('downloads');
         $audit->record('data.export_downloaded', 'data_export', $e->id);
         $name = 'wurk-'.$this->context->current()->handle().'-'.$e->created_at?->format('Y-m-d').'.zip';

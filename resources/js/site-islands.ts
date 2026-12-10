@@ -297,12 +297,16 @@ async function booking(root: HTMLElement): Promise<void> {
   };
   const refreshMembers = () => {
     const service = services.find((s) => s.id === serviceSelect.value);
+    const members = service?.members ?? [];
+    // Sprint 109: with only one person offering the service, they're chosen already ("Anyone" would mean them anyway).
     memberSelect.replaceChildren(
-      el('option', { value: '' }, 'Anyone'),
-      ...(service?.members ?? []).map((m) =>
+      ...(members.length === 1 ? [] : [el('option', { value: '' }, 'Anyone')]),
+      ...members.map((m) =>
         el('option', { value: m.id }, m.registration ? `${m.name} — ${m.registration}` : m.name),
       ),
     );
+    const only = members.length === 1 ? members[0] : undefined;
+    if (only) memberSelect.value = only.id;
   };
   const refreshTimes = async () => {
     chosen = null;

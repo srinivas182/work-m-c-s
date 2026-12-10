@@ -18,6 +18,7 @@ use Wurk\Counter\Contracts\CounterCharges;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\CustomerIdentity;
 use Wurk\Payments\Contracts\Refunds;
+use Wurk\Platform\Contracts\CounterStock;
 use Wurk\Platform\Money\Money;
 use Wurk\Sales\Models\Sale;
 use Wurk\Sales\Support\SaleProblem;
@@ -40,6 +41,8 @@ final class SalesController
         $tz = $this->context->current()->timezone();
 
         return Inertia::render('Sales::Record', [
+            // Sprint 109: the shop's products, so what's sold at the counter comes off stock.
+            'products' => app()->bound(CounterStock::class) ? app(CounterStock::class)->items($limit[0] ?? null) : [],
             'branches' => $this->branches->several() ? array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], $open) : [],
             'methods' => Sales::METHODS,
             'counter' => ['providers' => array_map(fn (string $p) => ['key' => $p, 'name' => CounterCharges::PROVIDERS[$p]], app(CounterCharges::class)->providers()),
@@ -49,7 +52,8 @@ final class SalesController
             'canManage' => Gate::allows('sales.manage'),
             'sales' => $rows->map(fn (Sale $s) => ['id' => $s->id, 'customer' => $names[$s->contact_id ?? ''] ?? 'Customer', 'amount_cents' => $s->amount_cents,
                 'method' => Sales::METHODS[$s->method] ?? $s->method, 'method_key' => $s->method, 'status' => $s->status, 'by' => $s->recorded_by_name, 'refunded_cents' => $s->refunded_cents,
-                'at' => $s->recorded_at->setTimezone($tz)->format('j M, H:i'), 'note' => $s->note])->all(),
+                'at' => $s->recorded_at->setTimezone($tz)->format('j M, H:i'), 'note' => $s->note,
+                'items' => $s->items ? implode(', ', array_map(fn (array $i) => $i['quantity'].' × '.$i['name'], $s->items)) : null])->all(),
         ]);
     }
 
@@ -91,6 +95,9 @@ final class SalesController
             'note' => ['nullable', 'string', 'max:200'],
             'branch_id' => ['nullable', Rule::in($limit ?? $open)],
             'charge_id' => ['nullable', 'string', 'size:26'],
+            'items' => ['nullable', 'array', 'max:50'], // Sprint 109: what was sold
+            'items.*.id' => ['required', 'string', 'max:26'],
+            'items.*.quantity' => ['required', 'integer', 'min:1', 'max:1000'],
         ], ['phone.required_without' => 'Give the customer’s phone or email, so the sale is theirs.', 'email.required_without' => 'Give the customer’s phone or email, so the sale is theirs.',
             'amount.min' => 'Enter the amount paid.']);
         $branch = $d['branch_id'] ?? ($limit[0] ?? ($this->branches->several() ? null : $this->branches->main()));
@@ -107,9 +114,14 @@ final class SalesController
             $qr->assertClaimable($charge, $cents);
         }
         $user = $request->user();
-        $sale = $this->sales->record(['name' => (string) ($d['name'] ?? ''), 'phone' => $d['phone'] ?? null, 'email' => $d['email'] ?? null, 'amount_cents' => $cents,
-            'method' => $d['method'], 'note' => $d['note'] ?? null, 'branch_id' => $branch, 'contact_id' => $proven],
-            (string) $user?->getAuthIdentifier(), $this->who($request), mb_substr((string) $request->userAgent(), 0, 120), Gate::allows('sales.approve'));
+        $items = array_values(array_map(fn (array $i) => ['id' => (string) $i['id'], 'quantity' => (int) $i['quantity']], $d['items'] ?? []));
+        try {
+            $sale = $this->sales->record(['name' => (string) ($d['name'] ?? ''), 'phone' => $d['phone'] ?? null, 'email' => $d['email'] ?? null, 'amount_cents' => $cents,
+                'method' => $d['method'], 'note' => $d['note'] ?? null, 'branch_id' => $branch, 'contact_id' => $proven, 'items' => $items],
+                (string) $user?->getAuthIdentifier(), $this->who($request), mb_substr((string) $request->userAgent(), 0, 120), Gate::allows('sales.approve'));
+        } catch (\DomainException $e) {
+            throw ValidationException::withMessages(['items' => $e->getMessage()]);
+        }
         if ($charge !== null) {
             $qr->claim($charge, $cents, 'sale', $sale->id);
         }
