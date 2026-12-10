@@ -51,5 +51,6 @@ return [
         '1.0.0-rc.32' => ['website:install-templates'], // Sprint 62: security (armed response, guarding, installations) rebuilt in the Signature look
         '1.0.0-rc.33' => ['website:install-templates'], // Sprint 63: transport & logistics (shuttles & tours, couriers & removals, freight) rebuilt in the Signature look
         '1.0.0-rc.34' => ['website:install-templates'], // Sprint 64: agriculture (family farm, agri supplies, co-operative) rebuilt in the Signature look — every category is now Signature
+        '1.0.0-rc.35' => ['website:install-templates', 'website:footer-links'], // Sprints 105–110: "Track my job" and "My account" in footers (new sites and existing ones), a street address on on-site quote forms
     ],
 ];

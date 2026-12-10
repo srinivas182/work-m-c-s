@@ -22,6 +22,13 @@ interface SaleRow {
   refunded_cents: number;
   at: string;
   note: string | null;
+  items?: string | null;
+}
+interface Product {
+  id: string;
+  name: string;
+  price_cents: number;
+  stock: number | null;
 }
 interface Props {
   branches: { id: string; name: string }[];
@@ -31,6 +38,7 @@ interface Props {
   canManage: boolean;
   sales: SaleRow[];
   counter: { providers: { key: string; name: string }[]; tap: string | null };
+  products?: Product[];
 }
 
 export default function RecordSale({
@@ -41,6 +49,7 @@ export default function RecordSale({
   canManage,
   sales,
   counter,
+  products = [],
 }: Props) {
   const base = window.location.pathname.replace(/\/$/, '');
   const errors = (usePage().props.errors ?? {}) as Record<string, string | undefined>;
@@ -54,7 +63,22 @@ export default function RecordSale({
     branch_id: branches[0]?.id ?? '',
     customer_code: '',
     charge_id: '',
+    items: [] as { id: string; quantity: number }[],
   });
+  // Sprint 109: what they bought, from the shop's products — the amount follows, and stock comes off.
+  const [pick, setPick] = useState('');
+  const lineTotal = (items: { id: string; quantity: number }[]) =>
+    items.reduce(
+      (t, l) => t + (products.find((p) => p.id === l.id)?.price_cents ?? 0) * l.quantity,
+      0,
+    );
+  const setItems = (items: { id: string; quantity: number }[]) => {
+    form.setData((d) => ({
+      ...d,
+      items,
+      amount: items.length > 0 ? (lineTotal(items) / 100).toFixed(2) : d.amount,
+    }));
+  };
   // Sprint 40: a QR for the exact amount when the customer pays with SnapScan or Zapper.
   const [charge, setCharge] = useState<Charge | null>(null);
   const [qrError, setQrError] = useState<string | null>(null);
@@ -280,6 +304,99 @@ export default function RecordSale({
                     onChange={(e) => form.setData('email', e.target.value)}
                   />
                 </Field>
+                {products.length > 0 && (
+                  <fieldset className="grid gap-2 sm:col-span-2">
+                    <legend className="mb-1 text-sm font-medium">
+                      {__('What did they buy? (optional — stock comes off)')}
+                    </legend>
+                    <div className="flex flex-wrap gap-2">
+                      <select
+                        aria-label={__('Product')}
+                        className="border-border bg-bg h-10 min-w-0 flex-1 rounded-md border px-3 text-sm"
+                        value={pick}
+                        onChange={(e) => setPick(e.target.value)}
+                      >
+                        <option value="">{__('Choose a product')}</option>
+                        {products.map((p) => (
+                          <option
+                            key={p.id}
+                            value={p.id}
+                            disabled={p.stock !== null && p.stock <= 0}
+                          >
+                            {p.name} · {rand(p.price_cents)}
+                            {p.stock !== null ? ` · ${p.stock} ${__('in stock')}` : ''}
+                          </option>
+                        ))}
+                      </select>
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        disabled={pick === ''}
+                        onClick={() => {
+                          const have = form.data.items.find((l) => l.id === pick);
+                          setItems(
+                            have
+                              ? form.data.items.map((l) =>
+                                  l.id === pick ? { ...l, quantity: l.quantity + 1 } : l,
+                                )
+                              : [...form.data.items, { id: pick, quantity: 1 }],
+                          );
+                          setPick('');
+                        }}
+                      >
+                        {__('Add')}
+                      </Button>
+                    </div>
+                    {form.data.items.length > 0 && (
+                      <ul className="grid gap-1 text-sm" aria-label={__('Items in this sale')}>
+                        {form.data.items.map((l) => {
+                          const p = products.find((x) => x.id === l.id);
+                          return (
+                            <li key={l.id} className="flex items-center gap-2">
+                              <input
+                                type="number"
+                                min={1}
+                                aria-label={__('Quantity of :name', { name: p?.name ?? '' })}
+                                className="border-border bg-bg h-8 w-16 rounded-md border px-2"
+                                value={l.quantity}
+                                onChange={(e) =>
+                                  setItems(
+                                    form.data.items.map((x) =>
+                                      x.id === l.id
+                                        ? {
+                                            ...x,
+                                            quantity: Math.max(1, Number(e.target.value) || 1),
+                                          }
+                                        : x,
+                                    ),
+                                  )
+                                }
+                              />
+                              <span className="flex-1">{p?.name}</span>
+                              <span>{rand((p?.price_cents ?? 0) * l.quantity)}</span>
+                              <Button
+                                type="button"
+                                size="sm"
+                                variant="ghost"
+                                aria-label={__('Remove :name', { name: p?.name ?? '' })}
+                                onClick={() =>
+                                  setItems(form.data.items.filter((x) => x.id !== l.id))
+                                }
+                              >
+                                ×
+                              </Button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                    {(form.errors as Record<string, string | undefined>).items && (
+                      <p role="alert" className="text-danger text-sm">
+                        {(form.errors as Record<string, string | undefined>).items}
+                      </p>
+                    )}
+                  </fieldset>
+                )}
                 <Field
                   label={__('Amount paid (:currency)', { currency: currencySymbol() })}
                   error={form.errors.amount}
@@ -405,6 +522,7 @@ export default function RecordSale({
                 <li key={s.id} className="border-border grid gap-2 rounded-lg border p-3 text-sm">
                   <div className="flex flex-wrap items-center gap-2">
                     <strong>{s.customer}</strong> {rand(s.amount_cents)} · {s.method} · {s.at}{' '}
+                    {s.items ? `· ${s.items} ` : ''}
                     {__('· by')} {s.by}
                     {s.status === 'pending' && <Badge tone="warning">{__('Needs approval')}</Badge>}
                     {s.status === 'declined' && <Badge tone="neutral">{__('Declined')}</Badge>}

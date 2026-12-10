@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -17,6 +18,7 @@ use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\SendResult;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Reviews\Mail\ReviewRequestMail;
 use Wurk\Reviews\Models\Review;
 use Wurk\Reviews\Models\ReviewRequest;
 use Wurk\Reviews\Support\Reviews;
@@ -156,4 +158,14 @@ it('asks about real appointments once their time has passed — not cancelled on
     $this->visits = [];
     expect(($this->in)(fn () => app(Reviews::class)->askDue()))->toBe(1)
         ->and($this->messenger->sms[0][1])->toContain('How was your Knotless braids?');
+});
+
+it('asks by email when there’s no phone, or SMS isn’t on (Sprint 110)', function () {
+    Mail::fake();
+    $this->visits[] = ['key' => 'booking:9', 'kind' => 'booking', 'title' => 'Colour', 'customer' => 'Lerato Dube', 'phone' => null, 'email' => 'lerato@example.com',
+        'finished_at' => now()->subHours(3)->utc()->toIso8601String()];
+    expect(($this->in)(fn () => app(Reviews::class)->askDue()))->toBe(1)
+        ->and(($this->in)(fn () => ReviewRequest::query()->sole()->channel))->toBe('email');
+    Mail::assertSent(ReviewRequestMail::class, fn ($m) => $m->hasTo('lerato@example.com')
+        && $m->subjectLine === 'How was your visit to Glow Salon?' && str_contains($m->body, 'How was your Colour?'));
 });

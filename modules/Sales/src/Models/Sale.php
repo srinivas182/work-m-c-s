@@ -16,6 +16,7 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property int $amount_cents
  * @property string $method
  * @property string|null $note
+ * @property list<array{id: string, name: string, quantity: int, price_cents: int}>|null $items what was sold (109)
  * @property string $status
  * @property string $recorded_by
  * @property string $recorded_by_name
@@ -37,6 +38,6 @@ final class Sale extends Model
 
     protected function casts(): array
     {
-        return ['amount_cents' => 'integer', 'refunded_cents' => 'integer', 'recorded_at' => 'datetime', 'decided_at' => 'datetime', 'settled_at' => 'datetime'];
+        return ['amount_cents' => 'integer', 'refunded_cents' => 'integer', 'recorded_at' => 'datetime', 'decided_at' => 'datetime', 'settled_at' => 'datetime', 'items' => 'array'];
     }
 }

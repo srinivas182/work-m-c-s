@@ -50,6 +50,8 @@ final class JobsController
                 'assigned' => $j->assigned_to !== null ? ($names[$j->assigned_to] ?? '—') : null, 'quote' => $j->quote_status,
                 'ready_by' => $j->ready_by?->setTimezone($this->context->current()->timezone())->isoFormat('ddd D MMM HH:mm'),
                 'late' => $j->ready_by !== null && $j->ready_by->isPast() && ! in_array($j->stage, ['ready', 'done'], true),
+                // Sprint 108: what the board's search looks in (registration and other details, the phone's last digits).
+                'find' => mb_strtolower(implode(' ', [$j->label(), $j->subject, $j->customer_name, substr((string) $j->customer_phone, -4), ...array_values((array) $j->details)])),
             ])->values(),
         ]);
     }
@@ -269,6 +271,8 @@ final class JobsController
     /** @return list<array{id: string, name: string}> */
     private function teamOptions(): array
     {
-        return array_values(array_map(fn (array $m) => ['id' => $m['identity_id'], 'name' => $m['name']], array_filter($this->team->roster(), fn (array $m) => $m['active'])));
+        // Sprint 108: someone whose role can't open jobs is shown as such, so a job isn't given to a person who can't see it.
+        return array_values(array_map(fn (array $m) => ['id' => $m['identity_id'], 'name' => Jobs::canWork($m['identity_id']) ? $m['name'] : $m['name'].' '.__('(role can’t open jobs)')],
+            array_filter($this->team->roster(), fn (array $m) => $m['active'] && $m['identity_id'] !== '')));
     }
 }

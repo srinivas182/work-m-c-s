@@ -45,6 +45,7 @@ final readonly class SiteBuilder
                 ])->id;
             }
             $site->update(['menus' => [...$site->menus, ...self::menusWithPageIds((array) $definition['menus'], $ids)]]);
+            app(FooterLinks::class)->add($site->refresh()); // Track my job, My account (108, 110)
 
             return $site;
         });

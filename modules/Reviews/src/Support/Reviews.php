@@ -6,6 +6,7 @@ namespace Wurk\Reviews\Support;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Validation\ValidationException;
 use Throwable;
@@ -18,6 +19,7 @@ use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\PublicReviews;
 use Wurk\Platform\Events\ReviewsChanged;
 use Wurk\Regions\Contracts\Countries;
+use Wurk\Reviews\Mail\ReviewRequestMail;
 use Wurk\Reviews\Models\GoogleProfile;
 use Wurk\Reviews\Models\Review;
 use Wurk\Reviews\Models\ReviewRequest;
@@ -78,15 +80,20 @@ final class Reviews implements PublicReviews
         $asked = 0;
         foreach ($this->visits->between($now->subHours(self::WITHIN_HOURS), $now->subHours(self::AFTER_HOURS)) as $visit) {
             $phone = $this->phone($visit['phone']);
-            if ($phone === null || ReviewRequest::query()->where('visit_key', $visit['key'])->exists()) {
+            // Sprint 110: a customer with only an email is asked by email (they had no way to be asked before).
+            $email = filter_var($visit['email'] ?? null, FILTER_VALIDATE_EMAIL) !== false ? (string) $visit['email'] : null;
+            if (($phone === null && $email === null) || ReviewRequest::query()->where('visit_key', $visit['key'])->exists()) {
                 continue;
             }
-            if ($this->stopped($phone) || ReviewRequest::query()->where('phone', $phone)->where('sent_at', '>=', $now->subDays(self::QUIET_DAYS))->exists()) {
+            if ($phone !== null && ($this->stopped($phone) || ReviewRequest::query()->where('phone', $phone)->where('sent_at', '>=', $now->subDays(self::QUIET_DAYS))->exists())) {
                 continue;
             }
             $request = ReviewRequest::query()->create(['visit_key' => $visit['key'], 'kind' => $visit['kind'], 'title' => mb_substr($visit['title'], 0, 120),
                 'customer_name' => mb_substr($visit['customer'], 0, 120), 'phone' => $phone, 'channel' => 'none']);
-            $channel = $this->send($request);
+            $channel = $phone !== null ? $this->send($request) : 'none';
+            if ($channel === 'none' && $email !== null) {
+                $channel = $this->email($request, $email);
+            }
             $request->update(['channel' => $channel, 'sent_at' => $channel === 'none' ? null : now()]);
             $asked += $channel === 'none' ? 0 : 1;
         }
@@ -222,6 +229,23 @@ final class Reviews implements PublicReviews
         try {
             return $this->messenger->sms($phone, (string) $text, 'review_request')->ok ? 'sms' : 'none';
         } catch (InsufficientCredits) {
+            return 'none';
+        }
+    }
+
+    /** Sprint 110: the same question by email, when WhatsApp and SMS can't reach them (free). */
+    private function email(ReviewRequest $request, string $email): string
+    {
+        $first = (string) (preg_split('/\s+/', trim($request->customer_name))[0] ?? '');
+        $business = $this->context->current()->displayName();
+        try {
+            Mail::to($email)->send(new ReviewRequestMail(__('How was your visit to :business?', ['business' => $business]),
+                (string) __("Hi :name,\n\nThank you for choosing :business. How was your :what? It takes a few seconds:\n:link\n\nThank you!", ['name' => $first, 'business' => $business, 'what' => $request->title, 'link' => $this->link($request)])));
+
+            return 'email';
+        } catch (Throwable $e) {
+            report($e);
+
             return 'none';
         }
     }

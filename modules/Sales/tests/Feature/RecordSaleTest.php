@@ -20,6 +20,10 @@ use Wurk\Referrals\Support\Attribution;
 use Wurk\Referrals\Support\Commissions;
 use Wurk\Sales\Digest\SalesDigest;
 use Wurk\Sales\Models\Sale;
+use Wurk\Sales\Support\Sales;
+use Wurk\Shop\Models\Product;
+use Wurk\Shop\Models\Variant;
+use Wurk\Shop\Support\BranchStock;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -159,5 +163,28 @@ it('puts sales waiting for approval in the owner’s evening summary, answerable
             ->and($digest->decide($requests[1]['id'], false, $this->people['owner']->id, 'Thandi'))->toBe('The R2 000.00 sale is declined.')
             ->and(fn () => $digest->decide($requests[0]['id'], false, $this->people['owner']->id, 'Thandi'))->toThrow(OwnerDigestRefused::class, 'already been decided')
             ->and($digest->figures(CarbonImmutable::now()->startOfDay())['received_cents'])->toBe(150000);
+    });
+});
+
+it('takes what was sold at the counter off the branch’s stock, refuses more than is left, and puts it back when declined (Sprint 109)', function () {
+    [$variant] = ($this->in)(function () {
+        $p = Product::query()->create(['name' => 'T-shirt', 'slug' => 't-shirt', 'status' => 'published', 'options' => ['Size']]);
+        $v = Variant::query()->create(['product_id' => $p->id, 'position' => 0, 'label' => 'M', 'values' => ['Size' => 'M'], 'price_cents' => 29900, 'stock' => null]);
+        app(BranchStock::class)->set($v, [$this->main => 3]);
+
+        return [$v->fresh()];
+    });
+    $this->actingAs($this->people['owner'])->get($this->url)->assertInertia(fn ($p) => $p->where('products.0.name', 'T-shirt — M')->where('products.0.stock', 3));
+
+    $this->actingAs($this->people['till'])->post($this->url, [...$this->sale, 'amount' => '598', 'branch_id' => $this->main, 'items' => [['id' => $variant->id, 'quantity' => 2]]])
+        ->assertSessionHas('status', 'Sale recorded.');
+    $this->actingAs($this->people['till'])->post($this->url, [...$this->sale, 'amount' => '598', 'branch_id' => $this->main, 'items' => [['id' => $variant->id, 'quantity' => 2]]])
+        ->assertSessionHasErrors(['items' => 'Only 1 of “T-shirt — M” left in stock.']);
+    ($this->in)(function () use ($variant) {
+        expect(app(BranchStock::class)->at($variant->fresh(), $this->main))->toBe(1)
+            ->and(Sale::query()->sole()->items)->toBe([['id' => $variant->id, 'name' => 'T-shirt — M', 'quantity' => 2, 'price_cents' => 29900]]);
+        Sale::query()->update(['status' => 'pending']); // over the approval limit
+        app(Sales::class)->decline(Sale::query()->sole(), $this->people['owner']->id, 'Owner');
+        expect(app(BranchStock::class)->at($variant->fresh(), $this->main))->toBe(3);
     });
 });

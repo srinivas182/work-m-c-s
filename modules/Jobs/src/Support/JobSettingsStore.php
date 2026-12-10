@@ -32,6 +32,15 @@ final readonly class JobSettingsStore
         return $saved ?? $this->onByDefault();
     }
 
+    /** Sprint 108: whether this business's jobs are at the customer's place (cleaning, trades, security), not brought in. */
+    public function onSite(): bool
+    {
+        return in_array($this->facts->category(), self::ON_SITE, true);
+    }
+
+    /** Industries whose jobs are done at the customer's place. */
+    public const ON_SITE = ['trades-home', 'cleaning', 'security'];
+
     public function onByDefault(): bool
     {
         return in_array($this->facts->category(), self::INDUSTRIES, true) || in_array($this->facts->template(), self::TEMPLATES, true);
@@ -91,7 +100,7 @@ final readonly class JobSettingsStore
     public static function defaults(?string $category): array
     {
         $workshop = in_array($category, ['car-mechanics', 'car-wash'], true);
-        $onSite = in_array($category, ['trades-home', 'cleaning', 'security'], true);
+        $onSite = in_array($category, self::ON_SITE, true);
 
         return [
             ['key' => 'received', 'label' => $onSite ? 'Request received' : 'Booked in', 'tell' => true],

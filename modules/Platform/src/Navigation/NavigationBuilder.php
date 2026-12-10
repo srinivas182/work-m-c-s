@@ -33,6 +33,7 @@ final readonly class NavigationBuilder
     public function build(Request $request): array
     {
         $items = [];
+        $routes = []; // each item's route name, by position (Sprint 108)
         $placed = self::placed();
         foreach ($this->app->getProviders(ModuleServiceProvider::class) as $provider) {
             if (! $provider instanceof ModuleServiceProvider) {
@@ -72,6 +73,7 @@ final readonly class NavigationBuilder
                 $href = $this->url->route($entry['route'], [], false);
                 // Sprint 67: config/navigation.php decides the group and the place; otherwise the module's own choice.
                 [$section, $order] = $placed[$entry['route']] ?? [$entry['section'] ?? 'Main', 100_000 + ($entry['order'] ?? 100)];
+                $routes[count($items)] = $entry['route'];
                 $items[] = new NavigationItem(
                     label: __($entry['label']), // the person's language (24.1)
                     href: $href,
@@ -80,6 +82,17 @@ final readonly class NavigationBuilder
                     order: $order,
                     active: $request->routeIs($entry['route'], $entry['route'].'.*'),
                 );
+            }
+        }
+
+        // Sprint 108: on Job settings (tenant.jobs.settings) only that item is current, not Jobs (tenant.jobs) as well:
+        // the most specific active route wins.
+        $exact = array_keys(array_filter($routes, fn (string $r, int $i) => $items[$i]->active && $request->routeIs($r), ARRAY_FILTER_USE_BOTH));
+        if ($exact !== []) {
+            foreach ($items as $i => $item) {
+                if ($item->active && ! in_array($i, $exact, true)) {
+                    $items[$i] = new NavigationItem($item->label, $item->href, $item->icon, $item->section, $item->order, false);
+                }
             }
         }
 

@@ -193,7 +193,8 @@ it('finds a booking made elsewhere only with a code sent to the booking’s own 
     expect(fn () => ($this->run)('confirm_booking_code', ['code' => $code]))->toThrow(ReceptionistRefused::class, 'no code waiting'); // used once
 
     // With credits, by SMS to the booking's number; a few codes an hour at most.
-    ($this->in)(fn () => app(CreditWallet::class)->grant('purchase', 5000, 'buy:1', 'Purchase'));
+    // (Enough for the WhatsApp confirmation a phone-only booking now gets too, Sprint 110.)
+    ($this->in)(fn () => app(CreditWallet::class)->grant('purchase', 50000, 'buy:1', 'Purchase'));
     ($this->run)('find_booking', ['phone' => '082 555 0101'], 'conv-3');
     expect($sms->sent)->toHaveCount(0); // that booking is cancelled now: nothing upcoming
     $again = ($this->in)(fn () => app(Booker::class)->book($this->braids, CarbonImmutable::parse('2027-05-03 10:00', 'Africa/Johannesburg'), ['name' => 'Sipho', 'phone' => '082 555 0101']));

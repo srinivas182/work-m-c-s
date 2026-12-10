@@ -23,6 +23,7 @@ use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
+use Wurk\Platform\Contracts\CounterStock;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -60,6 +61,7 @@ use Wurk\Shop\Support\OrderMessages;
 use Wurk\Shop\Support\OrderPayments;
 use Wurk\Shop\Support\OrderStatusChanged;
 use Wurk\Shop\Support\ShopCatalog;
+use Wurk\Shop\Support\ShopCounterStock;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\ProductCatalog;
 
@@ -73,6 +75,7 @@ final class ShopServiceProvider extends ModuleServiceProvider
                 $t->define($key, $def); // Settings → Messages
             }
         });
+        $this->app->bind(CounterStock::class, ShopCounterStock::class); // 109: products sold at the counter
         $this->app->bind(ProductCatalog::class, ShopCatalog::class); // the website's shop sections read this
     }
 

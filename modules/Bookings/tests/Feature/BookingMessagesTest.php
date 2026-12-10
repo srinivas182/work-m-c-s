@@ -116,3 +116,13 @@ it('uses the registered WhatsApp template with parameters in order', function ()
     ($this->send)('cancelled');
     expect($this->messenger->sent[0])->toBe(['whatsapp', 'wurk_booking_cancelled', ['Sipho', 'Knotless braids', 'Glow Salon', 'Mon 3 May, 09:00']]);
 });
+
+it('sends a customer who gave only a phone number their confirmation by WhatsApp (Sprint 109)', function () {
+    ($this->in)(function () {
+        app(CreditWallet::class)->grant('purchase', 10000, 'buy:1', 'Purchase');
+        $this->booking->update(['customer_email' => null]);
+    });
+    ($this->send)();
+    expect($this->messenger->sent)->toHaveCount(1)->and($this->messenger->sent[0][0])->toBe('whatsapp')
+        ->and(($this->record)())->toBe(['channel' => 'whatsapp', 'status' => 'sent', 'detail' => null]);
+});

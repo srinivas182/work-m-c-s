@@ -58,6 +58,10 @@ final readonly class BookingMessages
         $vars = $this->vars($booking, $kind);
         $phone = self::international((string) $booking->customer_phone);
         $locale = app(ContactBook::class)->locale($booking->customer_phone, $booking->customer_email); // the customer's language (24.2)
+        // Sprint 109: a customer who gave only a phone number still hears from the business — by WhatsApp, else SMS.
+        if ($channel === 'email' && $phone !== '' && filter_var($booking->customer_email, FILTER_VALIDATE_EMAIL) === false) {
+            $channel = collect(['whatsapp', 'sms'])->first(fn (string $c) => $this->messenger->channelActive($c)) ?? 'email';
+        }
 
         $outcome = ['channel' => null, 'status' => 'failed', 'detail' => null];
         // 21.5: an appointment's reminder comes from the business's own WhatsApp number, with Confirm / Move / Cancel,
@@ -81,6 +85,10 @@ final readonly class BookingMessages
                 }
             } catch (InsufficientCredits $e) {
                 $outcome['detail'] = 'Fell back to email: '.($e instanceof SpendingLimitReached ? 'spending limit reached' : 'not enough credits');
+            } catch (Throwable $e) { // Sprint 110: a provider that can't send never stops the booking
+                report($e);
+                $this->wallet->refund($charge, 'Message not delivered');
+                $outcome['detail'] = "Fell back to email: the {$channel} didn’t send";
             }
         } elseif ($channel !== 'email') {
             $outcome['detail'] = $phone === '' ? 'Fell back to email: no phone number' : "Fell back to email: {$channel} isn’t available";

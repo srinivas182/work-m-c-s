@@ -151,7 +151,7 @@ export default function Menus({ menus, pages, limits, base }: Props) {
   const section = (where: Where, title: string, description: string) => {
     const items = data[where];
     return (
-      <Card>
+      <Card role="region" aria-label={title}>
         <CardHeader>
           <CardTitle>{title}</CardTitle>
           <CardDescription>{description}</CardDescription>
