@@ -168,7 +168,37 @@ final readonly class WebsiteSetupStep implements SetupStep
         $category = collect($catalogue)->firstWhere('key', $brief['category']) ?? $catalogue[0]
             ?? throw new \RuntimeException('No website designs are installed.');
 
-        return [['key' => $category['key'], 'name' => $category['name']], ['key' => $category['templates'][0]['key'], 'name' => $category['templates'][0]['name']]];
+        return [['key' => $category['key'], 'name' => $category['name']], self::closest($category['templates'], $brief)];
+    }
+
+    /**
+     * Sprint 112 (S-02): the design whose name and description share the most words with what the owner said they do —
+     * a salon doing cuts and colour got the braids design, with braids and bridal pages it doesn't offer. The first
+     * design when nothing matches.
+     *
+     * @param  list<array{key: string, name: string, description: string|null}>  $templates
+     * @param  array<string, mixed>  $brief
+     * @return array{key: string, name: string}
+     */
+    public static function closest(array $templates, array $brief): array
+    {
+        $words = fn (string $text): array => array_values(array_unique(array_filter(
+            preg_split('/[^a-z]+/', mb_strtolower($text)) ?: [],
+            fn (string $w) => mb_strlen($w) >= 4 && ! in_array($w, ['signature', 'with', 'from', 'their', 'your', 'that', 'this', 'full', 'screen', 'site', 'page', 'pages', 'online', 'booking', 'photo', 'photos', 'house', 'light'], true),
+        )));
+        $said = $words(implode(' ', [(string) ($brief['what'] ?? ''), ...array_map(fn ($s) => (string) ($s['name'] ?? ''), (array) ($brief['services'] ?? []))]));
+        $stem = fn (string $w) => rtrim($w, 's');
+        $said = array_map($stem, $said);
+        $best = $templates[0];
+        $bestScore = 0;
+        foreach ($templates as $t) {
+            $score = count(array_intersect($said, array_map($stem, $words($t['name'].' '.($t['description'] ?? '')))));
+            if ($score > $bestScore) {
+                [$best, $bestScore] = [$t, $score];
+            }
+        }
+
+        return ['key' => $best['key'], 'name' => $best['name']];
     }
 
     /**
