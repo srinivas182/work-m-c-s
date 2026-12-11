@@ -157,13 +157,51 @@ SMS and WhatsApp messages with no provider are **written to the log** instead of
 
 | Task                                      | Command                                                                                                 |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Deploy the latest `main` (backs up first) | `scripts/vps update` (another branch: `WURK_BRANCH=develop scripts/vps update`)                         |
+| Deploy the latest `main` (backs up first) | Automatic after every merge (below), or `scripts/vps update` (another branch: `WURK_BRANCH=develop …`)  |
 | Is everything running?                    | `scripts/vps status`                                                                                    |
 | Logs                                      | `scripts/vps logs` or `scripts/vps logs web worker`                                                     |
 | An artisan command                        | `scripts/vps artisan about`                                                                             |
 | Back up now                               | `scripts/vps backup`. Dumps the three databases and the files to `docker/vps/backups/` and keeps 7 days |
 | Restart everything                        | `scripts/vps restart`                                                                                   |
 | Stop (data is kept)                       | `scripts/vps down`                                                                                      |
+
+### Auto-deploy after every merge to main
+
+Once set up, nobody runs `scripts/vps update` by hand: every merge to `main` deploys itself, the same way the other
+projects do (`.github/workflows/deploy-test.yml`). GitHub builds the image and pushes it to its container registry;
+the server only pulls it, so the 5–10 minute build no longer runs on this VPS. On the server,
+`scripts/vps deploy` moves the code to the merged commit, backs up, migrates, runs the release steps and checks
+health. If the check fails, it goes back to the previous image (the backup taken just before has the data).
+
+Set up once (about 10 minutes):
+
+1. **On the server**, as the user that runs Docker and owns `/opt/wurk-test` (the one you use for `scripts/vps`),
+   make a key for GitHub to log in with. Never copy it anywhere but the GitHub secret:
+
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/wurk_actions -N "" -C "github actions deploy"
+   cat ~/.ssh/wurk_actions.pub >> ~/.ssh/authorized_keys
+   cat ~/.ssh/wurk_actions        # the PRIVATE key: paste it into the secret below, then delete this file
+   rm ~/.ssh/wurk_actions
+   ```
+
+   Optional, to pin the server's identity: from your own computer run `ssh-keyscan -p 22 <server address>` and keep
+   the output for `DEPLOY_KNOWN_HOSTS`.
+
+   If a firewall (CSF on cPanel servers) only lets known addresses in on SSH, allow GitHub's Actions runners, or
+   use a port that's open to them.
+
+2. **In GitHub**, open the repository → **Settings → Secrets and variables → Actions**:
+   - **Secrets:** `DEPLOY_SSH_KEY` (the private key from step 1); optionally `DEPLOY_KNOWN_HOSTS`.
+   - **Variables:** `DEPLOY_HOST` (the server's IP address or host name). Only if they differ from the defaults:
+     `DEPLOY_USER` (root), `DEPLOY_PORT` (22), `DEPLOY_PATH` (/opt/wurk-test), `DEPLOY_URL`
+     (https://wurkafrica.com).
+
+3. **Try it:** **Actions → Deploy to test server → Run workflow**. The log shows each step. When it finishes,
+   **Admin → System** shows the new version.
+
+Until `DEPLOY_HOST` is set the workflow skips itself. To deploy by hand as before, `scripts/vps update` still works;
+`scripts/vps deploy <commit> <image>` is what GitHub runs. Changes only to docs or `.md` files don't deploy.
 
 **Nightly backup:** add it to the Docker user's crontab (`crontab -e`):
 

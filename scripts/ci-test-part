@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints the test folders (or files) for one part of the MySQL test run (CI splits it in eight).
+# Prints the test folders (or files) for one part of the MySQL test run (CI splits it in nine).
 # Parts 1-4, 6 and 7 are explicit lists of database-heavy modules; part 5 is everything else — so a new module
 # is always tested (it lands in part 5), and no test can be left out of every part.
 # Five parts (14.8a): each ran 5-6.5 min normally, so a slow runner (+3 min) pushed one past 10 three times.
@@ -21,6 +21,7 @@ website_files() { # $1 = in | out (of WEBSITE_PART8)
 }
 PART6=(Tenancy Crm Portal) # Portal from part 7 (v0.27.0); Support to part 1 (17.1: part 6 took 11.5 min). Agents to part 5, "everything else" (26.3: part 6 took 11.8 min on a slow runner; part 5 took 5.5). # Money to part 8 (25.4: part 6 reached 12 min on a slow runner; part 8 took 4 min). # Tenancy on its own (18.4b): moves, restores and rollouts migrate several MySQL shards per test (~6 min); part 3 with it passed 12 min. Agents, Crm from part 5 (10.5 min) to part 6 (4.5 min) — 21.2
 PART4=(Payments Billing Agents) # Agents from part 5 (v0.27.0: part 5 was cancelled at 12 min on a slow runner, 10 normally; part 4 took 5). Shop to part 8 (26.4). Before: money and the shop (Shop from part 2, 24.4); Shop to part 7 and Credits to part 5 (v0.23.0: part 4 reached 12 min on a slow runner with Sprint 22's payment tests)
+PART9=(Jobs Plans Reviews Regulars Ideas Growth) # from part 5 (Dec 2026: part 5 took 15 min, then was cancelled at 20 twice)
 in_list() { local x="$1"; shift; for y in "$@"; do [[ "$x" == "$y" ]] && return 0; done; return 1; }
 case "${1:-}" in
   1) for m in "${PART1[@]}"; do
@@ -33,8 +34,9 @@ case "${1:-}" in
   4) for m in "${PART4[@]}"; do [[ -d "modules/$m/tests" ]] && echo "modules/$m/tests"; done ;;
   6) for m in "${PART6[@]}"; do [[ -d "modules/$m/tests" ]] && echo "modules/$m/tests"; done ;;
   7) for m in "${PART7[@]}"; do [[ -d "modules/$m/tests" ]] && echo "modules/$m/tests"; done ;;
+  9) for m in "${PART9[@]}"; do [[ -d "modules/$m/tests" ]] && echo "modules/$m/tests"; done ;;
   5) echo tests
      for d in modules/*/tests; do m="${d#modules/}"; m="${m%/tests}"
-       in_list "$m" "${PART1[@]}" || in_list "$m" "${PART2[@]}" || in_list "$m" "${PART3[@]}" || in_list "$m" "${PART4[@]}" || in_list "$m" "${PART6[@]}" || in_list "$m" "${PART7[@]}" || in_list "$m" "${PART8[@]}" || echo "$d"; done ;;
-  *) echo "usage: $0 1|2|3|4|5|6|7|8" >&2; exit 2 ;;
+       in_list "$m" "${PART1[@]}" || in_list "$m" "${PART2[@]}" || in_list "$m" "${PART3[@]}" || in_list "$m" "${PART4[@]}" || in_list "$m" "${PART6[@]}" || in_list "$m" "${PART7[@]}" || in_list "$m" "${PART8[@]}" || in_list "$m" "${PART9[@]}" || echo "$d"; done ;;
+  *) echo "usage: $0 1|2|3|4|5|6|7|8|9" >&2; exit 2 ;;
 esac

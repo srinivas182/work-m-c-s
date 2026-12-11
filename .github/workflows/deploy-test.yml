@@ -1,0 +1,120 @@
+# Auto-deploy to the test server (the Docker VPS, wurkafrica.com) after every merge to main — the same way the
+# other projects deploy. Code reaches main only with CI green on its pull request (CI doesn't run again on main).
+#
+#   1. Builds the production image on GitHub and pushes it to GitHub's container registry
+#      (ghcr.io/<owner>/<repo>:<commit> and :test).
+#   2. Over SSH, runs `scripts/vps deploy <commit> <image>` on the server: moves the code to that commit, pulls the
+#      image, backs up, migrates, runs the release steps and checks health — going back to the previous image if the
+#      check fails. The server never builds (no 5–10 minutes of CPU taken from the other project on it).
+#
+# Also by hand: Actions → Deploy to test server → Run workflow (e.g. to redeploy after fixing a secret).
+# Off until DEPLOY_HOST is set, so forks and an unset-up repository don't fail.
+#
+# Set up once (docs/deployment/vps-testing.md, "Auto-deploy"):
+#   Variables  DEPLOY_HOST (the server's address), DEPLOY_USER (default root), DEPLOY_PORT (default 22),
+#              DEPLOY_PATH (default /opt/wurk-test), DEPLOY_URL (default https://wurkafrica.com, checked at the end)
+#   Secrets    DEPLOY_SSH_KEY (a private key whose public half is in that user's ~/.ssh/authorized_keys),
+#              DEPLOY_KNOWN_HOSTS (optional: `ssh-keyscan -p <port> <host>`, pins the server's key)
+name: Deploy to test server
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-test-server # one at a time; a newer merge waits for the running deploy, never cuts it off
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the image
+    if: vars.DEPLOY_HOST != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+      commit: ${{ steps.meta.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: meta
+        run: |
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}:$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "latest=ghcr.io/${GITHUB_REPOSITORY,,}:test" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: docker/production/Dockerfile
+          build-args: WURK_COMMIT=${{ steps.meta.outputs.short }}
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image }}
+            ${{ steps.meta.outputs.latest }}
+          cache-from: type=gha,scope=wurk-prod
+          cache-to: type=gha,scope=wurk-prod,mode=max
+
+  deploy:
+    name: Deploy to the test server
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: test-server
+    permissions:
+      contents: read
+      packages: read
+    env:
+      HOST: ${{ vars.DEPLOY_HOST }}
+      USER_NAME: ${{ vars.DEPLOY_USER || 'root' }}
+      PORT: ${{ vars.DEPLOY_PORT || '22' }}
+      APP_PATH: ${{ vars.DEPLOY_PATH || '/opt/wurk-test' }}
+      URL: ${{ vars.DEPLOY_URL || 'https://wurkafrica.com' }}
+    steps:
+      - name: SSH key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          [ -n "$DEPLOY_SSH_KEY" ] || { echo "::error::Add the DEPLOY_SSH_KEY secret first (docs/deployment/vps-testing.md, Auto-deploy)."; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          if [ -n "$KNOWN_HOSTS" ]; then printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else ssh-keyscan -T 15 -p "$PORT" "$HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+          printf 'Host wurk\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n  BatchMode yes\n' \
+            "$HOST" "$PORT" "$USER_NAME" > ~/.ssh/config
+          echo "Server host key:"; ssh-keygen -lf ~/.ssh/known_hosts
+
+      - name: Deploy
+        env:
+          COMMIT: ${{ needs.build.outputs.commit }}
+          IMAGE: ${{ needs.build.outputs.image }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          # The code moves to the commit first, so the deploy runs the scripts/vps of that commit (a script changed
+          # underneath a running bash misbehaves). The registry token (valid only while this job runs) goes over
+          # stdin, never on a command line.
+          # shellcheck disable=SC2029 # values are meant to expand here, before they are sent
+          printf '%s\n' "$REGISTRY_TOKEN" | ssh wurk "cd '$APP_PATH' && git fetch --quiet origin main && git checkout --quiet main && git merge --ff-only --quiet '$COMMIT' && REGISTRY_USER='$ACTOR' scripts/vps deploy '$COMMIT' '$IMAGE'"
+
+      - name: Check from outside
+        run: |
+          sleep 5
+          curl -fsS --retry 6 --retry-delay 10 "$URL/health/live" > /dev/null && echo "$URL is up at ${GITHUB_SHA::7}"
