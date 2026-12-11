@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\FakesYoco;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
@@ -74,6 +75,7 @@ it('shows a branch manager only their branches’ bookings', function () {
     });
     $this->actingAs($manager);
     expect(($this->in)(fn () => Booking::query()->pluck('customer_name')->all()))->toBe(['Sipho']);
+
 });
 
 it('lets a branch manager run their branch — hours there, not elsewhere — but not change business-wide settings', function () {
@@ -99,6 +101,11 @@ it('lets a branch manager run their branch — hours there, not elsewhere — bu
 
     $this->actingAs($manager)->put("{$base}/hours/{$this->zanele}", $hours($this->sandton))->assertSessionHas('status', 'Hours saved.');
     $this->actingAs($manager)->put("{$base}/hours/{$this->zanele}", $hours($this->main))->assertForbidden();
+
+    // Sprint 112 (C-06): the calendar's people are the ones who work in their branch, not everyone.
+    ($this->in)(fn () => app(Team::class)->add((string) Str::ulid(), 'Durban only', 'staff'));
+    $this->actingAs($manager)->get($this->app('/glow-salon/bookings?date=2027-05-04'))->assertOk()
+        ->assertInertia(fn (Assert $p) => $p->where('team', fn ($team) => ! collect($team)->pluck('name')->contains('Durban only') && collect($team)->pluck('name')->contains('Zanele')));
     $this->actingAs($manager)->put("{$base}/services/{$this->braids->id}", ['name' => 'Cheaper braids'])->assertNotFound(); // business-wide (inside a business, a refused permission is a 404 by design)
 
     // A person can't work two branches at once (Wednesday 09:00–12:00 is already Sandton).

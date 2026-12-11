@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from '@/design-system/components/select';
 import { Switch } from '@/design-system/components/choice';
+import { toast } from '@/design-system/components/toast';
 import {
   Table,
   TableBody,
@@ -169,9 +170,16 @@ function ChannelCard({ channel }: { channel: Channel }) {
 
   const save = (e: FormEvent) => {
     e.preventDefault();
+    // Sprint 112 (H-06): say what happened — a save that failed for a field not on screen looked like nothing at all.
     form.put(`/providers/${channel.channel}`, {
       preserveScroll: true,
       onSuccess: () => form.setData('credentials', {}),
+      onError: (errors) => {
+        const shown = Object.keys(errors).some(
+          (k) => k.startsWith('credentials.') || k.startsWith('settings.'),
+        );
+        if (!shown) toast.error(Object.values(errors)[0] ?? __('Not saved — please try again.'));
+      },
     });
   };
 
@@ -253,7 +261,11 @@ function ChannelCard({ channel }: { channel: Channel }) {
               );
             })}
             {Object.entries(driver.settings).map(([key, label]) => (
-              <Field key={key} label={label}>
+              <Field
+                key={key}
+                label={label}
+                error={form.errors[`settings.${key}` as keyof typeof form.errors]}
+              >
                 <Input
                   value={form.data.settings[key] ?? ''}
                   onChange={(e) =>

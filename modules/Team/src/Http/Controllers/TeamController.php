@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Access\Contracts\SeatPolicy;
 use Wurk\Access\Contracts\TeamDirectory;
 use Wurk\Audit\Contracts\AuditLog;
@@ -25,10 +26,16 @@ final class TeamController
 
     public function index(Request $request): Response
     {
+        // Sprint 112 (C-06): a branch manager sees the people and branches of their own branches, not the whole business.
+        $limit = app(BranchRestriction::class)->branchRestriction((string) $request->user()?->getAuthIdentifier());
+        $members = array_filter($this->team->roster(), fn (array $m) => $m['active']
+            && ($limit === null || $m['identity_id'] === (string) $request->user()?->getAuthIdentifier() || (! $m['all_branches'] && array_intersect($m['branches'], $limit) !== [])));
+        $branches = array_filter($this->branches->open(), fn (array $b) => $limit === null || in_array($b['id'], $limit, true));
+
         return Inertia::render('Team::Team', [
-            'members' => array_values(array_filter($this->team->roster(), fn (array $m) => $m['active'])),
+            'members' => array_values($members),
             'roles' => $this->team->roles(),
-            'branches' => array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], $this->branches->open()),
+            'branches' => array_values(array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], $branches)),
             'pending' => $this->invitations->pendingMembers($this->context->id()),
             'me' => (string) $request->user()?->getAuthIdentifier(),
             'canManage' => Gate::allows('team.manage'),

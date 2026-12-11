@@ -11,8 +11,10 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Access\Contracts\TeamDirectory;
 use Wurk\Bookings\Models\Booking;
+use Wurk\Bookings\Models\BookingHours;
 use Wurk\Bookings\Models\BookingService;
 use Wurk\Bookings\Support\Booker;
 use Wurk\Bookings\Support\CancellationPolicy;
@@ -49,7 +51,7 @@ final class CalendarController
             'start' => $start->format('Y-m-d'),
             'days' => $view === 'week' ? 7 : 1,
             'timezone' => $tz,
-            'team' => $this->team->members(),
+            'team' => $this->visibleTeam($request),
             'services' => $services->where('active', true)->values()->map(fn (BookingService $s) => ['id' => $s->id, 'name' => $s->name, 'duration' => $s->duration_minutes])->all(),
             'bookings' => $bookings->map(fn (Booking $b) => [
                 'id' => $b->id, 'member_id' => $b->member_id, 'service' => (string) ($names[$b->service_id] ?? 'Service'),
@@ -143,5 +145,23 @@ final class CalendarController
     private function at(string $date, string $time): CarbonImmutable
     {
         return CarbonImmutable::parse("{$date} {$time}", $this->context->current()->timezone());
+    }
+
+    /**
+     * Sprint 112 (C-06): a branch manager's calendar shows the people of their own branches.
+     *
+     * @return list<array{id: string, name: string}>
+     */
+    private function visibleTeam(Request $request): array
+    {
+        $limit = app(BranchRestriction::class)->branchRestriction((string) $request->user()?->getAuthIdentifier());
+        if ($limit === null) {
+            return $this->team->members();
+        }
+        // Who works in those branches: their hours there (hours are kept per branch), or people placed only there.
+        $mine = [...BookingHours::query()->distinct()->pluck('member_id')->map(fn ($id) => (string) $id)->all(),
+            ...array_column(array_filter($this->team->roster(), fn (array $m) => ! $m['all_branches'] && array_intersect($m['branches'], $limit) !== []), 'id')];
+
+        return array_values(array_filter($this->team->members(), fn (array $m) => in_array($m['id'], $mine, true)));
     }
 }

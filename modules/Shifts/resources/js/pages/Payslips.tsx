@@ -21,6 +21,7 @@ interface Slip {
   name: string;
   kind: string;
   hours: number;
+  paye_capped?: boolean;
   basic_cents: number;
   commission_cents: number;
   tips_cents: number;
@@ -46,7 +47,7 @@ interface Props {
       started_on: string | null;
     }
   >;
-  members: { id: string; name: string }[];
+  members: { id: string; name: string; role?: string }[];
   uifCeilingCents: number;
 }
 
@@ -56,7 +57,7 @@ function PaySettings({
   member,
   s,
 }: {
-  member: { id: string; name: string };
+  member: { id: string; name: string; role?: string };
   s: Props['settings'][string] | undefined;
 }) {
   const form = useForm({
@@ -74,7 +75,14 @@ function PaySettings({
         form.put(`${base()}/${member.id}`, { preserveScroll: true });
       }}
     >
-      <span className="font-medium">{member.name}</span>
+      <span className="font-medium">
+        {member.name}
+        {member.role && (
+          <span className="text-fg-muted block text-xs font-normal capitalize">
+            {member.role.replace('-', ' ')}
+          </span>
+        )}
+      </span>
       <Field label={__('Paid')}>
         <select
           className="border-border bg-bg h-9 rounded-md border px-2 text-sm"
@@ -181,7 +189,14 @@ export default function Payslips({
                   <dd className="tabular-nums">{rand(p.net_cents)}</dd>
                 </div>
               </dl>
+              {p.paye_capped && (
+                <p className="text-warning-11 mt-3 text-xs">
+                  {__('PAYE is more than this month’s pay: only what there was is taken. Check the PAYE amount below.')}
+                </p>
+              )}
               <p className="text-fg-muted mt-3 text-xs">
+                {__('Hours clocked this month: :h', { h: p.hours })}
+                {' · '}
                 {__('Employer UIF: :uif · Annual leave left: :days days', {
                   uif: rand(p.uif_employer_cents),
                   days: p.leave_days,
