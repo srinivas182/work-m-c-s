@@ -136,3 +136,10 @@ it('refuses SMS the credits won’t cover, sends it once topped up, and sends sc
     $this->artisan('campaigns:send-due');
     Mail::assertSent(CampaignMail::class, fn (CampaignMail $m) => $m->hasTo('sipho@example.com'));
 });
+
+it('opens the saved campaign after "Save and preview" (Sprint 112: it went to …/new/{id}, a 404)', function () {
+    $response = ($this->make)();
+    $id = ($this->latest)();
+    $response->assertRedirect($this->base.'/'.$id);
+    $this->actingAs($this->owner)->get($this->base.'/'.$id)->assertOk();
+});

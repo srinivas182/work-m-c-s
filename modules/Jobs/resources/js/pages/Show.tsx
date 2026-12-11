@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { Camera, Clock, Copy, Mic, Send, Square, Trash2 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
@@ -17,6 +17,7 @@ import {
 } from '@/design-system/components/select';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
+import { onOutboxChange, outbox } from '@/offline';
 
 interface Item {
   id: string;
@@ -74,6 +75,14 @@ const DETAIL_LABELS: Record<string, string> = {
 };
 const opts = { preserveScroll: true };
 
+/** The newest stage change for this job still waiting on the phone (no signal), if any. */
+function queuedStage(base: string): string | null {
+  if (typeof window === 'undefined') return null;
+  const waiting = outbox().filter((q) => q.url === `${base}/stage` && !q.problem);
+  const last = waiting[waiting.length - 1]?.data.stage;
+  return typeof last === 'string' ? last : null;
+}
+
 /** A job card (Sprint 103): move it on, quote, assign, talk to the customer, invoice. Built for a phone in a workshop. */
 export default function Show({
   job,
@@ -86,7 +95,12 @@ export default function Show({
   canManage,
 }: Props) {
   const base = '/' + window.location.pathname.split('/')[1] + '/jobs/' + job.id;
-  const at = stages.findIndex((s) => s.key === job.stage);
+  // Sprint 112: a stage changed with no signal waits on the phone — show it as the stage now, marked as waiting,
+  // rather than looking as if the tap did nothing (it's sent, and the card refreshed, when the signal is back).
+  const [waiting, setWaiting] = useState<string | null>(() => queuedStage(base));
+  useEffect(() => onOutboxChange(() => setWaiting(queuedStage(base))), [base]);
+  const shownStage = waiting ?? job.stage;
+  const at = stages.findIndex((s) => s.key === shownStage);
   const next = stages[at + 1];
   const line = useForm({ kind: 'labour', description: '', quantity: '1', price: '' });
   const msg = useForm({ text: '', to_customer: true });
@@ -162,7 +176,12 @@ export default function Show({
           <CardContent className="grid gap-4 pt-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm">{__('Now:')}</span>
-              <Badge tone="brand">{stages[at]?.label ?? job.stage}</Badge>
+              <Badge tone="brand">{stages[at]?.label ?? shownStage}</Badge>
+              {waiting && (
+                <Badge tone="warning">
+                  {__('Saved on this phone — sends when there’s signal')}
+                </Badge>
+              )}
               {job.quote === 'sent' && (
                 <Badge tone="info">{__('Quote waiting for the customer')}</Badge>
               )}
@@ -195,7 +214,7 @@ export default function Show({
             )}
             <div className="flex flex-wrap gap-2">
               {stages
-                .filter((s) => s.key !== job.stage && s.key !== next?.key)
+                .filter((s) => s.key !== shownStage && s.key !== next?.key)
                 .map((s) => (
                   <Button
                     key={s.key}

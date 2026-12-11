@@ -15,11 +15,13 @@ use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\OwnerDigestRefused;
+use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Referrals\Models\ReferralProgramme;
 use Wurk\Referrals\Support\Attribution;
 use Wurk\Referrals\Support\Commissions;
 use Wurk\Sales\Digest\SalesDigest;
 use Wurk\Sales\Models\Sale;
+use Wurk\Sales\Reports\CounterSalesSection;
 use Wurk\Sales\Support\Sales;
 use Wurk\Shop\Models\Product;
 use Wurk\Shop\Models\Variant;
@@ -187,4 +189,11 @@ it('takes what was sold at the counter off the branch’s stock, refuses more th
         app(Sales::class)->decline(Sale::query()->sole(), $this->people['owner']->id, 'Owner');
         expect(app(BranchStock::class)->at($variant->fresh(), $this->main))->toBe(3);
     });
+});
+
+it('shows in-store sales in Reports, by how they were paid (Sprint 112, P-16)', function () {
+    $this->actingAs($this->people['owner'])->post($this->url, [...$this->sale, 'branch_id' => $this->main])->assertSessionHas('status', 'Sale recorded.');
+    $section = ($this->in)(fn () => app(CounterSalesSection::class)->build(ReportPeriod::named('month', 'Africa/Johannesburg')));
+    expect($section['title'])->toBe('In-store sales')->and($section['metrics'][0]['value'])->toBe(45000)
+        ->and($section['extra']['data'][0])->toBe(['Cash', '1', 'R450.00']);
 });

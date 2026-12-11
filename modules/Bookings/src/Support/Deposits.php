@@ -85,7 +85,7 @@ final readonly class Deposits
         $key = CouponCustomer::key($booking->customer_phone);
         $quote = $coupon === null || trim($coupon) === '' ? null : $coupons->quote($coupon, $amountCents, 'bookings', $key);
         if ($quote !== null && ! $quote['ok']) {
-            throw new \DomainException((string) $quote['message']);
+            throw new CouponRefused((string) $quote['message']);
         }
         $amountCents -= $quote['discount_cents'] ?? 0;
         $booking->update(['deposit_cents' => $amountCents, 'payment_reference' => $reference, 'hold_expires_at' => Instant::db($expires)]);

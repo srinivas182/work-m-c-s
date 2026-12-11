@@ -46,7 +46,7 @@ final readonly class Payslips
     /**
      * Everyone's payslip for the month.
      *
-     * @return list<array{member_id: string, name: string, kind: string, hours: float, basic_cents: int, commission_cents: int, tips_cents: int, gross_cents: int, uif_cents: int, uif_employer_cents: int, paye_cents: int, net_cents: int, leave_days: float}>
+     * @return list<array{member_id: string, name: string, kind: string, hours: float, basic_cents: int, commission_cents: int, tips_cents: int, gross_cents: int, uif_cents: int, uif_employer_cents: int, paye_cents: int, paye_capped: bool, net_cents: int, leave_days: float}>
      */
     public function month(CarbonImmutable $start): array
     {
@@ -60,9 +60,11 @@ final readonly class Payslips
             $basic = $s['kind'] === 'hourly' ? (int) round($row['hours'] * $s['amount_cents']) : $s['amount_cents'];
             $gross = $basic + $row['commission_cents'] + $row['tips_cents'];
             $uif = $s['uif'] ? intdiv(min($gross, self::uifCeilingCents()) * self::UIF_BP + 5000, 10000) : 0;
+            // Sprint 112: tax is taken from pay, never more than there is — a payslip never shows less than nothing (T-09).
+            $paye = min($s['paye_cents'], max(0, $gross - $uif));
             $out[] = ['member_id' => $row['member_id'], 'name' => $row['name'], 'kind' => $s['kind'], 'hours' => $row['hours'], 'basic_cents' => $basic,
                 'commission_cents' => $row['commission_cents'], 'tips_cents' => $row['tips_cents'], 'gross_cents' => $gross, 'uif_cents' => $uif, 'uif_employer_cents' => $uif,
-                'paye_cents' => $s['paye_cents'], 'net_cents' => $gross - $uif - $s['paye_cents'], 'leave_days' => $this->leaveBalance($row['member_id'], $start->endOfMonth())];
+                'paye_cents' => $paye, 'paye_capped' => $paye < $s['paye_cents'], 'net_cents' => $gross - $uif - $paye, 'leave_days' => $this->leaveBalance($row['member_id'], $start->endOfMonth())];
         }
 
         return $out;

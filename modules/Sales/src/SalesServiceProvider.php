@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace Wurk\Sales;
 
+use Illuminate\Support\Facades\Gate;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Platform\Contracts\AssistantTools;
+use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\TeamTakings;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Sales\Assistant\RecordSaleTool;
 use Wurk\Sales\Contracts\SalesTotals;
 use Wurk\Sales\Digest\SalesDigest;
 use Wurk\Sales\Models\Sale;
+use Wurk\Sales\Reports\CounterSalesSection;
 use Wurk\Sales\Support\Sales;
 
 final class SalesServiceProvider extends ModuleServiceProvider
@@ -25,6 +29,9 @@ final class SalesServiceProvider extends ModuleServiceProvider
         $this->app->bind(SalesTotals::class, Sales::class); // 23.5b
         $this->callAfterResolving(AssistantTools::class, fn (AssistantTools $t) => $t->register(RecordSaleTool::class)); // 86: "sold braids to Thandi, R450 cash"
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('sale.receipt', Sales::RECEIPT)); // Settings → Messages
+        // Sprint 112 (P-16): in-store sales in Reports, next to the shop's online sales.
+        $this->callAfterResolving(BusinessReports::class, fn (BusinessReports $r) => $r->register('sales.counter', 105, fn (ReportPeriod $p) => ($p->forOwners || Gate::allows('reports.view'))
+            ? app(CounterSalesSection::class)->build($p) : null));
         $this->callAfterResolving(OwnerDigest::class, fn (OwnerDigest $d) => $d->register(SalesDigest::class)); // the owner's evening WhatsApp summary (21.6)
         // Who owes me (23.5): sales on account, not yet paid.
         // 26.4: what each person sold at the till counts towards their commission on products.

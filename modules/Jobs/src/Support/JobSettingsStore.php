@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Jobs\Support;
 
+use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Models\JobSettings;
 use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -30,6 +31,17 @@ final readonly class JobSettingsStore
         $saved = JobSettings::query()->find($this->context->id())?->enabled;
 
         return $saved ?? $this->onByDefault();
+    }
+
+    /**
+     * Sprint 112: whether the business uses jobs — switched on, or already has jobs on its board. One answer for the
+     * menu, the website's quote form (W-15: a workshop's form opened no job) and the footer's "Track my job" (W-13).
+     */
+    public function inUse(): bool
+    {
+        $saved = JobSettings::query()->find($this->context->id())?->enabled;
+
+        return $saved ?? ($this->onByDefault() || Job::query()->exists()); // switched off in Job settings stays off
     }
 
     /** Sprint 108: whether this business's jobs are at the customer's place (cleaning, trades, security), not brought in. */

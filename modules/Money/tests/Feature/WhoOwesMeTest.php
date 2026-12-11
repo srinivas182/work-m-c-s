@@ -147,7 +147,7 @@ it('makes an invoice with VAT, sends it the best way it can, and is paid by its 
     $this->get(explode('?', $link)[0])->assertForbidden();
     $this->get($link)->assertOk()->assertSee('Invoice INV-0001')->assertSee('Wedding hair')->assertSee('VAT number 4123456789')->assertSee('R1 380.00')->assertSee('Account 62000000000');
     $pay = ($this->in)(fn () => URL::signedRoute('money.public.pay', ['handle' => 'glow-salon', 'invoice' => $i->id]));
-    $this->post($pay)->assertRedirect('https://checkout.paystack.test/inv_'.$this->glow->id.'_'.$i->id);
+    $this->post($pay)->assertOk()->assertSee('url=https://checkout.paystack.test/inv_'.$this->glow->id.'_'.$i->id, false);
     ($this->in)(fn () => event(new BusinessPaymentReceived($this->glow->id, 'inv_'.$this->glow->id.'_'.$i->id))); // not paid yet: nothing changes
     ($this->in)(fn () => expect(Invoice::query()->find($i->id)->status)->toBe('sent'));
     $this->payments->paid = true;

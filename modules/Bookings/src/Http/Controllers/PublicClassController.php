@@ -14,6 +14,7 @@ use Wurk\Bookings\Models\ClassAttendee;
 use Wurk\Bookings\Models\ClassSession;
 use Wurk\Bookings\Support\ClassBooker;
 use Wurk\Bookings\Support\ClassFull;
+use Wurk\Bookings\Support\CouponRefused;
 use Wurk\Bookings\Support\Deposits;
 use Wurk\Bookings\Support\HealthPractice;
 use Wurk\Bookings\Support\Instant;
@@ -79,9 +80,11 @@ final class PublicClassController
                 try {
                     $payUrl = $deposits->start($a, $price, (string) $data['email'], $request->getSchemeAndHttpHost().'/book/return', PublicBookingController::wallet($data), $data['coupon'] ?? null);
                 } catch (\DomainException $e) {
-                    $a->update(['status' => 'expired']); // the wallet couldn't be used: don't hold the place
+                    $a->update(['status' => 'expired']); // the wallet or coupon couldn't be used: don't hold the place
 
-                    return new JsonResponse(['message' => $e->getMessage()], 409);
+                    return $e instanceof CouponRefused // Sprint 112: said by the coupon box; the class list isn't reloaded over it
+                        ? new JsonResponse(['message' => $e->getMessage(), 'errors' => ['coupon' => [$e->getMessage()]]], 422)
+                        : new JsonResponse(['message' => $e->getMessage()], 409);
                 }
                 if ($payUrl === null) {
                     $a->update(['status' => 'expired']); // payments unavailable: don't hold the place

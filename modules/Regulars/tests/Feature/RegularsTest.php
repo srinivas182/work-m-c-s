@@ -64,7 +64,8 @@ it('sells a gift voucher on the website, issued only once the provider confirms 
     $this->get($this->site.'/gift')->assertOk()->assertSee('R500');
     $r = $this->post($this->site.'/gift', ['amount' => 500, 'buyer_name' => 'Sipho', 'buyer_phone' => '082 555 0101', 'recipient_name' => 'Mom', 'message' => 'Spoil yourself']);
     $v = ($this->in)(fn () => Voucher::query()->firstOrFail());
-    $r->assertRedirect('https://pay.example/gv_'.$v->id);
+    $r->assertOk()->assertSee('url=https://pay.example/gv_'.$v->id, false)->assertSee('Continue to pay'); // Sprint 112: a page that goes on — a redirect after the form was blocked
+    expect((string) $r->headers->get('Content-Security-Policy'))->not->toContain("form-action 'self'");
 
     event(new BusinessPaymentReceived($this->glow->id, 'gv_'.$v->id)); // a notification alone confirms nothing
     expect(($this->in)(fn () => $v->fresh()->status))->toBe('pending');
@@ -95,7 +96,7 @@ it('runs a monthly membership: join and pay, sessions ticked off, a renewal link
     $this->actingAs($this->owner)->post($this->app('/glow-salon/regulars/plans'), ['kind' => 'membership', 'name' => 'Gold', 'price' => '450', 'sessions' => '2', 'active' => true])->assertSessionHas('status');
     $plan = ($this->in)(fn () => MemberPlan::query()->firstOrFail());
     $this->get($this->site.'/join/'.$plan->id)->assertOk()->assertSee('R450');
-    $this->post($this->site.'/join/'.$plan->id, ['name' => 'Thandi', 'phone' => '082 555 0101'])->assertRedirect();
+    $this->post($this->site.'/join/'.$plan->id, ['name' => 'Thandi', 'phone' => '082 555 0101'])->assertOk()->assertSee('Continue to pay');
     $member = ($this->in)(fn () => Member::query()->firstOrFail());
     $pay = ($this->in)(fn () => MemberPayment::query()->firstOrFail());
     $this->paid['mp_'.$pay->id] = 45000;

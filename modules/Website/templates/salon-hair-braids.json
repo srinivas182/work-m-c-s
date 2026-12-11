@@ -15,12 +15,12 @@
     "menus": {
       "header": [
         {
-          "label": "Menu",
+          "label": "Services",
           "type": "page",
           "page": "services",
           "children": [
             {
-              "label": "The menu",
+              "label": "Price list",
               "type": "page",
               "page": "services"
             },
@@ -154,13 +154,13 @@
                 "secondaryHref": "/services",
                 "facts": [
                   {
-                    "text": "Premium braiding hair included"
+                    "text": "Ask us about braiding hair"
                   },
                   {
                     "text": "R150 deposit, off your total"
                   },
                   {
-                    "text": "Open Saturdays from 07:00"
+                    "text": "Open on Saturdays — see our hours"
                   }
                 ],
                 "images": [
@@ -555,7 +555,7 @@
               "props": {
                 "layout": "arch",
                 "heading": "The menu",
-                "text": "Every appointment includes a consultation. Premium braiding hair is included unless you bring your own.",
+                "text": "Every appointment includes a consultation. Tell us if you’re bringing your own braiding hair — we’ll confirm what’s included when you book.",
                 "primaryLabel": "Book now",
                 "primaryHref": "/booking",
                 "secondaryLabel": "Ask on WhatsApp",

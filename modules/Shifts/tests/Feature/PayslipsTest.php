@@ -64,3 +64,11 @@ it('caps UIF at the ceiling and pays by the hour from clocked hours', function (
     $slip = ($this->in)(fn () => app(Payslips::class)->month(CarbonImmutable::parse('2027-05-01', 'Africa/Johannesburg'))[0]);
     expect($slip['basic_cents'])->toBe((int) round($slip['hours'] * 5000))->and($slip['hours'])->toBeGreaterThan(90)->and($slip['uif_cents'])->toBe(0);
 });
+
+it('never pays less than nothing: PAYE can’t be the whole salary, and an old setting is taken only as far as there is pay (Sprint 112, T-09)', function () {
+    $url = $this->app('/glow-salon/shifts/payslips');
+    $this->actingAs($this->owner)->put($url.'/'.$this->lindiwe, ['kind' => 'monthly', 'amount' => '100', 'paye' => '100', 'uif' => true])->assertSessionHasErrors('paye');
+    ($this->in)(fn () => app(Payslips::class)->save($this->lindiwe, ['kind' => 'monthly', 'amount_cents' => 10000, 'paye_cents' => 10000, 'uif' => true, 'started_on' => null], 'x'));
+    $slip = ($this->in)(fn () => app(Payslips::class)->month(CarbonImmutable::parse('2027-05-01', 'Africa/Johannesburg'))[0]);
+    expect($slip['net_cents'])->toBe(0)->and($slip['paye_cents'])->toBe(9900)->and($slip['paye_capped'])->toBeTrue()->and($slip['hours'])->toBeGreaterThan(0);
+});

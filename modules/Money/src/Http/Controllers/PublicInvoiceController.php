@@ -12,6 +12,7 @@ use Wurk\Money\Models\Invoice;
 use Wurk\Money\Support\Invoices;
 use Wurk\Payments\Contracts\BusinessPayments;
 use Wurk\Platform\Contracts\BusinessBadge;
+use Wurk\Platform\Support\OnToPayment;
 use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
@@ -33,7 +34,7 @@ final class PublicInvoiceController
             $back = URL::signedRoute('money.public.returned', ['handle' => $t->handle(), 'invoice' => $model->id]);
             $url = app(Invoices::class)->pay($model, $back);
 
-            return $url === null ? $this->page($t, $model, 'Online payment isn’t available right now. Pay by EFT, or ask the business.') : redirect()->away($url);
+            return $url === null ? $this->page($t, $model, 'Online payment isn’t available right now. Pay by EFT, or ask the business.') : OnToPayment::to($url);
         });
     }
 

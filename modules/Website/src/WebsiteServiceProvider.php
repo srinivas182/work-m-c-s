@@ -18,6 +18,7 @@ use Illuminate\Support\Str;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\ContactRemembered;
 use Wurk\Crm\Contracts\ContactsBackfillRequested;
+use Wurk\Jobs\Events\JobsSwitchedOn;
 use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Messaging\Events\WhatsAppContactsSynced;
 use Wurk\Messaging\Events\WhatsAppEchoed;
@@ -82,12 +83,14 @@ use Wurk\Website\Contracts\SiteLaunches;
 use Wurk\Website\Contracts\SiteTemplates;
 use Wurk\Website\Digest\ChatsDigest;
 use Wurk\Website\Digest\ChatsResults;
+use Wurk\Website\Jobs\RenderPublishedPage;
 use Wurk\Website\Listeners\RerenderAllPages;
 use Wurk\Website\Listeners\RerenderReviewPages;
 use Wurk\Website\Listeners\RerenderShopPages;
 use Wurk\Website\Models\Enquiry;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\ReceptionistConversation;
+use Wurk\Website\Models\Site;
 use Wurk\Website\Models\SiteAsset;
 use Wurk\Website\Setup\WebsiteSetupStep;
 use Wurk\Website\Support\Branding;
@@ -96,6 +99,7 @@ use Wurk\Website\Support\CoexistenceSync;
 use Wurk\Website\Support\DesignSampleSites;
 use Wurk\Website\Support\DomainNotices;
 use Wurk\Website\Support\EloquentSiteTemplates;
+use Wurk\Website\Support\FooterLinks;
 use Wurk\Website\Support\LaunchChecklist;
 use Wurk\Website\Support\LaunchSignal;
 use Wurk\Website\Support\MediaPhotos;
@@ -305,6 +309,15 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         Event::listen(CatalogChanged::class, RerenderShopPages::class);
         // Sprint 107: once customers can pay, product pages get Add to cart (they kept "Ask about this product").
         Event::listen(PaymentMethodsChanged::class, fn (PaymentMethodsChanged $e) => RerenderShopPages::dispatchFor($e->tenantId));
+        // Sprint 112: jobs switched on — "Track my job" in the footer, and the pages re-rendered with it.
+        Event::listen(JobsSwitchedOn::class, function (JobsSwitchedOn $e): void {
+            $site = Site::query()->first(); // saved in the business, so its own site
+            if ($site !== null && app(FooterLinks::class)->add($site)) {
+                foreach (Page::query()->whereNotNull('published_version_id')->pluck('published_version_id') as $version) {
+                    RenderPublishedPage::dispatch($e->tenantId, (string) $version);
+                }
+            }
+        });
         Event::listen(ReviewsChanged::class, RerenderReviewPages::class); // 25.3b
         Event::listen(BadgeChanged::class, RerenderAllPages::class); // 25.4
         Event::listen(ContactsBackfillRequested::class, function (): void { // past enquiries → contacts (the 12.1 release step)

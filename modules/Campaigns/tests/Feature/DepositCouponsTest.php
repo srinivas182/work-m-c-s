@@ -12,6 +12,7 @@ use Wurk\Access\Actions\Team;
 use Wurk\Bookings\Models\BookingHours;
 use Wurk\Bookings\Models\BookingService;
 use Wurk\Bookings\Support\Booker;
+use Wurk\Bookings\Support\CouponRefused;
 use Wurk\Bookings\Support\Deposits;
 use Wurk\Campaigns\Support\CampaignSender;
 use Wurk\Crm\Contracts\ContactBook;
@@ -58,7 +59,7 @@ beforeEach(function () {
 it('takes a coupon off a booking deposit — and gives the use back if the booking doesn’t stand', function () {
     [$booking, $url] = ($this->book)('09:00', 'dep20');
     expect($url)->toStartWith('https://c.yoco.com/')->and(($this->in)(fn () => $booking->refresh()->deposit_cents))->toBe(8000)->and(($this->uses)())->toBe(1); // R100 − 20%
-    expect(fn () => ($this->book)('10:00', 'SHOPONLY'))->toThrow(DomainException::class, 'That code isn’t valid.');               // not for bookings
+    expect(fn () => ($this->book)('10:00', 'SHOPONLY'))->toThrow(CouponRefused::class, 'That code isn’t valid.');                 // not for bookings — said by the coupon box (Sprint 112)
     [$free, $back] = ($this->book)('11:00', 'FREE');
     expect($back)->toContain('book/return?reference=')->and(($this->in)(fn () => [$free->refresh()->status, $free->deposit_cents]))->toBe(['confirmed', 0]); // nothing to pay
     ($this->in)(fn () => app(Booker::class)->cancel($booking->refresh(), null));

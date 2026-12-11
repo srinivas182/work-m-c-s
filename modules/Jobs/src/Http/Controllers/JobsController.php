@@ -12,6 +12,7 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Access\Contracts\TeamDirectory;
+use Wurk\Jobs\Events\JobsSwitchedOn;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Models\JobEvent;
 use Wurk\Jobs\Models\JobItem;
@@ -243,7 +244,11 @@ final class JobsController
     {
         $data = $request->validate(['enabled' => ['boolean'], 'stages' => ['array'], 'stages.*.key' => ['required', Rule::in(JobSettingsStore::STAGE_KEYS)],
             'stages.*.label' => ['nullable', 'string', 'max:40'], 'stages.*.tell' => ['boolean']]);
+        $was = $this->settings->enabled();
         $this->settings->save((bool) ($data['enabled'] ?? false), array_values($data['stages'] ?? []));
+        if (! $was && (bool) ($data['enabled'] ?? false)) {
+            event(new JobsSwitchedOn($this->context->id())); // Sprint 112: the site's footer follows
+        }
 
         return back()->with('status', __('Saved.'));
     }
