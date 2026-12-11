@@ -16,6 +16,7 @@ use Wurk\Access\Actions\Team;
 use Wurk\Access\Contracts\TeamDirectory;
 use Wurk\Data\Mail\DataMail;
 use Wurk\Data\Models\DataExport;
+use Wurk\Data\Support\Exporter;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
@@ -95,6 +96,8 @@ it('builds everything into one ZIP in the background and emails a 24-hour link',
         return true;
     });
     $this->actingAs($this->owner)->get($link)->assertOk()->assertDownload();
+    // Sprint 112 (C-08): made in the background, opened over https — the same link still works.
+    $this->actingAs($this->owner)->get(preg_replace('#^http://#', 'https://', $link))->assertOk()->assertDownload();
     expect(DB::connection($this->ctx->run($this->glow, fn () => $this->ctx->connectionName()))->table('audit_events')->whereIn('action', ['data.export_requested', 'data.export_ready'])->count())->toBe(2);
 
     $this->actingAs($this->owner)->get($this->page)->assertInertia(fn (Assert $p) => $p->component('Data::YourData')->where('exports.0.status', 'ready')
@@ -119,7 +122,7 @@ it('leaves out what the person may not see, and any secret-looking column', func
 it('downloads only through the signed link, while it lasts — and deletes the file after 24 hours', function () {
     $this->actingAs($this->owner)->post($this->page.'/export');
     $e = $this->ctx->run($this->glow, fn () => DataExport::query()->firstOrFail());
-    $signed = URL::temporarySignedRoute('tenant.data.download', now()->addDay(), ['tenant' => 'glow-salon', 'export' => $e->id]);
+    $signed = $this->ctx->run($this->glow, fn () => app(Exporter::class)->link($e));
     $this->actingAs($this->owner)->get($this->page.'/export/'.$e->id)->assertForbidden();                  // no signature
     $this->actingAs($this->owner)->get($signed)->assertOk()->assertDownload('wurk-glow-salon-'.now()->format('Y-m-d').'.zip');
     $this->actingAs($this->staff)->get($signed)->assertNotFound();                                        // signed in, but not allowed
@@ -129,7 +132,7 @@ it('downloads only through the signed link, while it lasts — and deletes the f
     $e = $this->ctx->run($this->glow, fn () => DataExport::query()->firstOrFail());
     expect($e->status)->toBe('expired')->and($e->path)->toBeNull();
     // Sprint 109: an expired export says so, instead of "Page not found".
-    $again = URL::temporarySignedRoute('tenant.data.download', now()->addDay(), ['tenant' => 'glow-salon', 'export' => $e->id]);
+    $again = URL::to(URL::temporarySignedRoute('tenant.data.download', now()->addDay(), ['tenant' => 'glow-salon', 'export' => $e->id], false));
     $this->actingAs($this->owner)->get($again)->assertRedirect()->assertSessionHas('warning', 'That download link has expired (they work for 24 hours). Make a new export below.');
 });
 

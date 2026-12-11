@@ -38,7 +38,14 @@ final class SystemRoles
             'branch_restricted' => true,
         ],
         self::STAFF => ['name' => 'Staff', 'scope' => Permission::BUSINESS, 'permissions' => ['branches.view', 'sales.record', 'jobs.work']], // record sales at the till; work on their jobs (103)
+        // Sprint 112 (C-04): the front desk — bookings and customers, never clinical notes; and those who see patients.
+        self::RECEPTIONIST => ['name' => 'Receptionist', 'scope' => Permission::BUSINESS, 'permissions' => ['branches.view', 'bookings.view', 'bookings.manage', 'contacts.view', 'leads.view', 'leads.manage', 'sales.record']],
+        self::PRACTITIONER => ['name' => 'Practitioner (sees patient records)', 'scope' => Permission::BUSINESS, 'permissions' => ['branches.view', 'bookings.view', 'contacts.view', 'records.view', 'sales.record']],
     ];
+
+    public const RECEPTIONIST = 'receptionist';
+
+    public const PRACTITIONER = 'practitioner';
 
     public static function exists(string $key): bool
     {

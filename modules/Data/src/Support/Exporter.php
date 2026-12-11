@@ -88,7 +88,11 @@ final readonly class Exporter
     /** The 24-hour download link: signed, and still for signed-in people allowed to export. */
     public function link(DataExport $export): string
     {
-        return URL::temporarySignedRoute('tenant.data.download', $export->expires_at ?? now()->addHours(self::HOURS), ['tenant' => $this->context->current()->handle(), 'export' => $export->id]);
+        // Sprint 112 (C-08): signed on the path only, then made a full address — the link is made in the background,
+        // where http/https or the host can differ from the browser's, which broke the signature within the 24 hours.
+        $path = URL::temporarySignedRoute('tenant.data.download', $export->expires_at ?? now()->addHours(self::HOURS), ['tenant' => $this->context->current()->handle(), 'export' => $export->id], false);
+
+        return URL::to($path);
     }
 
     /** @return array{string, int} temp CSV path and row count */

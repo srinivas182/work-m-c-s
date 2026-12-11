@@ -172,3 +172,11 @@ it('hides navigation items people are not allowed to use', function () {
     app(PlatformAccess::class)->grant($staff->id, 'support');
     expect(collect($builder->build($request))->pluck('label'))->toContain('Businesses');
 });
+
+it('has a receptionist who runs bookings but never opens patient records, and a practitioner who does (Sprint 112, C-04)', function () {
+    [$desk, $doc] = [$this->person(['email' => 'desk@clinic.test', 'phone' => '+27820000101']), $this->person(['email' => 'doc@clinic.test', 'phone' => '+27820000102'])];
+    $this->context->run($this->tenant, fn () => [$this->team->add($desk->id, 'Desk', 'receptionist'), $this->team->add($doc->id, 'Doc', 'practitioner')]);
+    $can = fn ($who, string $p) => $this->context->run($this->tenant, fn () => Gate::forUser($who)->allows($p));
+    expect($can($desk, 'bookings.manage'))->toBeTrue()->and($can($desk, 'records.view'))->toBeFalse()
+        ->and($can($doc, 'records.view'))->toBeTrue()->and($can($doc, 'team.manage'))->toBeFalse();
+});

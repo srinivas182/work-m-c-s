@@ -34,7 +34,8 @@ final class TeamController
 
         return Inertia::render('Team::Team', [
             'members' => array_values($members),
-            'roles' => $this->team->roles(),
+            // A practitioner (patient records) is offered only where patient records are in the package.
+            'roles' => array_values(array_filter($this->team->roles(), fn (array $r) => $r['key'] !== 'practitioner' || Gate::allows('use-module', 'patient-records'))),
             'branches' => array_values(array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], $branches)),
             'pending' => $this->invitations->pendingMembers($this->context->id()),
             'me' => (string) $request->user()?->getAuthIdentifier(),
