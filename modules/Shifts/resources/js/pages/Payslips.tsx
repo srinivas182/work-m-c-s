@@ -191,7 +191,9 @@ export default function Payslips({
               </dl>
               {p.paye_capped && (
                 <p className="text-warning-11 mt-3 text-xs">
-                  {__('PAYE is more than this month’s pay: only what there was is taken. Check the PAYE amount below.')}
+                  {__(
+                    'PAYE is more than this month’s pay: only what there was is taken. Check the PAYE amount below.',
+                  )}
                 </p>
               )}
               <p className="text-fg-muted mt-3 text-xs">

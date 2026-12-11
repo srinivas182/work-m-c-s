@@ -178,7 +178,9 @@ export default function Show({
               <span className="text-sm">{__('Now:')}</span>
               <Badge tone="brand">{stages[at]?.label ?? shownStage}</Badge>
               {waiting && (
-                <Badge tone="warning">{__('Saved on this phone — sends when there’s signal')}</Badge>
+                <Badge tone="warning">
+                  {__('Saved on this phone — sends when there’s signal')}
+                </Badge>
               )}
               {job.quote === 'sent' && (
                 <Badge tone="info">{__('Quote waiting for the customer')}</Badge>
