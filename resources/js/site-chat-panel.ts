@@ -365,7 +365,11 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
   const choicesRow = el('div', {
     role: 'group',
     'aria-label': 'Choose one',
-    style: 'display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px',
+    tabindex: '0', // it scrolls when there are many times (Sprint 112), so keyboard users can reach it
+    class: 'wurk-chat-log',
+    // Sprint 112: twelve free times wrapped past the panel's bottom and couldn't be reached — the row now scrolls.
+    style:
+      'display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 8px;flex-shrink:0;max-height:min(12rem,35vh);overflow-y:auto;overscroll-behavior:contain',
   });
   const showChoices = (choices: Choice[]) => {
     choicesRow.replaceChildren();

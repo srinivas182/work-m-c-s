@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -14,6 +15,7 @@ use Wurk\Ai\Contracts\Ai;
 use Wurk\Ai\Contracts\Transcript;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Help\Contracts\HelpSearch;
+use Wurk\Jobs\Events\JobsSwitchedOn;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Models\JobItem;
 use Wurk\Jobs\Receptionist\JobStatusTool;
@@ -28,6 +30,7 @@ use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\BusinessFacts;
+use Wurk\Platform\Contracts\JobRequests;
 use Wurk\Platform\Contracts\ReceptionistRefused;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -216,6 +219,7 @@ it('lets the business’s AI receptionist open a job and tell customers where th
 });
 
 it('is on by default for workshops and trades, off for a salon until the owner switches it on, with its own stage names', function () {
+    Event::fake([JobsSwitchedOn::class]);
     expect(($this->in)(fn () => app(JobSettingsStore::class)->enabled()))->toBeTrue();
     workshopFacts('salon-beauty');
     expect(($this->in)(fn () => app(JobSettingsStore::class)->enabled()))->toBeFalse();
@@ -224,6 +228,15 @@ it('is on by default for workshops and trades, off for a salon until the owner s
     $this->actingAs($this->owner)->put($this->jobsPage.'/settings', ['enabled' => true, 'stages' => [['key' => 'ready', 'label' => 'Ready to fetch', 'tell' => true]]])->assertSessionHas('status');
     expect(($this->in)(fn () => app(JobSettingsStore::class)->stage('ready')['label']))->toBe('Ready to fetch')
         ->and(($this->in)(fn () => app(JobSettingsStore::class)->enabled()))->toBeTrue();
+    Event::assertDispatched(JobsSwitchedOn::class); // the site's footer gets "Track my job" (Sprint 112)
+});
+
+it('opens a job from the website form when the business has jobs on its board though its industry starts with them off (Sprint 112, W-15)', function () {
+    workshopFacts('salon-beauty');
+    expect(($this->in)(fn () => app(JobRequests::class)->fromWebsite('Lindiwe', '0820000000', null, 'Quote', 'Brakes squeal')))->toBeNull(); // no jobs yet
+    ($this->newJob)();
+    $made = ($this->in)(fn () => app(JobRequests::class)->fromWebsite('Lindiwe', '0820000000', null, 'Quote', 'Brakes squeal'));
+    expect($made)->not->toBeNull()->and(($this->in)(fn () => app(JobRequests::class)->usesJobs()))->toBeTrue();
 });
 
 // ── Sprint 104: the team's phone, nudges and follow-ups ─────────────────────────────────────────────────────────────
@@ -337,7 +350,9 @@ it('opens a job from the website’s quote form, with the link on the thank-you 
     $job = ($this->in)(fn () => Job::query()->sole());
     expect($job->source)->toBe('form')->and($job->subject)->toBe('Brakes')->and($job->problem)->toContain('Registration: CA 123-456', 'Squealing');
 
-    workshopFacts('salon-beauty'); // a salon's quote form stays an enquiry
+    workshopFacts('salon-beauty'); // a salon's quote form stays an enquiry once jobs are switched off
+    $this->actingAs($this->owner)->put($this->jobsPage.'/settings', ['enabled' => false, 'stages' => []])->assertSessionHas('status');
+    auth()->logout();
     $this->post($this->app('/forms/zulu-motors/quote'), ['name' => 'Thandi', 'phone' => '0821234567', 'message' => 'Bridal hair for 6', 'consent' => '1'])
         ->assertOk()->assertDontSee('Follow your job');
     expect(($this->in)(fn () => Job::query()->count()))->toBe(1);
@@ -404,4 +419,9 @@ it('opens an on-site job with the address from a cleaner’s quote form (Sprint 
         'message' => '', 'consent' => '1'])->assertOk()->assertSee('Follow your job');
     $job = ($this->in)(fn () => Job::query()->sole());
     expect($job->kind)->toBe('on_site')->and($job->details)->toBe(['address' => '12 Oak Rd, Durbanville'])->and($job->problem)->toContain('Bedrooms: 3');
+});
+
+it('shows a mechanic (staff) Jobs on the dashboard, within the phone’s first four tabs (Sprint 112, W-09)', function () {
+    $this->actingAs($this->sipho)->get($this->app('/zulu-motors'))->assertOk()
+        ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($nav) => collect($nav)->take(4)->pluck('label')->contains('Jobs')));
 });

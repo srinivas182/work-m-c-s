@@ -16,6 +16,7 @@ use Wurk\Bookings\Models\ClassAttendee;
 use Wurk\Bookings\Support\Availability;
 use Wurk\Bookings\Support\Booker;
 use Wurk\Bookings\Support\BranchServices;
+use Wurk\Bookings\Support\CouponRefused;
 use Wurk\Bookings\Support\Deposits;
 use Wurk\Bookings\Support\HealthPractice;
 use Wurk\Bookings\Support\ManageLink;
@@ -133,9 +134,13 @@ final class PublicBookingController
                 try {
                     $payUrl = $deposits->start($booking, $deposit, (string) $data['email'], $returnUrl, self::wallet($data), $data['coupon'] ?? null);
                 } catch (\DomainException $e) {
-                    $booker->cancel($booking, null, 'expired'); // the wallet couldn't be used: don't hold the time
+                    $booker->cancel($booking, null, 'expired'); // the wallet or coupon couldn't be used: don't hold the time
 
-                    return new JsonResponse(['message' => $e->getMessage()], 409);
+                    // Sprint 112: a refused coupon is about the code, not the time — said by the coupon box, and the
+                    // chosen time stays chosen (a 409 reloads the times, which wiped the message).
+                    return $e instanceof CouponRefused
+                        ? new JsonResponse(['message' => $e->getMessage(), 'errors' => ['coupon' => [$e->getMessage()]]], 422)
+                        : new JsonResponse(['message' => $e->getMessage()], 409);
                 }
                 if ($payUrl === null) {
                     $booker->cancel($booking, null, 'expired'); // payments unavailable: don't hold the time

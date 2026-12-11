@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
+use Wurk\Platform\Support\OnToPayment;
 use Wurk\Regulars\Models\Member;
 use Wurk\Regulars\Models\MemberPayment;
 use Wurk\Regulars\Models\MemberPlan;
@@ -53,7 +54,7 @@ final readonly class PublicRegularsController
             $url = $r->payUrl('gv_'.$voucher->id, $voucher->amount_cents, 'Gift voucher', $voucher->buyer_name, $voucher->buyer_email,
                 URL::temporarySignedRoute('regulars.public.gift.done', now()->addDay(), ['handle' => $t->handle(), 'voucher' => $voucher->id]));
 
-            return $url === null ? $this->giftForm($t, 'Online payments aren’t switched on yet. Please buy your voucher in store.', 422) : redirect()->away($url);
+            return $url === null ? $this->giftForm($t, 'Online payments aren’t switched on yet. Please buy your voucher in store.', 422) : OnToPayment::to($url);
         });
     }
 
@@ -117,12 +118,12 @@ final readonly class PublicRegularsController
         });
     }
 
-    private function pay(CurrentTenant $t, MemberPayment $payment, MemberPlan $plan, string $name, ?string $email): ?RedirectResponse
+    private function pay(CurrentTenant $t, MemberPayment $payment, MemberPlan $plan, string $name, ?string $email): RedirectResponse|Response|null
     {
         $url = app(Regulars::class)->payUrl('mp_'.$payment->id, $payment->cents, $plan->name, $name, $email,
             URL::temporarySignedRoute('regulars.public.joined', now()->addDay(), ['handle' => $t->handle(), 'payment' => $payment->id]));
 
-        return $url === null ? null : redirect()->away($url);
+        return $url === null ? null : OnToPayment::to($url);
     }
 
     private function giftForm(CurrentTenant $t, ?string $problem, int $status = 200): Response

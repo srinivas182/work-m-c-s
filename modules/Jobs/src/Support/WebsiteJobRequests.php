@@ -15,7 +15,7 @@ final readonly class WebsiteJobRequests implements JobRequests
     public function fromWebsite(string $name, ?string $phone, ?string $email, string $subject, string $problem, array $answers = []): ?array
     {
         try {
-            if (! $this->settings->enabled()) {
+            if (! $this->settings->inUse()) {
                 return null;
             }
             // Sprint 108: cleaners and trades go to the customer (an on-site job, with the address the form asked for).
@@ -40,7 +40,7 @@ final readonly class WebsiteJobRequests implements JobRequests
     public function usesJobs(): bool
     {
         try {
-            return $this->settings->enabled();
+            return $this->settings->inUse();
         } catch (Throwable) {
             return false;
         }

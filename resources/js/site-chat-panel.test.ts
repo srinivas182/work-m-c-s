@@ -301,6 +301,7 @@ describe('the chat panel with the AI receptionist', () => {
     });
     const times = document.querySelector('[aria-label="Choose one"]')!;
     expect(times.querySelectorAll('button')).toHaveLength(2);
+    expect((times as HTMLElement).style.overflowY).toBe('auto'); // a long list of times scrolls (Sprint 112)
     [...times.querySelectorAll('button')].find((b) => b.textContent?.startsWith('10:00'))!.click();
     await settle();
     expect(JSON.parse(String(fetchMock.mock.calls[2]![1]!.body))).toMatchObject({

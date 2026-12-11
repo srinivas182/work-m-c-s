@@ -80,7 +80,8 @@ final class CampaignsController
             'segment' => $d['segment'], 'branch_id' => $d['branch_id'] ?? null, 'subject' => $d['subject'] ?? null, 'body' => $d['body'], 'status' => 'draft',
             'created_by' => (string) Auth::id(), 'created_at' => now(), 'updated_at' => now()]);
 
-        return redirect()->to(url()->current().'/'.$id)->with('status', 'Saved. Send yourself a test, then send it.');
+        // Sprint 112: to the campaign itself — the current address is "…/campaigns/new", so "…/new/{id}" was a 404.
+        return redirect()->route('tenant.campaigns.show', ['campaign' => $id])->with('status', 'Saved. Send yourself a test, then send it.');
     }
 
     public function show(string $campaign): Response
