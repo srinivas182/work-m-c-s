@@ -45,7 +45,7 @@ final readonly class JobSettingsStore
             return $settings->updated_at !== null && Job::query()->where('created_at', '>', $settings->updated_at)->exists();
         }
 
-        return $settings?->enabled ?? ($this->onByDefault() || Job::query()->exists());
+        return $settings->enabled ?? ($this->onByDefault() || Job::query()->exists());
     }
 
     /** Sprint 108: whether this business's jobs are at the customer's place (cleaning, trades, security), not brought in. */

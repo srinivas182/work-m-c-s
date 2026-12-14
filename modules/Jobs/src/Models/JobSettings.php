@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Jobs\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Wurk\Tenancy\Contracts\BelongsToTenant;
 
 /**
@@ -13,6 +14,7 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string $tenant_id
  * @property bool|null $enabled
  * @property list<array{key: string, label: string, tell: bool}>|null $stages
+ * @property Carbon|null $updated_at
  */
 final class JobSettings extends Model
 {

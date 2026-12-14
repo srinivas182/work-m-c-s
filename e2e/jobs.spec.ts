@@ -72,7 +72,9 @@ test('a workshop job: quote, the customer approves part of it on their link, and
 
   // Sprint 113 (W-12/T-06): a stage moved with no signal shows at once, waits on the phone, and is sent once.
   const move = page.getByRole('button', { name: /^Move to: / });
-  const next = (((await move.textContent()) ?? '').replace(/^Move to: /, '').split(' · ')[0] ?? '').trim();
+  const next = (
+    ((await move.textContent()) ?? '').replace(/^Move to: /, '').split(' · ')[0] ?? ''
+  ).trim();
   await context.setOffline(true);
   await move.click();
   await expect(page.getByText('Saved on this phone — sends when there’s signal')).toBeVisible();
