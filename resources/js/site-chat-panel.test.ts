@@ -83,9 +83,11 @@ describe('the chat panel', () => {
     expect(log()).toContain('Not sure — talk to someone?');
     expect(fetchMock.mock.calls.filter(([u]) => u === '/chat/handoff')).toHaveLength(0); // typing isn't sent anywhere
 
-    [...document.querySelectorAll('button')]
-      .find((b) => b.textContent === 'Talk to someone')!
-      .click();
+    const talk = [...document.querySelectorAll('button')].find(
+      (b) => b.textContent === 'Talk to someone',
+    )!;
+    talk.click();
+    expect(talk.style.display).toBe('none'); // Sprint 113: it steps aside while the form is open
     const form = document.querySelector<HTMLFormElement>(
       'form[aria-label="Ask someone to get back to you"]',
     )!;

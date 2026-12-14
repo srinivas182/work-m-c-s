@@ -136,7 +136,17 @@ export default function Reconciliation({ drivers, upload, result }: Props) {
                   map.post(`${base}/run`, { preserveScroll: true });
                 }}
               >
-                <Field label={__('Provider')} error={map.errors.driver}>
+                <Field
+                  label={__('Provider')}
+                  error={map.errors.driver}
+                  hint={
+                    drivers.length === 0
+                      ? __(
+                          'Empty until WURK has sent messages through a provider (Admin → Providers): there’s nothing to match yet.',
+                        )
+                      : undefined
+                  }
+                >
                   <select
                     className="border-border bg-bg h-10 w-full rounded-md border px-3"
                     value={map.data.driver}

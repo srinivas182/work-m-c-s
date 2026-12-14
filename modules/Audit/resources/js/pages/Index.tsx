@@ -160,11 +160,13 @@ export default function Index({ scope, filters, events }: Props) {
               </Select>
             )}
           </Field>
-          <Field label={__('Person')}>
+          <Field label={__('Person')} hint={__('Type a name, then press Enter')}>
             <Input
+              type="search"
+              enterKeyHint="search"
               value={form.actor}
               onChange={(e) => setForm((f) => ({ ...f, actor: e.target.value }))}
-              placeholder={__('Name')}
+              placeholder={__('Name, then Enter')}
             />
           </Field>
           <Field label={__('From')}>

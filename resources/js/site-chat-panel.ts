@@ -628,6 +628,8 @@ function build(c: Config, opener: HTMLButtonElement): HTMLElement {
     // pushed the header and question box out of the panel.
     const form = handoffForm(c, transcript, say);
     log.append(form);
+    // Sprint 113 (Obs 1): the button did nothing a second time — it steps aside while the form is open.
+    handoff.style.display = 'none';
     form.querySelector<HTMLInputElement>('input')?.focus();
     form.scrollIntoView?.({ block: 'nearest' });
   });
@@ -792,6 +794,7 @@ function handoffForm(c: Config, transcript: Line[], say: (l: Line) => void): HTM
       'aria-label': 'Ask someone to get back to you',
       style: 'display:grid;gap:8px;margin-top:12px;padding:12px 0 0;border-top:1px solid #e5e7eb',
     },
+    el('p', { style: 'margin:0;font-weight:600' }, 'Contact our team'),
     field('name', 'Your name', 'text', { required: '', maxlength: '80', autocomplete: 'name' }),
     field('phone', 'Phone', 'tel', { maxlength: '20', autocomplete: 'tel' }),
     field('email', 'Email', 'email', { maxlength: '120', autocomplete: 'email' }),

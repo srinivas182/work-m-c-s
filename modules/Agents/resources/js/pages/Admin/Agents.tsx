@@ -244,8 +244,9 @@ function AgentRow({ a, agents, canManage }: { a: Agent; agents: Agent[]; canMana
             variant="ghost"
             className="justify-self-start"
             onClick={() => setEditing(true)}
+            aria-label={`${__('Edit sponsor, status or commission')}: ${a.name}`}
           >
-            {__('Change…')}
+            {__('Edit sponsor, status or commission')}
           </Button>
         ))}
     </li>
