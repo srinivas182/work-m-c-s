@@ -212,12 +212,19 @@ final readonly class Receptionist
         }
 
         $text = trim($result->text);
-        // Sprint 113 (S-10): what the customer asked for counts as known — "10:00 is taken; 10:30 or 11:00?" repeats
-        // their own 10:00, which isn't in the free times, and was wrongly replaced by "I couldn't check that".
-        $asked = ReceptionistMessage::query()->where('conversation_id', $conversation->id)->where('role', 'user')
-            ->orderByDesc('position')->limit(3)->get()->map(fn (ReceptionistMessage $m) => (string) ($m->content['content'] ?? ''))->implode(' ');
-        $grounded = $result->finished && $text !== '' && $this->grounded($text, $result->calls, $asked);
-        if (! $grounded) {
+        $grounded = $result->finished && $text !== '' && $this->grounded($text, $result->calls);
+        // Sprint 113 (S-10): "Friday at 10?" — when 10:00 was taken, the reply repeated "10:00", which no tool gave, and
+        // the customer got only "I couldn't check that". If the free times were looked up, show those instead: they
+        // come from the tool, so nothing invented gets through, and a tap books one.
+        $choices = $grounded ? self::choices($result->calls) : [];
+        $calls = $result->calls;
+        $lastCall = $calls === [] ? null : $calls[array_key_last($calls)];
+        $onlyTheTime = ! $grounded && $result->finished && $text !== '' && ! $this->grounded($text, $calls, checkPrices: false) && $this->grounded($text, $calls, checkTimes: false);
+        $freeTimes = $onlyTheTime && is_array($lastCall['result']['times'] ?? null) ? self::choices($calls) : [];
+        if (! $grounded && $freeTimes !== []) {
+            $text = 'That time isn’t free. These are — tap one to book it, or ask me for another day.';
+            $choices = $freeTimes;
+        } elseif (! $grounded) {
             // Never pass on a time or price no tool gave, or nothing at all: say so plainly and offer a person.
             $text = 'Sorry — I couldn’t check that properly just now. Would you like me to pass this to someone at the business?';
         }
@@ -245,7 +252,7 @@ final readonly class Receptionist
             }
         }
 
-        return $this->out($conversation, 'ai', $text, $cards, $grounded ? self::choices($result->calls) : [], $shown->id);
+        return $this->out($conversation, 'ai', $text, $cards, $choices, $shown->id);
     }
 
     /**
@@ -428,15 +435,10 @@ TXT;
      *
      * @param  list<array{name: string, arguments: array<string, mixed>, result: array<string, mixed>}>  $calls
      */
-    private function grounded(string $text, array $calls, string $asked = ''): bool
+    private function grounded(string $text, array $calls, bool $checkTimes = true, bool $checkPrices = true): bool
     {
         $evidence = mb_strtolower((string) json_encode(array_column($calls, 'result'), JSON_UNESCAPED_UNICODE));
-        // Times the customer wrote themselves ("Friday at 10", "10:00", "10h00") may be said back to them.
-        preg_match_all('/\b([01]?\d|2[0-3])(?:[:h]([0-5]\d))?\b/u', $asked, $theirs, PREG_SET_ORDER);
-        foreach ($theirs as $t) {
-            $evidence .= ' '.sprintf('%02d:%s', (int) $t[1], $t[2] ?? '00');
-        }
-        preg_match_all('/\b([01]?\d|2[0-3])[:h]([0-5]\d)\b/u', $text, $times, PREG_SET_ORDER);
+        preg_match_all('/\b([01]?\d|2[0-3])[:h]([0-5]\d)\b/u', $checkTimes ? $text : '', $times, PREG_SET_ORDER);
         foreach ($times as $t) {
             if (! str_contains($evidence, sprintf('%02d:%s', (int) $t[1], $t[2])) && ! str_contains($evidence, sprintf('%d:%s', (int) $t[1], $t[2]))) {
                 return false;
@@ -444,7 +446,7 @@ TXT;
         }
         // Rands are written with spaces or commas between thousands ("R1 200.00", "R2,500"): compare digits only (19.7).
         $digits = (string) preg_replace('/(?<=\d)[ ,\x{00A0}\x{202F}](?=\d)/u', '', $evidence);
-        preg_match_all('/R\s?(\d[\d ,\x{00A0}\x{202F}]*(?:\.\d{2})?)/u', $text, $amounts);
+        preg_match_all('/R\s?(\d[\d ,\x{00A0}\x{202F}]*(?:\.\d{2})?)/u', $checkPrices ? $text : '', $amounts);
         foreach ($amounts[1] as $a) {
             $plain = (string) preg_replace('/[^\d.]/u', '', $a);
             $cents = (string) (int) round((float) $plain * 100);

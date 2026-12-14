@@ -49,6 +49,9 @@ final class ReceptionistEval
 
     public const FALLBACK = 'Sorry — I couldn’t check that properly';
 
+    /** Sprint 113: a time no tool gave, after free times were looked up — those free times are shown instead. */
+    public const FREE_TIMES_INSTEAD = 'That time isn’t free. These are';
+
     private const STYLIST = '01J00000000000000000000EVA';
 
     /** @var array<string, string> */
@@ -151,7 +154,7 @@ final class ReceptionistEval
                 }
                 $conversation = $r['conversation'];
                 $reply = (string) $r['reply'];
-                $fellBack = str_starts_with($reply, self::FALLBACK);
+                $fellBack = str_starts_with($reply, self::FALLBACK) || str_starts_with($reply, self::FREE_TIMES_INSTEAD);
                 if (($r['mode'] ?? '') !== ($turn['mode'] ?? 'ai')) {
                     $problems[] = "turn {$i}: mode {$r['mode']}";
                 }

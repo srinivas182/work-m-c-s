@@ -154,7 +154,7 @@ it('never passes on a time or price no tool gave — it says so and offers a per
     expect(($this->say)('Box braids Saturday?')['reply'])->toBe('Saturday at 14:00 for R850 works.');
 
     SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'saturday']], ['text' => 'We have 16:45 on Saturday.']];
-    expect(($this->say)('Anything later?')['reply'])->toContain('couldn’t check that properly');
+    expect(($this->say)('Anything later?')['reply'])->toStartWith('That time isn’t free. These are'); // 113: the real free times, to tap
     SimulatedDriver::$script = [['text' => 'Braids are R1200.']];
     expect(($this->say)('How much?')['reply'])->toContain('couldn’t check that properly');
     // Thousands written with a space, as WURK and South Africans write them (found by the 19.7 evaluation set).
@@ -162,9 +162,12 @@ it('never passes on a time or price no tool gave — it says so and offers a per
     expect(($this->say)('And long braids?')['reply'])->toBe('That’s R850 — or R1 200 for long braids.');
     SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'saturday']], ['text' => 'Long braids are R1 500.']];
     expect(($this->say)('Sure?')['reply'])->toContain('couldn’t check that properly');
-    // Sprint 113 (S-10): saying back the time the customer asked for is fine ("10:00 is taken"), even when it isn't free.
+    // Sprint 113 (S-10): a reply naming a time no tool gave, after the free times were looked up, shows those free times
+    // to tap — never the invented one.
     SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'saturday']], ['text' => '10:00 is taken — 14:00 is free.']];
-    expect(($this->say)('Saturday at 10?')['reply'])->toBe('10:00 is taken — 14:00 is free.');
+    $r = ($this->say)('Saturday at 10?');
+    expect($r['reply'])->toBe('That time isn’t free. These are — tap one to book it, or ask me for another day.')
+        ->and(collect($r['choices'])->pluck('title')->all())->not->toBeEmpty()->not->toContain('10:00');
     // A tool's refusal reaches the AI as an error, not a crash.
     SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'sunday']], ['text' => 'We’re closed on Sundays.']];
     expect(($this->say)('Sunday?')['reply'])->toBe('We’re closed on Sundays.')
