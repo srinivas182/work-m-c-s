@@ -8,6 +8,7 @@ use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Facades\RateLimiter;
 use Wurk\Identity\Contracts\OtpChannel;
+use Wurk\Identity\Contracts\OtpChannelStatus;
 use Wurk\Identity\Events\OtpRequested;
 use Wurk\Identity\Exceptions\OtpThrottled;
 use Wurk\Identity\Models\Identity;
@@ -137,6 +138,14 @@ final readonly class OtpManager
     private function hashCode(string $code, string $destinationHash): string
     {
         return hash_hmac('sha256', $code.'|'.$destinationHash, (string) config('app.key'));
+    }
+
+    /** Sprint 113 (E-06): whether a code can reach this kind of address right now (texts need WhatsApp or SMS on). */
+    public function canSend(Destination $destination): bool
+    {
+        $channel = $this->channelFor($destination);
+
+        return ! $channel instanceof OtpChannelStatus || $channel->available();
     }
 
     private function channelFor(Destination $destination): OtpChannel

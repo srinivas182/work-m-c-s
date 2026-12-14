@@ -17,7 +17,9 @@ use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Help\Contracts\HelpSearch;
 use Wurk\Jobs\Events\JobsSwitchedOn;
 use Wurk\Jobs\Models\Job;
+use Wurk\Jobs\Models\JobEvent;
 use Wurk\Jobs\Models\JobItem;
+use Wurk\Jobs\Models\JobSettings;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
 use Wurk\Jobs\Support\Jobs;
@@ -236,7 +238,8 @@ it('opens a job from the website form when the business has jobs on its board th
     expect(($this->in)(fn () => app(JobRequests::class)->fromWebsite('Lindiwe', '0820000000', null, 'Quote', 'Brakes squeal')))->toBeNull(); // no jobs yet
     ($this->newJob)();
     $made = ($this->in)(fn () => app(JobRequests::class)->fromWebsite('Lindiwe', '0820000000', null, 'Quote', 'Brakes squeal'));
-    expect($made)->not->toBeNull()->and(($this->in)(fn () => app(JobRequests::class)->usesJobs()))->toBeTrue();
+    expect($made)->not->toBeNull()->and(($this->in)(fn () => app(JobRequests::class)->usesJobs()))->toBeTrue()
+        ->and(($this->in)(fn () => JobEvent::query()->where('type', 'created')->where('job_id', Job::query()->where('source', 'form')->value('id'))->first()?->from_customer))->toBeTrue(); // the customer's words (113)
 });
 
 // ── Sprint 104: the team's phone, nudges and follow-ups ─────────────────────────────────────────────────────────────
@@ -424,4 +427,24 @@ it('opens an on-site job with the address from a cleaner’s quote form (Sprint 
 it('shows a mechanic (staff) Jobs on the dashboard, within the phone’s first four tabs (Sprint 112, W-09)', function () {
     $this->actingAs($this->sipho)->get($this->app('/zulu-motors'))->assertOk()
         ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($nav) => collect($nav)->take(4)->pluck('label')->contains('Jobs')));
+});
+
+it('gives jobs back to a workshop stored as "off" by mistake, and counts jobs opened after switching off (Sprint 113, W-13/W-15)', function () {
+    workshopFacts('car-mechanics');
+    ($this->newJob)();
+    ($this->in)(fn () => JobSettings::query()->updateOrCreate(['tenant_id' => $this->shop->tenantId()], ['enabled' => false]));
+    $this->travel(1)->minutes();
+    expect(($this->in)(fn () => app(JobSettingsStore::class)->inUse()))->toBeFalse(); // off, and nothing opened since
+    $this->artisan('jobs:repair-switched-off')->assertSuccessful();
+    expect(($this->in)(fn () => app(JobSettingsStore::class)->inUse()))->toBeTrue()
+        ->and(($this->in)(fn () => JobSettings::query()->first()?->enabled))->toBeNull();
+
+    workshopFacts('salon-beauty'); // a salon that switched jobs off keeps them off …
+    ($this->in)(fn () => JobSettings::query()->first()?->update(['enabled' => false]));
+    $this->travel(1)->minutes();
+    $this->artisan('jobs:repair-switched-off')->assertSuccessful();
+    expect(($this->in)(fn () => app(JobSettingsStore::class)->inUse()))->toBeFalse();
+    $this->travel(1)->minutes();
+    ($this->newJob)(); // … until it opens a job again
+    expect(($this->in)(fn () => app(JobSettingsStore::class)->inUse()))->toBeTrue();
 });

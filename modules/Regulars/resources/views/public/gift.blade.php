@@ -12,6 +12,9 @@
   <p>{{ $business }}</p>
   <h1>{{ __('Give a gift voucher') }}</h1>
   @if ($problem)<p class="problem" role="alert">{{ $problem }}</p>@endif
+  @if ($off ?? false)
+    <p><a href="/">{{ __('Back to :business', ['business' => $business]) }}</a></p>
+  @else
   <form method="post" action="{{ $action }}">
     <fieldset>
       <legend>{{ __('Amount') }}</legend>
@@ -35,6 +38,7 @@
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button type="submit">{{ __('Pay and get the voucher') }}</button>
   </form>
+  @endif
 </main>
 </body>
 </html>

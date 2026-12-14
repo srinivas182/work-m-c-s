@@ -39,9 +39,13 @@ final readonly class JobSettingsStore
      */
     public function inUse(): bool
     {
-        $saved = JobSettings::query()->find($this->context->id())?->enabled;
+        $settings = JobSettings::query()->find($this->context->id());
+        if ($settings?->enabled === false) {
+            // Switched off in Job settings stays off — unless jobs were opened after that (113): then it's in use.
+            return $settings->updated_at !== null && Job::query()->where('created_at', '>', $settings->updated_at)->exists();
+        }
 
-        return $saved ?? ($this->onByDefault() || Job::query()->exists()); // switched off in Job settings stays off
+        return $settings->enabled ?? ($this->onByDefault() || Job::query()->exists());
     }
 
     /** Sprint 108: whether this business's jobs are at the customer's place (cleaning, trades, security), not brought in. */

@@ -15,12 +15,14 @@ interface Props {
   menus: { header: MenuItem[]; footer: MenuItem[] };
   previewBase: string;
   /** page slug → page key: links inside the design open the template's own pages */
-  slugs: Record<string, string>;
+  slugs?: Record<string, string>;
   /** where the preview's booking steps get sample services and times */
-  bookApi: string;
-  businessName: string | null; // signup's live preview (27.3)
-  embed: boolean; // framed in signup: no banner or page menu
+  bookApi?: string;
+  businessName?: string | null; // signup's live preview (27.3)
+  embed?: boolean; // framed in signup: no banner or page menu
 }
+
+const NO_SLUGS: Record<string, string> = {};
 
 export default function TemplatePreview({
   template,
@@ -30,10 +32,10 @@ export default function TemplatePreview({
   branding,
   menus,
   previewBase,
-  slugs,
-  bookApi,
-  businessName,
-  embed,
+  slugs = NO_SLUGS, // Sprint 113 (H-05): HQ's draft preview sent none, and the page went blank
+  bookApi = '',
+  businessName = null,
+  embed = false,
 }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [notice, setNotice] = useState<string | null>(null);
