@@ -68,7 +68,8 @@ final readonly class Jobs
         } catch (Throwable $e) {
             report($e);
         }
-        $this->event($job, 'created', true, $by, $job->problem);
+        // Sprint 113 (T-03): a request from the website is the customer's own words — shown as theirs, not the business's.
+        $this->event($job, 'created', true, $by, $job->problem, fromCustomer: $job->source === 'form');
         $this->audit->record('jobs.created', 'job', $job->id, ['number' => $job->number, 'source' => $job->source]);
         $stage = $this->settings->stage('received');
         if ($stage['tell']) {

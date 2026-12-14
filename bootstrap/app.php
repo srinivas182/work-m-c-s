@@ -32,6 +32,10 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         // The referral cookie holds only a public code, and is read on routes with and without the web stack (Sprint 13.2).
         $middleware->encryptCookies(except: ['wurk_ref', 'wurk_agent', 'wurk_lang', 'wurk_lite', 'wurk_slow', 'wurk_industry', 'wurk_hl']); // public codes only (Sprints 13.2, 14.2; 27.2 the industry last looked at; 28.1 the home page headline shown)
+        // Sprint 113 (P-11): payment providers add their own details to the address they send the customer back to
+        // (Paystack: ?trxref=…&reference=…), which broke a signed "your order" link — a 403 after paying. Those, and
+        // ad trackers, don't count towards a link's signature.
+        $middleware->validateSignatures(except: ['trxref', 'reference', 'fbclid', 'gclid', 'utm_*']);
         $middleware->redirectGuestsTo(fn () => route('identity.sign-in'));
         $middleware->redirectUsersTo(fn (Request $request) => SignInFlow::home(Surface::of($request)));
     })

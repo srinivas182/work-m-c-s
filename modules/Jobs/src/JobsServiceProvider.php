@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Jobs;
 
+use Wurk\Jobs\Console\RepairSwitchedOffCommand;
 use Illuminate\Console\Scheduling\Schedule;
 use Wurk\Jobs\Console\JobNudgesCommand;
 use Wurk\Jobs\Models\Job;
@@ -36,7 +37,7 @@ final class JobsServiceProvider extends ModuleServiceProvider
             $s->command('jobs:nudges')->everyFifteenMinutes()->onOneServer()->withoutOverlapping(); // 104
         });
         if ($this->app->runningInConsole()) {
-            $this->commands([JobNudgesCommand::class]);
+            $this->commands([JobNudgesCommand::class, RepairSwitchedOffCommand::class]);
         }
         // Sprint 110: a finished job is a finished visit — Reviews asks the customer how it went, a few hours later.
         $this->callAfterResolving(FinishedVisits::class, fn (FinishedVisits $v) => $v->register('jobs', fn (\DateTimeInterface $from, \DateTimeInterface $until) => Job::query()

@@ -30,9 +30,11 @@ void createInertiaApp({
     setCurrency(currencyOf(props.initialPage));
     router.on('navigate', (e) => setCurrency(currencyOf(e.detail.page)));
     // A screen that crashes while drawing is reported to Watchtower (18.0).
+    // Sprint 113: and says so — React empties the screen after such a crash, which looked like a blank page.
     const onUncaughtError = (error: unknown) => {
       if (error instanceof Error) reportCrash(error.message, error.stack, 'render');
       console.error(error);
+      showCrashNotice(el);
     };
     // Pages rendered on the server (the marketing site) are hydrated, not re-rendered.
     if (el.dataset.serverRendered === 'true') {
@@ -46,3 +48,29 @@ void createInertiaApp({
   },
   progress: { color: '#6d4aff' },
 });
+
+/** What a crashed screen shows instead of nothing: a way to try again and a way back (texts are fixed, never data). */
+function showCrashNotice(el: HTMLElement): void {
+  requestAnimationFrame(() => {
+    if (el.childElementCount > 0) return; // something is still drawn: leave it
+    const box = document.createElement('div');
+    box.setAttribute('role', 'alert');
+    box.style.cssText =
+      'max-width:32rem;margin:15vh auto;padding:0 1.5rem;text-align:center;font-family:system-ui,sans-serif';
+    const title = document.createElement('p');
+    title.style.cssText = 'font-size:1.125rem;font-weight:600;margin:0 0 .5rem';
+    title.textContent = 'This screen couldn’t open.';
+    const body = document.createElement('p');
+    body.style.cssText = 'margin:0 0 1.25rem;opacity:.75';
+    body.textContent = 'WURK has been told. Try again, or go back.';
+    const again = document.createElement('a');
+    again.href = window.location.href;
+    again.textContent = 'Try again';
+    again.style.cssText = 'font-weight:600;margin-right:1.25rem';
+    const back = document.createElement('a');
+    back.href = '/';
+    back.textContent = 'Go to the start';
+    box.append(title, body, again, back);
+    el.append(box);
+  });
+}

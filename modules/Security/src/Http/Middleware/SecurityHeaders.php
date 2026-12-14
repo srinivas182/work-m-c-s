@@ -34,7 +34,10 @@ final class SecurityHeaders
             'X-Content-Type-Options' => 'nosniff',
             'X-Frame-Options' => $sameOrigin ? 'SAMEORIGIN' : 'DENY',
             'Referrer-Policy' => 'strict-origin-when-cross-origin',
-            'Permissions-Policy' => 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+            // Sprint 113 (W-10): the signed-in app records voice notes and takes photos on jobs — its own pages may use the
+            // microphone and camera (the browser still asks the person); public pages and other sites never.
+            'Permissions-Policy' => ($request->getHost() === (string) config('wurk.domains.app') ? 'camera=(self), microphone=(self)' : 'camera=(), microphone=()')
+                .', geolocation=(), payment=(), usb=(), interest-cohort=()',
             'Cross-Origin-Opener-Policy' => 'same-origin-allow-popups',
         ];
         foreach ($defaults as $name => $value) {

@@ -195,6 +195,14 @@ export function startOffline(): void {
     }
   });
   window.addEventListener('online', () => void flush());
+  // Sprint 113 (W-12/T-06): a phone says "online" a moment before the signal really works, so the first try can
+  // fail — keep trying every 10 seconds while something waits, and when the person comes back to the app.
+  window.setInterval(() => {
+    if (outbox().some((q) => !q.problem)) void flush();
+  }, 10_000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') void flush();
+  });
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
     void navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => undefined);
   }

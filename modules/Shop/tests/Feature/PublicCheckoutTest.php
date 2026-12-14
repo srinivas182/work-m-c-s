@@ -69,6 +69,8 @@ it('places the order, and its signed page says what was ordered and how to pay',
     $this->get($res->json('order_url'))->assertOk()->assertSee('Order #1001')->assertSee('Waiting for payment')
         ->assertSee('1 × Kasi T-shirt')->assertSee('R250.00')->assertSee('Account 6200 0000 000', false)->assertSee('as your reference', false)->assertSee('12 Vilakazi St, Soweto');
     $this->get($res->json('order_url').'x')->assertForbidden();
+    // Sprint 113 (P-11): back from Paystack, which adds its own details to the address — still the order, not a 403.
+    $this->get($res->json('order_url').'&trxref=T123&reference=T123')->assertOk()->assertSee('Order #1001');
 
     $this->postJson("{$this->site}/cart/checkout", $this->order)->assertStatus(409)->assertJson(['message' => 'Kasi T-shirt has just sold out.']);
 });

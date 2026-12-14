@@ -65,6 +65,7 @@ use Wurk\Website\Console\DemoSitesCommand;
 use Wurk\Website\Console\DescribePhotosCommand;
 use Wurk\Website\Console\ExpireFormFilesCommand;
 use Wurk\Website\Console\FooterLinksCommand;
+use Wurk\Website\Console\RetireSampleClaimsCommand;
 use Wurk\Website\Console\ImportTemplatePhotosCommand;
 use Wurk\Website\Console\InstallTemplatesCommand;
 use Wurk\Website\Console\PublishScheduledCommand;
@@ -350,7 +351,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'website');
         if ($this->app->runningInConsole()) {
-            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class, RenderProductsCommand::class, FooterLinksCommand::class, DescribePhotosCommand::class,
+            $this->commands([ExpireFormFilesCommand::class, WritePostsCommand::class, PublishScheduledCommand::class, RenderProductsCommand::class, FooterLinksCommand::class, RetireSampleClaimsCommand::class, DescribePhotosCommand::class,
                 SweepConversationsCommand::class, SeedCategoriesCommand::class, SeedSampleTemplatesCommand::class, InstallTemplatesCommand::class, ImportTemplatePhotosCommand::class, RerenderDatedPagesCommand::class, DemoSitesCommand::class]);
         }
     }

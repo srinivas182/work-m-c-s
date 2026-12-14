@@ -20,6 +20,8 @@ it('sends a nonce-based Content Security Policy on back-office pages, and the pa
         ->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('X-Frame-Options', 'DENY')
         ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')->assertHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
         ->assertHeaderMissing('Strict-Transport-Security');                       // only over HTTPS
+    // Sprint 113 (W-10): the app's own pages may ask for the microphone and camera (voice notes, photos on jobs).
+    expect((string) $r->headers->get('Permissions-Policy'))->toContain('microphone=(self)')->toContain('camera=(self)')->toContain('geolocation=()');
     $csp = (string) $r->headers->get('Content-Security-Policy');
     expect(preg_match("/script-src 'self' 'nonce-([A-Za-z0-9+\/=]+)'/", $csp, $m))->toBe(1)
         ->and($csp)->toContain("default-src 'self'")->toContain("frame-ancestors 'none'")->toContain("object-src 'none'")->toContain("form-action 'self'")

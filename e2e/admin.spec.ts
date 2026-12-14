@@ -212,6 +212,9 @@ test('WURK staff sign in with an authenticator and run the admin', async ({ page
   await page.getByRole('link', { name: /Warm salon \(sample\)/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Warm salon (sample)' })).toBeVisible();
   await expectAccessible(page);
+  // Sprint 113 (H-05): HQ's draft preview of a design opens (it was a blank page).
+  await page.goto(`${admin}/templates/salon-hair-braids/preview`);
+  await expect(page.getByText(/\(draft\)/).first()).toBeVisible();
 
   await page.goto(`${admin}/launch-times`);
   await expect(page.getByRole('heading', { level: 1, name: 'Time to launch' })).toBeVisible();

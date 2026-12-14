@@ -240,6 +240,8 @@ final class TemplatesController
             'branding' => [...$definition['branding'], 'logo' => null, 'favicon' => null],
             'menus' => ['header' => array_map(fn ($i) => ['label' => $i['label'], 'href' => $href($i)], $definition['menus']['header']), 'footer' => array_map(fn ($i) => ['label' => $i['label'], 'href' => $href($i)], $definition['menus']['footer'])],
             'previewBase' => $base,
+            // Sprint 113 (H-05): links inside the design (Book now → /booking) open the draft's own pages, as on the public preview.
+            'slugs' => $pages->mapWithKeys(fn ($p) => [trim((string) ($p['slug'] ?? $p['key']), '/') => $p['key']])->all(),
         ]);
     }
 
