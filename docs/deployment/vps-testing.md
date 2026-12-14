@@ -193,7 +193,8 @@ Set up once (about 10 minutes):
 
 2. **In GitHub**, open the repository → **Settings → Secrets and variables → Actions**:
    - **Secrets:** `DEPLOY_SSH_KEY` (the private key from step 1); optionally `DEPLOY_KNOWN_HOSTS`.
-   - **Variables:** `DEPLOY_HOST` (the server's IP address or host name). Only if they differ from the defaults:
+   - **Secrets or Variables** (either tab works; a secret wins): `DEPLOY_HOST` (the server's IP address or host
+     name). Only if they differ from the defaults:
      `DEPLOY_USER` (root), `DEPLOY_PORT` (22), `DEPLOY_PATH` (/opt/wurk-test), `DEPLOY_URL`
      (https://wurkafrica.com).
 
