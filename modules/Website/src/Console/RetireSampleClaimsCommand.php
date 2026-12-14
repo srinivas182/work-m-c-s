@@ -102,6 +102,13 @@ final class RetireSampleClaimsCommand extends Command
             if (! is_array($node)) {
                 return;
             }
+            // Obs 29: "Buy a gift card / voucher" buttons open the gift voucher page, not the visit or booking page.
+            foreach ([['primaryLabel', 'primaryHref'], ['secondaryLabel', 'secondaryHref'], ['buttonLabel', 'buttonHref']] as [$label, $href]) {
+                if (str_starts_with((string) ($node[$label] ?? ''), 'Buy a gift') && in_array($node[$href] ?? null, ['/visit', '/booking', '/contact'], true)) {
+                    $node[$href] = '/gift';
+                    $changed = true;
+                }
+            }
             if ($onSite && ($node['type'] ?? null) === 'QuoteForm' && is_array($node['props']['questions'] ?? null)) {
                 $labels = array_map(fn ($q) => mb_strtolower((string) ($q['label'] ?? '')), $node['props']['questions']);
                 $suburb = array_search('suburb', $labels, true);

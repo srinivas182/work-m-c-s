@@ -162,6 +162,9 @@ it('never passes on a time or price no tool gave — it says so and offers a per
     expect(($this->say)('And long braids?')['reply'])->toBe('That’s R850 — or R1 200 for long braids.');
     SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'saturday']], ['text' => 'Long braids are R1 500.']];
     expect(($this->say)('Sure?')['reply'])->toContain('couldn’t check that properly');
+    // Sprint 113 (S-10): saying back the time the customer asked for is fine ("10:00 is taken"), even when it isn't free.
+    SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'saturday']], ['text' => '10:00 is taken — 14:00 is free.']];
+    expect(($this->say)('Saturday at 10?')['reply'])->toBe('10:00 is taken — 14:00 is free.');
     // A tool's refusal reaches the AI as an error, not a crash.
     SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'sunday']], ['text' => 'We’re closed on Sundays.']];
     expect(($this->say)('Sunday?')['reply'])->toBe('We’re closed on Sundays.')

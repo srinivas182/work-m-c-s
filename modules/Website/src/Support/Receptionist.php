@@ -212,7 +212,11 @@ final readonly class Receptionist
         }
 
         $text = trim($result->text);
-        $grounded = $result->finished && $text !== '' && $this->grounded($text, $result->calls);
+        // Sprint 113 (S-10): what the customer asked for counts as known — "10:00 is taken; 10:30 or 11:00?" repeats
+        // their own 10:00, which isn't in the free times, and was wrongly replaced by "I couldn't check that".
+        $asked = ReceptionistMessage::query()->where('conversation_id', $conversation->id)->where('role', 'user')
+            ->orderByDesc('position')->limit(3)->get()->map(fn (ReceptionistMessage $m) => (string) ($m->content['content'] ?? ''))->implode(' ');
+        $grounded = $result->finished && $text !== '' && $this->grounded($text, $result->calls, $asked);
         if (! $grounded) {
             // Never pass on a time or price no tool gave, or nothing at all: say so plainly and offer a person.
             $text = 'Sorry — I couldn’t check that properly just now. Would you like me to pass this to someone at the business?';
@@ -424,9 +428,14 @@ TXT;
      *
      * @param  list<array{name: string, arguments: array<string, mixed>, result: array<string, mixed>}>  $calls
      */
-    private function grounded(string $text, array $calls): bool
+    private function grounded(string $text, array $calls, string $asked = ''): bool
     {
         $evidence = mb_strtolower((string) json_encode(array_column($calls, 'result'), JSON_UNESCAPED_UNICODE));
+        // Times the customer wrote themselves ("Friday at 10", "10:00", "10h00") may be said back to them.
+        preg_match_all('/\b([01]?\d|2[0-3])(?:[:h]([0-5]\d))?\b/u', $asked, $theirs, PREG_SET_ORDER);
+        foreach ($theirs as $t) {
+            $evidence .= ' '.sprintf('%02d:%s', (int) $t[1], $t[2] ?? '00');
+        }
         preg_match_all('/\b([01]?\d|2[0-3])[:h]([0-5]\d)\b/u', $text, $times, PREG_SET_ORDER);
         foreach ($times as $t) {
             if (! str_contains($evidence, sprintf('%02d:%s', (int) $t[1], $t[2])) && ! str_contains($evidence, sprintf('%d:%s', (int) $t[1], $t[2]))) {

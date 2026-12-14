@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use Wurk\Jobs\Models\JobEvent;
-use Wurk\Jobs\Models\JobSettings;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -19,7 +17,9 @@ use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Help\Contracts\HelpSearch;
 use Wurk\Jobs\Events\JobsSwitchedOn;
 use Wurk\Jobs\Models\Job;
+use Wurk\Jobs\Models\JobEvent;
 use Wurk\Jobs\Models\JobItem;
+use Wurk\Jobs\Models\JobSettings;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
 use Wurk\Jobs\Support\Jobs;

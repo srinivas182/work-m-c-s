@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Wurk\Jobs;
 
-use Wurk\Jobs\Console\RepairSwitchedOffCommand;
 use Illuminate\Console\Scheduling\Schedule;
 use Wurk\Jobs\Console\JobNudgesCommand;
+use Wurk\Jobs\Console\RepairSwitchedOffCommand;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;

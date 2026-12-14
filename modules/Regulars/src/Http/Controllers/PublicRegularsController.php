@@ -129,9 +129,14 @@ final readonly class PublicRegularsController
     private function giftForm(CurrentTenant $t, ?string $problem, int $status = 200): Response
     {
         $s = app(Regulars::class)->settings();
-        abort_unless($s['vouchers_on'], 404);
+        // Sprint 113 (Obs 29): a site's "Buy a gift card" button comes here — when vouchers aren't sold online yet,
+        // say so and point back, instead of a "page not found".
+        if (! $s['vouchers_on']) {
+            return $this->view('gift', ['business' => $t->displayName(), 'amounts' => [], 'off' => true, 'action' => '',
+                'problem' => __('Gift vouchers aren’t sold online yet — please ask us in person or by WhatsApp.')], 200);
+        }
 
-        return $this->view('gift', ['business' => $t->displayName(), 'amounts' => $s['amounts'], 'problem' => $problem, 'action' => route('regulars.public.gift.buy', ['handle' => $t->handle()])], $status);
+        return $this->view('gift', ['business' => $t->displayName(), 'amounts' => $s['amounts'], 'off' => false, 'problem' => $problem, 'action' => route('regulars.public.gift.buy', ['handle' => $t->handle()])], $status);
     }
 
     private function planForm(CurrentTenant $t, MemberPlan $p, ?string $problem, int $status = 200): Response

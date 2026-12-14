@@ -145,3 +145,8 @@ it('opens Memberships & vouchers for a brand-new business with nothing set up (S
 it('sends the screen the members and vouchers under the names it reads (Sprint 111: the page went blank)', function () {
     $this->actingAs($this->owner)->get($this->app('/glow-salon/regulars'))->assertInertia(fn ($p) => $p->has('regulars_members')->has('gift_vouchers')->has('plans')->has('settings'));
 });
+
+it('answers a "Buy a gift card" button kindly while vouchers aren’t sold online (Sprint 113, Obs 29)', function () {
+    ($this->in)(fn () => app(Regulars::class)->saveSettings(['vouchers_on' => false, 'amounts' => [20000, 50000]]));
+    $this->get($this->site.'/gift')->assertOk()->assertSee('aren’t sold online yet', false)->assertDontSee('Pay and get the voucher');
+});
