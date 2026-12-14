@@ -30,6 +30,10 @@ final class PasswordResetController
     {
         $data = $request->validate(['identifier' => ['required', 'string', 'max:255']]);
         $destination = Destination::parse($data['identifier']);
+        // Sprint 113 (E-06): a mobile number got nothing while texts aren't switched on — say so, and offer email.
+        if (! $this->otp->canSend($destination)) {
+            throw ValidationException::withMessages(['identifier' => 'We can’t send codes by text message right now. Enter the email address on your WURK ID instead.']);
+        }
 
         try {
             $this->otp->request($destination, OtpManager::PURPOSE_RESET, $request->ip());

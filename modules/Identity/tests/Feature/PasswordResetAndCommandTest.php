@@ -9,6 +9,7 @@ use Tests\Support\InteractsWithShards;
 use Wurk\Identity\Models\Identity;
 use Wurk\Identity\Models\IdentityMfa;
 use Wurk\Identity\Models\Membership;
+use Wurk\Messaging\Otp\PhoneOtpChannel;
 
 uses(InteractsWithIdentity::class, InteractsWithShards::class);
 
@@ -50,4 +51,11 @@ it('refuses a pre-set authenticator secret in production', function () {
     app()->detectEnvironment(fn () => 'production');
     $this->artisan('identities:create', ['email' => 'x@wurk.co.za', '--mfa-secret' => 'JBSWY3DPEHPK3PXP'])->assertFailed();
     expect(IdentityMfa::query()->count())->toBe(0);
+});
+
+it('says plainly when a code can’t go by text message, and asks for the email instead (Sprint 113, E-06)', function () {
+    $this->person(['phone' => '+27825550101']);
+    config(['wurk.identity.otp.channels.phone' => PhoneOtpChannel::class]); // the real one: no WhatsApp or SMS switched on
+    $this->post($this->app('/forgot-password'), ['identifier' => '082 555 0101'])->assertSessionHasErrors(['identifier' => 'We can’t send codes by text message right now. Enter the email address on your WURK ID instead.']);
+    $this->post($this->app('/forgot-password'), ['identifier' => 'thandi@glow.co.za'])->assertRedirect(route('identity.forgot.code'));
 });
