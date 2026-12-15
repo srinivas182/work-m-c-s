@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Shop\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,6 +14,8 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Ai\Contracts\AiActionRefused;
+use Wurk\Ai\Contracts\AiActions;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Shipping\Contracts\Couriers;
@@ -21,6 +24,7 @@ use Wurk\Shop\Models\ShopCategory;
 use Wurk\Shop\Models\Variant;
 use Wurk\Shop\Support\BranchStock;
 use Wurk\Shop\Support\DeletedCatalog;
+use Wurk\Shop\Support\ProductFromPhoto;
 use Wurk\Shop\Support\ShopCatalog;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -42,7 +46,8 @@ final class ProductsController
             // Sprint 107: without a way to pay, product pages show "Ask about this product" instead of Add to cart.
             'canOrder' => app(ShopCatalog::class)->canOrder(),
             'selling' => $this->selling(), // 116.1: "Start selling online"
-            'urls' => ['start' => route('tenant.shop.start')],
+            'urls' => ['start' => route('tenant.shop.start'), 'describe' => route('tenant.shop.products.describe')],
+            'describeCost' => app(AiActions::class)->quote('product_from_photo'), // 117.2: what "Fill in from the photo" costs
             'branches' => array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], app(BranchDirectory::class)->open()),
             // Courier delivery on: how many products use the default weight (no weight on the product or any variant).
             'missingWeights' => app(Couriers::class)->options(null)['courier'] ? Product::query()->whereNull('weight_g')
@@ -76,6 +81,17 @@ final class ProductsController
             'shop_url' => $website ? app(ShopPage::class)->url() : null,
             'payments_url' => Route::has('tenant.payments.settings') ? route('tenant.payments.settings') : null,
         ];
+    }
+
+    /** Sprint 117.2: "Fill in from the photo" — a name, description and category suggested from the product's photo. */
+    public function describe(Request $request, ProductFromPhoto $fromPhoto): JsonResponse
+    {
+        $photo = (string) $request->validate(['photo' => ['required', 'string', 'max:500']])['photo'];
+        try {
+            return new JsonResponse($fromPhoto->suggest($photo));
+        } catch (AiActionRefused $e) {
+            return new JsonResponse(['message' => $e->getMessage()], 422);
+        }
     }
 
     /** Sprint 116.1: "Put my Shop page on my website" — made (or put back live) and added to the website's menu. */

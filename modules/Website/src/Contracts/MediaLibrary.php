@@ -26,4 +26,7 @@ interface MediaLibrary
      * @return array<string, mixed>
      */
     public function upload(UploadedFile $file, ?string $by, string $alt = '', bool $describeNow = false): array;
+
+    /** Sprint 117.2: a library photo's smallest copy (WebP bytes), found by its address — for WURK AI to look at. */
+    public function smallCopy(string $src): ?string;
 }

@@ -15,6 +15,7 @@ interface AiActions
         'rewrite' => ['label' => 'Rewrite this section', 'task' => 'rewrite'],
         'image' => ['label' => 'Generate an image', 'task' => 'image'],
         'read_slip' => ['label' => 'Read an expense slip', 'task' => 'slip'], // 23.5b
+        'product_from_photo' => ['label' => 'Describe a product from its photo', 'task' => 'photos'], // 117.2
     ];
 
     /** @return array{action: string, label: string, credits: float, free: bool, balance: float, after: float, allowed: bool, reason: string|null, can_buy: bool} */
