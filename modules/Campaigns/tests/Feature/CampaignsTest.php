@@ -191,3 +191,14 @@ it('runs a journey each morning to the customers it fits — once in its quiet p
     $this->actingAs($this->owner)->put($this->base.'/journeys/nope', ['on' => true, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertNotFound();
     $this->actingAs($this->owner)->put($this->base.'/journeys/win_back', ['on' => false, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertSessionHas('status', 'Win back is off.');
 });
+
+it('asks customers to stay in touch on the business’s own address — an explicit yes, recorded (120.2)', function () {
+    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p->where('consent.agreed', 2)->where('consent.total', 3)
+        ->where('consent.link', fn ($l) => str_ends_with((string) $l, '/stay-in-touch')));
+    $page = $this->site.'/stay-in-touch';
+    $this->get($page)->assertOk()->assertSee('Stay in touch with Glow Salon');
+    $this->post($page, ['name' => 'Ayanda', 'phone' => '082 000 0009'])->assertStatus(422)->assertSee('Tick the box to say yes to specials and news.');
+    $this->post($page, ['name' => 'Ayanda', 'phone' => '082 000 0009', 'agree' => '1'])->assertOk()->assertSee('Thank you');
+    $this->post($page, ['name' => 'Bot', 'email' => 'bot@spam.test', 'agree' => '1', 'website' => 'http://spam'])->assertOk(); // quietly ignored
+    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p->where('consent.agreed', 3)->where('consent.total', 4));
+});
