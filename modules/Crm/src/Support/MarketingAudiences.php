@@ -48,4 +48,12 @@ final readonly class MarketingAudiences implements Audiences
         return DB::connection($this->context->connectionName())->table('contacts')->where('tenant_id', $this->context->id())->where('id', $contactId)
             ->whereNotNull('marketing_consent_at')->exists();
     }
+
+    /** @return array{agreed: int, total: int} */
+    public function consentCounts(): array
+    {
+        $q = fn () => DB::connection($this->context->connectionName())->table('contacts')->where('tenant_id', $this->context->id())->whereNull('deleted_at')->whereNull('merged_into');
+
+        return ['agreed' => $q()->whereNotNull('marketing_consent_at')->count(), 'total' => $q()->count()];
+    }
 }

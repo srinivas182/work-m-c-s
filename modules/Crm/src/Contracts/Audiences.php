@@ -20,4 +20,11 @@ interface Audiences
     public function withdrawConsent(string $contactId, string $how): void;
 
     public function hasConsent(string $contactId): bool;
+
+    /**
+     * Sprint 120.2: how many customers agreed to hear from the business, out of all of them.
+     *
+     * @return array{agreed: int, total: int}
+     */
+    public function consentCounts(): array;
 }
