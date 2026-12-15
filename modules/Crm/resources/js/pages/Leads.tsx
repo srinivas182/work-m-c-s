@@ -26,6 +26,14 @@ interface LeadRow {
   overdue: boolean;
 }
 const selectClass = 'border-border bg-bg h-9 rounded-md border px-2 text-sm';
+/** Sprint 118.2: where a lead came from — every channel lands on this board. */
+const SOURCE_LABEL: Record<string, string> = {
+  chat: 'website chat',
+  form: 'website form',
+  quote: 'quote request',
+  whatsapp: 'WhatsApp',
+  call: 'phone call',
+};
 
 /**
  * Sprint 118.1: the suggested stages laid over the current ones — each keeps an existing stage of the same kind (and its
@@ -199,7 +207,15 @@ export default function Leads({
       <Link className="font-medium underline" href={`${base}/${l.id}`}>
         {l.title}
       </Link>
-      <span>{l.contact}</span>
+      <span>
+        {l.contact}
+        {SOURCE_LABEL[l.source] && (
+          <span className="text-fg-muted">
+            {' '}
+            · {__('via')} {__(SOURCE_LABEL[l.source] ?? '')}
+          </span>
+        )}
+      </span>
       <span className="text-fg-muted flex flex-wrap gap-2">
         {l.value_cents != null && <span>{rand(l.value_cents)}</span>}
         {l.assignee && <span>· {l.assignee}</span>}
