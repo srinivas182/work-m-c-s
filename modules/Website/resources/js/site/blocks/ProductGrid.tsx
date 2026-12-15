@@ -116,9 +116,17 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
     }));
     const all = site.products ?? examples ?? SAMPLES;
     const items = all
-      .filter((x) => !p.category || x.category === p.category)
+      .filter(
+        (x) =>
+          !p.category || x.category === p.category || (x.categories ?? []).includes(p.category),
+      )
       .slice(0, p.limit === 'all' ? undefined : Number(p.limit.replace('up-to-', '')) || 6);
     if (items.length === 0 && !site.editing) return null; // nothing to sell yet: hide rather than show an empty box
+    // Sprint 117.1: a shop page (all products) offers its categories as filters — main categories first.
+    const filters =
+      p.limit === 'all' && !p.category
+        ? [...new Set(items.flatMap((x) => (x.categories ?? []).slice().reverse()))]
+        : [];
     if ((p.layout === 'shelf' || p.layout === 'feature') && items.length > 0) {
       const link = (p.linkLabel ?? '') !== '' && (
         <a
@@ -176,48 +184,73 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
             Add products in Shop → Products, and they’ll appear here.
           </EmptyHint>
         ) : (
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
-            {items.map((x) => (
-              <li key={x.id}>
-                <a
-                  href={site.editing || !x.slug ? undefined : `/shop/${x.slug}`}
-                  className="group grid gap-3"
+          <div data-island={filters.length > 1 ? 'product-filter' : undefined}>
+            {filters.length > 1 && (
+              // Sprint 117.1: the whole shop on one page — customers narrow it by category (works once the page loads).
+              <div role="group" aria-label="Show" className="mt-8 flex flex-wrap gap-2">
+                {['', ...filters].map((f) => (
+                  <button
+                    key={f || 'all'}
+                    type="button"
+                    data-filter={f}
+                    aria-pressed={f === ''}
+                    className="min-h-11 rounded-full border border-[var(--s-border)] px-4 text-sm font-medium aria-pressed:bg-[var(--s-brand)] aria-pressed:text-[var(--s-on-brand)]"
+                  >
+                    {f || 'All'}
+                  </button>
+                ))}
+              </div>
+            )}
+            <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
+              {items.map((x) => (
+                <li
+                  key={x.id}
+                  data-cats={
+                    filters.length > 1
+                      ? (x.categories ?? (x.category ? [x.category] : [])).join('|')
+                      : undefined
+                  }
                 >
-                  {x.photo ? (
-                    <img
-                      src={x.photo}
-                      srcSet={photoSrcSet(x.photo)}
-                      sizes="(min-width: 768px) 33vw, 50vw"
-                      alt={x.name}
-                      loading="lazy"
-                      width={600}
-                      height={600}
-                      className="aspect-square w-full rounded-[var(--s-radius)] object-cover"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="aspect-square w-full rounded-[var(--s-radius)] bg-[var(--s-surface)]"
-                    />
-                  )}
-                  <span className="font-semibold group-hover:underline">{x.name}</span>
-                  <span className="flex flex-wrap items-baseline gap-2">
-                    <span>
-                      {x.varies ? 'From ' : ''}
-                      {rand(x.price_cents)}
-                    </span>
-                    {x.compare_at_cents !== null && (
-                      <s className="text-sm text-[var(--s-fg-muted)]">
-                        <span className="sr-only">Was </span>
-                        {rand(x.compare_at_cents)}
-                      </s>
+                  <a
+                    href={site.editing || !x.slug ? undefined : `/shop/${x.slug}`}
+                    className="group grid gap-3"
+                  >
+                    {x.photo ? (
+                      <img
+                        src={x.photo}
+                        srcSet={photoSrcSet(x.photo)}
+                        sizes="(min-width: 768px) 33vw, 50vw"
+                        alt={x.name}
+                        loading="lazy"
+                        width={600}
+                        height={600}
+                        className="aspect-square w-full rounded-[var(--s-radius)] object-cover"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="aspect-square w-full rounded-[var(--s-radius)] bg-[var(--s-surface)]"
+                      />
                     )}
-                    {!x.in_stock && <span className="text-sm font-semibold">Sold out</span>}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+                    <span className="font-semibold group-hover:underline">{x.name}</span>
+                    <span className="flex flex-wrap items-baseline gap-2">
+                      <span>
+                        {x.varies ? 'From ' : ''}
+                        {rand(x.price_cents)}
+                      </span>
+                      {x.compare_at_cents !== null && (
+                        <s className="text-sm text-[var(--s-fg-muted)]">
+                          <span className="sr-only">Was </span>
+                          {rand(x.compare_at_cents)}
+                        </s>
+                      )}
+                      {!x.in_stock && <span className="text-sm font-semibold">Sold out</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </Section>
     );
