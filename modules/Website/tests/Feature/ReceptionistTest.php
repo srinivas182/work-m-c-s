@@ -165,6 +165,12 @@ it('never passes on a time or price no tool gave — it says so and offers a per
     // Sprint 113 (S-10): a reply naming a time no tool gave, after the free times were looked up, shows those free times
     // to tap — never the invented one.
     SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'saturday']], ['text' => '10:00 is taken — 14:00 is free.']];
+    // Sprint 114: and when the free times couldn't be looked up (here the steps ran out), the booking page — never a dead end.
+    SimulatedDriver::$script = array_fill(0, 9, ['tool' => 'services', 'arguments' => []]);
+    $b = ($this->say)('Can I book a Color on Friday at 10?');
+    expect($b['reply'])->toStartWith('I couldn’t confirm that time here')
+        ->and(collect($b['cards'])->pluck('action.label')->all())->toContain('See free times and book');
+    SimulatedDriver::$script = [['tool' => 'free_times', 'arguments' => ['date' => 'saturday']], ['text' => '10:00 is taken — 14:00 is free.']];
     $r = ($this->say)('Saturday at 10?');
     expect($r['reply'])->toBe('That time isn’t free. These are — tap one to book it, or ask me for another day.')
         ->and(collect($r['choices'])->pluck('title')->all())->not->toBeEmpty()->not->toContain('10:00');

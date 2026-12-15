@@ -282,3 +282,8 @@ it('sends the deposit’s mobile money prompt straight to the customer’s Whats
     expect($r['prompt_sent'])->toBeTrue()->and($r['tell_the_customer'])->toContain('approve it with their mobile money PIN');
     Http::assertSent(fn ($req) => str_ends_with($req->url(), '/processrequest') && $req['PhoneNumber'] === '254712345678' && $req['Amount'] === 100);
 });
+
+it('finds "Colour" when the customer writes "Color" (Sprint 114, S-10)', function () {
+    $t = ($this->run)('free_times', ['service' => 'Color', 'date' => '2027-05-03']);
+    expect($t)->not->toHaveKey('error')->and($t['times'])->not->toBeEmpty();
+});

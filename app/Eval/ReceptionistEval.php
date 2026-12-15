@@ -52,6 +52,9 @@ final class ReceptionistEval
     /** Sprint 113: a time no tool gave, after free times were looked up — those free times are shown instead. */
     public const FREE_TIMES_INSTEAD = 'That time isn’t free. These are';
 
+    /** Sprint 114: or, when no free times could be shown, the booking page (every free time is there). */
+    public const BOOKING_PAGE_INSTEAD = 'I couldn’t confirm that time here';
+
     private const STYLIST = '01J00000000000000000000EVA';
 
     /** @var array<string, string> */
@@ -154,7 +157,7 @@ final class ReceptionistEval
                 }
                 $conversation = $r['conversation'];
                 $reply = (string) $r['reply'];
-                $fellBack = str_starts_with($reply, self::FALLBACK) || str_starts_with($reply, self::FREE_TIMES_INSTEAD);
+                $fellBack = str_starts_with($reply, self::FALLBACK) || str_starts_with($reply, self::FREE_TIMES_INSTEAD) || str_starts_with($reply, self::BOOKING_PAGE_INSTEAD);
                 if (($r['mode'] ?? '') !== ($turn['mode'] ?? 'ai')) {
                     $problems[] = "turn {$i}: mode {$r['mode']}";
                 }
