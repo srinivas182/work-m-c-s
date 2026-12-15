@@ -11,6 +11,7 @@ use Illuminate\Routing\Middleware\ValidateSignature;
 use Wurk\Platform\Console\ListModulesCommand;
 use Wurk\Platform\Console\MakeModuleCommand;
 use Wurk\Platform\Contracts\AssistantTools;
+use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Platform\Contracts\BusinessReports;
@@ -48,6 +49,7 @@ use Wurk\Platform\Modules\ModuleRegistry;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Navigation\NavigationBuilder;
 use Wurk\Platform\Support\AssistantRegistry;
+use Wurk\Platform\Support\AudienceFiltersRegistry;
 use Wurk\Platform\Support\AudienceRegistry;
 use Wurk\Platform\Support\BusinessSetupRegistry;
 use Wurk\Platform\Support\ConfiguredPlatformCredit;
@@ -104,6 +106,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(BusinessReports::class, ReportRegistry::class);
         $this->app->singleton(PlatformMetrics::class, MetricsRegistry::class);
         $this->app->singleton(AudienceSegments::class, AudienceRegistry::class);
+        $this->app->singleton(AudienceFilters::class, AudienceFiltersRegistry::class); // 119.1
         $this->app->singleton(AssistantTools::class, AssistantRegistry::class);
         $this->app->singleton(ReceptionistTools::class, ReceptionistRegistry::class); // 19.2
         $this->app->singleton(OwnerDigest::class, OwnerDigestRegistry::class); // 21.6
