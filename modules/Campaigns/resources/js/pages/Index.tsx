@@ -7,6 +7,7 @@ import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
 import { __ } from '@/i18n';
+import Journeys, { type Journey } from '../components/Journeys';
 
 interface Campaign {
   id: string;
@@ -33,9 +34,11 @@ interface Ready {
 export default function Index({
   campaigns,
   readyMade,
+  journeys = [],
 }: {
   campaigns: Campaign[];
   readyMade: Record<string, Ready>;
+  journeys?: Journey[];
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   return (
@@ -53,6 +56,7 @@ export default function Index({
             </Button>
           }
         />
+        <Journeys journeys={journeys} base={base} />
         <Card>
           <CardHeader>
             <CardTitle>{__('Ready-made')}</CardTitle>

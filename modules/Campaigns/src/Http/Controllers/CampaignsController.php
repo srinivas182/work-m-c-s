@@ -17,6 +17,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Campaigns\Support\CampaignSender;
+use Wurk\Campaigns\Support\Journeys;
 use Wurk\Campaigns\Support\ReadyMade;
 use Wurk\Crm\Contracts\Takings;
 use Wurk\Identity\Contracts\PeopleDirectory;
@@ -52,6 +53,7 @@ final class CampaignsController
                 'opened' => (int) ($stats[$c->id]->opened ?? 0), 'clicked' => (int) ($stats[$c->id]->clicked ?? 0),
             ])->all(),
             'readyMade' => ReadyMade::all(),
+            'journeys' => app(Journeys::class)->all(), // 119.3
         ]);
     }
 
@@ -87,6 +89,19 @@ final class CampaignsController
         return redirect()->route('tenant.campaigns.show', ['campaign' => $id])->with('status', 'Saved. Send yourself a test, then send it.');
     }
 
+    /** Sprint 119.3: switch a ready-made journey on or off, and word its message. */
+    public function saveJourney(Request $request, string $journey): RedirectResponse
+    {
+        $d = $request->validate(['on' => ['required', 'boolean'], 'channel' => ['required', Rule::in(['email', 'sms'])],
+            'subject' => ['nullable', 'required_if:channel,email', 'string', 'max:150'],
+            'body' => ['required', 'string', 'max:'.($request->input('channel') === 'sms' ? 300 : 10000)], 'days' => ['nullable', 'integer', 'min:14', 'max:730']],
+            ['subject.required_if' => 'An email needs a subject.', 'body.max' => 'SMS messages are kept to 300 characters.']);
+        app(Journeys::class)->save($journey, ['on' => (bool) $d['on'], 'channel' => (string) $d['channel'], 'subject' => $d['subject'] ?? null, 'body' => (string) $d['body'], 'days' => $d['days'] ?? null]);
+        $name = __(Journeys::JOURNEYS[$journey]['name']);
+
+        return back()->with('status', $d['on'] ? __(':name is on — it sends each morning to the customers it fits.', ['name' => $name]) : __(':name is off.', ['name' => $name]));
+    }
+
     /** Sprint 119.2: keep "Choose who" rules under a name, to use again. */
     public function saveAudience(Request $request): RedirectResponse
     {
@@ -116,7 +131,7 @@ final class CampaignsController
     {
         $c = $this->find($campaign);
 
-        return Inertia::render('Campaigns::Show', ['campaign' => (array) $c, 'segment' => $this->segments()[$c->segment] ?? $c->segment,
+        return Inertia::render('Campaigns::Show', ['campaign' => (array) $c, 'segment' => $c->segment === 'list' ? __('Customers a journey picked') : ($this->segments()[$c->segment] ?? $c->segment),
             'estimate' => in_array($c->status, ['draft', 'scheduled'], true) ? $this->sender->estimate((string) $c->channel, (string) $c->segment, $c->branch_id, CampaignSender::decode($c->rules ?? null)) : null]);
     }
 

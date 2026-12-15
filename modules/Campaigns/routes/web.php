@@ -13,6 +13,7 @@ Route::tenant(function (): void {
         Route::get('/new', [CampaignsController::class, 'create'])->name('.create');
         Route::get('/estimate', [CampaignsController::class, 'estimate'])->name('.estimate');
         Route::post('/new', [CampaignsController::class, 'store'])->name('.store');
+        Route::put('/journeys/{journey}', [CampaignsController::class, 'saveJourney'])->where('journey', 'win_back|due_back|birthday')->name('.journeys.save'); // 119.3
         Route::post('/audiences', [CampaignsController::class, 'saveAudience'])->name('.audiences.store'); // 119.2
         Route::delete('/audiences/{audience}', [CampaignsController::class, 'forgetAudience'])->whereUlid('audience')->name('.audiences.destroy');
         Route::get('/{campaign}', [CampaignsController::class, 'show'])->name('.show');
