@@ -48,6 +48,8 @@ export interface MenuItem {
 
 export interface SiteContext {
   businessName: string;
+  /** The business's time zone (121.3): "Open now" works it out in the visitor's browser, in the business's time. */
+  timezone?: string;
   /** Edited in 4.4; blocks read them from here. */
   menus?: { header: MenuItem[]; footer: MenuItem[] };
   /** Where forms post (set by the public site engine); absent in the editor and previews. */

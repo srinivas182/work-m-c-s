@@ -19,3 +19,28 @@ describe('shop page filters (117.1)', () => {
     expect(shown()).toHaveLength(3);
   });
 });
+
+describe('open now (121.3)', () => {
+  const week = [
+    ...Array(5).fill({ opens: '08:00', closes: '17:00' }),
+    { opens: '08:00', closes: '13:00' },
+    { opens: '', closes: '' },
+  ];
+  // 2027-05-05 is a Wednesday; Johannesburg is UTC+2.
+  it('says open, closed-until-today, or the next day it opens — in the business’s time', async () => {
+    const { openNowLine } = await import('./site-islands');
+    expect(openNowLine(week, 'Africa/Johannesburg', new Date('2027-05-05T08:00:00Z'))).toBe(
+      'Open now · closes 17:00',
+    );
+    expect(openNowLine(week, 'Africa/Johannesburg', new Date('2027-05-05T04:30:00Z'))).toBe(
+      'Closed now · opens today at 08:00',
+    );
+    expect(openNowLine(week, 'Africa/Johannesburg', new Date('2027-05-05T16:00:00Z'))).toBe(
+      'Closed now · opens tomorrow at 08:00',
+    );
+    expect(openNowLine(week, 'Africa/Johannesburg', new Date('2027-05-08T12:00:00Z'))).toBe(
+      'Closed now · opens Monday at 08:00',
+    ); // Saturday 14:00
+    expect(openNowLine([], 'Africa/Johannesburg')).toBe('');
+  });
+});

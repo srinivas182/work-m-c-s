@@ -38,6 +38,8 @@ final class PagesController
             'pages' => Page::query()->where('kind', 'page')->orderBy('position')->get()->map(fn (Page $p) => [ // posts are listed under Posts (32)
                 'id' => $p->id, 'title' => $p->title, 'slug' => $p->slug, 'is_home' => $p->is_home,
                 'published' => $p->published_version_id !== null, 'updated_at' => $p->updated_at?->toIso8601String(),
+                // 121.3: a page that came with the design and was never changed — maybe a service the business doesn't offer.
+                'from_design' => ! $p->is_home && $p->updated_by === null && $p->draft_revision <= 1 && $p->slug !== 'shop',
             ])->all(),
             'deleted' => Page::onlyTrashed()->where('deleted_at', '>', now()->subDays(Pages::RESTORE_DAYS))->orderByDesc('deleted_at')->get()
                 ->map(fn (Page $p) => ['id' => $p->id, 'title' => $p->title, 'deleted_at' => $p->deleted_at?->toIso8601String()])->all(),

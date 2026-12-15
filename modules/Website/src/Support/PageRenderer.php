@@ -66,6 +66,7 @@ final readonly class PageRenderer
             'currency' => Money::business()->toArray(), // 25.1b: prices in the business's currency
             'site' => [
                 'businessName' => $this->context->current()->displayName(),
+                'timezone' => $this->context->current()->timezone(), // 121.3: "Open now" in the business's own time
                 'logo' => $record->branding['logo'] ?? null,
                 'menus' => $this->menus->resolve($record, publishedOnly: true), // never a link to a page visitors can't open
                 'products' => app(ProductCatalog::class)->published(),

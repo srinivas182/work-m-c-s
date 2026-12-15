@@ -50,6 +50,7 @@ interface PageRow {
   is_home: boolean;
   published: boolean;
   updated_at: string | null;
+  from_design?: boolean;
 }
 
 interface Props {
@@ -463,6 +464,44 @@ export default function Pages({ pages, deleted, base, design, returns, checklist
           }
         />
         <LaunchChecklist steps={checklist} base={base} />
+        {pages.some((p) => p.from_design) && (
+          // Sprint 121.3: pages that came with the design and were never changed — the services on them may not be yours.
+          <section
+            aria-labelledby="from-design"
+            className="border-warning-7 bg-warning-2 grid gap-2 rounded-lg border p-4 text-sm"
+          >
+            <h2 id="from-design" className="font-semibold">
+              {__('Pages you might not need')}
+            </h2>
+            <p>
+              {__(
+                'These came with your design and haven’t been changed. If you don’t offer what they describe, delete them so customers aren’t misled — or open one and make it yours.',
+              )}
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {pages
+                .filter((p) => p.from_design)
+                .map((p) => (
+                  <li
+                    key={p.id}
+                    className="border-border bg-surface inline-flex items-center gap-1 rounded-full border py-1 pr-1 pl-3"
+                  >
+                    <Link href={`${base}/${p.id}/edit`} className="underline">
+                      {p.title}
+                    </Link>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      aria-label={`${__('Delete')} ${p.title}`}
+                      onClick={() => router.delete(`${base}/${p.id}`, { preserveScroll: true })}
+                    >
+                      {__('Delete')}
+                    </Button>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        )}
         {/* 80: what stops the website working, with a fix for each. */}
         <Card>
           <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
