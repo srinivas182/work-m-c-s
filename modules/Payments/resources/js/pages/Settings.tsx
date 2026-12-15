@@ -28,6 +28,9 @@ export default function PaymentSettings({
     .sort((a, b) => rank(a) - rank(b));
   const more = usable.filter((m) => !first.includes(m));
   const anyOn = methods.some(isOn);
+  const [showMore, setShowMore] = useState(() =>
+    usable.some((m) => !STARTERS.includes(m.provider) && isOn(m)),
+  );
   return (
     <AppShell title={__('How customers pay')}>
       <Head title={__('How customers pay')} />
@@ -69,17 +72,34 @@ export default function PaymentSettings({
           </div>
         ))}
         {more.length > 0 && (
-          <details className="border-border rounded-lg border" open={more.some(isOn)}>
-            <summary className="cursor-pointer p-4 font-medium">
-              {__('More ways to get paid (:n)', { n: more.length })}
-              <span className="text-fg-muted block text-sm font-normal">
-                {__(
-                  'Other payment companies and mobile money — only if you or your customers already use them.',
-                )}
-              </span>
-            </summary>
-            <div className="grid gap-4 p-4 pt-0">
-              {more.map((m) => (
+          // Not a <details>: cards inside a closed one aren't drawn, so their transitions never finish (and screen
+          // readers can't reach them either). The others appear only when asked for.
+          <section
+            aria-labelledby="more-ways"
+            className="border-border grid gap-4 rounded-lg border p-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 id="more-ways" className="font-medium">
+                  {__('More ways to get paid (:n)', { n: more.length })}
+                </h2>
+                <p className="text-fg-muted text-sm">
+                  {__(
+                    'Other payment companies and mobile money — only if you or your customers already use them.',
+                  )}
+                </p>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-expanded={showMore}
+                onClick={() => setShowMore((v) => !v)}
+              >
+                {showMore ? __('Hide') : __('Show them')}
+              </Button>
+            </div>
+            {showMore &&
+              more.map((m) => (
                 <div
                   key={`${m.provider}-${branch}`}
                   id={`method-${m.provider}`}
@@ -88,8 +108,7 @@ export default function PaymentSettings({
                   <MethodCard m={m} base={base} branch={branch || null} />
                 </div>
               ))}
-            </div>
-          </details>
+          </section>
         )}
         <RefundWindowCard days={refundDays} base={base} />
       </div>
