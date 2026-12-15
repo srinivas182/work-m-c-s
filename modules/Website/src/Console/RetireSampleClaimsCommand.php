@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Website\Console;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Throwable;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
@@ -38,8 +39,11 @@ final class RetireSampleClaimsCommand extends Command
 
     protected $description = 'Replace old design sample claims on existing sites, and add the street address to on-site quote forms';
 
+    private TenantContext $context;
+
     public function handle(TenantDirectory $tenants, TenantContext $context): int
     {
+        $this->context = $context;
         $changed = 0;
         foreach ($tenants->activeIds() as $id) {
             $tenant = $tenants->find($id);
@@ -47,7 +51,7 @@ final class RetireSampleClaimsCommand extends Command
                 continue;
             }
             try {
-                $changed += (int) $context->run($tenant, function () use ($tenant): bool {
+                $done = (bool) $context->run($tenant, function () use ($tenant): bool {
                     $site = Site::query()->first();
                     if ($site === null) {
                         return false;
@@ -63,7 +67,17 @@ final class RetireSampleClaimsCommand extends Command
                         $version = $page->published_version_id === null ? null : PageVersion::query()->find($page->published_version_id);
                         $published = $version === null ? null : self::fix((string) $version->content, $onSite);
                         if ($version !== null && $published !== null) {
-                            $version->forceFill(['content' => $published])->save();
+                            // Sprint 114: published versions can't be changed (113 tried, and the live pages kept the old
+                            // lines) — the corrected copy goes live as a new version. Only what was live changes: the
+                            // owner's unpublished draft edits are not published.
+                            DB::connection($this->context->connectionName())->transaction(function () use ($page, $version, $published): void {
+                                $new = PageVersion::query()->create([
+                                    'page_id' => $page->id,
+                                    'number' => (int) PageVersion::query()->where('page_id', $page->id)->max('number') + 1,
+                                    'title' => $version->title, 'content' => $published, 'note' => 'Sample lines updated by WURK', 'published_by' => null,
+                                ]);
+                                Page::query()->whereKey($page->id)->update(['published_version_id' => $new->id]);
+                            });
                             $any = true;
                         }
                     }
@@ -75,11 +89,16 @@ final class RetireSampleClaimsCommand extends Command
 
                     return $any;
                 });
+                if ($done) {
+                    $changed++;
+                    $this->line('  '.$tenant->handle().': updated');
+                }
             } catch (Throwable $e) {
                 report($e);
+                $this->warn('  '.$tenant->handle().': not updated — '.$e->getMessage());
             }
         }
-        $this->info("Sample claims retired on {$changed} website".($changed === 1 ? '' : 's').'.');
+        $this->info("Sample lines retired on {$changed} website".($changed === 1 ? '' : 's').'.');
 
         return self::SUCCESS;
     }
@@ -134,7 +153,9 @@ final class RetireSampleClaimsCommand extends Command
         $changed = false;
         foreach ($header as $i => $item) {
             $first = $item['children'][0] ?? null;
-            if (($item['label'] ?? null) === 'Menu' && is_array($first) && ($first['label'] ?? null) === 'The menu' && ($first['page'] ?? null) === ($item['page'] ?? false)) {
+            // A site's menu items point at pages by page_id (the design's by page key); 113 compared the wrong key.
+            $target = fn (array $i) => $i['page_id'] ?? $i['page'] ?? null;
+            if (($item['label'] ?? null) === 'Menu' && is_array($first) && ($first['label'] ?? null) === 'The menu' && $target($first) !== null && $target($first) === $target($item)) {
                 $header[$i]['label'] = 'Services';
                 $header[$i]['children'][0]['label'] = 'Price list';
                 $changed = true;

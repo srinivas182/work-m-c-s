@@ -54,5 +54,6 @@ return [
         '1.0.0-rc.35' => ['website:install-templates', 'website:footer-links'], // Sprints 105–110: "Track my job" and "My account" in footers (new sites and existing ones), a street address on on-site quote forms
         '1.0.0-rc.36' => ['website:install-templates', 'website:footer-links'], // Sprint 112: the braids design without sample hours or claims; "Track my job" again now that a business with jobs on its board counts as using jobs
         '1.0.0-rc.37' => ['jobs:repair-switched-off', 'website:footer-links', 'website:retire-sample-claims'], // Sprint 113: workshops stored as "jobs off" by mistake get jobs back (quote form, "Track my job"); old design claims (hours, "hair included") leave existing sites; on-site quote forms ask for the street address
+        '1.0.0-rc.38' => ['website:retire-sample-claims'], // Sprint 114: again — 113 corrected drafts but couldn't change live pages (published versions are kept as they were), and missed the braids menu; the corrected copy now goes live as a new version
     ],
 ];
