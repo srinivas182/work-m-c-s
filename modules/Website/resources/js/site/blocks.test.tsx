@@ -527,3 +527,55 @@ describe('verified badge (25.4)', () => {
     expect(live(null)).not.toContain('Verified by WURK');
   });
 });
+
+describe('shop page (116.1, 117.1)', () => {
+  const product = (name: string, categories: string[]) => ({
+    id: name,
+    name,
+    slug: name.toLowerCase().replace(/\s/g, '-'),
+    category: categories[0] ?? null,
+    categories,
+    price_cents: 25000,
+    varies: false,
+    compare_at_cents: null,
+    photo: null,
+    in_stock: true,
+  });
+  const products = [
+    product('Summer dress', ['Dresses', 'Women']),
+    product('Golf shirt', ['Shirts', 'Men']),
+    ...Array.from({ length: 13 }, (_, i) => product(`Sock ${i}`, ['Socks', 'Men'])),
+  ];
+  const shop = (props: Record<string, unknown>) =>
+    renderToString(
+      <SiteRenderer
+        document={{
+          schema: 1,
+          blocks: [
+            {
+              id: 'g',
+              type: 'ProductGrid',
+              version: 1,
+              props: { ...BLOCKS.ProductGrid!.defaults, ...props },
+            },
+          ],
+        }}
+        branding={branding}
+        site={{ ...site, products }}
+      />,
+    );
+
+  it('shows every product with “All of them”, and its categories as filters, main categories first', () => {
+    const html = shop({ limit: 'all' });
+    expect(html.match(/data-cats=/g)).toHaveLength(15);
+    expect(html).toContain('data-island="product-filter"');
+    const filters = [...html.matchAll(/data-filter="([^"]*)"/g)].map((m) => m[1]);
+    expect(filters).toEqual(['', 'Women', 'Dresses', 'Men', 'Shirts', 'Socks']);
+  });
+
+  it('finds a sub-category’s products by its main category, and keeps short grids as they were', () => {
+    expect(shop({ limit: 'up-to-12', category: 'Women' })).toContain('Summer dress');
+    expect(shop({ limit: 'up-to-12', category: 'Women' })).not.toContain('Golf shirt');
+    expect(shop({ limit: 'up-to-6' })).not.toContain('data-island="product-filter"');
+  });
+});
