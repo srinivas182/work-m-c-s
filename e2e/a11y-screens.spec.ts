@@ -88,7 +88,7 @@ for (const area of areas) {
     test(`@screens ${area} screens ${c + 1}: ${chunk.map((s) => s.name).join(', ')}`, async ({
       page,
     }, testInfo) => {
-      test.setTimeout(180_000);
+      test.setTimeout(300_000); // ten screens, two themes, two checks each — a slow runner needs more than 3 minutes
       await signIn(page, area, testInfo, c);
       const problems: string[] = [];
       for (const screen of chunk) {
