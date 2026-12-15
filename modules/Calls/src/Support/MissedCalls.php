@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Wurk\Calls\Support;
 
+use Throwable;
 use Wurk\Ai\Contracts\Ai;
 use Wurk\Ai\Contracts\AiUnavailable;
 use Wurk\Calls\Models\Call;
 use Wurk\Calls\Models\CallSettings;
 use Wurk\Crm\Contracts\ContactBook;
+use Wurk\Crm\Contracts\LeadBook;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Platform\Contracts\PushNotifications;
@@ -89,8 +91,16 @@ final readonly class MissedCalls
                 $summary = mb_substr($text, 0, 140);
             }
         }
+        $known = $call->caller !== null && app(ContactBook::class)->find($call->caller) !== null;
         $contact = $call->caller === null ? null : app(ContactBook::class)->remember('Caller '.$call->caller, $call->caller, null, 'call', $call->id, null,
             $summary ?? 'Left a voice message');
+        if ($contact !== null && ! $known) { // 118.2: a new caller's message lands on the leads board
+            try {
+                app(LeadBook::class)->enquiry($contact, 'Call: '.$call->caller, 'call', $summary ?? 'Left a voice message');
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
         $call->update(['transcript' => $text === '' ? null : mb_substr($text, 0, 8000), 'summary' => $summary, 'contact_id' => $contact]);
         app(PushNotifications::class)->notify('call', 'Voice message from '.($call->caller ?? 'a caller'), $summary ?? 'Tap to listen.',
             'https://'.config('wurk.domains.app').'/'.$this->context->current()->handle().'/calls', 'calls.manage');

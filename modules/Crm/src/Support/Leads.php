@@ -74,6 +74,21 @@ final readonly class Leads implements LeadBook
     }
 
     /** Move a lead to a stage of its pipeline; won or lost stages close it, open ones reopen it. */
+    public function enquiry(string $contactId, string $title, string $source, ?string $note = null): string
+    {
+        $open = Lead::query()->withoutGlobalScopes()->where('contact_id', $contactId)->whereNull('closed_at')->latest('updated_at')->first();
+        if ($open === null) {
+            return $this->open($contactId, $title, $source, null, null, $note);
+        }
+        $this->log($open, 'enquiry', trim(self::SOURCES[$source] ?? $source).($note !== null && $note !== '' ? ': '.$note : ''), null);
+        $open->touch();
+
+        return $open->id;
+    }
+
+    /** Where enquiries come from, in the owner's words (118.2). */
+    public const SOURCES = ['chat' => 'Website chat', 'form' => 'Website form', 'quote' => 'Quote request', 'whatsapp' => 'WhatsApp', 'call' => 'Phone call', 'manual' => 'Added by hand'];
+
     public function move(Lead $lead, string $stageId, ?string $by): void
     {
         $to = Stage::query()->where('pipeline_id', $lead->pipeline_id)->whereKey($stageId)->firstOrFail();

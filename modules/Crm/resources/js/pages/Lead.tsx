@@ -27,12 +27,15 @@ const EVENT: Record<string, string> = {
   assigned: 'Assigned to',
   follow_up: 'Follow-up',
   note: 'Note',
+  enquiry: 'Got in touch again', // 118.2
 };
 const SOURCE: Record<string, string> = {
   manual: 'Added by hand',
   form: 'Website form',
   chat: 'Chat',
   quote: 'Quote request',
+  whatsapp: 'WhatsApp',
+  call: 'Phone call',
 };
 
 export default function Lead({

@@ -69,3 +69,16 @@ it('reminds the assignee once per follow-up date, and never about closed leads',
     $this->artisan('crm:follow-ups')->assertSuccessful();
     Mail::assertQueuedCount(2); // closed: no reminder
 });
+
+it('puts every channel’s enquiry on the board — one card per person while their lead is open (118.2)', function () {
+    ($this->in)(function () {
+        $contact = Lead::query()->find($this->lead)->contact_id;
+        expect(app(LeadBook::class)->enquiry($contact, 'WhatsApp: Sipho', 'whatsapp', 'Are you open Saturday?'))->toBe($this->lead) // already open: added to it
+            ->and(Lead::query()->count())->toBe(1)
+            ->and(DB::connection(app(TenantContext::class)->connectionName())->table('lead_events')->where('event', 'enquiry')->value('detail'))->toBe('WhatsApp: Are you open Saturday?');
+
+        app(Leads::class)->move(Lead::query()->find($this->lead), Stage::query()->where('name', 'Won')->value('id'), 'Thandi'); // closed
+        $again = app(LeadBook::class)->enquiry($contact, 'Call: 082 555 0101', 'call', 'Wants a trial for the wedding');
+        expect($again)->not->toBe($this->lead)->and(Lead::query()->find($again)->source)->toBe('call');
+    });
+});
