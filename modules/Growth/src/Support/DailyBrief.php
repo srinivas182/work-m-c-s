@@ -331,6 +331,15 @@ final readonly class DailyBrief
             $parts[] = __('One thing to do: :what', ['what' => $this->nextStep((int) ($f['tomorrow_bookings'] ?? -1), $now, $this->bestFinding())['label']]);
             $this->push(__('Your day at :business', ['business' => $this->context->current()->displayName()]), implode(' · ', $parts));
             $sent[] = 'morning';
+            // Sprint 121.2: on the 1st, last month next to what WURK cost.
+            if ($now->day === 1 && $this->claim('monthly', $now)) {
+                $v = app(MonthlyValue::class)->lastMonth($now);
+                if ($v['results'] !== []) {
+                    $count = array_sum(array_column($v['results'], 'count'));
+                    $this->push(app(MonthlyValue::class)->headline($v), __(':count bookings, orders, customers back and answers. See Today.', ['count' => $count]));
+                    $sent[] = 'monthly';
+                }
+            }
             if ($now->isMonday() && $this->claim('weekly', $now)) {
                 $results = app(WurkResults::class)->between($now->startOfDay()->subWeek(), $now->startOfDay());
                 if ($results !== []) {

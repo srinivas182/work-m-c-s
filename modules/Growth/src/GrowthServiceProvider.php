@@ -9,6 +9,7 @@ use Wurk\Growth\Assistant\MoneyFindersTool;
 use Wurk\Growth\Console\BriefCommand;
 use Wurk\Growth\Console\CoachCommand;
 use Wurk\Growth\Support\DailyBrief;
+use Wurk\Growth\Support\MonthlyValue;
 use Wurk\Growth\Support\ReadyChecklist;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\HouseRules;
@@ -37,6 +38,7 @@ final class GrowthServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(TodayList::class, function (TodayList $t): void {
             $t->register('brief', 5, fn (string $identityId) => app(DailyBrief::class)->section($identityId));
             $t->register('ready', 6, fn (string $identityId) => app(ReadyChecklist::class)->section($identityId)); // 115.1
+            $t->register('month_value', 7, fn (string $identityId) => app(MonthlyValue::class)->section($identityId)); // 121.2
             $t->register('quick_wins', 8, fn (string $identityId) => app(DailyBrief::class)->quickWinsSection($identityId));
             $t->register('money_finders', 9, fn (string $identityId) => app(DailyBrief::class)->findersSection($identityId)); // 87
             $t->register('wurk_results', 950, fn (string $identityId) => app(DailyBrief::class)->resultsSection($identityId));
