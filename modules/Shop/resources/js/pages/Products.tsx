@@ -49,7 +49,7 @@ interface ProductRow {
 }
 interface Props {
   branches: { id: string; name: string }[];
-  categories: { id: string; name: string }[];
+  categories: { id: string; name: string; parent_id: string | null; label: string }[];
   products: ProductRow[];
   /** Courier delivery on: products using the default weight. */
   missingWeights: number | null;
@@ -94,16 +94,23 @@ function Measure({
   );
 }
 
+interface Describe {
+  url: string;
+  cost: { credits: number; free: boolean; allowed: boolean; reason: string | null };
+}
+
 function Editor({
   product,
   categories,
   branches,
   onDone,
+  describe,
 }: {
   product: ProductRow | null;
   categories: Props['categories'];
   branches: Props['branches'];
   onDone: () => void;
+  describe?: Describe;
 }) {
   const several = branches.length > 1;
   const form = useForm({
@@ -197,7 +204,7 @@ function Editor({
                 <option value="">{__('None')}</option>
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.name}
+                    {c.label}
                   </option>
                 ))}
               </select>
@@ -267,6 +274,20 @@ function Editor({
               photosUrl={`${base()}/photos`}
               withAlt={false}
             />
+            {describe && (
+              <FromPhoto
+                describe={describe}
+                photo={form.data.photos[0] ?? null}
+                onSuggest={(x) => {
+                  form.setData((d) => ({
+                    ...d,
+                    name: x.name || d.name,
+                    description: x.description || d.description,
+                    category_id: x.category_id ?? d.category_id,
+                  }));
+                }}
+              />
+            )}
           </fieldset>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium">
@@ -526,13 +547,20 @@ export default function Products({
   canOrder = true,
   selling,
   urls,
-}: Props & { canOrder?: boolean; selling?: Selling; urls?: { start: string } }) {
+  describeCost,
+}: Props & {
+  canOrder?: boolean;
+  selling?: Selling;
+  urls?: { start: string; describe?: string };
+  describeCost?: Describe['cost'];
+}) {
   const [editing, setEditing] = useState<ProductRow | 'new' | null>(null);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const unweighed = (p: ProductRow) =>
     p.weight_kg === null && p.variants.every((v) => (v.weight_kg ?? null) === null);
   const shown = onlyMissing ? products.filter(unweighed) : products;
-  const category = useForm({ name: '' });
+  const category = useForm({ name: '', parent_id: '' });
+  const mains = categories.filter((c) => c.parent_id === null);
   return (
     <AppShell title={__('Products')}>
       <Head title={__('Products')} />
@@ -575,6 +603,11 @@ export default function Products({
             categories={categories}
             branches={branches}
             onDone={() => setEditing(null)}
+            describe={
+              urls?.describe && describeCost
+                ? { url: urls.describe, cost: describeCost }
+                : undefined
+            }
           />
         )}
         {missingWeights !== null && missingWeights > 0 && !editing && (
@@ -663,31 +696,39 @@ export default function Products({
             <CardTitle>{__('Categories')}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-3">
-            <ul className="flex flex-wrap gap-2" aria-label={__('Categories')}>
-              {categories.map((c) => (
-                <li
-                  key={c.id}
-                  className="border-border flex items-center gap-1 rounded-full border px-3 py-1 text-sm"
-                >
-                  {c.name}
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    aria-label={`Remove category ${c.name}`}
-                    onClick={() =>
-                      router.delete(`${base()}/categories/${c.id}`, { preserveScroll: true })
-                    }
-                  >
-                    {__('Remove')}
-                  </Button>
-                </li>
-              ))}
+            <p className="text-fg-muted text-sm">
+              {__(
+                'Group your products so customers find them — e.g. Women, then Dresses inside it. Your Shop page lets customers filter by them.',
+              )}
+            </p>
+            <ul className="grid gap-2" aria-label={__('Categories')}>
+              {mains.map((c) => {
+                const subs = categories.filter((x) => x.parent_id === c.id);
+                return (
+                  <li key={c.id} className="grid gap-1">
+                    <CategoryChip c={c} />
+                    {subs.length > 0 && (
+                      <ul
+                        className="ml-6 flex flex-wrap gap-2"
+                        aria-label={__('Inside :name', { name: c.name })}
+                      >
+                        {subs.map((x) => (
+                          <li key={x.id}>
+                            <CategoryChip c={x} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
             <form
               aria-label={__('Add a category')}
               className="flex flex-wrap items-end gap-2"
               onSubmit={(e) => {
                 e.preventDefault();
+                category.transform((d) => ({ name: d.name, parent_id: d.parent_id || null }));
                 category.post(`${base()}/categories`, {
                   preserveScroll: true,
                   onSuccess: () => category.reset(),
@@ -701,6 +742,22 @@ export default function Products({
                   onChange={(e) => category.setData('name', e.target.value)}
                 />
               </Field>
+              {mains.length > 0 && (
+                <Field label={__('Inside (optional)')} error={category.errors.parent_id}>
+                  <select
+                    className={selectClass}
+                    value={category.data.parent_id}
+                    onChange={(e) => category.setData('parent_id', e.target.value)}
+                  >
+                    <option value="">{__('A main category')}</option>
+                    {mains.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              )}
               <Button type="submit" variant="secondary" loading={category.processing}>
                 {__('Add category')}
               </Button>
@@ -709,5 +766,122 @@ export default function Products({
         </Card>
       </div>
     </AppShell>
+  );
+}
+
+/** A category (or sub-category) with its Remove button. */
+function CategoryChip({ c }: { c: { id: string; name: string } }) {
+  return (
+    <span className="border-border inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm">
+      {c.name}
+      <Button
+        size="sm"
+        variant="ghost"
+        aria-label={`Remove category ${c.name}`}
+        onClick={() => router.delete(`${base()}/categories/${c.id}`, { preserveScroll: true })}
+      >
+        {__('Remove')}
+      </Button>
+    </span>
+  );
+}
+
+/**
+ * Sprint 117.2: "Fill in from the photo" — WURK AI suggests the name, description and category from the main photo.
+ * The owner checks the words and adds the price and stock (never suggested).
+ */
+function FromPhoto({
+  describe,
+  photo,
+  onSuggest,
+}: {
+  describe: Describe;
+  photo: string | null;
+  onSuggest: (s: { name: string; description: string; category_id: string | null }) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const run = async () => {
+    if (!photo) return;
+    setBusy(true);
+    setNote(null);
+    try {
+      const token = decodeURIComponent(
+        document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]*)/)?.[1] ?? '',
+      );
+      const res = await fetch(describe.url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          'X-XSRF-TOKEN': token,
+        },
+        body: JSON.stringify({ photo }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        name?: string;
+        description?: string;
+        category_id?: string | null;
+        message?: string;
+        errors?: Record<string, string[]>;
+      };
+      if (!res.ok) {
+        setNote(
+          body.message ??
+            Object.values(body.errors ?? {})[0]?.[0] ??
+            __('WURK AI couldn’t look at the photo just now. Please try again.'),
+        );
+        return;
+      }
+      onSuggest({
+        name: body.name ?? '',
+        description: body.description ?? '',
+        category_id: body.category_id ?? null,
+      });
+      setNote(
+        __(
+          'Filled in from your photo — check the words, then add your price and how many you have.',
+        ),
+      );
+    } catch {
+      setNote(__('No connection — that didn’t go through. Check your signal and try again.'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="grid gap-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          disabled={!photo || busy || !describe.cost.allowed}
+          loading={busy}
+          onClick={() => void run()}
+        >
+          {__('Fill in from the photo')}
+        </Button>
+        <span className="text-fg-muted text-sm">
+          {!photo
+            ? __('Add a photo first — WURK AI can then write the name and description.')
+            : describe.cost.allowed
+              ? describe.cost.free
+                ? __('Free')
+                : __('Uses :n WURK Credits', { n: describe.cost.credits })
+              : describe.cost.reason === 'not_included'
+                ? __('WURK AI isn’t in your package.')
+                : describe.cost.reason === 'insufficient'
+                  ? __('Not enough WURK Credits — top up in Plan & usage.')
+                  : __('Over this month’s spending limit for WURK AI.')}
+        </span>
+      </div>
+      {note && (
+        <p role="status" className="text-sm">
+          {note}
+        </p>
+      )}
+    </div>
   );
 }

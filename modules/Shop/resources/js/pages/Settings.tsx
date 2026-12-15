@@ -22,6 +22,7 @@ interface Settings {
   delivery_note: string;
   offline_hold_hours: number;
   ships_from_branch_id: string | null;
+  low_stock_default?: number | null;
 }
 
 const area = 'min-h-24 w-full rounded-md border border-border bg-bg p-3 text-sm';
@@ -158,6 +159,34 @@ export default function ShopSettings({
                 className="w-32"
                 value={form.data.offline_hold_hours}
                 onChange={(e) => form.setData('offline_hold_hours', Number(e.target.value))}
+              />
+            </Field>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle>{__('Running low')}</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-2">
+            <Field
+              label={__('Tell me when stock drops to')}
+              error={errors.low_stock_default}
+              hint={__(
+                'For every product that counts its stock and has no level of its own (set those in Stock). Leave empty to turn this off.',
+              )}
+            >
+              <Input
+                type="number"
+                min={0}
+                max={100000}
+                className="w-32"
+                value={form.data.low_stock_default ?? ''}
+                onChange={(e) =>
+                  form.setData(
+                    'low_stock_default',
+                    e.target.value === '' ? null : Number(e.target.value),
+                  )
+                }
               />
             </Field>
           </CardContent>

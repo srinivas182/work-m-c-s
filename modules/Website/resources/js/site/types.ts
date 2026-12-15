@@ -121,6 +121,8 @@ export interface ProductSummary {
   name: string;
   slug: string;
   category: string | null;
+  /** Sprint 117.1: its category and the category holding it ("Dresses", "Women"). */
+  categories?: string[];
   price_cents: number;
   varies: boolean;
   compare_at_cents: number | null;

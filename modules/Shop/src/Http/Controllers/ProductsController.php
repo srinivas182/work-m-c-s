@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Shop\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,6 +14,8 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Ai\Contracts\AiActionRefused;
+use Wurk\Ai\Contracts\AiActions;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Shipping\Contracts\Couriers;
@@ -21,6 +24,7 @@ use Wurk\Shop\Models\ShopCategory;
 use Wurk\Shop\Models\Variant;
 use Wurk\Shop\Support\BranchStock;
 use Wurk\Shop\Support\DeletedCatalog;
+use Wurk\Shop\Support\ProductFromPhoto;
 use Wurk\Shop\Support\ShopCatalog;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -42,12 +46,13 @@ final class ProductsController
             // Sprint 107: without a way to pay, product pages show "Ask about this product" instead of Add to cart.
             'canOrder' => app(ShopCatalog::class)->canOrder(),
             'selling' => $this->selling(), // 116.1: "Start selling online"
-            'urls' => ['start' => route('tenant.shop.start')],
+            'urls' => ['start' => route('tenant.shop.start'), 'describe' => route('tenant.shop.products.describe')],
+            'describeCost' => app(AiActions::class)->quote('product_photo'), // 117.2: what "Fill in from the photo" costs
             'branches' => array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], app(BranchDirectory::class)->open()),
             // Courier delivery on: how many products use the default weight (no weight on the product or any variant).
             'missingWeights' => app(Couriers::class)->options(null)['courier'] ? Product::query()->whereNull('weight_g')
                 ->whereNotIn('id', Variant::query()->whereNotNull('weight_g')->select('product_id'))->count() : null,
-            'categories' => ShopCategory::query()->orderBy('position')->orderBy('name')->get(['id', 'name'])->all(),
+            'categories' => self::categories(), // 117.1: each category, then its sub-categories
             'products' => Product::query()->orderBy('position')->orderBy('name')->get()->map(fn (Product $p) => [
                 'id' => $p->id, 'name' => $p->name, 'slug' => $p->slug, 'description' => $p->description, 'category_id' => $p->category_id,
                 'status' => $p->status, 'options' => $p->options ?? [], 'photos' => $p->photos ?? [], ...self::measures($p),
@@ -76,6 +81,17 @@ final class ProductsController
             'shop_url' => $website ? app(ShopPage::class)->url() : null,
             'payments_url' => Route::has('tenant.payments.settings') ? route('tenant.payments.settings') : null,
         ];
+    }
+
+    /** Sprint 117.2: "Fill in from the photo" — a name, description and category suggested from the product's photo. */
+    public function describe(Request $request, ProductFromPhoto $fromPhoto): JsonResponse
+    {
+        $photo = (string) $request->validate(['photo' => ['required', 'string', 'max:500']])['photo'];
+        try {
+            return new JsonResponse($fromPhoto->suggest($photo));
+        } catch (AiActionRefused $e) {
+            return new JsonResponse(['message' => $e->getMessage()], 422);
+        }
     }
 
     /** Sprint 116.1: "Put my Shop page on my website" — made (or put back live) and added to the website's menu. */
@@ -191,17 +207,49 @@ final class ProductsController
 
     public function addCategory(Request $request): RedirectResponse
     {
-        $name = (string) $request->validate(['name' => ['required', 'string', 'max:80']])['name'];
-        $slug = Str::slug($name) ?: 'category';
-        if (ShopCategory::query()->where('slug', $slug)->exists()) {
-            throw ValidationException::withMessages(['name' => 'You already have a category with that name.']);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            // Sprint 117.1: a sub-category sits inside a top-level category (one level: Women › Dresses).
+            'parent_id' => ['nullable', 'string', Rule::exists($this->context->connectionName().'.shop_categories', 'id')->whereNull('parent_id')->whereNull('deleted_at')],
+        ], ['parent_id.exists' => 'Choose a main category — a sub-category can’t have its own sub-categories.']);
+        $name = (string) $data['name'];
+        $parent = isset($data['parent_id']) ? ShopCategory::query()->find((string) $data['parent_id']) : null;
+        if (ShopCategory::query()->where('parent_id', $parent?->id)->whereRaw('lower(name) = ?', [mb_strtolower($name)])->exists()) {
+            throw ValidationException::withMessages(['name' => $parent ? 'That sub-category is already in '.$parent->name.'.' : 'You already have a category with that name.']);
         }
+        $slug = Str::slug(($parent !== null ? $parent->slug.' ' : '').$name) ?: 'category';
         if (ShopCategory::onlyTrashed()->where('slug', $slug)->exists()) {
             throw ValidationException::withMessages(['name' => 'A recently deleted category has that name — restore it from Recently deleted.']);
         }
-        ShopCategory::query()->create(['name' => $name, 'slug' => $slug, 'position' => (int) ShopCategory::query()->max('position') + 1]);
+        if (ShopCategory::query()->where('slug', $slug)->exists()) {
+            throw ValidationException::withMessages(['name' => 'You already have a category with that name.']);
+        }
+        ShopCategory::query()->create(['name' => $name, 'slug' => $slug, 'parent_id' => $parent?->id, 'position' => (int) ShopCategory::query()->max('position') + 1]);
 
-        return back()->with('status', 'Category added.');
+        return back()->with('status', $parent !== null ? __('Sub-category added to :parent.', ['parent' => $parent->name]) : __('Category added.'));
+    }
+
+    /**
+     * Categories in the order customers see them: each top-level one, then its sub-categories ("Women › Dresses").
+     *
+     * @return list<array{id: string, name: string, parent_id: string|null, label: string}>
+     */
+    private static function categories(): array
+    {
+        $all = ShopCategory::query()->orderBy('position')->orderBy('name')->get(['id', 'name', 'parent_id']);
+        $out = [];
+        foreach ($all->whereNull('parent_id') as $c) {
+            $out[] = ['id' => $c->id, 'name' => $c->name, 'parent_id' => null, 'label' => $c->name];
+            foreach ($all->where('parent_id', $c->id) as $child) {
+                $out[] = ['id' => $child->id, 'name' => $child->name, 'parent_id' => $c->id, 'label' => $c->name.' › '.$child->name];
+            }
+        }
+        // A sub-category whose category was deleted shows on its own.
+        foreach ($all->whereNotNull('parent_id')->whereNotIn('parent_id', $all->whereNull('parent_id')->pluck('id')) as $orphan) {
+            $out[] = ['id' => $orphan->id, 'name' => $orphan->name, 'parent_id' => null, 'label' => $orphan->name];
+        }
+
+        return $out;
     }
 
     public function removeCategory(string $category): RedirectResponse

@@ -1890,7 +1890,26 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
   }
 }
 
+/**
+ * Sprint 117.1: a shop page's category filters — a tap shows only that category's products (its sub-categories too);
+ * "All" shows everything again. Without JavaScript every product simply shows.
+ */
+export function productFilter(root: HTMLElement): void {
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+  const items = [...root.querySelectorAll<HTMLElement>('li[data-cats]')];
+  for (const b of buttons) {
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter ?? '';
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((li) => {
+        li.hidden = f !== '' && !(li.dataset.cats ?? '').split('|').includes(f);
+      });
+    });
+  }
+}
+
 const ISLANDS: Record<string, (root: HTMLElement) => void> = {
+  'product-filter': productFilter,
   prefill: (root) => prefill(root),
   lightbox,
   'before-after': beforeAfter,
