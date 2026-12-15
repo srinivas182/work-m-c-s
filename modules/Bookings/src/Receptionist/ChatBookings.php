@@ -25,9 +25,12 @@ final readonly class ChatBookings
     public function service(string $idOrName): BookingService
     {
         $active = BookingService::query()->where('active', true);
+        // Sprint 114 (S-10): "Color" finds "Colour" (and the other way round) — US and SA spellings of one service.
+        $said = str_replace('colour', 'color', mb_strtolower(trim($idOrName)));
+        $name = "replace(lower(name), 'colour', 'color')";
         $service = (clone $active)->whereKey($idOrName)->first()
-            ?? (clone $active)->whereRaw('lower(name) = ?', [mb_strtolower(trim($idOrName))])->first()
-            ?? (clone $active)->whereRaw('lower(name) like ?', ['%'.mb_strtolower(trim($idOrName)).'%'])->first();
+            ?? (clone $active)->whereRaw("{$name} = ?", [$said])->first()
+            ?? (clone $active)->whereRaw("{$name} like ?", ['%'.$said.'%'])->first();
 
         return $service ?? throw new ReceptionistRefused('There is no service like that. Use the services tool to see what’s offered.');
     }

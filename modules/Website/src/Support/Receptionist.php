@@ -204,7 +204,7 @@ final readonly class Receptionist
 
         try {
             $result = $this->ai->converse('receptionist', $this->system($s, $conversation->channel, $closed, $conversation->phone, $conversation->language), $this->history($conversation),
-                array_map(fn (ReceptionistTool $t) => new ChatTool($t->name(), $t->description(), $t->parameters()), $tools), $run, $this->context->id(), maxSteps: 6, maxTokens: 800);
+                array_map(fn (ReceptionistTool $t) => new ChatTool($t->name(), $t->description(), $t->parameters()), $tools), $run, $this->context->id(), maxSteps: 8, maxTokens: 800); // 114: services, free times, another day, book
         } catch (AiUnavailable) {
             $this->wallet->refund($chargeKey, 'AI receptionist: not answered');
 
@@ -221,9 +221,19 @@ final readonly class Receptionist
         $lastCall = $calls === [] ? null : $calls[array_key_last($calls)];
         $onlyTheTime = ! $grounded && $result->finished && $text !== '' && ! $this->grounded($text, $calls, checkPrices: false) && $this->grounded($text, $calls, checkTimes: false);
         $freeTimes = $onlyTheTime && is_array($lastCall['result']['times'] ?? null) ? self::choices($calls) : [];
+        // Sprint 114 (S-10 retest): a booking question must never end in a dead end. When the free times couldn't be
+        // shown, the customer gets the booking page — every free time is there.
+        $takesBookings = in_array('free_times', array_map(fn (ReceptionistTool $t) => $t->name(), $tools), true);
+        $aboutBooking = $takesBookings && (array_intersect(array_column($calls, 'name'), ['free_times', 'services', 'book_appointment']) !== []
+            || preg_match('/\b(book|booking|appointment|available|availability|slot|free time)/iu', $this->lastCustomerText($conversation)) === 1);
+        $bookPath = $aboutBooking ? $this->bookPath() : null;
+        $bookCard = null;
         if (! $grounded && $freeTimes !== []) {
             $text = 'That time isn’t free. These are — tap one to book it, or ask me for another day.';
             $choices = $freeTimes;
+        } elseif (! $grounded && $bookPath !== null && ($text === '' || $this->grounded($text, $calls, checkTimes: false))) { // a time, not a price
+            $text = 'I couldn’t confirm that time here — you can see every free time and book it on our booking page.';
+            $bookCard = ['type' => 'link', 'action' => ['label' => 'See free times and book', 'url' => $bookPath]];
         } elseif (! $grounded) {
             // Never pass on a time or price no tool gave, or nothing at all: say so plainly and offer a person.
             $text = 'Sorry — I couldn’t check that properly just now. Would you like me to pass this to someone at the business?';
@@ -251,8 +261,27 @@ final readonly class Receptionist
                 $cards[] = (array) $c['result']['card'];
             }
         }
+        if ($bookCard !== null) {
+            $cards[] = $bookCard;
+        }
 
         return $this->out($conversation, 'ai', $text, $cards, $choices, $shown->id);
+    }
+
+    /** What the customer last wrote in this conversation. */
+    private function lastCustomerText(ReceptionistConversation $conversation): string
+    {
+        $m = ReceptionistMessage::query()->where('conversation_id', $conversation->id)->where('role', 'user')->orderByDesc('position')->first();
+
+        return (string) ($m?->content['content'] ?? '');
+    }
+
+    /** The site's booking page (its Book online section), or /booking. */
+    private function bookPath(): string
+    {
+        $path = app(SiteFacts::class)->collect()['book_path'] ?? null;
+
+        return is_string($path) && $path !== '' ? $path : '/booking';
     }
 
     /**
