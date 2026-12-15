@@ -1,4 +1,6 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
+import { useState } from 'react';
+import { Button } from '@/design-system/components/button';
 import { Badge } from '@/design-system/components/badge';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
@@ -27,9 +29,11 @@ interface Row {
   fulfilment: string;
   placed: string;
   branch: string | null;
+  next?: { to: string; label: string }[];
 }
 
 const TABS: [string, string][] = [
+  ['board', 'Board'],
   ['todo', 'To do'],
   ['awaiting', 'Awaiting payment'],
   ['sent', 'Ready / on its way'],
@@ -71,7 +75,9 @@ export default function Orders({
             </Link>
           ))}
         </nav>
-        {orders.length === 0 ? (
+        {show === 'board' ? (
+          <Board orders={orders} base={base} />
+        ) : orders.length === 0 ? (
           <EmptyState
             icon={ShoppingBag}
             title={__('No orders here')}
@@ -111,5 +117,105 @@ export default function Orders({
         )}
       </div>
     </AppShell>
+  );
+}
+
+/** Sprint 117.4: the board's columns, left to right as an order moves. */
+const COLUMNS: { key: string; title: string; statuses: string[]; hint: string }[] = [
+  {
+    key: 'awaiting',
+    title: 'Awaiting payment',
+    statuses: ['awaiting_payment'],
+    hint: 'Card orders move on by themselves; mark EFT orders when the money arrives.',
+  },
+  { key: 'pack', title: 'To pack', statuses: ['paid'], hint: 'Paid — get these ready.' },
+  { key: 'packed', title: 'Packed', statuses: ['packed'], hint: 'Ready to hand over or send.' },
+  {
+    key: 'sent',
+    title: 'Ready / on its way',
+    statuses: ['ready', 'out_for_delivery'],
+    hint: 'The customer has been told.',
+  },
+  { key: 'done', title: 'Done', statuses: ['done'], hint: 'The last two days.' },
+];
+
+/**
+ * Sprint 117.4: every open order on one board — each card shows who, what it's worth and how it goes out, with the
+ * next step as one button (moving to Ready or On its way tells the customer). Columns scroll sideways on phones.
+ */
+function Board({ orders, base }: { orders: Row[]; base: string }) {
+  const [busy, setBusy] = useState<string | null>(null);
+  if (orders.length === 0) {
+    return (
+      <EmptyState
+        icon={ShoppingBag}
+        title={__('No open orders')}
+        description={__('Orders appear here as soon as customers place them on your website.')}
+      />
+    );
+  }
+  const move = (o: Row, to: string) =>
+    router.post(
+      `${base}/${o.id}/advance`,
+      { to },
+      { preserveScroll: true, onStart: () => setBusy(o.id), onFinish: () => setBusy(null) },
+    );
+  return (
+    <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <div className="grid min-w-[56rem] grid-cols-5 gap-3">
+        {COLUMNS.map((c) => {
+          const cards = orders.filter((o) => c.statuses.includes(o.status));
+          return (
+            <section
+              key={c.key}
+              aria-labelledby={`col-${c.key}`}
+              className="bg-surface-sunken grid content-start gap-2 rounded-lg p-2"
+            >
+              <header className="px-1">
+                <h2 id={`col-${c.key}`} className="text-sm font-semibold">
+                  {__(c.title)} <span className="text-fg-muted">({cards.length})</span>
+                </h2>
+                <p className="text-fg-muted text-xs">{__(c.hint)}</p>
+              </header>
+              <ul className="grid gap-2" aria-label={__(c.title)}>
+                {cards.map((o) => {
+                  const [first] = o.next ?? [];
+                  return (
+                    <li
+                      key={o.id}
+                      className="bg-surface border-border grid gap-2 rounded-lg border p-3 text-sm"
+                    >
+                      <Link href={`${base}/${o.id}`} className="grid gap-0.5 hover:underline">
+                        <strong>
+                          #{o.number} · {o.customer}
+                        </strong>
+                        <span className="text-fg-muted">
+                          {rand(o.total_cents)} ·{' '}
+                          {o.fulfilment === 'delivery' ? __('Delivery') : __('Collection')}
+                          {o.branch ? ` · ${o.branch}` : ''}
+                        </span>
+                        <span className="text-fg-muted text-xs">{o.placed}</span>
+                      </Link>
+                      {first && (
+                        <Button
+                          size="sm"
+                          variant={c.key === 'awaiting' ? 'secondary' : 'primary'}
+                          disabled={busy !== null}
+                          loading={busy === o.id}
+                          onClick={() => move(o, first.to)}
+                          aria-label={`${first.label}: #${o.number}`}
+                        >
+                          {first.label}
+                        </Button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </div>
   );
 }
