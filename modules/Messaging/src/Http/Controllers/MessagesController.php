@@ -7,13 +7,16 @@ namespace Wurk\Messaging\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\PeopleDirectory;
 use Wurk\Messaging\Contracts\Messenger;
+use Wurk\Messaging\Contracts\WhatsAppBusiness;
 use Wurk\Messaging\Mail\CustomerMessageMail;
+use Wurk\Messaging\Support\ProviderSettings;
 use Wurk\Messaging\Support\Templates;
 
 /** Settings → Messages to customers: every customer message, its wording per channel, test sends, and optional messages on or off. */
@@ -35,7 +38,32 @@ final class MessagesController
                 'enabled' => $this->templates->enabled($key)];
         }
 
-        return Inertia::render('Messaging::Messages', ['messages' => $rows, 'smsMax' => Templates::SMS_MAX]);
+        return Inertia::render('Messaging::Messages', ['messages' => $rows, 'smsMax' => Templates::SMS_MAX, 'channels' => $this->channels()]);
+    }
+
+    /**
+     * Sprint 120.1: how this business's messages reach customers — in plain words, with what to do when a way is off.
+     * WURK sends from its own email, SMS number and WhatsApp; a business can connect its own WhatsApp number.
+     *
+     * @return list<array{channel: string, on: bool, how: string, action: array{label: string, url: string}|null}>
+     */
+    private function channels(): array
+    {
+        $providers = app(ProviderSettings::class);
+        $wa = app(WhatsAppBusiness::class);
+        $own = $wa->connected();
+        $waUrl = Route::has('tenant.whatsapp') ? route('tenant.whatsapp') : null;
+
+        return [
+            ['channel' => 'email', 'on' => true, 'how' => __('Sent by WURK from your business name. Free.'), 'action' => null],
+            ['channel' => 'sms', 'on' => $providers->active('sms') !== null,
+                'how' => $providers->active('sms') !== null ? __('Sent by WURK’s SMS number. Each SMS uses WURK Credits.') : __('Not switched on yet. Until it is, booking messages go by email.'),
+                'action' => null],
+            ['channel' => 'whatsapp', 'on' => $own || $providers->active('whatsapp') !== null,
+                'how' => $own ? __('From your own WhatsApp number (:n).', ['n' => (string) $wa->number()])
+                    : ($providers->active('whatsapp') !== null ? __('Sent by WURK’s WhatsApp. Connect your own number so replies come to you.') : __('Not switched on yet. Connect your own WhatsApp number — until then, booking messages go by SMS or email.')),
+                'action' => ! $own && $waUrl !== null ? ['label' => __('Connect my WhatsApp'), 'url' => $waUrl] : null],
+        ];
     }
 
     public function save(Request $request, string $key, string $channel): RedirectResponse

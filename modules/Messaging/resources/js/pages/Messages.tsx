@@ -158,7 +158,27 @@ function ChannelEditor({ m, c, smsMax }: { m: Message; c: Channel; smsMax: numbe
   );
 }
 
-export default function Messages({ messages, smsMax }: { messages: Message[]; smsMax: number }) {
+interface Reach {
+  channel: 'email' | 'sms' | 'whatsapp';
+  on: boolean;
+  how: string;
+  action: { label: string; url: string } | null;
+}
+const CHANNEL_NAME: Record<Reach['channel'], string> = {
+  email: 'Email',
+  sms: 'SMS',
+  whatsapp: 'WhatsApp',
+};
+
+export default function Messages({
+  messages,
+  smsMax,
+  channels = [],
+}: {
+  messages: Message[];
+  smsMax: number;
+  channels?: Reach[];
+}) {
   const base = window.location.pathname.replace(/\/$/, '');
   const groups = [...new Set(messages.map((m) => m.group))];
   return (
@@ -171,6 +191,35 @@ export default function Messages({ messages, smsMax }: { messages: Message[]; sm
             'What your customers receive. Reword emails and SMS in your own voice — the parts customers need (like the link to change a booking) stay. Saved wording is used straight away.',
           )}
         />
+        {channels.length > 0 && (
+          // Sprint 120.1: how messages reach customers, in plain words — and what to do when a way is off.
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('How your messages reach customers')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="divide-border grid divide-y">
+                {channels.map((c) => (
+                  <li
+                    key={c.channel}
+                    className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0"
+                  >
+                    <span className="w-24 font-medium">{__(CHANNEL_NAME[c.channel])}</span>
+                    <Badge tone={c.on ? 'success' : 'neutral'}>
+                      {c.on ? __('On') : __('Not yet')}
+                    </Badge>
+                    <span className="text-fg-muted min-w-0 flex-1 text-sm">{c.how}</span>
+                    {c.action && (
+                      <Button size="sm" variant="secondary" asChild>
+                        <a href={c.action.url}>{c.action.label}</a>
+                      </Button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        )}
         {groups.map((g) => (
           <section key={g} aria-label={g} className="grid gap-4">
             <h2 className="text-lg font-semibold">{g}</h2>
