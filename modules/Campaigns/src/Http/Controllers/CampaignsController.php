@@ -20,6 +20,7 @@ use Wurk\Campaigns\Support\CampaignSender;
 use Wurk\Campaigns\Support\ReadyMade;
 use Wurk\Crm\Contracts\Takings;
 use Wurk\Identity\Contracts\PeopleDirectory;
+use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -58,7 +59,7 @@ final class CampaignsController
     {
         $ready = ReadyMade::all()[(string) $request->query('ready', '')] ?? null;
 
-        return Inertia::render('Campaigns::Compose', ['segments' => $this->segments(), 'branches' => $branches->several() ? array_map(fn ($b) => ['id' => $b['id'], 'name' => $b['name']], $branches->all()) : [],
+        return Inertia::render('Campaigns::Compose', ['segments' => $this->segments(), 'filters' => app(AudienceFilters::class)->available(), // 119.1 'branches' => $branches->several() ? array_map(fn ($b) => ['id' => $b['id'], 'name' => $b['name']], $branches->all()) : [],
             'draft' => $ready]);
     }
 
@@ -66,7 +67,7 @@ final class CampaignsController
     {
         $d = $this->validateAudience($request);
 
-        return response()->json($this->sender->estimate($d['channel'], $d['segment'], $d['branch_id'] ?? null));
+        return response()->json($this->sender->estimate($d['channel'], $d['segment'], $d['branch_id'] ?? null, $d['rules'] ?? null));
     }
 
     public function store(Request $request): RedirectResponse
@@ -77,7 +78,8 @@ final class CampaignsController
         ], ['subject.required_if' => 'An email needs a subject.', 'body.max' => 'SMS messages are kept to 300 characters.'])];
         $id = (string) Str::ulid();
         DB::connection($this->context->connectionName())->table('campaigns')->insert(['id' => $id, 'tenant_id' => $this->context->id(), 'name' => $d['name'], 'channel' => $d['channel'],
-            'segment' => $d['segment'], 'branch_id' => $d['branch_id'] ?? null, 'subject' => $d['subject'] ?? null, 'body' => $d['body'], 'status' => 'draft',
+            'segment' => $d['segment'], 'branch_id' => $d['branch_id'] ?? null,
+            'rules' => $d['segment'] === 'custom' ? json_encode(CampaignSender::rules($d['rules'] ?? null)) : null, 'subject' => $d['subject'] ?? null, 'body' => $d['body'], 'status' => 'draft',
             'created_by' => (string) Auth::id(), 'created_at' => now(), 'updated_at' => now()]);
 
         // Sprint 112: to the campaign itself — the current address is "…/campaigns/new", so "…/new/{id}" was a 404.
@@ -89,7 +91,7 @@ final class CampaignsController
         $c = $this->find($campaign);
 
         return Inertia::render('Campaigns::Show', ['campaign' => (array) $c, 'segment' => $this->segments()[$c->segment] ?? $c->segment,
-            'estimate' => in_array($c->status, ['draft', 'scheduled'], true) ? $this->sender->estimate((string) $c->channel, (string) $c->segment, $c->branch_id) : null]);
+            'estimate' => in_array($c->status, ['draft', 'scheduled'], true) ? $this->sender->estimate((string) $c->channel, (string) $c->segment, $c->branch_id, CampaignSender::decode($c->rules ?? null)) : null]);
     }
 
     public function test(string $campaign, PeopleDirectory $people): RedirectResponse
@@ -139,18 +141,23 @@ final class CampaignsController
         return back()->with('status', "Sending to {$sent} ".($sent === 1 ? 'customer' : 'customers').' — it goes out in the background; this page shows how far it’s got.');
     }
 
-    /** @return array{channel: string, segment: string, branch_id?: string|null} */
+    /** @return array{channel: string, segment: string, branch_id?: string|null, rules?: list<array{key: string, value: string}>|null} */
     private function validateAudience(Request $request): array
     {
-        /** @var array{channel: string, segment: string, branch_id?: string|null} */
+        /** @var array{channel: string, segment: string, branch_id?: string|null, rules?: list<array{key: string, value: string}>|null} */
         return $request->validate(['channel' => ['required', Rule::in(['email', 'sms'])], 'segment' => ['required', Rule::in(array_keys($this->segments()))],
-            'branch_id' => ['nullable', 'required_if:segment,branch', 'string', 'max:26']]);
+            'branch_id' => ['nullable', 'required_if:segment,branch', 'string', 'max:26'],
+            // 119.1: "Choose who", up to five rules from the filters this business has.
+            'rules' => ['nullable', 'required_if:segment,custom', 'array', 'min:1', 'max:5'],
+            'rules.*.key' => ['required', 'string', Rule::in(array_column(app(AudienceFilters::class)->available(), 'key'))],
+            'rules.*.value' => ['required', 'max:60'],
+        ], ['rules.required_if' => 'Add at least one rule for who it goes to.']);
     }
 
     /** @return array<string, string> built-in audiences, then those other modules offer here (e.g. top referrers) */
     private function segments(): array
     {
-        return [...self::SEGMENTS, ...app(AudienceSegments::class)->available()];
+        return [...self::SEGMENTS, ...app(AudienceSegments::class)->available(), 'custom' => 'Customers I choose (by service, product, visits…)'];
     }
 
     private function find(string $id): \stdClass

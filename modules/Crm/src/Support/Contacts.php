@@ -183,4 +183,17 @@ final readonly class Contacts implements ContactBook
         }
         $contact->save();
     }
+
+    public function idsFor(string $sourceType, array $sourceIds): array
+    {
+        $out = [];
+        foreach (array_chunk(array_values(array_unique($sourceIds)), 500) as $chunk) {
+            foreach (DB::connection($this->context->connectionName())->table('contact_links')->where('tenant_id', $this->context->id())
+                ->where('source_type', $sourceType)->whereIn('source_id', $chunk)->distinct()->pluck('contact_id') as $id) {
+                $out[(string) $id] = true;
+            }
+        }
+
+        return array_keys($out);
+    }
 }

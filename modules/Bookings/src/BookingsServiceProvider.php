@@ -67,6 +67,7 @@ use Wurk\Messaging\Contracts\WhatsAppActions;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
+use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
@@ -204,6 +205,11 @@ final class BookingsServiceProvider extends ModuleServiceProvider
         });
         $this->callAfterResolving(AudienceSegments::class, fn (AudienceSegments $a) => $a->register('due_back', 'Due back for their usual visit',
             fn (): ?array => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(BookingsFinders::class)->dueBackContacts() : null));
+        // Sprint 119.1: "Choose who" — customers who had a particular service.
+        $this->callAfterResolving(AudienceFilters::class, fn (AudienceFilters $f) => $f->register('service', __('Had this service'),
+            fn (): array => BookingService::query()->orderBy('name')->get(['id', 'name'])->map(fn (BookingService $s) => ['value' => $s->id, 'label' => $s->name])->values()->all(),
+            fn (string $service): array => app(ContactBook::class)->idsFor('booking', Booking::query()->where('service_id', $service)->whereNotIn('status', ['cancelled'])->pluck('id')->map(fn ($id) => (string) $id)->values()->all()),
+            applies: fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings')));
         // 85: bookings customers made themselves count towards what WURK brought; a new business adds its services first.
         $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('bookings',
             fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(BookingsResults::class)->between($from, $to) : []));
