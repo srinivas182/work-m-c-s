@@ -37,7 +37,7 @@ final class OrdersController
 
     public function index(Request $request): Response
     {
-        $filter = (string) $request->query('show', 'todo');
+        $filter = (string) $request->query('show', 'board'); // 117.4: the board first
         $query = Order::query()->orderByDesc('created_at');
         if (isset(self::FILTERS[$filter])) {
             $query->whereIn('status', self::FILTERS[$filter]);
@@ -45,13 +45,20 @@ final class OrdersController
         $tz = $this->context->current()->timezone();
         $names = $this->branchNames();
 
+        if ($filter === 'board') {
+            // Sprint 117.4: every open order in its column, with the next step as one button (the customer is told).
+            $query = Order::query()->where(fn ($q) => $q->whereIn('status', ['awaiting_payment', 'paid', 'packed', 'ready', 'out_for_delivery'])
+                ->orWhere(fn ($d) => $d->where('status', 'done')->where('updated_at', '>=', now()->subDays(2))))->orderBy('created_at');
+        }
+
         return Inertia::render('Shop::Orders', [
-            'show' => isset(self::FILTERS[$filter]) ? $filter : 'all',
+            'show' => $filter === 'board' ? 'board' : (isset(self::FILTERS[$filter]) ? $filter : 'all'),
             'counts' => collect(self::FILTERS)->map(fn (array $s) => Order::query()->whereIn('status', $s)->count())->all(),
             'orders' => $query->limit(100)->get()->map(fn (Order $o) => [
                 'id' => $o->id, 'number' => $o->number, 'customer' => $o->customer_name, 'total_cents' => $o->total_cents, 'status' => $o->status,
                 'payment' => $o->payment_method, 'fulfilment' => $o->fulfilment, 'placed' => $o->created_at->setTimezone($tz)->format('j M, H:i'),
                 'branch' => $names[(string) $o->branch_id] ?? null,
+                'next' => array_map(fn (string $to) => ['to' => $to, 'label' => self::stepLabel($to, $o->fulfilment)], self::next($o)),
             ])->all(),
         ]);
     }
@@ -60,13 +67,7 @@ final class OrdersController
     {
         $o = Order::query()->whereKey($order)->firstOrFail();
         $tz = $this->context->current()->timezone();
-        $next = match ($o->status) {
-            'awaiting_payment' => $o->payment_method === 'offline' ? ['paid'] : [],
-            'paid' => ['packed', $o->fulfilment === 'delivery' ? 'out_for_delivery' : 'ready'],
-            'packed' => [$o->fulfilment === 'delivery' ? 'out_for_delivery' : 'ready'],
-            'ready', 'out_for_delivery' => ['done'],
-            default => [],
-        };
+        $next = self::next($o);
 
         return Inertia::render('Shop::Order', ['order' => [
             'id' => $o->id, 'number' => $o->number, 'status' => $o->status, 'payment' => $o->payment_method, 'fulfilment' => $o->fulfilment,
@@ -92,6 +93,30 @@ final class OrdersController
             'can_refund' => ! in_array($o->status, ['awaiting_payment', 'expired'], true) && $o->refunded_cents < $o->total_cents
                 && ! ($o->status === 'cancelled' && $o->payment_method === 'offline' && $o->paid_at === null),
         ]]);
+    }
+
+    /** @return list<string> the statuses an order can move to next */
+    private static function next(Order $o): array
+    {
+        return match ($o->status) {
+            'awaiting_payment' => $o->payment_method === 'offline' ? ['paid'] : [],
+            'paid' => ['packed', $o->fulfilment === 'delivery' ? 'out_for_delivery' : 'ready'],
+            'packed' => [$o->fulfilment === 'delivery' ? 'out_for_delivery' : 'ready'],
+            'ready', 'out_for_delivery' => ['done'],
+            default => [],
+        };
+    }
+
+    /** The board's button for a step, in the owner's words (117.4). */
+    private static function stepLabel(string $to, string $fulfilment): string
+    {
+        return match ($to) {
+            'paid' => __('Money arrived'),
+            'packed' => __('Packed'),
+            'ready' => __('Ready — tell the customer'),
+            'out_for_delivery' => __('Sent — tell the customer'),
+            default => $fulfilment === 'delivery' ? __('Delivered') : __('Collected'),
+        };
     }
 
     public function advance(Request $request, string $order): RedirectResponse
