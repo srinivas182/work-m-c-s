@@ -23,7 +23,7 @@ return [
         'Bookings' => ['tenant.bookings.calendar', 'tenant.bookings.classes', 'tenant.bookings.tables', 'tenant.records', 'tenant.bookings.settings', 'tenant.reach.settings'],
         'Shop' => ['tenant.shop.orders', 'tenant.shop.products', 'tenant.shop.stock', 'tenant.coupons', 'tenant.shipping', 'tenant.shop.settings'], // 116.3: coupons with the shop
         'Sell' => ['tenant.sales', 'tenant.regulars', 'tenant.coupons', 'tenant.counter.settings'],
-        'Customers' => ['tenant.contacts', 'tenant.leads', 'tenant.website.chats', 'tenant.website.enquiries', 'tenant.calls', 'tenant.reviews', 'tenant.loyalty', 'tenant.customer-accounts', 'tenant.data-requests'],
+        'Customers' => ['tenant.retention', 'tenant.contacts', 'tenant.leads', 'tenant.website.chats', 'tenant.website.enquiries', 'tenant.calls', 'tenant.reviews', 'tenant.loyalty', 'tenant.customer-accounts', 'tenant.data-requests'],
         'Partners' => ['tenant.referrals', 'tenant.referral-reports', 'tenant.payouts', 'tenant.referrals.settings'],
         'Marketing' => ['tenant.campaigns', 'tenant.influencers', 'tenant.social', 'tenant.google', 'tenant.listing', 'tenant.website.share'],
         'Money' => ['tenant.money.owed', 'tenant.money.cash-up', 'tenant.money.expenses', 'tenant.money.paperwork', 'tenant.vat', 'tenant.funding', 'tenant.payments.settings'],
