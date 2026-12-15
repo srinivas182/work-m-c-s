@@ -100,3 +100,18 @@ it('refuses items whose stock isn’t tracked', function () {
     $this->actingAs($this->owner)->post($this->url, ['variant_id' => $loose->id, 'quantity' => 1, 'reason' => 'received'])->assertSessionHasErrors('quantity');
     expect(($this->in)(fn () => app(StockKeeping::class)->find('')))->toBeNull();
 });
+
+it('warns at the shop’s own running-low level for products without one, and lists what’s low on Home (117.3)', function () {
+    // No level on the bread: the shop's (3 until changed) applies.
+    $this->actingAs($this->owner)->post($this->url, ['variant_id' => $this->bread->id, 'quantity' => 2, 'reason' => 'counted'])->assertSessionHas('status');
+    expect($this->sent)->toBe(['Running low: White bread']);
+    $this->actingAs($this->owner)->get($this->app('/spaza-deluxe'))->assertInertia(fn (Assert $p) => $p
+        ->where('needs', fn ($needs) => collect($needs)->contains(fn ($n) => $n['kind'] === 'Running low' && $n['title'] === 'White bread' && $n['detail'] === '2 left')));
+
+    // The owner turns the shop's level off: nothing listed for products without their own level.
+    $settings = $this->actingAs($this->owner)->get($this->app('/spaza-deluxe/shop/settings'))->inertiaProps('settings');
+    expect($settings['low_stock_default'])->toBe(3);
+    $this->actingAs($this->owner)->put($this->app('/spaza-deluxe/shop/settings'), [...$settings, 'collection_address' => '1 Main Rd, Soweto', 'low_stock_default' => null])->assertSessionHasNoErrors();
+    $this->actingAs($this->owner)->get($this->app('/spaza-deluxe'))->assertInertia(fn (Assert $p) => $p
+        ->where('needs', fn ($needs) => ! collect($needs)->contains('kind', 'Running low')));
+});

@@ -53,7 +53,8 @@ final readonly class BranchStock
         }
         $this->db()->table('shop_stock')->where('variant_id', $variant->id)->where('branch_id', $branchId)->update(['quantity' => $have - $quantity]);
         $variant->update(['stock' => (int) $variant->stock - $quantity]); // the total
-        if ($variant->low_at !== null && $have - $quantity <= $variant->low_at) {
+        $lowAt = ShopSettings::lowAt($variant->low_at); // 117.3
+        if ($lowAt !== null && $have - $quantity <= $lowAt) {
             app(StockKeeping::class)->checkLow($variant, $branchId); // 38: running low → the owner hears once
         }
 

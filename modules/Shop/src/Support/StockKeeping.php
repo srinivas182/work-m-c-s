@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Wurk\Platform\Contracts\PushNotifications;
+use Wurk\Shop\Models\ShopSettings;
 use Wurk\Shop\Models\Variant;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -56,11 +57,12 @@ final readonly class StockKeeping
     /** After stock went down: a push to the people who manage the shop, once until it's restocked. */
     public function checkLow(Variant $v, string $branchId): void
     {
-        if ($v->low_at === null || $v->stock === null) {
+        $lowAt = ShopSettings::lowAt($v->low_at); // 117.3: the shop's level when the product has none
+        if ($lowAt === null || $v->stock === null) {
             return;
         }
         $row = $this->db()->table('shop_stock')->where('variant_id', $v->id)->where('branch_id', $branchId)->first();
-        if ($row === null || (int) $row->quantity > $v->low_at || $row->low_alerted_at !== null) {
+        if ($row === null || (int) $row->quantity > $lowAt || $row->low_alerted_at !== null) {
             return;
         }
         $this->db()->table('shop_stock')->where('variant_id', $v->id)->where('branch_id', $branchId)->update(['low_alerted_at' => now()]);
@@ -79,15 +81,17 @@ final readonly class StockKeeping
         $out = [];
         $rows = $this->db()->table('shop_variants as v')->join('shop_products as p', 'p.id', '=', 'v.product_id')
             ->leftJoin('shop_stock as s', fn ($j) => $j->on('s.variant_id', '=', 'v.id')->where('s.branch_id', '=', $branchId))
-            ->where('v.tenant_id', $this->context->id())->whereNull('v.deleted_at')->whereNotNull('v.low_at')->whereNotNull('v.stock')
+            ->where('v.tenant_id', $this->context->id())->whereNull('v.deleted_at')->whereNull('p.deleted_at')->whereNotNull('v.stock')
             ->get(['v.id', 'v.label', 'v.sku', 'v.barcode', 'v.low_at', 'v.reorder_qty', 'v.supplier_id', 'p.name', 's.quantity']);
+        $shopLevel = ShopSettings::lowAt(null); // 117.3
         foreach ($rows as $r) {
             $have = (int) ($r->quantity ?? 0);
-            if ($have > (int) $r->low_at) {
+            $lowAt = $r->low_at !== null ? (int) $r->low_at : $shopLevel;
+            if ($lowAt === null || $have > $lowAt) {
                 continue;
             }
             $out[(string) ($r->supplier_id ?? '')][] = ['variant_id' => (string) $r->id, 'name' => $r->name.($r->label ? ' ('.$r->label.')' : ''), 'code' => $r->sku ?? $r->barcode,
-                'have' => $have, 'order' => max(1, (int) ($r->reorder_qty ?? ((int) $r->low_at * 2 - $have)))];
+                'have' => $have, 'order' => max(1, (int) ($r->reorder_qty ?? ($lowAt * 2 - $have)))];
         }
 
         return $out;
