@@ -159,3 +159,13 @@ it('lets the owner choose who: by visits, time away and birthday month — still
     ($this->make)(['segment' => 'custom', 'rules' => [['key' => 'not_seen', 'value' => '60']]])->assertSessionHasNoErrors();
     $this->actingAs($this->owner)->get($this->base.'/'.($this->latest)())->assertInertia(fn (Assert $p) => $p->where('estimate.recipients', 1));
 });
+
+it('keeps “Choose who” rules under a name to use again (119.2)', function () {
+    $this->actingAs($this->owner)->post($this->base.'/audiences', ['name' => 'Not back in 2 months', 'rules' => [['key' => 'not_seen', 'value' => '60']]])
+        ->assertSessionHas('status', 'Saved as “Not back in 2 months” — pick it next time under Who.');
+    $this->actingAs($this->owner)->post($this->base.'/audiences', ['name' => 'Bad', 'rules' => [['key' => 'nope', 'value' => '1']]])->assertSessionHasErrors('rules.0.key');
+    $saved = $this->actingAs($this->owner)->get($this->base.'/new')->inertiaProps('saved');
+    expect($saved)->toHaveCount(1)->and($saved[0])->toMatchArray(['name' => 'Not back in 2 months', 'rules' => [['key' => 'not_seen', 'value' => '60']]]);
+    $this->actingAs($this->owner)->delete($this->base.'/audiences/'.$saved[0]['id'])->assertSessionHas('status', 'Saved audience removed.');
+    expect($this->actingAs($this->owner)->get($this->base.'/new')->inertiaProps('saved'))->toBe([]);
+});
