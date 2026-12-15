@@ -211,7 +211,7 @@ final readonly class ChatBot
         ]);
         $contact = app(ContactBook::class)->remember($data['name'], $data['phone'] ?? null, $data['email'] ?? null, 'chat', $chat->id, null, 'Website chat', $news ? 'Website chat' : null);
         $lead = $this->settings()['leads']
-            ? app(LeadBook::class)->open($contact, 'Chat: '.$data['name'], 'chat', null, null, ($data['message'] ?? '') !== '' ? $data['message'] : null)
+            ? app(LeadBook::class)->enquiry($contact, 'Chat: '.$data['name'], 'chat', ($data['message'] ?? '') !== '' ? $data['message'] : null)
             : null;
         $chat->update(['contact_id' => $contact, 'lead_id' => $lead]);
         $business = app(TenantContext::class)->current()->displayName();

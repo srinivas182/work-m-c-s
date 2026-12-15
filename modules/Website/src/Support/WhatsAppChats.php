@@ -13,6 +13,7 @@ use Throwable;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Crm\Contracts\Audiences;
 use Wurk\Crm\Contracts\ContactBook;
+use Wurk\Crm\Contracts\LeadBook;
 use Wurk\Messaging\Contracts\WhatsAppActions;
 use Wurk\Messaging\Contracts\WhatsAppAnswer;
 use Wurk\Messaging\Contracts\WhatsAppBusiness;
@@ -58,6 +59,7 @@ final readonly class WhatsAppChats
         $phone = '+'.$e->from;
         $conversation = ReceptionistConversation::query()->where('channel', self::CHANNEL)->where('phone', $phone)
             ->where('status', '!=', 'closed')->latest('last_message_at')->first();
+        $newPerson = false; // 118.2: someone WURK doesn't know yet — their first message lands on the leads board
         if ($conversation === null) {
             $contact = $this->contacts->find($phone);
             $conversation = ReceptionistConversation::query()->create([
@@ -70,6 +72,7 @@ final readonly class WhatsAppChats
             if ($conversation->contact_id === null) {
                 $id = $this->contacts->remember($conversation->name ?? $phone, $phone, null, 'whatsapp_chat', $conversation->id, null, 'WhatsApp');
                 $conversation->update(['contact_id' => $id]);
+                $newPerson = true;
             }
         }
         $text = $e->text !== '' ? $e->text : match ($e->type) {
@@ -78,6 +81,13 @@ final readonly class WhatsAppChats
             default => '[Message WhatsApp can’t show here]',
         };
         $message = $this->append($conversation, 'user', $text, $e->messageId);
+        if ($newPerson && $conversation->contact_id !== null) {
+            try {
+                app(LeadBook::class)->enquiry((string) $conversation->contact_id, 'WhatsApp: '.($conversation->name ?? $phone), 'whatsapp', mb_substr($text, 0, 500));
+            } catch (Throwable $ex) {
+                report($ex); // the chat is kept either way
+            }
+        }
         $conversation->update(['last_message_at' => now(), 'last_inbound_at' => $e->sentAt]);
         if ($e->mediaId !== null) {
             FetchWhatsAppMedia::dispatch($this->context->id(), $message->id, $e->mediaId, $e->mime, $e->filename);
