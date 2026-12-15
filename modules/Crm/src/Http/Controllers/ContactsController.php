@@ -12,12 +12,16 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Crm\Contracts\Takings;
 use Wurk\Crm\Models\Contact;
+use Wurk\Crm\Models\Lead;
+use Wurk\Crm\Models\Stage;
 use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Phone;
@@ -76,8 +80,38 @@ final class ContactsController
                 ->map(fn ($l) => ['type' => (string) $l->source_type, 'summary' => (string) $l->summary, 'branch' => $names[(string) $l->branch_id] ?? null,
                     'at' => CarbonImmutable::parse((string) $l->occurred_at)->setTimezone($tz)->format('j M Y')])->all(),
             'merged' => Contact::query()->where('merged_into', $c->id)->get(['id', 'name'])->map(fn (Contact $m) => ['id' => $m->id, 'name' => $m->name])->all(),
+            'summary' => $this->summary($c), // 118.4: the customer at a glance
             'canManage' => Gate::allows('contacts.manage'),
         ]);
+    }
+
+    /**
+     * Sprint 118.4: one card for a customer — since when, visits, orders, what they've spent, the open lead, and the
+     * ways to reach them.
+     *
+     * @return array<string, mixed>
+     */
+    private function summary(Contact $c): array
+    {
+        $links = DB::connection($this->context->connectionName())->table('contact_links')->where('tenant_id', $this->context->id())->where('contact_id', $c->id)
+            ->get(['source_type', 'source_id']);
+        $count = fn (array $types) => $links->whereIn('source_type', $types)->count();
+        $paid = [];
+        foreach ($links->whereIn('source_type', ['booking', 'class', 'order', 'sale']) as $l) {
+            $paid[] = [(string) $l->source_type, (string) $l->source_id];
+        }
+        $lead = Lead::query()->withoutGlobalScopes()->where('tenant_id', $this->context->id())->where('contact_id', $c->id)->whereNull('closed_at')->latest('updated_at')->first();
+        $digits = preg_replace('/\D/', '', (string) $c->phone);
+
+        return [
+            'since' => $c->created_at?->setTimezone($this->context->current()->timezone())->format('M Y'),
+            'visits' => $count(['booking', 'class']),
+            'orders' => $count(['order', 'sale']),
+            'spent_cents' => $paid === [] ? 0 : app(Takings::class)->paidFor($paid),
+            'lead' => $lead === null ? null : ['id' => $lead->id, 'title' => $lead->title, 'stage' => (string) Stage::query()->whereKey($lead->stage_id)->value('name')],
+            'whatsapp' => $digits !== '' ? 'https://wa.me/'.$digits : null,
+            'book' => Route::has('tenant.bookings.calendar') && Gate::allows('use-module', 'bookings') && Gate::allows('bookings.view') ? route('tenant.bookings.calendar') : null,
+        ];
     }
 
     public function update(Request $request, string $contact): RedirectResponse
