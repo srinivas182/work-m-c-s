@@ -59,7 +59,7 @@ final readonly class DataRequests
     {
         $this->open($request);
         if ((app(CustomerRewards::class)->payouts($request->contact_id)['latest']['status'] ?? null) === 'requested') {
-            throw new \DomainException('They have a payout waiting — pay or decline it first (Customers → Payouts).');
+            throw new \DomainException('They have a payout waiting — pay or decline it first (Customers → Partner payouts).');
         }
         $left = app(StoreCredit::class)->available($request->contact_id);
         if ($left > 0) {

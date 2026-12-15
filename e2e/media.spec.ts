@@ -7,6 +7,6 @@ test('the media library is accessible', async ({ page }, testInfo) => {
   test.setTimeout(90_000);
   const handle = await signUpBusiness(page, testInfo, 'media');
   await page.goto(`/${handle}/website/media`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Media' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Photos & files' })).toBeVisible();
   await expectAccessible(page);
 });

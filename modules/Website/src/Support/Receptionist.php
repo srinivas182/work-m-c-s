@@ -52,7 +52,7 @@ final readonly class Receptionist
     /** The languages before Sprint 75: an owner whose saved list has all of them never narrowed it, so gets every language. */
     private const UNTIL_75 = ['en', 'zu', 'xh', 'af', 'st', 'sw', 'fr', 'pt'];
 
-    /** "Try it" in Website → Chat: the owner's test chats run the real tools that only look things up, never the ones that book. */
+    /** "Try it" in Website → Chat settings: the owner's test chats run the real tools that only look things up, never the ones that book. */
     public const TRY = 'try';
 
     /** Messages of the conversation sent with each turn (older ones are left out). */

@@ -21,7 +21,7 @@ use Wurk\Website\Support\ScheduledPublishing;
 /**
  * "Ask WURK" (Sprint 81): "write a post about our December specials and put it up on Friday morning". WURK AI writes
  * the post as a draft first, so the owner reads it in the preview; confirming publishes it now, at the time asked, or
- * keeps it as a draft to check. Cancelled, it simply stays in Website → Posts as a draft.
+ * keeps it as a draft to check. Cancelled, it simply stays in Website → Blog posts as a draft.
  */
 final readonly class WritePostTool implements AssistantActionTool
 {
@@ -66,13 +66,13 @@ final readonly class WritePostTool implements AssistantActionTool
         $page = $this->post($params, $topic);
 
         $line = $when instanceof CarbonImmutable ? 'Goes live by itself on '.$when->setTimezone($this->context->current()->timezone())->format('l j F, H:i')
-            : ($when === 'now' ? 'Goes live on your website as soon as you publish' : 'Kept as a draft for you to check in Website → Posts');
+            : ($when === 'now' ? 'Goes live on your website as soon as you publish' : 'Kept as a draft for you to check in Website → Blog posts');
 
         return [
             'summary' => 'A new post: '.$page->title,
             'changes' => [
                 $line,
-                'Read it in the preview. If you cancel, it stays in Website → Posts as a draft.',
+                'Read it in the preview. If you cancel, it stays in Website → Blog posts as a draft.',
             ],
             'preview' => route('tenant.website.preview', ['page' => $page->slug], false),
         ];
@@ -101,7 +101,7 @@ final readonly class WritePostTool implements AssistantActionTool
                 'link' => route('tenant.website.easy', ['page' => $page->id], false), 'undo' => ['page' => $page->id, 'was' => 'scheduled']];
         }
 
-        return ['done' => 'Done — your draft is in Website → Posts. Change anything, then publish it.', 'link' => route('tenant.website.easy', ['page' => $page->id], false),
+        return ['done' => 'Done — your draft is in Website → Blog posts. Change anything, then publish it.', 'link' => route('tenant.website.easy', ['page' => $page->id], false),
             'undo' => ['page' => $page->id, 'was' => 'draft']];
     }
 

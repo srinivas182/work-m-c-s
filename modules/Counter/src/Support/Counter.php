@@ -67,7 +67,7 @@ final readonly class Counter implements CounterCharges
     {
         $s = $this->settings();
         if (! in_array($provider, $this->providers(), true)) {
-            throw ValidationException::withMessages(['provider' => 'Set up '.(self::PROVIDERS[$provider] ?? 'it').' in Settings → Counter payments first.']);
+            throw ValidationException::withMessages(['provider' => 'Set up '.(self::PROVIDERS[$provider] ?? 'it').' in Settings → QR pay at the counter first.']);
         }
         $reference = 'ct_'.Str::lower(Str::random(10));
         $made = $this->driver($provider)->create($s, $reference, $cents);

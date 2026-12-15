@@ -20,7 +20,7 @@ final class OrderUpdateMail extends Mailable
     ];
 
     /**
-     * The order messages for Settings → Messages (email only): today's wording is the standard.
+     * The order messages for Settings → Messages to customers (email only): today's wording is the standard.
      *
      * @return array<string, array{group: string, label: string, placeholders: list<string>, required: list<string>, subject: string, text: string, sample: array<string, string>, channels: list<string>}>
      */

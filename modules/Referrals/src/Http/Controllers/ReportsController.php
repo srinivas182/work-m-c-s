@@ -11,7 +11,7 @@ use Inertia\Response;
 use Wurk\Referrals\Support\ReferralReports;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Customers → Referral reports (Sprint 13.9a). */
+/** Customers → Partner reports (Sprint 13.9a). */
 final class ReportsController
 {
     public const PERIODS = ['month' => 'This month', '30d' => 'Last 30 days', 'year' => 'This year', 'all' => 'All time'];

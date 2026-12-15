@@ -39,7 +39,7 @@ final class Zapper implements QrProvider
             throw new QrProviderError('Zapper didn’t answer. Try again, or use SnapScan or the card machine.');
         }
         if (! $r->successful() || trim($r->body()) === '') {
-            throw new QrProviderError($r->status() === 401 ? 'Zapper didn’t accept your integration token. Check it in Settings → Counter payments.' : 'Zapper couldn’t make the code just now.');
+            throw new QrProviderError($r->status() === 401 ? 'Zapper didn’t accept your integration token. Check it in Settings → QR pay at the counter.' : 'Zapper couldn’t make the code just now.');
         }
 
         return ['code' => trim($r->body()), 'provider_ref' => $r->header('reference') ?: null];

@@ -139,7 +139,7 @@ export default function ShopSettings({
                 className="underline"
                 href={`${window.location.pathname.split('/').slice(0, 2).join('/')}/settings/payments`}
               >
-                {__('Settings → Payments')}
+                {__('Settings → How customers pay')}
               </a>
               {__(
                 '. Stock is kept for an order paid by bank transfer until you mark it paid, or for the time below.',

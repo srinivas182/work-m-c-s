@@ -25,16 +25,16 @@ interface Payout {
   decided: string | null;
 }
 
-/** Customers → Payouts: pay from your own bank, then mark paid (or decline — the amount goes back to their wallet). */
+/** Customers → Partner payouts: pay from your own bank, then mark paid (or decline — the amount goes back to their wallet). */
 export default function Payouts({ payouts }: { payouts: Payout[] }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const errors = (usePage().props.errors ?? {}) as Record<string, string | undefined>;
   return (
-    <AppShell title={__('Payouts')}>
-      <Head title={__('Payouts')} />
+    <AppShell title={__('Partner payouts')}>
+      <Head title={__('Partner payouts')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Payouts')}
+          title={__('Partner payouts')}
           description={__(
             'Customers asking for their rewards to be paid out. Pay them from your bank, then mark it paid with your reference.',
           )}

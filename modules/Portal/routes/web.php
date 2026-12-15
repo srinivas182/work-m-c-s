@@ -26,7 +26,7 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->middleware('web')->prefi
     Route::get('/wallet-pass', [PortalController::class, 'walletPass'])->middleware('throttle:30,1,wallet-pass')->name('.wallet-pass');
 });
 
-// The business: Customers → Data requests (POPIA).
+// The business: Customers → Privacy requests (POPIA).
 Route::tenant(function (): void {
     Route::middleware(['entitled:customer-portal', 'permission:contacts.manage'])->prefix('settings/customer-accounts')->name('tenant.customer-accounts')->group(function (): void {
         Route::get('/', [CustomerAccountsController::class, 'show']);

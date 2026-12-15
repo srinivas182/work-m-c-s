@@ -52,7 +52,7 @@ const TOPICS: [string, string][] = [
 ];
 const TOPIC_KEYS = TOPICS.map(([k]) => k);
 
-/** Website → Chat: the AI receptionist (Sprint 19.4a) — what it may do, how it sounds, its monthly limit, and "Try it". */
+/** Website → Chat settings: the AI receptionist (Sprint 19.4a) — what it may do, how it sounds, its monthly limit, and "Try it". */
 export function ReceptionistCard({ r, base }: { r: ReceptionistProps; base: string }) {
   const f = useForm(r.settings);
   const id = useId();
@@ -107,7 +107,7 @@ export function ReceptionistCard({ r, base }: { r: ReceptionistProps; base: stri
               {__('Let it answer on WhatsApp too')}
               <span className="text-fg-muted block">
                 {r.whatsapp_connected
-                  ? 'Customers tap buttons and lists to choose services and times. Take over any chat in Customers → Chats.'
+                  ? 'Customers tap buttons and lists to choose services and times. Take over any chat in Customers → Chat inbox.'
                   : 'Connect your WhatsApp number first (Settings → WhatsApp).'}
               </span>
             </span>

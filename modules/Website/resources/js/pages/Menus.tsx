@@ -255,11 +255,11 @@ export default function Menus({ menus, pages, limits, base }: Props) {
   };
 
   return (
-    <AppShell title={__('Menus')}>
-      <Head title={__('Menus')} />
+    <AppShell title={__('Website menu')}>
+      <Head title={__('Website menu')} />
       <div className="grid max-w-4xl gap-8">
         <PageHeader
-          title={__('Menus')}
+          title={__('Website menu')}
           description={__(
             'What visitors see at the top and bottom of every page. Links to your pages update themselves if you change a page’s address.',
           )}

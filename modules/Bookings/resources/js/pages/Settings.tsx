@@ -821,7 +821,7 @@ function DepositsCard({ cardPayments, policy }: Pick<Props, 'cardPayments' | 'po
               className="underline"
               href={`${window.location.pathname.split('/').slice(0, 2).join('/')}/settings/payments`}
             >
-              {__('Settings → Payments')}
+              {__('Settings → How customers pay')}
             </a>
             {__('. Bookings work without deposits in the meantime.')}
           </p>

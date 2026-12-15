@@ -120,12 +120,12 @@ export default function Index({ scope, filters, events }: Props) {
   const exportUrl = `${window.location.pathname}?${new URLSearchParams({ ...Object.fromEntries(Object.entries(filters).filter(([, v]) => v)), format: 'csv' }).toString()}`;
 
   return (
-    <AppShell title={__('Audit log')}>
-      <Head title={__('Audit log')} />
+    <AppShell title={scope === 'WURK platform' ? __('Audit log') : __('Who did what')}>
+      <Head title={scope === 'WURK platform' ? __('Audit log') : __('Who did what')} />
       <div className="grid gap-8">
         <PageHeader
           eyebrow={scope}
-          title={__('Audit log')}
+          title={scope === 'WURK platform' ? __('Audit log') : __('Who did what')}
           description={
             scope === 'WURK platform'
               ? 'Every sign-in, business change and staff access change. Entries are chained together, so nothing can be edited or removed unnoticed.'

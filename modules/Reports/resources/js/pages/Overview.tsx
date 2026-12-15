@@ -19,7 +19,7 @@ interface Props {
   summary: 'weekly' | 'monthly' | 'off' | null; // owners only
 }
 
-/** Reports → Overview: every module's section, compared with the previous period. */
+/** Reports: every module's section, compared with the previous period. */
 export default function Overview(p: Props) {
   const [dates, setDates] = useState({ from: p.range.from, to: p.range.to });
   const custom: Record<string, string> =

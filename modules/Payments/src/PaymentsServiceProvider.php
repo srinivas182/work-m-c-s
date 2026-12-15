@@ -62,7 +62,7 @@ final class PaymentsServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Payment methods', 'route' => 'admin.payment-methods', 'icon' => 'credit-card', 'section' => 'Settings', 'permission' => 'providers.manage', 'order' => 34],
-            ['label' => 'Payments', 'route' => 'tenant.payments.settings', 'icon' => 'credit-card', 'section' => 'Settings', 'permission' => 'payments.manage', 'order' => 820],
+            ['label' => 'How customers pay', 'route' => 'tenant.payments.settings', 'icon' => 'credit-card', 'section' => 'Settings', 'permission' => 'payments.manage', 'order' => 820],
         ];
     }
 

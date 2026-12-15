@@ -62,11 +62,11 @@ export default function Chat({ settings, answers, pages, preview, taps, receptio
     setRows(next);
   };
   return (
-    <AppShell title={__('Chat')}>
-      <Head title={__('Chat')} />
+    <AppShell title={__('Chat settings')}>
+      <Head title={__('Chat settings')} />
       <div className="grid max-w-4xl gap-6">
         <PageHeader
-          title={__('Chat')}
+          title={__('Chat settings')}
           description={__(
             'A chat on your website that answers common questions straight away and, when someone wants a person, takes their details for you. Only chats that reach you are kept.',
           )}

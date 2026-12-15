@@ -19,7 +19,7 @@ use Wurk\Shipping\Models\ShippingAccount;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Settings → Shipping: the business's (or a branch's) own Bob Go and Pargo accounts. */
+/** Settings → Delivery: the business's (or a branch's) own Bob Go and Pargo accounts. */
 final class ShippingSettingsController
 {
     private const NAMES = ['bobgo' => 'Bob Go (courier delivery)', 'pargo' => 'Pargo (pickup points)'];

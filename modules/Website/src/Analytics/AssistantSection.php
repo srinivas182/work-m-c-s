@@ -35,7 +35,7 @@ final readonly class AssistantSection
             $highlights[] = "The assistant made {$done} ".($done === 1 ? 'booking or order' : 'bookings or orders').' for you.';
         }
         if ($chats > 0 && $handed / $chats >= 0.3) {
-            $highlights[] = 'Many chats were passed to a person: teaching the assistant your answers (Customers → Chats → Teach it) helps.';
+            $highlights[] = 'Many chats were passed to a person: teaching the assistant your answers (Customers → Chat inbox → Teach it) helps.';
         }
 
         return [

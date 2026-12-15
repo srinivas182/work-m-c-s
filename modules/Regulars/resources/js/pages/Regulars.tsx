@@ -174,7 +174,7 @@ export default function Regulars({
         {!canTakePayments && (
           <p role="status" className="bg-warning-3 rounded-lg p-3 text-sm">
             {__(
-              'Switch on online payments (PayFast or Yoco) in Settings → Payments so customers can pay on your website.',
+              'Switch on online payments (PayFast or Yoco) in Settings → How customers pay so customers can pay on your website.',
             )}
           </p>
         )}

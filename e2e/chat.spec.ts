@@ -16,7 +16,7 @@ test('the owner switches the chat on; a visitor gets answers and asks for a pers
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(new RegExp(`/${handle}$`));
 
-  // Website → Chat: on (if it isn't already).
+  // Website → Chat settings: on (if it isn't already).
   await page.goto(`/${handle}/website/chat`);
   await expect(page.getByRole('heading', { level: 1, name: 'Chat' })).toBeVisible();
   const settings = page.getByRole('form', { name: 'Chat settings' });
@@ -57,7 +57,7 @@ test('the owner switches the chat on; a visitor gets answers and asks for a pers
   await expect(chat).toBeHidden();
   await expect(page.getByRole('button', { name: 'Chat with us' })).toBeFocused();
 
-  // The owner: Customers → Chats.
+  // The owner: Customers → Chat inbox.
   await page.goto(`/${handle}/website/chats`);
   const mine = page.locator('ul[aria-label="Chats"] > li').filter({ hasText: visitor }); // each chat, not its messages
   await expect(mine).toContainText('Do you do weddings on the moon?');

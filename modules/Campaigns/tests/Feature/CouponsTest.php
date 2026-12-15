@@ -38,7 +38,7 @@ beforeEach(function () {
         $variant = (string) Str::ulid();
         $db->table('shop_products')->insert(['id' => $product, 'tenant_id' => $this->ctx->id(), 'name' => 'Hair oil', 'slug' => 'hair-oil', 'status' => 'published', 'created_at' => now(), 'updated_at' => now()]);
         $db->table('shop_variants')->insert(['id' => $variant, 'tenant_id' => $this->ctx->id(), 'product_id' => $product, 'price_cents' => 20000, 'created_at' => now(), 'updated_at' => now()]);
-        app(BusinessPayments::class)->setUpEft('FNB, account 62000000000'); // the shop takes orders (Settings → Payments)
+        app(BusinessPayments::class)->setUpEft('FNB, account 62000000000'); // the shop takes orders (Settings → How customers pay)
 
         return $variant;
     });

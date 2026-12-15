@@ -129,11 +129,11 @@ export default function Branding({
   const dirty = JSON.stringify(data) !== JSON.stringify(branding);
 
   return (
-    <AppShell title={__('Branding')}>
-      <Head title={__('Branding')} />
+    <AppShell title={__('Colours & logo')}>
+      <Head title={__('Colours & logo')} />
       <div className="grid gap-8">
         <PageHeader
-          title={__('Branding')}
+          title={__('Colours & logo')}
           description={__(
             'Your logo, colours and fonts on every page. Colours are adjusted automatically so text always stays readable.',
           )}

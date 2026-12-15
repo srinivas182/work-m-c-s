@@ -112,5 +112,5 @@ it('waits for a payout that is still being paid before deleting', function () {
     $sipho = Identity::query()->findOrFail(($this->in)(fn () => DB::connection($this->ctx->connectionName())->table('data_requests')->where('tenant_id', $this->ctx->id())->value('identity_id')));
     $this->actingAs($sipho)->post("{$this->site}/payout", ['amount' => '50', 'holder' => 'Sipho Ndlovu', 'bank' => 'Capitec', 'account' => '1234567890'])->assertSessionHasNoErrors();
     $this->actingAs($this->owner)->post("{$this->url}/{$this->req}/approve")
-        ->assertSessionHasErrors(['request' => 'They have a payout waiting — pay or decline it first (Customers → Payouts).']);
+        ->assertSessionHasErrors(['request' => 'They have a payout waiting — pay or decline it first (Customers → Partner payouts).']);
 });

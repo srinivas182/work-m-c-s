@@ -23,7 +23,7 @@ use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /**
- * Owners: Settings → Payments — from the methods WURK allows, each enabled or disabled, test or live, with
+ * Owners: Settings → How customers pay — from the methods WURK allows, each enabled or disabled, test or live, with
  * test and live keys kept separately. Keys are never shown again.
  */
 final class PaymentSettingsController

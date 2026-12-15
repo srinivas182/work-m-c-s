@@ -342,11 +342,11 @@ export default function ShippingSettings({
   const base = window.location.pathname.replace(/\/$/, '');
   const [branch, setBranch] = useState('');
   return (
-    <AppShell title={__('Shipping')}>
-      <Head title={__('Shipping')} />
+    <AppShell title={__('Delivery')}>
+      <Head title={__('Delivery')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Shipping')}
+          title={__('Delivery')}
           description={__(
             'Connect your own courier accounts. Bob Go gives customers live courier rates at checkout; Pargo lets them collect from a pickup point near them. You pay the couriers directly — WURK never handles the money.',
           )}

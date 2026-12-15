@@ -41,7 +41,7 @@ final class AuditServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Audit log', 'route' => 'admin.audit', 'icon' => 'shield-check', 'section' => 'Platform', 'permission' => 'platform-audit.view', 'order' => 80],
-            ['label' => 'Audit log', 'route' => 'tenant.audit', 'icon' => 'shield-check', 'section' => 'Settings', 'permission' => 'audit.view', 'order' => 800],
+            ['label' => 'Who did what', 'route' => 'tenant.audit', 'icon' => 'shield-check', 'section' => 'Settings', 'permission' => 'audit.view', 'order' => 800],
         ];
     }
 

@@ -28,7 +28,7 @@ use Wurk\Website\Models\ReceptionistMessage;
 use Wurk\Website\Support\Uploads\VirusScanner;
 
 /**
- * WhatsApp conversations in Customers → Chats (Sprint 21.2): customers' messages to the business's own number, the team's
+ * WhatsApp conversations in Customers → Chat inbox (Sprint 21.2): customers' messages to the business's own number, the team's
  * replies, files both ways, and WhatsApp's 24-hour window for free-form replies. They are receptionist conversations
  * with channel "whatsapp", so the AI receptionist can answer them too (21.3).
  */

@@ -465,7 +465,7 @@ export default function EasyEdit(props: Props) {
                 <p className="text-fg-muted text-sm">
                   <Settings2 className="mr-1 inline size-4" aria-hidden />
                   {__(
-                    'The menu and logo are the same on every page: change them in Website → Menus and Branding.',
+                    'The menu and logo are the same on every page: change them in Website → Website menu and Branding.',
                   )}
                 </p>
               )}

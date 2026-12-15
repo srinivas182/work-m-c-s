@@ -21,6 +21,6 @@ final class CounterServiceProvider extends ModuleServiceProvider
      */
     public function menu(): array
     {
-        return [['label' => 'Counter payments', 'route' => 'tenant.counter.settings', 'icon' => 'credit-card', 'section' => 'Settings', 'permission' => 'payments.manage', 'order' => 812]];
+        return [['label' => 'QR pay at the counter', 'route' => 'tenant.counter.settings', 'icon' => 'credit-card', 'section' => 'Settings', 'permission' => 'payments.manage', 'order' => 812]];
     }
 }

@@ -8,7 +8,7 @@ import { PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
-/** Settings → Customer accounts: how customers sign in to their account, and sending someone their access. */
+/** Settings → Customer logins: how customers sign in to their account, and sending someone their access. */
 export default function CustomerAccounts({
   passwords,
   link,
@@ -20,11 +20,11 @@ export default function CustomerAccounts({
   const mode = useForm({ passwords });
   const send = useForm({ customer: '', channel: 'email' });
   return (
-    <AppShell title={__('Customer accounts')}>
-      <Head title={__('Customer accounts')} />
+    <AppShell title={__('Customer logins')}>
+      <Head title={__('Customer logins')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Customer accounts')}
+          title={__('Customer logins')}
           description={`Customers see their rewards, orders and bookings at ${link}.`}
         />
         <Card>

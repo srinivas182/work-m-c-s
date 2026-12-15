@@ -19,7 +19,7 @@ use Wurk\Portal\Support\DataRequests;
 use Wurk\Referrals\Contracts\CustomerRewards;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Customers → Data requests: POPIA deletion requests from the portal (Sprint 13.6e). */
+/** Customers → Privacy requests: POPIA deletion requests from the portal (Sprint 13.6e). */
 final class DataRequestsController
 {
     public function __construct(private TenantContext $context, private DataRequests $requests) {}

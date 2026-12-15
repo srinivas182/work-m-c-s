@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Bookings\Support;
 
 /**
- * The standard wording (Sprint 12.5: owners may reword email and SMS in Settings → Messages; WhatsApp uses
+ * The standard wording (Sprint 12.5: owners may reword email and SMS in Settings → Messages to customers; WhatsApp uses
  * Meta-approved templates with the same wording; WURK registers them once (wurk_booking_<kind>),
  * with parameters in this order: client, service, business, when, link.
  */
@@ -28,7 +28,7 @@ final class MessageWording
     ];
 
     /**
-     * The booking messages for Settings → Messages: today's wording is the standard.
+     * The booking messages for Settings → Messages to customers: today's wording is the standard.
      *
      * @return array<string, array{group: string, label: string, placeholders: list<string>, required: list<string>, subject: string, text: string, sample: array<string, string>, whatsapp: bool}>
      */

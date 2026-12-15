@@ -66,10 +66,10 @@ beforeEach(function () {
 it('helps first — an answer from the help centre — before a ticket', function () {
     $cat = HelpCategory::query()->create(['name' => 'Payments', 'slug' => 'payments', 'position' => 1]);
     HelpArticle::query()->create(['category_id' => $cat->id, 'title' => 'Turn on card payments', 'slug' => 'turn-on-card-payments', 'summary' => null,
-        'body' => 'Go to Settings → Payments and connect Yoco.', 'status' => 'published', 'screens' => []]);
-    SimulatedDriver::$nextAnswer = (string) json_encode(['answer' => 'Connect Yoco in Settings → Payments.', 'articles' => ['turn-on-card-payments'], 'covered' => true]);
+        'body' => 'Go to Settings → How customers pay and connect Yoco.', 'status' => 'published', 'screens' => []]);
+    SimulatedDriver::$nextAnswer = (string) json_encode(['answer' => 'Connect Yoco in Settings → How customers pay.', 'articles' => ['turn-on-card-payments'], 'covered' => true]);
     $this->actingAs($this->owner)->postJson($this->base.'/suggest', ['question' => "Card payments\n\nHow do I take card payments?"])->assertOk()
-        ->assertJson(['answer' => 'Connect Yoco in Settings → Payments.', 'sources' => [['title' => 'Turn on card payments']]]);
+        ->assertJson(['answer' => 'Connect Yoco in Settings → How customers pay.', 'sources' => [['title' => 'Turn on card payments']]]);
 
     // Not covered: no made-up answer, just the articles found.
     SimulatedDriver::$nextAnswer = (string) json_encode(['answer' => '', 'articles' => [], 'covered' => false]);
@@ -148,11 +148,11 @@ it('lets WURK answer from the inbox — emailed to the business — then solve, 
         ->where('ticket.opener.email', 'owner@glow.co.za')->where('ticket.last_error', 'The server answered 500')->where('messages.0.files.0.id', $file));
     $this->actingAs($this->agent)->get($this->inbox."/1001/files/{$file}")->assertOk()->assertHeader('content-type', 'image/png');
 
-    $this->actingAs($this->agent)->post($this->inbox.'/1001/reply', ['body' => 'Please reconnect Yoco in Settings → Payments.'])->assertSessionHas('status', 'Replied.');
+    $this->actingAs($this->agent)->post($this->inbox.'/1001/reply', ['body' => 'Please reconnect Yoco in Settings → How customers pay.'])->assertSessionHas('status', 'Replied.');
     $t = SupportTicket::query()->firstOrFail();
     expect($t->status)->toBe('pending')->and($t->first_responded_at)->not->toBeNull();
     Mail::assertSent(TicketMail::class, fn (TicketMail $m) => $m->hasTo('owner@glow.co.za') && str_contains($m->link, '/glow-salon/support/1001')
-        && $m->lines[0] === 'Please reconnect Yoco in Settings → Payments.');
+        && $m->lines[0] === 'Please reconnect Yoco in Settings → How customers pay.');
 
     // The business sees WURK's reply (and never internal notes).
     $this->actingAs($this->owner)->get($this->base.'/1001')->assertInertia(fn (Assert $p) => $p->component('Support::Ticket')->has('messages', 2)
@@ -227,7 +227,7 @@ it('offers canned replies (most used first) and an AI-suggested reply from the h
 
     $cat = HelpCategory::query()->create(['name' => 'Payments', 'slug' => 'payments', 'position' => 1]);
     HelpArticle::query()->create(['category_id' => $cat->id, 'title' => 'Card payments not working', 'slug' => 'card-payments', 'summary' => null,
-        'body' => 'Reconnect Yoco in Settings → Payments.', 'status' => 'published', 'screens' => []]);
+        'body' => 'Reconnect Yoco in Settings → How customers pay.', 'status' => 'published', 'screens' => []]);
     SimulatedDriver::$nextAnswer = (string) json_encode(['answer' => "Hi Thandi,\n\nPlease reconnect Yoco.\n\nThe WURK team", 'articles' => ['card-payments'], 'covered' => true]);
     $this->actingAs($this->agent)->postJson($this->inbox.'/1001/suggest')->assertOk()
         ->assertJson(['answer' => "Hi Thandi,\n\nPlease reconnect Yoco.\n\nThe WURK team", 'sources' => [['title' => 'Card payments not working']]]);
@@ -255,15 +255,15 @@ it('lets WURK change the targets and business hours — for new tickets only', f
 it('answers a how-to ticket from the help centre, marked as WURK AI, and a reply from the business goes to a person', function () {
     $cat = HelpCategory::query()->create(['name' => 'Payments', 'slug' => 'payments', 'position' => 1]);
     HelpArticle::query()->create(['category_id' => $cat->id, 'title' => 'Turn on card payments', 'slug' => 'turn-on-card-payments', 'summary' => null,
-        'body' => 'Go to Settings → Payments and connect Yoco.', 'status' => 'published', 'screens' => []]);
-    SimulatedDriver::$nextAnswer = (string) json_encode(['answer' => 'Connect Yoco in Settings → Payments.', 'articles' => ['turn-on-card-payments'], 'covered' => true]);
+        'body' => 'Go to Settings → How customers pay and connect Yoco.', 'status' => 'published', 'screens' => []]);
+    SimulatedDriver::$nextAnswer = (string) json_encode(['answer' => 'Connect Yoco in Settings → How customers pay.', 'articles' => ['turn-on-card-payments'], 'covered' => true]);
     ($this->open)(null, ['subject' => 'How do I turn on card payments?', 'body' => 'Where do I switch on card payments?'])->assertRedirect();
 
     $t = SupportTicket::query()->latest('number')->first();
     $messages = $t->messages()->orderBy('created_at')->get();
     expect($t->status)->toBe('pending')->and($t->first_responded_at)->toBeNull() // a person's first reply still counts for the target
         ->and($messages)->toHaveCount(2)->and($messages[1]->author_type)->toBe('ai')
-        ->and($messages[1]->body)->toContain('Connect Yoco in Settings → Payments.')->toContain('Turn on card payments')->toContain('a person from WURK will pick it up');
+        ->and($messages[1]->body)->toContain('Connect Yoco in Settings → How customers pay.')->toContain('Turn on card payments')->toContain('a person from WURK will pick it up');
     Mail::assertSent(TicketMail::class, fn (TicketMail $m) => str_contains($m->subjectLine, 'An answer to: How do I turn on card payments?'));
     $this->actingAs($this->owner)->get($this->base.'/'.$t->number)->assertOk()
         ->assertInertia(fn (Assert $p) => $p->where('messages.1.from', 'WURK AI (help centre)'));
@@ -282,7 +282,7 @@ it('leaves tickets the help centre doesn’t cover — or every ticket, when HQ 
     app(SupportTargets::class)->save([...app(SupportTargets::class)->all(), 'ai_answers' => false], null);
     $cat = HelpCategory::query()->create(['name' => 'Payments', 'slug' => 'payments', 'position' => 1]);
     HelpArticle::query()->create(['category_id' => $cat->id, 'title' => 'Turn on card payments', 'slug' => 'turn-on-card-payments', 'summary' => null,
-        'body' => 'Go to Settings → Payments and connect Yoco.', 'status' => 'published', 'screens' => []]);
+        'body' => 'Go to Settings → How customers pay and connect Yoco.', 'status' => 'published', 'screens' => []]);
     SimulatedDriver::$nextAnswer = (string) json_encode(['answer' => 'Connect Yoco.', 'articles' => ['turn-on-card-payments'], 'covered' => true]);
     ($this->open)(null, ['subject' => 'How do I turn on card payments?'])->assertRedirect();
     expect(SupportTicket::query()->latest('number')->first()->messages()->count())->toBe(1);

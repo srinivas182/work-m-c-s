@@ -19,7 +19,7 @@ use Wurk\Website\Models\Site;
 use Wurk\Website\Models\SiteAsset;
 use Wurk\Website\Support\SiteAssets;
 
-/** Owners: Website → Media — every photo, where it's used, its description, and storage. */
+/** Owners: Website → Photos & files — every photo, where it's used, its description, and storage. */
 final class MediaController
 {
     public function __construct(private readonly SiteAssets $assets) {}

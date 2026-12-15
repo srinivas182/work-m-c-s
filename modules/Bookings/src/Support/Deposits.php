@@ -44,7 +44,7 @@ final readonly class Deposits
         if ($service->deposit_when === 'online' && ! $online) {
             return 0; // paid at the desk in person
         }
-        if ($this->payments->available($branchId) === []) { // no card payments for this branch (Settings → Payments)
+        if ($this->payments->available($branchId) === []) { // no card payments for this branch (Settings → How customers pay)
             return 0;
         }
 

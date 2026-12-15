@@ -309,7 +309,7 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
                   className="underline"
                   href={`${base.replace(/\/settings\/referrals$/, '')}/settings/payments`}
                 >
-                  {__('Change it in Settings → Payments')}
+                  {__('Change it in Settings → How customers pay')}
                 </a>
                 .
               </p>

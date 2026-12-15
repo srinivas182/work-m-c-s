@@ -76,10 +76,10 @@ it('keeps the start, billing and help in, refuses unknown items, and is the owne
 it('offers “Just the basics” and “Show everything”', function () {
     $this->actingAs($this->owner)->post($this->menu.'/basics')->assertSessionHas('status');
     $after = ($this->labels)($this->owner);
-    expect($after)->not->toContain('Audit log')->toContain('Products')->toContain('Today');
+    expect($after)->not->toContain('Who did what')->toContain('Products')->toContain('Today');
     $this->actingAs($this->owner)->get($this->menu)->assertInertia(fn (Assert $p) => $p->where('basics', 0));
     $this->actingAs($this->owner)->post($this->menu.'/basics')->assertSessionHas('status', 'Your menu already shows just the basics.');
 
     $this->actingAs($this->owner)->post($this->menu.'/everything')->assertSessionHas('status', 'Everything your package includes is back in your menu.');
-    expect(($this->labels)($this->owner))->toContain('Audit log');
+    expect(($this->labels)($this->owner))->toContain('Who did what');
 });

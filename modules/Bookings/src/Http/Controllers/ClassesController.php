@@ -66,7 +66,7 @@ final class ClassesController
             throw ValidationException::withMessages(['location_type' => 'Add a meeting link for the instructor (or the whole business) under Meeting links in Booking settings, so people can join.']);
         }
         if (($data['pay_online'] ?? false) && ($data['price_cents'] < 100 || app(BusinessPayments::class)->available() === [])) {
-            throw ValidationException::withMessages(['pay_online' => 'To take payment online, connect PayFast or Yoco under Settings → Payments, and set a price.']);
+            throw ValidationException::withMessages(['pay_online' => 'To take payment online, connect PayFast or Yoco under Settings → How customers pay, and set a price.']);
         }
         $start = CarbonImmutable::parse("{$data['date']} {$data['time']}", $this->context->current()->timezone());
         if ($start->isPast()) {

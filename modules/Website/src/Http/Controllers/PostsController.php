@@ -15,7 +15,7 @@ use Wurk\Website\Ai\PostWriter;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Support\ScheduledPublishing;
 
-/** Website → Posts (Sprint 32): ideas, a post written by WURK AI as a draft to check, and a draft every week if wanted. */
+/** Website → Blog posts (Sprint 32): ideas, a post written by WURK AI as a draft to check, and a draft every week if wanted. */
 final readonly class PostsController
 {
     public function __construct(private PostWriter $writer) {}

@@ -91,7 +91,7 @@ final readonly class WebsiteSetupStep implements SetupStep
             }
         }
         if (count($photos) < count(self::chosen($brief))) {
-            $done[] = (count(self::chosen($brief)) - count($photos)).' photo(s) couldn’t be kept: add them in Website → Media';
+            $done[] = (count(self::chosen($brief)) - count($photos)).' photo(s) couldn’t be kept: add them in Website → Photos & files';
         }
         $reviews = (string) ($brief['reviews_url'] ?? '');
         DB::connection($this->context->connectionName())->transaction(function () use ($brief, $hours, $open, $by, $photos, $reviews): void {

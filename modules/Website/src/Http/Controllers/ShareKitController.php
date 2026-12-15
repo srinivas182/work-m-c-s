@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Website\Support\ShareKit;
 
-/** Owners: Website → Share (23.3). Links tagged by where they're shared, WhatsApp Status images, posters and table cards. */
+/** Owners: Website → Share your website (23.3). Links tagged by where they're shared, WhatsApp Status images, posters and table cards. */
 final class ShareKitController
 {
     public function __construct(private ShareKit $kit) {}

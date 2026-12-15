@@ -33,7 +33,7 @@ final class ProfileStrength
         $own = (int) ($p['own_photos'] ?? 0);
         $parts = [
             ['cover', 'Cover photo of your own', ! empty($p['own_cover']) ? 10 : 0, 10, 'The first photo on your home page is your cover. Use a bright photo of your business, your team or your best work.'],
-            ['logo', 'Logo', $l->logo !== null ? 10 : 0, 10, 'Add your logo in Website → Branding.'],
+            ['logo', 'Logo', $l->logo !== null ? 10 : 0, 10, 'Add your logo in Website → Colours & logo.'],
             ['intro', 'Introduction', $l->summary !== null && mb_strlen($l->summary) >= 40 ? 6 : 0, 6, 'One or two sentences on your home page’s main banner: what you do, where, and for whom.'],
             ['highlights', 'Highlights', $n('highlights') >= 2 ? 6 : 0, 6, 'Two to four short facts under your main banner, like “Walk-ins welcome” or “10 years’ experience”.'],
             ['about', 'Your story', $n('about') > 0 ? 10 : 0, 10, 'A section with a photo about you: how you started and what makes you different.'],
