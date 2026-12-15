@@ -8,6 +8,18 @@ import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
+import { rand } from '@/lib/money';
+
+/** Sprint 118.4: the customer at a glance. */
+interface Summary {
+  since: string | null;
+  visits: number;
+  orders: number;
+  spent_cents: number;
+  lead: { id: string; title: string; stage: string } | null;
+  whatsapp: string | null;
+  book: string | null;
+}
 
 interface Data {
   id: string;
@@ -51,11 +63,13 @@ export default function Contact({
   history,
   merged,
   canManage,
+  summary,
 }: {
   contact: Data;
   history: { type: string; summary: string; branch: string | null; at: string }[];
   merged: { id: string; name: string }[];
   canManage: boolean;
+  summary?: Summary;
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const list = base.replace(/\/[^/]+$/, '');
@@ -96,9 +110,64 @@ export default function Contact({
         />
         <p>
           <Link href={list} className="underline">
-            {__('← All contacts')}
+            {__('← All customers')}
           </Link>
         </p>
+        {summary && (
+          <Card aria-label={__('At a glance')}>
+            <CardContent className="grid gap-4 pt-6">
+              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[
+                  [__('Customer since'), summary.since ?? '—'],
+                  [__('Visits'), String(summary.visits)],
+                  [__('Orders'), String(summary.orders)],
+                  [__('Spent'), rand(summary.spent_cents)],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-fg-muted text-xs">{k}</dt>
+                    <dd className="text-lg font-semibold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {summary.lead && (
+                <p className="text-sm">
+                  {__('Open lead:')}{' '}
+                  <Link
+                    href={`${list.replace(/\/contacts$/, '')}/leads/${summary.lead.id}`}
+                    className="font-medium underline"
+                  >
+                    {summary.lead.title}
+                  </Link>{' '}
+                  · {summary.lead.stage}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-2">
+                {summary.whatsapp && (
+                  <Button size="sm" variant="secondary" asChild>
+                    <a href={summary.whatsapp} target="_blank" rel="noreferrer">
+                      {__('WhatsApp')}
+                    </a>
+                  </Button>
+                )}
+                {c.phone && (
+                  <Button size="sm" variant="secondary" asChild>
+                    <a href={`tel:${c.phone}`}>{__('Call')}</a>
+                  </Button>
+                )}
+                {c.email && (
+                  <Button size="sm" variant="secondary" asChild>
+                    <a href={`mailto:${c.email}`}>{__('Email')}</a>
+                  </Button>
+                )}
+                {summary.book && (
+                  <Button size="sm" variant="secondary" asChild>
+                    <Link href={summary.book}>{__('Book them in')}</Link>
+                  </Button>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        )}
         <Card>
           <CardHeader>
             <CardTitle>{__('Details')}</CardTitle>
