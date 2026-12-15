@@ -24,6 +24,8 @@ final class HelpPanelController
 
             return $a === null ? null : [...$c, 'html' => $help->render($a->body), 'video' => $help->url($a->video_path), 'poster' => $help->url($a->poster_path),
                 'tracks' => $a->video_path !== null ? app(Captions::class)->tracks($a, $request->getSchemeAndHttpHost().'/_help/captions/'.$a->slug.'/') : []];
-        }, $cards))), 'home' => 'https://'.config('wurk.domains.help').'/']);
+        }, $cards))), 'home' => 'https://'.config('wurk.domains.help').'/',
+            // 122.1: how this page works, in a few lines — on every key screen, before any article is written.
+            'tips' => $q === '' ? array_values((array) (config('help.screen_tips')[(string) $request->query('screen', '')] ?? [])) : []]);
     }
 }

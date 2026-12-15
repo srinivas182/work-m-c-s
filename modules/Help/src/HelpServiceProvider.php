@@ -15,6 +15,7 @@ final class HelpServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->mergeConfigFrom($this->modulePath('config/help.php'), 'help'); // 122.1
         parent::register();
         $this->app->bind(HelpSearch::class, HelpCentre::class);
         $this->app->bind(VideoCaptions::class, Captions::class); // 25.6: video subtitles
