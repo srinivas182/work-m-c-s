@@ -51,9 +51,9 @@ final readonly class PostsController
         if (! self::aiIncluded()) {
             return back()->with('warning', 'Posts written by WURK AI aren’t in your package. You can still write your own posts.');
         }
-        $topic = (string) $request->validate(['topic' => ['required', 'string', 'min:8', 'max:200']], ['topic.min' => 'Say a bit more about what the post is about.'])['topic'];
+        $d = $request->validate(['topic' => ['required', 'string', 'min:8', 'max:200'], 'notes' => ['nullable', 'string', 'max:3000']], ['topic.min' => 'Say a bit more about what the post is about.']);
         try {
-            $page = $this->writer->write($topic, (string) $request->user()?->getAuthIdentifier());
+            $page = $this->writer->write((string) $d['topic'], (string) $request->user()?->getAuthIdentifier(), isset($d['notes']) ? (string) $d['notes'] : null); // 121.4: the owner's own words
         } catch (AiUnavailable) {
             return back()->with('warning', 'WURK AI couldn’t write it just now. Try again in a minute.');
         }
