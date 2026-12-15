@@ -32,7 +32,7 @@ use Wurk\Website\Support\SiteFacts;
 use Wurk\Website\Support\Uploads\VirusScanner;
 use Wurk\Website\Support\WhatsAppChats;
 
-/** Website → Chat (the designer, the AI receptionist and "Try it") and Customers → Chats (hand-offs). */
+/** Website → Chat settings (the designer, the AI receptionist and "Try it") and Customers → Chat inbox (hand-offs). */
 final class WebsiteChatController
 {
     private const MAX_BUTTONS = 8;
@@ -312,7 +312,7 @@ final class WebsiteChatController
         $d = $request->validate(['keywords' => ['required', 'string', 'max:300'], 'answer' => ['required', 'string', 'max:600']],
             ['keywords.required' => 'Add a few words people use when they ask this.']);
         if (ChatAnswer::query()->count() >= self::MAX_ANSWERS) {
-            throw ValidationException::withMessages(['answer' => 'You have '.self::MAX_ANSWERS.' answers already — remove one in Website → Chat first.']);
+            throw ValidationException::withMessages(['answer' => 'You have '.self::MAX_ANSWERS.' answers already — remove one in Website → Chat settings first.']);
         }
         $a = ChatAnswer::query()->create(['kind' => 'keyword', 'label' => null, 'keywords' => trim($d['keywords']), 'answer' => trim($d['answer']),
             'link_kind' => 'none', 'link_target' => null, 'fact' => null, 'edited' => false, 'position' => (int) ChatAnswer::query()->max('position') + 1]);

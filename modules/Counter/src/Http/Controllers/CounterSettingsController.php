@@ -12,7 +12,7 @@ use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Counter\Support\Counter;
 
-/** Settings → Counter payments (Sprint 40): the business's SnapScan and Zapper accounts, and its tap-to-pay partner. */
+/** Settings → QR pay at the counter (Sprint 40): the business's SnapScan and Zapper accounts, and its tap-to-pay partner. */
 final readonly class CounterSettingsController
 {
     public function __construct(private Counter $counter) {}

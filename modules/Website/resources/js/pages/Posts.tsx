@@ -37,17 +37,17 @@ interface Props {
 
 const base = () => '/' + window.location.pathname.split('/')[1] + '/website';
 
-/** Website → Posts (Sprint 32). */
+/** Website → Blog posts (Sprint 32). */
 export default function Posts({ posts, settings, ideas, ideasError, aiIncluded = true }: Props) {
   const write = useForm({ topic: '' });
   const [spoken, setSpoken] = useState<string | null>(null);
   const s = useForm(settings);
   return (
-    <AppShell title={__('Posts')}>
-      <Head title={__('Posts')} />
+    <AppShell title={__('Blog posts')}>
+      <Head title={__('Blog posts')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Posts')}
+          title={__('Blog posts')}
           description={__(
             'Helpful posts bring people to your website from Google and give customers a reason to come back. WURK AI writes a draft from what you sell; you check it, change anything and publish. Add a “Latest posts” section to any page to show them.',
           )}

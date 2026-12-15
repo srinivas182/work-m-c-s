@@ -28,7 +28,7 @@ final class SalesServiceProvider extends ModuleServiceProvider
         parent::register();
         $this->app->bind(SalesTotals::class, Sales::class); // 23.5b
         $this->callAfterResolving(AssistantTools::class, fn (AssistantTools $t) => $t->register(RecordSaleTool::class)); // 86: "sold braids to Thandi, R450 cash"
-        $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('sale.receipt', Sales::RECEIPT)); // Settings → Messages
+        $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('sale.receipt', Sales::RECEIPT)); // Settings → Messages to customers
         // Sprint 112 (P-16): in-store sales in Reports, next to the shop's online sales.
         $this->callAfterResolving(BusinessReports::class, fn (BusinessReports $r) => $r->register('sales.counter', 105, fn (ReportPeriod $p) => ($p->forOwners || Gate::allows('reports.view'))
             ? app(CounterSalesSection::class)->build($p) : null));

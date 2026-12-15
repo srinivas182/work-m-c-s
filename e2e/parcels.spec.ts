@@ -7,7 +7,7 @@ test('an owner sets parcel boxes and gives a product its weight and size', async
   test.setTimeout(90_000);
   const handle = await signUpBusiness(page, testInfo, 'parcels', undefined, 'grow');
 
-  // Settings → Shipping: the default weight and a box.
+  // Settings → Delivery: the default weight and a box.
   await page.goto(`/${handle}/settings/shipping`);
   const parcels = page.getByRole('region', { name: 'Parcels' });
   await parcels.getByLabel('Default weight per item (kg)').fill('0.3');

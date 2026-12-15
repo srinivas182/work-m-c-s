@@ -162,11 +162,11 @@ export default function Messages({ messages, smsMax }: { messages: Message[]; sm
   const base = window.location.pathname.replace(/\/$/, '');
   const groups = [...new Set(messages.map((m) => m.group))];
   return (
-    <AppShell title={__('Messages')}>
-      <Head title={__('Messages')} />
+    <AppShell title={__('Messages to customers')}>
+      <Head title={__('Messages to customers')} />
       <div className="grid max-w-4xl gap-6">
         <PageHeader
-          title={__('Messages')}
+          title={__('Messages to customers')}
           description={__(
             'What your customers receive. Reword emails and SMS in your own voice — the parts customers need (like the link to change a booking) stay. Saved wording is used straight away.',
           )}

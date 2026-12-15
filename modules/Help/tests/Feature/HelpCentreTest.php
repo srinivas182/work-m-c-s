@@ -20,7 +20,7 @@ beforeEach(function () {
     $this->actingAs($this->admin_)->post($this->admin('/help/categories'), ['name' => 'Getting paid', 'summary' => 'Payments and payouts'])->assertSessionHas('status', 'Saved.');
     $this->category = (string) DB::table('help_categories')->value('id');
     $this->article = fn (array $over = []) => $this->actingAs($this->admin_)->post($this->admin('/help/new'), [...['category_id' => $this->category, 'title' => 'Turn on card payments',
-        'summary' => 'Take card payments with Yoco or Paystack.', 'body' => "## Steps\n\nGo to **Settings → Payments**.<script>alert(1)</script>\n\n[Click](javascript:alert(1))",
+        'summary' => 'Take card payments with Yoco or Paystack.', 'body' => "## Steps\n\nGo to **Settings → How customers pay**.<script>alert(1)</script>\n\n[Click](javascript:alert(1))",
         'status' => 'draft', 'screens' => ['Payments::Settings']], ...$over]);
 });
 
@@ -31,7 +31,7 @@ it('publishes articles to help.wurk.co.za — drafts stay hidden, text rendered 
     $this->actingAs($this->admin_)->post($this->admin('/help/'.$id), ['category_id' => $this->category, 'title' => 'Turn on card payments', 'body' => HelpArticle::query()->value('body'), 'status' => 'published'])
         ->assertSessionHas('status', 'Saved.');
     $page = $this->get(($this->help)('/a/turn-on-card-payments'))->assertOk();
-    $page->assertSee('<h2>Steps</h2>', false)->assertSee('<strong>Settings → Payments</strong>', false)->assertDontSee('<script>', false)->assertDontSee('javascript:', false);
+    $page->assertSee('<h2>Steps</h2>', false)->assertSee('<strong>Settings → How customers pay</strong>', false)->assertDontSee('<script>', false)->assertDontSee('javascript:', false);
     $this->get(($this->help)('/'))->assertSee('Getting paid')->assertSee('1 article');
     expect(HelpArticle::query()->value('views'))->toBe(1);
     $this->post(($this->help)('/a/turn-on-card-payments/feedback'), ['helpful' => '1'])->assertRedirect('/a/turn-on-card-payments#feedback');

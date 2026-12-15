@@ -73,7 +73,7 @@ final class ShopServiceProvider extends ModuleServiceProvider
         parent::register();
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void {
             foreach (OrderUpdateMail::definitions() as $key => $def) {
-                $t->define($key, $def); // Settings → Messages
+                $t->define($key, $def); // Settings → Messages to customers
             }
         });
         $this->app->bind(CounterStock::class, ShopCounterStock::class); // 109: products sold at the counter

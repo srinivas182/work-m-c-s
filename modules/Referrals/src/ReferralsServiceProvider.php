@@ -44,7 +44,7 @@ final class ReferralsServiceProvider extends ModuleServiceProvider
         $this->app->bind(StoreCredit::class, Wallets::class); // the wallet is the business's store credit
         $this->app->bind(CustomerRewards::class, PortalRewards::class);
         $this->app->bind(PartnerEnrolment::class, Partners::class); // 69: influencers who accept a business's request
-        $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void { // Settings → Messages
+        $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void { // Settings → Messages to customers
             $t->define('referrals.payout_paid', PayoutsController::PAID);
             $t->define('referrals.payout_declined', PayoutsController::DECLINED);
         });
@@ -124,9 +124,9 @@ final class ReferralsServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Partners', 'route' => 'tenant.referrals', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 330],
-            ['label' => 'Payouts', 'route' => 'tenant.payouts', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 331],
-            ['label' => 'Referral reports', 'route' => 'tenant.referral-reports', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 332],
-            ['label' => 'Rules and rates', 'route' => 'tenant.referrals.settings', 'icon' => 'gift', 'section' => 'Settings', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 838],
+            ['label' => 'Partner payouts', 'route' => 'tenant.payouts', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 331],
+            ['label' => 'Partner reports', 'route' => 'tenant.referral-reports', 'icon' => 'gift', 'section' => 'Customers', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 332],
+            ['label' => 'Partner rules', 'route' => 'tenant.referrals.settings', 'icon' => 'gift', 'section' => 'Settings', 'permission' => 'referrals.manage', 'entitlement' => 'referrals', 'order' => 838],
         ];
     }
 

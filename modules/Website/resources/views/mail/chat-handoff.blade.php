@@ -15,4 +15,4 @@ The conversation:
 {{ $line['from'] === 'visitor' ? 'Them' : 'Chat' }}: {{ $line['text'] }}
 @endforeach
 
-They agreed to be contacted about this. See it under Customers → Chats.
+They agreed to be contacted about this. See it under Customers → Chat inbox.

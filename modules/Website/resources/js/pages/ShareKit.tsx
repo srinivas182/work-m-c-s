@@ -135,11 +135,11 @@ function ItemRow({ item }: { item: Item }) {
 
 export default function ShareKit({ items, posters, sizes }: Props) {
   return (
-    <AppShell title={__('Share')}>
-      <Head title={__('Share')} />
+    <AppShell title={__('Share your website')}>
+      <Head title={__('Share your website')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Share')}
+          title={__('Share your website')}
           description={__(
             'Share your website, booking page, products and specials in one tap. Each link remembers where it was shared, so Reports → Website shows what brought customers.',
           )}

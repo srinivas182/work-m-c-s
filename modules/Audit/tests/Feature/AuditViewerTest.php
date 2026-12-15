@@ -70,5 +70,5 @@ it('returns a request id on every response', function () {
 
 it('shows the audit log in navigation only to people allowed to see it', function () {
     $this->actingAs($this->owner)->get($this->app('/glow-salon'))
-        ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($n) => collect($n)->contains('label', 'Audit log')));
+        ->assertInertia(fn (Assert $p) => $p->where('navigation', fn ($n) => collect($n)->contains('label', 'Who did what')));
 });

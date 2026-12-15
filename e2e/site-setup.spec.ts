@@ -14,7 +14,7 @@ test('an owner sets up menus and branding, then previews the site', async ({ pag
 
   // Menus: link the header to the Specials page.
   await page.goto(`/${handle}/website/menus`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Menus' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Website menu' })).toBeVisible();
   const header = page.getByRole('region', { name: 'Header menu' }); // the footer has links of its own (My account, 110)
   await header.getByRole('button', { name: 'Add a link' }).click();
   await header.getByRole('textbox', { name: 'Menu label' }).last().fill('Our prices');
@@ -26,7 +26,7 @@ test('an owner sets up menus and branding, then previews the site', async ({ pag
 
   // Branding: colour and fonts, with the live preview updating before saving.
   await page.goto(`/${handle}/website/branding`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Branding' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Colours & logo' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Main colour hex code' }).fill('#0F766E');
   await page.getByRole('radio', { name: /Editorial/ }).click();
   await expect(page.getByText('Live preview — not saved yet')).toBeVisible();

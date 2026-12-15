@@ -82,7 +82,7 @@ it('takes time off in local time and stores it in UTC', function () {
     $this->ctx->run($this->glow, fn () => expect(TimeOff::query()->sole()->starts_at->utc()->toIso8601String())->toBe('2027-04-26T22:00:00+00:00'));
 });
 
-it('takes deposits through the business’s own card provider (Settings → Payments), and saves the policy', function () {
+it('takes deposits through the business’s own card provider (Settings → How customers pay), and saves the policy', function () {
     ($this->subscribe)(['bookings']);
     $this->actingAs($this->owner)->get("{$this->base}/settings")->assertInertia(fn ($p) => $p->where('cardPayments', []));
     $this->ctx->run($this->glow, fn () => PaymentAccount::query()->create(['provider' => 'yoco', 'mode' => 'test', 'test_credentials' => ['secret_key' => 'sk_test_x']]));

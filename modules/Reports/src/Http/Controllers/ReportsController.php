@@ -18,7 +18,7 @@ use Wurk\Reports\Support\ReportSummaries;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Reports → Overview (Sprint 15.1): every module's section for a period, compared with the previous one. */
+/** Reports (Sprint 15.1): every module's section for a period, compared with the previous one. */
 final class ReportsController
 {
     public const PERIODS = ['month' => 'This month', '7d' => 'Last 7 days', '30d' => 'Last 30 days', 'quarter' => 'This quarter', 'year' => 'This year', 'custom' => 'Choose dates'];

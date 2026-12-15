@@ -20,7 +20,7 @@ final class PortalServiceProvider extends ModuleServiceProvider
     {
         parent::register();
         $this->app->bind(PortalAccounts::class, LinkedPortalAccounts::class); // 69
-        $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void { // Settings → Messages
+        $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void { // Settings → Messages to customers
             $t->define('portal.deletion_done', DataRequests::DONE);
             $t->define('portal.deletion_declined', DataRequests::DECLINED);
             $t->define('portal.password', DefaultPasswords::TEMPLATE);
@@ -44,8 +44,8 @@ final class PortalServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
-            ['label' => 'Data requests', 'route' => 'tenant.data-requests', 'icon' => 'shield-check', 'section' => 'Customers', 'permission' => 'contacts.manage', 'order' => 360],
-            ['label' => 'Customer accounts', 'route' => 'tenant.customer-accounts', 'icon' => 'key-round', 'section' => 'Settings', 'permission' => 'contacts.manage', 'entitlement' => 'customer-portal', 'order' => 836],
+            ['label' => 'Privacy requests', 'route' => 'tenant.data-requests', 'icon' => 'shield-check', 'section' => 'Customers', 'permission' => 'contacts.manage', 'order' => 360],
+            ['label' => 'Customer logins', 'route' => 'tenant.customer-accounts', 'icon' => 'key-round', 'section' => 'Settings', 'permission' => 'contacts.manage', 'entitlement' => 'customer-portal', 'order' => 836],
         ];
     }
 }

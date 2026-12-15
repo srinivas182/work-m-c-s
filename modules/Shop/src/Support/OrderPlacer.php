@@ -49,7 +49,7 @@ final readonly class OrderPlacer
         $courier = $fulfilment === 'delivery' && $shipping !== null ? $this->courierFee($lines, $branch, $shipping) : null; // asked before any locks are taken
         $settings = ShopSettings::query()->find($this->context->id());
         $card = $method === 'card' && app(BusinessPayments::class)->available($branch) !== []; // at the fulfilling branch
-        $eft = $method === 'offline' && app(BusinessPayments::class)->eftInstructions($branch) !== null; // EFT / bank transfer, from Settings → Payments
+        $eft = $method === 'offline' && app(BusinessPayments::class)->eftInstructions($branch) !== null; // EFT / bank transfer, from Settings → How customers pay
         if (! $card && ! $eft) {
             throw new CheckoutProblem('Ordering online isn’t available yet. Please contact us to order.');
         }

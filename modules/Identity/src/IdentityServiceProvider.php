@@ -28,7 +28,9 @@ use Wurk\Identity\Otp\LogTextMessenger;
 use Wurk\Identity\People\EloquentPeopleDirectory;
 use Wurk\Identity\People\EloquentTeamActivity;
 use Wurk\Identity\People\SignInSignal;
+use Wurk\Identity\Support\TenantMenuChoices;
 use Wurk\Platform\Contracts\HealthSignals;
+use Wurk\Platform\Contracts\MenuChoices;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Tenancy\Events\OwnerInvitationRequested;
 
@@ -36,6 +38,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->scoped(MenuChoices::class, TenantMenuChoices::class); // 115.2: "Your menu"
         $this->app->bind(TeamActivity::class, EloquentTeamActivity::class); // 15.6
         $this->app->singleton(Invitations::class, InvitationService::class);
         $this->app->singleton(PeopleDirectory::class, EloquentPeopleDirectory::class);
@@ -81,6 +84,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
         return [
             ['label' => 'Dashboard', 'route' => 'tenant.home', 'icon' => 'layout-dashboard', 'section' => 'Dashboard', 'order' => 0], // 99: the back office's front page
             ['label' => 'Today', 'route' => 'tenant.today', 'icon' => 'sun', 'section' => 'Overview', 'order' => 1], // 26.2: where the app opens
+            ['label' => 'Your menu', 'route' => 'tenant.menu', 'icon' => 'list-checks', 'section' => 'Account', 'permission' => 'team.manage', 'order' => 795], // 115.2
         ];
     }
 }

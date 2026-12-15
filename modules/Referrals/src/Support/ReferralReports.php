@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Customers → Referral reports (Sprint 13.9a). Every figure is this business's alone. */
+/** Customers → Partner reports (Sprint 13.9a). Every figure is this business's alone. */
 final readonly class ReferralReports
 {
     public function __construct(private TenantContext $context, private Wallets $wallets, private ContactBook $contacts) {}

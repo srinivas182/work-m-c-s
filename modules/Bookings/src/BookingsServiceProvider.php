@@ -116,7 +116,7 @@ final class BookingsServiceProvider extends ModuleServiceProvider
         $this->app->bind(NextOpening::class, BookingsNextOpening::class); // 35: the directory's "next free"
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void {
             foreach (MessageWording::definitions() as $key => $def) {
-                $t->define($key, $def); // Settings → Messages
+                $t->define($key, $def); // Settings → Messages to customers
             }
         });
         $this->app->bind(HealthPracticeStatus::class, HealthPractice::class);

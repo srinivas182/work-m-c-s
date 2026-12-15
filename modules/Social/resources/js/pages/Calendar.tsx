@@ -130,7 +130,7 @@ function PostCard({ post, photos }: { post: Post; photos: Props['photos'] }) {
             <legend className="mb-1 text-sm font-medium">{__('Photo')}</legend>
             {photos.length === 0 ? (
               <p className="text-fg-muted text-sm">
-                {__('Add photos in Website → Media and they show here.')}
+                {__('Add photos in Website → Photos & files and they show here.')}
               </p>
             ) : (
               <div className="flex flex-wrap gap-2">

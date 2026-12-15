@@ -64,7 +64,7 @@ test('an owner adds a branch and invites a branch manager', async ({ page }, tes
 
   // Shipping: couriers for the business or a branch.
   await page.goto(`/${handle}/settings/shipping`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Shipping' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Delivery' })).toBeVisible();
   await expect(page.getByText('Bob Go (courier delivery)')).toBeVisible();
   await page.getByLabel('Accounts for').selectOption({ label: 'Sandton' });
   await expect(

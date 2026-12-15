@@ -65,7 +65,7 @@ test('the owner switches the AI assistant on and tries it; a visitor is told it�
     'Are you open on Saturday?',
   );
 
-  // The owner: Customers → Chats → AI assistant conversations; takes one over.
+  // The owner: Customers → Chat inbox → AI assistant conversations; takes one over.
   await page.goto(`/${handle}/website/chats?show=ai`);
   const mine = page
     .getByRole('list', { name: 'AI assistant conversations' })

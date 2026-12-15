@@ -16,7 +16,7 @@ use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Mail\CustomerMessageMail;
 use Wurk\Messaging\Support\Templates;
 
-/** Settings → Messages: every customer message, its wording per channel, test sends, and optional messages on or off. */
+/** Settings → Messages to customers: every customer message, its wording per channel, test sends, and optional messages on or off. */
 final class MessagesController
 {
     public function __construct(private Templates $templates, private AuditLog $audit) {}

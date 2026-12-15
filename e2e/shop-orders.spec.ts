@@ -32,7 +32,7 @@ test('an owner sees a new order and takes it from paid to done', async ({ page }
   await settings.getByRole('button', { name: 'Save shop settings' }).click();
   await expect(page.getByText('Shop settings saved.')).toBeVisible();
 
-  // Bank transfer is a payment method now (Settings → Payments).
+  // Bank transfer is a payment method now (Settings → How customers pay).
   await page.goto(`/${handle}/settings/payments`);
   await page.getByRole('button', { name: 'Add bank details' }).click();
   const eft = page.getByRole('form', { name: 'EFT / bank transfer live keys' });

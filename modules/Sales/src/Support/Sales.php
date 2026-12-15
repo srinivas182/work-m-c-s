@@ -28,7 +28,7 @@ final readonly class Sales implements SalesTotals
 {
     public const METHODS = ['cash' => 'Cash', 'card' => 'Card', 'qr' => 'SnapScan / Zapper', 'eft' => 'EFT', 'account' => 'On account (pays later)']; // account: 23.5a; qr: 40
 
-    /** The receipt (Settings → Messages): standard wording. */
+    /** The receipt (Settings → Messages to customers): standard wording. */
     public const RECEIPT = [
         'group' => 'Sales', 'label' => 'In-store sale receipt', 'placeholders' => ['client', 'business', 'amount', 'when'], 'required' => [],
         'subject' => 'Your receipt — {business}', 'text' => 'Hi {client}, thank you for your purchase of {amount} at {business} on {when}.',

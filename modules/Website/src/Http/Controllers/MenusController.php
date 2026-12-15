@@ -13,7 +13,7 @@ use Wurk\Website\Models\Page;
 use Wurk\Website\Support\Menus;
 use Wurk\Website\Support\Pages;
 
-/** Owners: Website → Menus. */
+/** Owners: Website → Website menu. */
 final class MenusController
 {
     public function show(Pages $pages): Response

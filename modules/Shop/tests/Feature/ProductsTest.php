@@ -114,7 +114,7 @@ it('uploads product photos into the business’s one photo library', function ()
     ($this->in)(fn () => expect(app(MediaLibrary::class)->library()['photos'])->toHaveCount(1)); // the same library Website's editor reads
 });
 
-it('saves shop settings, insisting on a way to get orders (paying by EFT is under Settings → Payments)', function () {
+it('saves shop settings, insisting on a way to get orders (paying by EFT is under Settings → How customers pay)', function () {
     ($this->subscribe)(['website', 'shop']);
     $base = ['collection_enabled' => false, 'collection_address' => '', 'delivery_enabled' => false, 'delivery_fee_cents' => 0, 'delivery_note' => '', 'offline_hold_hours' => 72];
     $this->actingAs($this->owner)->put("{$this->base}/settings", $base)->assertSessionHasErrors(['collection_enabled' => 'Offer collection, delivery, or both.']);

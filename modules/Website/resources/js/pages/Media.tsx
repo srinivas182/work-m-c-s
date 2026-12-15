@@ -160,11 +160,11 @@ function VideoCard({ video, base }: { video: Video; base: string }) {
 
 export default function Media({ photos, videos = [], usedMb, limitMb, base }: Props) {
   return (
-    <AppShell title={__('Media')}>
-      <Head title={__('Media')} />
+    <AppShell title={__('Photos & files')}>
+      <Head title={__('Photos & files')} />
       <div className="grid gap-6">
         <PageHeader
-          title={__('Media')}
+          title={__('Photos & files')}
           description={limitMb > 0 ? `${usedMb} MB of ${limitMb} MB used.` : `${usedMb} MB used.`}
         />
         {photos.length === 0 ? (

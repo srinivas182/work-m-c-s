@@ -31,7 +31,7 @@ Route::domain((string) config('wurk.domains.app'))
 Route::domain((string) config('wurk.domains.app'))->middleware(['web', 'auth'])
     ->get('/whatsapp/connected', [WhatsAppConnectionController::class, 'callback'])->name('whatsapp.connected');
 
-// Settings → Messages: the business's customer messages (owners: messages.manage).
+// Settings → Messages to customers: the business's customer messages (owners: messages.manage).
 Route::tenant(function (): void {
     Route::middleware(['permission:messages.manage'])->prefix('settings/messages')->name('tenant.messages')->group(function (): void {
         Route::get('/', [MessagesController::class, 'index']);

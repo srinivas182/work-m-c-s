@@ -22,16 +22,16 @@ interface Row {
   decided: string | null;
 }
 
-/** Customers → Data requests: POPIA deletion requests from the portal. */
+/** Customers → Privacy requests: POPIA deletion requests from the portal. */
 export default function DataRequests({ requests }: { requests: Row[] }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const errors = (usePage().props.errors ?? {}) as Record<string, string | undefined>;
   return (
-    <AppShell title={__('Data requests')}>
-      <Head title={__('Data requests')} />
+    <AppShell title={__('Privacy requests')}>
+      <Head title={__('Privacy requests')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Data requests')}
+          title={__('Privacy requests')}
           description={__(
             'Customers asking you to delete their information (POPIA). Pay out their wallet first; records the law requires (such as invoices) are kept.',
           )}

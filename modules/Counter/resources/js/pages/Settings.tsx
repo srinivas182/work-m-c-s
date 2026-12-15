@@ -27,7 +27,7 @@ interface Props {
   partners: Record<string, string>;
 }
 
-/** Settings → Counter payments (Sprint 40). */
+/** Settings → QR pay at the counter (Sprint 40). */
 export default function CounterSettings({ settings, ready, partners }: Props) {
   const form = useForm({
     snapscan_code: settings.snapscan_code ?? '',
@@ -44,11 +44,11 @@ export default function CounterSettings({ settings, ready, partners }: Props) {
       <Badge>{__('Not set up')}</Badge>
     );
   return (
-    <AppShell title={__('Counter payments')}>
-      <Head title={__('Counter payments')} />
+    <AppShell title={__('QR pay at the counter')}>
+      <Head title={__('QR pay at the counter')} />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
-          title={__('Counter payments')}
+          title={__('QR pay at the counter')}
           description={__(
             'Show a QR code for the exact amount when you record a sale; the customer scans it with SnapScan or Zapper and it’s confirmed for you. The money goes straight into your own account — WURK takes nothing from your sales.',
           )}

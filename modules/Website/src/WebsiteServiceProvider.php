@@ -128,7 +128,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->app->bind(BusinessFacts::class, SiteFacts::class); // 31: compared with the Google listing
         $this->app->bind(SitePhotos::class, MediaPhotos::class); // 33: photos for social posts
         $this->app->bind(SitePhotoUploads::class, WhatsAppPhotos::class); // 88: a photo sent to WURK's WhatsApp number
-        $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages
+        $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages to customers
         // CLAMAV_HOST=off: a test server without ClamAV releases files unscanned — never in production (VPS test server).
         $this->app->bind(VirusScanner::class, fn ($app) => config('wurk.clamav.host') === 'off' && ! $app->environment('production')
             ? new UnscannedTestScanner : new ClamdScanner);
@@ -167,19 +167,19 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Set up by talking', 'route' => 'tenant.website.setup', 'icon' => 'mic', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 99],
-            ['label' => 'Share', 'route' => 'tenant.website.share', 'icon' => 'share-2', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 101],
-            ['label' => 'Posts', 'route' => 'tenant.website.posts', 'icon' => 'newspaper', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100], // 32
+            ['label' => 'Share your website', 'route' => 'tenant.website.share', 'icon' => 'share-2', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 101],
+            ['label' => 'Blog posts', 'route' => 'tenant.website.posts', 'icon' => 'newspaper', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100], // 32
             ['label' => 'Pages', 'route' => 'tenant.website.pages', 'icon' => 'globe', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 100],
             ['label' => 'Your domain', 'route' => 'tenant.website.domain', 'icon' => 'link', 'section' => 'Website', 'permission' => 'website.publish', 'entitlement' => 'website', 'order' => 103],
-            ['label' => 'Branding', 'route' => 'tenant.website.branding', 'icon' => 'palette', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 102],
+            ['label' => 'Colours & logo', 'route' => 'tenant.website.branding', 'icon' => 'palette', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 102],
             ['label' => 'Time to launch', 'route' => 'admin.launch-times', 'icon' => 'clock', 'section' => 'Platform', 'permission' => 'tenants.view', 'order' => 61],
             ['label' => 'Templates', 'route' => 'admin.templates', 'icon' => 'layout-template', 'section' => 'Platform', 'permission' => 'templates.manage', 'order' => 60],
             ['label' => 'Write with AI', 'route' => 'tenant.website.ai', 'icon' => 'sparkles', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 102],
-            ['label' => 'Media', 'route' => 'tenant.website.media', 'icon' => 'image', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 104],
+            ['label' => 'Photos & files', 'route' => 'tenant.website.media', 'icon' => 'image', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 104],
             ['label' => 'Enquiries', 'route' => 'tenant.website.enquiries', 'icon' => 'inbox', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 103],
-            ['label' => 'Chat', 'route' => 'tenant.website.chat', 'icon' => 'message-circle', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 104],
-            ['label' => 'Chats', 'route' => 'tenant.website.chats', 'icon' => 'message-circle', 'section' => 'Customers', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 320],
-            ['label' => 'Menus', 'route' => 'tenant.website.menus', 'icon' => 'menu', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 101],
+            ['label' => 'Chat settings', 'route' => 'tenant.website.chat', 'icon' => 'message-circle', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 104],
+            ['label' => 'Chat inbox', 'route' => 'tenant.website.chats', 'icon' => 'message-circle', 'section' => 'Customers', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 320],
+            ['label' => 'Website menu', 'route' => 'tenant.website.menus', 'icon' => 'menu', 'section' => 'Website', 'permission' => 'website.edit', 'entitlement' => 'website', 'order' => 101],
         ];
     }
 

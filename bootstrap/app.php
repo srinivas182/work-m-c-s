@@ -10,6 +10,7 @@ use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Wurk\Identity\Auth\SignInFlow;
 use Wurk\Identity\Http\Middleware\SessionGuardian;
 use Wurk\Identity\Support\Surface;
@@ -57,6 +58,14 @@ return Application::configure(basePath: dirname(__DIR__))
         // In local development the detailed error page still shows for 500s.
         $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
             $status = $response->getStatusCode();
+            // Sprint 115.3: never fail silently — a refusal with its reason (abort(422, '…')), a file too big, a conflict:
+            // back to the form, with the reason in WURK's words, instead of Inertia's raw error box.
+            if ($request->hasHeader('X-Inertia') && ! $request->expectsJson() && in_array($status, [400, 409, 410, 413, 422], true)) {
+                $reason = $status === 413 ? 'That file is too big to upload. Try a smaller photo or file (under 20 MB).'
+                    : (($e instanceof HttpExceptionInterface && $e->getMessage() !== '') ? $e->getMessage() : 'That didn’t go through. Please check it and try again.');
+
+                return back(303)->with('warning', __($reason));
+            }
             if (! $request->hasHeader('X-Inertia') || $request->expectsJson() || ! in_array($status, [403, 404, 419, 500, 503], true)
                 || ($status === 500 && config('app.debug'))) {
                 return $response;

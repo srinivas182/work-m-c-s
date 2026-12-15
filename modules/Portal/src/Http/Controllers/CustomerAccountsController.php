@@ -13,7 +13,7 @@ use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Portal\Support\DefaultPasswords;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Settings → Customer accounts: how customers sign in, and sending someone their portal access (Sprint 13.6b). */
+/** Settings → Customer logins: how customers sign in, and sending someone their portal access (Sprint 13.6b). */
 final class CustomerAccountsController
 {
     public function __construct(private TenantContext $context, private DefaultPasswords $passwords) {}

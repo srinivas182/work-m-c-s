@@ -2,6 +2,7 @@ import { createInertiaApp, router } from '@inertiajs/react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import type { ComponentType } from 'react';
 import { type Currency, setCurrency } from '@/i18n';
+import { startNeverSilent } from '@/lib/never-silent';
 import { reportCrash, watchForErrors } from '@/lib/recent-error';
 import { resolvePage } from '@/lib/resolve-page';
 import { startLite } from '@/lite';
@@ -24,6 +25,7 @@ void createInertiaApp({
     watchForErrors(); // for "Contact support" (16.3) and Watchtower (18.0)
     startLite(); // lite mode and the data counter (24.4)
     startOffline(); // saved now, sent later (24.5)
+    startNeverSilent(); // 115.3: nothing fails without a word (after the outbox, which may keep it)
     // Money is written in the business's currency (25.1b): each page carries it.
     const currencyOf = (p: { props: Record<string, unknown> }) =>
       p.props.currency as Currency | null;

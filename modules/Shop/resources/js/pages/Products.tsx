@@ -216,7 +216,7 @@ function Editor({
             </legend>
             <p className="text-fg-muted text-sm">
               {__(
-                'Optional. Without a weight, delivery uses your default weight (Settings → Shipping); sizes help choose the right box.',
+                'Optional. Without a weight, delivery uses your default weight (Settings → Delivery); sizes help choose the right box.',
               )}
             </p>
             <div className="grid gap-3 sm:grid-cols-4">
@@ -574,7 +574,7 @@ export default function Products({
               'your default weight for courier delivery. Add real weights for accurate delivery prices — or change the default in',
             )}{' '}
             <a className="underline" href={`${base().replace(/\/shop$/, '')}/settings/shipping`}>
-              {__('Settings → Shipping')}
+              {__('Settings → Delivery')}
             </a>
             .{' '}
             <button

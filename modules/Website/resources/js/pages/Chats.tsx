@@ -99,11 +99,11 @@ export default function Chats({
   const status = (c: ChatRow, to: ChatRow['status']) =>
     router.put(`${base}/${c.id}`, { status: to }, { preserveScroll: true });
   return (
-    <AppShell title={__('Chats')}>
-      <Head title={__('Chats')} />
+    <AppShell title={__('Chat inbox')}>
+      <Head title={__('Chat inbox')} />
       <div className="grid max-w-4xl gap-6">
         <PageHeader
-          title={__('Chats')}
+          title={__('Chat inbox')}
           description={__(
             'People who asked, in your website chat, for you to get back to them — with the conversation.',
           )}
@@ -336,7 +336,7 @@ function ConversationItem({
         >
           <p className="text-fg-muted text-sm">
             {__(
-              'Your answer is added to your chat’s answers (Website → Chat). The assistant uses it from now on.',
+              'Your answer is added to your chat’s answers (Website → Chat settings). The assistant uses it from now on.',
             )}
           </p>
           <Field

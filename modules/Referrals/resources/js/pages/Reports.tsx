@@ -31,16 +31,16 @@ interface Props {
 
 const share = (part: number, of: number) => (of > 0 ? `${((part / of) * 100).toFixed(1)}%` : '—');
 
-/** Customers → Referral reports. */
+/** Customers → Partner reports. */
 export default function Reports({ period, periods, cost, top, liability, payouts }: Props) {
   const base = window.location.pathname.replace(/\/$/, '');
   const total = cost.cashback_cents + cost.referral_cents;
   return (
-    <AppShell title={__('Referral reports')}>
-      <Head title={__('Referral reports')} />
+    <AppShell title={__('Partner reports')}>
+      <Head title={__('Partner reports')} />
       <div className="grid max-w-4xl gap-6">
         <PageHeader
-          title={__('Referral reports')}
+          title={__('Partner reports')}
           description={__(
             'What your referral programme brings in, what it costs, and what you owe in wallets.',
           )}

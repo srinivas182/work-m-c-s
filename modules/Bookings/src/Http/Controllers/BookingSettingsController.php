@@ -65,7 +65,7 @@ final class BookingSettingsController
                 'on' => app(HealthPractice::class)->on(),
                 'consent' => HealthPractice::CONSENT,
                 'registrations' => MemberRegistration::query()->get()->mapWithKeys(fn (MemberRegistration $r) => [$r->member_id => ['council' => $r->council, 'number' => $r->number]])->all(),
-            ], // e.g. ['yoco'] — deposits need one (Settings → Payments)
+            ], // e.g. ['yoco'] — deposits need one (Settings → How customers pay)
             'policy' => ['hours' => app(CancellationPolicy::class)->hours(), 'text' => (string) BookingSettings::query()->find($this->context->id())?->policy,
                 'default' => CancellationPolicy::defaultWording(app(CancellationPolicy::class)->hours())],
             'video' => [

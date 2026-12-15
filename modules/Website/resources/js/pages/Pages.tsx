@@ -286,8 +286,8 @@ function ReturnsPolicyCard({
         <form className="grid gap-4" onSubmit={submit}>
           <p className="text-fg-muted text-sm">
             {returns.days > 0
-              ? `${__('Your return window:')} ${returns.days} ${__('days (from Settings → Payments).')}`
-              : __('You don’t take returns for a change of mind (Settings → Payments).')}
+              ? `${__('Your return window:')} ${returns.days} ${__('days (from Settings → How customers pay).')}`
+              : __('You don’t take returns for a change of mind (Settings → How customers pay).')}
           </p>
           {returns.days > 0 && (
             <fieldset className="grid gap-2">

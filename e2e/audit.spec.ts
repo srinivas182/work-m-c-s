@@ -9,7 +9,7 @@ test('an owner sees team changes in their audit log and can export it', async ({
   await expect(page).toHaveURL(/\/glow-salon$/);
 
   await page.goto('/glow-salon/audit');
-  await expect(page.getByRole('heading', { level: 1, name: 'Audit log' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Who did what' })).toBeVisible();
   await expect(
     page.getByRole('region', { name: 'Audit events' }).getByText('Role given').first(),
   ).toBeVisible();

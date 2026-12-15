@@ -17,7 +17,7 @@ use Wurk\Referrals\Models\ReferralPayout;
 use Wurk\Referrals\Support\Payouts;
 use Wurk\Tenancy\Contracts\TenantContext;
 
-/** Customers → Payouts: customers' payout requests; the business pays from its own bank and marks them paid (Sprint 13.7). */
+/** Customers → Partner payouts: customers' payout requests; the business pays from its own bank and marks them paid (Sprint 13.7). */
 final class PayoutsController
 {
     public const PAID = [
