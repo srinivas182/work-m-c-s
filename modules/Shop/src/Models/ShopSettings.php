@@ -19,6 +19,7 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property int $offline_hold_hours
  * @property int $next_order_number
  * @property string|null $ships_from_branch_id
+ * @property int|null $low_stock_default 117.3: running low at, for products without their own level (null: off)
  */
 final class ShopSettings extends Model
 {
@@ -38,5 +39,16 @@ final class ShopSettings extends Model
     {
         return ['collection_enabled' => 'boolean', 'delivery_enabled' => 'boolean', 'offline_enabled' => 'boolean',
             'delivery_fee_cents' => 'integer', 'offline_hold_hours' => 'integer', 'next_order_number' => 'integer'];
+    }
+
+    /** Sprint 117.3: the level a variant counts as running low at — its own, else the shop's (3 until changed). */
+    public static function lowAt(?int $own): ?int
+    {
+        if ($own !== null) {
+            return $own;
+        }
+        $settings = self::query()->first();
+
+        return $settings === null ? 3 : $settings->low_stock_default;
     }
 }

@@ -64,6 +64,8 @@ use Wurk\Shop\Support\OrderPayments;
 use Wurk\Shop\Support\OrderStatusChanged;
 use Wurk\Shop\Support\ShopCatalog;
 use Wurk\Shop\Support\ShopCounterStock;
+use Wurk\Shop\Support\StockKeeping;
+use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\ProductCatalog;
 
@@ -176,6 +178,31 @@ final class ShopServiceProvider extends ModuleServiceProvider
                 'detail' => Money::format($o->total_cents), 'at' => ($o->paid_at ?? $o->created_at)->toIso8601String(), 'url' => "/{$handle}/shop/orders/{$o->id}",
                 'actions' => [$o->status === 'paid' ? ['label' => __('Packed'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'packed'], 'tone' => 'primary']
                     : ['label' => __('Collected'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'done'], 'tone' => 'primary']]])->all());
+        }));
+        // Sprint 117.3: what's running low, so it's reordered before customers find "Sold out".
+        $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('low_stock', function (): array {
+            if (! Gate::allows('shop.manage') || ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')) {
+                return [];
+            }
+            $handle = app(TenantContext::class)->current()->handle();
+            $branches = app(BranchDirectory::class)->open();
+            $out = [];
+            foreach ($branches as $b) {
+                foreach (app(StockKeeping::class)->lowBySupplier((string) $b['id']) as $items) {
+                    foreach ($items as $i) {
+                        $out[] = ['id' => 'low:'.$i['variant_id'].':'.$b['id'], 'kind' => __('Running low'),
+                            'title' => $i['name'], 'detail' => trans_choice('{0} Sold out|{1} :count left|[2,*] :count left', $i['have'], ['count' => $i['have']]).(count($branches) > 1 ? ' · '.$b['name'] : ''),
+                            'at' => now()->toIso8601String(), 'url' => "/{$handle}/shop/stock", 'actions' => [['label' => __('Reorder'), 'url' => "/{$handle}/shop/stock", 'data' => [], 'link' => true, 'tone' => 'secondary']], 'have' => $i['have']];
+                    }
+                }
+            }
+            usort($out, fn (array $a, array $b) => $a['have'] <=> $b['have']); // sold out first
+
+            return array_map(function (array $i): array {
+                unset($i['have']);
+
+                return $i;
+            }, array_slice($out, 0, 8));
         }));
         // 89: upsells — customers who bought a product but not what's usually bought with it (a money-finder and a campaign audience).
         $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('upsell',
