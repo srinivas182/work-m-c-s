@@ -27,15 +27,17 @@ export function HelpPanel() {
   const [q, setQ] = useState('');
   const [articles, setArticles] = useState<Article[] | null>(null);
   const [home, setHome] = useState('');
+  const [tips, setTips] = useState<string[]>([]);
   const load = (query: string) => {
     setArticles(null);
     fetch(`/_help?${new URLSearchParams(query ? { q: query } : { screen })}`, {
       headers: { Accept: 'application/json' },
     })
-      .then((r) => (r.ok ? r.json() : { articles: [], home: '' }))
-      .then((d: { articles: Article[]; home: string }) => {
+      .then((r) => (r.ok ? r.json() : { articles: [], home: '', tips: [] }))
+      .then((d: { articles: Article[]; home: string; tips?: string[] }) => {
         setArticles(d.articles);
         setHome(d.home);
+        setTips(d.tips ?? []);
       })
       .catch(() => setArticles([]));
   };
@@ -72,9 +74,26 @@ export function HelpPanel() {
                 onChange={(e) => setQ(e.target.value)}
               />
             </form>
+            {tips.length > 0 && (
+              // Sprint 122.1: how this page works, in a few lines.
+              <section
+                aria-labelledby="help-tips"
+                className="bg-surface-sunken grid gap-2 rounded-lg p-3"
+              >
+                <h3 id="help-tips" className="font-semibold">
+                  {__('On this page')}
+                </h3>
+                <ul className="grid list-disc gap-1 pl-5">
+                  {tips.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {articles === null ? (
               <p className="text-fg-muted">{__('Loading…')}</p>
-            ) : articles.length === 0 ? (
+            ) : articles.length === 0 && tips.length > 0 && !q.trim() ? null : articles.length ===
+              0 ? (
               <p className="text-fg-muted">
                 {q.trim()
                   ? 'Nothing found. Try other words.'
