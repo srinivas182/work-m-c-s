@@ -28,6 +28,7 @@ const EVENT: Record<string, string> = {
   follow_up: 'Follow-up',
   note: 'Note',
   enquiry: 'Got in touch again', // 118.2
+  lost_reason: 'Why it didn’t go ahead', // 118.3
 };
 const SOURCE: Record<string, string> = {
   manual: 'Added by hand',
