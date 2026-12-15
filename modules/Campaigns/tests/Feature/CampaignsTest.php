@@ -169,3 +169,19 @@ it('keeps “Choose who” rules under a name to use again (119.2)', function ()
     $this->actingAs($this->owner)->delete($this->base.'/audiences/'.$saved[0]['id'])->assertSessionHas('status', 'Saved audience removed.');
     expect($this->actingAs($this->owner)->get($this->base.'/new')->inertiaProps('saved'))->toBe([]);
 });
+
+it('runs a journey each morning to the customers it fits — once in its quiet period, never to those who didn’t agree (119.3)', function () {
+    $journeys = collect($this->actingAs($this->owner)->get($this->base)->inertiaProps('journeys'))->keyBy('key');
+    expect($journeys['win_back'])->toMatchArray(['fits' => true, 'on' => false, 'days' => 60])
+        ->and($journeys['due_back']['fits'])->toBeFalse(); // no bookings in this package
+
+    $this->actingAs($this->owner)->put($this->base.'/journeys/win_back', ['on' => true, 'channel' => 'email', 'subject' => 'We miss you, {first_name}', 'body' => 'Come back soon!', 'days' => 60])
+        ->assertSessionHas('status', 'Win back is on — it sends each morning to the customers it fits.');
+    $this->artisan('campaigns:journeys')->expectsOutputToContain('Journeys reached 1 customers.')->assertSuccessful(); // Sipho: away 90 days, agreed
+    Mail::assertSent(CampaignMail::class, fn (CampaignMail $m) => $m->hasTo('sipho@example.com'));
+    $this->artisan('campaigns:journeys')->expectsOutputToContain('Journeys reached 0 customers.'); // not again so soon
+    $this->ctx->run($this->glow, fn () => expect(DB::connection($this->ctx->connectionName())->table('campaigns')->where('segment', 'list')->count())->toBe(1));
+
+    $this->actingAs($this->owner)->put($this->base.'/journeys/nope', ['on' => true, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertNotFound();
+    $this->actingAs($this->owner)->put($this->base.'/journeys/win_back', ['on' => false, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertSessionHas('status', 'Win back is off.');
+});

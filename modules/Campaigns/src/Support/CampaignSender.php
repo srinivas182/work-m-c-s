@@ -51,9 +51,11 @@ final readonly class CampaignSender
     public function recipients(string $channel, string $segment, ?string $branchId, ?array $rules = null): array
     {
         $builtIn = in_array($segment, ['all', 'recent', 'inactive', 'branch'], true);
-        $extra = $builtIn ? null : ($segment === 'custom' // 119.1: "Choose who"
-            ? app(AudienceFilters::class)->contacts(self::rules($rules))
-            : app(AudienceSegments::class)->contacts($segment)); // e.g. top referrers (15.3b)
+        $extra = $builtIn ? null : match ($segment) {
+            'custom' => app(AudienceFilters::class)->contacts(self::rules($rules)), // 119.1: "Choose who"
+            'list' => array_values(array_map('strval', (array) ($rules['ids'] ?? []))), // 119.3: a journey's customers
+            default => app(AudienceSegments::class)->contacts($segment), // e.g. top referrers (15.3b)
+        };
         $people = $builtIn ? $this->audiences->audience($segment, $branchId) : ($extra === null ? [] : $this->audiences->audience('contacts', null, $extra)); // CRM keeps only those who agreed
 
         return array_values(array_filter($people, fn ($c) => $channel === 'sms' ? $c['phone'] !== null : $c['email'] !== null));
