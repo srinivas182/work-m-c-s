@@ -22,6 +22,7 @@ Route::tenant(function (): void {
     });
     Route::middleware(['entitled:shop', 'permission:shop.manage'])->prefix('shop')->name('tenant.shop.')->group(function (): void {
         Route::get('/products', [ProductsController::class, 'index'])->name('products');
+        Route::post('/start', [ProductsController::class, 'start'])->middleware('throttle:10,1,shop-start')->name('start'); // 116.1
         Route::get('/stock', [StockController::class, 'index'])->name('stock'); // 38
         Route::get('/stock/find', [StockController::class, 'find'])->middleware('throttle:120,1,shop-stock-find')->name('stock.find');
         Route::post('/stock', [StockController::class, 'adjust'])->name('stock.adjust');

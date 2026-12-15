@@ -72,11 +72,15 @@ final class ShopCatalog implements ProductCatalog
 
     public function canOrder(): bool
     {
-        $payments = app(BusinessPayments::class);
+        return $this->published() !== [] && $this->canGetPaid();
+    }
 
-        // The business, or any open branch, can take payment.
+    /** Sprint 116.1: the business, or any open branch, can take payment (card, mobile money or EFT). */
+    public function canGetPaid(): bool
+    {
+        $payments = app(BusinessPayments::class);
         $branches = [null, ...array_column(app(BranchDirectory::class)->open(), 'id')];
 
-        return $this->published() !== [] && collect($branches)->contains(fn (?string $b) => $payments->available($b) !== [] || $payments->eftInstructions($b) !== null);
+        return collect($branches)->contains(fn (?string $b) => $payments->available($b) !== [] || $payments->eftInstructions($b) !== null);
     }
 }
