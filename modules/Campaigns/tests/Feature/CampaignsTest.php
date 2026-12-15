@@ -143,3 +143,19 @@ it('opens the saved campaign after "Save and preview" (Sprint 112: it went to â€
     $response->assertRedirect($this->base.'/'.$id);
     $this->actingAs($this->owner)->get($this->base.'/'.$id)->assertOk();
 });
+
+it('lets the owner choose who: by visits, time away and birthday month â€” still only those who agreed (119.1)', function () {
+    $this->ctx->run($this->glow, fn () => app(ContactBook::class)->setBirthday($this->thandi, 3, 14));
+    $filters = $this->actingAs($this->owner)->get($this->base.'/new')->inertiaProps('filters');
+    expect(array_column($filters, 'key'))->toContain('visits', 'not_seen', 'spent', 'birthday_month')
+        ->not->toContain('service', 'product'); // no bookings or shop in this package
+    $est = fn (array $rules) => $this->actingAs($this->owner)->getJson($this->base.'/estimate?'.http_build_query(['channel' => 'email', 'segment' => 'custom', 'rules' => $rules]))->json();
+    expect($est([['key' => 'not_seen', 'value' => '60']])['recipients'])->toBe(1) // Sipho
+        ->and($est([['key' => 'birthday_month', 'value' => '3']])['recipients'])->toBe(1) // Thandi
+        ->and($est([['key' => 'birthday_month', 'value' => '3'], ['key' => 'not_seen', 'value' => '60']])['recipients'])->toBe(0) // both: nobody
+        ->and($est([['key' => 'visits', 'value' => '1']])['recipients'])->toBe(2); // Lerato visited too, but never agreed
+
+    $this->actingAs($this->owner)->getJson($this->base.'/estimate?channel=email&segment=custom')->assertJsonValidationErrors(['rules' => 'Add at least one rule for who it goes to.']);
+    ($this->make)(['segment' => 'custom', 'rules' => [['key' => 'not_seen', 'value' => '60']]])->assertSessionHasNoErrors();
+    $this->actingAs($this->owner)->get($this->base.'/'.($this->latest)())->assertInertia(fn (Assert $p) => $p->where('estimate.recipients', 1));
+});

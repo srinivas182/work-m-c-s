@@ -21,6 +21,7 @@ use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
+use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
@@ -50,8 +51,10 @@ use Wurk\Shop\Growth\BoughtTogether;
 use Wurk\Shop\Listeners\MarkDeliveredOrders;
 use Wurk\Shop\Mail\OrderUpdateMail;
 use Wurk\Shop\Models\Order;
+use Wurk\Shop\Models\OrderItem;
 use Wurk\Shop\Models\Product;
 use Wurk\Shop\Models\ShopCategory;
+use Wurk\Shop\Models\Variant;
 use Wurk\Shop\Receptionist\CartLinkTool;
 use Wurk\Shop\Receptionist\ProductsTool;
 use Wurk\Shop\Receptionist\ReorderTool;
@@ -204,6 +207,12 @@ final class ShopServiceProvider extends ModuleServiceProvider
                 return $i;
             }, array_slice($out, 0, 8));
         }));
+        // Sprint 119.1: "Choose who" — customers who bought a particular product.
+        $this->callAfterResolving(AudienceFilters::class, fn (AudienceFilters $f) => $f->register('product', __('Bought this product'),
+            fn (): array => Product::query()->orderBy('name')->get(['id', 'name'])->map(fn (Product $p) => ['value' => $p->id, 'label' => $p->name])->values()->all(),
+            fn (string $product): array => app(ContactBook::class)->idsFor('order', OrderItem::query()->whereIn('variant_id', Variant::withTrashed()->where('product_id', $product)->select('id'))
+                ->whereIn('order_id', Order::query()->whereIn('status', ['paid', 'packed', 'ready', 'out_for_delivery', 'done'])->select('id'))->pluck('order_id')->map(fn ($id) => (string) $id)->values()->all()),
+            applies: fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')));
         // 89: upsells — customers who bought a product but not what's usually bought with it (a money-finder and a campaign audience).
         $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('upsell',
             fn () => Gate::allows('campaigns.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop') ? app(BoughtTogether::class)->finding() : null));
