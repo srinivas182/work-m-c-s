@@ -31,12 +31,17 @@ test('a walk-in becomes a contact; the owner opens a lead, moves it and adds a n
   await lead.getByRole('button', { name: 'Add lead' }).click();
   await expect(page.getByText('Lead added.')).toBeVisible();
 
-  // The board: move it to Quoted (by keyboard-friendly choice, not dragging).
+  // The board, in a salon's words (118.1): move it on by keyboard-friendly choice (or drag, or one tap).
   await page.goto(`/${handle}/leads`);
-  await expect(page.getByRole('region', { name: 'New' })).toContainText('Wedding party of 6');
+  await expect(page.getByRole('region', { name: 'New enquiry' })).toContainText(
+    'Wedding party of 6',
+  );
   await expectAccessible(page);
-  await page.getByLabel('Move Wedding party of 6 to').selectOption({ label: 'Quoted' });
-  await expect(page.getByRole('region', { name: 'Quoted' })).toContainText('Wedding party of 6');
+  await page.getByLabel('Move Wedding party of 6 to').selectOption({ label: 'Replied' });
+  await expect(page.getByRole('region', { name: 'Replied' })).toContainText('Wedding party of 6');
+  await expect(
+    page.getByRole('button', { name: 'Next stage for Wedding party of 6: Booked' }),
+  ).toBeVisible(); // one tap on a phone (Booked closes it as won)
 
   // The lead's page: a note goes into its history.
   await page.getByRole('link', { name: 'Wedding party of 6' }).click();
