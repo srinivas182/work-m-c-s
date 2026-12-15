@@ -41,7 +41,7 @@ export default function StartSelling({
       why: __('A photo, a price and how many you have. Save it as “On sale” to show it.'),
       action: (
         <Button size="sm" onClick={onAddProduct}>
-          {__('Add a product')}
+          {__('Add my first product')}
         </Button>
       ),
     },
