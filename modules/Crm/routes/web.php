@@ -29,5 +29,6 @@ Route::tenant(function (): void {
         Route::post('/{lead}/assign', [LeadsController::class, 'assign'])->name('.assign');
         Route::post('/{lead}/follow-up', [LeadsController::class, 'followUp'])->name('.follow-up');
         Route::post('/{lead}/note', [LeadsController::class, 'note'])->name('.note');
+        Route::post('/{lead}/lost-reason', [LeadsController::class, 'lostReason'])->name('.lost-reason'); // 118.3
     });
 });
