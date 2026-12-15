@@ -22,9 +22,12 @@ use Wurk\Payments\Support\Payments;
 use Wurk\Payments\Support\RefundLedger;
 use Wurk\Payments\Support\ReturnWindow;
 use Wurk\Payments\Support\WurkPayments;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\PushNotifications;
+use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Money\Money;
+use Wurk\Tenancy\Contracts\TenantContext;
 
 final class PaymentsServiceProvider extends ModuleServiceProvider
 {
@@ -39,6 +42,13 @@ final class PaymentsServiceProvider extends ModuleServiceProvider
         $this->app->bind(InPersonPayments::class, InPersonLedger::class);
         $this->app->bind(Refunds::class, RefundLedger::class); // 25.5
         $this->app->bind(PlatformPayments::class, WurkPayments::class);
+        // Sprint 115.1: "Get your business ready" — a way to be paid, for deposits and online orders.
+        $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->register('payments', 30, ['group' => __('Getting paid'),
+            'title' => __('Choose how customers pay you'),
+            'why' => __('Needed for booking deposits and online orders. Your bank details for EFT are enough to start; card payments come later.'),
+            'optional' => true, 'url' => fn (): string => route('tenant.payments.settings'),
+            'applies' => fn (): bool => collect(['shop', 'bookings'])->contains(fn (string $m) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), $m)),
+            'done' => fn (): bool => app(BusinessPayments::class)->available() !== [] || app(BusinessPayments::class)->eftInstructions() !== null]));
     }
 
     public function permissions(): array

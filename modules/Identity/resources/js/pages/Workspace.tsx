@@ -5,6 +5,7 @@ import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
+import ReadyCard, { type ReadyStep } from '../components/ReadyCard';
 import { __ } from '@/i18n';
 
 interface Tile {
@@ -108,16 +109,19 @@ export default function Workspace({
   business,
   tiles = [],
   needs = [],
+  ready = [],
 }: {
   business: { name: string; handle: string };
   tiles?: Tile[];
   needs?: Need[];
+  ready?: ReadyStep[];
 }) {
   return (
     <AppShell title={business.name}>
       <Head title={business.name} />
       <div className="grid gap-8">
         <PageHeader eyebrow="Business back office" title={`Welcome to ${business.name}`} />
+        <ReadyCard steps={ready} base={`/${business.handle}`} />
         <NeedsYouNow needs={needs} />
         {tiles.length > 0 ? (
           <ul aria-label={__('At a glance')} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

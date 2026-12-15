@@ -77,7 +77,7 @@ use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
-use Wurk\Platform\Contracts\QuickWins;
+use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Contracts\StarterBookings;
@@ -207,12 +207,17 @@ final class BookingsServiceProvider extends ModuleServiceProvider
         // 85: bookings customers made themselves count towards what WURK brought; a new business adds its services first.
         $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('bookings',
             fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings') ? app(BookingsResults::class)->between($from, $to) : []));
-        $this->callAfterResolving(QuickWins::class, function (QuickWins $w): void {
-            if (! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings')) {
-                return;
-            }
-            $w->register('services', 10, ['title' => __('Add your services and prices'), 'detail' => __('So customers can book online and WURK can quote them.'),
-                'url' => route('tenant.bookings.settings'), 'done' => fn (): bool => BookingService::query()->where('active', true)->where('price_cents', '>', 0)->exists()]);
+        // Sprint 115.1: bookings' part of "Get your business ready" (services moved here from the first week's wins).
+        $this->callAfterResolving(ReadySteps::class, function (ReadySteps $r): void {
+            $bookings = fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings');
+            $r->register('services', 20, ['group' => __('Bookings'), 'title' => __('Add your services and prices'),
+                'why' => __('Customers see what you offer and what it costs, and book it themselves — day and night.'),
+                'applies' => $bookings, 'url' => fn (): string => route('tenant.bookings.settings'),
+                'done' => fn (): bool => BookingService::query()->where('active', true)->where('price_cents', '>', 0)->exists()]);
+            $r->register('work_hours', 22, ['group' => __('Bookings'), 'title' => __('Set when each person works'),
+                'why' => __('Online booking only offers times when someone is in — so nobody books an empty chair.'),
+                'applies' => $bookings, 'url' => fn (): string => route('tenant.bookings.settings'),
+                'done' => fn (): bool => BookingHours::query()->exists()]);
         });
         $this->callAfterResolving(AssistantTools::class, function (AssistantTools $t): void {
             $t->register(BookingsOnDayTool::class);

@@ -17,6 +17,7 @@ Route::tenant(function (): void {
         Route::post('/coach/now', [CoachController::class, 'now'])->middleware('throttle:3,60,growth-coach')->name('tenant.coach.now');
         Route::post('/coach/{note}/helpful', [CoachController::class, 'helpful'])->whereUlid('note')->name('tenant.coach.helpful');
         Route::get('/prices', [PricesController::class, 'show'])->name('tenant.prices');
+        Route::post('/today/ready/{key}/skip', [QuickWinsController::class, 'skip'])->where('key', '[a-z_]{1,30}')->middleware('throttle:30,1,growth-wins')->name('tenant.growth.ready.skip'); // 115.1
         Route::post('/today/wins/{key}', [QuickWinsController::class, 'done'])->where('key', '[a-z_]{1,40}')->middleware('throttle:30,1,growth-wins')->name('tenant.growth.wins.done'); // 85
     });
     Route::middleware('permission:growth.funding')->prefix('funding')->name('tenant.funding')->group(function (): void {
