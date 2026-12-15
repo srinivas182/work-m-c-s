@@ -39,7 +39,7 @@ const base = () => '/' + window.location.pathname.split('/')[1] + '/website';
 
 /** Website → Blog posts (Sprint 32). */
 export default function Posts({ posts, settings, ideas, ideasError, aiIncluded = true }: Props) {
-  const write = useForm({ topic: '' });
+  const write = useForm({ topic: '', notes: '' });
   const [spoken, setSpoken] = useState<string | null>(null);
   const s = useForm(settings);
   return (
@@ -76,6 +76,36 @@ export default function Posts({ posts, settings, ideas, ideasError, aiIncluded =
                       onChange={(e) => write.setData('topic', e.target.value)}
                     />
                   </Field>
+                  {/* Sprint 121.4: say it in your own words — a voice note becomes the post's facts and voice. */}
+                  <Field
+                    label={__('In your own words (optional)')}
+                    hint={__(
+                      'Tap “Speak it” and talk for a minute: tips, prices, what customers ask. WURK turns it into a post that sounds like you.',
+                    )}
+                    error={(write.errors as Record<string, string | undefined>).notes}
+                  >
+                    <textarea
+                      className="border-border bg-bg min-h-24 w-full rounded-md border p-3 text-sm"
+                      maxLength={3000}
+                      value={write.data.notes}
+                      onChange={(e) => write.setData('notes', e.target.value)}
+                    />
+                  </Field>
+                  <div>
+                    <SpeakButton
+                      label="Speak it"
+                      onText={(text) => {
+                        const notes =
+                          `${write.data.notes}${write.data.notes ? ' ' : ''}${text}`.slice(0, 3000);
+                        write.setData((d) => ({
+                          ...d,
+                          notes,
+                          topic: d.topic || text.slice(0, 200),
+                        }));
+                      }}
+                      onError={setSpoken}
+                    />
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     <Button type="submit" loading={write.processing}>
                       {__('Write it')}
