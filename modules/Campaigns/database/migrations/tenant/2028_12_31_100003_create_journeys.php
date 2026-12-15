@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('subject', 150)->nullable();
             $table->text('body');
             $table->unsignedSmallInteger('days')->nullable(); // win_back: how long away
-            $table->timestamps();
+            $table->datetimes();
             $table->primary(['tenant_id', 'key']);
         });
         // Who each journey reached, so nobody hears the same journey too often.

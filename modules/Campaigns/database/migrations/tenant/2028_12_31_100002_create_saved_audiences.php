@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name', 80);
             $table->json('rules');
             $table->ulid('created_by')->nullable();
-            $table->timestamps();
+            $table->datetimes();
         });
     }
 
