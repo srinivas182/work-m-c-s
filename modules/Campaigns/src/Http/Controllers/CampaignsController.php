@@ -20,6 +20,7 @@ use Wurk\Campaigns\Support\CampaignResults;
 use Wurk\Campaigns\Support\CampaignSender;
 use Wurk\Campaigns\Support\Journeys;
 use Wurk\Campaigns\Support\ReadyMade;
+use Wurk\Crm\Contracts\Audiences;
 use Wurk\Crm\Contracts\Takings;
 use Wurk\Identity\Contracts\PeopleDirectory;
 use Wurk\Platform\Contracts\AudienceFilters;
@@ -56,6 +57,8 @@ final class CampaignsController
             ])->all(),
             'readyMade' => ReadyMade::all(),
             'journeys' => app(Journeys::class)->all(), // 119.3
+            // 120.2: how many agreed, and the link that asks the rest.
+            'consent' => [...app(Audiences::class)->consentCounts(), 'link' => (parse_url((string) config('app.url'), PHP_URL_SCHEME) ?: 'https').'://'.$this->context->current()->handle().'.'.config('wurk.domains.root').'/stay-in-touch'],
             'thisMonth' => app(CampaignResults::class)->between(CarbonImmutable::now()->startOfMonth(), CarbonImmutable::now()->addMinute()), // 119.4
         ]);
     }

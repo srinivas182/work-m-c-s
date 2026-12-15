@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Wurk\Campaigns\Http\Controllers\CampaignsController;
 use Wurk\Campaigns\Http\Controllers\CouponsController;
+use Wurk\Campaigns\Http\Controllers\StayInTouchController;
 use Wurk\Campaigns\Http\Controllers\TrackingController;
 
 Route::tenant(function (): void {
@@ -30,6 +31,8 @@ Route::tenant(function (): void {
 
 // On the business's own site: tracked links, the open image and opting out (no session needed).
 Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'])->middleware('throttle:120,1,campaign-tracking')->group(function (): void {
+    Route::get('/stay-in-touch', [StayInTouchController::class, 'show'])->name('campaigns.stay-in-touch'); // 120.2
+    Route::post('/stay-in-touch', [StayInTouchController::class, 'store'])->middleware('throttle:10,1,stay-in-touch')->name('campaigns.stay-in-touch.store');
     Route::get('/c/{token}/l', [TrackingController::class, 'link'])->where('token', '[a-z0-9]{32}')->name('campaigns.link');
     Route::get('/c/{token}/o.gif', [TrackingController::class, 'open'])->where('token', '[a-z0-9]{32}')->name('campaigns.open');
     Route::match(['get', 'post'], '/c/{token}/stop', [TrackingController::class, 'stop'])->where('token', '[a-z0-9]{32}')->name('campaigns.stop');

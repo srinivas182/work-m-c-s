@@ -55,3 +55,10 @@ it('sends the optional auto-reply only once switched on, and only to an email ad
         && $m->body === 'Hi Sipho, thanks for getting in touch with Glow Salon. We’ll get back to you as soon as we can.');
     $this->actingAs($this->owner)->put("{$this->base}/booking.confirmed", ['enabled' => true])->assertNotFound(); // only optional messages switch
 });
+
+it('says how messages reach customers, and what to do when a way is off (120.1)', function () {
+    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p
+        ->where('channels.0', ['channel' => 'email', 'on' => true, 'how' => 'Sent by WURK from your business name. Free.', 'action' => null])
+        ->where('channels.1.on', false)->where('channels.1.how', 'Not switched on yet. Until it is, booking messages go by email.')
+        ->where('channels.2.on', false)->where('channels.2.action.label', 'Connect my WhatsApp'));
+});

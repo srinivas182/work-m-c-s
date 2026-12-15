@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { useState } from 'react';
 import { Megaphone } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
@@ -37,12 +38,15 @@ export default function Index({
   readyMade,
   journeys = [],
   thisMonth,
+  consent,
 }: {
   campaigns: Campaign[];
   readyMade: Record<string, Ready>;
   journeys?: Journey[];
   thisMonth?: { back: number; cents: number };
+  consent?: { agreed: number; total: number; link: string };
 }) {
+  const [copied, setCopied] = useState(false);
   const base = window.location.pathname.replace(/\/$/, '');
   return (
     <AppShell title={__('Campaigns')}>
@@ -69,6 +73,52 @@ export default function Index({
                   n: thisMonth.back,
                 })}
               </p>
+            </CardContent>
+          </Card>
+        )}
+        {consent && (
+          // Sprint 120.2: campaigns only reach customers who said yes — and a link that asks the rest.
+          <Card aria-label={__('Who can hear from you')}>
+            <CardContent className="grid gap-3 pt-6 text-sm">
+              <p>
+                <strong className="text-lg">
+                  {__(':agreed of :total customers', {
+                    agreed: consent.agreed,
+                    total: consent.total,
+                  })}
+                </strong>{' '}
+                {__('agreed to hear from you.')}
+              </p>
+              <p className="text-fg-muted">
+                {__(
+                  'Ask the rest: share your “Stay in touch” link on WhatsApp, at the till or on a poster. They tick yes and are added straight away.',
+                )}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    void navigator.clipboard?.writeText(consent.link).then(() => setCopied(true));
+                  }}
+                >
+                  {copied ? __('Link copied') : __('Copy the link')}
+                </Button>
+                <Button size="sm" variant="secondary" asChild>
+                  <a
+                    href={`https://wa.me/?text=${encodeURIComponent(`${__('Get our specials and news:')} ${consent.link}`)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {__('Share on WhatsApp')}
+                  </a>
+                </Button>
+                <Button size="sm" variant="ghost" asChild>
+                  <a href={consent.link} target="_blank" rel="noreferrer">
+                    {__('See the page')}
+                  </a>
+                </Button>
+              </div>
             </CardContent>
           </Card>
         )}
