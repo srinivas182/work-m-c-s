@@ -7,18 +7,21 @@ namespace Wurk\Campaigns;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Wurk\Campaigns\Assistant\CreateCouponTool;
 use Wurk\Campaigns\Assistant\DraftCampaignTool;
 use Wurk\Campaigns\Console\RunJourneysCommand;
 use Wurk\Campaigns\Console\SendDueCommand;
 use Wurk\Campaigns\Support\CampaignResults;
 use Wurk\Campaigns\Support\CouponBook;
+use Wurk\Campaigns\Support\Journeys;
 use Wurk\Payments\Contracts\Coupons;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\RecentlyDeleted;
+use Wurk\Platform\Contracts\RetentionTools;
 use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -46,6 +49,13 @@ final class CampaignsServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // Sprint 121.1: on "Bring customers back".
+        $this->callAfterResolving(RetentionTools::class, fn (RetentionTools $r) => $r->register('journeys', 5, [
+            'title' => __('Automatic journeys'), 'why' => __('Win back customers who stopped coming, remind them when they’re due, and send a birthday treat — by itself, each morning.'),
+            'url' => fn (): ?string => Route::has('tenant.campaigns') ? route('tenant.campaigns') : null,
+            'on' => fn (): bool => collect(app(Journeys::class)->all())->contains('on', true),
+            'result' => fn (): ?string => ($n = (int) collect(app(Journeys::class)->all())->sum('reached')) > 0 ? trans_choice('{1} :count customer reached|[2,*] :count customers reached', $n, ['count' => $n]) : null,
+            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing'), 'suggest' => fn (?string $industry): bool => true]));
         // Recently deleted (16.6b): draft campaigns.
         $this->callAfterResolving(RecentlyDeleted::class, function (RecentlyDeleted $d): void {
             $table = fn () => DB::connection(app(TenantContext::class)->connectionName())->table('campaigns')->where('tenant_id', app(TenantContext::class)->id());

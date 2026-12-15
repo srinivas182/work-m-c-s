@@ -6,12 +6,17 @@ namespace Wurk\Reviews;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
 use Wurk\Messaging\Events\WhatsAppReceived;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\PublicReviews;
+use Wurk\Platform\Contracts\RetentionTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Reviews\Console\AskForReviewsCommand;
 use Wurk\Reviews\Console\GoogleSyncCommand;
+use Wurk\Reviews\Models\Review;
 use Wurk\Reviews\Support\Reviews;
+use Wurk\Tenancy\Contracts\TenantContext;
 
 /**
  * Reviews (Sprint 25.3): after a visit or an order one message asks "How was it?". Everyone who answers is offered
@@ -28,6 +33,12 @@ final class ReviewsServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         $this->loadViewsFrom($this->modulePath('resources/views'), 'reviews');
+        // Sprint 121.1: on "Bring customers back".
+        $this->callAfterResolving(RetentionTools::class, fn (RetentionTools $r) => $r->register('reviews', 30, [
+            'title' => __('Review requests'), 'why' => __('After each visit WURK asks happy customers for a review — good reviews bring new customers and remind old ones.'),
+            'url' => fn (): ?string => Route::has('tenant.reviews') ? route('tenant.reviews') : null, 'on' => fn (): bool => app(Reviews::class)->settings()['requests_on'],
+            'result' => fn (): ?string => ($n = Review::query()->count()) > 0 ? trans_choice('{1} :count review|[2,*] :count reviews', $n, ['count' => $n]) : null,
+            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'reviews'), 'suggest' => fn (?string $industry): bool => true]));
         // STOP to the business's WhatsApp number: no more review requests to that customer.
         Event::listen(WhatsAppReceived::class, fn (WhatsAppReceived $e) => strtoupper(trim($e->text)) === 'STOP' ? $this->app->make(Reviews::class)->stop('+'.ltrim($e->from, '+')) : null);
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {

@@ -165,3 +165,18 @@ it('can be switched off on the Coach page', function () {
     $this->travelTo(CarbonImmutable::parse('2027-05-06 07:45', 'Africa/Johannesburg'));
     expect(DailyBrief::pushAll())->toBe(0);
 });
+
+it('shows last month next to what WURK cost in the first week, and pushes it on the 1st (121.2)', function () {
+    app(Catalog::class)->markPaid($this->glow->id, CarbonImmutable::parse('2027-05-19'), CarbonImmutable::parse('2027-07-19')); // past the trial
+    $this->travelTo(CarbonImmutable::parse('2027-06-01 07:35', 'Africa/Johannesburg'));
+    $this->actingAs($this->owner)->get($this->today)->assertInertia(function (Assert $p) {
+        $month = briefSections($p)['month_value'];
+        expect($month['title'])->toBe('In May WURK brought you R1 200.00 — your plan was R599.00')
+            ->and(collect($month['items'])->pluck('title')->all())->toContain('Bookings customers made online');
+    });
+    DailyBrief::pushAll();
+    expect(collect($this->pushed)->pluck(1)->filter(fn ($t) => str_starts_with((string) $t, 'In May WURK brought you'))->count())->toBe(1);
+
+    $this->travelTo(CarbonImmutable::parse('2027-06-09 08:00', 'Africa/Johannesburg'));
+    $this->actingAs($this->owner)->get($this->today)->assertInertia(fn (Assert $p) => expect(briefSections($p))->not->toHaveKey('month_value'));
+});

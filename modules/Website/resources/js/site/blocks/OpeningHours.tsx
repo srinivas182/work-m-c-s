@@ -26,6 +26,22 @@ export interface OpeningHoursProps extends Record<string, unknown> {
   linkHref?: string;
 }
 
+/**
+ * Sprint 121.3: "Open now · closes 17:00" / "Closed · opens Monday 08:00" — worked out in the visitor's browser (the
+ * page itself is the same for everyone), in the business's time zone. Empty until the page loads.
+ */
+function OpenNow({ p, tz }: { p: OpeningHoursProps; tz?: string }) {
+  return (
+    <p
+      data-island="open-now"
+      data-hours={JSON.stringify(p.hours.slice(0, 7))}
+      data-tz={tz ?? 'Africa/Johannesburg'}
+      aria-live="polite"
+      className="mt-4 font-semibold empty:hidden"
+    />
+  );
+}
+
 /** The week's hours (Signature "Visit us"): today's row is not singled out, so the page renders the same for everyone. */
 function Days({ p }: { p: OpeningHoursProps }) {
   return (
@@ -117,6 +133,7 @@ export const OpeningHours: BlockDefinition<OpeningHoursProps> = {
             {p.kicker && <Kicker className="mb-5 text-[var(--s-brand-text)]">{p.kicker}</Kicker>}
             <SectionTitle className="s-display">{p.heading}</SectionTitle>
             {p.address && <p className="s-lede mt-6 whitespace-pre-line">{p.address}</p>}
+            {!site.editing && <OpenNow p={p} tz={site.timezone} />}
             <Days p={p} />
             {p.linkLabel && p.linkHref && (
               <a
@@ -136,6 +153,7 @@ export const OpeningHours: BlockDefinition<OpeningHoursProps> = {
     ) : (
       <Section tone="surface" narrow>
         <Heading>{p.heading}</Heading>
+        {!site.editing && <OpenNow p={p} tz={site.timezone} />}
         <dl className="mt-8 grid divide-y divide-[var(--s-border)] border-y border-[var(--s-border)]">
           {DAYS.map((day, i) => {
             const h = p.hours[i];

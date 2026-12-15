@@ -8,6 +8,7 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Wurk\Crm\Contracts\ContactRemembered;
 use Wurk\Crm\Contracts\PurchaseMade;
 use Wurk\Crm\Contracts\PurchaseRefunded;
@@ -17,6 +18,7 @@ use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\RetentionTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Money\Money;
 use Wurk\Platform\Support\ReportPeriod;
@@ -54,6 +56,12 @@ final class ReferralsServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         $this->loadViewsFrom($this->modulePath('resources/views'), 'referrals'); // 68: "Earn with us"
+        // Sprint 121.1: on "Bring customers back".
+        $this->callAfterResolving(RetentionTools::class, fn (RetentionTools $r) => $r->register('referrals', 40, [
+            'title' => __('Referrals'), 'why' => __('Customers who bring a friend earn a reward — word of mouth, rewarded.'),
+            'url' => fn (): ?string => Route::has('tenant.referrals.settings') ? route('tenant.referrals.settings') : null,
+            'on' => fn (): bool => app(Programme::class)->rules()['enabled'],
+            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'referrals'), 'suggest' => fn (?string $industry): bool => false]));
         // Reports → Referrals (Sprint 15.6): the programme's key figures, linking to the full referral reports (13.9a).
         $this->callAfterResolving(BusinessReports::class, function (BusinessReports $r): void {
             $r->register('referrals', 450, function (ReportPeriod $p): ?array {

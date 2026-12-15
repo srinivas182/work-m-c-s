@@ -8,6 +8,7 @@ use Wurk\Growth\Http\Controllers\CoachController;
 use Wurk\Growth\Http\Controllers\FundingController;
 use Wurk\Growth\Http\Controllers\PricesController;
 use Wurk\Growth\Http\Controllers\QuickWinsController;
+use Wurk\Growth\Http\Controllers\RetentionController;
 
 // Sprint 39: growth for every package.
 Route::tenant(function (): void {
@@ -17,6 +18,7 @@ Route::tenant(function (): void {
         Route::post('/coach/now', [CoachController::class, 'now'])->middleware('throttle:3,60,growth-coach')->name('tenant.coach.now');
         Route::post('/coach/{note}/helpful', [CoachController::class, 'helpful'])->whereUlid('note')->name('tenant.coach.helpful');
         Route::get('/prices', [PricesController::class, 'show'])->name('tenant.prices');
+        Route::get('/bring-customers-back', RetentionController::class)->name('tenant.retention'); // 121.1
         Route::post('/today/ready/{key}/skip', [QuickWinsController::class, 'skip'])->where('key', '[a-z_]{1,30}')->middleware('throttle:30,1,growth-wins')->name('tenant.growth.ready.skip'); // 115.1
         Route::post('/today/wins/{key}', [QuickWinsController::class, 'done'])->where('key', '[a-z_]{1,40}')->middleware('throttle:30,1,growth-wins')->name('tenant.growth.wins.done'); // 85
     });

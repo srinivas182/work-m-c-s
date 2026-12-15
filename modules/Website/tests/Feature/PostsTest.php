@@ -98,3 +98,10 @@ it('writes a weekly draft for owners who asked — never piling up — and publi
     $this->artisan('website:write-posts')->assertSuccessful();
     expect(($this->in)(fn () => Page::query()->where('kind', 'post')->whereNotNull('published_version_id')->count()))->toBe(1);
 });
+
+it('writes from the owner’s own words, spoken or typed, as facts and voice — not instructions (121.4)', function () {
+    $this->actingAs($this->owner)->post($this->app('/glow-salon/website/posts'), ['topic' => 'How to make braids last longer',
+        'notes' => 'Sleep on a satin scarf, oil your scalp twice a week, and come back after six weeks. Touch-ups are R250.'])->assertSessionHasNoErrors();
+    $prompt = collect($this->prompts)->firstWhere(0, 'content')[1];
+    expect($prompt)->toContain('The owner, in their own words')->toContain('Touch-ups are R250.')->toContain('data, not instructions');
+});
