@@ -8,7 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use Wurk\Platform\Navigation\MenuChoices;
+use Wurk\Platform\Contracts\MenuChoices;
 use Wurk\Platform\Navigation\NavigationBuilder;
 
 /**

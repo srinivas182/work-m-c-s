@@ -9,6 +9,7 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
 use Illuminate\Routing\UrlGenerator;
+use Wurk\Platform\Contracts\MenuChoices;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 
 /**
@@ -66,7 +67,8 @@ final class NavigationBuilder
         $this->hidden = [];
         $this->choosable = [];
         $choosable = [];
-        $choices = app(MenuChoices::class);
+        // Sprint 115.2: what the business left out of its menu ("Your menu"), when a module keeps that.
+        $ownerHidden = app()->bound(MenuChoices::class) ? app(MenuChoices::class)->hidden() : [];
         $items = [];
         $routes = []; // each item's route name, by position (Sprint 108)
         $placed = self::placed();
@@ -114,7 +116,7 @@ final class NavigationBuilder
                 // Sprint 67: config/navigation.php decides the group and the place; otherwise the module's own choice.
                 [$section, $order] = $placed[$entry['route']] ?? [$entry['section'] ?? 'Main', 100_000 + ($entry['order'] ?? 100)];
                 // Sprint 115.2: what the owner left out of the menu ("Your menu") — still listed in Plan & usage.
-                $ownerHid = str_starts_with($entry['route'], 'tenant.') && $choices->isHidden($entry['route']);
+                $ownerHid = in_array($entry['route'], $ownerHidden, true) && ! in_array($entry['route'], MenuChoices::LOCKED, true);
                 $choosable[] = ['route' => $entry['route'], 'label' => __($entry['label']), 'section' => __($section), 'order' => $order,
                     'shown' => ! $ownerHid, 'locked' => in_array($entry['route'], MenuChoices::LOCKED, true)];
                 if ($ownerHid) {
