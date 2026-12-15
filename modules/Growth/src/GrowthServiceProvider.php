@@ -67,6 +67,7 @@ final class GrowthServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
+            ['label' => 'Bring customers back', 'route' => 'tenant.retention', 'icon' => 'heart', 'section' => 'Customers', 'permission' => 'growth.coach', 'order' => 399], // 121.1
             ['label' => 'Weekly coach', 'route' => 'tenant.coach', 'icon' => 'sparkles', 'section' => 'Reports', 'permission' => 'growth.coach', 'order' => 610],
             ['label' => 'Prices near you', 'route' => 'tenant.prices', 'icon' => 'tag', 'section' => 'Reports', 'permission' => 'growth.coach', 'order' => 611],
             ['label' => 'Funding', 'route' => 'tenant.funding', 'icon' => 'hand-coins', 'section' => 'Money', 'permission' => 'growth.funding', 'order' => 540],

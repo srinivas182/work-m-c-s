@@ -34,6 +34,7 @@ use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
+use Wurk\Platform\Contracts\RetentionTools;
 use Wurk\Platform\Contracts\SalesTools;
 use Wurk\Platform\Contracts\SearchPings;
 use Wurk\Platform\Contracts\SitePhotos;
@@ -74,6 +75,7 @@ use Wurk\Platform\Support\QuickWinsRegistry;
 use Wurk\Platform\Support\ReadyStepsRegistry;
 use Wurk\Platform\Support\ReceptionistRegistry;
 use Wurk\Platform\Support\ReportRegistry;
+use Wurk\Platform\Support\RetentionToolsRegistry;
 use Wurk\Platform\Support\SalesRegistry;
 use Wurk\Platform\Support\TeamHoursRegistry;
 use Wurk\Platform\Support\TeamTakingsRegistry;
@@ -107,6 +109,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(PlatformMetrics::class, MetricsRegistry::class);
         $this->app->singleton(AudienceSegments::class, AudienceRegistry::class);
         $this->app->singleton(AudienceFilters::class, AudienceFiltersRegistry::class); // 119.1
+        $this->app->singleton(RetentionTools::class, RetentionToolsRegistry::class); // 121.1
         $this->app->singleton(AssistantTools::class, AssistantRegistry::class);
         $this->app->singleton(ReceptionistTools::class, ReceptionistRegistry::class); // 19.2
         $this->app->singleton(OwnerDigest::class, OwnerDigestRegistry::class); // 21.6

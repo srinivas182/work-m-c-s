@@ -1,4 +1,5 @@
 import {
+  Heart,
   ListChecks,
   Blocks,
   Newspaper,
@@ -114,6 +115,7 @@ export const icons: Record<string, LucideIcon> = {
   bell: Bell,
   sun: Sun,
   'list-checks': ListChecks,
+  heart: Heart,
   'shopping-bag': ShoppingBag,
   wallet: Wallet,
   newspaper: Newspaper,
