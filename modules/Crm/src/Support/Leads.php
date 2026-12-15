@@ -86,6 +86,9 @@ final readonly class Leads implements LeadBook
         return $open->id;
     }
 
+    /** Reasons a lead didn't go ahead (118.3), in the owner's words. */
+    public const LOST_REASONS = ['price' => 'Price', 'timing' => 'Timing', 'elsewhere' => 'Went elsewhere', 'no_reply' => 'Stopped replying', 'not_a_fit' => 'Not something we do', 'other' => 'Something else'];
+
     /** Where enquiries come from, in the owner's words (118.2). */
     public const SOURCES = ['chat' => 'Website chat', 'form' => 'Website form', 'quote' => 'Quote request', 'whatsapp' => 'WhatsApp', 'call' => 'Phone call', 'manual' => 'Added by hand'];
 
@@ -109,6 +112,13 @@ final readonly class Leads implements LeadBook
     {
         $lead->update(['follow_up_at' => $at, 'reminded_at' => null]); // a new date gets its own reminder
         $this->log($lead, 'follow_up', $at, $by);
+    }
+
+    /** Sprint 118.3: why a lead didn't go ahead ("Price", "Price: found it cheaper"). */
+    public function lostReason(Lead $lead, string $reason, ?string $detail, ?string $by): void
+    {
+        $label = self::LOST_REASONS[$reason] ?? $reason;
+        $this->log($lead, 'lost_reason', $label.($detail !== null && $detail !== '' ? ': '.$detail : ''), $by);
     }
 
     public function note(Lead $lead, string $text, ?string $by): void

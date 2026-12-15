@@ -82,3 +82,14 @@ it('shows open leads by default and won or lost ones on request; adds a lead fro
     $this->actingAs($this->owner)->post($this->base, ['contact' => $sipho, 'title' => 'Bridal trial', 'value' => '850'])->assertRedirect();
     expect(($this->in)(fn () => Lead::query()->where('title', 'Bridal trial')->value('value_cents')))->toBe(85000);
 });
+
+it('asks why a lost lead didn’t go ahead, and counts the reasons on the board (118.3)', function () {
+    $this->actingAs($this->owner)->post("{$this->base}/{$this->wedding}/lost-reason", ['reason' => 'price', 'detail' => 'Found it cheaper'])
+        ->assertSessionHas('status', 'Thanks — that helps you see why leads don’t go ahead.');
+    $this->actingAs($this->owner)->post("{$this->base}/{$this->wedding}/lost-reason", ['reason' => 'nope'])->assertSessionHasErrors('reason');
+    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p
+        ->where('whyLost', [['label' => 'Price', 'count' => 1]])
+        ->where('lostReasons', fn ($r) => collect($r)->pluck('key')->contains('elsewhere')));
+    $this->actingAs($this->owner)->get("{$this->base}/{$this->wedding}")->assertInertia(fn (Assert $p) => $p
+        ->where('history', fn ($h) => collect($h)->contains(fn ($e) => $e['event'] === 'lost_reason' && $e['detail'] === 'Price: Found it cheaper')));
+});
