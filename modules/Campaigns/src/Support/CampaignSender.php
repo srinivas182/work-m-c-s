@@ -13,6 +13,7 @@ use Wurk\Campaigns\Mail\CampaignMail;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Crm\Contracts\Audiences;
 use Wurk\Messaging\Contracts\Messenger;
+use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -25,20 +26,48 @@ final readonly class CampaignSender
 {
     public function __construct(private TenantContext $context, private Audiences $audiences, private CreditWallet $credits, private AuditLog $audit) {}
 
-    /** @return list<array{id: string, name: string, email: string|null, phone: string|null}> */
-    public function recipients(string $channel, string $segment, ?string $branchId): array
+    /**
+     * A custom audience's rules, cleaned (119.1).
+     *
+     * @param  array<mixed>|null  $rules
+     * @return list<array{key: string, value: string}>
+     */
+    public static function rules(?array $rules): array
+    {
+        $out = [];
+        foreach ($rules ?? [] as $r) {
+            if (is_array($r) && is_string($r['key'] ?? null) && (is_string($r['value'] ?? null) || is_numeric($r['value'] ?? null))) {
+                $out[] = ['key' => $r['key'], 'value' => (string) $r['value']];
+            }
+        }
+
+        return array_slice($out, 0, 5);
+    }
+
+    /**
+     * @param  array<mixed>|null  $rules
+     * @return list<array{id: string, name: string, email: string|null, phone: string|null}>
+     */
+    public function recipients(string $channel, string $segment, ?string $branchId, ?array $rules = null): array
     {
         $builtIn = in_array($segment, ['all', 'recent', 'inactive', 'branch'], true);
-        $extra = $builtIn ? null : app(AudienceSegments::class)->contacts($segment); // e.g. top referrers (15.3b)
+        $extra = $builtIn ? null : match ($segment) {
+            'custom' => app(AudienceFilters::class)->contacts(self::rules($rules)), // 119.1: "Choose who"
+            'list' => array_values(array_map('strval', (array) ($rules['ids'] ?? []))), // 119.3: a journey's customers
+            default => app(AudienceSegments::class)->contacts($segment), // e.g. top referrers (15.3b)
+        };
         $people = $builtIn ? $this->audiences->audience($segment, $branchId) : ($extra === null ? [] : $this->audiences->audience('contacts', null, $extra)); // CRM keeps only those who agreed
 
         return array_values(array_filter($people, fn ($c) => $channel === 'sms' ? $c['phone'] !== null : $c['email'] !== null));
     }
 
-    /** @return array{recipients: int, credits: int, spendable: int|null, enough: bool} credits in whole credits */
-    public function estimate(string $channel, string $segment, ?string $branchId): array
+    /**
+     * @param  array<mixed>|null  $rules
+     * @return array{recipients: int, credits: int, spendable: int|null, enough: bool} credits in whole credits
+     */
+    public function estimate(string $channel, string $segment, ?string $branchId, ?array $rules = null): array
     {
-        $n = count($this->recipients($channel, $segment, $branchId));
+        $n = count($this->recipients($channel, $segment, $branchId, $rules));
         $milli = $channel === 'sms' ? $n * $this->credits->rateFor('sms') : 0;
         // What can be used: the balance, capped by any monthly spending limit (spendable() is the limit's headroom, null = none).
         $available = $this->credits->balance()['balance_milli'];
@@ -65,7 +94,7 @@ final readonly class CampaignSender
         if (! in_array($c->status, ['draft', 'scheduled'], true)) {
             throw new \DomainException('This campaign has already been sent.');
         }
-        $estimate = $this->estimate((string) $c->channel, (string) $c->segment, $c->branch_id);
+        $estimate = $this->estimate((string) $c->channel, (string) $c->segment, $c->branch_id, self::decode($c->rules ?? null));
         if (! $estimate['enough']) {
             throw new \DomainException("You need about {$estimate['credits']} credits for this; you have {$estimate['spendable']}. Top up, or choose fewer customers.");
         }
@@ -88,7 +117,7 @@ final readonly class CampaignSender
             return $c !== null; // already listed (a retry): carry on sending
         }
         $now = now();
-        foreach (array_chunk($this->recipients((string) $c->channel, (string) $c->segment, $c->branch_id), 500) as $chunk) {
+        foreach (array_chunk($this->recipients((string) $c->channel, (string) $c->segment, $c->branch_id, self::decode($c->rules ?? null)), 500) as $chunk) {
             $db->table('campaign_messages')->insert(array_map(fn ($r) => ['id' => strtolower((string) Str::ulid()), 'tenant_id' => $t, 'campaign_id' => $campaignId,
                 'contact_id' => $r['id'], 'token' => Str::lower(Str::random(32)), 'status' => 'queued', 'error' => null, 'created_at' => $now], $chunk));
         }
@@ -170,5 +199,13 @@ final readonly class CampaignSender
         $scheme = parse_url((string) config('app.url'), PHP_URL_SCHEME) ?: 'https';
 
         return $scheme.'://'.$this->context->current()->handle().'.'.config('wurk.domains.root');
+    }
+
+    /** @return array<mixed>|null a campaign's stored rules */
+    public static function decode(mixed $rules): ?array
+    {
+        $decoded = is_string($rules) ? json_decode($rules, true) : $rules;
+
+        return is_array($decoded) ? $decoded : null;
     }
 }

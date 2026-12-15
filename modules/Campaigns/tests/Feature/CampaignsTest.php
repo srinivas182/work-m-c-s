@@ -143,3 +143,51 @@ it('opens the saved campaign after "Save and preview" (Sprint 112: it went to �
     $response->assertRedirect($this->base.'/'.$id);
     $this->actingAs($this->owner)->get($this->base.'/'.$id)->assertOk();
 });
+
+it('lets the owner choose who: by visits, time away and birthday month — still only those who agreed (119.1)', function () {
+    $this->ctx->run($this->glow, fn () => app(ContactBook::class)->setBirthday($this->thandi, 3, 14));
+    $filters = $this->actingAs($this->owner)->get($this->base.'/new')->inertiaProps('filters');
+    expect(array_column($filters, 'key'))->toContain('visits', 'not_seen', 'spent', 'birthday_month')
+        ->not->toContain('service', 'product'); // no bookings or shop in this package
+    $est = fn (array $rules) => $this->actingAs($this->owner)->getJson($this->base.'/estimate?'.http_build_query(['channel' => 'email', 'segment' => 'custom', 'rules' => $rules]))->json();
+    expect($est([['key' => 'not_seen', 'value' => '60']])['recipients'])->toBe(1) // Sipho
+        ->and($est([['key' => 'birthday_month', 'value' => '3']])['recipients'])->toBe(1) // Thandi
+        ->and($est([['key' => 'birthday_month', 'value' => '3'], ['key' => 'not_seen', 'value' => '60']])['recipients'])->toBe(0) // both: nobody
+        ->and($est([['key' => 'visits', 'value' => '1']])['recipients'])->toBe(2); // Lerato visited too, but never agreed
+
+    $this->actingAs($this->owner)->getJson($this->base.'/estimate?channel=email&segment=custom')->assertJsonValidationErrors(['rules' => 'Add at least one rule for who it goes to.']);
+    ($this->make)(['segment' => 'custom', 'rules' => [['key' => 'not_seen', 'value' => '60']]])->assertSessionHasNoErrors();
+    $this->actingAs($this->owner)->get($this->base.'/'.($this->latest)())->assertInertia(fn (Assert $p) => $p->where('estimate.recipients', 1));
+});
+
+it('keeps “Choose who” rules under a name to use again (119.2)', function () {
+    $this->actingAs($this->owner)->post($this->base.'/audiences', ['name' => 'Not back in 2 months', 'rules' => [['key' => 'not_seen', 'value' => '60']]])
+        ->assertSessionHas('status', 'Saved as “Not back in 2 months” — pick it next time under Who.');
+    $this->actingAs($this->owner)->post($this->base.'/audiences', ['name' => 'Bad', 'rules' => [['key' => 'nope', 'value' => '1']]])->assertSessionHasErrors('rules.0.key');
+    $saved = $this->actingAs($this->owner)->get($this->base.'/new')->inertiaProps('saved');
+    expect($saved)->toHaveCount(1)->and($saved[0])->toMatchArray(['name' => 'Not back in 2 months', 'rules' => [['key' => 'not_seen', 'value' => '60']]]);
+    $this->actingAs($this->owner)->delete($this->base.'/audiences/'.$saved[0]['id'])->assertSessionHas('status', 'Saved audience removed.');
+    expect($this->actingAs($this->owner)->get($this->base.'/new')->inertiaProps('saved'))->toBe([]);
+});
+
+it('runs a journey each morning to the customers it fits — once in its quiet period, never to those who didn’t agree (119.3)', function () {
+    $journeys = collect($this->actingAs($this->owner)->get($this->base)->inertiaProps('journeys'))->keyBy('key');
+    expect($journeys['win_back'])->toMatchArray(['fits' => true, 'on' => false, 'days' => 60])
+        ->and($journeys['due_back']['fits'])->toBeFalse(); // no bookings in this package
+
+    $this->actingAs($this->owner)->put($this->base.'/journeys/win_back', ['on' => true, 'channel' => 'email', 'subject' => 'We miss you, {first_name}', 'body' => 'Come back soon!', 'days' => 60])
+        ->assertSessionHas('status', 'Win back is on — it sends each morning to the customers it fits.');
+    $this->artisan('campaigns:journeys')->expectsOutputToContain('Journeys reached 1 customers.')->assertSuccessful(); // Sipho: away 90 days, agreed
+    Mail::assertSent(CampaignMail::class, fn (CampaignMail $m) => $m->hasTo('sipho@example.com'));
+    $this->artisan('campaigns:journeys')->expectsOutputToContain('Journeys reached 0 customers.'); // not again so soon
+    $this->ctx->run($this->glow, fn () => expect(DB::connection($this->ctx->connectionName())->table('campaigns')->where('segment', 'list')->count())->toBe(1));
+
+    // 119.4: Sipho comes back a few days later — the journey's campaign shows it.
+    $this->travel(3)->days();
+    $this->ctx->run($this->glow, fn () => app(ContactBook::class)->remember('Sipho Ndlovu', null, 'sipho@example.com', 'order', 'o9', null, 'Order'));
+    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p
+        ->where('campaigns', fn ($c) => collect($c)->contains(fn ($x) => ($x['brought']['back'] ?? 0) === 1)));
+
+    $this->actingAs($this->owner)->put($this->base.'/journeys/nope', ['on' => true, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertNotFound();
+    $this->actingAs($this->owner)->put($this->base.'/journeys/win_back', ['on' => false, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertSessionHas('status', 'Win back is off.');
+});
