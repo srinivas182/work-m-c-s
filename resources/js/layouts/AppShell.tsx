@@ -359,6 +359,37 @@ function UserMenu({ user }: { user: ShellUser }) {
   );
 }
 
+/** The sections whose pages carry tabs to each other (Sprint 116.3: everything for selling in one place). */
+const TABBED_SECTIONS = ['Shop'];
+
+/**
+ * Sprint 116.3: on a page of a tabbed section (Shop), its pages as tabs across the top — Orders, Products, Stock,
+ * Coupons, Delivery, Shop settings — so everything for selling is one tap away, on phones too.
+ */
+function SectionTabs({ items }: { items: NavigationItem[] }) {
+  const current = items.find((i) => i.active);
+  if (!current || !TABBED_SECTIONS.some((s) => __(s) === current.section)) return null;
+  const tabs = items.filter((i) => i.section === current.section);
+  if (tabs.length < 2) return null;
+  return (
+    <nav aria-label={current.section} className="-mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <ul className="border-border flex min-w-max gap-1 border-b">
+        {tabs.map((t) => (
+          <li key={t.href}>
+            <Link
+              href={t.href}
+              aria-current={t.active ? 'page' : undefined}
+              className={`-mb-px inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-medium whitespace-nowrap ${t.active ? 'border-brand-9 text-fg' : 'text-fg-muted hover:text-fg border-transparent'}`}
+            >
+              {t.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 /** Mobile bottom navigation: first four items plus "More". */
 function BottomNav({ items, onMore }: { items: NavigationItem[]; onMore: () => void }) {
   const primary = items.slice(0, 4);
@@ -567,7 +598,10 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
           )}
           <OfflineBar />
           <main id="main" className="flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-10 lg:px-10 lg:pt-10">
-            <div className="mx-auto w-full max-w-7xl">{children}</div>
+            <div className="mx-auto w-full max-w-7xl">
+              <SectionTabs items={navigation} />
+              {children}
+            </div>
           </main>
         </div>
       </div>
