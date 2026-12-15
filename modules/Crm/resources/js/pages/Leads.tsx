@@ -4,6 +4,7 @@ import { Columns3 } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
+import { Dialog, DialogContent, DialogFooter } from '@/design-system/components/dialog';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
@@ -168,6 +169,9 @@ export default function Leads({
   closed,
   canManage,
   suggested = [],
+  afterWin = [],
+  lostReasons = [],
+  whyLost = [],
 }: {
   pipeline: { id: string; name: string };
   stages: Stage[];
@@ -176,13 +180,30 @@ export default function Leads({
   closed: boolean;
   canManage: boolean;
   suggested?: { name: string; kind: Stage['kind'] }[];
+  afterWin?: { label: string; url: string }[];
+  lostReasons?: { key: string; label: string }[];
+  whyLost?: { label: string; count: number }[];
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const [editing, setEditing] = useState(false);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
-  const move = (lead: string, stage: string) =>
-    router.post(`${base}/${lead}/move`, { stage }, { preserveScroll: true });
+  // Sprint 118.3: after a move to a won or lost stage, the next thing to do (book them in, or say why it was lost).
+  const [after, setAfter] = useState<{ lead: LeadRow; kind: 'won' | 'lost' } | null>(null);
+  const move = (lead: string, stage: string) => {
+    const l = leads.find((x) => x.id === lead);
+    const kind = stages.find((s) => s.id === stage)?.kind;
+    router.post(
+      `${base}/${lead}/move`,
+      { stage },
+      {
+        preserveScroll: true,
+        onSuccess: () => {
+          if (l && (kind === 'won' || kind === 'lost')) setAfter({ lead: l, kind });
+        },
+      },
+    );
+  };
   // Sprint 118.1: the next open stage, for the one-tap button on phones (won/lost are chosen in the list).
   const nextOf = (l: LeadRow) => {
     const i = stages.findIndex((s) => s.id === l.stage);
@@ -293,6 +314,21 @@ export default function Leads({
             </span>
           }
         />
+        {whyLost.length > 0 && (
+          <p className="text-fg-muted text-sm">
+            {__('Why leads didn’t go ahead (last 90 days):')}{' '}
+            {whyLost.map((w) => `${w.label} ${w.count}`).join(' · ')}
+          </p>
+        )}
+        {after && (
+          <AfterMove
+            after={after}
+            base={base}
+            afterWin={afterWin}
+            lostReasons={lostReasons}
+            onClose={() => setAfter(null)}
+          />
+        )}
         {editing && (
           <Card>
             <CardHeader>
@@ -385,5 +421,98 @@ export default function Leads({
         )}
       </div>
     </AppShell>
+  );
+}
+
+/**
+ * Sprint 118.3: what happens after a lead is won (book them in, open a job) or lost (why — so the owner sees patterns,
+ * e.g. "price" three times this month).
+ */
+function AfterMove({
+  after,
+  base,
+  afterWin,
+  lostReasons,
+  onClose,
+}: {
+  after: { lead: LeadRow; kind: 'won' | 'lost' };
+  base: string;
+  afterWin: { label: string; url: string }[];
+  lostReasons: { key: string; label: string }[];
+  onClose: () => void;
+}) {
+  const [reason, setReason] = useState('');
+  const [detail, setDetail] = useState('');
+  const won = after.kind === 'won';
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        title={won ? __('Won — well done!') : __('Why didn’t it go ahead?')}
+        description={
+          won
+            ? `${after.lead.title} · ${after.lead.contact}`
+            : __('One tap — over time you’ll see why leads don’t go ahead.')
+        }
+      >
+        {won ? (
+          <DialogFooter>
+            {afterWin.map((a) => (
+              <Button key={a.url} asChild>
+                <Link href={a.url}>{a.label}</Link>
+              </Button>
+            ))}
+            <Button variant="secondary" onClick={onClose}>
+              {__('Done')}
+            </Button>
+          </DialogFooter>
+        ) : (
+          <form
+            className="grid gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!reason) return;
+              router.post(
+                `${base}/${after.lead.id}/lost-reason`,
+                { reason, detail: detail || null },
+                { preserveScroll: true, onSuccess: onClose },
+              );
+            }}
+          >
+            <fieldset className="grid gap-2">
+              <legend className="sr-only">{__('Reason')}</legend>
+              {lostReasons.map((r) => (
+                <label key={r.key} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="reason"
+                    value={r.key}
+                    checked={reason === r.key}
+                    onChange={() => setReason(r.key)}
+                  />
+                  {r.label}
+                </label>
+              ))}
+            </fieldset>
+            <label className="grid gap-1 text-sm">
+              {__('Anything to add (optional)')}
+              <input
+                className="border-border bg-bg h-10 rounded-md border px-3"
+                maxLength={300}
+                value={detail}
+                onChange={(e) => setDetail(e.target.value)}
+              />
+            </label>
+            <DialogFooter>
+              <Button type="submit" disabled={!reason}>
+                {__('Save')}
+              </Button>
+              <Button type="button" variant="secondary" onClick={onClose}>
+                {__('Skip')}
+              </Button>
+            </DialogFooter>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }
