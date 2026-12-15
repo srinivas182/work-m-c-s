@@ -39,7 +39,7 @@ use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\ProfileSections;
 use Wurk\Platform\Contracts\PushNotifications;
-use Wurk\Platform\Contracts\QuickWins;
+use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\SitePhotos;
 use Wurk\Platform\Contracts\SitePhotoUploads;
@@ -268,15 +268,23 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         // 85: chats the AI receptionist answered count towards what WURK did; a new business puts its site live with real photos.
         $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('chats',
             fn (CarbonImmutable $from, CarbonImmutable $to) => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website') ? app(ChatsResults::class)->between($from, $to) : []));
-        $this->callAfterResolving(QuickWins::class, function (QuickWins $w): void {
-            if (! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website')) {
-                return;
-            }
-            $step = fn (string $key): bool => (bool) (collect(app(LaunchChecklist::class)->steps())->firstWhere('key', $key)['done'] ?? false);
-            $w->register('publish', 20, ['title' => __('Put your website live'), 'detail' => __('Check the steps on Pages, then publish — you can keep editing after.'),
-                'url' => route('tenant.website.pages'), 'done' => fn (): bool => $step('publish')]);
-            $w->register('photos', 25, ['title' => __('Use photos of your real work'), 'detail' => __('Tap 📷 in Ask WURK, add a few photos, and say where they go.'),
-                'ask' => __('Put my own photos on my home page instead of the design photos.'), 'done' => fn (): bool => $step('photos')]);
+        // Sprint 115.1: the website's part of "Get your business ready" — what a customer needs before the site goes out.
+        $this->callAfterResolving(ReadySteps::class, function (ReadySteps $r): void {
+            $website = fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website');
+            $step = fn (string $key): array => (array) (collect(app(LaunchChecklist::class)->steps())->firstWhere('key', $key) ?? []);
+            $r->register('site_contact', 10, ['group' => __('Your website'), 'title' => __('Add how customers reach you'),
+                'why' => __('Your phone, WhatsApp or email on your site, so customers can ask before they book or buy.'),
+                'applies' => $website, 'done' => fn (): bool => (bool) ($step('contact')['done'] ?? false), 'url' => fn (): string => (string) ($step('contact')['href'] ?? route('tenant.website.pages'))]);
+            $r->register('site_hours', 12, ['group' => __('Your website'), 'title' => __('Check your opening hours'),
+                'why' => __('Sample hours came with your design. Customers come — and book — only when you’re really open.'),
+                'applies' => $website, 'done' => fn (): bool => (bool) ($step('hours')['done'] ?? false), 'url' => fn (): string => (string) ($step('hours')['href'] ?? route('tenant.website.pages'))]);
+            $r->register('site_photos', 14, ['group' => __('Your website'), 'title' => __('Use photos of your real work'),
+                'why' => __('Customers trust real photos of you, your team and your work far more than design photos.'),
+                'ask' => __('Put my own photos on my home page instead of the design photos.'),
+                'applies' => $website, 'done' => fn (): bool => (bool) ($step('photos')['done'] ?? false), 'url' => fn (): string => (string) ($step('photos')['href'] ?? route('tenant.website.pages'))]);
+            $r->register('site_publish', 16, ['group' => __('Your website'), 'title' => __('Put your website live'),
+                'why' => __('Until it’s live, customers can’t find you, book or buy. You can keep editing afterwards.'),
+                'applies' => $website, 'done' => fn (): bool => (bool) ($step('publish')['done'] ?? false), 'url' => fn (): string => route('tenant.website.pages')]);
         });
         // 17.3: the owner hears when their domain starts working, stops pointing at WURK, or is let go unused.
         Event::listen(CustomDomainChanged::class, fn (CustomDomainChanged $e) => app(DomainNotices::class)->changed($e));

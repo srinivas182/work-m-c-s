@@ -10,12 +10,16 @@ use Wurk\Jobs\Console\RepairSwitchedOffCommand;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
+use Wurk\Jobs\Support\JobSettingsStore;
 use Wurk\Jobs\Support\JobsShown;
 use Wurk\Jobs\Support\WebsiteJobRequests;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\JobRequests;
+use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Tenancy\Contracts\TenantContext;
 
 /**
  * Jobs (Sprint 103): job cards for workshops and trades — request, quote, approve line by line, assign, stages the
@@ -33,6 +37,12 @@ final class JobsServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         $this->loadViewsFrom($this->modulePath('resources/views'), 'jobs');
+        // Sprint 115.1: "Get your business ready" — for a business that works in jobs, the first one on the board.
+        $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->register('first_job', 50, ['group' => __('Jobs'),
+            'title' => __('Open your first job'), 'why' => __('Each customer gets a link to follow their job, approve quotes and pay — fewer “is it ready?” calls.'),
+            'url' => fn (): string => route('tenant.jobs'),
+            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'jobs') && app(JobSettingsStore::class)->inUse(),
+            'done' => fn (): bool => Job::query()->exists()]));
         $this->callAfterResolving(Schedule::class, function (Schedule $s): void {
             $s->command('jobs:nudges')->everyFifteenMinutes()->onOneServer()->withoutOverlapping(); // 104
         });

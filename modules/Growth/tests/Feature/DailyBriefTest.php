@@ -121,14 +121,14 @@ it('shows what WURK brought this week — bookings customers made, the AI recept
 
 it('lists the first week’s quick wins, judged from the real business, and lets the owner tick the rest', function () {
     $wins = fn () => ($this->in)(fn () => collect(app(DailyBrief::class)->quickWins())->pluck('done', 'key')->all());
-    expect($wins())->toMatchArray(['services' => true, 'publish' => false, 'house_rule' => false, 'share_link' => false]);
+    expect($wins())->toMatchArray(['house_rule' => false, 'share_link' => false])->not->toHaveKeys(['services', 'publish', 'photos']); // 115.1: those are "Get your business ready" steps now
 
     ($this->in)(fn () => app(HouseRulesBook::class)->add('We never discount colour.', null));
     expect($wins()['house_rule'])->toBeTrue();
 
     $this->actingAs($this->owner)->get($this->today)->assertInertia(function (Assert $p) {
         $section = briefSections($p)['quick_wins'];
-        expect($section['title'])->toMatch('/^Your first week: \d of 6 done$/');
+        expect($section['title'])->toMatch('/^Your first week: \d of 3 done$/');
         $share = collect($section['items'])->firstWhere('id', 'win:share_link');
         expect(collect($share['actions'])->pluck('label')->all())->toBe(['Do it with WURK', 'Done']);
     });

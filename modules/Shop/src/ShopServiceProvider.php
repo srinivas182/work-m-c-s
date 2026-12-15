@@ -30,6 +30,7 @@ use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
+use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\ReceptionistTools;
 use Wurk\Platform\Contracts\TodayList;
@@ -149,6 +150,12 @@ final class ShopServiceProvider extends ModuleServiceProvider
             ->where('status', 'done')->where('updated_at', '>=', $from)->where('updated_at', '<', $until)->get()
             ->map(fn (Order $o) => ['key' => 'order:'.$o->id, 'kind' => 'order', 'title' => 'order #'.$o->number, 'customer' => $o->customer_name,
                 'phone' => $o->customer_phone, 'email' => $o->customer_email, 'finished_at' => $o->updated_at?->toIso8601String() ?? now()->toIso8601String()])));
+        // Sprint 115.1: "Get your business ready" — a first product, for a business that sells (optional for the rest).
+        $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->register('first_product', 40, ['group' => __('Selling'),
+            'title' => __('Add your first product'), 'why' => __('A photo, a price and how many you have — customers can then see it and order it.'),
+            'optional' => true, 'url' => fn (): string => route('tenant.shop.products'),
+            'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop'),
+            'done' => fn (): bool => Product::query()->exists()]));
         // Home's "Needs you now" (26.3): orders to pack, and orders ready but not collected yet.
         $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('orders', function (): array {
             if (! Gate::allows('shop.orders') || ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')) {

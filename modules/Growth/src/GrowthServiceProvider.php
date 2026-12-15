@@ -9,9 +9,11 @@ use Wurk\Growth\Assistant\MoneyFindersTool;
 use Wurk\Growth\Console\BriefCommand;
 use Wurk\Growth\Console\CoachCommand;
 use Wurk\Growth\Support\DailyBrief;
+use Wurk\Growth\Support\ReadyChecklist;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\HouseRules;
 use Wurk\Platform\Contracts\QuickWins;
+use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\TodayList;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 
@@ -29,9 +31,12 @@ final class GrowthServiceProvider extends ModuleServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([CoachCommand::class, BriefCommand::class]);
         }
+        // Sprint 115.1: the owner's skips of optional "Get your business ready" steps are kept here.
+        $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->skipsFrom(fn (): array => app(ReadyChecklist::class)->skipped()));
         // Sprint 85: Today opens with the brief (the day ahead, or how it went), the first week's quick wins, and what WURK brought.
         $this->callAfterResolving(TodayList::class, function (TodayList $t): void {
             $t->register('brief', 5, fn (string $identityId) => app(DailyBrief::class)->section($identityId));
+            $t->register('ready', 6, fn (string $identityId) => app(ReadyChecklist::class)->section($identityId)); // 115.1
             $t->register('quick_wins', 8, fn (string $identityId) => app(DailyBrief::class)->quickWinsSection($identityId));
             $t->register('money_finders', 9, fn (string $identityId) => app(DailyBrief::class)->findersSection($identityId)); // 87
             $t->register('wurk_results', 950, fn (string $identityId) => app(DailyBrief::class)->resultsSection($identityId));
