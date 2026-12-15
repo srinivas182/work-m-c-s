@@ -46,8 +46,8 @@ beforeEach(function () {
 
 it('lists only the steps for what the package includes, in order, each with why it matters', function () {
     $steps = ($this->steps)();
-    expect(array_keys($steps))->toBe(['site_contact', 'site_hours', 'site_photos', 'site_publish', 'services', 'work_hours', 'payments', 'team'])
-        ->not->toContain('first_product')->not->toContain('first_job'); // no shop, no jobs in this package
+    expect(array_keys($steps))->toBe(['site_contact', 'site_hours', 'site_photos', 'site_publish', 'services', 'work_hours', 'payments', 'sell_online', 'team'])
+        ->not->toContain('first_product')->not->toContain('first_job'); // no shop, no jobs in this package — but selling can be switched on (116.1)
     expect($steps['services']['done'])->toBeFalse()
         ->and($steps['services']['why'])->not->toBe('')
         ->and($steps['services']['url'])->toEndWith('/glow-salon/bookings/settings')
@@ -78,7 +78,7 @@ it('shows the owner progress on Home and Today; staff see neither', function () 
     });
     $this->actingAs($this->owner)->get($this->app('/glow-salon/today'))->assertInertia(function (Assert $p) {
         $section = collect($p->toArray()['props']['sections'])->keyBy('key')['ready'];
-        expect($section['title'])->toMatch('/^Get your business ready: \d of 8 done$/');
+        expect($section['title'])->toMatch('/^Get your business ready: \d of 9 done$/');
         $payments = collect($section['items'])->firstWhere('id', 'ready:payments');
         expect(collect($payments['actions'])->pluck('label')->all())->toBe(['Do it now', 'Not for me'])
             ->and($payments['badge'])->toBe('Getting paid');

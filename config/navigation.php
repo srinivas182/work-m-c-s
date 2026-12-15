@@ -9,6 +9,10 @@ declare(strict_types=1);
  * these. In each group, items keep the order written here.
  */
 return [
+    // Sprint 116.3: a group that only takes its items when the business has this module (else they keep their next
+    // group): coupons sit in Shop for a business that sells, and in Sell for one that doesn't.
+    'only_with' => ['Shop' => 'shop'],
+
     'groups' => [
         // The business's back office.
         // Sprint 99 (agreed 8 Dec 2026): Dashboard first, then Today, Website and Bookings.
@@ -17,7 +21,7 @@ return [
         'Website' => ['tenant.website.pages', 'tenant.website.posts', 'tenant.website.menus', 'tenant.website.media', 'tenant.website.branding', 'tenant.website.chat', 'tenant.website.ai', 'tenant.website.setup', 'tenant.website.domain'],
         'Jobs' => ['tenant.jobs', 'tenant.jobs.settings'], // 103
         'Bookings' => ['tenant.bookings.calendar', 'tenant.bookings.classes', 'tenant.bookings.tables', 'tenant.records', 'tenant.bookings.settings', 'tenant.reach.settings'],
-        'Shop' => ['tenant.shop.orders', 'tenant.shop.products', 'tenant.shop.stock', 'tenant.shipping', 'tenant.shop.settings'],
+        'Shop' => ['tenant.shop.orders', 'tenant.shop.products', 'tenant.shop.stock', 'tenant.coupons', 'tenant.shipping', 'tenant.shop.settings'], // 116.3: coupons with the shop
         'Sell' => ['tenant.sales', 'tenant.regulars', 'tenant.coupons', 'tenant.counter.settings'],
         'Customers' => ['tenant.contacts', 'tenant.leads', 'tenant.website.chats', 'tenant.website.enquiries', 'tenant.calls', 'tenant.reviews', 'tenant.loyalty', 'tenant.customer-accounts', 'tenant.data-requests'],
         'Partners' => ['tenant.referrals', 'tenant.referral-reports', 'tenant.payouts', 'tenant.referrals.settings'],

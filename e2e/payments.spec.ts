@@ -51,7 +51,7 @@ test('an owner sees Paystack’s ways to pay, and a key Paystack refuses is expl
   await page.goto(`/${handle}/settings/payments`);
   await expect(page.getByRole('heading', { name: /^Paystack/ })).toBeVisible();
   await expectAccessible(page);
-  await page.getByRole('button', { name: 'Add test keys' }).nth(4).click(); // Yoco, PayFast, Ozow, Peach, then Paystack
+  await page.locator('#method-paystack').getByRole('button', { name: 'Add test keys' }).click(); // 116.2: bank transfer, Yoco, Paystack first
   const keys = page.getByRole('form', { name: 'Paystack test keys' });
   await keys.getByLabel('Secret key').fill('sk_live_wrongmode');
   await keys.getByRole('button', { name: 'Save test keys' }).click();

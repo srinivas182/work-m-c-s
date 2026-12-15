@@ -51,10 +51,18 @@ final class ReadyStepsRegistry implements ReadySteps
             $optional = (bool) ($step['optional'] ?? false);
             $skip = $optional && in_array((string) $key, $skipped, true);
             $out[] = ['key' => (string) $key, 'group' => (string) $step['group'], 'title' => (string) $step['title'], 'why' => (string) $step['why'],
-                'url' => isset($step['url']) ? (string) ($step['url'] instanceof \Closure ? ($step['url'])() : $step['url']) : null, 'ask' => isset($step['ask']) ? (string) $step['ask'] : null,
+                'url' => self::url($step['url'] ?? null), 'ask' => isset($step['ask']) ? (string) $step['ask'] : null,
                 'optional' => $optional, 'done' => $done || $skip, 'skipped' => $skip && ! $done];
         }
 
         return $out;
+    }
+
+    /** A step's link, resolved now (a closure may find there is none here). */
+    private static function url(mixed $url): ?string
+    {
+        $url = $url instanceof \Closure ? $url() : $url;
+
+        return is_string($url) && $url !== '' ? $url : null;
     }
 }

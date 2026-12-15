@@ -86,7 +86,10 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
     limit: {
       kind: 'select',
       label: 'How many to show',
-      options: [3, 6, 9, 12].map((n) => ({ value: `up-to-${n}`, label: `Up to ${n}` })), // words, not numbers: the editor would coerce "3"
+      options: [
+        ...[3, 6, 9, 12].map((n) => ({ value: `up-to-${n}`, label: `Up to ${n}` })), // words, not numbers: the editor would coerce "3"
+        { value: 'all', label: 'All of them (a shop page)' }, // 116.1
+      ],
     },
   },
   defaults: {
@@ -114,7 +117,7 @@ export const ProductGrid: BlockDefinition<ProductGridProps> = {
     const all = site.products ?? examples ?? SAMPLES;
     const items = all
       .filter((x) => !p.category || x.category === p.category)
-      .slice(0, Number(p.limit.replace('up-to-', '')) || 6);
+      .slice(0, p.limit === 'all' ? undefined : Number(p.limit.replace('up-to-', '')) || 6);
     if (items.length === 0 && !site.editing) return null; // nothing to sell yet: hide rather than show an empty box
     if ((p.layout === 'shelf' || p.layout === 'feature') && items.length > 0) {
       const link = (p.linkLabel ?? '') !== '' && (

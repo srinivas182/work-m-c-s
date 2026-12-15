@@ -71,7 +71,7 @@ final class NavigationBuilder
         $ownerHidden = app()->bound(MenuChoices::class) ? app(MenuChoices::class)->hidden() : [];
         $items = [];
         $routes = []; // each item's route name, by position (Sprint 108)
-        $placed = self::placed();
+        $placed = $this->placed($request);
         foreach ($this->app->getProviders(ModuleServiceProvider::class) as $provider) {
             if (! $provider instanceof ModuleServiceProvider) {
                 continue;
@@ -155,18 +155,24 @@ final class NavigationBuilder
     }
 
     /**
-     * route => [group, place] from config/navigation.php: groups in the order written, items in the order written.
+     * route => [group, place] from config/navigation.php: groups in the order written, items in the order written; an item
+     * listed twice goes to the first group that takes it.
      *
      * @return array<string, array{0: string, 1: int}>
      */
-    private static function placed(): array
+    private function placed(Request $request): array
     {
         $placed = [];
         $g = 0;
+        $onlyWith = (array) config('navigation.only_with', []);
         foreach ((array) config('navigation.groups', []) as $group => $routes) {
             $g++;
+            // Sprint 116.3: a group for one module takes its items only when the business has that module.
+            if (isset($onlyWith[$group]) && ! $this->gate->forUser($request->user())->allows('use-module', (string) $onlyWith[$group])) {
+                continue;
+            }
             foreach (array_values((array) $routes) as $i => $route) {
-                $placed[(string) $route] = [(string) $group, $g * 1000 + $i];
+                $placed[(string) $route] ??= [(string) $group, $g * 1000 + $i]; // the first group that takes it
             }
         }
 
