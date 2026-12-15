@@ -26,6 +26,7 @@ final class ShopCatalog implements ProductCatalog
         $products = Product::query()->where('status', 'published')->orderBy('position')->orderBy('name')->get();
         $variants = Variant::query()->whereIn('product_id', $products->pluck('id'))->get()->groupBy('product_id');
         $categories = ShopCategory::query()->pluck('name', 'id');
+        $parents = ShopCategory::query()->whereNotNull('parent_id')->pluck('parent_id', 'id'); // 117.1
         $out = [];
         foreach ($products as $p) {
             $vs = $variants[$p->id] ?? collect();
@@ -36,6 +37,9 @@ final class ShopCatalog implements ProductCatalog
             $out[] = [
                 'id' => $p->id, 'name' => $p->name, 'slug' => $p->slug,
                 'category' => $p->category_id !== null ? ($categories[$p->category_id] ?? null) : null,
+                // 117.1: its category and the category that holds it, so "Women" also finds "Women › Dresses".
+                'categories' => array_values(array_filter([$p->category_id !== null ? ($categories[$p->category_id] ?? null) : null,
+                    isset($parents[$p->category_id ?? '']) ? ($categories[$parents[$p->category_id]] ?? null) : null])),
                 'price_cents' => $cheapest->price_cents, 'varies' => $vs->pluck('price_cents')->unique()->count() > 1,
                 'compare_at_cents' => $cheapest->compare_at_cents, 'photo' => ($p->photos ?? [])[0] ?? null,
                 'in_stock' => $vs->contains(fn (Variant $v) => $v->stock === null || $v->stock > 0),
