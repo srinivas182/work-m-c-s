@@ -27,8 +27,40 @@ interface LeadRow {
 }
 const selectClass = 'border-border bg-bg h-9 rounded-md border px-2 text-sm';
 
-function StagesEditor({ stages, base, done }: { stages: Stage[]; base: string; done: () => void }) {
+/**
+ * Sprint 118.1: the suggested stages laid over the current ones — each keeps an existing stage of the same kind (and its
+ * leads) where there is one, so nothing is lost; the owner still saves.
+ */
+function overlay(current: Stage[], suggested: { name: string; kind: Stage['kind'] }[]): Stage[] {
+  const left = {
+    open: current.filter((c) => c.kind === 'open'),
+    won: current.filter((c) => c.kind === 'won'),
+    lost: current.filter((c) => c.kind === 'lost'),
+  };
+  const used = suggested.map((s) => ({
+    id: left[s.kind].shift()?.id ?? null,
+    name: s.name,
+    kind: s.kind,
+  }));
+  // Stages with no place in the suggestion stay at the end, so leads in them aren't stranded.
+  return [...used, ...[...left.open, ...left.won, ...left.lost]];
+}
+
+function StagesEditor({
+  stages,
+  base,
+  done,
+  suggested = [],
+}: {
+  stages: Stage[];
+  base: string;
+  done: () => void;
+  suggested?: { name: string; kind: Stage['kind'] }[];
+}) {
   const [rows, setRows] = useState<Stage[]>(stages);
+  const differs =
+    suggested.length > 0 &&
+    suggested.map((s) => s.name).join('|') !== rows.map((r) => r.name).join('|');
   const [error, setError] = useState<string | null>(null);
   const set = (i: number, patch: Partial<Stage>) =>
     setRows(rows.map((r, k) => (k === i ? { ...r, ...patch } : r)));
@@ -53,6 +85,22 @@ function StagesEditor({ stages, base, done }: { stages: Stage[]; base: string; d
         <p role="alert" className="text-danger text-sm">
           {error}
         </p>
+      )}
+      {differs && (
+        <div className="bg-brand-3 flex flex-wrap items-center justify-between gap-2 rounded-lg p-3 text-sm">
+          <span>
+            {__('Suggested for your kind of business:')}{' '}
+            <strong>{suggested.map((s) => s.name).join(' → ')}</strong>
+          </span>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={() => setRows(overlay(rows, suggested))}
+          >
+            {__('Use these')}
+          </Button>
+        </div>
       )}
       {rows.map((r, i) => (
         <div key={i} className="flex flex-wrap items-center gap-2 text-sm">
@@ -111,6 +159,7 @@ export default function Leads({
   view,
   closed,
   canManage,
+  suggested = [],
 }: {
   pipeline: { id: string; name: string };
   stages: Stage[];
@@ -118,13 +167,35 @@ export default function Leads({
   view: 'board' | 'list';
   closed: boolean;
   canManage: boolean;
+  suggested?: { name: string; kind: Stage['kind'] }[];
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const [editing, setEditing] = useState(false);
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
   const move = (lead: string, stage: string) =>
     router.post(`${base}/${lead}/move`, { stage }, { preserveScroll: true });
+  // Sprint 118.1: the next open stage, for the one-tap button on phones (won/lost are chosen in the list).
+  const nextOf = (l: LeadRow) => {
+    const i = stages.findIndex((s) => s.id === l.stage);
+    const next = stages.slice(i + 1).find((s) => s.kind !== 'lost');
+    return i >= 0 && stages[i]?.kind === 'open' ? next : undefined;
+  };
   const card = (l: LeadRow) => (
-    <li key={l.id} className="border-border bg-bg grid gap-1 rounded-md border p-3 text-sm">
+    <li
+      key={l.id}
+      draggable={canManage}
+      onDragStart={(e) => {
+        e.dataTransfer.setData('text/plain', l.id);
+        e.dataTransfer.effectAllowed = 'move';
+        setDragging(l.id);
+      }}
+      onDragEnd={() => {
+        setDragging(null);
+        setOver(null);
+      }}
+      className={`border-border bg-bg grid gap-1 rounded-md border p-3 text-sm ${canManage ? 'cursor-grab active:cursor-grabbing' : ''} ${dragging === l.id ? 'opacity-50' : ''}`}
+    >
       <Link className="font-medium underline" href={`${base}/${l.id}`}>
         {l.title}
       </Link>
@@ -157,6 +228,21 @@ export default function Leads({
           </select>
         </label>
       )}
+      {canManage &&
+        (() => {
+          const next = nextOf(l);
+          return next?.id ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              className="justify-self-start"
+              aria-label={`${__('Next stage for')} ${l.title}: ${next.name}`}
+              onClick={() => move(l.id, next.id ?? '')}
+            >
+              → {next.name}
+            </Button>
+          ) : null;
+        })()}
     </li>
   );
   return (
@@ -197,7 +283,12 @@ export default function Leads({
               <CardTitle>{__('Stages')}</CardTitle>
             </CardHeader>
             <CardContent>
-              <StagesEditor stages={stages} base={base} done={() => setEditing(false)} />
+              <StagesEditor
+                stages={stages}
+                base={base}
+                done={() => setEditing(false)}
+                suggested={suggested}
+              />
             </CardContent>
           </Card>
         )}
@@ -218,7 +309,21 @@ export default function Leads({
               <section
                 key={s.id}
                 aria-label={s.name}
-                className="bg-surface grid content-start gap-2 rounded-lg p-3"
+                onDragOver={(e) => {
+                  if (!dragging) return;
+                  e.preventDefault(); // a lead may be dropped here (118.1)
+                  setOver(s.id);
+                }}
+                onDragLeave={() => setOver((o) => (o === s.id ? null : o))}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const id = e.dataTransfer.getData('text/plain') || dragging;
+                  const lead = leads.find((x) => x.id === id);
+                  setOver(null);
+                  setDragging(null);
+                  if (lead && s.id && lead.stage !== s.id) move(lead.id, s.id);
+                }}
+                className={`bg-surface grid content-start gap-2 rounded-lg p-3 ${over === s.id ? 'ring-brand-9 ring-2' : ''}`}
               >
                 <h2 className="text-sm font-semibold">
                   {s.name}{' '}

@@ -19,6 +19,7 @@ use Wurk\Crm\Models\Contact;
 use Wurk\Crm\Models\Lead;
 use Wurk\Crm\Models\Stage;
 use Wurk\Crm\Support\Leads;
+use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /** Customers → Leads: the pipeline board, a lead's page, and the pipeline's stages. */
@@ -45,6 +46,8 @@ final class LeadsController
                 'value_cents' => $l->value_cents, 'assignee' => $team[(string) $l->assigned_to] ?? null,
                 'follow_up' => $l->follow_up_at?->setTimezone($tz)->format('j M'), 'overdue' => $l->closed_at === null && $l->follow_up_at !== null && $l->follow_up_at->isPast()])->all(),
             'canManage' => Gate::allows('leads.manage'),
+            // 118.1: the stages businesses like this one use, offered in Edit stages when they differ.
+            'suggested' => array_map(fn (array $s) => ['name' => __($s[0]), 'kind' => $s[1]], Leads::suggestedStages(app(BusinessFacts::class)->category())),
         ]);
     }
 
