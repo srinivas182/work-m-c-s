@@ -28,7 +28,9 @@ use Wurk\Identity\Otp\LogTextMessenger;
 use Wurk\Identity\People\EloquentPeopleDirectory;
 use Wurk\Identity\People\EloquentTeamActivity;
 use Wurk\Identity\People\SignInSignal;
+use Wurk\Identity\Support\TenantMenuChoices;
 use Wurk\Platform\Contracts\HealthSignals;
+use Wurk\Platform\Contracts\MenuChoices;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Tenancy\Events\OwnerInvitationRequested;
 
@@ -36,6 +38,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->scoped(MenuChoices::class, TenantMenuChoices::class); // 115.2: "Your menu"
         $this->app->bind(TeamActivity::class, EloquentTeamActivity::class); // 15.6
         $this->app->singleton(Invitations::class, InvitationService::class);
         $this->app->singleton(PeopleDirectory::class, EloquentPeopleDirectory::class);
