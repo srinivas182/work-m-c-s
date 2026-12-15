@@ -95,7 +95,7 @@ final class QuoteFormController
             $note = trim(implode("\n", [...array_map(fn (array $x) => $x['q'].': '.$x['a'], $answers), (string) ($data['message'] ?? '')]));
             $contact = app(ContactBook::class)->remember($data['name'], $data['phone'] ?? null, $data['email'] ?? null, 'form', $enquiry->id, null, $what, $news ? 'Website form' : null);
             $lead = ($data['lead'] ?? '0') === '1'
-                ? app(LeadBook::class)->open($contact, $what, $kind === 'quote' && ($data['service'] ?? null) !== null ? 'quote' : 'form', null, null, $note === '' ? null : $note)
+                ? app(LeadBook::class)->enquiry($contact, $what, $kind === 'quote' && ($data['service'] ?? null) !== null ? 'quote' : 'form', $note === '' ? null : $note)
                 : null;
             $enquiry->update(['contact_id' => $contact, 'lead_id' => $lead]);
             app(ChatBot::class)->autoReply($data['email'] ?? null, $data['name'], app(TenantContext::class)->current()->displayName()); // optional (Settings → Messages to customers)

@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -19,6 +20,7 @@ use Wurk\Crm\Models\Contact;
 use Wurk\Crm\Models\Lead;
 use Wurk\Crm\Models\Stage;
 use Wurk\Crm\Support\Leads;
+use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /** Customers → Leads: the pipeline board, a lead's page, and the pipeline's stages. */
@@ -45,7 +47,38 @@ final class LeadsController
                 'value_cents' => $l->value_cents, 'assignee' => $team[(string) $l->assigned_to] ?? null,
                 'follow_up' => $l->follow_up_at?->setTimezone($tz)->format('j M'), 'overdue' => $l->closed_at === null && $l->follow_up_at !== null && $l->follow_up_at->isPast()])->all(),
             'canManage' => Gate::allows('leads.manage'),
+            // 118.3: what to do after a lead is won, and why leads were lost (last 90 days).
+            'afterWin' => array_values(array_filter([
+                Route::has('tenant.bookings.calendar') && Gate::allows('use-module', 'bookings') && Gate::allows('bookings.view') ? ['label' => __('Book them in'), 'url' => route('tenant.bookings.calendar')] : null,
+                Route::has('tenant.jobs') && Gate::allows('use-module', 'jobs') && Gate::allows('jobs.work') ? ['label' => __('Open a job'), 'url' => route('tenant.jobs')] : null,
+            ])),
+            'lostReasons' => array_map(fn ($k, $v) => ['key' => $k, 'label' => __($v)], array_keys(Leads::LOST_REASONS), Leads::LOST_REASONS),
+            'whyLost' => $this->whyLost(),
+            // 118.1: the stages businesses like this one use, offered in Edit stages when they differ.
+            'suggested' => array_map(fn (array $s) => ['name' => __($s[0]), 'kind' => $s[1]], Leads::suggestedStages(app(BusinessFacts::class)->category())),
         ]);
+    }
+
+    /** @return list<array{label: string, count: int}> why leads didn't go ahead in the last 90 days, most first */
+    private function whyLost(): array
+    {
+        $counts = DB::connection($this->context->connectionName())->table('lead_events')->where('tenant_id', $this->context->id())->where('event', 'lost_reason')
+            ->where('at', '>=', now()->subDays(90))->selectRaw('detail, count(*) as n')->groupBy('detail')->pluck('n', 'detail')->all();
+        $out = [];
+        foreach (Leads::LOST_REASONS as $key => $label) {
+            $n = 0;
+            foreach ($counts as $detail => $c) {
+                if ($detail === $label || str_starts_with((string) $detail, $label.':')) {
+                    $n += (int) $c;
+                }
+            }
+            if ($n > 0) {
+                $out[] = ['label' => __($label), 'count' => $n];
+            }
+        }
+        usort($out, fn ($a, $b) => $b['count'] <=> $a['count']);
+
+        return $out;
     }
 
     public function show(Request $request, string $lead): Response
@@ -101,6 +134,16 @@ final class LeadsController
         $this->leads->followUp($l, $at === null ? null : CarbonImmutable::parse((string) $at, $this->context->current()->timezone())->setTimezone((string) config('app.timezone'))->toDateTimeString() /* stored in the app's time zone, as the model reads it */, $this->who($request));
 
         return back()->with('status', $at === null ? 'Follow-up cleared.' : 'Follow-up set.');
+    }
+
+    /** Sprint 118.3: why a lead didn't go ahead — kept in its history and counted on the board. */
+    public function lostReason(Request $request, string $lead): RedirectResponse
+    {
+        $l = $this->editable($request, $lead);
+        $d = $request->validate(['reason' => ['required', Rule::in(array_keys(Leads::LOST_REASONS))], 'detail' => ['nullable', 'string', 'max:300']]);
+        $this->leads->lostReason($l, (string) $d['reason'], isset($d['detail']) ? trim((string) $d['detail']) : null, $this->who($request));
+
+        return back()->with('status', __('Thanks — that helps you see why leads don’t go ahead.'));
     }
 
     public function note(Request $request, string $lead): RedirectResponse

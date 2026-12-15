@@ -7,7 +7,7 @@ test('an owner opens Contacts: empty at first, searchable, accessible', async ({
   test.setTimeout(90_000);
   const handle = await signUpBusiness(page, testInfo, 'contacts');
   await page.goto(`/${handle}/contacts`);
-  await expect(page.getByRole('heading', { level: 1, name: 'Contacts' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Customers' })).toBeVisible();
   await expect(page.getByText('No contacts yet')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Export' })).toBeVisible();
   await expectAccessible(page);

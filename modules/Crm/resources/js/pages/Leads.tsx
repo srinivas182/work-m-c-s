@@ -4,6 +4,7 @@ import { Columns3 } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
+import { Dialog, DialogContent, DialogFooter } from '@/design-system/components/dialog';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
@@ -26,9 +27,49 @@ interface LeadRow {
   overdue: boolean;
 }
 const selectClass = 'border-border bg-bg h-9 rounded-md border px-2 text-sm';
+/** Sprint 118.2: where a lead came from — every channel lands on this board. */
+const SOURCE_LABEL: Record<string, string> = {
+  chat: 'website chat',
+  form: 'website form',
+  quote: 'quote request',
+  whatsapp: 'WhatsApp',
+  call: 'phone call',
+};
 
-function StagesEditor({ stages, base, done }: { stages: Stage[]; base: string; done: () => void }) {
+/**
+ * Sprint 118.1: the suggested stages laid over the current ones — each keeps an existing stage of the same kind (and its
+ * leads) where there is one, so nothing is lost; the owner still saves.
+ */
+function overlay(current: Stage[], suggested: { name: string; kind: Stage['kind'] }[]): Stage[] {
+  const left = {
+    open: current.filter((c) => c.kind === 'open'),
+    won: current.filter((c) => c.kind === 'won'),
+    lost: current.filter((c) => c.kind === 'lost'),
+  };
+  const used = suggested.map((s) => ({
+    id: left[s.kind].shift()?.id ?? null,
+    name: s.name,
+    kind: s.kind,
+  }));
+  // Stages with no place in the suggestion stay at the end, so leads in them aren't stranded.
+  return [...used, ...[...left.open, ...left.won, ...left.lost]];
+}
+
+function StagesEditor({
+  stages,
+  base,
+  done,
+  suggested = [],
+}: {
+  stages: Stage[];
+  base: string;
+  done: () => void;
+  suggested?: { name: string; kind: Stage['kind'] }[];
+}) {
   const [rows, setRows] = useState<Stage[]>(stages);
+  const differs =
+    suggested.length > 0 &&
+    suggested.map((s) => s.name).join('|') !== rows.map((r) => r.name).join('|');
   const [error, setError] = useState<string | null>(null);
   const set = (i: number, patch: Partial<Stage>) =>
     setRows(rows.map((r, k) => (k === i ? { ...r, ...patch } : r)));
@@ -53,6 +94,22 @@ function StagesEditor({ stages, base, done }: { stages: Stage[]; base: string; d
         <p role="alert" className="text-danger text-sm">
           {error}
         </p>
+      )}
+      {differs && (
+        <div className="bg-brand-3 flex flex-wrap items-center justify-between gap-2 rounded-lg p-3 text-sm">
+          <span>
+            {__('Suggested for your kind of business:')}{' '}
+            <strong>{suggested.map((s) => s.name).join(' → ')}</strong>
+          </span>
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            onClick={() => setRows(overlay(rows, suggested))}
+          >
+            {__('Use these')}
+          </Button>
+        </div>
       )}
       {rows.map((r, i) => (
         <div key={i} className="flex flex-wrap items-center gap-2 text-sm">
@@ -111,6 +168,10 @@ export default function Leads({
   view,
   closed,
   canManage,
+  suggested = [],
+  afterWin = [],
+  lostReasons = [],
+  whyLost = [],
 }: {
   pipeline: { id: string; name: string };
   stages: Stage[];
@@ -118,17 +179,64 @@ export default function Leads({
   view: 'board' | 'list';
   closed: boolean;
   canManage: boolean;
+  suggested?: { name: string; kind: Stage['kind'] }[];
+  afterWin?: { label: string; url: string }[];
+  lostReasons?: { key: string; label: string }[];
+  whyLost?: { label: string; count: number }[];
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const [editing, setEditing] = useState(false);
-  const move = (lead: string, stage: string) =>
-    router.post(`${base}/${lead}/move`, { stage }, { preserveScroll: true });
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+  // Sprint 118.3: after a move to a won or lost stage, the next thing to do (book them in, or say why it was lost).
+  const [after, setAfter] = useState<{ lead: LeadRow; kind: 'won' | 'lost' } | null>(null);
+  const move = (lead: string, stage: string) => {
+    const l = leads.find((x) => x.id === lead);
+    const kind = stages.find((s) => s.id === stage)?.kind;
+    router.post(
+      `${base}/${lead}/move`,
+      { stage },
+      {
+        preserveScroll: true,
+        onSuccess: () => {
+          if (l && (kind === 'won' || kind === 'lost')) setAfter({ lead: l, kind });
+        },
+      },
+    );
+  };
+  // Sprint 118.1: the next open stage, for the one-tap button on phones (won/lost are chosen in the list).
+  const nextOf = (l: LeadRow) => {
+    const i = stages.findIndex((s) => s.id === l.stage);
+    const next = stages.slice(i + 1).find((s) => s.kind !== 'lost');
+    return i >= 0 && stages[i]?.kind === 'open' ? next : undefined;
+  };
   const card = (l: LeadRow) => (
-    <li key={l.id} className="border-border bg-bg grid gap-1 rounded-md border p-3 text-sm">
+    <li
+      key={l.id}
+      draggable={canManage}
+      onDragStart={(e) => {
+        e.dataTransfer.setData('text/plain', l.id);
+        e.dataTransfer.effectAllowed = 'move';
+        setDragging(l.id);
+      }}
+      onDragEnd={() => {
+        setDragging(null);
+        setOver(null);
+      }}
+      className={`border-border bg-bg grid gap-1 rounded-md border p-3 text-sm ${canManage ? 'cursor-grab active:cursor-grabbing' : ''} ${dragging === l.id ? 'opacity-50' : ''}`}
+    >
       <Link className="font-medium underline" href={`${base}/${l.id}`}>
         {l.title}
       </Link>
-      <span>{l.contact}</span>
+      <span>
+        {l.contact}
+        {SOURCE_LABEL[l.source] && (
+          <span className="text-fg-muted">
+            {' '}
+            · {__('via')} {__(SOURCE_LABEL[l.source] ?? '')}
+          </span>
+        )}
+      </span>
       <span className="text-fg-muted flex flex-wrap gap-2">
         {l.value_cents != null && <span>{rand(l.value_cents)}</span>}
         {l.assignee && <span>· {l.assignee}</span>}
@@ -157,6 +265,21 @@ export default function Leads({
           </select>
         </label>
       )}
+      {canManage &&
+        (() => {
+          const next = nextOf(l);
+          return next?.id ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              className="justify-self-start"
+              aria-label={`${__('Next stage for')} ${l.title}: ${next.name}`}
+              onClick={() => move(l.id, next.id ?? '')}
+            >
+              → {next.name}
+            </Button>
+          ) : null;
+        })()}
     </li>
   );
   return (
@@ -191,13 +314,33 @@ export default function Leads({
             </span>
           }
         />
+        {whyLost.length > 0 && (
+          <p className="text-fg-muted text-sm">
+            {__('Why leads didn’t go ahead (last 90 days):')}{' '}
+            {whyLost.map((w) => `${w.label} ${w.count}`).join(' · ')}
+          </p>
+        )}
+        {after && (
+          <AfterMove
+            after={after}
+            base={base}
+            afterWin={afterWin}
+            lostReasons={lostReasons}
+            onClose={() => setAfter(null)}
+          />
+        )}
         {editing && (
           <Card>
             <CardHeader>
               <CardTitle>{__('Stages')}</CardTitle>
             </CardHeader>
             <CardContent>
-              <StagesEditor stages={stages} base={base} done={() => setEditing(false)} />
+              <StagesEditor
+                stages={stages}
+                base={base}
+                done={() => setEditing(false)}
+                suggested={suggested}
+              />
             </CardContent>
           </Card>
         )}
@@ -218,7 +361,21 @@ export default function Leads({
               <section
                 key={s.id}
                 aria-label={s.name}
-                className="bg-surface grid content-start gap-2 rounded-lg p-3"
+                onDragOver={(e) => {
+                  if (!dragging) return;
+                  e.preventDefault(); // a lead may be dropped here (118.1)
+                  setOver(s.id);
+                }}
+                onDragLeave={() => setOver((o) => (o === s.id ? null : o))}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  const id = e.dataTransfer.getData('text/plain') || dragging;
+                  const lead = leads.find((x) => x.id === id);
+                  setOver(null);
+                  setDragging(null);
+                  if (lead && s.id && lead.stage !== s.id) move(lead.id, s.id);
+                }}
+                className={`bg-surface grid content-start gap-2 rounded-lg p-3 ${over === s.id ? 'ring-brand-9 ring-2' : ''}`}
               >
                 <h2 className="text-sm font-semibold">
                   {s.name}{' '}
@@ -264,5 +421,98 @@ export default function Leads({
         )}
       </div>
     </AppShell>
+  );
+}
+
+/**
+ * Sprint 118.3: what happens after a lead is won (book them in, open a job) or lost (why — so the owner sees patterns,
+ * e.g. "price" three times this month).
+ */
+function AfterMove({
+  after,
+  base,
+  afterWin,
+  lostReasons,
+  onClose,
+}: {
+  after: { lead: LeadRow; kind: 'won' | 'lost' };
+  base: string;
+  afterWin: { label: string; url: string }[];
+  lostReasons: { key: string; label: string }[];
+  onClose: () => void;
+}) {
+  const [reason, setReason] = useState('');
+  const [detail, setDetail] = useState('');
+  const won = after.kind === 'won';
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        title={won ? __('Won — well done!') : __('Why didn’t it go ahead?')}
+        description={
+          won
+            ? `${after.lead.title} · ${after.lead.contact}`
+            : __('One tap — over time you’ll see why leads don’t go ahead.')
+        }
+      >
+        {won ? (
+          <DialogFooter>
+            {afterWin.map((a) => (
+              <Button key={a.url} asChild>
+                <Link href={a.url}>{a.label}</Link>
+              </Button>
+            ))}
+            <Button variant="secondary" onClick={onClose}>
+              {__('Done')}
+            </Button>
+          </DialogFooter>
+        ) : (
+          <form
+            className="grid gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!reason) return;
+              router.post(
+                `${base}/${after.lead.id}/lost-reason`,
+                { reason, detail: detail || null },
+                { preserveScroll: true, onSuccess: onClose },
+              );
+            }}
+          >
+            <fieldset className="grid gap-2">
+              <legend className="sr-only">{__('Reason')}</legend>
+              {lostReasons.map((r) => (
+                <label key={r.key} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="reason"
+                    value={r.key}
+                    checked={reason === r.key}
+                    onChange={() => setReason(r.key)}
+                  />
+                  {r.label}
+                </label>
+              ))}
+            </fieldset>
+            <label className="grid gap-1 text-sm">
+              {__('Anything to add (optional)')}
+              <input
+                className="border-border bg-bg h-10 rounded-md border px-3"
+                maxLength={300}
+                value={detail}
+                onChange={(e) => setDetail(e.target.value)}
+              />
+            </label>
+            <DialogFooter>
+              <Button type="submit" disabled={!reason}>
+                {__('Save')}
+              </Button>
+              <Button type="button" variant="secondary" onClick={onClose}>
+                {__('Skip')}
+              </Button>
+            </DialogFooter>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

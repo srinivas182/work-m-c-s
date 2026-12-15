@@ -39,11 +39,11 @@ export default function Contacts({
       preserveScroll: true,
     });
   return (
-    <AppShell title={__('Contacts')}>
-      <Head title={__('Contacts')} />
+    <AppShell title={__('Customers')}>
+      <Head title={__('Customers')} />
       <div className="grid max-w-5xl gap-6">
         <PageHeader
-          title={__('Contacts')}
+          title={__('Customers')}
           description={`Everyone who has booked, bought or taken a class — one row per person (${pages.total}).`}
           actions={
             canManage ? (
