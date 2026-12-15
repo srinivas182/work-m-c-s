@@ -81,6 +81,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
         return [
             ['label' => 'Dashboard', 'route' => 'tenant.home', 'icon' => 'layout-dashboard', 'section' => 'Dashboard', 'order' => 0], // 99: the back office's front page
             ['label' => 'Today', 'route' => 'tenant.today', 'icon' => 'sun', 'section' => 'Overview', 'order' => 1], // 26.2: where the app opens
+            ['label' => 'Your menu', 'route' => 'tenant.menu', 'icon' => 'list-checks', 'section' => 'Account', 'permission' => 'team.manage', 'order' => 795], // 115.2
         ];
     }
 }

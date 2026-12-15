@@ -7,6 +7,7 @@ use Wurk\Identity\Http\Controllers\AccountController;
 use Wurk\Identity\Http\Controllers\BusinessesController;
 use Wurk\Identity\Http\Controllers\ConfirmController;
 use Wurk\Identity\Http\Controllers\InvitationController;
+use Wurk\Identity\Http\Controllers\MenuController;
 use Wurk\Identity\Http\Controllers\MfaController;
 use Wurk\Identity\Http\Controllers\PasswordResetController;
 use Wurk\Identity\Http\Controllers\SignInController;
@@ -61,6 +62,13 @@ Route::tenant(function (): void {
     Route::get('/', WorkspaceController::class)->middleware(EnsureTenantMember::class)->name('tenant.home');
     Route::get('/today', TodayController::class)->middleware(EnsureTenantMember::class)->name('tenant.today'); // 26.2
     Route::get('/_search', GlobalSearchController::class)->middleware([EnsureTenantMember::class, 'throttle:60,1,search'])->name('tenant.search'); // 99
+    // Sprint 115.2: "Your menu" — show only what the business uses.
+    Route::middleware([EnsureTenantMember::class, 'permission:team.manage'])->prefix('menu')->name('tenant.menu')->group(function (): void {
+        Route::get('/', [MenuController::class, 'show']);
+        Route::put('/', [MenuController::class, 'update'])->middleware('throttle:60,1,menu')->name('.update');
+        Route::post('/basics', [MenuController::class, 'basics'])->middleware('throttle:10,1,menu')->name('.basics');
+        Route::post('/everything', [MenuController::class, 'everything'])->middleware('throttle:10,1,menu')->name('.everything');
+    });
 });
 
 // The bare staff and app addresses open where people work (signed out: the sign-in, which returns them here), instead

@@ -26,7 +26,7 @@ return [
         'Team' => ['tenant.team', 'tenant.branches', 'tenant.shifts.roster', 'tenant.shifts.earnings', 'tenant.shifts.payslips', 'tenant.security'],
         'Reports' => ['tenant.reports', 'tenant.coach', 'tenant.prices'],
         'Messages' => ['tenant.messages', 'tenant.whatsapp', 'tenant.push.settings'],
-        'Account' => ['tenant.credits', 'tenant.billing', 'tenant.verified', 'tenant.features', 'tenant.support', 'tenant.ideas', 'tenant.support.access', 'tenant.data', 'tenant.data.deleted', 'tenant.audit'],
+        'Account' => ['tenant.credits', 'tenant.billing', 'tenant.menu', 'tenant.verified', 'tenant.features', 'tenant.support', 'tenant.ideas', 'tenant.support.access', 'tenant.data', 'tenant.data.deleted', 'tenant.audit'],
 
         // WURK HQ.
         'Overview' => ['admin.home', 'admin.metrics', 'admin.health', 'admin.launch-times'],

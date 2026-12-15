@@ -95,7 +95,7 @@ export default function Business(
               <CardTitle>{__('Also in your package')}</CardTitle>
               <CardDescription>
                 {__(
-                  'Kept out of your menu because most businesses like yours don’t use them. Open one to set it up, and it joins your menu.',
+                  'Not in your menu — most businesses like yours don’t use them, or you took them out in Your menu. They all still work: open one to use it.',
                 )}
               </CardDescription>
             </CardHeader>

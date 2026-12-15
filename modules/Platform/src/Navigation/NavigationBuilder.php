@@ -30,6 +30,22 @@ final class NavigationBuilder
     /** @var list<array{label: string, href: string}> */
     private array $hidden = [];
 
+    /** @var list<array{route: string, label: string, section: string, shown: bool, locked: bool}> */
+    private array $choosable = [];
+
+    /**
+     * Sprint 115.2: every item this person could have in the business's menu, in menu order, and whether it is in it —
+     * for "Your menu".
+     *
+     * @return list<array{route: string, label: string, section: string, shown: bool, locked: bool}>
+     */
+    public function choosable(Request $request): array
+    {
+        $this->build($request);
+
+        return $this->choosable;
+    }
+
     /**
      * Sprint 111: what the business's package includes but its menu leaves out, as not fitting it (Tables in a salon).
      *
@@ -48,6 +64,9 @@ final class NavigationBuilder
     public function build(Request $request): array
     {
         $this->hidden = [];
+        $this->choosable = [];
+        $choosable = [];
+        $choices = app(MenuChoices::class);
         $items = [];
         $routes = []; // each item's route name, by position (Sprint 108)
         $placed = self::placed();
@@ -94,6 +113,15 @@ final class NavigationBuilder
                 $href = $this->url->route($entry['route'], [], false);
                 // Sprint 67: config/navigation.php decides the group and the place; otherwise the module's own choice.
                 [$section, $order] = $placed[$entry['route']] ?? [$entry['section'] ?? 'Main', 100_000 + ($entry['order'] ?? 100)];
+                // Sprint 115.2: what the owner left out of the menu ("Your menu") — still listed in Plan & usage.
+                $ownerHid = str_starts_with($entry['route'], 'tenant.') && $choices->isHidden($entry['route']);
+                $choosable[] = ['route' => $entry['route'], 'label' => __($entry['label']), 'section' => __($section), 'order' => $order,
+                    'shown' => ! $ownerHid, 'locked' => in_array($entry['route'], MenuChoices::LOCKED, true)];
+                if ($ownerHid) {
+                    $this->hidden[] = ['label' => __($entry['label']), 'href' => $href];
+
+                    continue;
+                }
                 $routes[count($items)] = $entry['route'];
                 $items[] = new NavigationItem(
                     label: __($entry['label']), // the person's language (24.1)
@@ -118,6 +146,8 @@ final class NavigationBuilder
         }
 
         usort($items, fn (NavigationItem $a, NavigationItem $b) => [$a->order, $a->label] <=> [$b->order, $b->label]);
+        usort($choosable, fn (array $a, array $b) => [$a['order'], $a['label']] <=> [$b['order'], $b['label']]);
+        $this->choosable = array_map(fn (array $c) => ['route' => $c['route'], 'label' => $c['label'], 'section' => $c['section'], 'shown' => $c['shown'], 'locked' => $c['locked']], $choosable);
 
         return array_map(fn (NavigationItem $item) => $item->toArray(), $items);
     }
