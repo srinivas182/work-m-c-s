@@ -1908,7 +1908,62 @@ export function productFilter(root: HTMLElement): void {
   }
 }
 
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+/**
+ * Sprint 121.3: whether the business is open now, from its opening hours (Monday first), in its own time zone.
+ * Returns the line to show, or '' when the hours can't be read.
+ */
+export function openNowLine(
+  hours: { opens: string; closes: string }[],
+  tz: string,
+  now: Date = new Date(),
+): string {
+  let day: number, minutes: number;
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz,
+      weekday: 'long',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(now);
+    const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
+    day = WEEK.indexOf(get('weekday'));
+    minutes = Number(get('hour')) * 60 + Number(get('minute'));
+  } catch {
+    return '';
+  }
+  const mins = (t: string) =>
+    /^\d{1,2}:\d{2}$/.test(t) ? Number(t.split(':')[0]) * 60 + Number(t.split(':')[1]) : null;
+  if (day < 0 || hours.length !== 7) return '';
+  const today = hours[day];
+  const o = today ? mins(today.opens) : null;
+  const c = today ? mins(today.closes) : null;
+  if (today && o !== null && c !== null && minutes >= o && minutes < c)
+    return `Open now · closes ${today.closes}`;
+  if (today && o !== null && minutes < o) return `Closed now · opens today at ${today.opens}`;
+  for (let i = 1; i <= 7; i++) {
+    const d = (day + i) % 7;
+    const h = hours[d];
+    if (h && mins(h.opens) !== null && mins(h.closes) !== null) {
+      return `Closed now · opens ${i === 1 ? 'tomorrow' : WEEK[d]} at ${h.opens}`;
+    }
+  }
+  return '';
+}
+
+function openNow(root: HTMLElement): void {
+  try {
+    const hours = JSON.parse(root.dataset.hours ?? '[]') as { opens: string; closes: string }[];
+    root.textContent = openNowLine(hours, root.dataset.tz ?? 'Africa/Johannesburg');
+  } catch {
+    root.textContent = '';
+  }
+}
+
 const ISLANDS: Record<string, (root: HTMLElement) => void> = {
+  'open-now': openNow,
   'product-filter': productFilter,
   prefill: (root) => prefill(root),
   lightbox,
