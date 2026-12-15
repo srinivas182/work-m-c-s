@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Website\Support;
 
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\MediaLibrary;
@@ -36,5 +37,21 @@ final readonly class SiteMediaLibrary implements MediaLibrary
         }
 
         return $this->assets->photo($asset, $alt !== '' ? $alt : (string) ($asset->description ?? ''));
+    }
+
+    public function smallCopy(string $src): ?string
+    {
+        $disk = Storage::disk((string) config('wurk.site_assets_disk'));
+        foreach (SiteAsset::query()->where('kind', 'photo')->latest()->limit(500)->get(['id', 'variants']) as $asset) {
+            $variants = (array) $asset->variants;
+            if ($variants === [] || ! in_array($src, array_map(fn ($path) => $disk->url((string) $path), $variants), true)) {
+                continue;
+            }
+            $bytes = $disk->get((string) $variants[min(array_map('intval', array_keys($variants)))]);
+
+            return is_string($bytes) && $bytes !== '' ? $bytes : null;
+        }
+
+        return null;
     }
 }

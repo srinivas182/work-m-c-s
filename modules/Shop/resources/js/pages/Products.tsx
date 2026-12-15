@@ -94,16 +94,23 @@ function Measure({
   );
 }
 
+interface Describe {
+  url: string;
+  cost: { credits: number; free: boolean; allowed: boolean; reason: string | null };
+}
+
 function Editor({
   product,
   categories,
   branches,
   onDone,
+  describe,
 }: {
   product: ProductRow | null;
   categories: Props['categories'];
   branches: Props['branches'];
   onDone: () => void;
+  describe?: Describe;
 }) {
   const several = branches.length > 1;
   const form = useForm({
@@ -267,6 +274,20 @@ function Editor({
               photosUrl={`${base()}/photos`}
               withAlt={false}
             />
+            {describe && (
+              <FromPhoto
+                describe={describe}
+                photo={form.data.photos[0] ?? null}
+                onSuggest={(x) => {
+                  form.setData((d) => ({
+                    ...d,
+                    name: x.name || d.name,
+                    description: x.description || d.description,
+                    category_id: x.category_id ?? d.category_id,
+                  }));
+                }}
+              />
+            )}
           </fieldset>
           <fieldset className="grid gap-2">
             <legend className="mb-1 text-sm font-medium">
@@ -526,7 +547,13 @@ export default function Products({
   canOrder = true,
   selling,
   urls,
-}: Props & { canOrder?: boolean; selling?: Selling; urls?: { start: string } }) {
+  describeCost,
+}: Props & {
+  canOrder?: boolean;
+  selling?: Selling;
+  urls?: { start: string; describe?: string };
+  describeCost?: Describe['cost'];
+}) {
   const [editing, setEditing] = useState<ProductRow | 'new' | null>(null);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const unweighed = (p: ProductRow) =>
@@ -576,6 +603,11 @@ export default function Products({
             categories={categories}
             branches={branches}
             onDone={() => setEditing(null)}
+            describe={
+              urls?.describe && describeCost
+                ? { url: urls.describe, cost: describeCost }
+                : undefined
+            }
           />
         )}
         {missingWeights !== null && missingWeights > 0 && !editing && (
@@ -751,5 +783,105 @@ function CategoryChip({ c }: { c: { id: string; name: string } }) {
         {__('Remove')}
       </Button>
     </span>
+  );
+}
+
+/**
+ * Sprint 117.2: "Fill in from the photo" — WURK AI suggests the name, description and category from the main photo.
+ * The owner checks the words and adds the price and stock (never suggested).
+ */
+function FromPhoto({
+  describe,
+  photo,
+  onSuggest,
+}: {
+  describe: Describe;
+  photo: string | null;
+  onSuggest: (s: { name: string; description: string; category_id: string | null }) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const run = async () => {
+    if (!photo) return;
+    setBusy(true);
+    setNote(null);
+    try {
+      const token = decodeURIComponent(
+        document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]*)/)?.[1] ?? '',
+      );
+      const res = await fetch(describe.url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          'X-XSRF-TOKEN': token,
+        },
+        body: JSON.stringify({ photo }),
+      });
+      const body = (await res.json().catch(() => ({}))) as {
+        name?: string;
+        description?: string;
+        category_id?: string | null;
+        message?: string;
+        errors?: Record<string, string[]>;
+      };
+      if (!res.ok) {
+        setNote(
+          body.message ??
+            Object.values(body.errors ?? {})[0]?.[0] ??
+            __('WURK AI couldn’t look at the photo just now. Please try again.'),
+        );
+        return;
+      }
+      onSuggest({
+        name: body.name ?? '',
+        description: body.description ?? '',
+        category_id: body.category_id ?? null,
+      });
+      setNote(
+        __(
+          'Filled in from your photo — check the words, then add your price and how many you have.',
+        ),
+      );
+    } catch {
+      setNote(__('No connection — that didn’t go through. Check your signal and try again.'));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="grid gap-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          disabled={!photo || busy || !describe.cost.allowed}
+          loading={busy}
+          onClick={() => void run()}
+        >
+          {__('Fill in from the photo')}
+        </Button>
+        <span className="text-fg-muted text-sm">
+          {!photo
+            ? __('Add a photo first — WURK AI can then write the name and description.')
+            : describe.cost.allowed
+              ? describe.cost.free
+                ? __('Free')
+                : __('Uses :n WURK Credits', { n: describe.cost.credits })
+              : describe.cost.reason === 'not_included'
+                ? __('WURK AI isn’t in your package.')
+                : describe.cost.reason === 'insufficient'
+                  ? __('Not enough WURK Credits — top up in Plan & usage.')
+                  : __('Over this month’s spending limit for WURK AI.')}
+        </span>
+      </div>
+      {note && (
+        <p role="status" className="text-sm">
+          {note}
+        </p>
+      )}
+    </div>
   );
 }
