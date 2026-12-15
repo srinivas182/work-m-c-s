@@ -78,4 +78,12 @@ interface ContactBook
      * their agreement to marketing (e.g. "Send me a birthday treat" on the booking form). Null clears it.
      */
     public function setBirthday(string $contactId, ?int $month, ?int $day, ?string $consentSource = null): void;
+
+    /**
+     * Sprint 119.1: the contacts behind other modules' records (e.g. the bookings of a service) — for audiences.
+     *
+     * @param  array<int, string>  $sourceIds
+     * @return list<string>
+     */
+    public function idsFor(string $sourceType, array $sourceIds): array;
 }

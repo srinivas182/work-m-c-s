@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Crm;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +33,7 @@ use Wurk\Crm\Support\MarketingAudiences;
 use Wurk\Crm\Support\Phone;
 use Wurk\Crm\Support\SignedCustomerIdentity;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\CannotRestore;
@@ -80,6 +82,31 @@ final class CrmServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(AudienceSegments::class, fn (AudienceSegments $a) => $a->register('birthdays', 'Birthdays in the next 7 days',
             fn (): ?array => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing') && app(Birthdays::class)->any()
                 ? array_column(app(Birthdays::class)->upcoming(BirthdayFinder::DAYS), 'id') : null)); // offered once customers have birthdays
+        // Sprint 119.1: "Choose who" — by how often they come, how long since, what they've spent and their birthday month.
+        $this->callAfterResolving(AudienceFilters::class, function (AudienceFilters $f): void {
+            $links = fn () => DB::connection(app(TenantContext::class)->connectionName())->table('contact_links')->where('tenant_id', app(TenantContext::class)->id());
+            $f->register('visits', __('Visited at least'), null, fn (string $n): array => $links()->whereIn('source_type', ['booking', 'class', 'order', 'sale'])
+                ->groupBy('contact_id')->havingRaw('count(*) >= ?', [max(1, (int) $n)])->pluck('contact_id')->map(fn ($id) => (string) $id)->values()->all(), __('times'));
+            $f->register('not_seen', __('Haven’t been back for'), null, fn (string $days): array => $links()->groupBy('contact_id')
+                ->havingRaw('max(occurred_at) < ?', [now()->subDays(max(1, (int) $days))->toDateTimeString()])->pluck('contact_id')->map(fn ($id) => (string) $id)->values()->all(), __('days'));
+            $f->register('spent', __('Spent at least'), null, function (string $rands) use ($links): array {
+                $min = (int) round((float) $rands * 100);
+                $out = [];
+                foreach ($links()->whereIn('source_type', ['booking', 'class', 'order', 'sale'])->get(['contact_id', 'source_type', 'source_id'])->groupBy('contact_id') as $id => $rows) {
+                    $sources = [];
+                    foreach ($rows as $r) {
+                        $sources[] = [(string) $r->source_type, (string) $r->source_id];
+                    }
+                    if (app(Takings::class)->paidFor($sources) >= $min) {
+                        $out[] = (string) $id;
+                    }
+                }
+
+                return $out;
+            }, 'R');
+            $f->register('birthday_month', __('Birthday in'), fn (): array => array_map(fn (int $m) => ['value' => (string) $m, 'label' => CarbonImmutable::parse(sprintf('2000-%02d-01', $m))->translatedFormat('F')], range(1, 12)),
+                fn (string $m): array => Contact::query()->where('birth_month', (int) $m)->pluck('id')->map(fn ($id) => (string) $id)->values()->all());
+        });
         // 87: money waiting with customers not seen in 60 days — for the people who send campaigns.
         $this->callAfterResolving(MoneyFinders::class, fn (MoneyFinders $f) => $f->register('win_back',
             fn () => Gate::allows('campaigns.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing') ? app(WinBackFinder::class)->find() : null));
