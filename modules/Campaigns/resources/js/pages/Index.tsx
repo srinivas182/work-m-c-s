@@ -23,6 +23,7 @@ interface Campaign {
   clicked: number;
   redeemed: number;
   sales_cents: number;
+  brought?: { back: number; cents: number };
 }
 interface Ready {
   name: string;
@@ -35,10 +36,12 @@ export default function Index({
   campaigns,
   readyMade,
   journeys = [],
+  thisMonth,
 }: {
   campaigns: Campaign[];
   readyMade: Record<string, Ready>;
   journeys?: Journey[];
+  thisMonth?: { back: number; cents: number };
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   return (
@@ -56,6 +59,19 @@ export default function Index({
             </Button>
           }
         />
+        {thisMonth && thisMonth.back > 0 && (
+          // Sprint 119.4: what campaigns and journeys brought this month, in rands.
+          <Card aria-label={__('This month')}>
+            <CardContent className="pt-6">
+              <p className="text-2xl font-semibold">{rand(thisMonth.cents)}</p>
+              <p className="text-fg-muted text-sm">
+                {__(':n customers came back within 2 weeks of a campaign or journey this month.', {
+                  n: thisMonth.back,
+                })}
+              </p>
+            </CardContent>
+          </Card>
+        )}
         <Journeys journeys={journeys} base={base} />
         <Card>
           <CardHeader>
@@ -126,6 +142,14 @@ export default function Index({
                       ? ` · ${c.redeemed} redeemed · ${rand(c.sales_cents)} in sales`
                       : ''}
                   </span>
+                )}
+                {c.status === 'sent' && c.brought && c.brought.back > 0 && (
+                  <strong className="text-success-11 block text-sm">
+                    {__(':n came back within 2 weeks · :money', {
+                      n: c.brought.back,
+                      money: rand(c.brought.cents),
+                    })}
+                  </strong>
                 )}
               </li>
             ))}

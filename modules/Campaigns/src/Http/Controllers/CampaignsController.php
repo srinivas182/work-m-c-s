@@ -16,6 +16,7 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Campaigns\Support\CampaignResults;
 use Wurk\Campaigns\Support\CampaignSender;
 use Wurk\Campaigns\Support\Journeys;
 use Wurk\Campaigns\Support\ReadyMade;
@@ -46,6 +47,7 @@ final class CampaignsController
 
         return Inertia::render('Campaigns::Index', [
             'campaigns' => $db->table('campaigns')->where('tenant_id', $t)->whereNull('deleted_at')->orderByDesc('created_at')->limit(50)->get()->map(fn ($c) => [
+                'brought' => app(CampaignResults::class)->forCampaign((string) $c->id, $c->sent_at === null ? null : (string) $c->sent_at), // 119.4
                 'redeemed' => isset($redeemed[$c->id]) ? $redeemed[$c->id]->count() : 0,
                 'sales_cents' => isset($redeemed[$c->id]) ? $takings->paidFor(array_values($redeemed[$c->id]->map(fn ($r) => [(string) $r->source_type, (string) $r->source_id])->all())) : 0,
                 'id' => $c->id, 'name' => $c->name, 'channel' => $c->channel, 'status' => $c->status, 'scheduled_at' => $c->scheduled_at, 'sent_at' => $c->sent_at,
@@ -54,6 +56,7 @@ final class CampaignsController
             ])->all(),
             'readyMade' => ReadyMade::all(),
             'journeys' => app(Journeys::class)->all(), // 119.3
+            'thisMonth' => app(CampaignResults::class)->between(CarbonImmutable::now()->startOfMonth(), CarbonImmutable::now()->addMinute()), // 119.4
         ]);
     }
 

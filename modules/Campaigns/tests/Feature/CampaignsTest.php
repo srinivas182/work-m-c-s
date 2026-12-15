@@ -182,6 +182,12 @@ it('runs a journey each morning to the customers it fits — once in its quiet p
     $this->artisan('campaigns:journeys')->expectsOutputToContain('Journeys reached 0 customers.'); // not again so soon
     $this->ctx->run($this->glow, fn () => expect(DB::connection($this->ctx->connectionName())->table('campaigns')->where('segment', 'list')->count())->toBe(1));
 
+    // 119.4: Sipho comes back a few days later — the journey's campaign shows it.
+    $this->travel(3)->days();
+    $this->ctx->run($this->glow, fn () => app(ContactBook::class)->remember('Sipho Ndlovu', null, 'sipho@example.com', 'order', 'o9', null, 'Order'));
+    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p
+        ->where('campaigns', fn ($c) => collect($c)->contains(fn ($x) => ($x['brought']['back'] ?? 0) === 1)));
+
     $this->actingAs($this->owner)->put($this->base.'/journeys/nope', ['on' => true, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertNotFound();
     $this->actingAs($this->owner)->put($this->base.'/journeys/win_back', ['on' => false, 'channel' => 'email', 'subject' => 'x', 'body' => 'x'])->assertSessionHas('status', 'Win back is off.');
 });
