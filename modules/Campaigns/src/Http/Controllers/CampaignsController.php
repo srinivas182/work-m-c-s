@@ -59,7 +59,8 @@ final class CampaignsController
     {
         $ready = ReadyMade::all()[(string) $request->query('ready', '')] ?? null;
 
-        return Inertia::render('Campaigns::Compose', ['segments' => $this->segments(), 'filters' => app(AudienceFilters::class)->available(), // 119.1 'branches' => $branches->several() ? array_map(fn ($b) => ['id' => $b['id'], 'name' => $b['name']], $branches->all()) : [],
+        return Inertia::render('Campaigns::Compose', ['segments' => $this->segments(), 'filters' => app(AudienceFilters::class)->available(), // 119.1
+            'saved' => $this->savedAudiences(), // 119.2 'branches' => $branches->several() ? array_map(fn ($b) => ['id' => $b['id'], 'name' => $b['name']], $branches->all()) : [],
             'draft' => $ready]);
     }
 
@@ -84,6 +85,31 @@ final class CampaignsController
 
         // Sprint 112: to the campaign itself — the current address is "…/campaigns/new", so "…/new/{id}" was a 404.
         return redirect()->route('tenant.campaigns.show', ['campaign' => $id])->with('status', 'Saved. Send yourself a test, then send it.');
+    }
+
+    /** Sprint 119.2: keep "Choose who" rules under a name, to use again. */
+    public function saveAudience(Request $request): RedirectResponse
+    {
+        $d = $request->validate(['name' => ['required', 'string', 'max:80'], 'rules' => ['required', 'array', 'min:1', 'max:5'],
+            'rules.*.key' => ['required', 'string', Rule::in(array_column(app(AudienceFilters::class)->available(), 'key'))], 'rules.*.value' => ['required', 'max:60']]);
+        DB::connection($this->context->connectionName())->table('campaign_audiences')->insert(['id' => (string) Str::ulid(), 'tenant_id' => $this->context->id(),
+            'name' => trim((string) $d['name']), 'rules' => json_encode(CampaignSender::rules($d['rules'])), 'created_by' => (string) Auth::id(), 'created_at' => now(), 'updated_at' => now()]);
+
+        return back()->with('status', __('Saved as “:name” — pick it next time under Who.', ['name' => trim((string) $d['name'])]));
+    }
+
+    public function forgetAudience(string $audience): RedirectResponse
+    {
+        DB::connection($this->context->connectionName())->table('campaign_audiences')->where('tenant_id', $this->context->id())->where('id', $audience)->delete();
+
+        return back()->with('status', __('Saved audience removed.'));
+    }
+
+    /** @return list<array{id: string, name: string, rules: list<array{key: string, value: string}>}> */
+    private function savedAudiences(): array
+    {
+        return array_values(DB::connection($this->context->connectionName())->table('campaign_audiences')->where('tenant_id', $this->context->id())->orderBy('name')->get()
+            ->map(fn ($a) => ['id' => (string) $a->id, 'name' => (string) $a->name, 'rules' => CampaignSender::rules(CampaignSender::decode($a->rules))])->all());
     }
 
     public function show(string $campaign): Response

@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent } from '@/design-system/components/card';
@@ -38,12 +38,15 @@ export default function Compose({
   branches,
   draft,
   filters = [],
+  saved = [],
 }: {
   segments: Record<string, string>;
   branches: { id: string; name: string }[];
   draft: Draft | null;
   filters?: Filter[];
+  saved?: { id: string; name: string; rules: Rule[] }[];
 }) {
+  const [saveName, setSaveName] = useState('');
   const base = window.location.pathname.replace(/\/new$/, '');
   const form = useForm({
     name: draft?.name ?? '',
@@ -149,6 +152,37 @@ export default function Compose({
                     ))}
                 </select>
               </Field>
+              {custom && saved.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-fg-muted">{__('Saved:')}</span>
+                  {saved.map((a) => (
+                    <span key={a.id} className="inline-flex items-center gap-1">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => form.setData('rules', a.rules)}
+                      >
+                        {a.name}
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        aria-label={`${__('Remove saved audience')} ${a.name}`}
+                        onClick={() =>
+                          router.delete(`${base}/audiences/${a.id}`, {
+                            preserveScroll: true,
+                            preserveState: true,
+                          })
+                        }
+                      >
+                        ×
+                      </Button>
+                    </span>
+                  ))}
+                </div>
+              )}
               {custom && (
                 <fieldset className="border-border grid gap-2 rounded-lg border p-3">
                   <legend className="px-1 font-medium">{__('Customers who…')}</legend>
@@ -229,6 +263,36 @@ export default function Compose({
                     >
                       {form.data.rules.length === 0 ? __('Add a rule') : __('Add another rule')}
                     </Button>
+                  )}
+                  {form.data.rules.length > 0 && (
+                    <div className="flex flex-wrap items-end gap-2">
+                      <Field label={__('Save these rules as (optional)')}>
+                        <Input
+                          value={saveName}
+                          maxLength={80}
+                          onChange={(e) => setSaveName(e.target.value)}
+                        />
+                      </Field>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        disabled={saveName.trim() === ''}
+                        onClick={() =>
+                          router.post(
+                            `${base}/audiences`,
+                            { name: saveName, rules: form.data.rules },
+                            {
+                              preserveScroll: true,
+                              preserveState: true,
+                              onSuccess: () => setSaveName(''),
+                            },
+                          )
+                        }
+                      >
+                        {__('Save audience')}
+                      </Button>
+                    </div>
                   )}
                   {(form.errors as Record<string, string | undefined>).rules && (
                     <p role="alert" className="text-danger text-sm">
