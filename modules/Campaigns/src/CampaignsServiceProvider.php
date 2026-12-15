@@ -9,6 +9,7 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\DB;
 use Wurk\Campaigns\Assistant\CreateCouponTool;
 use Wurk\Campaigns\Assistant\DraftCampaignTool;
+use Wurk\Campaigns\Console\RunJourneysCommand;
 use Wurk\Campaigns\Console\SendDueCommand;
 use Wurk\Campaigns\Support\CouponBook;
 use Wurk\Payments\Contracts\Coupons;
@@ -66,12 +67,13 @@ final class CampaignsServiceProvider extends ModuleServiceProvider
         });
         $this->loadViewsFrom($this->modulePath('resources/views'), 'campaigns');
         if ($this->app->runningInConsole()) {
-            $this->commands([SendDueCommand::class]);
+            $this->commands([SendDueCommand::class, RunJourneysCommand::class]);
         }
         $this->callAfterResolving(AssistantTools::class, function (AssistantTools $t): void {
             $t->register(CreateCouponTool::class);
             $t->register(DraftCampaignTool::class);
         });
         $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('campaigns:send-due')->everyFiveMinutes()->onOneServer()->withoutOverlapping());
+        $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('campaigns:journeys')->dailyAt('09:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping()); // 119.3
     }
 }
