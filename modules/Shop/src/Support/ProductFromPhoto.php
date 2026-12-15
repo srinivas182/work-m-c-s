@@ -28,7 +28,7 @@ final readonly class ProductFromPhoto
         }
         $categories = ShopCategory::query()->orderBy('position')->get(['id', 'name'])->pluck('name', 'id')->all();
         $business = $this->context->current()->displayName();
-        $raw = $this->actions->perform('product_from_photo', hash('sha256', $photo), fn (): string => $this->ai->see('photos',
+        $raw = $this->actions->perform('product_photo', hash('sha256', $photo), fn (): string => $this->ai->see('photos',
             'You help the small business "'.$business.'" list a product it sells in its online shop, from the owner\'s photo. '
             .'Reply with JSON only: {"name": a short product name customers would search for, at most 6 words, '
             .'"description": two or three plain sentences on what it is, what it\'s made of or good for — only what the photo shows, no prices, no claims you can\'t see, '

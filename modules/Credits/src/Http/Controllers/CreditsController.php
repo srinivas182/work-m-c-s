@@ -29,7 +29,7 @@ use Wurk\Tenancy\Contracts\TenantDirectory;
 
 final class CreditsController
 {
-    public const CHANNELS = ['sms' => 'SMS', 'whatsapp' => 'WhatsApp message', 'email' => 'Email', 'ai' => 'AI action', 'ai.generate_site' => 'AI: write a website', 'ai.rewrite' => 'AI: rewrite a section', 'ai.image' => 'AI: generate an image', 'ai.assistant' => 'Ask WURK: a question', 'ai.receptionist' => 'AI receptionist: a reply', 'ai.transcribe' => 'AI: a voice note transcribed', 'ai.read_slip' => 'AI: an expense slip read', 'ai.product_from_photo' => 'AI: a product described from its photo', 'ussd' => 'USSD: a booking session'];
+    public const CHANNELS = ['sms' => 'SMS', 'whatsapp' => 'WhatsApp message', 'email' => 'Email', 'ai' => 'AI action', 'ai.generate_site' => 'AI: write a website', 'ai.rewrite' => 'AI: rewrite a section', 'ai.image' => 'AI: generate an image', 'ai.assistant' => 'Ask WURK: a question', 'ai.receptionist' => 'AI receptionist: a reply', 'ai.transcribe' => 'AI: a voice note transcribed', 'ai.read_slip' => 'AI: an expense slip read', 'ai.product_photo' => 'AI: a product described from its photo', 'ussd' => 'USSD: a booking session'];
 
     public function __construct(private readonly CreditWallet $wallet, private readonly TenantContext $context) {}
 

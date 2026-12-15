@@ -16,11 +16,11 @@ return new class extends Migration
             return;
         }
         $now = now();
-        DB::table('credit_rates')->insert(['id' => (string) Str::ulid(), 'country' => 'ZA', 'channel' => 'ai.product_from_photo', 'credits_milli' => 1000, 'effective_from' => $now, 'created_at' => $now]);
+        DB::table('credit_rates')->insert(['id' => (string) Str::ulid(), 'country' => 'ZA', 'channel' => 'ai.product_photo', 'credits_milli' => 1000, 'effective_from' => $now, 'created_at' => $now]);
     }
 
     public function down(): void
     {
-        DB::table('credit_rates')->where('channel', 'ai.product_from_photo')->delete();
+        DB::table('credit_rates')->where('channel', 'ai.product_photo')->delete();
     }
 };

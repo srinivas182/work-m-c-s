@@ -47,7 +47,7 @@ final class ProductsController
             'canOrder' => app(ShopCatalog::class)->canOrder(),
             'selling' => $this->selling(), // 116.1: "Start selling online"
             'urls' => ['start' => route('tenant.shop.start'), 'describe' => route('tenant.shop.products.describe')],
-            'describeCost' => app(AiActions::class)->quote('product_from_photo'), // 117.2: what "Fill in from the photo" costs
+            'describeCost' => app(AiActions::class)->quote('product_photo'), // 117.2: what "Fill in from the photo" costs
             'branches' => array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], app(BranchDirectory::class)->open()),
             // Courier delivery on: how many products use the default weight (no weight on the product or any variant).
             'missingWeights' => app(Couriers::class)->options(null)['courier'] ? Product::query()->whereNull('weight_g')
