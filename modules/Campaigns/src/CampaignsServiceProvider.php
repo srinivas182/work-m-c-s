@@ -11,12 +11,15 @@ use Wurk\Campaigns\Assistant\CreateCouponTool;
 use Wurk\Campaigns\Assistant\DraftCampaignTool;
 use Wurk\Campaigns\Console\RunJourneysCommand;
 use Wurk\Campaigns\Console\SendDueCommand;
+use Wurk\Campaigns\Support\CampaignResults;
 use Wurk\Campaigns\Support\CouponBook;
 use Wurk\Payments\Contracts\Coupons;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\RecentlyDeleted;
+use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -74,6 +77,14 @@ final class CampaignsServiceProvider extends ModuleServiceProvider
             $t->register(DraftCampaignTool::class);
         });
         $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('campaigns:send-due')->everyFiveMinutes()->onOneServer()->withoutOverlapping());
+        // Sprint 119.4: what WURK brought — customers campaigns and journeys brought back (money is already counted with the bookings and orders).
+        $this->callAfterResolving(WurkResults::class, fn (WurkResults $r) => $r->register('campaigns', function (CarbonImmutable $from, CarbonImmutable $to): array {
+            if (! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'marketing')) {
+                return [];
+            }
+
+            return [['label' => __('Customers your campaigns brought back'), 'count' => app(CampaignResults::class)->between($from, $to)['back'], 'cents' => 0]];
+        }));
         $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('campaigns:journeys')->dailyAt('09:10')->timezone('Africa/Johannesburg')->onOneServer()->withoutOverlapping()); // 119.3
     }
 }
