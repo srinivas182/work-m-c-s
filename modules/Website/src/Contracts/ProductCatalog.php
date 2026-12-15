@@ -13,7 +13,7 @@ interface ProductCatalog
     /**
      * The current business's published products, in display order.
      *
-     * @return list<array{id: string, name: string, slug: string, category: string|null, price_cents: int, varies: bool, compare_at_cents: int|null, photo: string|null, in_stock: bool}>
+     * @return list<array{id: string, name: string, slug: string, category: string|null, categories?: list<string>, price_cents: int, varies: bool, compare_at_cents: int|null, photo: string|null, in_stock: bool}>
      */
     public function published(): array;
 

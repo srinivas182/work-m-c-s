@@ -14,6 +14,7 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string $id
  * @property string $name
  * @property string $slug
+ * @property string|null $parent_id a sub-category's category (117.1); one level only
  * @property int $position
  * @property Carbon|null $deleted_at
  * @property list<string>|null $deleted_product_ids
