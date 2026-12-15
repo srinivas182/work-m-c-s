@@ -7,6 +7,7 @@ use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Crm\Contracts\ContactBook;
+use Wurk\Crm\Contracts\LeadBook;
 use Wurk\Crm\Models\Contact;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -67,4 +68,12 @@ it('exports for owners, and shows a branch manager only their branch’s contact
     $this->actingAs($this->manager)->get($this->base)->assertInertia(fn (Assert $p) => $p->has('contacts', 1)->where('contacts.0.name', 'Lerato')->where('canManage', false));
     $this->actingAs($this->manager)->get("{$this->base}/{$this->sipho}")->assertNotFound();
     $this->actingAs($this->manager)->get("{$this->base}/export")->assertForbidden();
+});
+
+it('shows the customer at a glance: visits, orders, the open lead and ways to reach them (118.4)', function () {
+    $lead = ($this->in)(fn () => app(LeadBook::class)->open($this->sipho, 'Wedding hair', 'chat'));
+    $this->actingAs($this->owner)->get("{$this->base}/{$this->sipho}")->assertInertia(fn (Assert $p) => $p
+        ->where('summary.visits', 1)->where('summary.orders', 0)->where('summary.spent_cents', 0)
+        ->where('summary.lead.id', $lead)->where('summary.lead.title', 'Wedding hair')
+        ->where('summary.whatsapp', 'https://wa.me/27825550101'));
 });
