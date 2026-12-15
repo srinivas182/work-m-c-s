@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Wurk\Access\Contracts\BranchRestriction;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\ContactsBackfillRequested;
@@ -156,6 +157,13 @@ final class ShopServiceProvider extends ModuleServiceProvider
             'optional' => true, 'url' => fn (): string => route('tenant.shop.products'),
             'applies' => fn (): bool => app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop'),
             'done' => fn (): bool => Product::query()->exists()]));
+        // Sprint 116.1: a business that doesn't sell yet can switch selling on — the package change is the switch.
+        $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->register('sell_online', 41, ['group' => __('Selling'),
+            'title' => __('Want to sell online too?'), 'why' => __('Add selling to your package: your products on a Shop page on your website, orders, stock and coupons — in one place.'),
+            'optional' => true, 'url' => fn (): ?string => Route::has('tenant.billing') ? route('tenant.billing').'#change' : null,
+            'applies' => fn (): bool => ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')
+                && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website'),
+            'done' => fn (): bool => false]));
         // Home's "Needs you now" (26.3): orders to pack, and orders ready but not collected yet.
         $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('orders', function (): array {
             if (! Gate::allows('shop.orders') || ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')) {

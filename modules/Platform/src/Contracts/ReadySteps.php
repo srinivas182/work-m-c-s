@@ -18,7 +18,7 @@ namespace Wurk\Platform\Contracts;
 interface ReadySteps
 {
     /**
-     * @param  array{group: string, title: string, why: string, url?: string|\Closure(): string|null, ask?: string|null, applies?: \Closure(): bool, done: \Closure(): bool, optional?: bool}  $step
+     * @param  array{group: string, title: string, why: string, url?: string|(\Closure(): ?string)|null, ask?: string|null, applies?: \Closure(): bool, done: \Closure(): bool, optional?: bool}  $step
      */
     public function register(string $key, int $order, array $step): void;
 

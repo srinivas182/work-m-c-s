@@ -79,12 +79,14 @@ use Wurk\Website\Contracts\CatalogChanged;
 use Wurk\Website\Contracts\MediaLibrary;
 use Wurk\Website\Contracts\ProductCatalog;
 use Wurk\Website\Contracts\SampleSites;
+use Wurk\Website\Contracts\ShopPage;
 use Wurk\Website\Contracts\SiteAudience;
 use Wurk\Website\Contracts\SiteLaunches;
 use Wurk\Website\Contracts\SiteTemplates;
 use Wurk\Website\Digest\ChatsDigest;
 use Wurk\Website\Digest\ChatsResults;
 use Wurk\Website\Jobs\RenderPublishedPage;
+use Wurk\Website\Listeners\MakeShopPage;
 use Wurk\Website\Listeners\RerenderAllPages;
 use Wurk\Website\Listeners\RerenderReviewPages;
 use Wurk\Website\Listeners\RerenderShopPages;
@@ -119,12 +121,14 @@ use Wurk\Website\Support\Uploads\ClamdScanner;
 use Wurk\Website\Support\Uploads\UnscannedTestScanner;
 use Wurk\Website\Support\Uploads\VirusScanner;
 use Wurk\Website\Support\WebsiteProfileSections;
+use Wurk\Website\Support\WebsiteShopPage;
 use Wurk\Website\Support\WhatsAppChats;
 
 final class WebsiteServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(ShopPage::class, WebsiteShopPage::class); // 116.1
         $this->app->bind(BusinessFacts::class, SiteFacts::class); // 31: compared with the Google listing
         $this->app->bind(SitePhotos::class, MediaPhotos::class); // 33: photos for social posts
         $this->app->bind(SitePhotoUploads::class, WhatsAppPhotos::class); // 88: a photo sent to WURK's WhatsApp number
@@ -316,6 +320,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
         $this->app->bind(MediaLibrary::class, SiteMediaLibrary::class);
         $this->app->bind(MediaLibrary::class, SiteMediaLibrary::class);
         Event::listen(CatalogChanged::class, RerenderShopPages::class);
+        Event::listen(CatalogChanged::class, MakeShopPage::class); // 116.1: the Shop page appears with the first product
         // Sprint 107: once customers can pay, product pages get Add to cart (they kept "Ask about this product").
         Event::listen(PaymentMethodsChanged::class, fn (PaymentMethodsChanged $e) => RerenderShopPages::dispatchFor($e->tenantId));
         // Sprint 112: jobs switched on — "Track my job" in the footer, and the pages re-rendered with it.

@@ -16,6 +16,7 @@ import AppShell from '@/layouts/AppShell';
 import { PhotoPicker } from '@modules/Website/resources/js/editor/PhotoPicker';
 import { Package } from 'lucide-react';
 import { __, currencySymbol, moneyShort } from '@/i18n';
+import StartSelling, { type Selling } from '../components/StartSelling';
 
 interface VariantRow {
   id?: string;
@@ -523,7 +524,9 @@ export default function Products({
   branches,
   missingWeights,
   canOrder = true,
-}: Props & { canOrder?: boolean }) {
+  selling,
+  urls,
+}: Props & { canOrder?: boolean; selling?: Selling; urls?: { start: string } }) {
   const [editing, setEditing] = useState<ProductRow | 'new' | null>(null);
   const [onlyMissing, setOnlyMissing] = useState(false);
   const unweighed = (p: ProductRow) =>
@@ -545,7 +548,14 @@ export default function Products({
             )
           }
         />
-        {!canOrder && products.some((p) => p.status === 'published') && (
+        {selling && urls && !editing && (
+          <StartSelling
+            selling={selling}
+            startUrl={urls.start}
+            onAddProduct={() => setEditing('new')}
+          />
+        )}
+        {!selling && !canOrder && products.some((p) => p.status === 'published') && (
           // Sprint 107: say why the website shows "Ask about this product" and no Add to cart.
           <p role="status" className="bg-warning-3 text-warning-12 rounded-lg p-3 text-sm">
             {__(

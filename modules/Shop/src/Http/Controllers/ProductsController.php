@@ -7,12 +7,14 @@ namespace Wurk\Shop\Http\Controllers;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Shipping\Contracts\Couriers;
 use Wurk\Shop\Models\Product;
 use Wurk\Shop\Models\ShopCategory;
@@ -23,6 +25,7 @@ use Wurk\Shop\Support\ShopCatalog;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\CatalogChanged;
+use Wurk\Website\Contracts\ShopPage;
 
 /** Owners: Shop → Products — products with options and variants (own price, SKU and stock), and categories. */
 final class ProductsController
@@ -38,6 +41,8 @@ final class ProductsController
         return Inertia::render('Shop::Products', [
             // Sprint 107: without a way to pay, product pages show "Ask about this product" instead of Add to cart.
             'canOrder' => app(ShopCatalog::class)->canOrder(),
+            'selling' => $this->selling(), // 116.1: "Start selling online"
+            'urls' => ['start' => route('tenant.shop.start')],
             'branches' => array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], app(BranchDirectory::class)->open()),
             // Courier delivery on: how many products use the default weight (no weight on the product or any variant).
             'missingWeights' => app(Couriers::class)->options(null)['courier'] ? Product::query()->whereNull('weight_g')
@@ -53,6 +58,37 @@ final class ProductsController
                 ])->values()->all(),
             ])->all(),
         ]);
+    }
+
+    /**
+     * Sprint 116.1: the three steps to selling online — a product, a way to get paid, the Shop page on the website.
+     *
+     * @return array{products: int, paid: bool, website: bool, shop_url: string|null, payments_url: string|null}
+     */
+    private function selling(): array
+    {
+        $website = app(Entitlements::class)->entitled($this->context->id(), 'website');
+
+        return [
+            'products' => Product::query()->where('status', 'published')->count(),
+            'paid' => app(ShopCatalog::class)->canGetPaid(),
+            'website' => $website,
+            'shop_url' => $website ? app(ShopPage::class)->url() : null,
+            'payments_url' => Route::has('tenant.payments.settings') ? route('tenant.payments.settings') : null,
+        ];
+    }
+
+    /** Sprint 116.1: "Put my Shop page on my website" — made (or put back live) and added to the website's menu. */
+    public function start(Request $request): RedirectResponse
+    {
+        abort_unless(app(Entitlements::class)->entitled($this->context->id(), 'website'), 404);
+        $by = $request->user()?->getAuthIdentifier();
+        $page = app(ShopPage::class)->ensure($by === null ? null : (string) $by);
+        $this->audit->record('shop.page_made', 'page', 'shop', ['created' => $page['created']]);
+
+        return back()->with('status', $page['in_menu']
+            ? __('Your Shop page is live at :url and in your website’s menu.', ['url' => $page['url']])
+            : __('Your Shop page is live at :url. Your website’s menu is full — add it in Website → Website menu.', ['url' => $page['url']]));
     }
 
     public function save(Request $request, ?string $product = null): RedirectResponse
