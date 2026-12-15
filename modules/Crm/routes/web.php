@@ -11,6 +11,8 @@ Route::tenant(function (): void {
         Route::get('/', [ContactsController::class, 'index']);
         Route::get('/export', [ContactsController::class, 'export'])->name('.export');
         Route::get('/search', [ContactsController::class, 'search'])->name('.search');
+        Route::post('/import', [ContactsController::class, 'importCheck'])->middleware('throttle:10,1,contacts-import')->name('.import'); // 122.2
+        Route::post('/import/confirm', [ContactsController::class, 'importConfirm'])->middleware('throttle:10,1,contacts-import')->name('.import.confirm');
         Route::get('/{contact}', [ContactsController::class, 'show'])->name('.show');
         Route::put('/{contact}', [ContactsController::class, 'update'])->name('.update');
         Route::delete('/{contact}', [ContactsController::class, 'destroy'])->name('.destroy');

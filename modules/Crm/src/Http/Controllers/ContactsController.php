@@ -10,9 +10,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -23,6 +26,7 @@ use Wurk\Crm\Models\Contact;
 use Wurk\Crm\Models\Lead;
 use Wurk\Crm\Models\Stage;
 use Wurk\Crm\Support\Birthdays;
+use Wurk\Crm\Support\ContactImport;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Phone;
 use Wurk\Tenancy\Contracts\BranchDirectory;
@@ -112,6 +116,42 @@ final class ContactsController
             'whatsapp' => $digits !== '' ? 'https://wa.me/'.$digits : null,
             'book' => Route::has('tenant.bookings.calendar') && Gate::allows('use-module', 'bookings') && Gate::allows('bookings.view') ? route('tenant.bookings.calendar') : null,
         ];
+    }
+
+    /**
+     * Sprint 122.2: "Bring your customers" — a CSV from Excel, Fresha, Booksy…: checked first (what was recognised, how
+     * many, a few examples), then added on confirm.
+     */
+    public function importCheck(Request $request): JsonResponse
+    {
+        Gate::authorize('contacts.manage');
+        $request->validate(['file' => ['required', 'file', 'max:5120', 'mimes:csv,txt']], ['file.mimes' => 'Save your spreadsheet as CSV first (File → Save as → CSV), then choose it here.']);
+        $file = $request->file('file');
+        abort_unless($file instanceof UploadedFile, 422);
+        $parsed = ContactImport::parse((string) file_get_contents($file->getRealPath()));
+        if ($parsed['rows'] === []) {
+            return new JsonResponse(['message' => __('No customers with a phone number or email were found. Check the first row has column names like Name, Mobile and Email.')], 422);
+        }
+        $token = Str::random(32);
+        Cache::put('contact-import:'.$this->context->id().':'.$token, ['rows' => $parsed['rows'], 'from' => mb_substr($file->getClientOriginalName(), 0, 60)], now()->addMinutes(30));
+
+        return new JsonResponse(['token' => $token, 'count' => count($parsed['rows']), 'skipped' => $parsed['skipped'], 'columns' => $parsed['columns'],
+            'consent' => count(array_filter($parsed['rows'], fn (array $r) => $r['consent'])), 'examples' => array_slice($parsed['rows'], 0, 5)]);
+    }
+
+    public function importConfirm(Request $request): RedirectResponse
+    {
+        Gate::authorize('contacts.manage');
+        $token = (string) $request->validate(['token' => ['required', 'string', 'size:32']])['token'];
+        $key = 'contact-import:'.$this->context->id().':'.$token;
+        $data = Cache::pull($key);
+        if (! is_array($data)) {
+            return back()->with('warning', __('That import has expired. Choose the file again.'));
+        }
+        $done = ContactImport::import($data['rows'], (string) $data['from']);
+        $this->audit->record('contacts.imported', 'contact', 'import', ['added' => $done['added'], 'matched' => $done['matched']]);
+
+        return back()->with('status', __(':added customers added, :matched already here (updated).', $done));
     }
 
     public function update(Request $request, string $contact): RedirectResponse

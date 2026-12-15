@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\UploadedFile;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
@@ -76,4 +77,24 @@ it('shows the customer at a glance: visits, orders, the open lead and ways to re
         ->where('summary.visits', 1)->where('summary.orders', 0)->where('summary.spent_cents', 0)
         ->where('summary.lead.id', $lead)->where('summary.lead.title', 'Wedding hair')
         ->where('summary.whatsapp', 'https://wa.me/27825550101'));
+});
+
+it('brings customers from a CSV (Excel, Fresha…): checked first, nobody doubled, consent only where the file says yes (122.2)', function () {
+    $csv = "\xEF\xBB\xBFFirst Name;Last Name;Mobile Number;Email;Date of Birth;Accepts Marketing\n"
+        ."Sipho;Dube;082 555 0101;;;No\n"          // already a customer (by phone)
+        ."Ayanda;Khumalo;+27 83 111 2222;ayanda@example.com;1992-03-14;Yes\n"
+        ."Nomsa;;;;;Yes\n";                         // no phone or email: left out
+    $file = UploadedFile::fake()->createWithContent('fresha-clients.csv', $csv);
+    $check = $this->actingAs($this->owner)->post("{$this->base}/import", ['file' => $file], ['Accept' => 'application/json'])->assertOk()->json();
+    expect($check)->toMatchArray(['count' => 2, 'skipped' => 1, 'consent' => 1])
+        ->and($check['columns'])->toMatchArray(['first' => 'first name', 'phone' => 'mobile number', 'consent' => 'accepts marketing']);
+
+    $this->actingAs($this->owner)->post("{$this->base}/import/confirm", ['token' => $check['token']])->assertSessionHas('status', '1 customers added, 1 already here (updated).');
+    ($this->in)(function () {
+        $ayanda = Contact::query()->where('email', 'ayanda@example.com')->firstOrFail();
+        expect($ayanda->name)->toBe('Ayanda Khumalo')->and($ayanda->birth_month)->toBe(3)->and($ayanda->marketing_consent_at)->not->toBeNull()
+            ->and(Contact::query()->where('phone', '+27825550101')->count())->toBe(1);
+    });
+    $this->actingAs($this->owner)->post("{$this->base}/import/confirm", ['token' => $check['token']])->assertSessionHas('warning', 'That import has expired. Choose the file again.'); // once
+    $this->actingAs($this->manager)->post("{$this->base}/import", ['file' => $file], ['Accept' => 'application/json'])->assertForbidden();
 });

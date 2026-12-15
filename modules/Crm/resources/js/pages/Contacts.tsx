@@ -8,6 +8,7 @@ import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
+import ImportCustomers from '../components/ImportCustomers';
 
 interface Row {
   id: string;
@@ -53,6 +54,7 @@ export default function Contacts({
             ) : undefined
           }
         />
+        {canManage && <ImportCustomers base={base} />}
         <form
           role="search"
           aria-label={__('Search contacts')}
