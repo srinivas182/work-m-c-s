@@ -162,8 +162,13 @@ final class BillingAdminController
             'yearly_bonus_site' => (bool) $d['yearly_bonus_site'], 'yearly_bonus_credits' => (int) $d['yearly_bonus_credits'], 'closed' => ['keep_days' => (int) $d['keep_days'], 'delete' => (bool) $d['delete']]];
         $extras->save($saved, (string) $request->user()?->getAuthIdentifier());
         $audit->record('billing.package_extras', 'platform', 'package_extras', $saved);
+        // 122.7 (WURK's decision, 22 Dec 2026): HQ's prices reach every business — add-ons already bought too, from their next payment.
+        $repriced = 0;
+        foreach ($addons as $module => $cents) {
+            $repriced += $this->catalog->repriceAddon($module, $cents);
+        }
 
-        return back()->with('status', 'Package extras saved. Add-ons already bought keep their price.');
+        return back()->with('status', $repriced > 0 ? "Package extras saved. {$repriced} add-on(s) already bought move to the new price from their next payment." : 'Package extras saved.');
     }
 
     public function business(string $tenant): Response

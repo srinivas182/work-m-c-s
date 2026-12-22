@@ -40,7 +40,7 @@ final class BusinessPlanController
                 'trial_days' => (int) ($subscription->version?->trial_days ?: 14),
                 'latest' => $subscription->package?->current_version_id === $subscription->package_version_id,
                 // 122.7: what the current version has that this business's version doesn't.
-                'missing' => array_values(array_diff((array) ($subscription->package?->currentVersion?->modules ?? []), (array) ($subscription->version?->modules ?? []))),
+                'missing' => array_values(array_diff((array) ($subscription->package?->currentVersion->modules ?? []), (array) ($subscription->version->modules ?? []))),
             ],
             'packages' => Package::query()->where('status', 'active')->orderBy('display_order')->get(['id', 'name'])->toArray(),
             'modules' => array_map(fn (array $m, string $key) => [

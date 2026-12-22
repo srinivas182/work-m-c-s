@@ -42,8 +42,8 @@ final class PlansServiceProvider extends ModuleServiceProvider
         $this->app->bind(SubscriptionHistory::class, MrrSnapshots::class);
         $this->app->tag([StaffMeter::class], UsageMeter::TAG);
         $this->app->singleton(SeatPolicy::class, PackageSeatPolicy::class); // replaces Access's default (no limit)
-        $this->app->singleton(Entitlements::class, EntitlementService::class);
-        $this->app->singleton(Catalog::class, EloquentCatalog::class);
+        $this->app->scoped(Entitlements::class, EntitlementService::class); // 122.7: scoped, not singleton — under Octane a singleton kept each business's modules for hundreds of requests
+        $this->app->scoped(Catalog::class, EloquentCatalog::class); // 122.7: holds Entitlements, which is per request
         $this->app->bind(PackageExtras::class, ConfiguredPackageExtras::class); // 30b
     }
 

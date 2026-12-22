@@ -65,7 +65,9 @@ function ExtrasSettings({ extras }: { extras: Extras }) {
         <CardHeader>
           <CardTitle>{__('Package extras')}</CardTitle>
           <CardDescription>
-            {__('Prices in rand a month, VAT included. Businesses keep the price they started on.')}
+            {__(
+              'Prices in rand a month, VAT included. A new price applies to every business with the add-on from its next payment.',
+            )}
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-5">

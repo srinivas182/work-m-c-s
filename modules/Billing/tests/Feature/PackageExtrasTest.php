@@ -23,6 +23,7 @@ use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Contracts\PackageExtras;
+use Wurk\Plans\Models\SubscriptionAddon;
 use Wurk\Plans\Models\TenantSubscription;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Models\Tenant;
@@ -227,4 +228,14 @@ it('lets WURK’s staff set the extras in rand including VAT', function () {
     $e = app(PackageExtras::class)->all();
     expect($e['pause']['monthly_cents'])->toBe(6000)->and($e['addons'])->toBe(['shop' => 17304])
         ->and($e['yearly_bonus_credits'])->toBe(1000)->and($e['yearly_bonus_site'])->toBeFalse()->and($e['closed'])->toBe(['keep_days' => 60, 'delete' => true]);
+});
+
+it('moves add-ons already bought to HQ’s new price, from their next payment', function () {
+    ($this->onMonthly)();
+    $this->actingAs($this->owner)->post($this->app('/glow-salon/settings/billing/addons'), ['module' => 'shop'])->assertSessionHas('status');
+    $staff = $this->staffWithRole('finance', 'money@wurk.co.za');
+    $this->actingAs($staff)->put($this->admin('/billing/extras'), ['pause_on' => true, 'pause_rand' => 99, 'addons' => ['shop' => 99],
+        'yearly_bonus_site' => true, 'yearly_bonus_credits' => 0, 'keep_days' => 60, 'delete' => true])
+        ->assertSessionHas('status', 'Package extras saved. 1 add-on(s) already bought move to the new price from their next payment.');
+    expect(SubscriptionAddon::query()->where('tenant_id', $this->glow->id)->sole()->monthly_cents)->toBe(8609);
 });
