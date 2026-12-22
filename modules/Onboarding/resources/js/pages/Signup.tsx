@@ -1,6 +1,8 @@
 import { Head, router, useForm, usePage } from '@inertiajs/react';
 import {
   Check,
+  Eye,
+  EyeOff,
   X,
   Search,
   Scissors,
@@ -95,6 +97,7 @@ interface Props {
   };
   catalogue: Category[];
   maskedContact: string | null;
+  testCode?: string | null;
   packages: Pkg[];
   countries: { code: string; name: string; vat: number }[];
   trialAvailable: boolean;
@@ -213,7 +216,9 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
     last_name: data.last_name,
     contact: data.contact,
     country: data.country,
+    password: '',
   });
+  const [show, setShow] = useState(false);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     form.post('/signup/details', { preserveScroll: true });
@@ -253,6 +258,44 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
           className="h-12 text-base"
         />
       </Field>
+      {form.errors.contact?.startsWith('An account already exists') && (
+        <p className="-mt-3 text-sm">
+          <a href="/sign-in" className="font-semibold text-[#5B3FE8] underline underline-offset-4">
+            {__('Sign in to your account')}
+          </a>
+        </p>
+      )}
+      <Field
+        label={__('Choose a password')}
+        hint={__('At least 10 characters. You’ll use it with your email or number to sign in.')}
+        error={form.errors.password}
+        required
+      >
+        {(control) => (
+          <div className="relative">
+            <Input
+              {...control}
+              type={show ? 'text' : 'password'}
+              value={form.data.password}
+              onChange={(e) => form.setData('password', e.target.value)}
+              autoComplete="new-password"
+              className="h-12 pr-12 text-base"
+            />
+            <button
+              type="button"
+              onClick={() => setShow((v) => !v)}
+              aria-label={show ? __('Hide password') : __('Show password')}
+              className="absolute inset-y-0 right-0 grid w-12 cursor-pointer place-items-center text-[#1A1433]/60 hover:text-[#1A1433]"
+            >
+              {show ? (
+                <EyeOff className="size-5" aria-hidden />
+              ) : (
+                <Eye className="size-5" aria-hidden />
+              )}
+            </button>
+          </div>
+        )}
+      </Field>
       {countries.length > 1 && (
         <Field label={__('Country')} error={form.errors.country}>
           {(control) => (
@@ -278,7 +321,15 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
   );
 }
 
-function Verify({ maskedContact, onEdit }: { maskedContact: string | null; onEdit: () => void }) {
+function Verify({
+  maskedContact,
+  testCode,
+  onEdit,
+}: {
+  maskedContact: string | null;
+  testCode?: string | null;
+  onEdit: () => void;
+}) {
   const form = useForm({ code: '' });
   const send = (code: string) => {
     form.transform(() => ({ code }));
@@ -295,6 +346,11 @@ function Verify({ maskedContact, onEdit }: { maskedContact: string | null; onEdi
       <p className="text-[17px] text-[#1A1433]/75">
         {__('Enter the 6-digit code we sent to')}{' '}
         <strong className="font-semibold text-[#1A1433]">{maskedContact}</strong>.
+        {testCode && (
+          <span className="mt-2 block rounded-lg bg-[#FFF4E6] px-3 py-2 text-sm font-medium text-[#8A4B00]">
+            {`Test server: the code is always ${testCode}.`}
+          </span>
+        )}
       </p>
       <div role="group" aria-label={__('One-time code')}>
         <OtpInput
@@ -1046,7 +1102,11 @@ export default function Signup(props: Props) {
           <div className="mt-8">
             {step === 'details' && <Details data={props.data} countries={props.countries} />}
             {step === 'verify' && (
-              <Verify maskedContact={props.maskedContact} onEdit={() => setEditing(true)} />
+              <Verify
+                maskedContact={props.maskedContact}
+                testCode={props.testCode}
+                onEdit={() => setEditing(true)}
+              />
             )}
             {step === 'business' && (
               <Business

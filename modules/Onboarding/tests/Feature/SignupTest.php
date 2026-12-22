@@ -14,7 +14,6 @@ use Tests\Support\FakeOtpChannel;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Audit\Models\PlatformAuditEvent;
-use Wurk\Billing\Support\BillingSettings;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Identity\Models\Identity;
 use Wurk\Onboarding\Models\Signup;
@@ -45,7 +44,7 @@ beforeEach(function () {
 function signUpTo(object $test, string $contact = 'thandi@glow.co.za', string $handle = 'glow-salon'): void
 {
     $app = fn (string $path) => 'http://'.config('wurk.domains.app').$path;
-    $test->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => $contact, 'country' => 'ZA'])->assertSessionHasNoErrors();
+    $test->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => $contact, 'country' => 'ZA', 'password' => 'sunny days in durban'])->assertSessionHasNoErrors();
     $code = FakeOtpChannel::$codes[array_key_last(FakeOtpChannel::$codes)];
     $test->post($app('/signup/verify'), ['code' => $code])->assertSessionHasNoErrors();
     $test->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => $handle])->assertSessionHasNoErrors();
@@ -78,7 +77,7 @@ it('takes a new owner from signup to a working back office on a free trial', fun
 });
 
 it('sends the code to a brand-new address, and refuses a wrong code', function () {
-    $this->post($this->app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'T', 'last_name' => 'M', 'contact' => '082 123 4567', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['business_name' => 'Glow Salon', 'first_name' => 'T', 'last_name' => 'M', 'contact' => '082 123 4567', 'country' => 'ZA', 'password' => 'sunny days in durban']);
     expect(FakeOtpChannel::$codes)->toHaveKey('+27821234567');
 
     $this->post($this->app('/signup/verify'), ['code' => '000000'])->assertSessionHasErrors('code');
@@ -86,11 +85,11 @@ it('sends the code to a brand-new address, and refuses a wrong code', function (
 });
 
 it('refuses temporary mailboxes and taken or reserved web addresses', function () {
-    $this->post($this->app('/signup/details'), ['business_name' => 'Xola Store', 'first_name' => 'A', 'last_name' => 'B', 'contact' => 'someone@mailinator.com', 'country' => 'ZA'])->assertSessionHasErrors('contact');
+    $this->post($this->app('/signup/details'), ['business_name' => 'Xola Store', 'first_name' => 'A', 'last_name' => 'B', 'contact' => 'someone@mailinator.com', 'country' => 'ZA', 'password' => 'sunny days in durban'])->assertSessionHasErrors('contact');
     expect(FakeOtpChannel::$sent)->toBe(0);
 
     $this->createTenant('taken-name');
-    $this->post($this->app('/signup/details'), ['first_name' => 'A', 'last_name' => 'B', 'contact' => 'a@b.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'A', 'last_name' => 'B', 'contact' => 'a@b.co.za', 'country' => 'ZA', 'password' => 'sunny days in durban']);
     $this->post($this->app('/signup/verify'), ['code' => FakeOtpChannel::$codes['a@b.co.za']]);
     $this->post($this->app('/signup/business'), ['business_name' => 'Xola Store', 'handle' => 'taken-name'])->assertSessionHasErrors('handle');
     $this->post($this->app('/signup/business'), ['business_name' => 'Xola Store', 'handle' => 'admin'])->assertSessionHasErrors('handle');
@@ -98,35 +97,30 @@ it('refuses temporary mailboxes and taken or reserved web addresses', function (
     $this->getJson($this->app('/signup/check-handle?handle=taken-name'))->assertJson(['available' => false]);
 });
 
-it('gives each email or number one free trial; a second business starts unpaid and goes to billing', function () {
-    signUpTo($this);
-    goLive($this);
-    $this->post($this->app('/sign-out'));
-    $this->travel(2)->minutes(); // codes to the same address are spaced out
-
-    signUpTo($this, handle: 'glow-salon-two');
-    goLive($this)->assertRedirect('/signup/done/glow-salon-two');
-
-    $second = Tenant::query()->where('handle', 'glow-salon-two')->firstOrFail();
-    expect(TenantSubscription::query()->find($second->id)->status)->toBe('pending_payment')
-        ->and(DB::table('trial_claims')->count())->toBe(1);
-    $this->get($this->app('/glow-salon-two'))->assertRedirect(route('tenant.billing', ['tenant' => 'glow-salon-two']));
-});
-
-it('gives a repeat trial when HQ switches off one trial per person (test servers)', function () {
-    app(BillingSettings::class)->setTrials(['card' => false, 'all_features' => false, 'one_per_person' => false], null);
+it('tells someone who already has a WURK account to sign in instead of starting a second sign-up', function () {
     signUpTo($this);
     goLive($this);
     $this->post($this->app('/sign-out'));
     $this->travel(2)->minutes();
 
-    signUpTo($this, handle: 'glow-salon-two');
-    goLive($this)->assertRedirect('/signup/done/glow-salon-two');
+    $this->post($this->app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'THANDI@glow.co.za', 'country' => 'ZA', 'password' => 'sunny days in durban'])
+        ->assertSessionHasErrors(['contact' => 'An account already exists with this email. Sign in instead, or use another email.']);
+    expect(Tenant::query()->count())->toBe(1);
+});
 
-    $second = Tenant::query()->where('handle', 'glow-salon-two')->firstOrFail();
-    expect(TenantSubscription::query()->find($second->id)->status)->toBe('trial')
-        ->and(DB::table('trial_claims')->count())->toBe(1) // the latest business that used it
-        ->and(DB::table('trial_claims')->value('tenant_id'))->toBe($second->id);
+it('signs the new owner in with the password they chose', function () {
+    signUpTo($this);
+    goLive($this);
+    $this->post($this->app('/sign-out'));
+
+    $this->post($this->app('/sign-in/password'), ['identifier' => 'thandi@glow.co.za', 'password' => 'sunny days in durban'])->assertRedirect();
+    $this->assertAuthenticated();
+    expect(Signup::query()->sole()->data)->not->toHaveKey('password') // only ever a hash
+        ->and(Signup::query()->sole()->data['password_hash'])->not->toBe('sunny days in durban');
+});
+
+it('asks for a password that is long enough', function () {
+    $this->post($this->app('/signup/details'), ['first_name' => 'T', 'last_name' => 'M', 'contact' => 'new@glow.co.za', 'country' => 'ZA', 'password' => 'short'])->assertSessionHasErrors('password');
 });
 
 it('never creates two businesses when finish is pressed twice', function () {
@@ -140,13 +134,13 @@ it('never creates two businesses when finish is pressed twice', function () {
 });
 
 it('resumes an unfinished signup on another device after verifying again', function () {
-    $this->post($this->app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA', 'password' => 'sunny days in durban']);
     $this->post($this->app('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@glow.co.za']]);
     $this->post($this->app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon']);
 
     $this->flushSession();
     $this->travel(2)->minutes();
-    $this->post($this->app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA', 'password' => 'sunny days in durban']);
     $this->post($this->app('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@glow.co.za']]);
 
     $this->get($this->app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'plan')->where('data.handle', 'glow-salon')->where('data.business_name', 'Glow Salon'));
@@ -154,7 +148,7 @@ it('resumes an unfinished signup on another device after verifying again', funct
 });
 
 it('expires signups after 7 days', function () {
-    $this->post($this->app('/signup/details'), ['first_name' => 'T', 'last_name' => 'M', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($this->app('/signup/details'), ['first_name' => 'T', 'last_name' => 'M', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA', 'password' => 'sunny days in durban']);
     $code = FakeOtpChannel::$codes['thandi@glow.co.za'];
     $this->travel(8)->days();
     $this->post($this->app('/signup/verify'), ['code' => $code])->assertSessionHasErrors('signup');
@@ -208,7 +202,7 @@ function publishSalonTemplate(): void
 it('lets a new owner choose an industry and design, and builds their website from it', function () {
     publishSalonTemplate();
     $app = fn (string $p) => $this->app($p);
-    $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA', 'password' => 'sunny days in durban']);
     $this->post($app('/signup/verify'), ['code' => FakeOtpChannel::$codes[array_key_last(FakeOtpChannel::$codes)]]);
 
     $this->get($app('/signup'))->assertInertia(fn (Assert $p) => $p->where('step', 'business')->where('steps', Signup::STEPS_WITH_TEMPLATES)
@@ -254,7 +248,7 @@ it('lets a new owner choose an industry and design, and builds their website fro
 it('never blocks signup when the chosen template disappears before finishing', function () {
     publishSalonTemplate();
     $app = fn (string $p) => $this->app($p);
-    $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA']);
+    $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@glow.co.za', 'country' => 'ZA', 'password' => 'sunny days in durban']);
     $this->post($app('/signup/verify'), ['code' => FakeOtpChannel::$codes[array_key_last(FakeOtpChannel::$codes)]]);
     $this->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => 'glow-salon', 'category' => 'salon-beauty']);
     $this->post($app('/signup/template'), ['template' => 'salon-hair']);

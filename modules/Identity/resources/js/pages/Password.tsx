@@ -24,11 +24,11 @@ export default function Password({ identifier, surface }: Props) {
 
   return (
     <AuthLayout
-      title={__('Sign in with password')}
+      title={__('Sign in to WURK')}
       footer={
         <>
           {__('No password?')}{' '}
-          <Link href="/sign-in" className="text-accent-fg font-medium hover:underline">
+          <Link href="/sign-in?with=code" className="text-accent-fg font-medium hover:underline">
             {__('Get a code instead')}
           </Link>
         </>

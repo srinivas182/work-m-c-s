@@ -7,7 +7,10 @@
 #   scripts/vps deploy <commit> <image>   what GitHub runs after every merge to main: move the code to that commit,
 #                                  pull the image GitHub built (registry token on stdin), back up, `up` without building,
 #                                  and go back to the previous image if the health check fails (docs/deployment/vps-testing.md)
-#   scripts/vps admin <email> [first] [last]   make a WURK staff member (super admin) who signs in with a code
+#   scripts/vps admin <email> [first] [last]   make a WURK staff member (super admin) and set their password
+#   scripts/vps password <email>   set or reset anyone's password (asked twice, never shown)
+#   scripts/vps reset-businesses   remove EVERY business and every non-staff person for a fresh test (asks first);
+#                                  HQ staff, settings and providers stay; the standard packages are put back
 #   scripts/vps backup             dump the databases and files to docker/vps/backups (keeps the last 7 days), and copy
 #                                  them off this server when WURK_BACKUP_COPY_TO is set (Sprint 78)
 #   scripts/vps restore-drill [stamp]   prove a backup restores: into scratch databases, checked against the live
@@ -28,6 +31,8 @@ compose() { docker compose --project-directory "${DIR}" -f "${DIR}/compose.yaml"
 die() { echo "error: $*" >&2; exit 1; }
 need_env() { [ -f "${ENV_FILE}" ] || die "no docker/vps/.env yet — run: scripts/vps init <domain>"; }
 setting() { grep -E "^$1=" "${ENV_FILE}" | tail -n1 | cut -d= -f2-; }
+# Adds a setting that newer code expects, once, keeping whatever is already there (122.6).
+ensure_setting() { grep -qE "^$1=" "${ENV_FILE}" || printf '\n# Added by scripts/vps (%s)\n%s=%s\n' "$3" "$1" "$2" >> "${ENV_FILE}"; }
 secret() { openssl rand -hex "${1:-24}"; }
 
 # Start the tunnel when a token is set, and WURK's own ClamAV unless another one is shared or scanning is off.
@@ -93,6 +98,8 @@ cmd_init() {
 
 cmd_up() {
   need_env
+  # 122.6: on the test server every sign-in/sign-up code is 123456 (never in production; delete the line to stop it).
+  ensure_setting WURK_TEST_CODE 123456 "test server: every code is this"
   local commit
   commit="$(git -C "${ROOT}" rev-parse --short HEAD 2>/dev/null || echo unknown)"
   if [ "${WURK_SKIP_BUILD:-}" = "1" ]; then # CI: the image was just built and tagged wurk:test
@@ -185,7 +192,26 @@ cmd_admin() {
   [ -n "${2:-}" ] && args+=("--first=$2")
   [ -n "${3:-}" ] && args+=("--last=$3")
   compose exec -T web php artisan identities:create "${args[@]}"
-  echo "Done. ${email} signs in at https://admin.$(setting WURK_ROOT_DOMAIN) with a code sent by email (see Mailpit), then sets up MFA."
+  if [ -t 0 ]; then
+    echo "Now choose ${email}'s password:"
+    compose exec web php artisan identities:password "${email}"
+  fi
+  echo "Done. ${email} signs in at https://admin.$(setting WURK_ROOT_DOMAIN) with their password (or a code)."
+}
+
+cmd_password() {
+  need_env
+  [ -n "${1:-}" ] || die "usage: scripts/vps password <email>"
+  [ -t 0 ] || die "run this in a terminal: the password is typed, never passed on the command line"
+  compose exec web php artisan identities:password "$1"
+}
+
+cmd_reset_businesses() {
+  need_env
+  [ -t 0 ] || die "run this in a terminal: it asks you to type the domain first"
+  echo "A backup is taken first, so this can be undone with scripts/vps restore."
+  cmd_backup
+  compose exec web php artisan wurk:reset-businesses
 }
 
 cmd_backup() {
@@ -336,6 +362,8 @@ case "${1:-}" in
   update) cmd_update ;;
   deploy) shift; cmd_deploy "$@" ;;
   admin) shift; cmd_admin "$@" ;;
+  password) shift; cmd_password "$@" ;;
+  reset-businesses) cmd_reset_businesses ;;
   backup) cmd_backup ;;
   restore-drill) shift; cmd_restore_drill "$@" ;;
   restore) shift; cmd_restore "$@" ;;
@@ -347,5 +375,5 @@ case "${1:-}" in
     compose $(profiles) up -d --force-recreate; wait_healthy ;;
   down) need_env; compose "${ALL_PROFILES[@]}" stop ;;
   destroy) cmd_destroy ;;
-  *) sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

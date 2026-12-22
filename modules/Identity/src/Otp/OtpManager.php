@@ -58,7 +58,7 @@ final readonly class OtpManager
         OtpChallenge::query()->where('destination_hash', $hash)->where('purpose', $purpose)
             ->whereNull('consumed_at')->update(['consumed_at' => now()]);
 
-        $code = str_pad((string) random_int(0, 10 ** (int) $cfg['length'] - 1), (int) $cfg['length'], '0', STR_PAD_LEFT);
+        $code = self::testCode() ?? str_pad((string) random_int(0, 10 ** (int) $cfg['length'] - 1), (int) $cfg['length'], '0', STR_PAD_LEFT);
 
         OtpChallenge::query()->create([
             'identity_id' => $identity?->id,
@@ -154,5 +154,13 @@ final readonly class OtpManager
         $class = config("wurk.identity.otp.channels.{$destination->type}");
 
         return $this->container->make($class);
+    }
+
+    /** 122.6: the fixed code on a test server (WURK_TEST_CODE), never in production. */
+    public static function testCode(): ?string
+    {
+        $code = config('wurk.identity.otp.test_code');
+
+        return is_string($code) && preg_match('/^\d{4,8}$/', $code) === 1 && ! app()->isProduction() ? $code : null;
     }
 }

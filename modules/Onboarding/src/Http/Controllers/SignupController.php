@@ -8,6 +8,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -103,6 +104,8 @@ final class SignupController
                 'style' => $data['style'] ?? 'minimal',
             ],
             'maskedContact' => $data['masked'] ?? null,
+            // 122.6: test servers say the fixed code (never in production).
+            'testCode' => is_string($c = config('wurk.identity.otp.test_code')) && preg_match('/^\d{4,8}$/', $c) === 1 && ! app()->isProduction() ? $c : null,
             'packages' => $packages,
             'countries' => array_map(fn (array $c) => ['code' => $c['code'], 'name' => $c['name'], 'vat' => $c['vat_bp'] / 100], $countries->enabled()),
             'trialAvailable' => $signup === null || ! $this->trialClaimed($signup->fingerprint),
@@ -119,7 +122,7 @@ final class SignupController
         return $card && app(ProviderCredentials::class)->active('payments.paystack') !== null;
     }
 
-    public function details(Request $request, Countries $countries): RedirectResponse
+    public function details(Request $request, Countries $countries, Accounts $accounts): RedirectResponse
     {
         $data = $request->validate([
             'business_name' => ['nullable', 'string', 'min:2', 'max:120'], // asked on Your business since Sprint 27
@@ -127,7 +130,11 @@ final class SignupController
             'last_name' => ['required', 'string', 'max:80'],
             'contact' => ['required', 'string', 'max:255'],
             'country' => ['required', 'string', 'size:2'],
+            // 122.6: owners sign in with a password; it's kept only as a hash until the account is made.
+            'password' => ['required', 'string', ...$accounts->passwordRules()],
         ]);
+        $hash = Hash::make((string) $data['password']);
+        unset($data['password']);
         if (($data['business_name'] ?? null) === null) {
             unset($data['business_name']);
         }
@@ -139,13 +146,20 @@ final class SignupController
             throw ValidationException::withMessages(['contact' => 'Use an email address you’ll keep — temporary mailboxes can’t be used.']);
         }
 
+        // 122.6: one WURK account per email or number — someone who already has one signs in instead of starting again.
+        if (! is_string($request->session()->get(self::CLAIM)) && $this->existingAccount($accounts, (string) $data['contact'])) {
+            throw ValidationException::withMessages(['contact' => str_contains($data['contact'], '@')
+                ? 'An account already exists with this email. Sign in instead, or use another email.'
+                : 'An account already exists with this number. Sign in instead, or use another number.']);
+        }
+
         $sent = $this->verification->send($data['contact'], 'signup', $request->ip());
         $fingerprint = $this->verification->fingerprint($data['contact']);
 
         // Same person, unfinished signup within 7 days: carry on with it.
         $signup = Signup::query()->where('fingerprint', $fingerprint)->whereNull('completed_at')->where('created_at', '>', now()->subDays(7))->latest()->first()
             ?? $this->current($request);
-        $merged = [...($signup->data ?? []), ...$data, 'contact' => $sent['value'], 'masked' => $sent['masked']];
+        $merged = [...($signup->data ?? []), ...$data, 'contact' => $sent['value'], 'masked' => $sent['masked'], 'password_hash' => $hash];
         if (is_string($claim = $request->session()->get(self::CLAIM))) {
             $merged['claim_tenant_id'] = $claim;
         }
@@ -278,6 +292,9 @@ final class SignupController
             }
             $identityId = $accounts->forVerifiedContact((string) $d['contact'], (string) $d['first_name'], (string) $d['last_name']);
             $accounts->makeOwner($identityId, $tenant->tenantId(), trim($d['first_name'].' '.$d['last_name']));
+            if (is_string($d['password_hash'] ?? null)) {
+                $accounts->setPassword($identityId, (string) $d['password_hash']); // already a hash: stored as it is
+            }
             $subscription = $this->catalog->subscribe($tenant->tenantId(), (string) $d['package_id'], (string) $d['period'], allowTrial: $trial);
             if ($claiming) {
                 event(new TenantClaimed($tenant->tenantId(), $identityId)); // now theirs: the agent's access ends, the agent is credited
@@ -449,6 +466,15 @@ final class SignupController
         }
 
         return $signup;
+    }
+
+    private function existingAccount(Accounts $accounts, string $contact): bool
+    {
+        try {
+            return $accounts->identityFor($contact) !== null;
+        } catch (ValidationException) {
+            return false; // not an email or number: the verification step says so
+        }
     }
 
     private function trialClaimed(string $fingerprint): bool
