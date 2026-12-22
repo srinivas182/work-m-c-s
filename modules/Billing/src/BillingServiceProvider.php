@@ -29,6 +29,7 @@ use Wurk\Billing\Gateways\FakeDebitOrderProvider;
 use Wurk\Billing\Gateways\PaymentGateway;
 use Wurk\Billing\Gateways\PaystackGateway;
 use Wurk\Billing\Gateways\PaystackSplitPayments;
+use Wurk\Billing\Http\Controllers\Admin\BankTransfersController;
 use Wurk\Billing\Http\Middleware\RequirePayment;
 use Wurk\Billing\Jobs\AutoTopUpJob;
 use Wurk\Billing\Listeners\DunningNotices;
@@ -48,6 +49,7 @@ use Wurk\Credits\Events\LowCreditBalance;
 use Wurk\Payments\Contracts\PlatformPaymentReceived;
 use Wurk\Plans\Contracts\CreditPricing;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\PlatformMetrics;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Support\ReportPeriod;
@@ -92,6 +94,7 @@ final class BillingServiceProvider extends ModuleServiceProvider
             ['label' => 'Billing', 'route' => 'tenant.billing', 'icon' => 'credit-card', 'section' => 'Settings', 'permission' => 'billing.manage', 'order' => 770],
             ['label' => 'Profitability', 'route' => 'admin.profitability', 'icon' => 'bar-chart', 'section' => 'Platform', 'permission' => 'metrics.view', 'order' => 16],
             ['label' => 'Reconciliation', 'route' => 'admin.reconciliation', 'icon' => 'receipt', 'section' => 'Platform', 'permission' => 'costs.manage', 'order' => 17],
+            ['label' => 'Bank payments to confirm', 'route' => 'admin.billing.eft', 'icon' => 'hand-coins', 'section' => 'Platform', 'permission' => 'payments.record-cash', 'order' => 34], // 122.5
             ['label' => 'Failed payments', 'route' => 'admin.billing.failed', 'icon' => 'triangle-alert', 'section' => 'Platform', 'permission' => 'invoices.view', 'order' => 35],
             ['label' => 'Yearly bonuses', 'route' => 'admin.billing.bonuses', 'icon' => 'gift', 'section' => 'Platform', 'permission' => 'invoices.view', 'order' => 96],
             ['label' => 'Invoice settings', 'route' => 'admin.billing.settings', 'icon' => 'receipt', 'section' => 'Settings', 'permission' => 'invoices.manage', 'order' => 936],
@@ -101,6 +104,8 @@ final class BillingServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 122.5: HQ sees how many bank transfers are waiting next to the menu item.
+        $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => $c->register('admin.billing.eft', fn (): int => BankTransfersController::waiting()));
         $this->callAfterResolving(Schedule::class, fn (Schedule $sch) => $sch->command('billing:usage-summaries')->hourly()->onOneServer()->withoutOverlapping()); // 15.5b
         // Auto top-up (Sprint 15.5b): queued after the work that ran credits low, so a card charge never slows a send.
         Event::listen(LowCreditBalance::class, fn (LowCreditBalance $e) => AutoTopUpJob::dispatch($e->tenantId)->afterCommit());

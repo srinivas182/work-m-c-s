@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
 use Illuminate\Routing\UrlGenerator;
 use Wurk\Platform\Contracts\MenuChoices;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 
 /**
@@ -60,7 +61,7 @@ final class NavigationBuilder
     }
 
     /**
-     * @return list<array{label: string, href: string, icon: string, section: string, active: bool}>
+     * @return list<array{label: string, href: string, icon: string, section: string, active: bool, count: int|null}>
      */
     public function build(Request $request): array
     {
@@ -132,6 +133,7 @@ final class NavigationBuilder
                     section: __($section),
                     order: $order,
                     active: $request->routeIs($entry['route'], $entry['route'].'.*'),
+                    count: $this->app->make(MenuCounts::class)->for($entry['route']),
                 );
             }
         }
@@ -142,7 +144,7 @@ final class NavigationBuilder
         if ($exact !== []) {
             foreach ($items as $i => $item) {
                 if ($item->active && ! in_array($i, $exact, true)) {
-                    $items[$i] = new NavigationItem($item->label, $item->href, $item->icon, $item->section, $item->order, false);
+                    $items[$i] = new NavigationItem($item->label, $item->href, $item->icon, $item->section, $item->order, false, $item->count);
                 }
             }
         }

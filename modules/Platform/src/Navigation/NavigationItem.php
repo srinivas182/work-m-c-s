@@ -16,10 +16,11 @@ final readonly class NavigationItem
         public string $section,
         public int $order,
         public bool $active,
+        public ?int $count = null, // 122.5: things waiting (MenuCounts)
     ) {}
 
     /**
-     * @return array{label: string, href: string, icon: string, section: string, active: bool}
+     * @return array{label: string, href: string, icon: string, section: string, active: bool, count: int|null}
      */
     public function toArray(): array
     {
@@ -29,6 +30,7 @@ final readonly class NavigationItem
             'icon' => $this->icon,
             'section' => $this->section,
             'active' => $this->active,
+            'count' => $this->count,
         ];
     }
 }

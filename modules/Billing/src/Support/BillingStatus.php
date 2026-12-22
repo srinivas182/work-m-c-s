@@ -29,6 +29,25 @@ final readonly class BillingStatus
             return null;
         }
 
+        $reason = $this->locked($tenantId, $sub);
+
+        // 122.5: the owner said they paid by bank transfer: everything stays open for a few days (HQ sets how many)
+        // while WURK checks the bank, instead of locking them out of a business they've just paid for.
+        return $reason !== null && in_array($reason, ['unpaid', 'trial_ended', 'overdue'], true) && $this->waitingOnEft($tenantId) ? null : $reason;
+    }
+
+    /** Whether the owner told WURK they paid by bank transfer recently enough to keep working while it's checked. */
+    public function waitingOnEft(string $tenantId): bool
+    {
+        $sent = CashPayments::eftSent($tenantId);
+        $days = app(BillingSettings::class)->dunning()['eft_grace_days'];
+
+        return $sent !== null && $days > 0 && Carbon::parse($sent['at'])->addDays($days)->isFuture();
+    }
+
+    /** @param  array<string, mixed>  $sub */
+    private function locked(string $tenantId, array $sub): ?string
+    {
         if (in_array($this->dunning->stage($tenantId), ['restricted', 'suspended'], true)) {
             return 'overdue';
         }

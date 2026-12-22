@@ -115,6 +115,16 @@ function useOpenGroups(): [Record<string, boolean>, (section: string, open: bool
   return [open, set];
 }
 
+/** A small red number for things waiting on someone (122.5). */
+function Count({ n }: { n: number }) {
+  return (
+    <span className="bg-danger-9 grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-[0.6875rem] leading-none font-semibold tracking-normal text-white normal-case">
+      {n > 99 ? '99+' : n}
+      <span className="sr-only">{__(' waiting')}</span>
+    </span>
+  );
+}
+
 function NavLinks({ items, collapsed = false }: { items: NavigationItem[]; collapsed?: boolean }) {
   const [openGroups, setGroup] = useOpenGroups();
   const groups = groupBySection(items);
@@ -127,6 +137,7 @@ function NavLinks({ items, collapsed = false }: { items: NavigationItem[]; colla
         const single = sectionItems.length === 1 && sectionItems[0]?.label === section;
         const isOpen = collapsed || current || single || (openGroups[section] ?? false);
         const id = `nav-${section.replace(/\W+/g, '-').toLowerCase()}`;
+        const waiting = sectionItems.reduce((n, i) => n + (i.count ?? 0), 0);
         return (
           <div key={section}>
             {!collapsed && groups.length > 1 && !single && (
@@ -138,7 +149,10 @@ function NavLinks({ items, collapsed = false }: { items: NavigationItem[]; colla
                 onClick={() => setGroup(section, !isOpen)}
                 className="text-fg-muted hover:text-fg flex h-9 w-full items-center justify-between rounded-lg px-3 text-xs font-semibold tracking-wide uppercase disabled:cursor-default"
               >
-                {section}
+                <span className="flex items-center gap-2">
+                  {section}
+                  {!isOpen && waiting > 0 && <Count n={waiting} />}
+                </span>
                 <ChevronDown
                   aria-hidden
                   className={cn(
@@ -158,7 +172,7 @@ function NavLinks({ items, collapsed = false }: { items: NavigationItem[]; colla
                       href={item.href}
                       aria-current={item.active ? 'page' : undefined}
                       className={cn(
-                        'group flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
+                        'group relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
                         item.active
                           ? 'bg-accent text-accent-fg'
                           : 'text-fg-muted hover:bg-neutral-4 hover:text-fg',
@@ -166,7 +180,23 @@ function NavLinks({ items, collapsed = false }: { items: NavigationItem[]; colla
                       )}
                     >
                       <Icon className="size-[1.125rem] shrink-0" aria-hidden />
-                      {collapsed ? <span className="sr-only">{item.label}</span> : item.label}
+                      {collapsed && item.count ? (
+                        <span
+                          aria-hidden
+                          className="bg-danger-9 absolute top-1.5 right-2 size-2 rounded-full"
+                        />
+                      ) : null}
+                      {collapsed ? (
+                        <span className="sr-only">
+                          {item.label}
+                          {item.count ? ` (${item.count})` : ''}
+                        </span>
+                      ) : (
+                        <>
+                          <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                          {item.count ? <Count n={item.count} /> : null}
+                        </>
+                      )}
                     </Link>
                   );
                   return (

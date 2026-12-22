@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/design-system/components/select';
-import { Textarea } from '@/design-system/components/input';
+import { Input, Textarea } from '@/design-system/components/input';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -30,6 +30,8 @@ interface ModuleRow {
   installed: boolean;
   enabled: boolean;
   override: { granted: boolean; reason: string } | null;
+  /** 122.5: why it's off — not in the package, or switched off for everyone in Admin → Modules. */
+  why_off: 'package' | 'everyone' | null;
 }
 
 interface Props {
@@ -40,6 +42,7 @@ interface Props {
     version: number | null;
     status: string;
     trial_ends_at: string | null;
+    trial_days: number;
     latest: boolean;
   } | null;
   packages: { id: string; name: string }[];
@@ -111,6 +114,15 @@ export default function BusinessPlan({
   canManage,
 }: Props) {
   const form = useForm({ package_id: subscription?.package_id ?? '' });
+  const trial = useForm({ days: subscription?.trial_days ?? 14 });
+  const status = subscription?.status ?? null;
+  const STATUS: Record<string, string> = {
+    pending_payment: 'Waiting for the first payment — only Billing is open',
+    trial: 'Free trial',
+    active: 'Paid up',
+    past_due: 'Payment failed',
+    cancelled: 'Closed',
+  };
   const [editing, setEditing] = useState<ModuleRow | null>(null);
 
   return (
@@ -131,6 +143,19 @@ export default function BusinessPlan({
               {subscription
                 ? `${subscription.package} · version ${subscription.version}${subscription.latest ? '' : ' (older terms — kept until they change package)'}`
                 : 'No package yet.'}
+              {status && (
+                <span className="mt-1 block">
+                  <Badge
+                    tone={status === 'active' || status === 'trial' ? 'success' : 'warning'}
+                    dot
+                  >
+                    {STATUS[status] ?? status}
+                    {status === 'trial' && subscription?.trial_ends_at
+                      ? ` until ${new Date(subscription.trial_ends_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                      : ''}
+                  </Badge>
+                </span>
+              )}
             </CardDescription>
           </CardHeader>
           {canManage && (
@@ -168,6 +193,42 @@ export default function BusinessPlan({
             </CardContent>
           )}
         </Card>
+        {canManage && (status === 'pending_payment' || status === 'trial') && (
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                {status === 'trial' ? __('Add trial days') : __('Give a free trial')}
+              </CardTitle>
+              <CardDescription>
+                {__(
+                  'For a tester, a demo, or an owner whose free trial was used by an earlier business. Everything in their package opens straight away; recorded in the audit log.',
+                )}
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  trial.post(`/businesses/${business.id}/plan/trial`, { preserveScroll: true });
+                }}
+                className="flex flex-col gap-3 sm:flex-row sm:items-end"
+              >
+                <Field label={__('Days')} error={trial.errors.days} className="sm:w-40">
+                  <Input
+                    type="number"
+                    min={1}
+                    max={90}
+                    value={trial.data.days}
+                    onChange={(e) => trial.setData('days', Number(e.target.value))}
+                  />
+                </Field>
+                <Button type="submit" loading={trial.processing}>
+                  {status === 'trial' ? __('Add days') : __('Give free trial')}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        )}
         <Card>
           <CardHeader>
             <CardTitle>{__('Modules')}</CardTitle>
@@ -188,6 +249,24 @@ export default function BusinessPlan({
                     {m.override && (
                       <span className="text-fg-muted block text-sm">
                         {__('Exception:')} {m.override.reason}
+                      </span>
+                    )}
+                    {!m.override && m.why_off === 'everyone' && (
+                      <span className="text-warning-11 block text-sm">
+                        {__('Switched off for every business in')}{' '}
+                        <Link
+                          href="/modules"
+                          className="font-semibold underline underline-offset-4"
+                        >
+                          {__('Products → Modules')}
+                        </Link>
+                      </span>
+                    )}
+                    {!m.override && m.why_off === 'package' && m.installed && (
+                      <span className="text-fg-muted block text-sm">
+                        {__(
+                          'Not in this business’s package version — switch it on in Products → Packages, or use Change.',
+                        )}
                       </span>
                     )}
                   </span>

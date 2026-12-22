@@ -51,6 +51,7 @@ final class BillingAdminController
             'restrict_from_day' => ['required', 'integer', 'between:1,30'],
             'suspend_on_day' => ['required', 'integer', 'between:2,60', 'gt:restrict_from_day'],
             'prepaid_grace_days' => ['sometimes', 'integer', 'between:0,30'], // unchanged when not sent
+            'eft_grace_days' => ['sometimes', 'integer', 'between:0,14'], // unchanged when not sent (122.5)
             'refund_days' => ['sometimes', 'integer', 'between:0,365'], // unchanged when not sent
         ], ['vat_number.regex' => 'South African VAT numbers have 10 digits and start with 4.']);
         $by = (string) $request->user()?->getAuthIdentifier();
@@ -59,7 +60,8 @@ final class BillingAdminController
         $days = array_values(array_unique(array_map('intval', $data['retry_days'])));
         sort($days);
         $this->settings->setDunning(['retry_days' => $days, 'restrict_from_day' => (int) $data['restrict_from_day'], 'suspend_on_day' => (int) $data['suspend_on_day'],
-            'prepaid_grace_days' => (int) ($data['prepaid_grace_days'] ?? $this->settings->dunning()['prepaid_grace_days'])], $by);
+            'prepaid_grace_days' => (int) ($data['prepaid_grace_days'] ?? $this->settings->dunning()['prepaid_grace_days']),
+            'eft_grace_days' => (int) ($data['eft_grace_days'] ?? $this->settings->dunning()['eft_grace_days'])], $by);
         if (array_key_exists('refund_days', $data)) {
             $this->settings->setRefundDays((int) $data['refund_days'], $by); // WURK's refund window (14.4)
         }
@@ -71,8 +73,9 @@ final class BillingAdminController
     public function saveTrials(Request $request, AuditLog $audit): RedirectResponse
     {
         Gate::authorize('invoices.manage');
-        $data = $request->validate(['card' => ['required', 'boolean'], 'all_features' => ['required', 'boolean']]);
-        $trials = ['card' => (bool) $data['card'], 'all_features' => (bool) $data['all_features']];
+        $data = $request->validate(['card' => ['required', 'boolean'], 'all_features' => ['required', 'boolean'], 'one_per_person' => ['sometimes', 'boolean']]);
+        $trials = ['card' => (bool) $data['card'], 'all_features' => (bool) $data['all_features'],
+            'one_per_person' => (bool) ($data['one_per_person'] ?? $this->settings->trials()['one_per_person'])];
         $this->settings->setTrials($trials, (string) $request->user()?->getAuthIdentifier());
         $audit->record('billing.trial_settings', 'platform', 'trials', $trials);
 

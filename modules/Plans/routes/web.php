@@ -24,4 +24,5 @@ Route::domain((string) config('wurk.domains.admin'))
         Route::get('/businesses/{tenant}/plan', [BusinessPlanController::class, 'show'])->name('businesses.plan');
         Route::put('/businesses/{tenant}/plan', [BusinessPlanController::class, 'assign'])->name('businesses.plan.assign');
         Route::post('/businesses/{tenant}/plan/modules', [BusinessPlanController::class, 'override'])->name('businesses.plan.override');
+        Route::post('/businesses/{tenant}/plan/trial', [BusinessPlanController::class, 'giveTrial'])->name('businesses.plan.trial'); // 122.5
     });
