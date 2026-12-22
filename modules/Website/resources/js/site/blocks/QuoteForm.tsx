@@ -266,7 +266,7 @@ export function QuoteFormView({
           })}
         <input type="hidden" name="form" value={kind} />
         {/* 122.7: a "Book …" button is a booking request — the thank-you page says so (not "a quote to approve"). */}
-        {/^book/i.test(p.submitLabel.trim()) && (
+        {typeof p.submitLabel === 'string' && /^book/i.test(p.submitLabel.trim()) && (
           <input type="hidden" name="intent" value="booking" />
         )}
         {/* Bots fill every field; people never see this one. */}
