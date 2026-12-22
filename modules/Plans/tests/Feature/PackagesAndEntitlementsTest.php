@@ -15,6 +15,7 @@ use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Models\Package;
 use Wurk\Plans\Models\TenantSubscription;
+use Wurk\Plans\Support\PlatformModules;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 uses(InteractsWithIdentity::class, InteractsWithShards::class);
@@ -140,6 +141,26 @@ it('lets package managers change a business’s plan and modules from the admin'
     $this->actingAs($admin)->get($this->admin("/businesses/{$this->glow->id}/plan"))
         ->assertInertia(fn (Assert $p) => $p->component('Plans::Admin/BusinessPlan')->where('subscription.package', 'Starter')
             ->where('modules', fn ($m) => collect($m)->firstWhere('key', 'shop')['enabled'] === true));
+});
+
+it('lets HQ give an unpaid business a free trial, and says why a module is off', function () {
+    $package = $this->catalog->create(packageData(['trial_days' => 0]), null);
+    app(Catalog::class)->subscribe($this->glow->id, $package->id, 'monthly', allowTrial: false);
+    app(PlatformModules::class)->set('reviews', false, null);
+    $admin = $this->staffWithRole('super-admin');
+    $plan = $this->admin("/businesses/{$this->glow->id}/plan");
+
+    $this->actingAs($admin)->get($plan)->assertInertia(fn (Assert $p) => $p->where('subscription.status', 'pending_payment')
+        ->where('modules', fn ($m) => collect($m)->firstWhere('key', 'shop')['why_off'] === 'package' && collect($m)->firstWhere('key', 'reviews')['why_off'] === 'everyone'));
+
+    $this->actingAs($admin)->post("{$plan}/trial", ['days' => 14])->assertSessionHas('status');
+    $sub = TenantSubscription::query()->find($this->glow->id);
+    expect($sub->status)->toBe('trial')->and((int) round(now()->diffInDays($sub->trial_ends_at)))->toBe(14)
+        ->and(PlatformAuditEvent::query()->where('action', 'subscription.trial_given')->exists())->toBeTrue();
+
+    $this->actingAs($admin)->post("{$plan}/trial", ['days' => 7]); // more days on top
+    expect((int) round(now()->diffInDays(TenantSubscription::query()->find($this->glow->id)->trial_ends_at)))->toBe(21);
+    $this->actingAs($admin)->post("{$plan}/trial", ['days' => 0])->assertSessionHasErrors('days');
 });
 
 it('puts the standard packages on sale in one step while nothing is on sale, so sign-up never dead-ends', function () {

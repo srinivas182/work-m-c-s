@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
+use Wurk\Billing\Http\Controllers\Admin\BankTransfersController;
 use Wurk\Billing\Http\Controllers\Admin\BillingAdminController;
 use Wurk\Billing\Http\Controllers\Admin\CashPaymentsController;
 use Wurk\Billing\Http\Controllers\Admin\CreditPacksController;
@@ -62,6 +63,8 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::put('/billing/extras', [BillingAdminController::class, 'saveExtras'])->name('admin.billing.extras'); // 30b
     Route::post('/billing/payments/{payment}/chargeback', [BillingAdminController::class, 'chargeback'])->name('admin.billing.chargeback');
     Route::get('/billing/failed', [BillingAdminController::class, 'queue'])->name('admin.billing.failed');
+    Route::get('/billing/bank-transfers', [BankTransfersController::class, 'index'])->name('admin.billing.eft'); // 122.5
+    Route::post('/billing/bank-transfers/{tenant}/not-received', [BankTransfersController::class, 'notReceived'])->name('admin.billing.eft.not-received');
     Route::get('/businesses/{tenant}/billing', [BillingAdminController::class, 'business'])->name('admin.businesses.billing');
     Route::post('/businesses/{tenant}/billing/retry', [BillingAdminController::class, 'retry'])->middleware('throttle:10,1,admin-billing-retry')->name('admin.businesses.billing.retry');
     Route::get('/businesses/{tenant}/invoices/{invoice}', [BillingAdminController::class, 'download'])->name('admin.businesses.invoice');

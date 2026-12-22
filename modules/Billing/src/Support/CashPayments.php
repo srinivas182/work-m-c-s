@@ -82,7 +82,8 @@ final readonly class CashPayments
         if (! $account->exists) { // billing details not saved yet: the person telling us is the contact
             $account->billing_email = (string) ($this->people->contacts([$by])[$by]['email'] ?? '');
         }
-        $account->fill(['eft_sent_at' => now(), 'eft_sent_cents' => $totalCents])->save();
+        // 122.5: the first "I've paid" stands — saying it again doesn't stretch the days the business keeps working.
+        $account->fill(['eft_sent_at' => $account->eft_sent_at ?? now(), 'eft_sent_cents' => $totalCents])->save();
         $business = $this->tenants->find($tenantId);
         $name = $business?->displayName() ?? 'A business';
         $amount = Money::zar($totalCents);

@@ -37,7 +37,7 @@ return [
         'Businesses' => ['admin.businesses.index', 'admin.domains', 'admin.verification', 'admin.support', 'admin.support.settings'],
         'Products' => ['admin.modules', 'admin.packages.index', 'admin.templates', 'admin.ideas', 'admin.features'],
         'Directories' => ['admin.directory', 'admin.influencers'],
-        'Revenue' => ['admin.billing.settings', 'admin.billing.bonuses', 'admin.credits.packs', 'admin.credits.rates', 'admin.payment-methods', 'admin.profitability', 'admin.reconciliation', 'admin.billing.failed'],
+        'Revenue' => ['admin.billing.eft', 'admin.billing.settings', 'admin.billing.bonuses', 'admin.credits.packs', 'admin.credits.rates', 'admin.payment-methods', 'admin.profitability', 'admin.reconciliation', 'admin.billing.failed'],
         'Agents & partners' => ['admin.agents.index', 'admin.agents.commission', 'admin.agents.payouts', 'admin.funding'],
         'Marketing site' => ['admin.site', 'admin.guides', 'admin.help', 'admin.languages'],
         'Messaging & AI' => ['admin.providers', 'admin.call-numbers', 'admin.ai'],

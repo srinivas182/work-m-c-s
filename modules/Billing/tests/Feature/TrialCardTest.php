@@ -144,7 +144,9 @@ it('cancels a trial before it’s paid: nothing charged, closes when the trial e
 
 it('lets WURK’s staff switch trial cards and every-feature trials', function () {
     $staff = $this->staffWithRole('finance', 'money@wurk.co.za');
-    $this->actingAs($staff)->get($this->admin('/billing/settings'))->assertInertia(fn (Assert $p) => $p->where('trials', ['card' => true, 'all_features' => true]));
+    $this->actingAs($staff)->get($this->admin('/billing/settings'))->assertInertia(fn (Assert $p) => $p->where('trials', ['card' => true, 'all_features' => true, 'one_per_person' => true]));
     $this->actingAs($staff)->put($this->admin('/billing/trials'), ['card' => false, 'all_features' => false])->assertSessionHasNoErrors();
-    expect(app(BillingSettings::class)->trials())->toBe(['card' => false, 'all_features' => false]);
+    expect(app(BillingSettings::class)->trials())->toBe(['card' => false, 'all_features' => false, 'one_per_person' => true]);
+    $this->actingAs($staff)->put($this->admin('/billing/trials'), ['card' => false, 'all_features' => false, 'one_per_person' => false])->assertSessionHasNoErrors();
+    expect(app(BillingSettings::class)->trials()['one_per_person'])->toBeFalse(); // 122.5: test servers
 });

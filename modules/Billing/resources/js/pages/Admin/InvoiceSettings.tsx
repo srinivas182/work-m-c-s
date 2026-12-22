@@ -22,9 +22,10 @@ interface Props {
     restrict_from_day: number;
     suspend_on_day: number;
     prepaid_grace_days: number;
+    eft_grace_days: number;
   };
   refundDays: number;
-  trials: { card: boolean; all_features: boolean };
+  trials: { card: boolean; all_features: boolean; one_per_person: boolean };
   extras: Extras;
 }
 
@@ -236,6 +237,22 @@ function TrialSettings({ trials }: { trials: Props['trials'] }) {
               </span>
             </span>
           </label>
+          <label className="flex items-start gap-3 text-sm">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={form.data.one_per_person}
+              onChange={(e) => form.setData('one_per_person', e.target.checked)}
+            />
+            <span>
+              <span className="font-medium">{__('One free trial per person')}</span>
+              <span className="text-fg-muted block">
+                {__(
+                  'A second business with the same email or mobile number starts unpaid. Switch off on a test server so testers can sign up as often as they like.',
+                )}
+              </span>
+            </span>
+          </label>
           <Button type="submit" variant="secondary" className="w-fit" loading={form.processing}>
             {__('Save trial settings')}
           </Button>
@@ -259,6 +276,7 @@ export default function InvoiceSettings({
     restrict_from_day: dunning.restrict_from_day,
     suspend_on_day: dunning.suspend_on_day,
     prepaid_grace_days: dunning.prepaid_grace_days,
+    eft_grace_days: dunning.eft_grace_days,
     refund_days: refundDays,
   });
   const submit = (e: FormEvent) => {
@@ -377,6 +395,18 @@ export default function InvoiceSettings({
                 min="0"
                 value={form.data.prepaid_grace_days}
                 onChange={(e) => form.setData('prepaid_grace_days', Number(e.target.value))}
+              />
+            </Field>
+            <Field
+              label={__('Bank transfer: days a business keeps working after saying it paid')}
+              error={(errors as Record<string, string | undefined>).eft_grace_days}
+            >
+              <Input
+                type="number"
+                min="0"
+                max="14"
+                value={form.data.eft_grace_days}
+                onChange={(e) => form.setData('eft_grace_days', Number(e.target.value))}
               />
             </Field>
             <Field

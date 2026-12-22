@@ -14,6 +14,7 @@ use Tests\Support\FakeOtpChannel;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Audit\Models\PlatformAuditEvent;
+use Wurk\Billing\Support\BillingSettings;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Identity\Models\Identity;
 use Wurk\Onboarding\Models\Signup;
@@ -110,6 +111,22 @@ it('gives each email or number one free trial; a second business starts unpaid a
     expect(TenantSubscription::query()->find($second->id)->status)->toBe('pending_payment')
         ->and(DB::table('trial_claims')->count())->toBe(1);
     $this->get($this->app('/glow-salon-two'))->assertRedirect(route('tenant.billing', ['tenant' => 'glow-salon-two']));
+});
+
+it('gives a repeat trial when HQ switches off one trial per person (test servers)', function () {
+    app(BillingSettings::class)->setTrials(['card' => false, 'all_features' => false, 'one_per_person' => false], null);
+    signUpTo($this);
+    goLive($this);
+    $this->post($this->app('/sign-out'));
+    $this->travel(2)->minutes();
+
+    signUpTo($this, handle: 'glow-salon-two');
+    goLive($this)->assertRedirect('/signup/done/glow-salon-two');
+
+    $second = Tenant::query()->where('handle', 'glow-salon-two')->firstOrFail();
+    expect(TenantSubscription::query()->find($second->id)->status)->toBe('trial')
+        ->and(DB::table('trial_claims')->count())->toBe(1) // the latest business that used it
+        ->and(DB::table('trial_claims')->value('tenant_id'))->toBe($second->id);
 });
 
 it('never creates two businesses when finish is pressed twice', function () {

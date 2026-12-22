@@ -284,7 +284,8 @@ final class SignupController
             }
 
             if ($subscription['status'] === 'trial') {
-                DB::table('trial_claims')->insert(['fingerprint' => $locked->fingerprint, 'tenant_id' => $tenant->tenantId(), 'claimed_at' => now()]);
+                // The latest business that used it (122.5: a repeat trial is possible when HQ allows it).
+                DB::table('trial_claims')->updateOrInsert(['fingerprint' => $locked->fingerprint], ['tenant_id' => $tenant->tenantId(), 'claimed_at' => now()]);
             }
             $locked->update(['completed_at' => now(), 'tenant_id' => $tenant->tenantId(), 'data' => [...$locked->data, 'identity_id' => $identityId]]);
             $this->audit->record('signup.completed', 'tenant', $tenant->tenantId(), ['package_id' => $d['package_id'], 'period' => $d['period'], 'status' => $subscription['status']], ['platform' => true, 'actor_id' => $identityId]);
@@ -329,6 +330,10 @@ final class SignupController
             'shortcut' => $site.'/admin',
             'backOffice' => $office.'?welcome=1',
             'designed' => ! empty($signup->data['template']) && empty($signup->data['claim_tenant_id']),
+            // 122.5: the design they chose, shown in a browser frame (their live site can't be framed).
+            'preview' => ! empty($signup->data['template']) && empty($signup->data['claim_tenant_id'])
+                ? '/templates/'.rawurlencode((string) $signup->data['template']).'/preview?embed=1&style='.rawurlencode((string) ($signup->data['style'] ?? '')).'&name='.rawurlencode($tenant->displayName())
+                : null,
             'trialEnds' => ($sub['status'] ?? '') === 'trial' ? $sub['trial_ends_at'] : null,
             'payFirst' => ($sub['status'] ?? '') !== 'trial' ? $office.'/settings/billing' : null,
             'steps' => [
@@ -448,6 +453,11 @@ final class SignupController
 
     private function trialClaimed(string $fingerprint): bool
     {
+        // 122.5: HQ can let the same person try again (test servers: Admin → Invoice settings → Free trials).
+        if (! (bool) (((array) app(PlatformSettings::class)->get('trials', []))['one_per_person'] ?? true)) {
+            return false;
+        }
+
         return DB::table('trial_claims')->where('fingerprint', $fingerprint)->exists();
     }
 

@@ -6,6 +6,8 @@ export interface NavigationItem {
   icon: string;
   section: string;
   active: boolean;
+  /** Things waiting on someone (122.5), shown as a small number; null = nothing. */
+  count?: number | null;
 }
 
 export interface SharedProps extends Record<string, unknown> {

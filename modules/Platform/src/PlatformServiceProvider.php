@@ -22,6 +22,7 @@ use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\LoyaltyCards;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
@@ -49,6 +50,7 @@ use Wurk\Platform\I18n\StoreAwareLoader;
 use Wurk\Platform\Modules\ModuleRegistry;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Navigation\NavigationBuilder;
+use Wurk\Platform\Navigation\RegisteredMenuCounts;
 use Wurk\Platform\Support\AssistantRegistry;
 use Wurk\Platform\Support\AudienceFiltersRegistry;
 use Wurk\Platform\Support\AudienceRegistry;
@@ -100,6 +102,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
         $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins
         $this->app->singleton(ReadySteps::class, ReadyStepsRegistry::class); // 115.1: "Get your business ready"
+        $this->app->singleton(MenuCounts::class, RegisteredMenuCounts::class); // 122.5
         $this->app->singleton(GlobalSearch::class, GlobalSearchRegistry::class); // 99: the top bar's search
         $this->app->singleton(MoneyFinders::class, MoneyFindersRegistry::class); // 87: money waiting to be found
         $this->app->singleton(NeedsYouNow::class, NeedsYouRegistry::class); // 26.3: Home's "Needs you now"
