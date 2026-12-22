@@ -26,12 +26,14 @@ final readonly class Subscriptions
         }
 
         $before = TenantSubscription::query()->find($tenantId);
+        $keep = $before !== null && in_array($before->status, ['pending_payment', 'trial'], true);
         $subscription = TenantSubscription::query()->updateOrCreate(['tenant_id' => $tenantId], [
             'package_id' => $package->id,
             'package_version_id' => $version->id,
-            'status' => $version->trial_days > 0 && $before === null ? 'trial' : 'active',
+            // 122.7: changing an unpaid or trial business's package keeps it unpaid or on its trial (never "paid" for free).
+            'status' => $keep ? $before->status : ($version->trial_days > 0 && $before === null ? 'trial' : 'active'),
             'started_at' => now(),
-            'trial_ends_at' => $version->trial_days > 0 && $before === null ? now()->addDays($version->trial_days) : null,
+            'trial_ends_at' => $keep ? $before->trial_ends_at : ($version->trial_days > 0 && $before === null ? now()->addDays($version->trial_days) : null),
         ]);
 
         $this->entitlements->flush();
@@ -41,6 +43,25 @@ final readonly class Subscriptions
         ], ['platform' => true]);
 
         return $subscription;
+    }
+
+    /**
+     * 122.7: move a business to its package's current version (modules, limits; the price from its next payment) —
+     * keeping whether it's on a trial, unpaid or paid.
+     */
+    public function moveToLatest(string $tenantId): bool
+    {
+        $sub = TenantSubscription::query()->with('package')->find($tenantId);
+        $latest = $sub?->package?->current_version_id;
+        if ($sub === null || $latest === null || $sub->package_version_id === $latest) {
+            return false;
+        }
+        $from = $sub->package_version_id;
+        $sub->update(['package_version_id' => $latest]);
+        $this->entitlements->flush();
+        $this->audit->record('subscription.moved_to_latest', 'tenant', $tenantId, ['from' => $from, 'to' => $latest], ['platform' => true]);
+
+        return true;
     }
 
     public function override(string $tenantId, string $moduleKey, ?bool $granted, string $reason, ?string $by): void

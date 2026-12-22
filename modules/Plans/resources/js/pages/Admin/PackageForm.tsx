@@ -176,7 +176,7 @@ export default function PackageForm({
           title={pkg ? pkg.name : 'New package'}
           eyebrow={pkg ? `Version ${pkg.version}` : undefined}
           description={__(
-            'Changing prices, limits or modules saves a new version. Businesses already on this package keep their current terms.',
+            'Changing prices, limits or modules saves a new version, and every business on this package gets it: modules and limits at once, the price from their next payment.',
           )}
           actions={
             pkg &&
@@ -461,6 +461,29 @@ export default function PackageForm({
               ))}
             </TableBody>
           </Table>
+        )}
+        {canManage && pkg && versions.slice(1).some((v) => v.subscribers > 0) && (
+          // 122.7: a package change keeps existing businesses on their version; this moves them on, on purpose.
+          <div className="border-warning-6 bg-warning-2 grid gap-2 rounded-xl border p-4 text-sm">
+            <p>
+              {`${versions.slice(1).reduce((n, v) => n + v.subscribers, 0)} business(es) are on older versions of this package and don’t get its current modules and limits.`}
+            </p>
+            <Button
+              type="button"
+              variant="secondary"
+              className="w-fit"
+              onClick={() => {
+                if (
+                  window.confirm(
+                    'Move every business on an older version to the current one? They get its modules and limits now, and its price from their next payment.',
+                  )
+                )
+                  router.post(`/packages/${pkg.id}/move-to-latest`, {}, { preserveScroll: true });
+              }}
+            >
+              {__('Move them all to the current version')}
+            </Button>
+          </div>
         )}
       </form>
     </AppShell>

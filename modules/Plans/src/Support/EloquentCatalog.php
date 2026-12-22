@@ -326,6 +326,12 @@ final readonly class EloquentCatalog implements Catalog
         $this->audit->record('subscription.resumed', 'tenant', $tenantId, ['by' => $by], ['platform' => true]);
     }
 
+    public function repriceAddon(string $moduleKey, int $monthlyCents): int
+    {
+        return SubscriptionAddon::query()->where('module_key', $moduleKey)->where('monthly_cents', '!=', $monthlyCents)
+            ->where(fn ($q) => $q->whereNull('ends_at')->orWhere('ends_at', '>', now()))->update(['monthly_cents' => $monthlyCents]);
+    }
+
     public function addAddon(string $tenantId, string $moduleKey, ?string $by): void
     {
         $price = $this->extras->addonPrice($moduleKey);

@@ -39,6 +39,8 @@ final class BusinessPlanController
                 'trial_ends_at' => $subscription->trial_ends_at?->toIso8601String(),
                 'trial_days' => (int) ($subscription->version?->trial_days ?: 14),
                 'latest' => $subscription->package?->current_version_id === $subscription->package_version_id,
+                // 122.7: what the current version has that this business's version doesn't.
+                'missing' => array_values(array_diff((array) ($subscription->package?->currentVersion->modules ?? []), (array) ($subscription->version->modules ?? []))),
             ],
             'packages' => Package::query()->where('status', 'active')->orderBy('display_order')->get(['id', 'name'])->toArray(),
             'modules' => array_map(fn (array $m, string $key) => [
@@ -75,6 +77,15 @@ final class BusinessPlanController
         $this->subscriptions->override($tenant, $data['module'], $granted, (string) ($data['reason'] ?? ''), (string) $request->user()?->getAuthIdentifier());
 
         return back()->with('status', 'Module access updated.');
+    }
+
+    /** 122.7: this business onto its package's current version. */
+    public function moveToLatest(string $tenant): RedirectResponse
+    {
+        Gate::authorize('packages.manage');
+        abort_if($this->directory->find($tenant) === null, 404);
+
+        return back()->with('status', $this->subscriptions->moveToLatest($tenant) ? 'Moved to the current version of its package.' : 'Already on the current version.');
     }
 
     /**

@@ -38,7 +38,7 @@ final class AccessServiceProvider extends ModuleServiceProvider
         $this->app->singleton(TeamDirectory::class, MemberCount::class);
         $this->app->singleton(SeatPolicy::class, MemberCount::class);
         $this->app->singleton(PermissionRegistry::class);
-        $this->app->singleton(AccessManager::class);
+        $this->app->scoped(AccessManager::class); // 122.7: memo is per request; a singleton outlived it under Octane
     }
 
     /**

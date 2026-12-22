@@ -122,6 +122,9 @@ interface Catalog
      */
     public function addAddon(string $tenantId, string $moduleKey, ?string $by): void;
 
+    /** 122.7: HQ changed an add-on's price — every business with it pays the new price from its next payment. Returns how many. */
+    public function repriceAddon(string $moduleKey, int $monthlyCents): int;
+
     /** Removes an add-on at the end of the period it's paid for (now during a trial). Returns when it goes. */
     public function removeAddon(string $tenantId, string $moduleKey, ?string $by): ?\DateTimeInterface;
 

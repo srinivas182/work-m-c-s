@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Badge } from '@/design-system/components/badge';
@@ -44,6 +44,7 @@ interface Props {
     trial_ends_at: string | null;
     trial_days: number;
     latest: boolean;
+    missing: string[];
   } | null;
   packages: { id: string; name: string }[];
   modules: ModuleRow[];
@@ -158,6 +159,31 @@ export default function BusinessPlan({
               )}
             </CardDescription>
           </CardHeader>
+          {canManage && subscription && !subscription.latest && (
+            <CardContent>
+              <div className="border-warning-6 bg-warning-2 grid gap-2 rounded-xl border p-3 text-sm">
+                <p>
+                  {subscription.missing.length > 0
+                    ? `This business is on an older version of ${subscription.package} without: ${subscription.missing.map((k) => modules.find((m) => m.key === k)?.name ?? k).join(', ')}.`
+                    : `This business is on an older version of ${subscription.package}.`}
+                </p>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="w-fit"
+                  onClick={() =>
+                    router.post(
+                      `/businesses/${business.id}/plan/latest`,
+                      {},
+                      { preserveScroll: true },
+                    )
+                  }
+                >
+                  {__('Move to the current version')}
+                </Button>
+              </div>
+            </CardContent>
+          )}
           {canManage && (
             <CardContent>
               <form

@@ -96,9 +96,17 @@ export default function Modules({ modules, canManage }: { modules: Module[]; can
                       checked={m.on}
                       disabled={!canManage}
                       aria-label={`${m.name}: ${m.on ? __('on') : __('off')}`}
-                      onCheckedChange={(on) =>
-                        router.put(`/modules/${m.key}`, { on }, { preserveScroll: true })
-                      }
+                      onCheckedChange={(on) => {
+                        // 122.7: switching a module off hides it from every business at once — say so first.
+                        if (
+                          !on &&
+                          !window.confirm(
+                            `Switch ${m.name} off for EVERY business? ${m.businesses} business(es) lose its menu and pages straight away, even when their package includes it. Nothing is deleted; switching it on brings it back.`,
+                          )
+                        )
+                          return;
+                        router.put(`/modules/${m.key}`, { on }, { preserveScroll: true });
+                      }}
                     />
                   </td>
                 </tr>

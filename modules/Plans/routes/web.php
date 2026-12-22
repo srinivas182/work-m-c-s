@@ -19,10 +19,12 @@ Route::domain((string) config('wurk.domains.admin'))
         Route::post('/packages/standard', [PackagesController::class, 'standard'])->name('packages.standard');
         Route::get('/packages/{package}', [PackagesController::class, 'edit'])->name('packages.edit');
         Route::put('/packages/{package}', [PackagesController::class, 'update'])->name('packages.update');
+        Route::post('/packages/{package}/move-to-latest', [PackagesController::class, 'moveToLatest'])->name('packages.move-to-latest'); // 122.7
         Route::post('/packages/{package}/archive', [PackagesController::class, 'archive'])->name('packages.archive');
 
         Route::get('/businesses/{tenant}/plan', [BusinessPlanController::class, 'show'])->name('businesses.plan');
         Route::put('/businesses/{tenant}/plan', [BusinessPlanController::class, 'assign'])->name('businesses.plan.assign');
         Route::post('/businesses/{tenant}/plan/modules', [BusinessPlanController::class, 'override'])->name('businesses.plan.override');
+        Route::post('/businesses/{tenant}/plan/latest', [BusinessPlanController::class, 'moveToLatest'])->name('businesses.plan.latest'); // 122.7
         Route::post('/businesses/{tenant}/plan/trial', [BusinessPlanController::class, 'giveTrial'])->name('businesses.plan.trial'); // 122.5
     });
