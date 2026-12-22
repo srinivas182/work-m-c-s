@@ -50,5 +50,6 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'
     Route::post('/cart/price', [PublicCheckoutController::class, 'price'])->middleware('throttle:shop-read')->name('price');
     Route::post('/cart/shipping', [PublicCheckoutController::class, 'shipping'])->middleware('throttle:shop-read')->name('shipping');
     Route::post('/cart/checkout', [PublicCheckoutController::class, 'checkout'])->middleware('throttle:shop-create')->name('checkout');
+    Route::post('/shop/back-in-stock', [PublicCheckoutController::class, 'backInStock'])->middleware('throttle:shop-create')->name('back-in-stock'); // 123.5
     Route::get('/order/{order}', [PublicCheckoutController::class, 'order'])->middleware(['signed', 'throttle:shop-read'])->name('order');
 });

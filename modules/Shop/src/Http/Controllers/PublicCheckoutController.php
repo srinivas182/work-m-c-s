@@ -22,12 +22,14 @@ use Wurk\Shop\Models\Order;
 use Wurk\Shop\Models\OrderItem;
 use Wurk\Shop\Models\Product;
 use Wurk\Shop\Models\ShopSettings;
+use Wurk\Shop\Models\StockAlert;
 use Wurk\Shop\Models\Variant;
 use Wurk\Shop\Support\BranchStock;
 use Wurk\Shop\Support\CheckoutProblem;
 use Wurk\Shop\Support\OrderMessages;
 use Wurk\Shop\Support\OrderPayments;
 use Wurk\Shop\Support\OrderPlacer;
+use Wurk\Shop\Support\PriceBreaks;
 use Wurk\Shop\Support\ShopParcels;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\CurrentTenant;
@@ -50,6 +52,14 @@ final class PublicCheckoutController
             $variants = Variant::query()->whereIn('id', array_column($data['lines'], 'variant'))->get()->keyBy('id');
             $products = Product::query()->whereIn('id', $variants->pluck('product_id'))->where('status', 'published')->get()->keyBy('id');
             $lines = [];
+            // 123.3: how many of each product, for "buy more, pay less" (every choice of a product counts).
+            $perProduct = [];
+            foreach ($data['lines'] as $line) {
+                $v = $variants[$line['variant']] ?? null;
+                if ($v !== null) {
+                    $perProduct[$v->product_id] = ($perProduct[$v->product_id] ?? 0) + (int) $line['quantity'];
+                }
+            }
             foreach ($data['lines'] as $line) {
                 $v = $variants[$line['variant']] ?? null;
                 $p = $v !== null ? ($products[$v->product_id] ?? null) : null;
@@ -57,8 +67,11 @@ final class PublicCheckoutController
                     continue; // gone: dropped from the cart
                 }
                 $at = $stock->at($v, $branch); // in stock at this branch (null = not tracked)
-                $lines[] = ['variant' => $v->id, 'name' => $p->name, 'label' => $v->label, 'slug' => $p->slug, 'photo' => ($p->photos ?? [])[0] ?? null,
-                    'unit_cents' => $stock->priceAt($v, $branch), 'quantity' => (int) $line['quantity'], 'available' => $at === null ? OrderPlacer::MAX_QUANTITY : max(0, $at)];
+                $base = $stock->priceAt($v, $branch);
+                $lines[] = ['variant' => $v->id, 'name' => $p->name, 'label' => $v->label, 'slug' => $p->slug, 'photo' => $v->photo ?? ($p->photos ?? [])[0] ?? null,
+                    'unit_cents' => PriceBreaks::unit($base, $p->price_breaks, $perProduct[$p->id] ?? 0), 'was_cents' => $base,
+                    'break_percent' => PriceBreaks::percentFor($p->price_breaks, $perProduct[$p->id] ?? 0),
+                    'quantity' => (int) $line['quantity'], 'available' => $at === null ? OrderPlacer::MAX_QUANTITY : max(0, $at)];
             }
             $s = ShopSettings::query()->find($this->context->id());
             $subtotal = array_sum(array_map(fn ($l) => $l['unit_cents'] * $l['quantity'], $lines));
@@ -162,6 +175,29 @@ final class PublicCheckoutController
     }
 
     /** Only for an active business whose package includes the shop. */
+    /** 123.5: "Tell me when it's back" — an email or a mobile number for one sold-out choice; asked twice counts once. */
+    public function backInStock(Request $request, string $handle): JsonResponse
+    {
+        return $this->within($handle, function () use ($request): JsonResponse {
+            $data = $request->validate(['variant' => ['required', 'string', 'max:40'], 'contact' => ['required', 'string', 'max:190']]);
+            $variant = Variant::query()->whereKey((string) $data['variant'])->first();
+            $product = $variant === null ? null : Product::query()->where('status', 'published')->whereKey($variant->product_id)->first();
+            if ($variant === null || $product === null) {
+                return new JsonResponse(['message' => 'That item isn’t available any more.'], 422);
+            }
+            $contact = trim((string) $data['contact']);
+            $email = filter_var($contact, FILTER_VALIDATE_EMAIL) !== false ? mb_strtolower($contact) : null;
+            $digits = (string) preg_replace('/\D/', '', $contact);
+            $phone = $email === null && strlen($digits) >= 9 && strlen($digits) <= 15 ? (str_starts_with($digits, '0') ? '+27'.substr($digits, 1) : '+'.$digits) : null;
+            if ($email === null && $phone === null) {
+                return new JsonResponse(['message' => 'Enter an email address or a mobile number.'], 422);
+            }
+            StockAlert::query()->firstOrCreate(['variant_id' => $variant->id, 'email' => $email, 'phone' => $phone, 'notified_at' => null]);
+
+            return new JsonResponse(['ok' => true]);
+        });
+    }
+
     private function within(string $handle, \Closure $fn): JsonResponse
     {
         $tenant = $this->tenants->findByHandle($handle);

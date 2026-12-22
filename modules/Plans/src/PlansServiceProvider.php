@@ -96,7 +96,8 @@ final class PlansServiceProvider extends ModuleServiceProvider
         Gate::define('use-module', function (?Authenticatable $user, string $module): bool {
             $context = $this->app->make(TenantContext::class);
 
-            return $context->has() && $this->app->make(Entitlements::class)->entitled($context->id(), $module);
+            // 123.1: "marketing|shop" — any one of them.
+            return $context->has() && collect(explode('|', $module))->contains(fn (string $m) => $this->app->make(Entitlements::class)->entitled($context->id(), $m));
         });
     }
 }

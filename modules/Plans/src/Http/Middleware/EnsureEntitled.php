@@ -24,9 +24,11 @@ final readonly class EnsureEntitled
 
     public function handle(Request $request, Closure $next, string $module): Response
     {
-        if ($this->context->has() && ! $this->entitlements->entitled($this->context->id(), $module)) {
+        // 123.1: "marketing|shop" — any one of them is enough (coupons come with selling or with marketing).
+        $any = explode('|', $module);
+        if ($this->context->has() && ! collect($any)->contains(fn (string $m) => $this->entitlements->entitled($this->context->id(), $m))) {
             return Inertia::render('Plans::NotIncluded', [
-                'module' => $this->catalogue->all()[$module]['name'] ?? $module,
+                'module' => $this->catalogue->all()[$any[0]]['name'] ?? $any[0],
                 // Sprint 107: straight to Billing → Change package, for whoever may change it; others are told who can.
                 'upgrade' => Route::has('tenant.billing') && Gate::allows('billing.manage')
                     ? route('tenant.billing', ['tenant' => $this->context->current()->handle()]).'#change'

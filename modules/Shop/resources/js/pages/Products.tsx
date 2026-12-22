@@ -22,6 +22,8 @@ interface VariantRow {
   id?: string;
   values: Record<string, string>;
   sku: string | null;
+  /** 123.6: this choice's photo (one of the product's own). */
+  photo?: string | null;
   price_cents: number;
   compare_at_cents: number | null;
   stock: number | null;
@@ -37,6 +39,10 @@ interface ProductRow {
   name: string;
   slug: string;
   description: string | null;
+  /** 123.6: a line or two beside the price. */
+  summary?: string | null;
+  /** 123.6: buy more, pay less. */
+  price_breaks?: { min: number; percent: number }[];
   category_id: string | null;
   status: 'draft' | 'published';
   options: string[];
@@ -116,6 +122,8 @@ function Editor({
   const form = useForm({
     name: product?.name ?? '',
     description: product?.description ?? '',
+    summary: product?.summary ?? '',
+    price_breaks: product?.price_breaks ?? [],
     category_id: product?.category_id ?? '',
     status: product?.status ?? 'draft',
     options: product?.options ?? [],
@@ -210,7 +218,18 @@ function Editor({
               </select>
             </Field>
           </div>
-          <Field label={__('Description')} error={errors.description}>
+          <Field
+            label={__('Short description')}
+            hint={__('One or two lines beside the price — what it is and why people love it.')}
+            error={errors.summary}
+          >
+            <Input
+              maxLength={300}
+              value={form.data.summary}
+              onChange={(e) => form.setData('summary', e.target.value)}
+            />
+          </Field>
+          <Field label={__('Full description')} error={errors.description}>
             <textarea
               className="border-border bg-bg min-h-24 w-full rounded-md border p-3 text-sm"
               maxLength={5000}
@@ -389,6 +408,28 @@ function Editor({
                     onChange={(e) => setVariant(i, { sku: e.target.value })}
                   />
                 </Field>
+                {form.data.variants.length > 1 && form.data.photos.length > 1 && (
+                  <Field
+                    label={__('Photo for this choice')}
+                    hint={__('Shown when a customer picks it (e.g. the red one).')}
+                  >
+                    {(control) => (
+                      <select
+                        {...control}
+                        className={selectClass}
+                        value={v.photo ?? ''}
+                        onChange={(e) => setVariant(i, { photo: e.target.value || null })}
+                      >
+                        <option value="">{__('The main photo')}</option>
+                        {form.data.photos.map((src, n) => (
+                          <option key={src} value={src}>
+                            {`Photo ${n + 1}`}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </Field>
+                )}
                 {form.data.variants.length > 1 && (
                   <fieldset className="grid gap-3 sm:col-span-2 sm:grid-cols-4">
                     <legend className="text-sm font-medium">
@@ -514,6 +555,85 @@ function Editor({
                 }
               >
                 {__('Add a variant')}
+              </Button>
+            )}
+          </fieldset>
+          <fieldset className="grid gap-3">
+            <legend className="mb-1 text-sm font-medium">
+              {__('Buy more, pay less (optional)')}
+            </legend>
+            <p className="text-fg-muted text-sm">
+              {__(
+                'Money off each item when a customer buys several (any colours and sizes count). Shown on the product page and taken off in the cart.',
+              )}
+            </p>
+            {form.data.price_breaks.map((b, n) => (
+              <div key={n} className="flex flex-wrap items-end gap-3">
+                <Field label={__('From (items)')} error={errors[`price_breaks.${n}.min`]}>
+                  <Input
+                    type="number"
+                    min={2}
+                    className="w-28"
+                    value={b.min}
+                    onChange={(e) =>
+                      form.setData(
+                        'price_breaks',
+                        form.data.price_breaks.map((x, k) =>
+                          k === n ? { ...x, min: Number(e.target.value) } : x,
+                        ),
+                      )
+                    }
+                  />
+                </Field>
+                <Field label={__('% off each')} error={errors[`price_breaks.${n}.percent`]}>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={90}
+                    className="w-28"
+                    value={b.percent}
+                    onChange={(e) =>
+                      form.setData(
+                        'price_breaks',
+                        form.data.price_breaks.map((x, k) =>
+                          k === n ? { ...x, percent: Number(e.target.value) } : x,
+                        ),
+                      )
+                    }
+                  />
+                </Field>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  onClick={() =>
+                    form.setData(
+                      'price_breaks',
+                      form.data.price_breaks.filter((_, k) => k !== n),
+                    )
+                  }
+                >
+                  {__('Remove')}
+                </Button>
+              </div>
+            ))}
+            {form.data.price_breaks.length < 5 && (
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="justify-self-start"
+                onClick={() => {
+                  const last = form.data.price_breaks[form.data.price_breaks.length - 1];
+                  form.setData('price_breaks', [
+                    ...form.data.price_breaks,
+                    last
+                      ? { min: last.min * 2, percent: Math.min(90, last.percent + 5) }
+                      : { min: 5, percent: 10 },
+                  ]);
+                }}
+              >
+                {__('Add a price break')}
               </Button>
             )}
           </fieldset>
@@ -667,6 +787,19 @@ export default function Products({
                     </p>
                   </div>
                   <span className="flex gap-1">
+                    {p.status === 'published' && selling?.shop_url && (
+                      // 123.6: share it on WhatsApp in one tap (status, groups, a customer).
+                      <Button size="sm" variant="ghost" asChild>
+                        <a
+                          href={`https://wa.me/?text=${encodeURIComponent(`${p.name} — ${selling.shop_url}/${p.slug}?ref=whatsapp`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Share ${p.name} on WhatsApp`}
+                        >
+                          {__('Share')}
+                        </a>
+                      </Button>
+                    )}
                     <Button
                       size="sm"
                       variant="secondary"

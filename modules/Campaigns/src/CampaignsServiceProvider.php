@@ -32,7 +32,7 @@ final class CampaignsServiceProvider extends ModuleServiceProvider
     {
         return [
             ['label' => 'Campaigns', 'route' => 'tenant.campaigns', 'icon' => 'message-circle', 'section' => 'Customers', 'permission' => 'campaigns.manage', 'entitlement' => 'marketing', 'order' => 340],
-            ['label' => 'Coupons', 'route' => 'tenant.coupons', 'icon' => 'tag', 'section' => 'Customers', 'permission' => 'campaigns.manage', 'entitlement' => 'marketing', 'order' => 345],
+            ['label' => 'Coupons', 'route' => 'tenant.coupons', 'icon' => 'tag', 'section' => 'Customers', 'permission' => 'campaigns.manage', 'entitlement' => 'marketing|shop', 'order' => 345],
         ];
     }
 

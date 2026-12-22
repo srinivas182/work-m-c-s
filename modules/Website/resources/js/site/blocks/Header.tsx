@@ -1,4 +1,4 @@
-import { ChevronDown, Menu } from 'lucide-react';
+import { ChevronDown, Menu, ShoppingBag } from 'lucide-react';
 import type { BlockDefinition } from '../types';
 
 export interface HeaderProps extends Record<string, unknown> {
@@ -133,6 +133,22 @@ export const Header: BlockDefinition<HeaderProps> = {
             </nav>
           )}
           <div className="flex shrink-0 items-center gap-2">
+            {/* 123.1: once the business sells online, the cart is one tap away on every page, with how many are in it. */}
+            {(site.products?.length ?? 0) > 0 && (
+              <a
+                href={href('/cart')}
+                data-island="cart-count"
+                aria-label="Cart"
+                className="relative grid size-11 place-items-center rounded-[var(--s-radius)] border border-[var(--s-border)] hover:bg-[var(--s-surface)]"
+              >
+                <ShoppingBag className="size-5" aria-hidden />
+                <span
+                  data-count
+                  hidden
+                  className="absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[var(--s-brand)] px-1 text-[11px] leading-none font-bold text-[var(--s-on-brand)]"
+                />
+              </a>
+            )}
             {p.buttonLabel && (
               <a
                 href={href(p.buttonHref)}

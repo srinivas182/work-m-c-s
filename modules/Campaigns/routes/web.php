@@ -22,7 +22,7 @@ Route::tenant(function (): void {
         Route::post('/{campaign}/send', [CampaignsController::class, 'send'])->middleware('throttle:10,10,campaign-send')->name('.send');
         Route::delete('/{campaign}', [CampaignsController::class, 'destroy'])->name('.destroy');
     });
-    Route::middleware(['entitled:marketing', 'permission:campaigns.manage'])->prefix('coupons')->name('tenant.coupons')->group(function (): void {
+    Route::middleware(['entitled:marketing|shop', 'permission:campaigns.manage'])->prefix('coupons')->name('tenant.coupons')->group(function (): void {
         Route::get('/', [CouponsController::class, 'index']);
         Route::post('/', [CouponsController::class, 'store'])->name('.store');
         Route::post('/{coupon}/off', [CouponsController::class, 'switchOff'])->name('.off');
