@@ -15,6 +15,7 @@ use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Plans\Models\Package;
 use Wurk\Plans\Models\TenantSubscription;
+use Wurk\Plans\Support\PlatformModules;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 uses(InteractsWithIdentity::class, InteractsWithShards::class);
@@ -144,8 +145,8 @@ it('lets package managers change a business’s plan and modules from the admin'
 
 it('lets HQ give an unpaid business a free trial, and says why a module is off', function () {
     $package = $this->catalog->create(packageData(['trial_days' => 0]), null);
-    app(\Wurk\Plans\Contracts\Catalog::class)->subscribe($this->glow->id, $package->id, 'monthly', allowTrial: false);
-    app(\Wurk\Plans\Support\PlatformModules::class)->set('reviews', false, null);
+    app(Catalog::class)->subscribe($this->glow->id, $package->id, 'monthly', allowTrial: false);
+    app(PlatformModules::class)->set('reviews', false, null);
     $admin = $this->staffWithRole('super-admin');
     $plan = $this->admin("/businesses/{$this->glow->id}/plan");
 
