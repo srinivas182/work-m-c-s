@@ -12,10 +12,13 @@ interface Props {
   resendUrl: string;
   identifier: string;
   resendAfter: number;
+  /** 122.6: on a test server every code is this. */
+  testCode?: string | null;
 }
 
 export default function Code({
   destination,
+  testCode,
   purpose,
   verifyUrl,
   resendUrl,
@@ -59,6 +62,11 @@ export default function Code({
           {__('We sent a 6-digit code to')}{' '}
           <strong className="text-fg font-semibold">{destination}</strong>
           {__('. It expires in 5 minutes.')}
+          {testCode && (
+            <span className="bg-warning-3 text-warning-11 mt-2 block rounded-lg px-3 py-2 text-sm font-medium">
+              {`Test server: the code is always ${testCode}.`}
+            </span>
+          )}
         </>
       }
       footer={

@@ -138,7 +138,11 @@ When it prints **"WURK is up"**, open `https://<domain>`. ClamAV takes another 1
 scripts/vps admin someone@example.com First Last
 ```
 
-That person signs in at `https://admin.<domain>`. The sign-in code arrives in **Mailpit**: open `https://mailpit.<domain>`, user `wurk`, password from `MAILPIT_UI_AUTH` in `.env`. They then set up MFA. Invite other staff from **Admin → Staff**.
+It asks for their password (twice, never shown). That person signs in at `https://admin.<domain>` with email and password. Reset anyone's password later with `scripts/vps password someone@example.com`. Invite other staff from **Admin → Staff**.
+
+**Codes on the test server (122.6):** every sign-in and sign-up code is **123456** (`WURK_TEST_CODE` in `docker/vps/.env`, added by `scripts/vps up`; never used in production; delete the line and `scripts/vps restart` to send real codes).
+
+**Start testing again from nothing (122.6):** `scripts/vps reset-businesses` takes a backup, then removes every business and every person who isn't WURK staff. HQ staff, settings, providers and payment methods stay, and the standard packages are put back.
 
 **Set up for testing in Admin:**
 

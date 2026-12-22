@@ -70,6 +70,7 @@ export async function signUpBusiness(
   await page.getByLabel(/^First name/).fill('Thandi');
   await page.getByLabel(/^Last name/).fill('Mokoena');
   await page.getByLabel(/^Email or mobile number/).fill(`082${digits}`);
+  await page.getByLabel(/^Choose a password/).fill('sunny days in durban');
   await page.getByRole('button', { name: 'Send my code' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Check it’s you' })).toBeVisible();
   await page

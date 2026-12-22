@@ -25,6 +25,11 @@ final class SignInController
 
     public function show(Request $request): Response
     {
+        // 122.6: a password first (WURK_SIGN_IN_FIRST=password, the default); a code is one tap away.
+        if (config('wurk.identity.sign_in_first') === 'password' && $request->query('with') !== 'code') {
+            return $this->showPassword($request);
+        }
+
         return Inertia::render('Identity::SignIn', [
             'surface' => Surface::of($request),
             'identifier' => $request->session()->get('signin.identifier', ''),
@@ -58,6 +63,7 @@ final class SignInController
             'resendUrl' => route('identity.code.send'),
             'identifier' => $identifier,
             'resendAfter' => (int) config('wurk.identity.otp.resend_after_seconds'),
+            'testCode' => OtpManager::testCode(), // 122.6: test servers say the code
         ]);
     }
 

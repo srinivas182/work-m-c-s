@@ -7,6 +7,7 @@ namespace Wurk\Identity;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
 use Wurk\Identity\Console\CreateIdentityCommand;
+use Wurk\Identity\Console\SetPasswordCommand;
 use Wurk\Identity\Contracts\Accounts;
 use Wurk\Identity\Contracts\Invitations;
 use Wurk\Identity\Contracts\PeopleDirectory;
@@ -60,7 +61,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
         $this->app->make(Router::class)->aliasMiddleware('confirmed', RequireRecentConfirmation::class);
 
         if ($this->app->runningInConsole()) {
-            $this->commands([CreateIdentityCommand::class]);
+            $this->commands([CreateIdentityCommand::class, SetPasswordCommand::class]);
         }
     }
 

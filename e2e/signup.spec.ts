@@ -49,6 +49,7 @@ test('a new owner signs up from the pricing page and lands in their back office'
   await page.getByLabel(/^First name/).fill('Ayanda');
   await page.getByLabel(/^Last name/).fill('Khumalo');
   await page.getByLabel(/^Email or mobile number/).fill(local);
+  await page.getByLabel(/^Choose a password/).fill('sunny days in durban');
   await page.getByRole('button', { name: 'Send my code' }).click();
 
   await expect(page.getByRole('heading', { level: 1, name: 'Check it’s you' })).toBeVisible();

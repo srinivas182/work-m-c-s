@@ -25,6 +25,8 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <!-- The suite was written code-first; SignInFlowTest covers password-first (122.6). -->
+        <env name="WURK_SIGN_IN_FIRST" value="code"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

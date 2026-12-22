@@ -27,6 +27,8 @@ WURK_APP_DOMAIN=127.0.0.1
 WURK_ADMIN_DOMAIN=localhost
 # The whole browser suite signs in and signs up from one IP: room above the production limit of 20 codes/hour.
 WURK_OTP_PER_IP_PER_HOUR=500
+# The browser suite signs in code-first (122.6 made password-first the default).
+WURK_SIGN_IN_FIRST=code
 ENV
 
 export APP_ENV=e2e

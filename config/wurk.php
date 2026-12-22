@@ -99,7 +99,12 @@ return [
     ],
 
     'identity' => [
+        // 122.6: what the sign-in page asks for first — 'password' (a code is one tap away) or 'code'.
+        'sign_in_first' => env('WURK_SIGN_IN_FIRST', 'password'),
         'otp' => [
+            // 122.6, test servers only: every sign-in and sign-up code is this (e.g. 123456), so testers never wait for
+            // email or SMS. Ignored when APP_ENV is production.
+            'test_code' => env('WURK_TEST_CODE'),
             'length' => 6,
             'ttl_seconds' => 300,
             'max_attempts' => 5,
