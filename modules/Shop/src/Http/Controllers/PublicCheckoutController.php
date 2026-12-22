@@ -26,10 +26,12 @@ use Wurk\Shop\Models\StockAlert;
 use Wurk\Shop\Models\Variant;
 use Wurk\Shop\Support\BranchStock;
 use Wurk\Shop\Support\CheckoutProblem;
+use Wurk\Shop\Support\LeftCarts;
 use Wurk\Shop\Support\OrderMessages;
 use Wurk\Shop\Support\OrderPayments;
 use Wurk\Shop\Support\OrderPlacer;
 use Wurk\Shop\Support\PriceBreaks;
+use Wurk\Shop\Support\ShopNumbers;
 use Wurk\Shop\Support\ShopParcels;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\CurrentTenant;
@@ -108,6 +110,7 @@ final class PublicCheckoutController
                 'payment' => ['nullable', 'in:card,offline'],
                 'wallet' => ['nullable', 'array'], 'wallet.pass' => ['required_with:wallet', 'string', 'max:600'], 'wallet.cents' => ['required_with:wallet', 'integer', 'min:1'],
                 'coupon' => ['nullable', 'string', 'max:40'],
+                'cart' => ['nullable', 'string', 'max:40'], 'source' => ['nullable', 'string', 'max:30'], // 124: the saved cart, where they came from
                 'consent' => ['accepted'], 'website' => ['nullable', 'string'],
             ], ['consent.accepted' => 'Please agree to be contacted about your order.']);
             $fulfilling = app(BranchStock::class)->fulfilling($data['fulfilment'], $data['branch'] ?? null);
@@ -126,6 +129,21 @@ final class PublicCheckoutController
 
             $url = URL::signedRoute('shop.public.order', ['handle' => $tenant->handle(), 'order' => $order->id]);
             app(OrderMessages::class)->newOrder($order); // the shop's managers are told straight away
+            // 124: the left cart is answered (no more reminders), and the order is counted with where it came from.
+            $cart = app(LeftCarts::class)->ordered($data['cart'] ?? null, $order->id);
+            $source = ShopNumbers::source($cart->source ?? $data['source'] ?? null);
+            $order->update(['source' => $source, 'cart_id' => $cart?->id]);
+            $numbers = app(ShopNumbers::class);
+            $numbers->bump('orders'); // the shop: one order
+            foreach (OrderItem::query()->where('order_id', $order->id)->pluck('variant_id')->unique() as $variantId) {
+                $numbers->bumpProduct('orders', (string) (Variant::withTrashed()->whereKey((string) $variantId)->value('product_id') ?? '')); // each product in it
+            }
+            $numbers->bumpSource($source, 'orders');
+            if ($order->status === 'paid') { // paid in full from the wallet at once: counted here (no "became paid" change)
+                $numbers->bump('paid');
+                $numbers->bump('revenue_cents', null, $order->total_cents);
+                $numbers->bumpSource($source, 'revenue_cents', $order->total_cents);
+            }
             if ($order->status === 'paid') { // the wallet paid for all of it
                 return new JsonResponse(['placed' => true, 'number' => $order->number, 'total_cents' => $order->total_cents, 'due_cents' => 0, 'order_url' => $url], 201);
             }
@@ -195,6 +213,58 @@ final class PublicCheckoutController
             StockAlert::query()->firstOrCreate(['variant_id' => $variant->id, 'email' => $email, 'phone' => $phone, 'notified_at' => null]);
 
             return new JsonResponse(['ok' => true]);
+        });
+    }
+
+    /** 124.1: the shopper gave their details at checkout — the cart is saved (and remembered for reminders if they agreed). */
+    public function saveCart(Request $request, string $handle): JsonResponse
+    {
+        return $this->within($handle, function () use ($request): JsonResponse {
+            $data = $request->validate(['token' => ['nullable', 'string', 'max:40'], 'lines' => ['required', 'array', 'min:1', 'max:30'],
+                'lines.*.variant' => ['required', 'string', 'max:40'], 'lines.*.quantity' => ['required', 'integer', 'min:1', 'max:'.OrderPlacer::MAX_QUANTITY],
+                'name' => ['nullable', 'string', 'max:120'], 'email' => ['nullable', 'email', 'max:190'], 'phone' => ['nullable', 'string', 'max:30'],
+                'remind' => ['boolean'], 'source' => ['nullable', 'string', 'max:30']]);
+            $phone = ($p = trim((string) ($data['phone'] ?? ''))) === '' ? null : $p;
+            $token = app(LeftCarts::class)->save($data['token'] ?? null, array_values(array_map(fn ($l) => ['variant' => (string) $l['variant'], 'quantity' => (int) $l['quantity']], $data['lines'])),
+                $data['name'] ?? null, $data['email'] ?? null, $phone, (bool) ($data['remind'] ?? false), $data['source'] ?? null);
+
+            return new JsonResponse(['token' => $token]);
+        });
+    }
+
+    /** 124.1: a reminder's link puts the cart back in this browser (any device). */
+    public function resumeCart(string $handle, string $token): JsonResponse
+    {
+        return $this->within($handle, fn (): JsonResponse => ($lines = app(LeftCarts::class)->resume($token)) === null
+            ? new JsonResponse(['message' => 'That cart has already been ordered or has expired.'], 404)
+            : new JsonResponse(['lines' => $lines]));
+    }
+
+    /** 124.2: "Stop these reminders" — one tap, no sign-in. */
+    public function stopReminders(string $handle, string $token): Response
+    {
+        $tenant = $this->tenants->findByHandle($handle) ?? abort(404);
+        $this->context->run($tenant, fn () => app(LeftCarts::class)->stop($token));
+
+        return response(view('shop::public.reminders-stopped', ['business' => $tenant->displayName(), 'site' => '/']));
+    }
+
+    /** 124.4/124.5: a product viewed or added to a cart, and a visit's source — counts only, nothing about the person. */
+    public function event(Request $request, string $handle): JsonResponse
+    {
+        return $this->within($handle, function () use ($request): JsonResponse {
+            $data = $request->validate(['type' => ['required', 'in:view,add,visit'], 'slug' => ['nullable', 'string', 'max:120'], 'source' => ['nullable', 'string', 'max:30']]);
+            $numbers = app(ShopNumbers::class);
+            if ($data['type'] === 'visit') {
+                $numbers->bumpSource($data['source'] ?? null, 'visits');
+            } else {
+                $product = Product::query()->where('slug', (string) ($data['slug'] ?? ''))->where('status', 'published')->value('id');
+                if ($product !== null) {
+                    $numbers->bump($data['type'] === 'view' ? 'views' : 'adds', (string) $product);
+                }
+            }
+
+            return new JsonResponse(null, 204);
         });
     }
 

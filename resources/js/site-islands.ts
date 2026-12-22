@@ -891,6 +891,100 @@ const writeCart = (lines: CartLine[]) => {
   document.dispatchEvent(new CustomEvent('wurk-cart')); // 123.1: the header's count follows
 };
 
+/* 124: the saved cart's token, and where this visit came from (kept for the session; only a source name, never a person). */
+const TOKEN_KEY = 'wurk-cart-token';
+const SOURCE_KEY = 'wurk-source';
+const cartToken = (): string | null => {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+};
+const setCartToken = (t: string) => {
+  try {
+    localStorage.setItem(TOKEN_KEY, t);
+  } catch {
+    /* storage blocked */
+  }
+};
+function classifySource(ref: string | null, referrer: string): string {
+  if (ref) return ref.toLowerCase().slice(0, 30);
+  const host = (() => {
+    try {
+      return referrer ? new URL(referrer).hostname : '';
+    } catch {
+      return '';
+    }
+  })();
+  if (host === '' || host === location.hostname) return 'direct';
+  const known: [RegExp, string][] = [
+    [/whatsapp|wa\.me/, 'whatsapp'],
+    [/facebook|fb\.|messenger/, 'facebook'],
+    [/instagram/, 'instagram'],
+    [/google\./, 'google'],
+    [/tiktok/, 'tiktok'],
+    [/(^|\.)(t\.co|x\.com|twitter\.com)$/, 'x'],
+    [/mail/, 'email'],
+  ];
+  return known.find(([re]) => re.test(host))?.[1] ?? 'other';
+}
+const visitSource = (): string | null => {
+  try {
+    return sessionStorage.getItem(SOURCE_KEY);
+  } catch {
+    return null;
+  }
+};
+/** Once per visit, on a business that sells: count where the visitor came from. */
+export function countVisit(doc: Document = document): void {
+  if (!doc.querySelector('[data-island="cart-count"]')) return; // not selling: nothing to count
+  try {
+    if (sessionStorage.getItem(SOURCE_KEY) !== null) return;
+    const source = classifySource(new URLSearchParams(location.search).get('ref'), doc.referrer);
+    sessionStorage.setItem(SOURCE_KEY, source);
+    void fetch('/shop/event', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'visit', source }),
+      keepalive: true,
+    }).catch(() => undefined);
+  } catch {
+    /* storage blocked: not counted */
+  }
+}
+const shopEvent = (type: 'view' | 'add', slug: string) =>
+  void fetch('/shop/event', {
+    method: 'POST',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type, slug }),
+    keepalive: true,
+  }).catch(() => undefined);
+/** 124.1: /cart?resume=TOKEN (a reminder's link) — the saved cart comes back; ?coupon= fills in the code. */
+async function resumeFromLink(): Promise<void> {
+  const q = new URLSearchParams(location.search);
+  const token = q.get('resume');
+  if (!token) return;
+  const r = await fetch(`/cart/saved/${encodeURIComponent(token)}`, {
+    headers: { Accept: 'application/json' },
+  }).catch(() => null);
+  if (r?.ok) {
+    const { lines } = (await r.json()) as { lines: CartLine[] };
+    writeCart(lines);
+    setCartToken(token);
+  }
+  const code = q.get('coupon');
+  if (code) {
+    try {
+      sessionStorage.setItem('wurk-coupon', code);
+    } catch {
+      /* storage blocked */
+    }
+  }
+  q.delete('resume');
+  history.replaceState(null, '', location.pathname + (q.toString() ? `?${q}` : ''));
+}
+
 /** 123.1: the header's cart, with how many things are in it, on every page; kept up to date in this tab and others. */
 function cartCount(root: HTMLElement) {
   const badge = root.querySelector<HTMLElement>('[data-count]');
@@ -1294,6 +1388,8 @@ function addToCart(root: HTMLElement): void {
     if (line) line.quantity = Math.min(50, line.quantity + quantity);
     else cart.push({ variant: v.id, quantity });
     writeCart(cart);
+    const slug = location.pathname.match(/^\/shop\/([a-z0-9-]+)/)?.[1];
+    if (slug) shopEvent('add', slug); // 124.4
     const count = cart.reduce((m, l) => m + l.quantity, 0);
     status.replaceChildren(
       `Added to your cart (${count} item${count === 1 ? '' : 's'}). `,
@@ -1424,7 +1520,6 @@ function productGallery(root: HTMLElement): void {
 function share(root: HTMLElement): void {
   const url = location.origin + location.pathname;
   const title = root.dataset.title ?? document.title;
-  const text = `${title} — ${url}`;
   const link = (href: string, label: string) =>
     el(
       'a',
@@ -1470,10 +1565,14 @@ function share(root: HTMLElement): void {
     items.push(native);
   }
   items.push(
-    link(`https://wa.me/?text=${encodeURIComponent(text)}`, 'WhatsApp'),
-    link(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, 'Facebook'),
+    // 124.5: each network's link says where it was shared, so the owner sees which one brings buyers.
+    link(`https://wa.me/?text=${encodeURIComponent(`${title} — ${url}?ref=whatsapp`)}`, 'WhatsApp'),
     link(
-      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+      `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${url}?ref=facebook`)}`,
+      'Facebook',
+    ),
+    link(
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(`${url}?ref=x`)}&text=${encodeURIComponent(title)}`,
       'X',
     ),
     copy,
@@ -1496,6 +1595,7 @@ function recentlyViewed(root: HTMLElement): void {
   };
   const seen = read();
   if (seen === null) return;
+  shopEvent('view', root.dataset.slug ?? ''); // 124.4: counted for the shop's numbers (no person)
   const me: Seen = {
     slug: root.dataset.slug ?? '',
     name: root.dataset.name ?? '',
@@ -1595,6 +1695,7 @@ async function checkout(root: HTMLElement): Promise<void> {
     return r?.ok ? ((await r.json()) as { lines: Priced[]; checkout: Settings }) : null;
   };
   addFromLink();
+  await resumeFromLink(); // 124.1: a reminder's link puts the saved cart back, on any device
   let data = readCart().length ? await price() : null;
   if (!data || data.lines.length === 0) {
     writeCart([]);
@@ -1809,6 +1910,35 @@ async function checkout(root: HTMLElement): Promise<void> {
   const notes = input('notes', 'text');
   const consent = el('input', { type: 'checkbox', required: true });
   consent.id = id('consent');
+  // 124.1: once they've given a name and a way to reach them, the cart is saved — reminders only if they agree.
+  const remind = el('input', { type: 'checkbox', checked: true });
+  remind.id = id('remind');
+  let saveTimer: number | undefined;
+  const saveCart = () => {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(() => {
+      if (name.value.trim() === '' || (phone.value.trim() === '' && email.value.trim() === ''))
+        return;
+      void fetch('/cart/save', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: cartToken(),
+          lines: readCart(),
+          name: name.value.trim(),
+          phone: phone.value.trim() || null,
+          email: email.value.trim() || null,
+          remind: remind.checked,
+          source: visitSource(),
+        }),
+      })
+        .then((r) => (r.ok ? (r.json() as Promise<{ token: string }>) : null))
+        .then((b) => b?.token && setCartToken(b.token))
+        .catch(() => undefined);
+    }, 800);
+  };
+  for (const f of [name, phone, email]) f.addEventListener('change', saveCart);
+  remind.addEventListener('change', saveCart);
   const trap = el('input', { type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off' });
   const trapWrap = el('div', { class: 'absolute -left-[9999px]' }, trap);
   trapWrap.setAttribute('aria-hidden', 'true');
@@ -1835,6 +1965,14 @@ async function checkout(root: HTMLElement): Promise<void> {
     couponMsg,
   );
   let coupon: { code: string; cents: number } | null = null;
+  try {
+    couponInput.value =
+      new URLSearchParams(location.search).get('coupon') ??
+      sessionStorage.getItem('wurk-coupon') ??
+      '';
+  } catch {
+    /* storage blocked */
+  }
   const itemsCents = (data?.lines ?? []).reduce((sum, l) => sum + l.unit_cents * l.quantity, 0);
   void fetch(`/account/wallet-pass?total=${itemsCents}`, {
     headers: { Accept: 'application/json' },
@@ -2002,6 +2140,16 @@ async function checkout(root: HTMLElement): Promise<void> {
       consent,
       el('label', { htmlFor: consent.id }, 'I agree to be contacted about my order.'),
     ),
+    el(
+      'div',
+      { class: 'flex items-start gap-2' },
+      remind,
+      el(
+        'label',
+        { htmlFor: remind.id },
+        'Remind me about my cart if I don’t finish (you can stop it any time).',
+      ),
+    ),
     trapWrap,
     couponRow,
     walletRow,
@@ -2088,6 +2236,8 @@ async function checkout(root: HTMLElement): Promise<void> {
         wallet: useWallet.checked && wallet ? wallet : null,
         coupon: coupon?.code ?? null,
         consent: consent.checked ? '1' : null,
+        cart: cartToken(),
+        source: visitSource(),
         website: trap.value,
       }),
     }).catch(() => null);
@@ -2477,4 +2627,5 @@ if (typeof document !== 'undefined' && !(window as { __noAutoIslands?: boolean }
   startIslands();
   keepFocusClearOfDock();
   dockAfterFirstScreen();
+  countVisit(); // 124.5: where this visit came from, once (selling businesses only)
 }

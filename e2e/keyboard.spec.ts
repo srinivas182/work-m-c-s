@@ -121,8 +121,12 @@ test('book an appointment with the keyboard', async ({ page }, testInfo) => {
 test('buy something with the keyboard', async ({ page }, testInfo) => {
   const port = new URL(String(testInfo.project.use.baseURL)).port;
   await page.goto(`http://demo-retail-boutique.wurk.test:${port}/shop/linen-summer-dress`);
-  await tabTo(page, page.getByLabel('Choose'));
-  await page.getByLabel('Choose').selectOption({ label: 'M — R899.00' }); // a select changes with the arrow keys
+  await tabTo(page, page.getByRole('radio', { name: 'M', exact: true })); // Sprint 123: size buttons
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('radio', { name: 'M', exact: true })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
   await tabTo(page, page.getByRole('button', { name: 'Add to cart' }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('status')).toContainText('Added to your cart (1 item)');
