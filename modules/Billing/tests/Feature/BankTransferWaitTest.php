@@ -68,12 +68,12 @@ it('lets HQ switch the wait off', function () {
 it('lists the transfers waiting for HQ with a count in the menu, and “not received” locks the business again', function () {
     $list = $this->admin('/billing/bank-transfers');
     $this->actingAs($this->clerk)->get($list)->assertInertia(fn (Assert $p) => $p->component('Billing::Admin/BankTransfers')->where('rows', [])
-        ->where('navigation', fn ($nav) => collect($nav)->firstWhere('label', 'Bank payments to confirm')['count'] === null));
+        ->where('navigation', fn ($nav) => collect($nav)->firstWhere('label', 'Payments to confirm')['count'] === null));
 
     $this->actingAs($this->owner)->post("{$this->billing}/eft-sent", ['amount' => '299']);
     $this->actingAs($this->clerk)->get($list)->assertInertia(fn (Assert $p) => $p
         ->where('rows.0.name', 'Glow Salon')->where('rows.0.reference', 'glow-salon')->where('rows.0.amount_cents', 29900)->where('graceDays', 3)
-        ->where('navigation', fn ($nav) => collect($nav)->firstWhere('label', 'Bank payments to confirm')['count'] === 1));
+        ->where('navigation', fn ($nav) => collect($nav)->firstWhere('label', 'Payments to confirm')['count'] === 1));
 
     $this->actingAs($this->clerk)->post($this->admin("/billing/bank-transfers/{$this->glow->id}/not-received"))->assertSessionHas('status');
     expect(BillingAccount::query()->find($this->glow->id)->eft_sent_at)->toBeNull()

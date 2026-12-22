@@ -94,7 +94,7 @@ final class BillingServiceProvider extends ModuleServiceProvider
             ['label' => 'Billing', 'route' => 'tenant.billing', 'icon' => 'credit-card', 'section' => 'Settings', 'permission' => 'billing.manage', 'order' => 770],
             ['label' => 'Profitability', 'route' => 'admin.profitability', 'icon' => 'bar-chart', 'section' => 'Platform', 'permission' => 'metrics.view', 'order' => 16],
             ['label' => 'Reconciliation', 'route' => 'admin.reconciliation', 'icon' => 'receipt', 'section' => 'Platform', 'permission' => 'costs.manage', 'order' => 17],
-            ['label' => 'Bank payments to confirm', 'route' => 'admin.billing.eft', 'icon' => 'hand-coins', 'section' => 'Platform', 'permission' => 'payments.record-cash', 'order' => 34], // 122.5
+            ['label' => 'Payments to confirm', 'route' => 'admin.billing.eft', 'icon' => 'hand-coins', 'section' => 'Platform', 'permission' => 'payments.record-cash', 'order' => 34], // 122.5
             ['label' => 'Failed payments', 'route' => 'admin.billing.failed', 'icon' => 'triangle-alert', 'section' => 'Platform', 'permission' => 'invoices.view', 'order' => 35],
             ['label' => 'Yearly bonuses', 'route' => 'admin.billing.bonuses', 'icon' => 'gift', 'section' => 'Platform', 'permission' => 'invoices.view', 'order' => 96],
             ['label' => 'Invoice settings', 'route' => 'admin.billing.settings', 'icon' => 'receipt', 'section' => 'Settings', 'permission' => 'invoices.manage', 'order' => 936],
