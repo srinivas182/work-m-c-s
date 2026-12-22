@@ -13,6 +13,8 @@ use Illuminate\Validation\ValidationException;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\LeadBook;
 use Wurk\Platform\Contracts\JobRequests;
+use Wurk\Platform\Contracts\PlatformCredit;
+use Wurk\Tenancy\Contracts\CurrentTenant;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 use Wurk\Website\Mail\EnquiryMail;
@@ -36,7 +38,7 @@ final class QuoteFormController
 
         // Bots fill in every field; people never see this one. Pretend it worked.
         if (trim((string) $request->input('website', '')) !== '') {
-            return $this->thanks($tenant->displayName());
+            return $this->thanks($tenant, null);
         }
 
         $data = $request->validate([
@@ -55,6 +57,7 @@ final class QuoteFormController
             'consent' => ['accepted'],
             'news' => ['nullable'],        // optional, unticked: marketing consent only when ticked
             'lead' => ['nullable', 'in:0,1'], // the form's “open a lead for each reply” setting
+            'intent' => ['nullable', 'in:booking'], // 122.7: a "Book …" button
         ], [
             'phone.required_without' => 'Give a phone number or an email so the business can reply.',
             'email.required_without' => 'Give a phone number or an email so the business can reply.',
@@ -117,12 +120,25 @@ final class QuoteFormController
             Mail::to($notify)->send(new EnquiryMail($tenant->displayName(), $data));
         }
 
-        return $this->thanks($tenant->displayName(), $job);
+        return $this->thanks($tenant, $job, ($data['intent'] ?? null) === 'booking', $data['name']);
     }
 
-    /** @param array{label: string, link: string}|null $job */
-    private function thanks(string $business, ?array $job = null): Response
+    /**
+     * 122.7: the thank-you page in the business's own colour, logo and name (not a plain grey page), worded for what was
+     * sent — a booking request or a quote request — with what happens next.
+     *
+     * @param  array{label: string, link: string}|null  $job
+     */
+    private function thanks(CurrentTenant $tenant, ?array $job, bool $booking = false, string $name = ''): Response
     {
-        return new Response(view('website::enquiry-thanks', ['business' => $business, 'job' => $job])->render());
+        $site = app(TenantContext::class)->run($tenant, fn () => Site::query()->find($tenant->tenantId()));
+        $brand = (string) ($site?->branding['primary'] ?? '');
+
+        return new Response(view('website::enquiry-thanks', [
+            'business' => $tenant->displayName(), 'job' => $job, 'booking' => $booking, 'first' => trim(explode(' ', trim($name))[0] ?? ''),
+            'logo' => $site?->branding['logo'] ?? null, 'favicon' => $site?->branding['favicon'] ?? null,
+            'brand' => preg_match('/^#[0-9a-fA-F]{3,8}$/', $brand) === 1 ? $brand : '#1b1640', // into a style: colours only
+            'credit' => app(PlatformCredit::class)->get(),
+        ])->render());
     }
 }
