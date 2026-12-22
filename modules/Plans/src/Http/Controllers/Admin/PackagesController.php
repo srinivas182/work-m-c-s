@@ -11,6 +11,7 @@ use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Plans\Actions\PackageCatalog;
+use Wurk\Plans\Actions\Subscriptions;
 use Wurk\Plans\Contracts\CreditCostEstimates;
 use Wurk\Plans\Models\Package;
 use Wurk\Plans\Models\PackageVersion;
@@ -91,16 +92,35 @@ final class PackagesController
         ]);
     }
 
+    /** 122.7: everyone on an older version of this package, moved to the current one. */
+    public function moveToLatest(Package $package, Subscriptions $subscriptions): RedirectResponse
+    {
+        Gate::authorize('packages.manage');
+        $moved = 0;
+        foreach (TenantSubscription::query()->where('package_id', $package->id)->where('package_version_id', '!=', $package->current_version_id)->pluck('tenant_id') as $tenant) {
+            $moved += $subscriptions->moveToLatest((string) $tenant) ? 1 : 0;
+        }
+
+        return back()->with('status', "{$moved} business(es) moved to the current version.");
+    }
+
     public function update(Request $request, Package $package): RedirectResponse
     {
         Gate::authorize('packages.manage');
         $data = $request->validate($this->rules());
         $before = $package->current_version_id;
         $package = $this->catalog->update($package, self::money($data), (string) $request->user()?->getAuthIdentifier());
+        if ($package->current_version_id === $before) {
+            return back()->with('status', 'Package saved.');
+        }
+        // 122.7 (WURK's decision, 22 Dec 2026): a package change reaches every business on the package — its modules
+        // and limits at once, its price from their next payment.
+        $moved = 0;
+        foreach (TenantSubscription::query()->where('package_id', $package->id)->where('package_version_id', '!=', $package->current_version_id)->pluck('tenant_id') as $tenant) {
+            $moved += app(Subscriptions::class)->moveToLatest((string) $tenant) ? 1 : 0;
+        }
 
-        return back()->with('status', $package->current_version_id === $before
-            ? 'Package saved.'
-            : 'New version saved. Existing businesses keep their current terms; new subscriptions get the new ones.');
+        return back()->with('status', "New version saved. {$moved} business(es) on this package have its modules and limits now, and its price from their next payment.");
     }
 
     public function archive(Package $package): RedirectResponse

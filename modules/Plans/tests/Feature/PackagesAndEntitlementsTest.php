@@ -76,8 +76,8 @@ it('starts a trial only for a business’s first package', function () {
     $sub = TenantSubscription::query()->find($this->glow->id);
     expect($sub->status)->toBe('trial')->and($sub->trial_ends_at->diffInDays(now()->addDays(14), true))->toBeLessThan(1);
 
-    $this->subs->assign($this->glow->id, $package);
-    expect(TenantSubscription::query()->find($this->glow->id)->status)->toBe('active');
+    $this->subs->assign($this->glow->id, $package); // 122.7: changing package during the trial keeps the trial (no new one)
+    expect(TenantSubscription::query()->find($this->glow->id))->status->toBe('trial')->trial_ends_at->toEqual($sub->trial_ends_at);
 });
 
 it('combines package modules with per-business exceptions', function () {
@@ -229,4 +229,36 @@ it('gives a trial the most complete package’s branches, own domain and team si
     app(Entitlements::class)->flush();
     $limits = app(Entitlements::class)->limits($this->glow->id);
     expect($limits['multi_branch'])->toBeFalse()->and($limits['max_branches'])->toBe(1)->and($limits['custom_domain'])->toBeFalse()->and($limits['staff_limit'])->toBe(3);
+});
+
+it('gives every business on a package HQ’s change straight away', function () {
+    $package = $this->catalog->create(packageData(['modules' => ['bookings']]), null);
+    app(Catalog::class)->subscribe($this->glow->id, $package->id, 'monthly', allowTrial: true);
+    $admin = $this->staffWithRole('super-admin');
+
+    $this->actingAs($admin)->put($this->admin("/packages/{$package->id}"), [
+        'name' => 'Starter', 'description' => 'For new businesses', 'visibility' => 'public', 'display_order' => 10, 'monthly_price' => 299, 'yearly_price' => 2990,
+        'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 3, 'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 100,
+        'referral_max_levels' => 7, 'referral_max_commission' => 30, 'modules' => ['bookings', 'website'],
+    ])->assertSessionHas('status', fn ($s) => str_contains($s, '1 business(es) on this package have its modules and limits now'));
+
+    expect(TenantSubscription::query()->find($this->glow->id))->package_version_id->toBe($package->fresh()->current_version_id)->status->toBe('trial')
+        ->and(app(Entitlements::class)->entitled($this->glow->id, 'website'))->toBeTrue();
+});
+
+it('moves businesses on an older version to the current one, keeping whether they have paid', function () {
+    $package = $this->catalog->create(packageData(['modules' => ['bookings']]), null);
+    app(Catalog::class)->subscribe($this->glow->id, $package->id, 'monthly', allowTrial: false);
+    $this->catalog->update($package->fresh(), packageData(['modules' => ['bookings', 'website'], 'monthly_price_cents' => 31900]), null);
+    $admin = $this->staffWithRole('super-admin');
+    $plan = $this->admin("/businesses/{$this->glow->id}/plan");
+
+    $this->actingAs($admin)->get($plan)->assertInertia(fn (Assert $p) => $p->where('subscription.latest', false)->where('subscription.missing', ['website']));
+    $this->actingAs($admin)->post($this->admin("/packages/{$package->id}/move-to-latest"))->assertSessionHas('status', '1 business(es) moved to the current version.');
+    $sub = TenantSubscription::query()->find($this->glow->id);
+    expect($sub->package_version_id)->toBe($package->fresh()->current_version_id)->and($sub->status)->toBe('pending_payment')
+        ->and(app(Entitlements::class)->entitled($this->glow->id, 'website'))->toBeTrue();
+
+    $this->actingAs($admin)->put($plan, ['package_id' => $package->id]); // changing package doesn't make an unpaid business paid
+    expect(TenantSubscription::query()->find($this->glow->id)->status)->toBe('pending_payment');
 });
