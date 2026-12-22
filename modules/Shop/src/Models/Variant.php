@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Wurk\Shop\Jobs\NotifyBackInStock;
 use Wurk\Tenancy\Contracts\BelongsToTenant;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -19,6 +20,7 @@ use Wurk\Tenancy\Contracts\TenantContext;
  * @property string $product_id
  * @property array<string, string>|null $values
  * @property string|null $label
+ * @property string|null $photo this choice's own photo (123)
  * @property string|null $sku
  * @property string|null $barcode (38)
  * @property int|null $low_at running low at this many, per branch (38)
@@ -59,6 +61,14 @@ final class Variant extends Model
 
     protected static function booted(): void
     {
+        // 123.5: from sold out to in stock — tell whoever asked ("Tell me when it's back"), after the save is final.
+        self::updated(function (self $variant): void {
+            $before = $variant->getOriginal('stock');
+            if ($variant->wasChanged('stock') && $before !== null && (int) $before <= 0 && ($variant->stock === null || $variant->stock > 0)
+                && StockAlert::query()->where('variant_id', $variant->id)->whereNull('notified_at')->exists()) {
+                NotifyBackInStock::dispatch(app(TenantContext::class)->id(), $variant->id)->afterCommit();
+            }
+        });
         self::created(function (self $variant): void {
             if ($variant->stock !== null) {
                 DB::connection($variant->getConnectionName())->table('shop_stock')->insert([

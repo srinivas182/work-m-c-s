@@ -74,7 +74,13 @@ final readonly class OrderPlacer
                 ?? ShopSettings::query()->create(['tenant_id' => $this->context->id()])->refresh(); // shops that never saved settings: re-read for the defaults (order numbers start at 1001)
             $items = [];
             $subtotal = 0;
-            foreach (Variant::query()->whereIn('id', array_keys($wanted))->orderBy('id')->lockForUpdate()->get() as $variant) {
+            $locked = Variant::query()->whereIn('id', array_keys($wanted))->orderBy('id')->lockForUpdate()->get();
+            // 123.3: "buy more, pay less" counts every choice of the same product.
+            $perProduct = [];
+            foreach ($locked as $v) {
+                $perProduct[$v->product_id] = ($perProduct[$v->product_id] ?? 0) + $wanted[$v->id];
+            }
+            foreach ($locked as $variant) {
                 $product = Product::query()->whereKey($variant->product_id)->first();
                 $name = $product === null ? 'This item' : $product->name;
                 if ($product === null || $product->status !== 'published') {
@@ -88,7 +94,7 @@ final readonly class OrderPlacer
                     $where = count(app(BranchDirectory::class)->open()) > 1 ? ' at this branch' : '';
                     throw new CheckoutProblem($short === 0 ? "{$what} has just sold out{$where}." : "Only {$short} of {$what} left{$where} — please change the quantity.");
                 }
-                $unit = $stock->priceAt($variant, $branch); // the price at this branch
+                $unit = PriceBreaks::unit($stock->priceAt($variant, $branch), $product->price_breaks, $perProduct[$variant->product_id] ?? 0); // the price at this branch, less any "buy more" break
                 $items[] = ['variant_id' => $variant->id, 'product_name' => $product->name, 'variant_label' => $variant->label, 'unit_cents' => $unit,
                     'quantity' => $quantity, 'stock_tracked' => $tracked, 'line_cents' => $unit * $quantity];
                 $subtotal += $unit * $quantity;

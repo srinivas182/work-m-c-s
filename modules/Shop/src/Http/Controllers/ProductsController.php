@@ -24,6 +24,7 @@ use Wurk\Shop\Models\ShopCategory;
 use Wurk\Shop\Models\Variant;
 use Wurk\Shop\Support\BranchStock;
 use Wurk\Shop\Support\DeletedCatalog;
+use Wurk\Shop\Support\PriceBreaks;
 use Wurk\Shop\Support\ProductFromPhoto;
 use Wurk\Shop\Support\ShopCatalog;
 use Wurk\Tenancy\Contracts\BranchDirectory;
@@ -55,9 +56,10 @@ final class ProductsController
             'categories' => self::categories(), // 117.1: each category, then its sub-categories
             'products' => Product::query()->orderBy('position')->orderBy('name')->get()->map(fn (Product $p) => [
                 'id' => $p->id, 'name' => $p->name, 'slug' => $p->slug, 'description' => $p->description, 'category_id' => $p->category_id,
+                'summary' => $p->summary, 'price_breaks' => PriceBreaks::clean($p->price_breaks), // 123.6
                 'status' => $p->status, 'options' => $p->options ?? [], 'photos' => $p->photos ?? [], ...self::measures($p),
                 'variants' => ($variants[$p->id] ?? collect())->map(fn (Variant $v) => [
-                    'id' => $v->id, 'values' => $v->values ?? (object) [], 'sku' => $v->sku, 'price_cents' => $v->price_cents,
+                    'id' => $v->id, 'values' => $v->values ?? (object) [], 'sku' => $v->sku, 'price_cents' => $v->price_cents, 'photo' => $v->photo,
                     'compare_at_cents' => $v->compare_at_cents, 'stock' => $v->stock, ...self::measures($v),
                     'stock_at' => (object) $stock->stockMap($v), 'prices' => (object) $stock->priceMap($v),
                 ])->values()->all(),
@@ -112,6 +114,11 @@ final class ProductsController
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'description' => ['nullable', 'string', 'max:5000'],
+            'summary' => ['nullable', 'string', 'max:300'], // 123.6: beside the price
+            'price_breaks' => ['nullable', 'array', 'max:5'], // 123.6: buy more, pay less
+            'price_breaks.*.min' => ['required', 'integer', 'min:2', 'max:9999'],
+            'price_breaks.*.percent' => ['required', 'integer', 'min:1', 'max:90'],
+            'variants.*.photo' => ['nullable', 'string', 'max:500'], // 123.6: this choice's photo (one of the product's)
             'category_id' => ['nullable', 'string', Rule::exists($this->context->connectionName().'.shop_categories', 'id')],
             'status' => ['required', Rule::in(['draft', 'published'])],
             'options' => ['present', 'array', 'max:3'],
@@ -170,6 +177,7 @@ final class ProductsController
                 $model->slug = $this->uniqueSlug($data['name'], $model->exists ? $model->id : null);
             }
             $model->fill(['name' => $data['name'], 'description' => $data['description'] ?? null, 'category_id' => $data['category_id'] ?? null,
+                'summary' => ($sum = trim((string) ($data['summary'] ?? ''))) === '' ? null : $sum, 'price_breaks' => PriceBreaks::clean($data['price_breaks'] ?? []) ?: null,
                 'status' => $data['status'], 'options' => $options, 'photos' => array_values($data['photos']), ...self::stored($data)])->save();
 
             $keep = [];
@@ -177,7 +185,8 @@ final class ProductsController
                 $given = (array) $v['values'];
                 $values = $options === [] ? null : array_combine($options, array_map(fn (string $o) => (string) $given[$o], $options)); // stored in option order
                 $attrs = ['product_id' => $model->id, 'values' => $values, 'label' => $values ? implode(' / ', $values) : null, 'sku' => $v['sku'] ?? null,
-                    'price_cents' => $v['price_cents'], 'compare_at_cents' => $v['compare_at_cents'] ?? null, 'position' => $position, ...self::stored($v)];
+                    'price_cents' => $v['price_cents'], 'compare_at_cents' => $v['compare_at_cents'] ?? null, 'position' => $position, ...self::stored($v),
+                    'photo' => in_array($v['photo'] ?? null, $data['photos'], true) ? $v['photo'] : null]; // only one of the product's own photos
                 $variant = ! empty($v['id']) ? Variant::query()->where('product_id', $model->id)->whereKey($v['id'])->first() : null;
                 $variant ? $variant->update($attrs) : $variant = Variant::query()->create($attrs);
                 // Stock per branch (several branches), or the total at the main branch; the variant's total follows.

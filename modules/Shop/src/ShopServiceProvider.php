@@ -20,6 +20,7 @@ use Wurk\Crm\Contracts\ContactsBackfillRequested;
 use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
@@ -43,6 +44,7 @@ use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Shipping\Contracts\ShipmentUpdated;
 use Wurk\Shop\Assistant\AddStockTool;
 use Wurk\Shop\Assistant\MarkOrderPaidTool;
+use Wurk\Shop\Console\CartRemindersCommand;
 use Wurk\Shop\Console\DemoShopCommand;
 use Wurk\Shop\Console\ExpireOrdersCommand;
 use Wurk\Shop\Digest\ShopDigest;
@@ -50,6 +52,7 @@ use Wurk\Shop\Digest\ShopResults;
 use Wurk\Shop\Growth\BoughtTogether;
 use Wurk\Shop\Listeners\MarkDeliveredOrders;
 use Wurk\Shop\Mail\OrderUpdateMail;
+use Wurk\Shop\Models\Cart;
 use Wurk\Shop\Models\Order;
 use Wurk\Shop\Models\OrderItem;
 use Wurk\Shop\Models\Product;
@@ -100,6 +103,9 @@ final class ShopServiceProvider extends ModuleServiceProvider
             ['label' => 'Orders', 'route' => 'tenant.shop.orders', 'icon' => 'shopping-bag', 'section' => 'Shop', 'permission' => 'shop.orders', 'entitlement' => 'shop', 'order' => 295],
             ['label' => 'Products', 'route' => 'tenant.shop.products', 'icon' => 'package', 'section' => 'Shop', 'permission' => 'shop.manage', 'entitlement' => 'shop', 'order' => 300],
             ['label' => 'Stock', 'route' => 'tenant.shop.stock', 'icon' => 'package', 'section' => 'Shop', 'permission' => 'shop.manage', 'entitlement' => 'shop', 'order' => 301], // 38
+            ['label' => 'Shops', 'route' => 'admin.shops', 'icon' => 'shopping-bag', 'section' => 'Platform', 'permission' => 'metrics.view', 'order' => 14], // 124.5 HQ
+            ['label' => 'Left carts', 'route' => 'tenant.shop.carts', 'icon' => 'shopping-bag', 'section' => 'Shop', 'permission' => 'shop.manage', 'entitlement' => 'shop', 'order' => 302], // 124.3
+            ['label' => 'Shop numbers', 'route' => 'tenant.shop.numbers', 'icon' => 'bar-chart', 'section' => 'Shop', 'permission' => 'shop.manage', 'entitlement' => 'shop', 'order' => 303], // 124.4
             ['label' => 'Shop settings', 'route' => 'tenant.shop.settings', 'icon' => 'settings', 'section' => 'Shop', 'permission' => 'shop.manage', 'entitlement' => 'shop', 'order' => 310],
         ];
     }
@@ -165,7 +171,9 @@ final class ShopServiceProvider extends ModuleServiceProvider
         // Sprint 116.1: a business that doesn't sell yet can switch selling on — the package change is the switch.
         $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->register('sell_online', 41, ['group' => __('Selling'),
             'title' => __('Want to sell online too?'), 'why' => __('Add selling to your package: your products on a Shop page on your website, orders, stock and coupons — in one place.'),
-            'optional' => true, 'url' => fn (): ?string => Route::has('tenant.billing') ? route('tenant.billing').'#change' : null,
+            // 123.1: straight to the one-tap "Online shop" add-on when HQ sells it; otherwise to changing package.
+            'optional' => true, 'url' => fn (): ?string => ! Route::has('tenant.billing') ? null
+                : (app(PackageExtras::class)->addonPrice('shop') !== null ? route('tenant.billing').'?add=shop#addons' : route('tenant.billing').'#change'),
             'applies' => fn (): bool => ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')
                 && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website'),
             'done' => fn (): bool => false]));
@@ -181,6 +189,23 @@ final class ShopServiceProvider extends ModuleServiceProvider
                 'detail' => Money::format($o->total_cents), 'at' => ($o->paid_at ?? $o->created_at)->toIso8601String(), 'url' => "/{$handle}/shop/orders/{$o->id}",
                 'actions' => [$o->status === 'paid' ? ['label' => __('Packed'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'packed'], 'tone' => 'primary']
                     : ['label' => __('Collected'), 'url' => "/{$handle}/shop/orders/{$o->id}/advance", 'data' => ['to' => 'done'], 'tone' => 'primary']]])->all());
+        }));
+        // 124.3: carts left today, so the owner can message the customers who asked for reminders (or let WURK do it).
+        $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('left_carts', function (): array {
+            if (! Gate::allows('shop.manage') || ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')) {
+                return [];
+            }
+            $today = Cart::query()->whereNull('order_id')->where('updated_at', '>=', now()->subDay());
+            $count = (clone $today)->count();
+            if ($count === 0) {
+                return [];
+            }
+            $handle = app(TenantContext::class)->current()->handle();
+
+            return [['id' => 'left_carts:'.now()->toDateString(), 'kind' => __('Left carts'),
+                'title' => trans_choice('{1} 1 cart worth :value left today|[2,*] :count carts worth :value left today', $count, ['count' => $count, 'value' => Money::format((int) (clone $today)->sum('subtotal_cents'))]),
+                'detail' => __('Reminders go to those who agreed; you can WhatsApp them yourself.'), 'at' => now()->toIso8601String(),
+                'url' => "/{$handle}/shop/left-carts", 'actions' => []]];
         }));
         // Sprint 117.3: what's running low, so it's reordered before customers find "Sold out".
         $this->callAfterResolving(NeedsYouNow::class, fn (NeedsYouNow $n) => $n->register('low_stock', function (): array {
@@ -266,13 +291,14 @@ final class ShopServiceProvider extends ModuleServiceProvider
         });
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('shop:expire-orders')->everyFifteenMinutes()->onOneServer()->withoutOverlapping();
+            $schedule->command('shop:cart-reminders')->everyTenMinutes()->onOneServer()->withoutOverlapping(); // 124.2
         });
         // Public limits per business AND visitor (never across all of WURK — shared mobile IPs).
         $visitor = fn (Request $r, string $name) => $name.'|'.(string) $r->route('handle').'|'.$r->ip();
         RateLimiter::for('shop-read', fn (Request $r) => Limit::perMinute(60)->by($visitor($r, 'shop-read')));
         RateLimiter::for('shop-create', fn (Request $r) => Limit::perMinutes(10, 10)->by($visitor($r, 'shop-create')));
         if ($this->app->runningInConsole()) {
-            $this->commands([DemoShopCommand::class, ExpireOrdersCommand::class]);
+            $this->commands([DemoShopCommand::class, ExpireOrdersCommand::class, CartRemindersCommand::class]);
         }
     }
 }

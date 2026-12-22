@@ -19,6 +19,8 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property int $offline_hold_hours
  * @property int $next_order_number
  * @property string|null $ships_from_branch_id
+ * @property bool $cart_reminders 124.2: remind shoppers who agreed about the cart they left
+ * @property int|null $cart_coupon_percent 124.2: the last reminder's coupon (null = WURK's default, 0 = none)
  * @property int|null $low_stock_default 117.3: running low at, for products without their own level (null: off)
  */
 final class ShopSettings extends Model
@@ -38,7 +40,7 @@ final class ShopSettings extends Model
     protected function casts(): array
     {
         return ['collection_enabled' => 'boolean', 'delivery_enabled' => 'boolean', 'offline_enabled' => 'boolean',
-            'delivery_fee_cents' => 'integer', 'offline_hold_hours' => 'integer', 'next_order_number' => 'integer'];
+            'delivery_fee_cents' => 'integer', 'offline_hold_hours' => 'integer', 'next_order_number' => 'integer', 'cart_reminders' => 'boolean'];
     }
 
     /** Sprint 117.3: the level a variant counts as running low at — its own, else the shop's (3 until changed). */

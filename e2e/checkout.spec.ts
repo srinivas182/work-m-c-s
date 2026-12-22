@@ -8,7 +8,9 @@ test('a shopper adds a dress to the cart and places an order paid by EFT', async
   const port = new URL(String(testInfo.project.use.baseURL)).port;
   const site = `http://demo-retail-boutique.wurk.test:${port}`;
   await page.goto(`${site}/shop/linen-summer-dress`);
-  await page.getByLabel('Choose').selectOption({ label: 'M — R899.00' });
+  // Sprint 123: sizes are buttons; L is sold out.
+  await expect(page.getByRole('radio', { name: 'L, sold out' })).toBeVisible();
+  await page.getByRole('radio', { name: 'M', exact: true }).click();
   await page.getByRole('button', { name: 'Add to cart' }).click();
   await expect(page.getByRole('status')).toContainText('Added to your cart (1 item)');
   await expectAccessible(page);

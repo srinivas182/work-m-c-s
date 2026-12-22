@@ -3,10 +3,12 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
+use Wurk\Shop\Http\Controllers\Admin\ShopsOverviewController;
 use Wurk\Shop\Http\Controllers\OrdersController;
 use Wurk\Shop\Http\Controllers\PhotosController;
 use Wurk\Shop\Http\Controllers\ProductsController;
 use Wurk\Shop\Http\Controllers\PublicCheckoutController;
+use Wurk\Shop\Http\Controllers\ShopNumbersController;
 use Wurk\Shop\Http\Controllers\ShopSettingsController;
 use Wurk\Shop\Http\Controllers\StockController;
 
@@ -35,6 +37,9 @@ Route::tenant(function (): void {
         Route::put('/products/{product}', [ProductsController::class, 'save'])->name('products.update');
         Route::delete('/products/{product}', [ProductsController::class, 'destroy'])->name('products.destroy');
         Route::get('/settings', [ShopSettingsController::class, 'show'])->name('settings');
+        Route::get('/left-carts', [ShopNumbersController::class, 'carts'])->name('carts'); // 124.3
+        Route::put('/left-carts/reminders', [ShopNumbersController::class, 'saveReminders'])->name('carts.reminders');
+        Route::get('/numbers', [ShopNumbersController::class, 'numbers'])->name('numbers'); // 124.4
         Route::put('/settings', [ShopSettingsController::class, 'save'])->name('settings.save');
         Route::get('/photos', [PhotosController::class, 'index'])->name('photos');
         Route::post('/photos', [PhotosController::class, 'store'])->middleware('throttle:60,1,shop-photos')->name('photos.store');
@@ -50,5 +55,15 @@ Route::domain('{handle}.'.config('wurk.domains.root'))->withoutMiddleware(['web'
     Route::post('/cart/price', [PublicCheckoutController::class, 'price'])->middleware('throttle:shop-read')->name('price');
     Route::post('/cart/shipping', [PublicCheckoutController::class, 'shipping'])->middleware('throttle:shop-read')->name('shipping');
     Route::post('/cart/checkout', [PublicCheckoutController::class, 'checkout'])->middleware('throttle:shop-create')->name('checkout');
+    Route::post('/cart/save', [PublicCheckoutController::class, 'saveCart'])->middleware('throttle:shop-read')->name('cart.save'); // 124.1
+    Route::get('/cart/saved/{token}', [PublicCheckoutController::class, 'resumeCart'])->middleware('throttle:shop-read')->name('cart.resume');
+    Route::get('/cart/stop/{token}', [PublicCheckoutController::class, 'stopReminders'])->middleware('throttle:shop-read')->name('cart.stop');
+    Route::post('/shop/event', [PublicCheckoutController::class, 'event'])->middleware('throttle:shop-read')->name('event'); // 124.4
+    Route::post('/shop/back-in-stock', [PublicCheckoutController::class, 'backInStock'])->middleware('throttle:shop-create')->name('back-in-stock'); // 123.5
     Route::get('/order/{order}', [PublicCheckoutController::class, 'order'])->middleware(['signed', 'throttle:shop-read'])->name('order');
+});
+
+// HQ (124.5): every business that sells, last 30 days.
+Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff'])->group(function (): void {
+    Route::get('/shops', ShopsOverviewController::class)->name('admin.shops');
 });

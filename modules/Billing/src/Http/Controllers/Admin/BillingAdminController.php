@@ -24,6 +24,7 @@ use Wurk\Billing\Support\Mandates;
 use Wurk\Billing\Support\Payments;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\PackageExtras;
+use Wurk\Security\Contracts\PlatformSettings;
 use Wurk\Tenancy\Contracts\TenantDirectory;
 
 /** WURK staff: invoice settings, a business's invoices and payments, and the failed-payment queue. */
@@ -35,7 +36,8 @@ final class BillingAdminController
     {
         Gate::authorize('invoices.manage');
 
-        return Inertia::render('Billing::Admin/InvoiceSettings', ['issuer' => $this->settings->issuer(), 'placeholder' => $this->settings->issuerIsPlaceholder(), 'refundDays' => $this->settings->refundDays(), 'dunning' => $this->settings->dunning(), 'trials' => $this->settings->trials(), 'extras' => self::extrasForm()]);
+        return Inertia::render('Billing::Admin/InvoiceSettings', ['issuer' => $this->settings->issuer(), 'placeholder' => $this->settings->issuerIsPlaceholder(), 'refundDays' => $this->settings->refundDays(), 'dunning' => $this->settings->dunning(), 'trials' => $this->settings->trials(), 'extras' => self::extrasForm(),
+            'cartCouponPercent' => (int) (app(PlatformSettings::class)->get('shop_cart_coupon_percent') ?? 5)]);
     }
 
     public function saveSettings(Request $request): RedirectResponse
@@ -53,6 +55,7 @@ final class BillingAdminController
             'prepaid_grace_days' => ['sometimes', 'integer', 'between:0,30'], // unchanged when not sent
             'eft_grace_days' => ['sometimes', 'integer', 'between:0,14'], // unchanged when not sent (122.5)
             'refund_days' => ['sometimes', 'integer', 'between:0,365'], // unchanged when not sent
+            'shop_cart_coupon_percent' => ['sometimes', 'integer', 'between:0,50'], // 124.2: every shop's default for the last cart reminder
         ], ['vat_number.regex' => 'South African VAT numbers have 10 digits and start with 4.']);
         $by = (string) $request->user()?->getAuthIdentifier();
 
@@ -62,6 +65,9 @@ final class BillingAdminController
         $this->settings->setDunning(['retry_days' => $days, 'restrict_from_day' => (int) $data['restrict_from_day'], 'suspend_on_day' => (int) $data['suspend_on_day'],
             'prepaid_grace_days' => (int) ($data['prepaid_grace_days'] ?? $this->settings->dunning()['prepaid_grace_days']),
             'eft_grace_days' => (int) ($data['eft_grace_days'] ?? $this->settings->dunning()['eft_grace_days'])], $by);
+        if (array_key_exists('shop_cart_coupon_percent', $data)) {
+            app(PlatformSettings::class)->set('shop_cart_coupon_percent', (int) $data['shop_cart_coupon_percent'], $by);
+        }
         if (array_key_exists('refund_days', $data)) {
             $this->settings->setRefundDays((int) $data['refund_days'], $by); // WURK's refund window (14.4)
         }

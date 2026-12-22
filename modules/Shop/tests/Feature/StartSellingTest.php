@@ -96,3 +96,28 @@ it('needs the website in the package for a Shop page', function () {
     $this->actingAs($owner)->get($this->app('/mama-spaza/shop/products'))->assertInertia(fn (Assert $p) => $p->where('selling.website', false));
     $this->actingAs($owner)->post($this->app('/mama-spaza/shop/start'))->assertNotFound();
 });
+
+it('gives the Shop page the template’s own header button and footer', function () {
+    ($this->in)(function () {
+        app(Pages::class)->ensureSite();
+        $home = Page::query()->where('is_home', true)->firstOrFail();
+        $doc = json_decode($home->draft, true);
+        foreach ($doc['blocks'] as &$b) {
+            if ($b['type'] === 'Header') {
+                $b['props'] = [...$b['props'], 'buttonLabel' => 'Book a cut', 'layout' => 'overlay'];
+            }
+        }
+        app(Pages::class)->saveDraft($home, $doc, $home->draft_revision, null);
+    });
+
+    $this->actingAs($this->owner)->post($this->app('/kasi-threads/shop/start'))->assertSessionHas('status');
+    ($this->in)(function () {
+        $blocks = collect(json_decode(Page::query()->where('slug', 'shop')->firstOrFail()->draft, true)['blocks']);
+        expect($blocks->firstWhere('type', 'Header')['props'])->toMatchArray(['buttonLabel' => 'Book a cut', 'layout' => 'overlay'])
+            ->and($blocks->pluck('type')->all())->toBe(['Header', 'ProductGrid', 'Footer']);
+    });
+});
+
+it('opens coupons for a business that sells, even without marketing', function () {
+    $this->actingAs($this->owner)->get($this->app('/kasi-threads/coupons'))->assertOk();
+});

@@ -26,6 +26,8 @@ interface Props {
   };
   refundDays: number;
   trials: { card: boolean; all_features: boolean; one_per_person: boolean };
+  /** 124.2: every shop's default coupon in the last cart reminder. */
+  cartCouponPercent: number;
   extras: Extras;
 }
 
@@ -268,6 +270,7 @@ export default function InvoiceSettings({
   dunning,
   refundDays,
   trials,
+  cartCouponPercent,
   extras,
 }: Props) {
   const form = useForm({
@@ -278,6 +281,7 @@ export default function InvoiceSettings({
     prepaid_grace_days: dunning.prepaid_grace_days,
     eft_grace_days: dunning.eft_grace_days,
     refund_days: refundDays,
+    shop_cart_coupon_percent: cartCouponPercent,
   });
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -407,6 +411,21 @@ export default function InvoiceSettings({
                 max="14"
                 value={form.data.eft_grace_days}
                 onChange={(e) => form.setData('eft_grace_days', Number(e.target.value))}
+              />
+            </Field>
+            <Field
+              label={__('Shops: coupon in the last cart reminder (%)')}
+              hint={__(
+                'Every shop’s default; owners can change it or switch it off (0 = no coupon).',
+              )}
+              error={(errors as Record<string, string | undefined>).shop_cart_coupon_percent}
+            >
+              <Input
+                type="number"
+                min="0"
+                max="50"
+                value={form.data.shop_cart_coupon_percent}
+                onChange={(e) => form.setData('shop_cart_coupon_percent', Number(e.target.value))}
               />
             </Field>
             <Field

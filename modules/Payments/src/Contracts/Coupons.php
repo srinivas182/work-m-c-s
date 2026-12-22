@@ -24,4 +24,10 @@ interface Coupons
 
     /** The order or booking was never paid or was cancelled: the use is given back. */
     public function release(string $sourceType, string $sourceId): void;
+
+    /**
+     * 124.2: a one-off code made for one shopper (a left cart's last reminder): percent off, used once, for some days.
+     * Null when there's no coupon book.
+     */
+    public function issue(string $for, int $percent, int $days, string $prefix): ?string;
 }

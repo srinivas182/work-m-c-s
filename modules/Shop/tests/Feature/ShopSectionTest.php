@@ -41,7 +41,7 @@ beforeEach(function () {
 
 it('puts coupons with the shop for a business that sells', function () {
     $owner = ($this->business)('kasi-threads', ['website', 'shop', 'marketing', 'shipping', 'money'], '+27831000001');
-    expect(($this->sections)($owner, '/kasi-threads/shop/products')['Shop'])->toBe(['Orders', 'Products', 'Stock', 'Coupons', 'Delivery', 'Shop settings']);
+    expect(($this->sections)($owner, '/kasi-threads/shop/products')['Shop'])->toBe(['Orders', 'Products', 'Stock', 'Left carts', 'Shop numbers', 'Coupons', 'Delivery', 'Shop settings']);
 });
 
 it('keeps coupons under Sell for a business that doesn’t sell online', function () {

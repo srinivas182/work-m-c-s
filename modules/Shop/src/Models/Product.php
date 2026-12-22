@@ -16,6 +16,8 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string $name
  * @property string $slug
  * @property string|null $description
+ * @property string|null $summary short description beside the price (123)
+ * @property list<array{min: int, percent: int}>|null $price_breaks buy more, pay less (123)
  * @property list<string>|null $options
  * @property list<string>|null $photos
  * @property string $status
@@ -38,6 +40,6 @@ final class Product extends Model
 
     protected function casts(): array
     {
-        return ['options' => 'array', 'photos' => 'array', 'position' => 'integer'];
+        return ['options' => 'array', 'photos' => 'array', 'position' => 'integer', 'price_breaks' => 'array'];
     }
 }

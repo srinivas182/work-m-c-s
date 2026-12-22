@@ -61,12 +61,19 @@ final class ShopCatalog implements ProductCatalog
             $s = $summaries[$p->id];
             $out[] = [
                 'id' => $p->id, 'name' => $p->name, 'slug' => $p->slug, 'description' => $p->description,
+                'summary' => $p->summary, 'price_breaks' => PriceBreaks::clean($p->price_breaks), // 123.2 / 123.3
                 'photos' => array_values($p->photos ?? []), 'options' => array_values($p->options ?? []),
                 'price_cents' => $s['price_cents'], 'varies' => $s['varies'], 'compare_at_cents' => $s['compare_at_cents'], 'in_stock' => $s['in_stock'],
                 'variants' => array_values(Variant::query()->where('product_id', $p->id)->orderBy('position')->get()->map(fn (Variant $v) => [
                     'id' => $v->id, 'label' => $v->label, 'price_cents' => $v->price_cents, 'compare_at_cents' => $v->compare_at_cents,
                     'in_stock' => $v->stock === null || $v->stock > 0,
+                    // 123.2: the choice as values (Colour: Black) for colour circles and size buttons, and its own photo.
+                    'values' => (array) ($v->values ?? []), 'photo' => $v->photo,
+                    // 123.5: a few left (when stock is kept): "Only 2 left".
+                    'left' => $v->stock !== null && $v->stock > 0 && $v->stock <= 5 ? (int) $v->stock : null,
                 ])->all()),
+                // 123.5: "You may also like" — others in the same category first, then the newest.
+                'related' => $this->related($p, $summaries),
                 'together' => $together->forPage($p->id, $summaries),
             ];
         }
@@ -86,5 +93,21 @@ final class ShopCatalog implements ProductCatalog
         $branches = [null, ...array_column(app(BranchDirectory::class)->open(), 'id')];
 
         return collect($branches)->contains(fn (?string $b) => $payments->available($b) !== [] || $payments->eftInstructions($b) !== null);
+    }
+
+    /**
+     * 123.5: up to four other products — from the same category first, then others — in stock first.
+     *
+     * @param  array<string, array<string, mixed>>  $summaries
+     * @return list<array{name: string, slug: string, price_cents: int, photo: string|null}>
+     */
+    private function related(Product $p, array $summaries): array
+    {
+        $others = array_filter($summaries, fn (array $s) => $s['id'] !== $p->id);
+        uasort($others, fn (array $a, array $b) => [($b['category'] ?? null) === ($summaries[$p->id]['category'] ?? null), $b['in_stock']]
+            <=> [($a['category'] ?? null) === ($summaries[$p->id]['category'] ?? null), $a['in_stock']]);
+
+        return array_values(array_map(fn (array $s) => ['name' => (string) $s['name'], 'slug' => (string) $s['slug'], 'price_cents' => (int) $s['price_cents'], 'photo' => $s['photo'] ?? null],
+            array_slice($others, 0, 4)));
     }
 }
