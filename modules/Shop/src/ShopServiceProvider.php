@@ -20,6 +20,7 @@ use Wurk\Crm\Contracts\ContactsBackfillRequested;
 use Wurk\Messaging\Contracts\MessageTemplates;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Plans\Contracts\PackageExtras;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
@@ -165,7 +166,9 @@ final class ShopServiceProvider extends ModuleServiceProvider
         // Sprint 116.1: a business that doesn't sell yet can switch selling on — the package change is the switch.
         $this->callAfterResolving(ReadySteps::class, fn (ReadySteps $r) => $r->register('sell_online', 41, ['group' => __('Selling'),
             'title' => __('Want to sell online too?'), 'why' => __('Add selling to your package: your products on a Shop page on your website, orders, stock and coupons — in one place.'),
-            'optional' => true, 'url' => fn (): ?string => Route::has('tenant.billing') ? route('tenant.billing').'#change' : null,
+            // 123.1: straight to the one-tap "Online shop" add-on when HQ sells it; otherwise to changing package.
+            'optional' => true, 'url' => fn (): ?string => ! Route::has('tenant.billing') ? null
+                : (app(PackageExtras::class)->addonPrice('shop') !== null ? route('tenant.billing').'?add=shop#addons' : route('tenant.billing').'#change'),
             'applies' => fn (): bool => ! app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'shop')
                 && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'website'),
             'done' => fn (): bool => false]));

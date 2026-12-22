@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Website\Support;
 
 use Illuminate\Support\Facades\Storage;
+use Wurk\Platform\Money\Money;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Contracts\ProductCatalog;
 use Wurk\Website\Models\Page;
@@ -63,8 +64,16 @@ final readonly class ProductPages
             $disk->put($path, (string) json_encode([
                 'body' => $out['html'], 'fonts' => $out['fonts'], 'blocks' => $out['blocks'],
                 'title' => $product['name'].' · '.$business,
-                'description' => $product['description'] !== null ? mb_substr(trim(strip_tags($product['description'])), 0, 155) : null,
+                // 123.4: the short description first — it's what a shared link and Google show.
+                'description' => ($text = $product['summary'] ?? $product['description'] ?? null) !== null ? mb_substr(trim(strip_tags((string) $text)), 0, 155) : null,
                 'image' => $product['photos'][0] ?? null,
+                // 123.4: what Google reads: name, photos, price and whether it's in stock (the address is added when shown).
+                'ld' => ['@context' => 'https://schema.org', '@type' => 'Product', 'name' => $product['name'],
+                    'description' => ($product['summary'] ?? $product['description'] ?? null) !== null ? mb_substr(trim(strip_tags((string) ($product['summary'] ?? $product['description']))), 0, 500) : null,
+                    'image' => array_values(array_slice((array) ($product['photos'] ?? []), 0, 5)),
+                    'brand' => ['@type' => 'Brand', 'name' => $business],
+                    'offers' => ['@type' => 'Offer', 'price' => number_format(((int) $product['price_cents']) / 100, 2, '.', ''), 'priceCurrency' => Money::business()->code,
+                        'availability' => ! empty($product['in_stock']) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock']],
             ]));
             ProductRender::query()->updateOrCreate(['product_id' => $product['id']], ['slug' => $product['slug'], 'path' => $path, 'rendered_at' => now()]);
         }

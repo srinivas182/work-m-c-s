@@ -31,10 +31,12 @@ final readonly class WebsiteShopPage implements ShopPage
         $created = $page === null;
         if ($page === null) {
             $page = $this->pages->create(__('Shop'), self::SLUG, $by);
-            $doc = ContentDocument::starter(['Header', ['ProductGrid', [
+            // 123.1: the template's own header (its button, its layout) and footer, so the Shop page looks like every other page.
+            [$header, $footer] = $this->frameFromHome();
+            $doc = ContentDocument::starter([$header, ['ProductGrid', [
                 'heading' => __('Shop'), 'intro' => __('Choose what you like and order online — pay securely, then collect or have it delivered.'),
                 'category' => '', 'limit' => 'all', 'layout' => 'grid', 'kicker' => '', 'linkLabel' => '', 'linkHref' => '',
-            ]], 'Footer']);
+            ]], $footer]);
             $this->pages->saveDraft($page, $doc, $page->refresh()->draft_revision, $by);
         }
         $inMenu = $this->addToMenu($page);
@@ -50,6 +52,28 @@ final readonly class WebsiteShopPage implements ShopPage
     public function made(): bool
     {
         return (bool) (Site::query()->find($this->context->id())?->settings['shop_page_made'] ?? false);
+    }
+
+    /**
+     * The home page's Header and Footer sections with their settings (or plain ones when there's no home page yet).
+     *
+     * @return array{0: string|array{0: string, 1: array<string, mixed>}, 1: string|array{0: string, 1: array<string, mixed>}}
+     */
+    private function frameFromHome(): array
+    {
+        $home = Page::query()->where('is_home', true)->where('kind', 'page')->first();
+        $blocks = $home === null ? [] : (array) (json_decode($home->draft, true)['blocks'] ?? []);
+        $pick = function (string $type) use ($blocks): string|array {
+            foreach ($blocks as $b) {
+                if (is_array($b) && ($b['type'] ?? null) === $type && is_array($b['props'] ?? null)) {
+                    return [$type, $b['props']];
+                }
+            }
+
+            return $type;
+        };
+
+        return [$pick('Header'), $pick('Footer')];
     }
 
     private function addToMenu(Page $page): bool

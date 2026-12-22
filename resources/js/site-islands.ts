@@ -888,7 +888,27 @@ const writeCart = (lines: CartLine[]) => {
   } catch {
     /* storage blocked: the cart lasts this page only */
   }
+  document.dispatchEvent(new CustomEvent('wurk-cart')); // 123.1: the header's count follows
 };
+
+/** 123.1: the header's cart, with how many things are in it, on every page; kept up to date in this tab and others. */
+function cartCount(root: HTMLElement) {
+  const badge = root.querySelector<HTMLElement>('[data-count]');
+  const show = () => {
+    const n = readCart().reduce((sum, l) => sum + Number(l.quantity), 0);
+    if (badge) {
+      badge.textContent = n > 99 ? '99+' : String(n);
+      badge.hidden = n === 0;
+    }
+    root.setAttribute(
+      'aria-label',
+      n === 0 ? 'Cart, empty' : `Cart, ${n} item${n === 1 ? '' : 's'}`,
+    );
+  };
+  show();
+  document.addEventListener('wurk-cart', show);
+  window.addEventListener('storage', (e) => e.key === CART_KEY && show());
+}
 const randOf = (c: number) => money(c); // the business's currency, from <html data-currency> (25.1b)
 
 /**
@@ -1033,65 +1053,495 @@ function birthdayRow(uid: string): {
   };
 }
 
-/* Add to cart (product pages). */
+/* Add to cart (product pages). 123.2: colour circles and size buttons, the photo follows the colour, sold-out
+   choices greyed out, "Only 2 left", buy more pay less, and "tell me when it's back". */
+type BuyVariant = {
+  id: string;
+  label: string | null;
+  price_cents: number;
+  compare_at_cents?: number | null;
+  in_stock: boolean;
+  values?: Record<string, string>;
+  photo?: string | null;
+  left?: number | null;
+};
+const COLOURS: Record<string, string> = {
+  black: '#111111',
+  white: '#ffffff',
+  grey: '#8a8a8a',
+  gray: '#8a8a8a',
+  silver: '#c0c0c0',
+  red: '#d32f2f',
+  maroon: '#7b1e2b',
+  burgundy: '#800020',
+  pink: '#f48fb1',
+  orange: '#f57c00',
+  yellow: '#fbc02d',
+  gold: '#d4af37',
+  green: '#2e7d32',
+  olive: '#6b8e23',
+  mint: '#98d8c8',
+  blue: '#1e63c4',
+  navy: '#1b2a4a',
+  teal: '#008080',
+  turquoise: '#40e0d0',
+  purple: '#6a1b9a',
+  lilac: '#c8a2c8',
+  brown: '#6d4c41',
+  tan: '#d2b48c',
+  beige: '#e8dcc4',
+  cream: '#f3ead3',
+  khaki: '#c3b091',
+  tortoise: '#7a4a24',
+  denim: '#3b5b8c',
+  rose: '#e7a1b0',
+  coral: '#ff7f50',
+};
+const isColourOption = (name: string) => /^(colou?r|kleur|umbala)$/i.test(name.trim());
+const swatch = (value: string): string | null => {
+  const v = value.trim().toLowerCase();
+  if (/^#[0-9a-f]{3,8}$/.test(v)) return v;
+  return COLOURS[v] ?? COLOURS[v.split(/\s+/).pop() ?? ''] ?? null;
+};
+
 function addToCart(root: HTMLElement): void {
-  const variants = JSON.parse(root.dataset.variants ?? '[]') as {
-    id: string;
-    label: string | null;
-    price_cents: number;
-    in_stock: boolean;
-  }[];
-  if (!variants.some((v) => v.in_stock)) {
-    root.replaceChildren(el('p', { class: 'font-semibold' }, 'Sold out'));
-    return;
-  }
+  const variants = JSON.parse(root.dataset.variants ?? '[]') as BuyVariant[];
+  const options = (JSON.parse(root.dataset.options ?? '[]') as string[]).filter(
+    (o) => o.trim() !== '',
+  );
+  const breaks = JSON.parse(root.dataset.breaks ?? '[]') as { min: number; percent: number }[];
+  const page = root.closest('section') ?? document;
+  const priceEl = page.querySelector<HTMLElement>('[data-price]');
+  const stockEl = page.querySelector<HTMLElement>('[data-stock]');
   const uid = Math.random().toString(36).slice(2, 8);
   const status = el('p', { class: 'text-sm' });
   status.setAttribute('role', 'status');
-  const choose = el('select', { class: field });
-  for (const v of variants)
-    choose.append(
-      el(
-        'option',
-        { value: v.id, disabled: !v.in_stock },
-        `${v.label ?? root.dataset.product ?? ''} — ${randOf(v.price_cents)}${v.in_stock ? '' : ' (sold out)'}`,
-      ),
+
+  // What's chosen for each option (Colour: Black, Size: M); without option values, one list of choices.
+  const byValues =
+    options.length > 0 && variants.every((v) => v.values && Object.keys(v.values).length > 0);
+  const chosen: Record<string, string> = {};
+  let current: BuyVariant | undefined = variants.find((v) => v.in_stock) ?? variants[0];
+  if (byValues && current?.values) Object.assign(chosen, current.values);
+  const match = () =>
+    byValues
+      ? variants.find((v) => options.every((o) => (v.values ?? {})[o] === chosen[o]))
+      : current;
+  // Could this value still be bought, with the other choices as they are?
+  const possible = (option: string, value: string) =>
+    variants.some(
+      (v) =>
+        v.in_stock &&
+        (v.values ?? {})[option] === value &&
+        options.every((o) => o === option || (v.values ?? {})[o] === chosen[o]),
     );
-  choose.value = variants.find((v) => v.in_stock)?.id ?? '';
-  choose.id = `${uid}-variant`;
+
+  const pickers = el('div', { class: 'grid gap-4' });
+  const drawPickers = () => {
+    pickers.replaceChildren();
+    if (byValues) {
+      for (const option of options) {
+        const values = [
+          ...new Set(variants.map((v) => (v.values ?? {})[option]).filter((x): x is string => !!x)),
+        ];
+        const group = el('div', { class: 'flex flex-wrap gap-2' });
+        group.setAttribute('role', 'radiogroup');
+        group.setAttribute('aria-label', option);
+        for (const value of values) {
+          const colour = isColourOption(option) ? swatch(value) : null;
+          const on = chosen[option] === value;
+          const can = possible(option, value);
+          const b = el('button', {
+            type: 'button',
+            class: colour
+              ? `relative size-10 rounded-full border border-[var(--s-border)] ${on ? 'ring-2 ring-[var(--s-brand)] ring-offset-2' : ''} ${can ? '' : 'opacity-40'}`
+              : `min-h-11 min-w-11 rounded-[var(--s-radius)] border px-4 text-sm font-medium ${on ? 'border-[var(--s-brand)] bg-[var(--s-brand)] text-[var(--s-on-brand)]' : 'border-[var(--s-border)]'} ${can ? '' : 'text-[var(--s-fg-muted)] line-through'}`,
+          });
+          b.setAttribute('role', 'radio');
+          b.setAttribute('aria-checked', String(on));
+          b.setAttribute('aria-label', `${value}${can ? '' : ', sold out'}`);
+          if (colour) b.style.background = colour;
+          else b.textContent = value;
+          b.title = value;
+          b.addEventListener('click', () => {
+            chosen[option] = value;
+            current = match();
+            update();
+            drawPickers();
+            (
+              pickers.querySelector(`[aria-label^="${CSS.escape(value)}"]`) as HTMLElement | null
+            )?.focus();
+          });
+          group.append(b);
+        }
+        pickers.append(
+          el(
+            'div',
+            { class: 'grid gap-2' },
+            el(
+              'p',
+              { class: 'font-medium' },
+              option,
+              el(
+                'span',
+                { class: 'font-normal text-[var(--s-fg-muted)]' },
+                chosen[option] ? `: ${chosen[option]}` : '',
+              ),
+            ),
+            group,
+          ),
+        );
+      }
+    } else if (variants.length > 1) {
+      const choose = el('select', { class: field });
+      choose.id = `${uid}-variant`;
+      for (const v of variants)
+        choose.append(
+          el(
+            'option',
+            { value: v.id, disabled: !v.in_stock, selected: v.id === current?.id },
+            `${v.label ?? root.dataset.product ?? ''} — ${randOf(v.price_cents)}${v.in_stock ? '' : ' (sold out)'}`,
+          ),
+        );
+      choose.addEventListener('change', () => {
+        current = variants.find((v) => v.id === choose.value);
+        update();
+      });
+      pickers.append(
+        el('div', {}, el('label', { htmlFor: choose.id, class: 'font-medium' }, 'Choose'), choose),
+      );
+    }
+  };
+
   const qty = el('input', { type: 'number', min: '1', max: '50', value: '1', class: field });
   qty.id = `${uid}-qty`;
-  const add = el('button', { type: 'submit', class: button }, 'Add to cart');
-  const form = el('form', { class: 'grid gap-3' });
-  if (variants.length > 1)
-    form.append(
-      el('div', {}, el('label', { htmlFor: choose.id, class: 'font-medium' }, 'Choose'), choose),
-    );
+  const add = el(
+    'button',
+    { type: 'submit', class: `${button} min-h-12 w-full sm:w-auto` },
+    'Add to cart',
+  );
+  const saving = el('p', { class: 'text-sm font-medium text-[var(--s-fg-muted)]' });
+  const alert = el('div', { class: 'grid gap-2' });
+
+  const update = () => {
+    const v = current;
+    const n = Math.max(1, Number(qty.value) || 1);
+    const percent = breaks.reduce((p, b) => (n >= b.min ? b.percent : p), 0);
+    if (priceEl && v) {
+      const each = Math.round((v.price_cents * (100 - percent)) / 100);
+      priceEl.replaceChildren(el('span', {}, randOf(each)));
+      if (percent > 0)
+        priceEl.append(
+          el('s', { class: 'text-lg text-[var(--s-fg-muted)]' }, randOf(v.price_cents)),
+        );
+      else if (v.compare_at_cents)
+        priceEl.append(
+          el('s', { class: 'text-lg text-[var(--s-fg-muted)]' }, randOf(v.compare_at_cents)),
+        );
+    }
+    const next = breaks.find((b) => b.min > n);
+    saving.textContent =
+      percent > 0
+        ? `${percent}% off each for ${n} or more.`
+        : next
+          ? `Buy ${next.min} or more and save ${next.percent}% on each.`
+          : '';
+    if (stockEl)
+      stockEl.textContent = !v
+        ? 'Not available in that combination'
+        : !v.in_stock
+          ? 'Sold out'
+          : v.left
+            ? `Only ${v.left} left`
+            : 'In stock';
+    add.disabled = !v || !v.in_stock;
+    add.textContent = !v || v.in_stock ? 'Add to cart' : 'Sold out';
+    if (v?.photo)
+      root
+        .closest('section')
+        ?.querySelector<HTMLElement>('[data-island="product-gallery"]')
+        ?.dispatchEvent(new CustomEvent('wurk-photo', { detail: v.photo }));
+    alert.replaceChildren();
+    if (v && !v.in_stock) alert.append(backInStock(v.id));
+  };
+  qty.addEventListener('input', update);
+
+  const form = el('form', { class: 'grid gap-4' });
   form.append(
+    pickers,
     el(
       'div',
-      { class: 'max-w-32' },
-      el('label', { htmlFor: qty.id, class: 'font-medium' }, 'Quantity'),
-      qty,
+      { class: 'flex flex-wrap items-end gap-3' },
+      el(
+        'div',
+        { class: 'w-28' },
+        el('label', { htmlFor: qty.id, class: 'font-medium' }, 'Quantity'),
+        qty,
+      ),
+      add,
     ),
-    add,
+    saving,
+    alert,
     status,
   );
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const v = current;
+    if (!v || !v.in_stock) return;
     const quantity = Math.min(50, Math.max(1, Number(qty.value) || 1));
     const cart = readCart();
-    const line = cart.find((l) => l.variant === choose.value);
+    const line = cart.find((l) => l.variant === v.id);
     if (line) line.quantity = Math.min(50, line.quantity + quantity);
-    else cart.push({ variant: choose.value, quantity });
+    else cart.push({ variant: v.id, quantity });
     writeCart(cart);
-    const count = cart.reduce((n, l) => n + l.quantity, 0);
+    const count = cart.reduce((m, l) => m + l.quantity, 0);
     status.replaceChildren(
       `Added to your cart (${count} item${count === 1 ? '' : 's'}). `,
       el('a', { href: '/cart', class: 'font-semibold underline' }, 'View cart and check out'),
     );
   });
+  drawPickers();
+  update();
   root.replaceChildren(form);
+}
+
+/** 123.5: "Tell me when it's back" for a sold-out choice — an email or number, nothing else. */
+function backInStock(variant: string): HTMLElement {
+  const uid = Math.random().toString(36).slice(2, 8);
+  const contact = el('input', {
+    type: 'text',
+    class: field,
+    autocomplete: 'email',
+    placeholder: 'Email or mobile number',
+  });
+  contact.id = `${uid}-alert`;
+  const send = el(
+    'button',
+    {
+      type: 'submit',
+      class: 'rounded-[var(--s-radius)] border border-[var(--s-border)] px-4 py-3 font-semibold',
+    },
+    'Tell me when it’s back',
+  );
+  const said = el('p', { class: 'text-sm' });
+  said.setAttribute('role', 'status');
+  const form = el(
+    'form',
+    { class: 'grid gap-2 rounded-[var(--s-radius)] bg-[var(--s-surface)] p-4' },
+    el(
+      'label',
+      { htmlFor: contact.id, class: 'font-medium' },
+      'Sold out — we can let you know when it’s back',
+    ),
+    el(
+      'div',
+      { class: 'flex flex-wrap gap-2' },
+      el('div', { class: 'min-w-0 flex-1' }, contact),
+      send,
+    ),
+    said,
+  );
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (contact.value.trim() === '') return;
+    send.disabled = true;
+    const r = await fetch('/shop/back-in-stock', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ variant, contact: contact.value.trim() }),
+    }).catch(() => null);
+    send.disabled = false;
+    said.textContent = r?.ok
+      ? 'Done — we’ll tell you once, as soon as it’s back.'
+      : (((await r?.json().catch(() => null)) as { message?: string } | null)?.message ??
+        'That didn’t go through. Please try again.');
+  });
+  return form;
+}
+
+/** 123.2: the product's photos — tap a thumbnail, swipe on a phone, tap the big photo to see it full size. */
+function productGallery(root: HTMLElement): void {
+  const main = root.querySelector<HTMLImageElement>('[data-main]');
+  if (!main) return;
+  const thumbs = [...root.querySelectorAll<HTMLButtonElement>('[data-thumb]')];
+  const photos = thumbs.map((t) => t.dataset.thumb ?? '');
+  let at = 0;
+  const show = (src: string) => {
+    main.removeAttribute('srcset');
+    main.src = src;
+    at = Math.max(0, photos.indexOf(src));
+    thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.thumb === src)));
+  };
+  thumbs.forEach((t) => t.addEventListener('click', () => show(t.dataset.thumb ?? '')));
+  root.addEventListener('wurk-photo', (e) => show((e as CustomEvent<string>).detail));
+  let startX: number | null = null;
+  main.addEventListener('touchstart', (e) => (startX = e.touches[0]?.clientX ?? null), {
+    passive: true,
+  });
+  main.addEventListener('touchend', (e) => {
+    const endX = e.changedTouches[0]?.clientX ?? null;
+    if (startX === null || endX === null || photos.length < 2 || Math.abs(endX - startX) < 40)
+      return;
+    show(
+      photos[(at + (endX < startX ? 1 : -1) + photos.length) % photos.length] ?? photos[0] ?? '',
+    );
+  });
+  // Full size: a dialog over the page (Escape or the button closes it).
+  main.style.cursor = 'zoom-in';
+  main.addEventListener('click', () => {
+    const big = el('img', {
+      src: main.src,
+      alt: main.alt,
+      class: 'max-h-[90vh] max-w-full object-contain',
+    });
+    const close = el(
+      'button',
+      {
+        type: 'button',
+        class: 'absolute top-4 right-4 rounded-full bg-white/90 px-4 py-2 font-semibold text-black',
+      },
+      'Close',
+    );
+    const dialog = el(
+      'dialog',
+      {
+        class:
+          's-lightbox fixed inset-0 z-50 grid h-full max-h-none w-full max-w-none place-items-center bg-black/90 p-4',
+      },
+      big,
+      close,
+    );
+    dialog.setAttribute('aria-label', main.alt);
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
+/** 123.4: share a product — the phone's own share sheet where there is one, else WhatsApp, Facebook, X and copy link. */
+function share(root: HTMLElement): void {
+  const url = location.origin + location.pathname;
+  const title = root.dataset.title ?? document.title;
+  const text = `${title} — ${url}`;
+  const link = (href: string, label: string) =>
+    el(
+      'a',
+      {
+        href,
+        target: '_blank',
+        rel: 'noopener',
+        class:
+          'rounded-full border border-[var(--s-border)] px-3 py-1.5 font-medium hover:bg-[var(--s-surface)]',
+      },
+      label,
+    );
+  const copy = el(
+    'button',
+    {
+      type: 'button',
+      class:
+        'rounded-full border border-[var(--s-border)] px-3 py-1.5 font-medium hover:bg-[var(--s-surface)]',
+    },
+    'Copy link',
+  );
+  copy.addEventListener(
+    'click',
+    () => void navigator.clipboard?.writeText(url).then(() => (copy.textContent = 'Link copied')),
+  );
+  const items: HTMLElement[] = [
+    el('span', { class: 'font-medium text-[var(--s-fg-muted)]' }, 'Share:'),
+  ];
+  if (typeof navigator.share === 'function') {
+    const native = el(
+      'button',
+      {
+        type: 'button',
+        class:
+          'rounded-full border border-[var(--s-border)] px-3 py-1.5 font-medium hover:bg-[var(--s-surface)]',
+      },
+      'Share…',
+    );
+    native.addEventListener(
+      'click',
+      () => void navigator.share({ title, url }).catch(() => undefined),
+    );
+    items.push(native);
+  }
+  items.push(
+    link(`https://wa.me/?text=${encodeURIComponent(text)}`, 'WhatsApp'),
+    link(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, 'Facebook'),
+    link(
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
+      'X',
+    ),
+    copy,
+  );
+  root.replaceChildren(...items);
+}
+
+/** 123.5: "Recently viewed" — kept in this browser only (the last 8 products), this one left out. */
+const VIEWED_KEY = 'wurk-viewed';
+function recentlyViewed(root: HTMLElement): void {
+  type Seen = { slug: string; name: string; photo: string; price: number };
+  const read = (): Seen[] | null => {
+    try {
+      return (JSON.parse(localStorage.getItem(VIEWED_KEY) ?? '[]') as Seen[]).filter(
+        (x) => typeof x?.slug === 'string',
+      );
+    } catch {
+      return null;
+    }
+  };
+  const seen = read();
+  if (seen === null) return;
+  const me: Seen = {
+    slug: root.dataset.slug ?? '',
+    name: root.dataset.name ?? '',
+    photo: root.dataset.photo ?? '',
+    price: Number(root.dataset.price) || 0,
+  };
+  const others = seen.filter((s) => s.slug !== me.slug).slice(0, 4);
+  try {
+    localStorage.setItem(
+      VIEWED_KEY,
+      JSON.stringify([me, ...seen.filter((s) => s.slug !== me.slug)].slice(0, 8)),
+    );
+  } catch {
+    /* storage blocked */
+  }
+  if (others.length === 0) return;
+  const list = el('ul', { class: 'grid grid-cols-2 gap-4 sm:grid-cols-4' });
+  for (const s of others)
+    list.append(
+      el(
+        'li',
+        {},
+        el(
+          'a',
+          { href: `/shop/${s.slug}`, class: 'grid gap-2' },
+          s.photo
+            ? el('img', {
+                src: s.photo,
+                alt: '',
+                loading: 'lazy',
+                class: 'aspect-square w-full rounded-[var(--s-radius)] object-cover',
+              })
+            : el('div', {
+                class: 'aspect-square w-full rounded-[var(--s-radius)] bg-[var(--s-surface)]',
+              }),
+          el('span', { class: 'font-medium' }, s.name),
+          el('span', { class: 'text-[var(--s-fg-muted)]' }, randOf(s.price)),
+        ),
+      ),
+    );
+  const h = el(
+    'h2',
+    { class: 'font-[family-name:var(--s-font-display)] text-2xl font-semibold' },
+    'Recently viewed',
+  );
+  root.replaceChildren(el('section', { class: 'mt-14 grid gap-4' }, h, list));
 }
 
 /* The cart and checkout (/cart). */
@@ -1975,6 +2425,10 @@ const ISLANDS: Record<string, (root: HTMLElement) => void> = {
   promotion,
   booking: (root) => void booking(root),
   'add-to-cart': addToCart,
+  'cart-count': cartCount,
+  'product-gallery': productGallery,
+  share,
+  'recently-viewed': recentlyViewed,
   checkout: (root) => void checkout(root),
 };
 

@@ -109,6 +109,23 @@ final class PublicSiteController
         return is_string($custom) ? 'https://'.$custom : request()->getSchemeAndHttpHost();
     }
 
+    /**
+     * 123.4: a product's structured data with its own address, and photos as full addresses.
+     *
+     * @param  array<string, mixed>  $ld
+     * @return array<string, mixed>
+     */
+    private static function productLd(array $ld, string $url): array
+    {
+        $ld['url'] = $url;
+        $ld['image'] = array_map(fn ($src) => str_starts_with((string) $src, 'http') ? (string) $src : self::origin().$src, (array) ($ld['image'] ?? []));
+        if (is_array($ld['offers'] ?? null)) {
+            $ld['offers']['url'] = $url;
+        }
+
+        return array_filter($ld, fn ($v) => $v !== null && $v !== []);
+    }
+
     /** The page shell around stored content (pages and product pages share it): caching, assets, headers. */
     private function respond(CurrentTenant $tenant, string $path, ?int $renderedAt, string $canonical, bool $home): Response
     {
@@ -153,7 +170,8 @@ final class PublicSiteController
             'whatsapp' => ($wa = preg_replace('/\D/', '', $facts['contact']['whatsapp']) ?? '') === '' ? app(WhatsAppBusiness::class)->number() : (str_starts_with($wa, '0') ? '27'.substr($wa, 1) : $wa),
             'whatsappText' => app(WhatsAppBusiness::class)->connected() ? app(WhatsAppBusiness::class)->chatText() : null,
             'favicon' => $site?->branding['favicon'] ?? null,
-            'jsonLd' => $home ? json_encode(app(SiteSeo::class)->localBusiness($facts, self::origin()), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) : null,
+            'jsonLd' => $home ? json_encode(app(SiteSeo::class)->localBusiness($facts, self::origin()), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)
+                : (is_array($ld = $stored['ld'] ?? null) ? json_encode(self::productLd($ld, self::origin().$canonical), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) : null), // 123.4
         ])->render();
 
         return new Response($html, 200, ['Content-Type' => 'text/html; charset=UTF-8', ...$caching, ...($tenant->isDemo() ? ['X-Robots-Tag' => 'noindex, nofollow'] : []), ...$this->securityHeaders()]);

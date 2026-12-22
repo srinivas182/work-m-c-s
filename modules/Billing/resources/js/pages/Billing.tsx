@@ -3,6 +3,7 @@ import { CreditCard, Receipt } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
+import { cn } from '@/design-system/lib/cn';
 import {
   Card,
   CardContent,
@@ -649,8 +650,11 @@ function AddOns({ addons, period }: { addons: Props['addons']; period: string })
   const [busy, setBusy] = useState<string | null>(null);
   if (addons.length === 0) return null;
   const done = { preserveScroll: true, onFinish: () => setBusy(null) };
+  // 123.1: "Want to sell online too?" opens here with ?add=shop: that row is picked out.
+  const wanted =
+    typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('add');
   return (
-    <Card>
+    <Card id="addons">
       <CardHeader>
         <CardTitle>{__('Add one feature')}</CardTitle>
         <CardDescription>
@@ -666,7 +670,10 @@ function AddOns({ addons, period }: { addons: Props['addons']; period: string })
           {addons.map((a) => (
             <li
               key={a.module}
-              className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+              className={cn(
+                'flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between',
+                wanted === a.module && !a.added && 'bg-accent/60 -mx-3 rounded-lg px-3',
+              )}
             >
               <div>
                 <p className="font-medium">
@@ -694,7 +701,7 @@ function AddOns({ addons, period }: { addons: Props['addons']; period: string })
                 </Button>
               ) : (
                 <Button
-                  variant="secondary"
+                  variant={wanted === a.module ? 'primary' : 'secondary'}
                   loading={busy === a.module}
                   aria-label={`Add ${ADDON[a.module]?.name ?? a.module}`}
                   onClick={() => {

@@ -138,6 +138,10 @@ export interface ProductPage {
   name: string;
   slug: string;
   description: string | null;
+  /** 123.2: a line or two beside the price. */
+  summary?: string | null;
+  /** 123.3: buy more, pay less (percent off each from a quantity). */
+  price_breaks?: { min: number; percent: number }[];
   photos: string[];
   options: string[];
   price_cents: number;
@@ -150,6 +154,11 @@ export interface ProductPage {
     price_cents: number;
     compare_at_cents: number | null;
     in_stock: boolean;
+    /** 123.2: the choice as option values ({Colour: 'Black'}) and its own photo. */
+    values?: Record<string, string>;
+    photo?: string | null;
+    /** 123.5: "Only 2 left" (only when stock is kept and low). */
+    left?: number | null;
   }[];
   /** Whether customers can order online now (Add to cart), otherwise "Ask about this product". */
   can_order?: boolean;
@@ -157,4 +166,6 @@ export interface ProductPage {
   contact_href?: string | null;
   /** Sprint 89: what customers often buy with it, from the business's own orders. */
   together?: { name: string; slug: string; price_cents: number; photo: string | null }[];
+  /** 123.5: "You may also like" — the same category first. */
+  related?: { name: string; slug: string; price_cents: number; photo: string | null }[];
 }
