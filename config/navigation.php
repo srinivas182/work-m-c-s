@@ -21,7 +21,7 @@ return [
         'Website' => ['tenant.website.pages', 'tenant.website.posts', 'tenant.website.menus', 'tenant.website.media', 'tenant.website.branding', 'tenant.website.chat', 'tenant.website.ai', 'tenant.website.setup', 'tenant.website.domain'],
         'Jobs' => ['tenant.jobs', 'tenant.jobs.settings'], // 103
         'Bookings' => ['tenant.bookings.calendar', 'tenant.bookings.classes', 'tenant.bookings.tables', 'tenant.records', 'tenant.bookings.settings', 'tenant.reach.settings'],
-        'Shop' => ['tenant.shop.orders', 'tenant.shop.products', 'tenant.shop.stock', 'tenant.coupons', 'tenant.shipping', 'tenant.shop.settings'], // 116.3: coupons with the shop
+        'Shop' => ['tenant.shop.orders', 'tenant.shop.products', 'tenant.shop.stock', 'tenant.shop.carts', 'tenant.shop.numbers', 'tenant.coupons', 'tenant.shipping', 'tenant.shop.settings'], // 116.3: coupons with the shop
         'Sell' => ['tenant.sales', 'tenant.regulars', 'tenant.coupons', 'tenant.counter.settings'],
         'Customers' => ['tenant.retention', 'tenant.contacts', 'tenant.leads', 'tenant.website.chats', 'tenant.website.enquiries', 'tenant.calls', 'tenant.reviews', 'tenant.loyalty', 'tenant.customer-accounts', 'tenant.data-requests'],
         'Partners' => ['tenant.referrals', 'tenant.referral-reports', 'tenant.payouts', 'tenant.referrals.settings'],
@@ -33,7 +33,7 @@ return [
         'Account' => ['tenant.credits', 'tenant.billing', 'tenant.menu', 'tenant.verified', 'tenant.features', 'tenant.support', 'tenant.ideas', 'tenant.support.access', 'tenant.data', 'tenant.data.deleted', 'tenant.audit'],
 
         // WURK HQ.
-        'Overview' => ['admin.home', 'admin.metrics', 'admin.health', 'admin.launch-times'],
+        'Overview' => ['admin.home', 'admin.metrics', 'admin.health', 'admin.shops', 'admin.launch-times'],
         'Businesses' => ['admin.businesses.index', 'admin.domains', 'admin.verification', 'admin.support', 'admin.support.settings'],
         'Products' => ['admin.modules', 'admin.packages.index', 'admin.templates', 'admin.ideas', 'admin.features'],
         'Directories' => ['admin.directory', 'admin.influencers'],

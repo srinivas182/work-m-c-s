@@ -53,4 +53,15 @@ final readonly class CouponBook implements Coupons
         DB::connection($this->context->connectionName())->table('coupon_redemptions')->where('tenant_id', $this->context->id())
             ->where('source_type', $sourceType)->where('source_id', $sourceId)->whereNull('released_at')->update(['released_at' => now()]);
     }
+
+    public function issue(string $for, int $percent, int $days, string $prefix): string
+    {
+        $db = DB::connection($this->context->connectionName());
+        $code = strtoupper(Str::limit(preg_replace('/[^A-Za-z0-9]/', '', $prefix) ?: 'BACK', 8, '')).'-'.strtoupper(Str::random(6));
+        $db->table('coupons')->insert(['id' => (string) Str::ulid(), 'tenant_id' => $this->context->id(), 'code' => $code, 'kind' => 'percent',
+            'value' => max(1, min(90, $percent)) * 100, 'applies_to' => $for, 'min_spend_cents' => 0, 'starts_at' => now(), 'ends_at' => now()->addDays(max(1, $days)),
+            'max_uses' => 1, 'once_per_customer' => false, 'campaign_id' => null, 'active' => true, 'created_at' => now(), 'updated_at' => now()]);
+
+        return $code;
+    }
 }

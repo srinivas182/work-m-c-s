@@ -17,4 +17,9 @@ final class NoCoupons implements Coupons
     public function redeem(string $couponId, string $sourceType, string $sourceId, int $discountCents, ?string $customerKey): void {}
 
     public function release(string $sourceType, string $sourceId): void {}
+
+    public function issue(string $for, int $percent, int $days, string $prefix): ?string
+    {
+        return null;
+    }
 }

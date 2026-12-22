@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Wurk\Access\Contracts\BelongsToBranch;
 use Wurk\Crm\Contracts\ContactBook;
+use Wurk\Shop\Support\ShopNumbers;
 use Wurk\Tenancy\Contracts\BelongsToTenant;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 
@@ -43,6 +44,8 @@ use Wurk\Tenancy\Contracts\BranchDirectory;
  * @property string|null $tracking_reference
  * @property string|null $tracking_url
  * @property string|null $label_url
+ * @property string|null $source 124.5: where the buyer came from (whatsapp, google…)
+ * @property string|null $cart_id 124.1: the saved cart it came from
  */
 final class Order extends Model
 {
@@ -71,6 +74,19 @@ final class Order extends Model
         // Everyone who orders becomes (or is matched to) a contact.
         self::created(function (self $o): void {
             app(ContactBook::class)->remember($o->customer_name, $o->customer_phone, $o->customer_email, 'order', $o->id, $o->branch_id, "Order #{$o->number}");
+        });
+        // 124.4: paid — counted once in the shop's numbers, with its source, and as brought back when a reminder did it.
+        self::updated(function (self $o): void {
+            if (! $o->wasChanged('status') || $o->status !== 'paid' || $o->getOriginal('paid_at') !== null) {
+                return;
+            }
+            $numbers = app(ShopNumbers::class);
+            $numbers->bump('paid');
+            $numbers->bump('revenue_cents', null, $o->total_cents);
+            $numbers->bumpSource($o->source, 'revenue_cents', $o->total_cents);
+            if ($o->cart_id !== null && Cart::query()->whereKey($o->cart_id)->where('recovered', true)->exists()) {
+                $numbers->bump('recovered_cents', null, $o->total_cents);
+            }
         });
     }
 
