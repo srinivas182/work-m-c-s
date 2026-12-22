@@ -14,6 +14,7 @@ use Tests\Support\FakeOtpChannel;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Audit\Models\PlatformAuditEvent;
+use Wurk\Billing\Support\BillingSettings;
 use Wurk\Credits\Contracts\CreditWallet;
 use Wurk\Identity\Models\Identity;
 use Wurk\Onboarding\Models\Signup;
@@ -113,7 +114,7 @@ it('gives each email or number one free trial; a second business starts unpaid a
 });
 
 it('gives a repeat trial when HQ switches off one trial per person (test servers)', function () {
-    app(\Wurk\Billing\Support\BillingSettings::class)->setTrials(['card' => false, 'all_features' => false, 'one_per_person' => false], null);
+    app(BillingSettings::class)->setTrials(['card' => false, 'all_features' => false, 'one_per_person' => false], null);
     signUpTo($this);
     goLive($this);
     $this->post($this->app('/sign-out'));
