@@ -24,7 +24,7 @@ export default function Password({ identifier, surface }: Props) {
 
   return (
     <AuthLayout
-      title={__('Sign in to WURK')}
+      title={surface === 'admin' ? __('WURK staff sign in') : __('Sign in to WURK')}
       footer={
         <>
           {__('No password?')}{' '}
