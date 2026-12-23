@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Plans\Contracts\Catalog;
 use Wurk\Support\Models\SupportCannedReply;
 use Wurk\Support\Support\SupportTargets;
 
@@ -22,6 +23,8 @@ final class SupportSettingsController
             'settings' => $this->targets->all(),
             'fallbackEmail' => config('wurk.support_email'),
             'canned' => SupportCannedReply::query()->orderBy('title')->get(['id', 'title', 'body', 'uses'])->toArray(),
+            // 126.4: the packages on sale now, by their real names — not the example keys kept in the defaults.
+            'packages' => array_map(fn (array $p) => ['key' => $p['key'], 'name' => $p['name']], app(Catalog::class)->onSale()),
         ]);
     }
 

@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { EmptyState, PageHeader, StatCard } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { ShareBar } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
 import { __ } from '@/i18n';
@@ -43,6 +44,7 @@ interface Props {
 
 const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 const tone = { healthy: 'success', watch: 'warning', at_risk: 'danger' } as const;
+const GRADE_COLORS = ['var(--color-success-9)', 'var(--color-warning-9)', 'var(--color-danger-9)'];
 
 /** Admin → Business health (Sprint 16.5): who needs help, why, and what to do — most MRR at risk first. */
 export default function Health({
@@ -89,6 +91,35 @@ export default function Health({
           ))}
           <StatCard label={__('MRR at risk (watch + at risk)')} value={rand(atRisk)} />
         </div>
+        {/* 126.4: how the whole base splits, by businesses and by the money they bring. */}
+        {Object.values(summary).some((v) => v.count > 0) && (
+          <div className="grid gap-4 md:grid-cols-2">
+            <section className="border-border bg-surface grid gap-2 rounded-2xl border p-4">
+              <h2 className="text-sm font-medium">{__('Businesses by health')}</h2>
+              <ShareBar
+                title={__('Businesses by health')}
+                points={Object.entries(grades).map(([g, label]) => ({
+                  label,
+                  value: summary[g]?.count ?? 0,
+                }))}
+                format={(v) => String(v)}
+                colors={GRADE_COLORS}
+              />
+            </section>
+            <section className="border-border bg-surface grid gap-2 rounded-2xl border p-4">
+              <h2 className="text-sm font-medium">{__('MRR by health')}</h2>
+              <ShareBar
+                title={__('MRR by health')}
+                points={Object.entries(grades).map(([g, label]) => ({
+                  label,
+                  value: summary[g]?.mrr_cents ?? 0,
+                }))}
+                format={rand}
+                colors={GRADE_COLORS}
+              />
+            </section>
+          </div>
+        )}
         <nav aria-label={__('Filter')} className="flex flex-wrap items-end gap-2">
           {[['', 'Needs attention'], ...Object.entries(grades)].map(([g, label]) => (
             <Button
