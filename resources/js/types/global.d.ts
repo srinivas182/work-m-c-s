@@ -14,6 +14,7 @@ export interface SharedProps extends Record<string, unknown> {
   app: {
     name: string;
     environment: string;
+    surface?: string;
   };
   navigation: NavigationItem[];
   auth: { user: { name: string; email: string } | null };

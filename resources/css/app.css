@@ -281,6 +281,32 @@
     }
   }
 
+  /* 125.1: the menu is a dark panel in light and dark themes alike — deep ink-purple for a business, slate-teal for
+     WURK HQ — so it reads as the frame and the page as the work. Only colours change; the menu's own classes stay. */
+  .wurk-sidebar {
+    /* The utilities read the --wurk-* scale directly (@theme inline), so the menu re-points that scale. */
+    --wurk-sidebar: #1c1630;
+    --wurk-surface-raised: #1c1630;
+    --wurk-neutral-12: #f6f4ff;
+    --wurk-neutral-11: rgb(236 232 255 / 0.74);
+    --wurk-neutral-9: rgb(236 232 255 / 0.5);
+    --wurk-neutral-7: rgb(255 255 255 / 0.18);
+    --wurk-neutral-6: rgb(255 255 255 / 0.1);
+    --wurk-neutral-4: rgb(255 255 255 / 0.1);
+    --wurk-neutral-3: rgb(255 255 255 / 0.06);
+    --wurk-brand-3: var(--wurk-brand-9);
+    --wurk-brand-11: var(--wurk-brand-contrast);
+    color: var(--wurk-neutral-12);
+    color-scheme: dark;
+  }
+  .wurk-sidebar[data-sidebar='hq'] {
+    --wurk-sidebar: #0f2a2f;
+    --wurk-surface-raised: #0f2a2f;
+    --wurk-neutral-11: rgb(220 240 240 / 0.76);
+    --wurk-brand-3: #2dd4bf;
+    --wurk-brand-11: #042f2e;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;

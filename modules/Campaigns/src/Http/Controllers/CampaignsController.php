@@ -68,7 +68,9 @@ final class CampaignsController
         $ready = ReadyMade::all()[(string) $request->query('ready', '')] ?? null;
 
         return Inertia::render('Campaigns::Compose', ['segments' => $this->segments(), 'filters' => app(AudienceFilters::class)->available(), // 119.1
-            'saved' => $this->savedAudiences(), // 119.2 'branches' => $branches->several() ? array_map(fn ($b) => ['id' => $b['id'], 'name' => $b['name']], $branches->all()) : [],
+            'saved' => $this->savedAudiences(), // 119.2
+            // 125.1: this line had slipped into the comment above, so the page crashed for every business.
+            'branches' => $branches->several() ? array_map(fn ($b) => ['id' => $b['id'], 'name' => $b['name']], $branches->all()) : [],
             'draft' => $ready]);
     }
 
