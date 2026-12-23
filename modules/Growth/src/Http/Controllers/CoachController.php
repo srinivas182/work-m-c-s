@@ -14,6 +14,7 @@ use Wurk\Growth\Models\CoachNote;
 use Wurk\Growth\Support\Coach;
 use Wurk\Growth\Support\DailyBrief;
 use Wurk\Identity\Contracts\PeopleDirectory;
+use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /** Reports → Weekly coach (Sprint 39): this week's three things to do, earlier weeks, and on/off. */
@@ -24,6 +25,8 @@ final readonly class CoachController
     public function show(Request $request, PeopleDirectory $people): Response
     {
         return Inertia::render('Growth::Coach', [
+            // 126.3: the week the coaching is about, so the tips sit next to the numbers behind them.
+            'week' => app(DashboardTrends::class)->series(7, app(TenantContext::class)->current()->timezone(), app(TenantContext::class)->id()),
             'settings' => [...$this->coach->settings(), 'brief' => app(DailyBrief::class)->enabled()],
             'hasPhone' => $people->verifiedPhone((string) $request->user()?->getAuthIdentifier()) !== null,
             'notes' => CoachNote::query()->orderByDesc('week_of')->limit(12)->get()->map(fn (CoachNote $n) => ['id' => $n->id, 'week_of' => $n->week_of->toDateString(),

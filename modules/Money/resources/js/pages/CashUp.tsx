@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { __, currencySymbol, money } from '@/i18n';
 
@@ -175,6 +176,32 @@ export default function CashUp({
             )}
           </CardContent>
         </Card>
+        {/* 126.3: how the till has been lately, in four numbers. */}
+        {recent.length > 0 && (
+          <KeyNumbers
+            items={[
+              {
+                label: __('Days counted'),
+                value: String(recent.length),
+                hint: __('the last 14 cash-ups'),
+              },
+              {
+                label: __('Days short'),
+                value: String(recent.filter((r) => r.difference_cents < 0).length),
+                tone: recent.some((r) => r.difference_cents < 0) ? 'warning' : 'success',
+              },
+              {
+                label: __('Short in total'),
+                value: rand(-recent.reduce((a, r) => a + Math.min(0, r.difference_cents), 0)),
+                tone: recent.some((r) => r.difference_cents < 0) ? 'danger' : undefined,
+              },
+              {
+                label: __('Over in total'),
+                value: rand(recent.reduce((a, r) => a + Math.max(0, r.difference_cents), 0)),
+              },
+            ]}
+          />
+        )}
         {recent.length > 0 && (
           <Card>
             <CardHeader>

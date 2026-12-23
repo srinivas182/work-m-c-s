@@ -7,6 +7,8 @@ import { Checkbox } from '@/design-system/components/choice';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { ShareBar } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -151,6 +153,21 @@ export default function TeamPage({
   const base = window.location.pathname.replace(/\/$/, '');
   const [error, setError] = useState<string | null>(null);
   const invite = useForm({ email: '', role: 'staff', first_name: '', last_name: '' });
+  // 126.3: the team at a glance, and a way to find someone once it grows.
+  const [q, setQ] = useState('');
+  const [role, setRole] = useState('');
+  const byRole = roles
+    .map((r) => ({
+      key: r.key,
+      label: r.name,
+      value: members.filter((m) => m.role === r.key).length,
+    }))
+    .filter((r) => r.value > 0);
+  const shown = members.filter(
+    (m) =>
+      (role === '' || m.role === role) &&
+      (q.trim() === '' || m.name.toLowerCase().includes(q.trim().toLowerCase())),
+  );
   return (
     <AppShell title={__('Team')}>
       <Head title={__('Team')} />
@@ -166,8 +183,59 @@ export default function TeamPage({
             {error}
           </p>
         )}
+        <KeyNumbers
+          items={[
+            { label: __('People'), value: String(members.length) },
+            { label: __('Roles in use'), value: String(byRole.length) },
+            ...(branches.length > 1
+              ? [{ label: __('Branches'), value: String(branches.length) }]
+              : []),
+            {
+              label: __('Invitations waiting'),
+              value: String(pending.length),
+              tone: pending.length > 0 ? ('warning' as const) : undefined,
+            },
+          ]}
+        />
+        {byRole.length > 1 && (
+          <ShareBar
+            title={__('Who does what')}
+            points={byRole.map((r) => ({ label: r.label, value: r.value }))}
+            format={(v) => String(v)}
+          />
+        )}
+        {members.length > 6 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={__('Find a team member')}
+              aria-label={__('Find a team member')}
+              className="sm:max-w-xs"
+            />
+            <div role="group" aria-label={__('Show')} className="flex flex-wrap gap-1.5">
+              {[{ key: '', label: __('Everyone'), value: members.length }, ...byRole].map((r) => (
+                <button
+                  key={r.key || 'all'}
+                  type="button"
+                  aria-pressed={role === r.key}
+                  onClick={() => setRole(r.key)}
+                  className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+                    role === r.key
+                      ? 'border-brand-9 bg-brand-9 text-white'
+                      : 'border-border bg-surface hover:border-border-strong'
+                  }`}
+                >
+                  {r.label}{' '}
+                  <span className={role === r.key ? undefined : 'text-fg-muted'}>{r.value}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <ul className="grid gap-3" aria-label={__('Team members')}>
-          {members.map((m) => (
+          {shown.map((m) => (
             <MemberRow
               key={m.id}
               m={m}

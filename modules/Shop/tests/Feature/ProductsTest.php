@@ -166,6 +166,9 @@ it('shows orders by what needs doing, offers only sensible next steps, and recor
 
     $this->actingAs($this->owner)->post("{$this->base}/orders/{$order->id}/advance", ['to' => 'done'])->assertSessionHasErrors(['order' => 'That step doesn’t follow from where this order is.']);
     $this->actingAs($this->owner)->post("{$this->base}/orders/{$order->id}/advance", ['to' => 'paid'])->assertSessionHas('status', 'Marked as paid.');
+    // 126.3: once paid, it counts in the last 14 days (today is the last day).
+    $this->actingAs($this->owner)->get("{$this->base}/orders")->assertInertia(fn (Assert $p) => $p
+        ->has('days', 14)->where('days.13.orders', 1)->where('days.13.cents', 24000)->where('days.12.orders', 0));
     $this->actingAs($this->owner)->get("{$this->base}/orders/{$order->id}")->assertInertia(fn (Assert $p) => $p->where('order.next', ['packed', 'ready'])->where('order.can_refund', true)
         ->where('order.timeline.1.event', 'paid')->where('order.timeline.1.by', 'Thandi Mokoena'));
 

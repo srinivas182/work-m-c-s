@@ -11,6 +11,8 @@ import {
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { RankBars } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
 import { CreditOverview, type CreditSummary } from './Summary';
@@ -70,6 +72,7 @@ export default function Business(
   const value = summary.randPerCredit
     ? ` (about ${rand(Math.round(summary.balance * summary.randPerCredit * 100))})`
     : '';
+  const near = (summary.meters ?? []).filter((m) => m.included && m.used / m.included >= 0.8);
 
   return (
     <AppShell title="Plan & usage">
@@ -89,6 +92,65 @@ export default function Business(
           }
         />
 
+        {/* 126.3: the month in four numbers, and where the credits went, before the detail. */}
+        <KeyNumbers
+          items={[
+            {
+              label: __('Credits left'),
+              value: num(summary.balance),
+              tone: summary.balance < summary.lowBalance ? 'warning' : undefined,
+              hint:
+                summary.balance < summary.lowBalance
+                  ? __('Below your alert level')
+                  : value.trim() || undefined,
+            },
+            {
+              label: __('Used this month'),
+              value: num(summary.spentThisMonth ?? 0),
+              hint: summary.included
+                ? __(':p% of your monthly credits', {
+                    p: Math.round(((summary.spentThisMonth ?? 0) / summary.included) * 100),
+                  })
+                : undefined,
+            },
+            {
+              label: __('Close to a limit'),
+              value: String(near.length),
+              hint: near.map((m) => m.label).join(', ') || __('Nothing near its limit'),
+              tone: near.length > 0 ? 'warning' : undefined,
+            },
+            {
+              label: __('Renews'),
+              value: summary.nextPayment
+                ? new Date(summary.nextPayment.date).toLocaleDateString('en-ZA', {
+                    day: 'numeric',
+                    month: 'short',
+                  })
+                : '—',
+              hint: summary.nextPayment ? rand(summary.nextPayment.total_cents) : undefined,
+            },
+          ]}
+        />
+        {summary.usage.some((u) => u.credits > 0) && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Where your credits went this month')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <RankBars
+                title={__('Where your credits went this month')}
+                points={[...summary.usage]
+                  .filter((u) => u.credits > 0)
+                  .sort((a, b) => b.credits - a.credits)
+                  .map((u) => ({
+                    label: `${summary.rates[u.channel]?.label ?? u.channel} · ${__(':n sent', { n: u.messages })}`,
+                    value: u.credits,
+                  }))}
+                format={(v) => `${num(v)} ${__('credits')}`}
+              />
+            </CardContent>
+          </Card>
+        )}
         {(summary.extras ?? []).length > 0 && (
           <Card>
             <CardHeader>
@@ -154,7 +216,7 @@ export default function Business(
           </CardContent>
         </Card>
 
-        <CreditOverview summary={summary} />
+        <CreditOverview summary={summary} stats={false} />
 
         {summary.canManage && (
           <Card>

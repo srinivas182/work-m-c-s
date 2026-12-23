@@ -12,9 +12,12 @@ import { Switch } from '@/design-system/components/choice';
 import { PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { useState } from 'react';
+import { RankBars } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
-import { __ } from '@/i18n';
+import { __, moneyShort } from '@/i18n';
 
 interface Summary {
   from: string;
@@ -100,11 +103,14 @@ function Figures({
         </p>
       )}
       {!vat && Object.keys(s.by_category).length > 0 && (
-        <p className="text-fg-muted text-sm">
-          {Object.entries(s.by_category)
-            .map(([k, c]) => `${categories[k] ?? k}: ${rand(c)}`)
-            .join(' · ')}
-        </p>
+        // 126.3: where the money went, as bars rather than a line of sums.
+        <RankBars
+          title={__('Expenses by kind')}
+          points={Object.entries(s.by_category)
+            .sort(([, a], [, b]) => b - a)
+            .map(([k, c]) => ({ label: categories[k] ?? k, value: c }))}
+          format={moneyShort}
+        />
       )}
       <Button asChild variant="secondary" size="sm" className="w-fit">
         <a href={`${base()}/export?from=${s.from}&to=${s.to}`}>
@@ -132,6 +138,16 @@ export default function Paperwork({ profile, deadlines, vat, half, categories }:
     </label>
   );
   const open = deadlines.filter((d) => !d.done);
+  // 126.3: how many days until each date, so what's close stands out.
+  const [today] = useState(() => {
+    const t = new Date();
+    t.setHours(12, 0, 0, 0);
+    return t.getTime();
+  });
+  const daysTo = (d: string) =>
+    Math.round((new Date(d + 'T12:00:00').getTime() - today) / 86_400_000);
+  const soon = open.filter((d) => daysTo(d.due_on) <= 30);
+  const next = open[0];
   return (
     <AppShell title={__('Tax and deadlines')}>
       <Head title={__('Tax and deadlines')} />
@@ -141,6 +157,25 @@ export default function Paperwork({ profile, deadlines, vat, half, categories }:
           description={__(
             'Your SARS, CIPC, B-BBEE and POPIA dates in one place, with a reminder a week before and the day before — and the figures for your VAT and provisional tax from your own takings and slips. WURK doesn’t file for you; check with your accountant.',
           )}
+        />
+        <KeyNumbers
+          items={[
+            {
+              label: __('Next date'),
+              value: next
+                ? daysTo(next.due_on) < 0
+                  ? __('Overdue')
+                  : daysTo(next.due_on) === 0
+                    ? __('Today')
+                    : __('In :n days', { n: daysTo(next.due_on) })
+                : '—',
+              hint: next?.title,
+              tone: next && daysTo(next.due_on) <= 7 ? 'warning' : undefined,
+            },
+            { label: __('Due in the next 30 days'), value: String(soon.length) },
+            ...(vat ? [{ label: __('VAT to pay so far'), value: rand(vat.vat_payable) }] : []),
+            { label: __('Profit this half-year'), value: rand(half.made) },
+          ]}
         />
         <Card>
           <CardHeader>
@@ -152,40 +187,60 @@ export default function Paperwork({ profile, deadlines, vat, half, categories }:
                 {__('Nothing due. Tell us about your business below to see your dates.')}
               </p>
             ) : (
-              <ul className="grid gap-3">
-                {open.slice(0, 12).map((d) => (
-                  <li
-                    key={d.key + d.due_on}
-                    className="border-border grid gap-1 rounded-lg border p-3"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <strong>{d.title}</strong>
-                      <Badge tone="brand">{day(d.due_on)}</Badge>
-                    </div>
-                    <p className="text-fg-muted text-sm">{d.what}</p>
-                    <div className="flex gap-2">
-                      <Button asChild size="sm" variant="ghost">
-                        <a href={d.link} target="_blank" rel="noreferrer">
-                          {__('Open the website')}
-                        </a>
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        onClick={() =>
-                          router.post(
-                            `${base()}/done`,
-                            { key: d.key, due_on: d.due_on },
-                            { preserveScroll: true },
-                          )
-                        }
-                      >
-                        {__('Done')}
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <ol
+                aria-label={__('Coming up')}
+                className="border-border ml-1.5 grid gap-4 border-l pl-5"
+              >
+                {open.slice(0, 12).map((d) => {
+                  const n = daysTo(d.due_on);
+                  return (
+                    <li key={d.key + d.due_on} className="relative grid gap-1">
+                      <span
+                        aria-hidden
+                        className={`ring-surface absolute top-1.5 -left-[1.6rem] size-2.5 rounded-full ring-4 ${
+                          n < 0 ? 'bg-danger-9' : n <= 7 ? 'bg-warning-9' : 'bg-brand-9'
+                        }`}
+                      />
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <strong>{d.title}</strong>
+                        <span className="flex items-center gap-2">
+                          <Badge tone={n < 0 ? 'danger' : n <= 7 ? 'warning' : 'neutral'}>
+                            {n < 0
+                              ? __('Overdue')
+                              : n === 0
+                                ? __('Today')
+                                : n === 1
+                                  ? __('Tomorrow')
+                                  : __('In :n days', { n })}
+                          </Badge>
+                          <span className="text-fg-muted text-sm">{day(d.due_on)}</span>
+                        </span>
+                      </div>
+                      <p className="text-fg-muted text-sm">{d.what}</p>
+                      <div className="flex gap-2">
+                        <Button asChild size="sm" variant="ghost">
+                          <a href={d.link} target="_blank" rel="noreferrer">
+                            {__('Open the website')}
+                          </a>
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() =>
+                            router.post(
+                              `${base()}/done`,
+                              { key: d.key, due_on: d.due_on },
+                              { preserveScroll: true },
+                            )
+                          }
+                        >
+                          {__('Done')}
+                        </Button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
             )}
           </CardContent>
         </Card>

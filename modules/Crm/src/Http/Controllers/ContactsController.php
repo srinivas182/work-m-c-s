@@ -60,7 +60,31 @@ final class ContactsController
                 'seen_30' => Contact::query()->whereNull('merged_into')->where('last_seen_at', '>=', now()->subDays(30))->count(),
                 'agreed' => Contact::query()->whereNull('merged_into')->whereNotNull('marketing_consent_at')->count(),
             ],
+            'growth' => $this->growth(), // 126.3
         ]);
+    }
+
+    /**
+     * 126.3: new customers in each of the last 6 months (oldest first), in the business's time zone — is the book growing?
+     *
+     * @return list<array{label: string, value: int}>
+     */
+    private function growth(): array
+    {
+        $tz = $this->context->current()->timezone();
+        $from = CarbonImmutable::now($tz)->startOfMonth()->subMonths(5);
+        $months = [];
+        for ($m = $from; $m <= CarbonImmutable::now($tz); $m = $m->addMonth()) {
+            $months[$m->format('Y-m')] = ['label' => $m->format('M'), 'value' => 0];
+        }
+        foreach (Contact::query()->whereNull('merged_into')->where('created_at', '>=', $from->utc())->pluck('created_at') as $at) {
+            $key = CarbonImmutable::parse($at)->setTimezone($tz)->format('Y-m');
+            if (isset($months[$key])) {
+                $months[$key]['value']++;
+            }
+        }
+
+        return array_values($months);
     }
 
     /** Contacts matching a name, number or email (for merging), as JSON. */

@@ -47,27 +47,36 @@ const TYPE: Record<string, string> = {
 };
 
 /** Balance cards, this month's usage and the ledger — shared by the owner and admin views. */
-export function CreditOverview({ summary }: { summary: CreditSummary }) {
+export function CreditOverview({
+  summary,
+  stats = true,
+}: {
+  summary: CreditSummary;
+  /** 126.3: Plan & usage shows these at the top already, so it leaves them out here. */
+  stats?: boolean;
+}) {
   return (
     <div className="grid gap-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard
-          label={__('Balance')}
-          value={credits(summary.balance)}
-          icon={Coins}
-          hint={summary.balance < summary.lowBalance ? 'Below your alert level' : undefined}
-        />
-        <StatCard
-          label={__('Of which monthly allowance')}
-          value={credits(summary.allowance)}
-          hint={__('Used first; unused allowance expires at the next one')}
-        />
-        <StatCard
-          label={__('Used this month')}
-          value={credits(summary.usage.reduce((t, u) => t + u.credits, 0))}
-          hint={`${summary.usage.reduce((t, u) => t + u.messages, 0)} messages`}
-        />
-      </div>
+      {stats && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard
+            label={__('Balance')}
+            value={credits(summary.balance)}
+            icon={Coins}
+            hint={summary.balance < summary.lowBalance ? 'Below your alert level' : undefined}
+          />
+          <StatCard
+            label={__('Of which monthly allowance')}
+            value={credits(summary.allowance)}
+            hint={__('Used first; unused allowance expires at the next one')}
+          />
+          <StatCard
+            label={__('Used this month')}
+            value={credits(summary.usage.reduce((t, u) => t + u.credits, 0))}
+            hint={`${summary.usage.reduce((t, u) => t + u.messages, 0)} messages`}
+          />
+        </div>
+      )}
       <Card>
         <CardHeader>
           <CardTitle>{__('What things cost')}</CardTitle>

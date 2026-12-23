@@ -40,6 +40,12 @@ final class RecordsController
             'patients' => $query->limit(100)->get()->map(fn (Patient $p) => $this->summary($p))->all(),
             'due' => Patient::query()->whereNotNull('flagged_at')->orderBy('flagged_at')->get()->map(fn (Patient $p) => $this->summary($p))->all(),
             'retentionYears' => $this->records->retentionYears(),
+            // 126.3: the practice's records at a glance.
+            'stats' => [
+                'patients' => Patient::query()->count(),
+                'documents' => Document::query()->count(),
+                'month' => Document::query()->where('created_at', '>=', now($this->context->current()->timezone())->startOfMonth()->utc())->count(),
+            ],
         ]);
     }
 
