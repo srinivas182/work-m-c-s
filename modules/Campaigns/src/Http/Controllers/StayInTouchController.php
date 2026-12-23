@@ -24,14 +24,14 @@ final class StayInTouchController
     {
         $tenant = $this->tenant($handle, $tenants);
 
-        return $this->page($tenant->displayName(), (bool) $request->query('done'), null, []);
+        return $this->page($tenant, (bool) $request->query('done'), null, []);
     }
 
     public function store(Request $request, string $handle, TenantDirectory $tenants, TenantContext $context): Response
     {
         $tenant = $this->tenant($handle, $tenants);
         if (trim((string) $request->input('website', '')) !== '') {
-            return $this->page($tenant->displayName(), true, null, []); // a bot: pretend it worked
+            return $this->page($tenant, true, null, []); // a bot: pretend it worked
         }
         $v = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:80'],
@@ -43,13 +43,13 @@ final class StayInTouchController
             'agree.accepted' => __('Tick the box to say yes to specials and news.'), 'phone.regex' => __('That mobile number doesn’t look right.'),
         ]);
         if ($v->fails()) {
-            return $this->page($tenant->displayName(), false, (string) $v->errors()->first(), $request->only(['name', 'phone', 'email']), 422);
+            return $this->page($tenant, false, (string) $v->errors()->first(), $request->only(['name', 'phone', 'email']), 422);
         }
         $d = $v->validated();
         $context->run($tenant, fn () => app(ContactBook::class)->remember(trim((string) $d['name']), $d['phone'] ?? null, isset($d['email']) ? (string) $d['email'] : null,
             'opt_in', (string) Str::ulid(), null, __('Said yes to specials and news'), 'stay_in_touch_page'));
 
-        return $this->page($tenant->displayName(), true, null, []);
+        return $this->page($tenant, true, null, []);
     }
 
     private function tenant(string $handle, TenantDirectory $tenants): CurrentTenant
@@ -61,9 +61,12 @@ final class StayInTouchController
     }
 
     /** @param array<string, mixed> $old */
-    private function page(string $business, bool $done, ?string $error, array $old, int $status = 200): Response
+    private function page(CurrentTenant $tenant, bool $done, ?string $error, array $old, int $status = 200): Response
     {
-        return new Response(view('campaigns::public.stay-in-touch', ['business' => $business, 'done' => $done, 'error' => $error, 'old' => $old,
-            'action' => '/stay-in-touch']), $status, ['X-Robots-Tag' => 'noindex']);
+        // Drawn inside the business, so the page wears its look (125.6).
+        $html = app(TenantContext::class)->run($tenant, fn () => view('campaigns::public.stay-in-touch', ['business' => $tenant->displayName(), 'done' => $done,
+            'error' => $error, 'old' => $old, 'action' => '/stay-in-touch'])->render());
+
+        return new Response($html, $status, ['X-Robots-Tag' => 'noindex']);
     }
 }

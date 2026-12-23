@@ -15,16 +15,35 @@ export function PortalLayout({
   signedIn?: boolean;
   children: ReactNode;
 }) {
-  const status = (usePage().props.flash as { status?: string | null } | undefined)?.status;
+  const props = usePage().props;
+  const status = (props.flash as { status?: string | null } | undefined)?.status;
+  // 125.6: the business's own colour and logo across the top (plain grey before).
+  const brand = props.brand as
+    { logo: string | null; color: string; on: string } | null | undefined;
   return (
     <div className="bg-bg text-fg min-h-screen">
       <Head title={`${title} — ${business}`} />
-      <header className="border-border flex items-center justify-between border-b px-4 py-3">
-        <a href="/" className="font-semibold">
+      <header
+        className="border-border flex items-center justify-between border-b px-4 py-3"
+        style={brand ? { background: brand.color, color: brand.on } : undefined}
+      >
+        <a href="/" className="flex items-center gap-2.5 font-semibold">
+          {brand?.logo && (
+            <img
+              src={brand.logo}
+              alt=""
+              className="h-8 w-auto max-w-32 rounded bg-white object-contain p-0.5"
+            />
+          )}
           {business}
         </a>
         {signedIn && (
-          <Button size="sm" variant="ghost" onClick={() => router.post('/account/sign-out')}>
+          <Button
+            size="sm"
+            variant="ghost"
+            style={brand ? { color: brand.on } : undefined}
+            onClick={() => router.post('/account/sign-out')}
+          >
             {__('Sign out')}
           </Button>
         )}

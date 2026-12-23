@@ -39,6 +39,7 @@
 </style>
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p>{{ $business }} · {{ $label }}</p>
   <h1>{{ $subject }}</h1>

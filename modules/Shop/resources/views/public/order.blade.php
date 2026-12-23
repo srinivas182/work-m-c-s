@@ -17,6 +17,7 @@
 </style>
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p>{{ $business }}</p>
   <h1>Order #{{ $order->number }}</h1>

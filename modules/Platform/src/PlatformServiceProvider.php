@@ -34,6 +34,7 @@ use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\PlatformMetrics;
+use Wurk\Platform\Contracts\PublicBrand;
 use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\ReadySteps;
@@ -75,6 +76,7 @@ use Wurk\Platform\Support\NeedsYouRegistry;
 use Wurk\Platform\Support\NoBusinessFacts;
 use Wurk\Platform\Support\NoLoyaltyCards;
 use Wurk\Platform\Support\NoNextOpening;
+use Wurk\Platform\Support\NoPublicBrand;
 use Wurk\Platform\Support\NoPushNotifications;
 use Wurk\Platform\Support\NoSearchPings;
 use Wurk\Platform\Support\NoSitePhotos;
@@ -141,6 +143,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->bind(NextOpening::class, NoNextOpening::class); // 35: Bookings tells the directory
         $this->app->bind(SitePhotos::class, NoSitePhotos::class); // 33: the Website module's media
         $this->app->bind(BusinessFacts::class, NoBusinessFacts::class); // 31: the Website module tells what's published
+        $this->app->bind(PublicBrand::class, NoPublicBrand::class); // 125.6: the Website module tells the business's look
         $this->app->bind(SearchPings::class, NoSearchPings::class); // 28.4: the Marketing module sends IndexNow pings
         $this->app->bind(PushNotifications::class, NoPushNotifications::class); // the Push module sends for real (26.2)
         $this->app->bind(LoyaltyCards::class, NoLoyaltyCards::class); // the Loyalty module for real (26.5)

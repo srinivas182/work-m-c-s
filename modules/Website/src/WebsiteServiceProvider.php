@@ -38,6 +38,7 @@ use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\ProfileSections;
+use Wurk\Platform\Contracts\PublicBrand;
 use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\RecentlyDeleted;
@@ -110,6 +111,7 @@ use Wurk\Website\Support\NoProductCatalog;
 use Wurk\Website\Support\PageRenderer;
 use Wurk\Website\Support\Pages;
 use Wurk\Website\Support\SiteAssets;
+use Wurk\Website\Support\SiteBrand;
 use Wurk\Website\Support\SiteBuilder;
 use Wurk\Website\Support\SiteFacts;
 use Wurk\Website\Support\SiteLaunchLookup;
@@ -130,6 +132,7 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
     {
         $this->app->bind(ShopPage::class, WebsiteShopPage::class); // 116.1
         $this->app->bind(BusinessFacts::class, SiteFacts::class); // 31: compared with the Google listing
+        $this->app->bind(PublicBrand::class, SiteBrand::class); // 125.6: customers' pages wear the business's look
         $this->app->bind(SitePhotos::class, MediaPhotos::class); // 33: photos for social posts
         $this->app->bind(SitePhotoUploads::class, WhatsAppPhotos::class); // 88: a photo sent to WURK's WhatsApp number
         $this->callAfterResolving(MessageTemplates::class, fn (MessageTemplates $t) => $t->define('reply.received', ChatBot::AUTO_REPLY)); // Settings → Messages to customers

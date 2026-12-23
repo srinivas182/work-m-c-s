@@ -21,6 +21,7 @@
 </style>
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p>{{ $business }}@if (($badge['verified'] ?? false)) · <a href="{{ $badge['url'] }}" rel="noopener">{{ $badge['registered'] ? __('Verified by WURK · Registered business') : __('Verified by WURK') }}</a>@endif</p>
   <h1>{{ $quote ? __('Quote :number', ['number' => $label]) : __('Invoice :number', ['number' => $label]) }}</h1>

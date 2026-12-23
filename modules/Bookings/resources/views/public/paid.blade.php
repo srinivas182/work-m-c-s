@@ -14,6 +14,7 @@
 </style>
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p>{{ $business }}</p>
   @if ($confirmed)

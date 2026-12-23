@@ -8,6 +8,7 @@
 @include('regulars::public._style')
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p>{{ $business }}</p>
   <h1>{{ __('Give a gift voucher') }}</h1>
