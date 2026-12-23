@@ -332,3 +332,116 @@ export function ShareBar({
     </figure>
   );
 }
+
+/** Two measures side by side per label (took and spent, month by month), with a legend that names them. */
+export function PairBars({
+  title,
+  points,
+  names,
+  format = short,
+  height = 150,
+}: {
+  title: string;
+  points: { label: string; a: number; b: number }[];
+  names: [string, string];
+  format?: (v: number) => string;
+  height?: number;
+}) {
+  const [hover, setHover] = useState<number | null>(null);
+  const W = 600;
+  const H = height;
+  const top = 16;
+  const bottom = 22;
+  const max = Math.max(1, ...points.flatMap((p) => [p.a, p.b]));
+  const n = Math.max(1, points.length);
+  const slot = W / n;
+  const bar = Math.max(3, Math.min(28, slot * 0.32));
+  const h = (v: number) => Math.max(v > 0 ? 2 : 1, ((H - top - bottom) * Math.max(0, v)) / max);
+  const colours = ['var(--color-primary)', 'var(--color-warning-9)'];
+  const current = hover === null ? null : points[hover];
+  return (
+    <figure className="relative m-0" aria-label={title}>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="block h-auto w-full"
+        role="img"
+        aria-label={title}
+        preserveAspectRatio="none"
+      >
+        <line x1={0} x2={W} y1={H - bottom} y2={H - bottom} stroke="var(--color-border)" />
+        {points.map((p, i) => {
+          const x = i * slot + slot / 2;
+          return (
+            <g key={p.label} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
+              <rect
+                x={i * slot}
+                y={top}
+                width={slot}
+                height={H - top - bottom}
+                fill="transparent"
+              />
+              <rect
+                x={x - bar - 1}
+                y={H - bottom - h(p.a)}
+                width={bar}
+                height={h(p.a)}
+                rx={3}
+                fill={colours[0]}
+              />
+              <rect
+                x={x + 1}
+                y={H - bottom - h(p.b)}
+                width={bar}
+                height={h(p.b)}
+                rx={3}
+                fill={colours[1]}
+              />
+            </g>
+          );
+        })}
+      </svg>
+      <div className="text-fg-muted flex justify-around text-xs" aria-hidden="true">
+        {points.map((p) => (
+          <span key={p.label}>{p.label}</span>
+        ))}
+      </div>
+      <ul className="mt-1 flex flex-wrap gap-4 text-xs" aria-hidden="true">
+        {names.map((name, i) => (
+          <li key={name} className="flex items-center gap-1">
+            <span className="inline-block size-2.5 rounded-sm" style={{ background: colours[i] }} />
+            {name}
+          </li>
+        ))}
+      </ul>
+      {current && hover !== null && (
+        <div
+          className="bg-surface border-border pointer-events-none absolute top-0 rounded-md border px-2 py-1 text-xs shadow"
+          style={{ left: `${Math.min(70, (hover / n) * 100)}%` }}
+          aria-hidden="true"
+        >
+          {current.label}: {names[0]} <strong>{format(current.a)}</strong> · {names[1]}{' '}
+          <strong>{format(current.b)}</strong>
+        </div>
+      )}
+      <table className="sr-only">
+        <caption>{title}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{title}</th>
+            <th scope="col">{names[0]}</th>
+            <th scope="col">{names[1]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {points.map((p) => (
+            <tr key={p.label}>
+              <th scope="row">{p.label}</th>
+              <td>{format(p.a)}</td>
+              <td>{format(p.b)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}

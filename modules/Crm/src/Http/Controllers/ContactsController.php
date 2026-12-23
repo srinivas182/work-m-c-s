@@ -53,6 +53,13 @@ final class ContactsController
                 'last_seen' => $c->last_seen_at?->setTimezone($this->context->current()->timezone())->format('j M Y')], $page->items()),
             'pages' => ['current' => $page->currentPage(), 'last' => $page->lastPage(), 'total' => $page->total()],
             'q' => $q, 'tag' => $tag, 'canManage' => Gate::allows('contacts.manage'),
+            // 125.2: the customer book at a glance — how many, how many new this month, came back lately, may be messaged.
+            'stats' => [
+                'total' => Contact::query()->whereNull('merged_into')->count(),
+                'new_month' => Contact::query()->whereNull('merged_into')->where('created_at', '>=', CarbonImmutable::now($this->context->current()->timezone())->startOfMonth()->utc())->count(),
+                'seen_30' => Contact::query()->whereNull('merged_into')->where('last_seen_at', '>=', now()->subDays(30))->count(),
+                'agreed' => Contact::query()->whereNull('merged_into')->whereNotNull('marketing_consent_at')->count(),
+            ],
         ]);
     }
 

@@ -8,6 +8,7 @@ import { Switch } from '@/design-system/components/choice';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input, Textarea } from '@/design-system/components/input';
+import { BarChart, RankBars } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -173,6 +174,22 @@ function ReviewCard({
 }
 
 /** Customers → Reviews (Sprint 25.3). */
+/** The last six months, oldest first, counted from each review's date ("j M Y"). */
+function byMonth(reviews: { date: string }[]): { label: string; value: number }[] {
+  const now = new Date();
+  const months = Array.from(
+    { length: 6 },
+    (_, i) => new Date(now.getFullYear(), now.getMonth() - 5 + i, 1),
+  );
+  return months.map((m) => ({
+    label: m.toLocaleString('en-ZA', { month: 'short' }),
+    value: reviews.filter((r) => {
+      const d = new Date(r.date);
+      return d.getFullYear() === m.getFullYear() && d.getMonth() === m.getMonth();
+    }).length,
+  }));
+}
+
 export default function Index({
   summary,
   needsReply,
@@ -248,6 +265,27 @@ export default function Index({
           </Card>
         </div>
 
+        {/* 125.2: how the stars spread, and how the average moved month by month. */}
+        {reviews.length > 0 && (
+          <Card>
+            <CardContent className="grid gap-6 pt-5 lg:grid-cols-2">
+              <div className="grid gap-2">
+                <p className="text-fg-muted text-sm">{__('How customers rated you')}</p>
+                <RankBars
+                  title={__('How customers rated you')}
+                  points={[5, 4, 3, 2, 1].map((n) => ({
+                    label: `${n} ★`,
+                    value: reviews.filter((r) => r.rating === n).length,
+                  }))}
+                />
+              </div>
+              <div className="grid gap-2">
+                <p className="text-fg-muted text-sm">{__('Reviews by month')}</p>
+                <BarChart title={__('Reviews by month')} points={byMonth(reviews)} />
+              </div>
+            </CardContent>
+          </Card>
+        )}
         {reviews.length === 0 ? (
           <EmptyState
             icon={Star}

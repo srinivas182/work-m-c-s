@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { type Trend, TrendPanel, showTrend } from '@/components/TrendPanel';
 import AppShell from '@/layouts/AppShell';
 import ReadyCard, { type ReadyStep } from '../components/ReadyCard';
 import { __ } from '@/i18n';
@@ -110,19 +111,32 @@ export default function Workspace({
   tiles = [],
   needs = [],
   ready = [],
+  trends = [],
 }: {
   business: { name: string; handle: string };
   tiles?: Tile[];
   needs?: Need[];
   ready?: ReadyStep[];
+  trends?: Trend[];
 }) {
+  // 125.2: one line that says how the month went, in the owner's words.
+  const summary = trends
+    .map((t) => `${showTrend(t, t.total)} ${t.label.toLowerCase()}`)
+    .join(' · ');
   return (
     <AppShell title={business.name}>
       <Head title={business.name} />
       <div className="grid gap-8">
-        <PageHeader eyebrow="Business back office" title={`Welcome to ${business.name}`} />
-        <ReadyCard steps={ready} base={`/${business.handle}`} />
-        <NeedsYouNow needs={needs} />
+        <PageHeader
+          eyebrow="Business back office"
+          title={`Welcome to ${business.name}`}
+          description={summary ? __('Last 30 days: :summary', { summary }) : undefined}
+        />
+        <TrendPanel trends={trends} days={30} title={__('How you’re doing — last 30 days')} />
+        <div className="grid gap-8 lg:grid-cols-2">
+          <NeedsYouNow needs={needs} />
+          <ReadyCard steps={ready} base={`/${business.handle}`} />
+        </div>
         {tiles.length > 0 ? (
           <ul aria-label={__('At a glance')} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tiles.map((t) => (

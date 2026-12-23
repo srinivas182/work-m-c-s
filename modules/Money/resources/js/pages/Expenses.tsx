@@ -5,11 +5,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { PairBars, RankBars } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { __, currencySymbol, money } from '@/i18n';
 
 interface Props {
   profit: { took: number; spent: number; made: number; by_category: Record<string, number> };
+  months?: { label: string; took: number; spent: number; made: number }[];
   month: string;
   expenses: {
     id: string;
@@ -39,6 +41,7 @@ const tenantBase = () => '/' + window.location.pathname.split('/')[1];
 
 export default function Expenses({
   profit,
+  months = [],
   month,
   expenses,
   categories,
@@ -97,6 +100,34 @@ export default function Expenses({
               {__(', so you made about')}{' '}
               <strong className={profit.made < 0 ? 'text-danger' : ''}>{rand(profit.made)}</strong>.
             </p>
+            {/* 125.2: the months side by side, and where this month's money went. */}
+            <div className="mt-5 grid gap-6 lg:grid-cols-2">
+              {months.length > 0 && (
+                <div className="grid gap-2">
+                  <p className="text-fg-muted text-sm">{__('Took and spent, month by month')}</p>
+                  <PairBars
+                    title={__('Took and spent, month by month')}
+                    points={months.map((m) => ({ label: m.label, a: m.took, b: m.spent }))}
+                    names={[__('Took'), __('Spent')]}
+                    format={rand}
+                  />
+                </div>
+              )}
+              <div className="grid gap-2">
+                <p className="text-fg-muted text-sm">{__('Where this month’s money went')}</p>
+                {Object.keys(profit.by_category).length === 0 ? (
+                  <p className="text-fg-muted text-sm">{__('No expenses yet this month.')}</p>
+                ) : (
+                  <RankBars
+                    title={__('Where this month’s money went')}
+                    points={Object.entries(profit.by_category)
+                      .map(([k, v]) => ({ label: categories[k] ?? k, value: v }))
+                      .sort((a, b) => b.value - a.value)}
+                    format={rand}
+                  />
+                )}
+              </div>
+            </div>
           </CardContent>
         </Card>
         <Card>

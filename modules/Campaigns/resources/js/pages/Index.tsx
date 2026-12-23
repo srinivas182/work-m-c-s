@@ -5,6 +5,7 @@ import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { RankBars } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
 import { __ } from '@/i18n';
@@ -141,6 +142,40 @@ export default function Index({
             ))}
           </CardContent>
         </Card>
+        {/* 125.2: what the sent campaigns did — how many opened, and what came back in sales. */}
+        {campaigns.some((c) => c.status === 'sent') && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('How your campaigns did')}</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-6 lg:grid-cols-2">
+              <div className="grid gap-2">
+                <p className="text-fg-muted text-sm">{__('Opened (email)')}</p>
+                <RankBars
+                  title={__('Opened (email)')}
+                  points={campaigns
+                    .filter((c) => c.status === 'sent' && c.channel === 'email')
+                    .slice(0, 5)
+                    .map((c) => ({ label: c.name, value: c.opened }))}
+                />
+              </div>
+              <div className="grid gap-2">
+                <p className="text-fg-muted text-sm">{__('Brought back in sales')}</p>
+                <RankBars
+                  title={__('Brought back in sales')}
+                  points={campaigns
+                    .filter((c) => c.status === 'sent')
+                    .slice(0, 5)
+                    .map((c) => ({
+                      label: c.name,
+                      value: c.sales_cents + (c.brought?.cents ?? 0),
+                    }))}
+                  format={rand}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        )}
         {campaigns.length === 0 ? (
           <EmptyState
             icon={Megaphone}

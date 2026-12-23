@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { ShareBar } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { __, currencySymbol, money } from '@/i18n';
 
@@ -354,6 +355,23 @@ function NewInvoice({ today, tax }: { today: string; tax: Props['tax'] }) {
   );
 }
 
+/** Money owed by how long since it was due (or since it started, when there's no due date). */
+function ageing(owed: Owed[]): { label: string; value: number }[] {
+  const now = Date.now();
+  const buckets = [
+    { label: __('Under 30 days'), value: 0 },
+    { label: __('30–60 days'), value: 0 },
+    { label: __('60–90 days'), value: 0 },
+    { label: __('Over 90 days'), value: 0 },
+  ];
+  for (const o of owed) {
+    const days = Math.max(0, Math.floor((now - Date.parse(o.due ?? o.since)) / 86_400_000));
+    const b = buckets[days < 30 ? 0 : days < 60 ? 1 : days < 90 ? 2 : 3];
+    if (b) b.value += o.amount_cents;
+  }
+  return buckets;
+}
+
 export default function Owed({
   owed,
   total_cents,
@@ -390,7 +408,9 @@ export default function Owed({
             </CardTitle>
           </CardHeader>
           {owed.length > 0 && (
-            <CardContent>
+            <CardContent className="grid gap-5">
+              {/* 125.2: how long it's been owed — the older it is, the less likely it's paid. */}
+              <ShareBar title={__('How long it’s been owed')} points={ageing(owed)} format={rand} />
               <ul className="grid gap-3 text-sm">
                 {owed.map((o) => (
                   <li

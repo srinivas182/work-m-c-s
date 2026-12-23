@@ -165,7 +165,7 @@ export default function Funding({ snapshot, partners, requests }: Props) {
                   className="grid grid-cols-[4rem_1fr_6rem] items-center gap-2 text-sm"
                 >
                   <span className="text-fg-muted">{m.month}</span>
-                  <span className="bg-bg-subtle h-2 rounded-full">
+                  <span className="bg-sunken h-2 rounded-full">
                     <span
                       className="bg-brand-9 block h-2 rounded-full"
                       style={{ width: `${(m.cents / top) * 100}%` }}

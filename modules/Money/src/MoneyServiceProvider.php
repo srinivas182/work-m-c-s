@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Wurk\Crm\Contracts\Takings;
 use Wurk\Messaging\Events\WhatsAppReceived;
 use Wurk\Messaging\Events\WurkWhatsAppReceived;
 use Wurk\Money\Assistant\AddExpenseTool;
@@ -28,6 +29,7 @@ use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AssistantTools;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\ExpenseSlips;
 use Wurk\Platform\Contracts\JobInvoices;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -42,6 +44,10 @@ final class MoneyServiceProvider extends ModuleServiceProvider
 {
     public function boot(): void
     {
+        // 125.2: takings day by day on the business's home, for those who see the money.
+        $this->callAfterResolving(DashboardTrends::class, fn (DashboardTrends $t) => $t->register('money.took', 10, 'Takings', 'money',
+            fn (): bool => app(TenantContext::class)->has() && Gate::allows('money.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'money'),
+            fn (CarbonImmutable $from, CarbonImmutable $to): int => app(Takings::class)->net($from, $to, null)));
         parent::boot();
         $this->app->bind(JobInvoices::class, MoneyJobInvoices::class); // 103: a job becomes an invoice
         $this->app->bind(ExpenseSlips::class, WhatsAppSlips::class); // 88: a till slip sent to WURK's WhatsApp number

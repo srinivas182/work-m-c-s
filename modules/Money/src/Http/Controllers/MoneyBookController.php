@@ -70,6 +70,13 @@ final class MoneyBookController
 
         return Inertia::render('Money::Expenses', [
             'profit' => $this->book->profit($month->utc(), $month->addMonth()->utc()), 'month' => $month->format('F Y'),
+            // 125.2: the last six months side by side (took, spent, made), oldest first, for the chart.
+            'months' => array_map(function (int $back) use ($month): array {
+                $m = $month->subMonths($back);
+                $p = $this->book->profit($m->utc(), $m->addMonth()->utc());
+
+                return ['label' => $m->format('M'), 'took' => $p['took'], 'spent' => $p['spent'], 'made' => $p['made']];
+            }, [5, 4, 3, 2, 1, 0]),
             'expenses' => Expense::query()->orderByDesc('spent_on')->orderByDesc('created_at')->limit(100)->get()->map(fn (Expense $e) => ['id' => $e->id,
                 'spent_on' => $e->spent_on->toDateString(), 'amount_cents' => $e->amount_cents, 'category' => $e->category, 'note' => $e->note, 'slip' => $e->slip_path !== null])->all(),
             'categories' => MoneyBook::CATEGORIES, 'today' => CarbonImmutable::now($tz)->toDateString(),
