@@ -32,6 +32,16 @@ final class HelpCentre implements HelpSearch
         return $this->cards(HelpArticle::query()->where('status', 'published')->where('category_id', $categoryId)->orderBy('position')->orderBy('title')->get());
     }
 
+    /**
+     * 126.5: the most-read articles, for the help centre's front page.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function popular(int $limit = 6): array
+    {
+        return $this->cards(HelpArticle::query()->where('status', 'published')->orderByDesc('views')->orderBy('title')->limit($limit)->get());
+    }
+
     public function published(string $slug): ?HelpArticle
     {
         return HelpArticle::query()->where('status', 'published')->where('slug', $slug)->first();

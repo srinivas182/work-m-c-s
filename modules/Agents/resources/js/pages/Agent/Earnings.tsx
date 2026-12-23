@@ -2,6 +2,9 @@ import { router } from '@inertiajs/react';
 import { Badge } from '@/design-system/components/badge';
 import { EmptyState } from '@/design-system/components/feedback';
 import { Coins } from 'lucide-react';
+import { RankBars } from '@/components/charts';
+import { DataTable } from '@/components/page-kit/DataTable';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import { rand } from '@/lib/money';
 import { AgentLayout } from '../../components/AgentLayout';
 import { __ } from '@/i18n';
@@ -27,6 +30,15 @@ export default function AgentEarnings({
   lines: Line[];
 }) {
   const total = lines.reduce((a, l) => a + l.cents, 0);
+  const payable = lines.filter((l) => !l.pending).reduce((a, l) => a + l.cents, 0);
+  const byBusiness = Object.entries(
+    lines.reduce<Record<string, number>>(
+      (m, l) => ({ ...m, [l.business]: (m[l.business] ?? 0) + l.cents }),
+      {},
+    ),
+  )
+    .map(([label, value]) => ({ label, value }))
+    .sort((x, y) => y.value - x.value);
   return (
     <AgentLayout title={__('Earnings')}>
       <div className="flex flex-wrap items-end gap-3 text-sm">
@@ -49,9 +61,6 @@ export default function AgentEarnings({
         <a className="underline" href={`/agent/earnings?period=${period}&format=csv`}>
           {__('Download CSV')}
         </a>
-        <span>
-          {__('Total:')} {rand(total)}
-        </span>
       </div>
       {lines.length === 0 ? (
         <EmptyState
@@ -62,43 +71,88 @@ export default function AgentEarnings({
           )}
         />
       ) : (
-        <div tabIndex={0} className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <caption className="sr-only">{__('Earnings')}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{__('Date')}</th>
-                <th scope="col">{__('Business')}</th>
-                <th scope="col">{__('Level')}</th>
-                <th scope="col">{__('Amount')}</th>
-                <th scope="col">{__('Payable')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lines.map((l, i) => (
-                <tr key={i}>
-                  <td>{l.at}</td>
-                  <td>{l.business}</td>
-                  <td>{l.level === 0 ? 'Own' : `Level ${l.level}`}</td>
-                  <td>
+        <div className="grid gap-6">
+          {/* 126.5: what's ready to be paid, what's still waiting, and who it came from. */}
+          <KeyNumbers
+            items={[
+              { label: __('Earned in this period'), value: rand(total) },
+              {
+                label: __('Payable now'),
+                value: rand(payable),
+                tone: payable > 0 ? 'success' : undefined,
+              },
+              {
+                label: __('Still in the waiting time'),
+                value: rand(total - payable),
+                hint: __('becomes payable once the business’s refund window ends'),
+              },
+              { label: __('Businesses'), value: String(byBusiness.length) },
+            ]}
+          />
+          {byBusiness.length > 1 && (
+            <section className="border-border bg-surface grid gap-2 rounded-2xl border p-4">
+              <h2 className="text-sm font-medium">{__('Where it came from')}</h2>
+              <RankBars
+                title={__('Where it came from')}
+                points={byBusiness.slice(0, 8)}
+                format={(v) => rand(v)}
+              />
+            </section>
+          )}
+          <DataTable
+            label={__('Earnings')}
+            rows={lines.map((l, i) => ({ ...l, i }))}
+            rowKey={(l) => l.i}
+            search={(l) => l.business}
+            searchPlaceholder={__('Find a business')}
+            filters={[
+              { key: 'pending', label: __('Waiting'), test: (l) => l.pending },
+              { key: 'own', label: __('My own businesses'), test: (l) => l.level === 0 },
+              { key: 'team', label: __('From my team'), test: (l) => l.level > 0 },
+            ]}
+            columns={[
+              {
+                key: 'business',
+                header: __('Business'),
+                primary: true,
+                sort: (l) => l.business,
+                cell: (l) => l.business,
+              },
+              { key: 'at', header: __('Date'), cell: (l) => l.at },
+              {
+                key: 'level',
+                header: __('Level'),
+                sort: (l) => l.level,
+                cell: (l) => (l.level === 0 ? __('Own') : __('Level :n', { n: l.level })),
+              },
+              {
+                key: 'cents',
+                header: __('Amount'),
+                align: 'right',
+                sort: (l) => l.cents,
+                cell: (l) => (
+                  <>
                     {rand(l.cents)}
                     {l.kind === 'reversed' && (
                       <span className="text-fg-muted"> {__('(refund)')}</span>
                     )}
-                  </td>
-                  <td>
-                    {l.pending ? (
-                      <Badge tone="neutral">
-                        {__('From')} {l.payable}
-                      </Badge>
-                    ) : (
-                      'Payable'
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </>
+                ),
+              },
+              {
+                key: 'payable',
+                header: __('Payable'),
+                cell: (l) =>
+                  l.pending ? (
+                    <Badge tone="neutral">
+                      {__('From')} {l.payable}
+                    </Badge>
+                  ) : (
+                    __('Payable')
+                  ),
+              },
+            ]}
+          />
         </div>
       )}
     </AgentLayout>

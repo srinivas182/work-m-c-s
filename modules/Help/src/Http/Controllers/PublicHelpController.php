@@ -19,7 +19,7 @@ final class PublicHelpController
 
     public function home(): View
     {
-        return $this->page('help::home', ['categories' => $this->help->categories()]);
+        return $this->page('help::home', ['categories' => $this->help->categories(), 'popular' => $this->help->popular()]);
     }
 
     public function category(string $slug): View

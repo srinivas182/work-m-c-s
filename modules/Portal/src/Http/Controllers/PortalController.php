@@ -76,7 +76,8 @@ final class PortalController
                 'rewards' => $rewards === null ? null : [...$rewards, 'referred' => array_map(fn (array $r) => ['name' => $r['name'],
                     'since' => CarbonImmutable::instance($r['since'])->setTimezone($tz)->format('j M Y')], $rewards['referred'])],
                 // Their own purchases and visits — never internal entries (forms, chats).
-                'history' => array_map(fn (array $h) => ['type' => $h['type'], 'summary' => $h['summary'], 'at' => CarbonImmutable::instance($h['at'])->setTimezone($tz)->format('j M Y')],
+                'history' => array_map(fn (array $h) => ['type' => $h['type'], 'summary' => $h['summary'], 'at' => CarbonImmutable::instance($h['at'])->setTimezone($tz)->format('j M Y'),
+                    'at_iso' => CarbonImmutable::instance($h['at'])->setTimezone($tz)->toIso8601String()], // 126.5: for the timeline
                     app(ContactBook::class)->history($me['contact_id'], ['order', 'booking', 'class', 'sale'])),
             ]);
         });
