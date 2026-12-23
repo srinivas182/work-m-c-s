@@ -71,7 +71,7 @@ function groupBySection(items: NavigationItem[]) {
   return [...groups.entries()];
 }
 
-function Logo({ compact = false }: { compact?: boolean }) {
+function Logo({ compact = false, hq = false }: { compact?: boolean; hq?: boolean }) {
   return (
     <Link
       href="/"
@@ -86,6 +86,12 @@ function Logo({ compact = false }: { compact?: boolean }) {
       </span>
       {!compact && (
         <span className="font-display text-lg font-bold tracking-tight">{__('WURK')}</span>
+      )}
+      {/* 125.1: HQ wears its own colour and says so, so staff never mistake it for a business's back office. */}
+      {!compact && hq && (
+        <span className="text-fg-muted rounded border border-current px-1.5 py-0.5 text-[0.625rem] font-semibold tracking-wider uppercase">
+          {__('HQ')}
+        </span>
       )}
     </Link>
   );
@@ -463,7 +469,8 @@ function BottomNav({ items, onMore }: { items: NavigationItem[]; onMore: () => v
 }
 
 export default function AppShell({ title, user: userProp, children }: AppShellProps) {
-  const { navigation, auth, flash, banner } = usePage<SharedProps>().props;
+  const { navigation, auth, flash, banner, app } = usePage<SharedProps>().props;
+  const hq = app?.surface === 'admin';
   const user = userProp ?? auth.user ?? undefined;
 
   useEffect(() => {
@@ -527,13 +534,14 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
       </a>
       <div className="flex min-h-dvh">
         <aside
+          data-sidebar={hq ? 'hq' : 'business'}
           className={cn(
-            'border-border bg-sidebar sticky top-0 hidden h-dvh shrink-0 flex-col border-r transition-[width] duration-300 ease-[var(--ease-out-expo)] md:flex',
+            'wurk-sidebar border-border bg-sidebar sticky top-0 hidden h-dvh shrink-0 flex-col border-r transition-[width] duration-300 ease-[var(--ease-out-expo)] md:flex',
             collapsed ? 'w-[4.5rem]' : 'w-64',
           )}
         >
           <div className={cn('flex h-16 items-center px-5', collapsed && 'justify-center px-0')}>
-            <Logo compact={collapsed} />
+            <Logo compact={collapsed} hq={hq} />
           </div>
           <div
             ref={sideScroll}
@@ -639,9 +647,15 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
       <BottomNav items={navigation} onMore={() => setMobileOpen(true)} />
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" title={__('Menu')} hideTitle>
+        <SheetContent
+          side="left"
+          title={__('Menu')}
+          hideTitle
+          className="wurk-sidebar bg-sidebar"
+          data-sidebar={hq ? 'hq' : 'business'}
+        >
           <div className="px-5 pt-5 pb-6">
-            <Logo />
+            <Logo hq={hq} />
           </div>
           <div className="px-3 pb-6">
             <NavLinks items={navigation} />

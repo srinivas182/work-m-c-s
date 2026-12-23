@@ -49,6 +49,7 @@ final class HandleInertiaRequests extends Middleware
             'app' => [
                 'name' => config('app.name'),
                 'environment' => app()->environment(),
+                'surface' => Surface::of($request), // 125.1: HQ's menu wears its own colour
             ],
             // No back-office menu on a business's customer portal (the person may also be staff somewhere).
             'navigation' => fn () => Surface::of($request) === Surface::PORTAL ? [] : app(NavigationBuilder::class)->build($request),

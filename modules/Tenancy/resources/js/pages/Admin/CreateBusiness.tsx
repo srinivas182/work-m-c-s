@@ -62,7 +62,7 @@ export default function CreateBusiness({ rootDomain }: { rootDomain: string }) {
         <PageHeader
           title={__('New business')}
           description={__(
-            'For businesses signing up with help from WURK. Self-service signup arrives in Sprint 3.',
+            'For a business WURK sets up for the owner. Owners can also sign up themselves on the website.',
           )}
         />
         <form onSubmit={submit} className="grid gap-6" noValidate>

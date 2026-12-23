@@ -29,7 +29,13 @@ final readonly class BookingsSection
         };
         $tz = $this->context->current()->timezone();
         $slots = [];
+        // 125.1: every day of the period, so one booking is one bar among many, not a block across the whole chart.
         $days = [];
+        $day = CarbonImmutable::parse((string) $p->from)->setTimezone($tz)->startOfDay();
+        $last = CarbonImmutable::parse((string) $p->to)->setTimezone($tz)->startOfDay();
+        for ($i = 0; $day <= $last && $i < 92; $i++, $day = $day->addDay()) {
+            $days[$day->format('j M')] = 0;
+        }
         foreach ($kept($now) as $b) {
             $at = CarbonImmutable::parse((string) $b->starts_at)->setTimezone($tz);
             $slot = $at->format('l').' '.$at->format('H').':00';

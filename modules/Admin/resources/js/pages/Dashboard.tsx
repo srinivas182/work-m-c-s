@@ -40,7 +40,7 @@ export default function Dashboard({ businesses, staff, recent }: Props) {
           eyebrow="WURK admin"
           title={__('Dashboard')}
           description={__(
-            'Revenue and growth metrics arrive with billing. For now: businesses, capacity and recent activity.',
+            'Businesses, capacity and what happened lately. Revenue, sign-ups and churn are in Metrics.',
           )}
           actions={
             <Button asChild>

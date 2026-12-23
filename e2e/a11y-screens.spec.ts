@@ -91,8 +91,13 @@ for (const area of areas) {
       test.setTimeout(300_000); // ten screens, two themes, two checks each — a slow runner needs more than 3 minutes
       await signIn(page, area, testInfo, c);
       const problems: string[] = [];
+      // 125.1: a screen that loads (HTTP 200) and then crashes in the browser showed "This screen couldn’t open" and
+      // still passed — New campaign did, for weeks. Any uncaught error on a screen now fails the crawl.
+      const crashes: string[] = [];
+      page.on('pageerror', (e) => crashes.push(String(e).slice(0, 200)));
       for (const screen of chunk) {
         await test.step(screen.name, async () => {
+          crashes.length = 0;
           const response = await page.goto(local(screen.url));
           const status = response?.status() ?? 0;
           if (status >= 400) {
@@ -107,6 +112,15 @@ for (const area of areas) {
             return;
           }
           await page.waitForLoadState('networkidle').catch(() => undefined);
+          if (
+            crashes.length > 0 ||
+            (await page.getByText('This screen couldn’t open.').count()) > 0
+          ) {
+            problems.push(
+              `${screen.name}: crashed in the browser — ${crashes[0] ?? 'crash notice shown'}`,
+            );
+            return;
+          }
           // Every screen fits the device (Dec 2026): nothing makes the page scroll sideways, on a phone or a laptop.
           const sideways = await page.evaluate(
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

@@ -19,7 +19,9 @@ final readonly class ModuleCatalogue
     {
         $catalogue = [];
         foreach ((array) config('wurk.modules', []) as $key => $module) {
-            $catalogue[(string) $key] = ['name' => (string) ($module['name'] ?? $key), 'installed' => false, 'about' => (string) ($module['about'] ?? '')];
+            // 125.1: every planned module has shipped (some live inside another module, e.g. the chatbot in Website), so
+            // HQ showed "Not built yet" on working features. A module not built yet says so with 'built' => false.
+            $catalogue[(string) $key] = ['name' => (string) ($module['name'] ?? $key), 'installed' => (bool) ($module['built'] ?? true), 'about' => (string) ($module['about'] ?? '')];
         }
 
         foreach ($this->modules->all() as $manifest) {

@@ -202,3 +202,8 @@ it('asks customers to stay in touch on the business’s own address — an expli
     $this->post($page, ['name' => 'Bot', 'email' => 'bot@spam.test', 'agree' => '1', 'website' => 'http://spam'])->assertOk(); // quietly ignored
     $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p->where('consent.agreed', 3)->where('consent.total', 4));
 });
+
+it('gives the new-campaign page every prop it draws (125.1: branches had slipped into a comment and the page crashed)', function () {
+    $this->actingAs($this->owner)->get($this->base.'/new')->assertInertia(fn (Assert $p) => $p->component('Campaigns::Compose')
+        ->has('segments')->has('filters')->has('saved')->has('branches')->where('draft', null));
+});

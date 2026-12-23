@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
+import { BarChart } from '@/components/charts';
 import { rand } from '@/lib/money';
 
 // A report section card (Sprint 15.1, shared with Admin → Metrics in 15.4): figures with the change on the period
@@ -30,7 +31,6 @@ const change = (now: number, before: number) =>
   before === 0 ? null : Math.round(((now - before) / Math.abs(before)) * 1000) / 10;
 
 export function SectionCard({ s }: { s: Section }) {
-  const max = Math.max(1, ...(s.chart?.points.map((pt) => pt.value) ?? [1]));
   return (
     <Card>
       <CardHeader>
@@ -57,30 +57,9 @@ export function SectionCard({ s }: { s: Section }) {
           })}
         </ul>
         {s.chart && s.chart.points.length > 0 && (
-          <div>
-            <p className="text-fg-muted mb-1">{s.chart.label}</p>
-            <div aria-hidden="true" className="flex h-24 items-end gap-1">
-              {s.chart.points.map((pt) => (
-                <div
-                  key={pt.label}
-                  className="bg-primary flex-1 rounded-t"
-                  style={{ height: `${Math.max(2, (Math.max(0, pt.value) / max) * 100)}%` }}
-                  title={pt.label}
-                />
-              ))}
-            </div>
-            <table className="sr-only">
-              <caption>{s.chart.label}</caption>
-              <tbody>
-                {s.chart.points.map((pt) => (
-                  <tr key={pt.label}>
-                    <th scope="row">{pt.label}</th>
-                    <td>{pt.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          // 125.1: the kit's bar chart — every day of the period, labelled, the value on hover (it was one solid
+          // block when only the days with bookings were plotted).
+          <BarChart title={s.chart.label} points={s.chart.points} />
         )}
         {[s.rows, s.extra].map((t, i) =>
           t && t.data.length > 0 ? (
