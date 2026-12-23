@@ -8,6 +8,7 @@
 @include('regulars::public._style')
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p>{{ $business }}</p>
   <h1>{{ $paid ? __('Thank you!') : __('Nearly there') }}</h1>

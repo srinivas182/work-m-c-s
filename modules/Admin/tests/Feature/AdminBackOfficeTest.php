@@ -24,7 +24,13 @@ it('shows staff a dashboard of businesses, capacity and recent activity', functi
         ->assertInertia(fn (Assert $p) => $p->component('Admin::Dashboard')
             ->where('businesses.active', 1)
             ->where('staff', 1)
-            ->where('recent', fn ($r) => collect($r)->contains('action', 'tenant.created')));
+            ->where('recent', fn ($r) => collect($r)->contains('action', 'tenant.created'))
+            // 125.4: WURK's own trends (money only for those who see the numbers) and how businesses split.
+            ->where('trends', fn ($t) => collect($t)->pluck('key')->all() === ['billing.received', 'tenancy.signups'])
+            ->where('trends.1.total', 1)->has('trends.1.points', 30)
+            ->where('breakdowns', fn ($b) => collect($b)->pluck('key')->contains('plans.status')));
+    $this->actingAs($this->staffWithRole('support', 'help@wurk.co.za'))->get($this->admin('/dashboard'))
+        ->assertInertia(fn (Assert $p) => $p->where('trends', fn ($t) => collect($t)->pluck('key')->all() === ['tenancy.signups']));
 });
 
 it('keeps everyone except active staff with an authenticator out of the admin', function () {

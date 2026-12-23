@@ -22,6 +22,9 @@ use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\HealthSignals;
+use Wurk\Platform\Contracts\HqBreakdowns;
+use Wurk\Platform\Contracts\HqBusinessFacts;
+use Wurk\Platform\Contracts\HqTrends;
 use Wurk\Platform\Contracts\LoyaltyCards;
 use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -31,6 +34,7 @@ use Wurk\Platform\Contracts\NextOpening;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\PlatformCredit;
 use Wurk\Platform\Contracts\PlatformMetrics;
+use Wurk\Platform\Contracts\PublicBrand;
 use Wurk\Platform\Contracts\PushNotifications;
 use Wurk\Platform\Contracts\QuickWins;
 use Wurk\Platform\Contracts\ReadySteps;
@@ -55,13 +59,16 @@ use Wurk\Platform\Navigation\RegisteredMenuCounts;
 use Wurk\Platform\Support\AssistantRegistry;
 use Wurk\Platform\Support\AudienceFiltersRegistry;
 use Wurk\Platform\Support\AudienceRegistry;
+use Wurk\Platform\Support\BreakdownRegistry;
 use Wurk\Platform\Support\BusinessSetupRegistry;
 use Wurk\Platform\Support\ConfiguredPlatformCredit;
 use Wurk\Platform\Support\DeletedRegistry;
 use Wurk\Platform\Support\ExportRegistry;
+use Wurk\Platform\Support\FactRegistry;
 use Wurk\Platform\Support\FinishedVisitsRegistry;
 use Wurk\Platform\Support\GlobalSearchRegistry;
 use Wurk\Platform\Support\HealthRegistry;
+use Wurk\Platform\Support\HqTrendRegistry;
 use Wurk\Platform\Support\MetricsRegistry;
 use Wurk\Platform\Support\MoneyFindersRegistry;
 use Wurk\Platform\Support\MoneyOwedRegistry;
@@ -69,6 +76,7 @@ use Wurk\Platform\Support\NeedsYouRegistry;
 use Wurk\Platform\Support\NoBusinessFacts;
 use Wurk\Platform\Support\NoLoyaltyCards;
 use Wurk\Platform\Support\NoNextOpening;
+use Wurk\Platform\Support\NoPublicBrand;
 use Wurk\Platform\Support\NoPushNotifications;
 use Wurk\Platform\Support\NoSearchPings;
 use Wurk\Platform\Support\NoSitePhotos;
@@ -101,6 +109,9 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         Connection::resolverFor('sqlite', fn ($pdo, string $database, string $prefix, array $config) => new AppTimezoneSQLiteConnection($pdo, $database, $prefix, $config));
         $this->app->singleton(DashboardTiles::class, TileRegistry::class);
         $this->app->singleton(DashboardTrends::class, TrendRegistry::class); // 125.2
+        $this->app->singleton(HqTrends::class, HqTrendRegistry::class); // 125.4: HQ's own trends, a separate registry
+        $this->app->singleton(HqBreakdowns::class, BreakdownRegistry::class);
+        $this->app->singleton(HqBusinessFacts::class, FactRegistry::class); // 125.4
         $this->app->singleton(TodayList::class, TodayRegistry::class); // 26.2: the team's Today
         $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
         $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins
@@ -132,6 +143,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->bind(NextOpening::class, NoNextOpening::class); // 35: Bookings tells the directory
         $this->app->bind(SitePhotos::class, NoSitePhotos::class); // 33: the Website module's media
         $this->app->bind(BusinessFacts::class, NoBusinessFacts::class); // 31: the Website module tells what's published
+        $this->app->bind(PublicBrand::class, NoPublicBrand::class); // 125.6: the Website module tells the business's look
         $this->app->bind(SearchPings::class, NoSearchPings::class); // 28.4: the Marketing module sends IndexNow pings
         $this->app->bind(PushNotifications::class, NoPushNotifications::class); // the Push module sends for real (26.2)
         $this->app->bind(LoyaltyCards::class, NoLoyaltyCards::class); // the Loyalty module for real (26.5)

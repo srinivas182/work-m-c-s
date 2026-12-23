@@ -33,7 +33,14 @@ export interface BusinessSummary {
   shard: string | null;
   domain: string | null;
   created: string | null;
+  /** 125.4: package, paying, health — from the modules that know */
+  facts?: Record<string, { value: string; tone?: string }>;
 }
+
+export type Tone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info';
+export const factTone = (t?: string): Tone =>
+  (['neutral', 'brand', 'success', 'warning', 'danger', 'info'] as const).find((x) => x === t) ??
+  'neutral';
 
 export const statusTone = (s: string) =>
   s === 'active' ? 'success' : s === 'suspended' ? 'danger' : 'warning';
@@ -42,10 +49,17 @@ interface Props {
   filters: { search?: string; status?: string; shard?: string; kind?: string };
   shards: string[];
   canCreate: boolean;
+  columns?: { key: string; label: string }[];
   businesses: { data: BusinessSummary[]; total: number; next: string | null; prev: string | null };
 }
 
-export default function Businesses({ filters, shards, canCreate, businesses }: Props) {
+export default function Businesses({
+  filters,
+  shards,
+  canCreate,
+  businesses,
+  columns = [],
+}: Props) {
   const [form, setForm] = useState({
     search: filters.search ?? '',
     status: filters.status ?? 'any',
@@ -158,39 +172,80 @@ export default function Businesses({ filters, shards, canCreate, businesses }: P
           />
         ) : (
           <div className="grid gap-4">
-            <Table label={__('Businesses')}>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{__('Business')}</TableHead>
-                  <TableHead>{__('Address')}</TableHead>
-                  <TableHead>{__('Status')}</TableHead>
-                  <TableHead>{__('Database')}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {businesses.data.map((b) => (
-                  <TableRow key={b.id}>
-                    <TableCell>
-                      <Link href={`/businesses/${b.id}`} className="font-medium hover:underline">
-                        {b.name}
-                      </Link>
-                      {b.demo && (
-                        <Badge tone="neutral" className="ml-2">
-                          {__('Demo')}
+            {/* 125.4: on phones a card per business; the table was cut off. */}
+            <ul aria-label={__('Businesses')} className="grid gap-2 md:hidden">
+              {businesses.data.map((b) => (
+                <li
+                  key={b.id}
+                  className="border-border bg-surface grid gap-1 rounded-xl border p-3"
+                >
+                  <Link href={`/businesses/${b.id}`} className="font-medium underline">
+                    {b.name}
+                  </Link>
+                  <span className="text-fg-muted text-sm break-all">{b.domain}</span>
+                  <span className="flex flex-wrap gap-1">
+                    <Badge tone={statusTone(b.status)} dot>
+                      {b.status}
+                    </Badge>
+                    {columns.map((c) =>
+                      b.facts?.[c.key] ? (
+                        <Badge key={c.key} tone={factTone(b.facts[c.key]?.tone)}>
+                          {b.facts[c.key]?.value}
                         </Badge>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-fg-muted">{b.domain}</TableCell>
-                    <TableCell>
-                      <Badge tone={statusTone(b.status)} dot>
-                        {b.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-fg-muted font-mono text-xs">{b.shard}</TableCell>
+                      ) : null,
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden md:block">
+              <Table label={__('Businesses')}>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{__('Business')}</TableHead>
+                    <TableHead>{__('Status')}</TableHead>
+                    {columns.map((c) => (
+                      <TableHead key={c.key}>{c.label}</TableHead>
+                    ))}
+                    <TableHead>{__('Database')}</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {businesses.data.map((b) => (
+                    <TableRow key={b.id}>
+                      <TableCell>
+                        <Link href={`/businesses/${b.id}`} className="font-medium hover:underline">
+                          {b.name}
+                        </Link>
+                        {b.demo && (
+                          <Badge tone="neutral" className="ml-2">
+                            {__('Demo')}
+                          </Badge>
+                        )}
+                        <span className="text-fg-muted block text-xs">{b.domain}</span>
+                      </TableCell>
+                      <TableCell>
+                        <Badge tone={statusTone(b.status)} dot>
+                          {b.status}
+                        </Badge>
+                      </TableCell>
+                      {columns.map((c) => (
+                        <TableCell key={c.key}>
+                          {b.facts?.[c.key] ? (
+                            <Badge tone={factTone(b.facts[c.key]?.tone)}>
+                              {b.facts[c.key]?.value}
+                            </Badge>
+                          ) : (
+                            <span className="text-fg-muted">—</span>
+                          )}
+                        </TableCell>
+                      ))}
+                      <TableCell className="text-fg-muted font-mono text-xs">{b.shard}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
             <div className="flex justify-end gap-2">
               {businesses.prev && (
                 <Button variant="secondary" size="sm" asChild>

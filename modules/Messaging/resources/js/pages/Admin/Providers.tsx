@@ -148,6 +148,27 @@ const TITLES: Record<string, [string, string]> = {
   ],
 };
 
+/** The name a provider goes by in the tabs (payments by their gateway, the rest by what they do). */
+const NAMES: Record<string, string> = {
+  ussd: 'USSD',
+  voice: 'Voice calls',
+  'ai.anthropic': 'AI · Anthropic',
+  'ai.google': 'AI · Google',
+  'ai.openai': 'AI · OpenAI',
+  'meetings.google': 'Google Meet',
+  'meetings.zoom': 'Zoom',
+  'meetings.microsoft': 'Microsoft Teams',
+  'google.business': 'Google Business Profile',
+  'places.google': 'Google Places',
+  'social.meta': 'Facebook & Instagram',
+};
+const channelTitle = (c: Channel) =>
+  c.channel.startsWith('payments.')
+    ? (c.drivers.find((d) => d.key === c.current?.driver)?.name ?? c.drivers[0]?.name ?? c.channel)
+    : (TITLES[c.channel]?.[0] ??
+      NAMES[c.channel] ??
+      c.channel.replace(/[._]/g, ' ').replace(/^./, (x) => x.toUpperCase()));
+
 function ChannelCard({ channel }: { channel: Channel }) {
   const initialDriver = channel.current?.driver ?? channel.drivers[0]?.key ?? '';
   const form = useForm({
@@ -162,10 +183,7 @@ function ChannelCard({ channel }: { channel: Channel }) {
   const driver = channel.drivers.find((d) => d.key === form.data.driver) ?? channel.drivers[0];
   const sameDriver = channel.current?.driver === form.data.driver;
   const [title, description] = channel.channel.startsWith('payments.')
-    ? [
-        driver?.name ?? channel.channel,
-        'Stored securely now; used to collect WURK subscriptions from Sprint 3.',
-      ]
+    ? [driver?.name ?? channel.channel, 'Stored securely; used to collect WURK’s subscriptions.']
     : (TITLES[channel.channel] ?? [channel.channel, '']);
 
   const save = (e: FormEvent) => {
@@ -354,6 +372,7 @@ interface Props {
 export default function Providers({ channels, recent }: Props) {
   const messaging = channels.filter((c) => !c.channel.startsWith('payments.'));
   const payments = channels.filter((c) => c.channel.startsWith('payments.'));
+  const [picked, setPicked] = useState(channels[0]?.channel ?? '');
 
   return (
     <AppShell title={__('Providers')}>
@@ -365,15 +384,37 @@ export default function Providers({ channels, recent }: Props) {
             'The services WURK uses to send messages and collect payments. Secrets are stored encrypted and never shown again.',
           )}
         />
-        {messaging.map((c) => (
-          <ChannelCard key={c.channel} channel={c} />
-        ))}
-        <h2 className="font-display mt-4 text-xl font-semibold tracking-tight">
-          {__('Payment gateways')}
-        </h2>
-        {payments.map((c) => (
-          <ChannelCard key={c.channel} channel={c} />
-        ))}
+        {/* 125.4: one provider at a time (the page was every provider's keys, 7,000 pixels long). */}
+        <div role="tablist" aria-label={__('Which provider')} className="grid gap-3">
+          {[
+            [__('Messages'), messaging],
+            [__('Payment gateways'), payments],
+          ].map(([label, list]) => (
+            <div key={String(label)} className="flex flex-wrap items-center gap-2">
+              <span className="text-fg-muted w-36 text-sm font-medium">{String(label)}</span>
+              {(list as Channel[]).map((c) => (
+                <button
+                  key={c.channel}
+                  type="button"
+                  role="tab"
+                  aria-selected={c.channel === picked}
+                  onClick={() => setPicked(c.channel)}
+                  className={`focus-visible:outline-ring rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-2 ${c.channel === picked ? 'bg-primary text-primary-fg border-transparent' : 'border-border bg-surface hover:border-border-strong'}`}
+                >
+                  {channelTitle(c)}
+                  {c.current?.active ? ' ✓' : ''}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+        {channels
+          .filter((c) => c.channel === picked)
+          .map((c) => (
+            <div key={c.channel} role="tabpanel" aria-label={channelTitle(c)}>
+              <ChannelCard channel={c} />
+            </div>
+          ))}
         {recent.length > 0 && (
           <Table label={__('Recent platform messages')}>
             <TableHeader>

@@ -23,6 +23,7 @@
 </style>
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p><a href="/">{{ $business }}</a></p>
   <h1>{{ __('Stay in touch with :business', ['business' => $business]) }}</h1>

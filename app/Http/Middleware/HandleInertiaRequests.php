@@ -9,11 +9,13 @@ use Inertia\Middleware;
 use Symfony\Component\HttpFoundation\Response;
 use Wurk\Identity\Models\Identity;
 use Wurk\Identity\Support\Surface;
+use Wurk\Platform\Contracts\PublicBrand;
 use Wurk\Platform\I18n\Lite;
 use Wurk\Platform\I18n\Locales;
 use Wurk\Platform\Money\Money;
 use Wurk\Platform\Navigation\NavigationBuilder;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Tenancy\Contracts\TenantDirectory;
 
 final class HandleInertiaRequests extends Middleware
 {
@@ -53,6 +55,8 @@ final class HandleInertiaRequests extends Middleware
             ],
             // No back-office menu on a business's customer portal (the person may also be staff somewhere).
             'navigation' => fn () => Surface::of($request) === Surface::PORTAL ? [] : app(NavigationBuilder::class)->build($request),
+            // 125.6: a business's customer portal wears its look (name, logo, main colour).
+            'brand' => fn () => Surface::of($request) === Surface::PORTAL ? self::portalBrand($request) : null,
             'auth' => fn () => [
                 'user' => ($user = $request->user()) instanceof Identity ? [
                     'name' => $user->fullName(),
@@ -86,5 +90,22 @@ final class HandleInertiaRequests extends Middleware
     private static function translated(mixed $message): mixed
     {
         return is_string($message) ? __($message) : $message;
+    }
+
+    /**
+     * 125.6: the look of the business whose portal this is — found by its address, since props are drawn after the
+     * request has left the business.
+     *
+     * @return array{name: string, logo: string|null, color: string, on: string}|null
+     */
+    private static function portalBrand(Request $request): ?array
+    {
+        $context = app(TenantContext::class);
+        if ($context->has()) {
+            return app(PublicBrand::class)->current();
+        }
+        $tenant = app(TenantDirectory::class)->findByHandle(explode('.', strtolower($request->getHost()))[0] ?? '');
+
+        return $tenant === null ? null : $context->run($tenant, fn () => app(PublicBrand::class)->current());
     }
 }

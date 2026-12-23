@@ -19,6 +19,7 @@
 </style>
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p><a href="/">{{ $business }}</a></p>
   <h1>{{ __('Track my job') }}</h1>

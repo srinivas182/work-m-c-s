@@ -15,6 +15,7 @@
 </style>
 </head>
 <body>
+@include('platform::public-brand')
 <main>
   <p>{{ $business }}</p>
   <h1>{{ __('Your reservation') }}</h1>

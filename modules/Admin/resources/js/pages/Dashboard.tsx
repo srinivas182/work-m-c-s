@@ -9,6 +9,8 @@ import {
   CardTitle,
 } from '@/design-system/components/card';
 import { EmptyState, PageHeader, StatCard } from '@/design-system/components/feedback';
+import { ShareBar } from '@/components/charts';
+import { type Trend, TrendPanel } from '@/components/TrendPanel';
 import AppShell from '@/layouts/AppShell';
 import { auditLabel } from '@/lib/audit-labels';
 import { __ } from '@/i18n';
@@ -24,11 +26,19 @@ interface Props {
   };
   staff: number;
   recent: { at: string; actor: string; action: string }[];
+  trends?: Trend[];
+  breakdowns?: { key: string; label: string; parts: { label: string; value: number }[] }[];
 }
 
 const when = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
-export default function Dashboard({ businesses, staff, recent }: Props) {
+export default function Dashboard({
+  businesses,
+  staff,
+  recent,
+  trends = [],
+  breakdowns = [],
+}: Props) {
   const usedPct =
     businesses.capacity > 0 ? Math.round((businesses.used / businesses.capacity) * 1000) / 10 : 0;
 
@@ -40,7 +50,7 @@ export default function Dashboard({ businesses, staff, recent }: Props) {
           eyebrow="WURK admin"
           title={__('Dashboard')}
           description={__(
-            'Businesses, capacity and what happened lately. Revenue, sign-ups and churn are in Metrics.',
+            'How WURK is doing: money in, new businesses, how they split, and what happened lately. The full numbers are in Metrics.',
           )}
           actions={
             <Button asChild>
@@ -71,6 +81,30 @@ export default function Dashboard({ businesses, staff, recent }: Props) {
             hint={`of ${businesses.capacity.toLocaleString()} places`}
           />
         </div>
+        {/* 125.4: WURK's own trends, and how the businesses split right now. */}
+        <TrendPanel trends={trends} days={30} title={__('Last 30 days')} />
+        {breakdowns.length > 0 && (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {breakdowns.map((b) => (
+              <Card key={b.key}>
+                <CardHeader>
+                  <CardTitle>{b.label}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {b.parts.length === 0 ? (
+                    <p className="text-fg-muted text-sm">{__('No businesses yet.')}</p>
+                  ) : (
+                    <ShareBar
+                      title={b.label}
+                      points={b.parts}
+                      format={(v) => v.toLocaleString('en-ZA')}
+                    />
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
         <Card>
           <CardHeader>
             <CardTitle>{__('Recent platform activity')}</CardTitle>

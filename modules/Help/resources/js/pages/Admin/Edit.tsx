@@ -32,6 +32,16 @@ interface Props {
 }
 
 /** Write or edit a help article (Markdown), its 30-second video, and the screens it helps with. */
+/** 125.4: "Billing::Admin/InvoiceSettings" reads as "Billing › HQ › Invoice settings". */
+const screenName = (s: string) => {
+  const [mod, path] = s.split('::');
+  const words = (w: string) =>
+    w.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
+  return [mod ?? '', ...(path ?? '').split('/').map((p) => (p === 'Admin' ? 'HQ' : words(p)))]
+    .filter(Boolean)
+    .join(' › ');
+};
+
 export default function Edit({ article, categories, screens }: Props) {
   const form = useForm<{
     category_id: string;
@@ -214,7 +224,7 @@ export default function Edit({ article, categories, screens }: Props) {
                   aria-label={__('Screens')}
                 >
                   {screens
-                    .filter((s) => s.toLowerCase().includes(find.toLowerCase()))
+                    .filter((s) => screenName(s).toLowerCase().includes(find.toLowerCase()))
                     .map((s) => (
                       <label key={s} className="flex items-center gap-2">
                         <Checkbox
@@ -228,7 +238,9 @@ export default function Edit({ article, categories, screens }: Props) {
                             )
                           }
                         />
-                        {s}
+                        <span>
+                          {screenName(s)} <span className="text-fg-muted text-xs">{s}</span>
+                        </span>
                       </label>
                     ))}
                 </div>
