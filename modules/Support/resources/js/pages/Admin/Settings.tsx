@@ -25,6 +25,8 @@ interface Settings {
 }
 
 interface Props {
+  /** 126.4: packages on sale now — only these get a target box, under their own names. */
+  packages?: { key: string; name: string }[];
   settings: Settings;
   fallbackEmail: string | null;
   canned: { id: string; title: string; body: string; uses: number }[];
@@ -96,7 +98,7 @@ function CannedForm({ base, reply }: { base: string; reply?: Props['canned'][num
 }
 
 /** Admin → Support inbox → settings (Sprint 16.3b): first-reply targets, business hours, inbox email, canned replies. */
-export default function SupportSettings({ settings, fallbackEmail, canned }: Props) {
+export default function SupportSettings({ settings, fallbackEmail, canned, packages = [] }: Props) {
   const base = window.location.pathname.replace(/\/settings\/?$/, '');
   const form = useForm<Settings>(settings);
   const hours = (label: string, value: number, set: (n: number) => void, error?: string) => (
@@ -140,10 +142,15 @@ export default function SupportSettings({ settings, fallbackEmail, canned }: Pro
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 sm:grid-cols-3">
-              {Object.entries(form.data.targets).map(([key, value]) =>
+              {(packages.length > 0
+                ? packages.map((p) => [p.key, p.name] as const)
+                : Object.keys(form.data.targets).map(
+                    (k) => [k, `${k[0]?.toUpperCase()}${k.slice(1)}`] as const,
+                  )
+              ).map(([key, name]) =>
                 hours(
-                  `${key[0]?.toUpperCase()}${key.slice(1)} package`,
-                  value,
+                  `${name} package`,
+                  form.data.targets[key] ?? form.data.other,
                   (n) => form.setData('targets', { ...form.data.targets, [key]: n }),
                   form.errors[`targets.${key}` as keyof typeof form.errors],
                 ),

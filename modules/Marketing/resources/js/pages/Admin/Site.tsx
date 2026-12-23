@@ -10,6 +10,8 @@ import {
 import { PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { RankBars } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -43,6 +45,9 @@ export default function Site({ settings, foundingLeft, indexnow, links, headline
     google_verification: settings.google_verification ?? '',
     bing_verification: settings.bing_verification ?? '',
   });
+  const leader = [...headlines]
+    .filter((h) => h.rate > 0)
+    .sort((x, y) => y.rate - x.rate)[0]?.variant;
   return (
     <AppShell title={__('Marketing site')}>
       <Head title={__('Marketing site')} />
@@ -53,6 +58,70 @@ export default function Site({ settings, foundingLeft, indexnow, links, headline
             'The credit at the foot of every page and business website, the founding offer, WURK’s WhatsApp number and search engines.',
           )}
         />
+        {/* 126.4: how the site is doing, then the headline test, then the settings. */}
+        <KeyNumbers
+          items={[
+            {
+              label: __('Visits (30 days)'),
+              value: String(headlines.reduce((a, h) => a + h.views, 0)),
+            },
+            {
+              label: __('Sign-ups (30 days)'),
+              value: String(headlines.reduce((a, h) => a + h.signups, 0)),
+            },
+            {
+              label: __('Founding places left'),
+              value: foundingLeft === null ? '—' : String(foundingLeft),
+              hint: __('of :n', { n: settings.founding_limit }),
+            },
+            {
+              label: __('Search engines verified'),
+              value: `${[settings.google_verification, settings.bing_verification].filter(Boolean).length} / 2`,
+              hint: indexnow.on ? __('IndexNow on') : __('IndexNow off'),
+            },
+          ]}
+        />
+        <Card>
+          <CardHeader>
+            <CardTitle>{__('Home page headline test (last 30 days)')}</CardTitle>
+            <CardDescription>
+              {__('Each visitor sees one headline; sign-ups count for the headline they saw.')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-4">
+            {headlines.some((h) => h.views > 0) && (
+              <RankBars
+                title={__('Sign-up rate by headline')}
+                points={headlines.map((h) => ({
+                  label: `${HEADLINES[h.variant] ?? h.variant}${h.variant === leader ? ` · ${__('leading')}` : ''}`,
+                  value: h.rate,
+                }))}
+                format={(v) => `${v}%`}
+              />
+            )}
+            <table className="w-full text-sm">
+              <caption className="sr-only">{__('Home page headline test (last 30 days)')}</caption>
+              <thead>
+                <tr className="text-fg-muted text-left">
+                  <th className="py-2 font-medium">{__('Headline')}</th>
+                  <th className="py-2 font-medium">{__('Visits')}</th>
+                  <th className="py-2 font-medium">{__('Sign-ups')}</th>
+                  <th className="py-2 font-medium">{__('Rate')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {headlines.map((h) => (
+                  <tr key={h.variant} className="border-border border-t">
+                    <td className="py-2">{HEADLINES[h.variant] ?? h.variant}</td>
+                    <td className="py-2">{h.views}</td>
+                    <td className="py-2">{h.signups}</td>
+                    <td className="py-2">{h.rate}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
         <form
           className="grid gap-6"
           onSubmit={(e) => {
@@ -188,36 +257,6 @@ export default function Site({ settings, foundingLeft, indexnow, links, headline
             </Button>
           </div>
         </form>
-        <Card>
-          <CardHeader>
-            <CardTitle>{__('Home page headline test (last 30 days)')}</CardTitle>
-            <CardDescription>
-              {__('Each visitor sees one headline; sign-ups count for the headline they saw.')}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-fg-muted text-left">
-                  <th className="py-2 font-medium">{__('Headline')}</th>
-                  <th className="py-2 font-medium">{__('Visits')}</th>
-                  <th className="py-2 font-medium">{__('Sign-ups')}</th>
-                  <th className="py-2 font-medium">{__('Rate')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {headlines.map((h) => (
-                  <tr key={h.variant} className="border-border border-t">
-                    <td className="py-2">{HEADLINES[h.variant] ?? h.variant}</td>
-                    <td className="py-2">{h.views}</td>
-                    <td className="py-2">{h.signups}</td>
-                    <td className="py-2">{h.rate}%</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </CardContent>
-        </Card>
       </div>
     </AppShell>
   );

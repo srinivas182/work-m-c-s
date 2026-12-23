@@ -6,9 +6,11 @@ import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
 import { HelpTip } from '@/components/HelpTip';
+import { PairBars } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
-import { __ } from '@/i18n';
+import { __, moneyShort } from '@/i18n';
 
 interface Pkg {
   id: string;
@@ -43,6 +45,18 @@ export default function Profitability(p: Props) {
   const [prices, setPrices] = useState<Record<string, string>>(
     Object.fromEntries(p.packages.map((k) => [k.id, toRand(k.monthly_cents)])),
   );
+  // 126.4: the what-if worked out once, for the numbers, the chart and the table.
+  const rows = p.packages.map((k) => {
+    const price = Math.round(parseFloat(prices[k.id] || '0') * 100) || 0;
+    const projected =
+      k.monthly_cents > 0 ? Math.round((k.mrr_cents * price) / k.monthly_cents) : k.paying * price;
+    return { ...k, price, projected, diff: projected - k.mrr_cents };
+  });
+  const mrr = rows.reduce((a, r) => a + r.mrr_cents, 0);
+  const whatIf = rows.reduce((a, r) => a + r.projected, 0);
+  const notSet =
+    Object.keys(p.channels).filter((ch) => p.provider[ch] === null).length +
+    (p.running === null ? 1 : 0);
   return (
     <AppShell title={__('Profitability')}>
       <Head title={__('Profitability')} />
@@ -52,6 +66,26 @@ export default function Profitability(p: Props) {
           description={__(
             'What things cost WURK — profit in Metrics uses these. Leave a field empty if you don’t know it yet: it’s reported as not set, never guessed.',
           )}
+        />
+        <KeyNumbers
+          items={[
+            { label: __('Monthly recurring revenue'), value: rand(mrr) },
+            {
+              label: __('Paying businesses'),
+              value: String(rows.reduce((a, r) => a + r.paying, 0)),
+            },
+            {
+              label: __('At the prices below'),
+              value: rand(whatIf),
+              change: mrr > 0 && whatIf !== mrr ? Math.round(((whatIf - mrr) / mrr) * 100) : null,
+            },
+            {
+              label: __('Costs not set'),
+              value: String(notSet),
+              hint: notSet > 0 ? __('profit is reported as not set until they are') : __('all set'),
+              tone: notSet > 0 ? 'warning' : 'success',
+            },
+          ]}
         />
         <Card>
           <CardHeader>
@@ -134,6 +168,14 @@ export default function Profitability(p: Props) {
                 'Change a monthly price to see MRR if today’s paying businesses stayed (yearly plans scale with it). Nothing is changed.',
               )}
             </p>
+            {rows.some((r) => r.mrr_cents > 0 || r.projected > 0) && (
+              <PairBars
+                title={__('MRR now and at these prices, by package')}
+                points={rows.map((r) => ({ label: r.name, a: r.mrr_cents, b: r.projected }))}
+                names={[__('Now'), __('At these prices')]}
+                format={moneyShort}
+              />
+            )}
             <div
               className="overflow-x-auto"
               tabIndex={0}
@@ -152,31 +194,29 @@ export default function Profitability(p: Props) {
                   </tr>
                 </thead>
                 <tbody>
-                  {p.packages.map((k) => {
-                    const price = Math.round(parseFloat(prices[k.id] || '0') * 100) || 0;
-                    const projected =
-                      k.monthly_cents > 0
-                        ? Math.round((k.mrr_cents * price) / k.monthly_cents)
-                        : k.paying * price;
-                    const diff = projected - k.mrr_cents;
-                    return (
-                      <tr key={k.id}>
-                        <th scope="row">{k.name}</th>
-                        <td>{k.paying}</td>
-                        <td>{rand(k.mrr_cents)}</td>
-                        <td>
-                          <Input
-                            aria-label={`${k.name} monthly price`}
-                            inputMode="decimal"
-                            value={prices[k.id]}
-                            onChange={(e) => setPrices({ ...prices, [k.id]: e.target.value })}
-                          />
-                        </td>
-                        <td>{rand(projected)}</td>
-                        <td>{(diff >= 0 ? '+' : '') + rand(diff)}</td>
-                      </tr>
-                    );
-                  })}
+                  {rows.map((k) => (
+                    <tr key={k.id}>
+                      <th scope="row">{k.name}</th>
+                      <td>{k.paying}</td>
+                      <td>{rand(k.mrr_cents)}</td>
+                      <td>
+                        <Input
+                          aria-label={`${k.name} monthly price`}
+                          inputMode="decimal"
+                          value={prices[k.id]}
+                          onChange={(e) => setPrices({ ...prices, [k.id]: e.target.value })}
+                        />
+                      </td>
+                      <td>{rand(k.projected)}</td>
+                      <td
+                        className={
+                          k.diff < 0 ? 'text-danger-11' : k.diff > 0 ? 'text-success-11' : undefined
+                        }
+                      >
+                        {(k.diff >= 0 ? '+' : '') + rand(k.diff)}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

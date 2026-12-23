@@ -4,6 +4,7 @@ import { BarChart3 } from 'lucide-react';
 import { type Section, SectionCard } from '@/components/ReportSections';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { JumpNav } from '@/components/page-kit/JumpNav';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -113,7 +114,17 @@ export default function Metrics(p: Props) {
             description={__('Metrics fill in as businesses subscribe.')}
           />
         ) : (
-          p.sections.map((s) => <SectionCard key={s.key} s={s} />)
+          <>
+            {/* 126.4: many sections — each one tap away. */}
+            {p.sections.length > 2 && (
+              <JumpNav items={p.sections.map((s) => [`metrics-${s.key}`, s.title])} />
+            )}
+            {p.sections.map((s) => (
+              <div key={s.key} id={`metrics-${s.key}`} className="scroll-mt-32">
+                <SectionCard s={s} />
+              </div>
+            ))}
+          </>
         )}
       </div>
     </AppShell>
