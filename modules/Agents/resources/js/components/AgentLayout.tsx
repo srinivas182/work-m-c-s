@@ -1,40 +1,122 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
+import {
+  Banknote,
+  Building2,
+  Home,
+  Landmark,
+  LogOut,
+  Megaphone,
+  MonitorSmartphone,
+  PlusCircle,
+  Users,
+  Wallet,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Button } from '@/design-system/components/button';
 import { __ } from '@/i18n';
 
-/** The agent area's own layout (no business around it). */
+const LINKS: [string, string, typeof Home][] = [
+  ['/agent', 'Home', Home],
+  ['/agent/onboard', 'Set up a business', PlusCircle],
+  ['/agent/businesses', 'My businesses', Building2],
+  ['/agent/earnings', 'Earnings', Wallet],
+  ['/agent/team', 'Team', Users],
+  ['/agent/payouts', 'Payouts', Banknote],
+  ['/agent/kit', 'Marketing kit', Megaphone],
+  ['/agent/demo', 'Demo site', MonitorSmartphone],
+  ['/agent/bank', 'Banking details', Landmark],
+];
+
+/**
+ * The agent area's own layout (no business around it). 125.5: the same dark side menu as the back office on a laptop,
+ * and one row of tabs that scrolls sideways on a phone — the 11 links used to wrap into four lines.
+ */
 export function AgentLayout({ title, children }: { title: string; children: ReactNode }) {
-  const status = (usePage().props.flash as { status?: string | null } | undefined)?.status;
+  const page = usePage();
+  const status = (page.props.flash as { status?: string | null } | undefined)?.status;
+  const path = page.url.split('?')[0] ?? '';
+  const active = (href: string) => (href === '/agent' ? path === '/agent' : path.startsWith(href));
   return (
-    <div className="bg-bg text-fg min-h-screen">
+    <div className="bg-canvas text-fg flex min-h-screen">
       <Head title={`${title} — WURK agents`} />
-      <header className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
-        <span className="font-semibold">{__('WURK agents')}</span>
-        <nav aria-label={__('Agent area')} className="flex flex-wrap items-center gap-3 text-sm">
-          <Link href="/agent">{__('Home')}</Link>
-          <Link href="/agent/onboard">{__('Set up a business')}</Link>
-          <Link href="/agent/businesses">{__('My businesses')}</Link>
-          <Link href="/agent/earnings">{__('Earnings')}</Link>
-          <Link href="/agent/team">{__('Team')}</Link>
-          <Link href="/agent/payouts">{__('Payouts')}</Link>
-          <Link href="/agent/kit">{__('Marketing kit')}</Link>
-          <Link href="/agent/demo">{__('Demo site')}</Link>
-          <Link href="/agent/bank">{__('Banking details')}</Link>
-          <Button size="sm" variant="ghost" onClick={() => router.post('/sign-out')}>
-            {__('Sign out')}
-          </Button>
+      <aside
+        data-sidebar="business"
+        className="wurk-sidebar bg-sidebar border-border sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r md:flex"
+      >
+        <div className="flex h-16 items-center gap-2.5 px-5">
+          <span
+            aria-hidden
+            className="from-brand-8 to-brand-10 text-primary-fg grid size-8 place-items-center rounded-lg bg-gradient-to-br text-sm font-bold"
+          >
+            W
+          </span>
+          <span className="font-display text-lg font-bold">{__('WURK agents')}</span>
+        </div>
+        <nav
+          aria-label={__('Agent area')}
+          className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-4"
+        >
+          {LINKS.map(([href, label, Icon]) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={active(href) ? 'page' : undefined}
+              className={`flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium ${active(href) ? 'bg-accent text-accent-fg' : 'text-fg-muted hover:bg-neutral-4 hover:text-fg'}`}
+            >
+              <Icon className="size-[1.125rem]" aria-hidden />
+              {__(label)}
+            </Link>
+          ))}
         </nav>
-      </header>
-      <main className="mx-auto grid max-w-2xl gap-6 px-4 py-8">
-        <h1 className="text-2xl font-semibold">{title}</h1>
-        {status && (
-          <p role="status" className="text-sm">
-            {status}
-          </p>
-        )}
-        {children}
-      </main>
+        <div className="border-border border-t p-3">
+          <button
+            type="button"
+            onClick={() => router.post('/sign-out')}
+            className="text-fg-muted hover:bg-neutral-4 hover:text-fg flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium"
+          >
+            <LogOut className="size-[1.125rem]" aria-hidden />
+            {__('Sign out')}
+          </button>
+        </div>
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="border-border bg-surface flex items-center justify-between gap-2 border-b px-4 py-3 md:hidden">
+          <span className="font-display font-bold">{__('WURK agents')}</span>
+          <button
+            type="button"
+            className="text-fg-muted text-sm underline"
+            onClick={() => router.post('/sign-out')}
+          >
+            {__('Sign out')}
+          </button>
+        </header>
+        <nav
+          aria-label={__('Agent area')}
+          className="border-border bg-surface overflow-x-auto border-b md:hidden"
+        >
+          <ul className="flex min-w-max gap-1 px-2">
+            {LINKS.map(([href, label]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={active(href) ? 'page' : undefined}
+                  className={`-mb-px inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-medium whitespace-nowrap ${active(href) ? 'border-brand-9 text-fg' : 'text-fg-muted border-transparent'}`}
+                >
+                  {__(label)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <main className="mx-auto grid w-full max-w-5xl gap-6 px-4 py-8 sm:px-6 lg:px-10">
+          <h1 className="font-display text-2xl font-semibold">{title}</h1>
+          {status && (
+            <p role="status" className="text-sm">
+              {status}
+            </p>
+          )}
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
