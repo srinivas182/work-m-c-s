@@ -489,7 +489,7 @@ function HealthCard({ health, team }: Pick<Props, 'health' | 'team'>) {
   const [editing, setEditing] = useState<string | null>(null);
   const reg = useForm({ council: 'HPCSA', number: '' });
   return (
-    <Card>
+    <Card id="health-practice" className="scroll-mt-24">
       <CardHeader>
         <CardTitle>{__('Health practice')}</CardTitle>
         <CardDescription>
@@ -596,7 +596,7 @@ function VideoCard({ video, team }: Pick<Props, 'video' | 'team'>) {
   const name = { google: 'Google Meet', zoom: 'Zoom', fixed: 'Your meeting link' };
   const connectable = (['google', 'zoom'] as const).filter((p) => video.available[p]); // only if WURK enables account connections
   return (
-    <Card>
+    <Card id="meeting-links" className="scroll-mt-24">
       <CardHeader>
         <CardTitle>{__('Meeting links')}</CardTitle>
         <CardDescription>
@@ -722,7 +722,7 @@ function MessagesCard({ messages }: Pick<Props, 'messages'>) {
     },
   ];
   return (
-    <Card>
+    <Card id="reminders" className="scroll-mt-24">
       <CardHeader>
         <CardTitle>{__('Confirmations and reminders')}</CardTitle>
         <CardDescription>
@@ -796,7 +796,7 @@ function MessagesCard({ messages }: Pick<Props, 'messages'>) {
 function DepositsCard({ cardPayments, policy }: Pick<Props, 'cardPayments' | 'policy'>) {
   const rules = useForm({ hours: policy.hours, text: policy.text });
   return (
-    <Card>
+    <Card id="deposits" className="scroll-mt-24">
       <CardHeader>
         <CardTitle>{__('Deposits and cancellations')}</CardTitle>
         <CardDescription>
@@ -913,8 +913,26 @@ export default function Settings({
           title={__('Booking settings')}
           description={`What customers can book, who does it and when. Times are in ${timezone}.`}
         />
+        {/* 125.3: a long page — jump straight to the part you need. */}
+        <nav aria-label={__('On this page')} className="flex flex-wrap gap-2 text-sm">
+          {[
+            ['services', __('Services')],
+            ['deposits', __('Deposits and cancellations')],
+            ['reminders', __('Confirmations and reminders')],
+            ['team-hours', __('Team hours')],
+            ['time-off', __('Time off')],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="border-border bg-surface hover:border-border-strong rounded-full border px-3 py-1.5 font-medium"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
 
-        <Card>
+        <Card id="services" className="scroll-mt-24">
           <CardHeader>
             <CardTitle>{__('Services')}</CardTitle>
             <CardDescription>{__('What customers can book online.')}</CardDescription>
@@ -1011,7 +1029,7 @@ export default function Settings({
           </>
         )}
 
-        <Card>
+        <Card id="team-hours" className="scroll-mt-24">
           <CardHeader>
             <CardTitle>{__('Team hours')}</CardTitle>
             <CardDescription>
@@ -1046,7 +1064,7 @@ export default function Settings({
           </CardContent>
         </Card>
 
-        <Card>
+        <Card id="time-off" className="scroll-mt-24">
           <CardHeader>
             <CardTitle>{__('Time off')}</CardTitle>
             <CardDescription>

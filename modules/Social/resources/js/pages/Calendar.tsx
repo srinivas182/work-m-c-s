@@ -85,7 +85,10 @@ function PostCard({ post, photos }: { post: Post; photos: Props['photos'] }) {
   });
   const locked = post.status === 'published';
   return (
-    <li className="border-border grid gap-3 rounded-lg border p-4">
+    <li
+      id={`post-${post.id}`}
+      className="border-border grid scroll-mt-24 gap-3 rounded-lg border p-4"
+    >
       <div className="flex flex-wrap items-center gap-2">
         <strong>{when}</strong>
         <Badge tone={TONE[post.status]}>{__(STATUS[post.status])}</Badge>
@@ -253,6 +256,83 @@ function PostCard({ post, photos }: { post: Post; photos: Props['photos'] }) {
 }
 
 /** Customers → Social media (Sprint 33). */
+const STATUS_TONE: Record<Post['status'], string> = {
+  draft: 'bg-sunken text-fg-muted',
+  approved: 'bg-accent text-accent-fg',
+  published: 'bg-success-3 text-success-12',
+  failed: 'bg-danger-3 text-danger-12',
+};
+
+/** The month, Monday first: each day with its posts (tap one to open it below) and any occasion. */
+function MonthGrid({
+  month,
+  posts,
+  occasions,
+}: {
+  month: string;
+  posts: Post[];
+  occasions: Record<string, string>;
+}) {
+  const [y, m] = month.split('-').map(Number);
+  const first = new Date(Date.UTC(y ?? 2026, (m ?? 1) - 1, 1));
+  const days = new Date(Date.UTC(y ?? 2026, m ?? 1, 0)).getUTCDate();
+  const lead = (first.getUTCDay() + 6) % 7;
+  const cells = [
+    ...Array.from({ length: lead }, () => null),
+    ...Array.from({ length: days }, (_, i) => i + 1),
+  ];
+  const byDay = (d: number) =>
+    posts.filter((p) => {
+      const at = new Date(p.at);
+      return at.getFullYear() === y && at.getMonth() + 1 === m && at.getDate() === d;
+    });
+  return (
+    <div
+      className="overflow-x-auto"
+      tabIndex={0}
+      role="region"
+      aria-label={__('The month at a glance')}
+    >
+      <div className="grid min-w-[42rem] grid-cols-7 gap-1 text-xs">
+        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
+          <div key={d} className="text-fg-muted px-1 py-1 font-medium">
+            {__(d)}
+          </div>
+        ))}
+        {cells.map((d, i) =>
+          d === null ? (
+            <div key={`x${i}`} />
+          ) : (
+            <div
+              key={d}
+              className="border-border bg-surface grid min-h-20 content-start gap-1 rounded-md border p-1"
+            >
+              <span className="font-medium tabular-nums">{d}</span>
+              {occasions[String(d)] && (
+                <span className="text-accent-fg truncate">{occasions[String(d)]}</span>
+              )}
+              {byDay(d).map((p) => (
+                <a
+                  key={p.id}
+                  href={`#post-${p.id}`}
+                  className={`truncate rounded px-1 py-0.5 ${STATUS_TONE[p.status]}`}
+                >
+                  {new Date(p.at).toLocaleTimeString('en-ZA', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false,
+                  })}{' '}
+                  {p.kind === 'reel' ? __('Reel') : __('Post')}
+                </a>
+              ))}
+            </div>
+          ),
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Calendar(props: Props) {
   const {
     month,
@@ -444,6 +524,8 @@ export default function Calendar(props: Props) {
             )}
           </div>
         </div>
+        {/* 125.3: the month as a calendar — what goes out when, and the days worth posting about. */}
+        <MonthGrid month={month} posts={posts} occasions={occasions} />
         {Object.keys(occasions).length > 0 && (
           <p className="text-fg-muted text-sm">
             {__('This month:')}{' '}

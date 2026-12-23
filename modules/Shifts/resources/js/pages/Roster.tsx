@@ -47,6 +47,13 @@ const base = () => '/' + window.location.pathname.split('/')[1] + '/shifts';
  * Settings → Shifts (Sprint 26.4): the week's roster, filled from booking hours so nothing is typed twice; leave and
  * swaps to approve; and the clock-in rule (off by default; or only on the business's Wi-Fi, or within 200 m).
  */
+/** A shift's length in hours ("09:00"–"17:30" is 8.5; one past midnight counts the night). */
+const hoursOf = (x: { starts: string; ends: string }) => {
+  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const d = m(x.ends) - m(x.starts);
+  return (d > 0 ? d : d + 1440) / 60;
+};
+
 export default function Roster({ week, members, shifts, requests, clock, myIp }: Props) {
   const add = useForm({
     member_id: members[0]?.id ?? '',
@@ -100,6 +107,83 @@ export default function Roster({ week, members, shifts, requests, clock, myIp }:
             </div>
           </CardHeader>
           <CardContent className="grid gap-4">
+            {/* 125.3: the week as a grid — who works when — before the list with the buttons. */}
+            <div
+              className="overflow-x-auto"
+              tabIndex={0}
+              role="region"
+              aria-label={__('The week at a glance')}
+            >
+              <table className="w-full min-w-[44rem] table-fixed border-collapse text-sm">
+                <caption className="sr-only">{__('The week at a glance')}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className="border-border w-36 border-b py-2 text-left">
+                      {__('Team member')}
+                    </th>
+                    {week.days.map((d) => (
+                      <th
+                        key={d.date}
+                        scope="col"
+                        className="border-border border-b px-1 py-2 text-left font-medium"
+                      >
+                        {d.label}
+                      </th>
+                    ))}
+                    <th scope="col" className="border-border w-20 border-b py-2 text-right">
+                      {__('Hours')}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {members.map((m) => {
+                    const mine = shifts.filter((x) => x.member_id === m.id);
+                    const hours = mine.reduce((n, x) => n + hoursOf(x), 0);
+                    return (
+                      <tr key={m.id}>
+                        <th
+                          scope="row"
+                          className="border-border truncate border-b py-2 text-left font-medium"
+                        >
+                          {m.name}
+                        </th>
+                        {week.days.map((d) => (
+                          <td key={d.date} className="border-border border-b px-1 py-2 align-top">
+                            {mine
+                              .filter((x) => x.on === d.date)
+                              .map((x) => (
+                                <span
+                                  key={x.id}
+                                  className="bg-accent text-accent-fg mb-1 block rounded px-1.5 py-0.5 text-xs tabular-nums"
+                                >
+                                  {x.starts}–{x.ends}
+                                </span>
+                              ))}
+                          </td>
+                        ))}
+                        <td className="border-border border-b py-2 text-right tabular-nums">
+                          {hours ? hours.toFixed(1) : '—'}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  <tr>
+                    <th scope="row" className="text-fg-muted py-2 text-left font-normal">
+                      {__('People on')}
+                    </th>
+                    {week.days.map((d) => (
+                      <td key={d.date} className="text-fg-muted px-1 py-2 tabular-nums">
+                        {
+                          new Set(shifts.filter((x) => x.on === d.date).map((x) => x.member_id))
+                            .size
+                        }
+                      </td>
+                    ))}
+                    <td />
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             {members.map((m) => {
               const mine = shifts.filter((s) => s.member_id === m.id);
               return (

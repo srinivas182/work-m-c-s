@@ -42,7 +42,8 @@ final class ClassesController
             'canTakePayments' => app(BusinessPayments::class)->available() !== [],
             'classes' => $sessions->map(fn (ClassSession $s) => [
                 'id' => $s->id, 'title' => $s->title, 'status' => $s->status, 'online' => $s->location_type === 'online', 'capacity' => $s->capacity, 'paid' => $s->pay_online,
-                'when' => $s->starts_at->setTimezone($tz)->format('D j M, H:i'), 'minutes' => (int) $s->starts_at->diffInMinutes($s->ends_at),
+                'when' => $s->starts_at->setTimezone($tz)->format('D j M, H:i'), 'start' => $s->starts_at->setTimezone($tz)->format('Y-m-d H:i'), 'end' => $s->ends_at->setTimezone($tz)->format('H:i'), // 125.3: for the timetable
+                'minutes' => (int) $s->starts_at->diffInMinutes($s->ends_at),
                 'attendees' => ($attendees[$s->id] ?? collect())->map(fn (ClassAttendee $a) => ['id' => $a->id, 'name' => $a->customer_name, 'phone' => $a->customer_phone, 'status' => $a->status])->values()->all(),
             ])->all(),
         ]);
