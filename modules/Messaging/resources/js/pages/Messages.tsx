@@ -233,7 +233,7 @@ export default function Messages({
               className={`focus-visible:outline-ring rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-2 ${g === group ? 'bg-primary text-primary-fg border-transparent' : 'border-border bg-surface hover:border-border-strong'}`}
             >
               {g}{' '}
-              <span className="opacity-70">({messages.filter((m) => m.group === g).length})</span>
+              <span>({messages.filter((m) => m.group === g).length})</span>
             </button>
           ))}
         </div>

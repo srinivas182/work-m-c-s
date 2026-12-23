@@ -117,7 +117,7 @@ export function TimeGrid({
                   const body = (
                     <>
                       <span className="block truncate font-medium">{it.title}</span>
-                      <span className="block truncate opacity-80">
+                      <span className="block truncate">
                         {it.start}–{it.end}
                         {it.sub ? ` · ${it.sub}` : ''}
                       </span>
