@@ -5,8 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { RankBars } from '@/components/charts';
+import { DataTable } from '@/components/page-kit/DataTable';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
-import { __, money } from '@/i18n';
+import { __, money, moneyShort } from '@/i18n';
 
 interface Row {
   member_id: string;
@@ -107,52 +110,104 @@ export default function Earnings({ month, rows, totals, members }: Props) {
               </Button>
             </div>
           </CardHeader>
-          <CardContent tabIndex={0} className="overflow-x-auto">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead>
-                <tr className="text-fg-muted text-left">
-                  <th className="py-2 font-medium">{__('Team member')}</th>
-                  <th className="py-2 text-right font-medium">{__('Hours')}</th>
-                  <th className="py-2 text-right font-medium">{__('Services')}</th>
-                  <th className="py-2 text-right font-medium">{__('Products')}</th>
-                  <th className="py-2 text-right font-medium">{__('Commission')}</th>
-                  <th className="py-2 text-right font-medium">{__('Tips')}</th>
-                  <th className="py-2 text-right font-medium">{__('Earned')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-border divide-y">
-                {rows.map((r) => (
-                  <tr key={r.member_id}>
-                    <th scope="row" className="py-2 text-left font-medium">
-                      {r.name}
-                    </th>
-                    <td className="py-2 text-right tabular-nums">{r.hours}</td>
-                    <td className="py-2 text-right tabular-nums">{money(r.services_cents)}</td>
-                    <td className="py-2 text-right tabular-nums">{money(r.products_cents)}</td>
-                    <td className="py-2 text-right tabular-nums">{money(r.commission_cents)}</td>
-                    <td className="py-2 text-right tabular-nums">{money(r.tips_cents)}</td>
-                    <td className="py-2 text-right font-semibold tabular-nums">
-                      {money(r.earned_cents)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="border-border border-t font-semibold">
-                  <th scope="row" className="py-2 text-left">
-                    {__('Total')}
-                  </th>
-                  <td />
-                  <td className="py-2 text-right tabular-nums">{money(totals.services_cents)}</td>
-                  <td className="py-2 text-right tabular-nums">{money(totals.products_cents)}</td>
-                  <td className="py-2 text-right tabular-nums">{money(totals.commission_cents)}</td>
-                  <td className="py-2 text-right tabular-nums">{money(totals.tips_cents)}</td>
-                  <td className="py-2 text-right tabular-nums">
-                    {money(totals.commission_cents + totals.tips_cents)}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
+          <CardContent className="grid gap-6">
+            {/* 126.2: the month in four numbers, who brought in what, then the sortable table. */}
+            <KeyNumbers
+              items={[
+                {
+                  label: __('Sales by the team'),
+                  value: moneyShort(totals.services_cents + totals.products_cents),
+                  hint: __(':s services · :p products', {
+                    s: moneyShort(totals.services_cents),
+                    p: moneyShort(totals.products_cents),
+                  }),
+                },
+                { label: __('Commission'), value: moneyShort(totals.commission_cents) },
+                { label: __('Tips'), value: moneyShort(totals.tips_cents) },
+                {
+                  label: __('Hours clocked'),
+                  value: String(Math.round(rows.reduce((a, r) => a + r.hours, 0))),
+                },
+              ]}
+            />
+            {rows.some((r) => r.services_cents + r.products_cents > 0) && (
+              <div className="grid gap-2">
+                <h3 className="text-sm font-medium">{__('Who brought in the most')}</h3>
+                <RankBars
+                  title={__('Who brought in the most')}
+                  points={[...rows]
+                    .sort(
+                      (x, y) =>
+                        y.services_cents + y.products_cents - (x.services_cents + x.products_cents),
+                    )
+                    .slice(0, 8)
+                    .map((r) => ({ label: r.name, value: r.services_cents + r.products_cents }))}
+                  format={moneyShort}
+                />
+              </div>
+            )}
+            <DataTable
+              label={__('Team earnings for :month', { month: month.label })}
+              rows={rows}
+              rowKey={(r) => r.member_id}
+              initialSort={{ key: 'earned', dir: 'desc' }}
+              empty={
+                <p className="text-fg-muted text-sm">
+                  {__('Nobody on the team has clocked in or sold anything this month yet.')}
+                </p>
+              }
+              columns={[
+                {
+                  key: 'name',
+                  header: __('Team member'),
+                  primary: true,
+                  sort: (r) => r.name,
+                  cell: (r) => r.name,
+                },
+                {
+                  key: 'hours',
+                  header: __('Hours'),
+                  align: 'right',
+                  sort: (r) => r.hours,
+                  cell: (r) => r.hours,
+                },
+                {
+                  key: 'services',
+                  header: __('Services'),
+                  align: 'right',
+                  sort: (r) => r.services_cents,
+                  cell: (r) => money(r.services_cents),
+                },
+                {
+                  key: 'products',
+                  header: __('Products'),
+                  align: 'right',
+                  sort: (r) => r.products_cents,
+                  cell: (r) => money(r.products_cents),
+                },
+                {
+                  key: 'commission',
+                  header: __('Commission'),
+                  align: 'right',
+                  sort: (r) => r.commission_cents,
+                  cell: (r) => money(r.commission_cents),
+                },
+                {
+                  key: 'tips',
+                  header: __('Tips'),
+                  align: 'right',
+                  sort: (r) => r.tips_cents,
+                  cell: (r) => money(r.tips_cents),
+                },
+                {
+                  key: 'earned',
+                  header: __('Earned'),
+                  align: 'right',
+                  sort: (r) => r.earned_cents,
+                  cell: (r) => <strong>{money(r.earned_cents)}</strong>,
+                },
+              ]}
+            />
           </CardContent>
         </Card>
         <Card>

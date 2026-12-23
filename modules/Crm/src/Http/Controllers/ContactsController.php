@@ -89,7 +89,8 @@ final class ContactsController
                 'consent' => $c->marketing_consent_at === null ? null : ['at' => $c->marketing_consent_at->setTimezone($tz)->format('j M Y'), 'source' => $c->marketing_consent_source]],
             'history' => DB::connection($this->context->connectionName())->table('contact_links')->where('contact_id', $c->id)->orderByDesc('occurred_at')->limit(200)->get()
                 ->map(fn ($l) => ['type' => (string) $l->source_type, 'summary' => (string) $l->summary, 'branch' => $names[(string) $l->branch_id] ?? null,
-                    'at' => CarbonImmutable::parse((string) $l->occurred_at)->setTimezone($tz)->format('j M Y')])->all(),
+                    'at' => CarbonImmutable::parse((string) $l->occurred_at)->setTimezone($tz)->format('j M Y'),
+                    'at_iso' => CarbonImmutable::parse((string) $l->occurred_at)->setTimezone($tz)->toIso8601String()])->all(), // 126.2: for the timeline
             'merged' => Contact::query()->where('merged_into', $c->id)->get(['id', 'name'])->map(fn (Contact $m) => ['id' => $m->id, 'name' => $m->name])->all(),
             'summary' => $this->summary($c), // 118.4: the customer at a glance
             'canManage' => Gate::allows('contacts.manage'),

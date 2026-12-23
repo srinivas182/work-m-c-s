@@ -35,7 +35,7 @@ final readonly class StockController
             'branches' => $this->branches->several() ? array_map(fn (array $b) => ['id' => $b['id'], 'name' => $b['name']], $this->branches->open()) : [],
             'items' => Variant::query()->whereNull('deleted_at')->whereNotNull('stock')->with('product:id,name')->orderBy('product_id')->orderBy('position')->limit(1000)->get()
                 ->map(fn (Variant $v) => ['id' => $v->id, 'name' => ($v->product->name ?? '').($v->label ? ' ('.$v->label.')' : ''), 'sku' => $v->sku, 'barcode' => $v->barcode,
-                    'quantity' => (int) $stock->at($v, $branch), 'low_at' => $v->low_at, 'reorder_qty' => $v->reorder_qty, 'supplier_id' => $v->supplier_id])->all(),
+                    'quantity' => (int) $stock->at($v, $branch), 'price_cents' => (int) $v->price_cents, 'low_at' => $v->low_at, 'reorder_qty' => $v->reorder_qty, 'supplier_id' => $v->supplier_id])->all(),
             'suppliers' => $suppliers->map(fn ($s) => ['id' => (string) $s->id, 'name' => (string) $s->name, 'whatsapp' => $s->whatsapp, 'email' => $s->email,
                 'low' => $low[(string) $s->id] ?? [], 'reorder' => isset($low[(string) $s->id]) ? $this->keeping->reorderMessage((string) $s->name, $s->whatsapp, $low[(string) $s->id]) : null])->all(),
             'lowWithoutSupplier' => $low[''] ?? [],

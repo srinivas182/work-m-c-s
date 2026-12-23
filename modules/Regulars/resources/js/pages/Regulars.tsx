@@ -12,9 +12,12 @@ import { Switch } from '@/design-system/components/choice';
 import { PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { PairBars } from '@/components/charts';
+import { DataTable } from '@/components/page-kit/DataTable';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
-import { __ } from '@/i18n';
+import { __, moneyShort } from '@/i18n';
 
 interface Plan {
   id: string;
@@ -26,7 +29,8 @@ interface Plan {
   valid_days: number | null;
   active: boolean;
   url: string;
-  members: number;
+  /** 126.2: the server sends `regulars_members` (the page read `members`, so the count never showed). */
+  regulars_members: number;
 }
 
 interface Props {
@@ -54,6 +58,13 @@ interface Props {
     status: string;
     expires_at: string | null;
   }[];
+  income: { month: string; label: string; plans_cents: number; vouchers_cents: number }[];
+  totals: {
+    members: number;
+    overdue: number;
+    monthly_cents: number;
+    voucher_balance_cents: number;
+  };
 }
 
 const base = () => '/' + window.location.pathname.split('/')[1] + '/regulars';
@@ -155,7 +166,16 @@ export default function Regulars({
   plans,
   regulars_members: members,
   gift_vouchers: vouchers,
+  income,
+  totals,
 }: Props) {
+  const thisMonth = income[income.length - 1];
+  const lastMonth = income[income.length - 2];
+  const sumOf = (m?: Props['income'][number]) => (m ? m.plans_cents + m.vouchers_cents : 0);
+  const change =
+    lastMonth && sumOf(lastMonth) > 0
+      ? Math.round(((sumOf(thisMonth) - sumOf(lastMonth)) / sumOf(lastMonth)) * 100)
+      : null;
   const s = useForm({
     vouchers_on: settings.vouchers_on,
     amounts: settings.amounts.map((c) => Math.round(c / 100)),
@@ -179,6 +199,58 @@ export default function Regulars({
           </p>
         )}
 
+        {/* 126.2: how this money is doing, before the forms to set it up. */}
+        <KeyNumbers
+          items={[
+            {
+              label: __('Members'),
+              value: String(totals.members),
+              hint: totals.overdue > 0 ? __(':n haven’t paid', { n: totals.overdue }) : undefined,
+              tone: totals.overdue > 0 ? 'warning' : undefined,
+            },
+            {
+              label: __('Every month from memberships'),
+              value: rand(totals.monthly_cents),
+              hint: __('at today’s prices'),
+            },
+            {
+              label: __('This month'),
+              value: rand(sumOf(thisMonth)),
+              change,
+              hint: __('memberships, packs and vouchers'),
+            },
+            {
+              label: __('Vouchers still to be spent'),
+              value: rand(totals.voucher_balance_cents),
+              hint: __('already paid; customers will come in for it'),
+            },
+          ]}
+        />
+        <Card>
+          <CardHeader>
+            <CardTitle>{__('Money in, by month')}</CardTitle>
+            <CardDescription>
+              {income.some((m) => m.plans_cents + m.vouchers_cents > 0)
+                ? __('Memberships and packs next to gift vouchers sold, the last 6 months.')
+                : __(
+                    'Nothing paid yet. Share a membership link or your gift voucher page, and each month’s takings show here.',
+                  )}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <PairBars
+              title={__('Money in, by month')}
+              points={income.map((m) => ({
+                label: m.label,
+                a: m.plans_cents,
+                b: m.vouchers_cents,
+              }))}
+              names={[__('Memberships and packs'), __('Gift vouchers')]}
+              format={moneyShort}
+            />
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <CardTitle>{__('Memberships and packs')}</CardTitle>
@@ -201,8 +273,10 @@ export default function Regulars({
                       <span className="text-fg-muted text-sm">
                         {rand(p.price_cents)}
                         {p.kind === 'membership' ? __(' a month') : ''}
-                        {p.sessions ? ` · ${p.sessions} ${__('sessions')}` : ''} · {p.members}{' '}
-                        {__('members')}
+                        {p.sessions ? ` · ${p.sessions} ${__('sessions')}` : ''} ·{' '}
+                        {p.regulars_members === 1
+                          ? __('1 member')
+                          : __(':n members', { n: p.regulars_members })}
                       </span>
                       <span className="text-fg-muted block text-xs">{p.url}</span>
                     </span>
@@ -221,51 +295,97 @@ export default function Regulars({
           </CardContent>
         </Card>
 
-        {members.length > 0 && (
-          <Card>
-            <CardHeader>
-              <CardTitle>{__('Members')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="divide-border grid divide-y">
-                {members.map((m) => (
-                  <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
-                    <span>
-                      <span className="font-medium">{m.name}</span>{' '}
-                      <span className="text-fg-muted text-sm">· {m.plan}</span>
-                      <span className="text-fg-muted block text-sm">
-                        {m.sessions_left !== null ? `${m.sessions_left} ${__('left')} · ` : ''}
-                        {m.kind === 'pack' ? __('use by') : __('paid until')} {day(m.paid_until)}
-                      </span>
-                    </span>
-                    <span className="flex items-center gap-2">
-                      {m.status === 'overdue' && <Badge tone="warning">{__('Not paid')}</Badge>}
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        disabled={m.sessions_left === 0}
-                        onClick={() =>
-                          router.post(`${base()}/members/${m.id}/use`, {}, { preserveScroll: true })
-                        }
-                      >
-                        {__('Tick off a session')}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() =>
-                          router.post(`${base()}/members/${m.id}/end`, {}, { preserveScroll: true })
-                        }
-                      >
-                        {__('End')}
-                      </Button>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        )}
+        <Card>
+          <CardHeader>
+            <CardTitle>{__('Members')}</CardTitle>
+            <CardDescription>
+              {__('Everyone on a membership or pack. Tick off a session when they come in.')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <DataTable
+              label={__('Members')}
+              rows={members}
+              rowKey={(m) => m.id}
+              search={(m) => `${m.name} ${m.phone ?? ''} ${m.plan}`}
+              searchPlaceholder={__('Find a member')}
+              filters={[
+                { key: 'overdue', label: __('Not paid'), test: (m) => m.status === 'overdue' },
+                { key: 'packs', label: __('Packs'), test: (m) => m.kind === 'pack' },
+                {
+                  key: 'ending',
+                  label: __('Ends this week'),
+                  test: (m) =>
+                    m.paid_until !== null &&
+                    new Date(m.paid_until).getTime() - Date.now() < 7 * 86_400_000,
+                },
+              ]}
+              initialSort={{ key: 'until', dir: 'asc' }}
+              empty={
+                <p className="text-fg-muted text-sm">
+                  {__(
+                    'No members yet. Add a membership or pack above and share its link — people who pay appear here.',
+                  )}
+                </p>
+              }
+              columns={[
+                {
+                  key: 'name',
+                  header: __('Name'),
+                  primary: true,
+                  sort: (m) => m.name,
+                  cell: (m) => (
+                    <>
+                      {m.name}
+                      {m.status === 'overdue' && (
+                        <Badge tone="warning" className="ml-2">
+                          {__('Not paid')}
+                        </Badge>
+                      )}
+                    </>
+                  ),
+                },
+                { key: 'plan', header: __('Plan'), sort: (m) => m.plan, cell: (m) => m.plan },
+                {
+                  key: 'left',
+                  header: __('Sessions left'),
+                  align: 'right',
+                  sort: (m) => m.sessions_left,
+                  cell: (m) => (m.sessions_left === null ? '—' : m.sessions_left),
+                },
+                {
+                  key: 'until',
+                  header: __('Paid until / use by'),
+                  sort: (m) => m.paid_until,
+                  cell: (m) => day(m.paid_until),
+                },
+              ]}
+              actions={(m) => (
+                <span className="flex flex-wrap justify-end gap-2">
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    disabled={m.sessions_left === 0}
+                    onClick={() =>
+                      router.post(`${base()}/members/${m.id}/use`, {}, { preserveScroll: true })
+                    }
+                  >
+                    {__('Tick off a session')}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() =>
+                      router.post(`${base()}/members/${m.id}/end`, {}, { preserveScroll: true })
+                    }
+                  >
+                    {__('End')}
+                  </Button>
+                </span>
+              )}
+            />
+          </CardContent>
+        </Card>
 
         <Card>
           <CardHeader>

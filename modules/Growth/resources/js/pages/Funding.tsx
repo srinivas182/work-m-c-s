@@ -12,9 +12,11 @@ import {
 import { PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { BarChart } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
-import { __ } from '@/i18n';
+import { __, moneyShort } from '@/i18n';
 
 interface Partner {
   id: string;
@@ -114,7 +116,6 @@ function Ask({ partner, onClose }: { partner: Partner; onClose: () => void }) {
 /** Money → Funding (Sprint 39). */
 export default function Funding({ snapshot, partners, requests }: Props) {
   const [asking, setAsking] = useState<string | null>(null);
-  const top = Math.max(1, ...snapshot.monthly.map((m) => m.cents));
   return (
     <AppShell title={__('Funding')}>
       <Head title={__('Funding')} />
@@ -131,50 +132,44 @@ export default function Funding({ snapshot, partners, requests }: Props) {
             <CardDescription>{__('Exactly what a lender would see.')}</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
-            <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-              <div>
-                <dt className="text-fg-muted">{__('On WURK')}</dt>
-                <dd className="text-lg font-semibold">
-                  {__(':n months', { n: snapshot.months_on_wurk })}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-fg-muted">{__('Average a month')}</dt>
-                <dd className="text-lg font-semibold">{rand(snapshot.average_cents)}</dd>
-              </div>
-              <div>
-                <dt className="text-fg-muted">{__('Trend')}</dt>
-                <dd className="text-lg font-semibold">
-                  {snapshot.trend_pct === null
-                    ? '—'
-                    : `${snapshot.trend_pct > 0 ? '+' : ''}${snapshot.trend_pct}%`}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-fg-muted">{__('Reviews')}</dt>
-                <dd className="text-lg font-semibold">
-                  {snapshot.reviews}
-                  {snapshot.rating !== null ? ` · ${snapshot.rating}★` : ''}
-                </dd>
-              </div>
-            </dl>
-            <ul className="grid gap-1" aria-label={__('Takings by month')}>
-              {snapshot.monthly.map((m) => (
-                <li
-                  key={m.month}
-                  className="grid grid-cols-[4rem_1fr_6rem] items-center gap-2 text-sm"
-                >
-                  <span className="text-fg-muted">{m.month}</span>
-                  <span className="bg-sunken h-2 rounded-full">
-                    <span
-                      className="bg-brand-9 block h-2 rounded-full"
-                      style={{ width: `${(m.cents / top) * 100}%` }}
-                    />
-                  </span>
-                  <span className="text-right tabular-nums">{rand(m.cents)}</span>
-                </li>
-              ))}
-            </ul>
+            {/* 126.2: the four figures a lender looks at, then the months as a chart. */}
+            <KeyNumbers
+              items={[
+                { label: __('On WURK'), value: __(':n months', { n: snapshot.months_on_wurk }) },
+                { label: __('Average a month'), value: rand(snapshot.average_cents) },
+                {
+                  label: __('Trend'),
+                  value:
+                    snapshot.trend_pct === null
+                      ? '—'
+                      : `${snapshot.trend_pct > 0 ? '+' : ''}${snapshot.trend_pct}%`,
+                  hint: __('recent months against earlier ones'),
+                  tone:
+                    snapshot.trend_pct === null
+                      ? undefined
+                      : snapshot.trend_pct >= 0
+                        ? 'success'
+                        : 'danger',
+                },
+                {
+                  label: __('Reviews'),
+                  value: `${snapshot.reviews}${snapshot.rating !== null ? ` · ${snapshot.rating}★` : ''}`,
+                },
+              ]}
+            />
+            {snapshot.monthly.some((m) => m.cents > 0) ? (
+              <BarChart
+                title={__('Takings by month')}
+                points={snapshot.monthly.map((m) => ({ label: m.month, value: m.cents }))}
+                format={moneyShort}
+              />
+            ) : (
+              <p className="text-fg-muted text-sm">
+                {__(
+                  'No takings recorded yet. Each month’s takings appear here as a chart — the proof of income a lender looks at.',
+                )}
+              </p>
+            )}
           </CardContent>
         </Card>
 

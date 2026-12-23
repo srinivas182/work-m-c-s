@@ -6,9 +6,12 @@ import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { Dialog, DialogContent, DialogFooter } from '@/design-system/components/dialog';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { RankBars } from '@/components/charts';
+import { DataTable } from '@/components/page-kit/DataTable';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
-import { __ } from '@/i18n';
+import { __, moneyShort } from '@/i18n';
 
 type Stage = {
   id: string | null;
@@ -186,6 +189,11 @@ export default function Leads({
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const [editing, setEditing] = useState(false);
+  const worth = leads.reduce((a, l) => a + (l.value_cents ?? 0), 0);
+  const overdue = leads.filter((l) => l.overdue).length;
+  const unassigned = leads.filter((l) => !l.assignee).length;
+  const stageWorth = (id: string | null) =>
+    leads.filter((l) => l.stage === id).reduce((a, l) => a + (l.value_cents ?? 0), 0);
   const [dragging, setDragging] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
   // Sprint 118.3: after a move to a won or lost stage, the next thing to do (book them in, or say why it was lost).
@@ -314,11 +322,64 @@ export default function Leads({
             </span>
           }
         />
-        {whyLost.length > 0 && (
-          <p className="text-fg-muted text-sm">
-            {__('Why leads didn’t go ahead (last 90 days):')}{' '}
-            {whyLost.map((w) => `${w.label} ${w.count}`).join(' · ')}
-          </p>
+        {/* 126.2: the pipeline in numbers and one chart before the board. */}
+        {leads.length > 0 && (
+          <KeyNumbers
+            items={[
+              {
+                label: closed ? __('Won and lost') : __('Open leads'),
+                value: String(leads.length),
+              },
+              { label: __('Worth'), value: moneyShort(worth) },
+              {
+                label: __('Follow-ups overdue'),
+                value: String(overdue),
+                tone: overdue > 0 ? 'danger' : undefined,
+              },
+              {
+                label: __('Not assigned'),
+                value: String(unassigned),
+                tone: unassigned > 0 ? 'warning' : undefined,
+              },
+            ]}
+          />
+        )}
+        {(leads.length > 0 || whyLost.length > 0) && (
+          <div className="grid gap-4 md:grid-cols-2">
+            {leads.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>{__('Leads by stage')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <RankBars
+                    title={__('Leads by stage')}
+                    points={stages
+                      .map((st) => ({
+                        label: st.name,
+                        value: leads.filter((l) => l.stage === st.id).length,
+                      }))
+                      .filter((p) => p.value > 0)}
+                    format={(v) => String(v)}
+                  />
+                </CardContent>
+              </Card>
+            )}
+            {whyLost.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle>{__('Why leads didn’t go ahead (last 90 days)')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <RankBars
+                    title={__('Why leads didn’t go ahead (last 90 days)')}
+                    points={whyLost.map((w) => ({ label: w.label, value: w.count }))}
+                    format={(v) => String(v)}
+                  />
+                </CardContent>
+              </Card>
+            )}
+          </div>
         )}
         {after && (
           <AfterMove
@@ -382,42 +443,76 @@ export default function Leads({
                   <span className="text-fg-muted">
                     ({leads.filter((l) => l.stage === s.id).length})
                   </span>
+                  {stageWorth(s.id) > 0 && (
+                    <span className="text-fg-muted block text-xs font-normal">
+                      {moneyShort(stageWorth(s.id))}
+                    </span>
+                  )}
                 </h2>
                 <ul className="grid gap-2">{leads.filter((l) => l.stage === s.id).map(card)}</ul>
               </section>
             ))}
           </div>
         ) : (
-          <div tabIndex={0} className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <caption className="sr-only">{__('Leads')}</caption>
-              <thead>
-                <tr className="border-border border-b">
-                  {['Lead', 'Contact', 'Stage', 'Value', 'Assigned to', 'Follow up'].map((h) => (
-                    <th key={h} scope="col" className="py-2">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {leads.map((l) => (
-                  <tr key={l.id} className="border-border border-b">
-                    <td className="py-2">
-                      <Link className="underline" href={`${base}/${l.id}`}>
-                        {l.title}
-                      </Link>
-                    </td>
-                    <td className="py-2">{l.contact}</td>
-                    <td className="py-2">{stages.find((s) => s.id === l.stage)?.name}</td>
-                    <td className="py-2">{l.value_cents != null ? rand(l.value_cents) : '—'}</td>
-                    <td className="py-2">{l.assignee ?? '—'}</td>
-                    <td className="py-2">{l.follow_up ?? '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            label={__('Leads')}
+            rows={leads}
+            rowKey={(l) => l.id}
+            search={(l) => `${l.title} ${l.contact} ${l.assignee ?? ''}`}
+            searchPlaceholder={__('Find a lead or contact')}
+            filters={[
+              { key: 'overdue', label: __('Overdue'), test: (l) => l.overdue },
+              { key: 'unassigned', label: __('Not assigned'), test: (l) => !l.assignee },
+            ]}
+            columns={[
+              {
+                key: 'title',
+                header: __('Lead'),
+                primary: true,
+                sort: (l) => l.title,
+                cell: (l) => (
+                  <Link className="underline" href={`${base}/${l.id}`}>
+                    {l.title}
+                  </Link>
+                ),
+              },
+              {
+                key: 'contact',
+                header: __('Contact'),
+                sort: (l) => l.contact,
+                cell: (l) => l.contact,
+              },
+              {
+                key: 'stage',
+                header: __('Stage'),
+                sort: (l) => stages.findIndex((st) => st.id === l.stage),
+                cell: (l) => stages.find((st) => st.id === l.stage)?.name,
+              },
+              {
+                key: 'value',
+                header: __('Value'),
+                align: 'right',
+                sort: (l) => l.value_cents,
+                cell: (l) => (l.value_cents != null ? rand(l.value_cents) : '—'),
+              },
+              {
+                key: 'assignee',
+                header: __('Assigned to'),
+                sort: (l) => l.assignee,
+                cell: (l) => l.assignee ?? '—',
+              },
+              {
+                key: 'follow',
+                header: __('Follow up'),
+                sort: (l) => l.follow_up,
+                cell: (l) => (
+                  <span className={l.overdue ? 'text-danger-11 font-medium' : undefined}>
+                    {l.follow_up ?? '—'}
+                  </span>
+                ),
+              },
+            ]}
+          />
         )}
       </div>
     </AppShell>

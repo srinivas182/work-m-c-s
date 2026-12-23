@@ -29,18 +29,21 @@ function ScreenReaderTable({
   points: Point[];
   format: (v: number) => string;
 }) {
+  // A table ignores a 1px width, so the hidden box around it keeps it from widening the page on phones (126.2).
   return (
-    <table className="sr-only">
-      <caption>{title}</caption>
-      <tbody>
-        {points.map((p) => (
-          <tr key={p.label}>
-            <th scope="row">{p.label}</th>
-            <td>{format(p.value)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="sr-only">
+      <table>
+        <caption>{title}</caption>
+        <tbody>
+          {points.map((p) => (
+            <tr key={p.label}>
+              <th scope="row">{p.label}</th>
+              <td>{format(p.value)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -287,13 +290,16 @@ export function ShareBar({
   title,
   points,
   format = short,
+  colors,
 }: {
   title: string;
   points: Point[];
   format?: (v: number) => string;
+  /** 126.2: colours that mean something (fine / low / out) instead of the default order. */
+  colors?: string[];
 }) {
   const total = points.reduce((a, p) => a + Math.max(0, p.value), 0);
-  const tones = [
+  const tones = colors ?? [
     'var(--color-primary)',
     'var(--color-success-9)',
     'var(--color-warning-9)',
@@ -423,25 +429,28 @@ export function PairBars({
           <strong>{format(current.b)}</strong>
         </div>
       )}
-      <table className="sr-only">
-        <caption>{title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{title}</th>
-            <th scope="col">{names[0]}</th>
-            <th scope="col">{names[1]}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {points.map((p) => (
-            <tr key={p.label}>
-              <th scope="row">{p.label}</th>
-              <td>{format(p.a)}</td>
-              <td>{format(p.b)}</td>
+      {/* 126.2: a table ignores a 1px width, so the hidden box around it keeps it from widening the page on phones. */}
+      <div className="sr-only">
+        <table>
+          <caption>{title}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{title}</th>
+              <th scope="col">{names[0]}</th>
+              <th scope="col">{names[1]}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {points.map((p) => (
+              <tr key={p.label}>
+                <th scope="row">{p.label}</th>
+                <td>{format(p.a)}</td>
+                <td>{format(p.b)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

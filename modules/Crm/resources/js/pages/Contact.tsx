@@ -6,6 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { BarChart } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
+import { Timeline } from '@/components/page-kit/Timeline';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 import { rand } from '@/lib/money';
@@ -50,12 +53,22 @@ const MONTHS = [
 ];
 const selectClass = 'border-border bg-bg h-10 rounded-md border px-2 text-sm';
 
+const TONE: Record<string, 'brand' | 'success' | 'warning' | 'neutral'> = {
+  booking: 'brand',
+  class: 'brand',
+  order: 'success',
+  sale: 'success',
+  form: 'warning',
+  chat: 'neutral',
+};
+
 const KIND: Record<string, string> = {
   booking: 'Booking',
   order: 'Order',
   class: 'Class',
   form: 'Form',
   chat: 'Chat',
+  sale: 'Sale',
 };
 
 export default function Contact({
@@ -66,7 +79,7 @@ export default function Contact({
   summary,
 }: {
   contact: Data;
-  history: { type: string; summary: string; branch: string | null; at: string }[];
+  history: { type: string; summary: string; branch: string | null; at: string; at_iso?: string }[];
   merged: { id: string; name: string }[];
   canManage: boolean;
   summary?: Summary;
@@ -74,6 +87,21 @@ export default function Contact({
   const base = window.location.pathname.replace(/\/$/, '');
   const list = base.replace(/\/[^/]+$/, '');
   const [editing, setEditing] = useState(false);
+  const [kind, setKind] = useState('');
+  const kinds = [...new Set(history.map((h) => h.type))];
+  const visits = history.filter((h) => ['booking', 'class', 'order'].includes(h.type));
+  const lastVisit = visits[0]?.at ?? null;
+  // The last 12 months, oldest first.
+  const byMonth = Array.from({ length: 12 }, (_, i) => {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - (11 - i));
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    return {
+      label: d.toLocaleDateString('en-ZA', { month: 'short' }),
+      value: visits.filter((h) => (h.at_iso ?? '').startsWith(key)).length,
+    };
+  });
   const [mergeQ, setMergeQ] = useState('');
   const [found, setFound] = useState<
     { id: string; name: string; phone: string | null; email: string | null }[] | null
@@ -116,19 +144,18 @@ export default function Contact({
         {summary && (
           <Card aria-label={__('At a glance')}>
             <CardContent className="grid gap-4 pt-6">
-              <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  [__('Customer since'), summary.since ?? '—'],
-                  [__('Visits'), String(summary.visits)],
-                  [__('Orders'), String(summary.orders)],
-                  [__('Spent'), rand(summary.spent_cents)],
-                ].map(([k, v]) => (
-                  <div key={k}>
-                    <dt className="text-fg-muted text-xs">{k}</dt>
-                    <dd className="text-lg font-semibold">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+              <KeyNumbers
+                items={[
+                  { label: __('Customer since'), value: summary.since ?? '—' },
+                  {
+                    label: __('Visits'),
+                    value: String(summary.visits),
+                    hint: lastVisit ? __('last on :day', { day: lastVisit }) : undefined,
+                  },
+                  { label: __('Orders'), value: String(summary.orders) },
+                  { label: __('Spent'), value: rand(summary.spent_cents) },
+                ]}
+              />
               {summary.lead && (
                 <p className="text-sm">
                   {__('Open lead:')}{' '}
@@ -168,6 +195,56 @@ export default function Contact({
             </CardContent>
           </Card>
         )}
+        {/* 126.2: what happened with this customer, newest first — with how often they come, month by month. */}
+        <Card>
+          <CardHeader>
+            <CardTitle>{__('History')}</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-5">
+            {byMonth.some((m) => m.value > 0) && (
+              <BarChart
+                title={__('Visits and orders, the last 12 months')}
+                points={byMonth}
+                format={(v) => String(v)}
+              />
+            )}
+            {kinds.length > 1 && (
+              <div role="group" aria-label={__('Show')} className="flex flex-wrap gap-1.5">
+                {['', ...kinds].map((k) => (
+                  <button
+                    key={k || 'all'}
+                    type="button"
+                    aria-pressed={kind === k}
+                    onClick={() => setKind(k)}
+                    className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+                      kind === k
+                        ? 'border-brand-9 bg-brand-9 text-white'
+                        : 'border-border bg-surface hover:border-border-strong'
+                    }`}
+                  >
+                    {k === '' ? __('All') : __(KIND[k] ?? k)}
+                  </button>
+                ))}
+              </div>
+            )}
+            <Timeline
+              label={__('History')}
+              emptyText={__(
+                'Nothing yet. Bookings, orders, forms and chats with this customer appear here as they happen.',
+              )}
+              items={history
+                .filter((h) => kind === '' || h.type === kind)
+                .slice(0, 50)
+                .map((h, k) => ({
+                  id: k,
+                  at: h.at_iso ?? h.at,
+                  title: `${__(KIND[h.type] ?? h.type)} · ${h.summary}`,
+                  detail: h.branch,
+                  tone: TONE[h.type] ?? 'neutral',
+                }))}
+            />
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle>{__('Details')}</CardTitle>
@@ -356,25 +433,6 @@ export default function Contact({
             </CardContent>
           </Card>
         )}
-        <Card>
-          <CardHeader>
-            <CardTitle>{__('History')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul aria-label={__('History')} className="grid gap-2 text-sm">
-              {history.map((h, k) => (
-                <li key={k} className="flex flex-wrap gap-2">
-                  <Badge tone="neutral">{KIND[h.type] ?? h.type}</Badge>
-                  <span>{h.summary}</span>
-                  <span className="text-fg-muted">
-                    {h.at}
-                    {h.branch ? ` · ${h.branch}` : ''}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
         {canManage && (
           <Card>
             <CardHeader>
