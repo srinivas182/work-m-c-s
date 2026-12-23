@@ -6,6 +6,8 @@ import { Checkbox } from '@/design-system/components/choice';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { rand } from '@/lib/money';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
+import { Timeline } from '@/components/page-kit/Timeline';
 import { PortalLayout } from '../components/PortalLayout';
 import { __ } from '@/i18n';
 
@@ -39,7 +41,7 @@ interface Props {
   name: string;
   rewards: Rewards | null;
   loyalty: { stamps: number; needed: number; ready: number; reward: string; line: string } | null;
-  history: { type: string; summary: string; at: string }[];
+  history: { type: string; summary: string; at: string; at_iso?: string }[];
 }
 
 const KIND: Record<string, string> = {
@@ -70,6 +72,36 @@ export default function Home({
       title={name ? `Hi ${name.split(' ')[0]}` : 'Your account'}
       signedIn
     >
+      {/* 126.5: the customer's own picture with this business, at a glance. */}
+      {(history.length > 0 || loyalty || rewards) && (
+        <KeyNumbers
+          items={[
+            {
+              label: __('Visits'),
+              value: String(
+                history.filter((h) => h.type === 'booking' || h.type === 'class').length,
+              ),
+            },
+            {
+              label: __('Orders'),
+              value: String(history.filter((h) => h.type === 'order' || h.type === 'sale').length),
+            },
+            ...(loyalty
+              ? [
+                  {
+                    label: __('Loyalty stamps'),
+                    value:
+                      loyalty.ready > 0
+                        ? __('Reward ready')
+                        : `${loyalty.stamps} / ${loyalty.needed}`,
+                    tone: loyalty.ready > 0 ? ('success' as const) : undefined,
+                  },
+                ]
+              : []),
+            ...(rewards ? [{ label: __('Your rewards'), value: rand(rewards.wallet_cents) }] : []),
+          ]}
+        />
+      )}
       <Card>
         <CardHeader>
           <CardTitle>{__('Show this at the till')}</CardTitle>
@@ -185,17 +217,19 @@ export default function Home({
           <CardTitle>{__('Your history')}</CardTitle>
         </CardHeader>
         <CardContent>
-          {history.length === 0 ? (
-            <p className="text-fg-muted text-sm">{__('Nothing yet.')}</p>
-          ) : (
-            <ul aria-label={__('Your history')} className="grid gap-2 text-sm">
-              {history.map((h, i) => (
-                <li key={i}>
-                  <strong>{KIND[h.type] ?? h.type}</strong> · {h.summary} · {h.at}
-                </li>
-              ))}
-            </ul>
-          )}
+          <Timeline
+            label={__('Your history')}
+            emptyText={__(
+              'Nothing yet. Your bookings, classes and orders with :business appear here, and show the code above at the till so in-store purchases do too.',
+              { business },
+            )}
+            items={history.map((h, i) => ({
+              id: i,
+              at: h.at_iso ?? h.at,
+              title: `${__(KIND[h.type] ?? h.type)} · ${h.summary}`,
+              tone: h.type === 'order' || h.type === 'sale' ? 'success' : 'brand',
+            }))}
+          />
         </CardContent>
       </Card>
       {rewards && payouts.allowed && <PayoutCard business={business} payouts={payouts} />}

@@ -32,7 +32,8 @@ it('publishes articles to help.wurk.co.za — drafts stay hidden, text rendered 
         ->assertSessionHas('status', 'Saved.');
     $page = $this->get(($this->help)('/a/turn-on-card-payments'))->assertOk();
     $page->assertSee('<h2>Steps</h2>', false)->assertSee('<strong>Settings → How customers pay</strong>', false)->assertDontSee('<script>', false)->assertDontSee('javascript:', false);
-    $this->get(($this->help)('/'))->assertSee('Getting paid')->assertSee('1 article');
+    $this->get(($this->help)('/'))->assertSee('Getting paid')->assertSee('1 article')
+        ->assertSee('Most read')->assertSee('Popular searches', false); // 126.5: the most-read articles and quick searches on the front page
     expect(HelpArticle::query()->value('views'))->toBe(1);
     $this->post(($this->help)('/a/turn-on-card-payments/feedback'), ['helpful' => '1'])->assertRedirect('/a/turn-on-card-payments#feedback');
     $this->post(($this->help)('/a/turn-on-card-payments/feedback'), ['helpful' => '1']);              // once per visit

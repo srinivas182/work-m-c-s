@@ -1,5 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import { useState } from 'react';
+import { CalendarCheck, Gift, ShoppingBag } from 'lucide-react';
 import { Button } from '@/design-system/components/button';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
@@ -18,6 +19,20 @@ export default function MyWurkSignIn({ sent }: { sent: string | null }) {
           'Sign in with your WURK account to see your rewards, orders and bookings with every business you use on WURK.',
         )}
       </p>
+      <ul aria-label={__('What you’ll see')} className="grid gap-2 text-sm sm:grid-cols-3">
+        {(
+          [
+            [Gift, __('Your rewards and loyalty stamps')],
+            [ShoppingBag, __('Your orders')],
+            [CalendarCheck, __('Your bookings and classes')],
+          ] as const
+        ).map(([Icon, label]) => (
+          <li key={label} className="bg-sunken flex items-center gap-2 rounded-xl p-3">
+            <Icon className="text-brand-11 size-4 shrink-0" aria-hidden />
+            {label}
+          </li>
+        ))}
+      </ul>
       {withPassword ? (
         <form
           aria-label={__('Sign in with your password')}
