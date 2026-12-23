@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Badge } from '@/design-system/components/badge';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { BarChart } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { ShoppingBag } from 'lucide-react';
 import { __, money } from '@/i18n';
@@ -46,12 +48,20 @@ export default function Orders({
   show,
   counts,
   orders,
+  days = [],
 }: {
   show: string;
   counts: Record<string, number>;
   orders: Row[];
+  days?: { label: string; orders: number; cents: number }[];
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
+  const week = days.slice(-7);
+  const before = days.slice(0, 7);
+  const sum = (d: typeof days, f: (x: (typeof days)[number]) => number) =>
+    d.reduce((a, x) => a + f(x), 0);
+  const weekCents = sum(week, (d) => d.cents);
+  const beforeCents = sum(before, (d) => d.cents);
   return (
     <AppShell title={__('Orders')}>
       <Head title={__('Orders')} />
@@ -62,6 +72,40 @@ export default function Orders({
             'Orders from your website. Card payments are confirmed automatically; mark EFT orders paid when the money arrives.',
           )}
         />
+        {/* 126.3: what needs doing and how the week went, before the board. */}
+        <KeyNumbers
+          items={[
+            {
+              label: __('To pack or hand over'),
+              value: String(counts.todo ?? 0),
+              tone: (counts.todo ?? 0) > 0 ? 'warning' : undefined,
+            },
+            { label: __('Awaiting payment'), value: String(counts.awaiting ?? 0) },
+            { label: __('On their way or ready'), value: String(counts.sent ?? 0) },
+            {
+              label: __('Sales, last 7 days'),
+              value: rand(weekCents),
+              change:
+                beforeCents > 0
+                  ? Math.round(((weekCents - beforeCents) / beforeCents) * 100)
+                  : null,
+              hint: __(':n orders', { n: sum(week, (d) => d.orders) }),
+            },
+          ]}
+        />
+        {days.some((d) => d.orders > 0) && (
+          <section aria-labelledby="orders-days" className="grid gap-2">
+            <h2 id="orders-days" className="text-sm font-medium">
+              {__('Paid orders, the last 14 days')}
+            </h2>
+            <BarChart
+              title={__('Paid orders, the last 14 days')}
+              points={days.map((d) => ({ label: d.label, value: d.orders }))}
+              format={(v) => String(v)}
+              height={90}
+            />
+          </section>
+        )}
         <nav aria-label={__('Show orders')} className="flex flex-wrap gap-2">
           {TABS.map(([key, label]) => (
             <Link

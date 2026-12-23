@@ -9,6 +9,7 @@ import {
 } from '@/design-system/components/card';
 import { Switch } from '@/design-system/components/choice';
 import { PageHeader } from '@/design-system/components/feedback';
+import { WeekStrip, type Trend } from '@/components/TrendPanel';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -16,14 +17,15 @@ interface Props {
   settings: { enabled: boolean; whatsapp: boolean; brief: boolean };
   hasPhone: boolean;
   notes: { id: string; week_of: string; tips: string[]; helpful: string | null }[];
+  week?: Trend[];
 }
 
 const base = () => '/' + window.location.pathname.split('/')[1] + '/coach';
-const week = (d: string) =>
+const weekOf = (d: string) =>
   new Date(d + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
 
 /** Reports → Weekly coach (Sprint 39). */
-export default function Coach({ settings, hasPhone, notes }: Props) {
+export default function Coach({ settings, hasPhone, notes, week = [] }: Props) {
   const form = useForm(settings);
   const [latest, ...earlier] = notes;
   return (
@@ -36,10 +38,12 @@ export default function Coach({ settings, hasPhone, notes }: Props) {
             'Every Monday morning, three things to do this week — written by WURK AI from your own last week: takings, bookings, customers, reviews and your prices next to others nearby. On WhatsApp and here.',
           )}
         />
+        {/* 126.3: the numbers the coaching reads, last 7 days against the week before. */}
+        <WeekStrip trends={week} href={`${base().replace(/\/coach$/, '')}/reports`} />
         <Card>
           <CardHeader>
             <CardTitle>
-              {latest ? __('Week of :date', { date: week(latest.week_of) }) : __('This week')}
+              {latest ? __('Week of :date', { date: weekOf(latest.week_of) }) : __('This week')}
             </CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4">
@@ -140,7 +144,7 @@ export default function Coach({ settings, hasPhone, notes }: Props) {
             <CardContent className="grid gap-4">
               {earlier.map((n) => (
                 <div key={n.id} className="grid gap-1">
-                  <p className="text-sm font-medium">{week(n.week_of)}</p>
+                  <p className="text-sm font-medium">{weekOf(n.week_of)}</p>
                   <ol className="text-fg-muted grid list-decimal gap-1 pl-5 text-sm">
                     {n.tips.map((t) => (
                       <li key={t}>{t}</li>

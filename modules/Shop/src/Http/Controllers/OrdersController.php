@@ -60,7 +60,32 @@ final class OrdersController
                 'branch' => $names[(string) $o->branch_id] ?? null,
                 'next' => array_map(fn (string $to) => ['to' => $to, 'label' => self::stepLabel($to, $o->fulfilment)], self::next($o)),
             ])->all(),
+            'days' => $this->days($tz), // 126.3
         ]);
+    }
+
+    /**
+     * 126.3: paid orders and their value for each of the last 14 days (oldest first), in the business's time zone.
+     *
+     * @return list<array{label: string, orders: int, cents: int}>
+     */
+    private function days(string $tz): array
+    {
+        $from = CarbonImmutable::now($tz)->startOfDay()->subDays(13);
+        $days = [];
+        for ($d = $from; $d <= CarbonImmutable::now($tz); $d = $d->addDay()) {
+            $days[$d->format('Y-m-d')] = ['label' => $d->format('j M'), 'orders' => 0, 'cents' => 0];
+        }
+        $paid = ['paid', 'packed', 'ready', 'out_for_delivery', 'done'];
+        foreach (Order::query()->whereIn('status', $paid)->where('created_at', '>=', $from->utc())->get(['created_at', 'total_cents']) as $o) {
+            $key = $o->created_at->setTimezone($tz)->format('Y-m-d');
+            if (isset($days[$key])) {
+                $days[$key]['orders']++;
+                $days[$key]['cents'] += (int) $o->total_cents;
+            }
+        }
+
+        return array_values($days);
     }
 
     public function show(string $order): Response

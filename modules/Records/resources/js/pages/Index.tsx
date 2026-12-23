@@ -13,6 +13,7 @@ import {
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -31,7 +32,9 @@ export default function RecordsIndex({
   patients,
   due,
   retentionYears,
+  stats,
 }: {
+  stats?: { patients: number; documents: number; month: number };
   health: boolean;
   q: string;
   patients: Row[];
@@ -85,6 +88,21 @@ export default function RecordsIndex({
           title={__('Patient records')}
           description={`Documents are encrypted and private to your practice. Nothing can be deleted for ${retentionYears} years after a patient’s most recent document; corrections add a new version.`}
         />
+        {stats && (
+          <KeyNumbers
+            items={[
+              { label: __('Patients'), value: String(stats.patients) },
+              { label: __('Documents kept'), value: String(stats.documents) },
+              { label: __('Added this month'), value: String(stats.month) },
+              {
+                label: __('Due for removal'),
+                value: String(due.length),
+                hint: __('after :n years', { n: retentionYears }),
+                tone: due.length > 0 ? 'warning' : undefined,
+              },
+            ]}
+          />
+        )}
         {due.length > 0 && (
           <Card>
             <CardHeader>
@@ -102,6 +120,36 @@ export default function RecordsIndex({
               </ul>
             </CardContent>
           </Card>
+        )}
+        <form
+          role="search"
+          className="flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.get(base, { q: search }, { preserveState: true });
+          }}
+        >
+          <Field label={__('Find a patient')} className="flex-1">
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder={__('Name or email')}
+            />
+          </Field>
+          <Button type="submit" variant="secondary" className="self-end">
+            {__('Search')}
+          </Button>
+        </form>
+        {patients.length === 0 ? (
+          <EmptyState
+            icon={FileLock}
+            title={__('No patients yet')}
+            description={__('Add a patient, then upload their documents.')}
+          />
+        ) : (
+          <ul className="grid gap-2" aria-label={__('Patients')}>
+            {patients.map(row)}
+          </ul>
         )}
         <Card>
           <CardHeader>
@@ -142,36 +190,6 @@ export default function RecordsIndex({
             </form>
           </CardContent>
         </Card>
-        <form
-          role="search"
-          className="flex gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            router.get(base, { q: search }, { preserveState: true });
-          }}
-        >
-          <Field label={__('Find a patient')} className="flex-1">
-            <Input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={__('Name or email')}
-            />
-          </Field>
-          <Button type="submit" variant="secondary" className="self-end">
-            {__('Search')}
-          </Button>
-        </form>
-        {patients.length === 0 ? (
-          <EmptyState
-            icon={FileLock}
-            title={__('No patients yet')}
-            description={__('Add a patient, then upload their documents.')}
-          />
-        ) : (
-          <ul className="grid gap-2" aria-label={__('Patients')}>
-            {patients.map(row)}
-          </ul>
-        )}
       </div>
     </AppShell>
   );

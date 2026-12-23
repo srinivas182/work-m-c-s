@@ -12,6 +12,7 @@ import {
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { PhotoPicker } from '@modules/Website/resources/js/editor/PhotoPicker';
 import { Package } from 'lucide-react';
@@ -678,7 +679,38 @@ export default function Products({
   const [onlyMissing, setOnlyMissing] = useState(false);
   const unweighed = (p: ProductRow) =>
     p.weight_kg === null && p.variants.every((v) => (v.weight_kg ?? null) === null);
-  const shown = onlyMissing ? products.filter(unweighed) : products;
+  // 126.3: find a product among many — search, a few quick filters, and an order that suits the job.
+  const [q, setQ] = useState('');
+  const [view, setView] = useState<'all' | 'live' | 'draft' | 'out'>('all');
+  const [order, setOrder] = useState<'name' | 'cheap' | 'dear'>('name');
+  const isOut = (p: ProductRow) =>
+    p.variants.some((v) => v.stock !== null) &&
+    p.variants.filter((v) => v.stock !== null).reduce((n, v) => n + (v.stock ?? 0), 0) <= 0;
+  const low = (p: ProductRow) => Math.min(...p.variants.map((v) => v.price_cents));
+  const counts = {
+    all: products.length,
+    live: products.filter((p) => p.status === 'published').length,
+    draft: products.filter((p) => p.status === 'draft').length,
+    out: products.filter(isOut).length,
+  };
+  const shown = (onlyMissing ? products.filter(unweighed) : products)
+    .filter((p) =>
+      view === 'live'
+        ? p.status === 'published'
+        : view === 'draft'
+          ? p.status === 'draft'
+          : view === 'out'
+            ? isOut(p)
+            : true,
+    )
+    .filter((p) => q.trim() === '' || p.name.toLowerCase().includes(q.trim().toLowerCase()))
+    .sort((a, b) =>
+      order === 'cheap'
+        ? low(a) - low(b)
+        : order === 'dear'
+          ? low(b) - low(a)
+          : a.name.localeCompare(b.name),
+    );
   const category = useForm({ name: '', parent_id: '' });
   const mains = categories.filter((c) => c.parent_id === null);
   return (
@@ -749,6 +781,74 @@ export default function Products({
               {onlyMissing ? 'Show all products' : 'Show them'}
             </button>
           </p>
+        )}
+        {products.length > 0 && !editing && (
+          <>
+            <KeyNumbers
+              items={[
+                { label: __('Products'), value: String(counts.all) },
+                { label: __('In the shop'), value: String(counts.live), tone: 'success' },
+                { label: __('Drafts'), value: String(counts.draft) },
+                {
+                  label: __('Out of stock'),
+                  value: String(counts.out),
+                  tone: counts.out > 0 ? 'danger' : undefined,
+                },
+              ]}
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <Input
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={__('Find a product')}
+                aria-label={__('Find a product')}
+                className="sm:max-w-xs"
+              />
+              <div role="group" aria-label={__('Show')} className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    ['all', __('All')],
+                    ['live', __('In the shop')],
+                    ['draft', __('Drafts')],
+                    ['out', __('Out of stock')],
+                  ] as const
+                ).map(([k, label]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-pressed={view === k}
+                    onClick={() => setView(k)}
+                    className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+                      view === k
+                        ? 'border-brand-9 bg-brand-9 text-white'
+                        : 'border-border bg-surface hover:border-border-strong'
+                    }`}
+                  >
+                    {label}{' '}
+                    <span className={view === k ? undefined : 'text-fg-muted'}>{counts[k]}</span>
+                  </button>
+                ))}
+              </div>
+              <label className="ml-auto flex items-center gap-2 text-sm">
+                <span className="text-fg-muted">{__('Sort by')}</span>
+                <select
+                  className="border-border bg-surface h-9 rounded-lg border px-2 text-sm"
+                  value={order}
+                  onChange={(e) => setOrder(e.target.value as typeof order)}
+                >
+                  <option value="name">{__('Name')}</option>
+                  <option value="cheap">{__('Price: low to high')}</option>
+                  <option value="dear">{__('Price: high to low')}</option>
+                </select>
+              </label>
+            </div>
+            {shown.length === 0 && (
+              <p className="text-fg-muted text-sm">
+                {__('Nothing matches. Try a different search or filter.')}
+              </p>
+            )}
+          </>
         )}
         {products.length === 0 && !editing ? (
           <EmptyState

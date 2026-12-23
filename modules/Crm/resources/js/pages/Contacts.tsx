@@ -6,6 +6,9 @@ import { Button } from '@/design-system/components/button';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { BarChart } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
+import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 import ImportCustomers from '../components/ImportCustomers';
@@ -26,8 +29,10 @@ export default function Contacts({
   tag,
   canManage,
   stats,
+  growth = [],
 }: {
   stats?: { total: number; new_month: number; seen_30: number; agreed: number };
+  growth?: { label: string; value: number }[];
   contacts: Row[];
   pages: { current: number; last: number; total: number };
   q: string;
@@ -58,25 +63,47 @@ export default function Contacts({
         />
         {/* 125.2: the customer book at a glance. */}
         {stats && (
-          <ul
-            aria-label={__('Your customers at a glance')}
-            className="grid grid-cols-2 gap-3 lg:grid-cols-4"
-          >
-            {[
-              [__('Customers'), stats.total],
-              [__('New this month'), stats.new_month],
-              [__('Seen in the last 30 days'), stats.seen_30],
-              [__('Agreed to hear from you'), stats.agreed],
-            ].map(([label, n]) => (
-              <li
-                key={String(label)}
-                className="border-border bg-surface grid gap-1 rounded-xl border p-4"
-              >
-                <span className="text-fg-muted text-sm">{label}</span>
-                <span className="text-2xl font-semibold tabular-nums">{n}</span>
-              </li>
-            ))}
-          </ul>
+          <KeyNumbers
+            items={[
+              { label: __('Customers'), value: String(stats.total) },
+              { label: __('New this month'), value: String(stats.new_month) },
+              {
+                label: __('Seen in the last 30 days'),
+                value: String(stats.seen_30),
+                hint:
+                  stats.total > 0
+                    ? __(':p% of your customers', {
+                        p: Math.round((stats.seen_30 / stats.total) * 100),
+                      })
+                    : undefined,
+              },
+              {
+                label: __('Agreed to hear from you'),
+                value: String(stats.agreed),
+                hint:
+                  stats.total > 0
+                    ? __(':p% can get your specials', {
+                        p: Math.round((stats.agreed / stats.total) * 100),
+                      })
+                    : undefined,
+              },
+            ]}
+          />
+        )}
+        {/* 126.3: is the customer book growing? */}
+        {growth.some((g) => g.value > 0) && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('New customers, by month')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <BarChart
+                title={__('New customers, by month')}
+                points={growth}
+                format={(v) => String(v)}
+              />
+            </CardContent>
+          </Card>
         )}
         {canManage && <ImportCustomers base={base} />}
         <form

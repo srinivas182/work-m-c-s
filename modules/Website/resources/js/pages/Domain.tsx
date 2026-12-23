@@ -58,20 +58,68 @@ export default function Domain({ allowed, available, wurk_address, target, max, 
           description={`${__('Your site is always at')} ${wurk_address}. ${__('You can also show it on a domain you own.')}`}
         />
 
-        {!allowed ? (
-          <Card>
-            <CardContent className="grid gap-3 pt-6 text-sm">
-              <p>{__('Your own domain is part of the packages that include it.')}</p>
-              <div>
+        {/* 126.3: where the site is now, and how a domain of your own gets connected — not only an upsell. */}
+        <Card>
+          <CardHeader>
+            <CardTitle>{__('Your website’s address')}</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-4 text-sm">
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="border-border bg-sunken grid gap-1 rounded-xl border p-3">
+                <span className="text-fg-muted text-xs">{__('Now')}</span>
+                <a
+                  href={`https://${wurk_address}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium break-all underline-offset-4 hover:underline"
+                >
+                  {wurk_address}
+                </a>
+              </div>
+              <div className="border-brand-6 bg-brand-3 grid gap-1 rounded-xl border p-3">
+                <span className="text-brand-11 text-xs">{__('With your own domain')}</span>
+                <span className="font-medium break-all">
+                  {domains.find((d) => d.primary)?.host ?? __('www.yourbusiness.co.za')}
+                </span>
+              </div>
+            </div>
+            <ol aria-label={__('How it works')} className="grid gap-2 sm:grid-cols-3">
+              {[
+                [
+                  __('Add your domain'),
+                  __('The one you already own, or buy one from any registrar.'),
+                ],
+                [
+                  __('Add one record'),
+                  __('Where your domain is managed. We show you exactly what to type.'),
+                ],
+                [
+                  __('We do the rest'),
+                  __('We check it, switch on the padlock (https) and tell you when it’s live.'),
+                ],
+              ].map(([t, d], i) => (
+                <li key={t} className="border-border grid gap-1 rounded-xl border p-3">
+                  <span className="bg-brand-9 grid size-6 place-items-center rounded-full text-xs font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span className="font-medium">{t}</span>
+                  <span className="text-fg-muted">{d}</span>
+                </li>
+              ))}
+            </ol>
+            {!allowed && (
+              <div className="flex flex-wrap items-center gap-3">
+                <p>{__('Your own domain is part of the packages that include it.')}</p>
                 <Button asChild variant="secondary">
                   <Link href={'/' + window.location.pathname.split('/')[1] + '/billing'}>
                     {__('See packages')}
                   </Link>
                 </Button>
               </div>
-            </CardContent>
-          </Card>
-        ) : (
+            )}
+          </CardContent>
+        </Card>
+        {!allowed ? null : (
           <>
             {!available && (
               <p role="alert" className="text-warning-11 text-sm">
