@@ -1,16 +1,11 @@
 import { Head, Link } from '@inertiajs/react';
 import { ShoppingBag } from 'lucide-react';
 import { Badge } from '@/design-system/components/badge';
-import { Card, CardContent } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/design-system/components/table';
+import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
+import { RankBars } from '@/components/charts';
+import { DataTable } from '@/components/page-kit/DataTable';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { __, moneyShort } from '@/i18n';
 
@@ -40,8 +35,15 @@ interface Props {
   };
 }
 
-/** HQ (124.5): every business that sells, the last 30 days. */
+const needsHelp = (r: Row) => r.views >= 50 && r.paid === 0;
+
+/** HQ (124.5; 126.1 search, sort, filters, paging, phone cards): every business that sells, the last 30 days. */
 export default function ShopsOverview({ rows, totals }: Props) {
+  const top = [...rows]
+    .filter((r) => r.revenue_cents > 0)
+    .sort((a, b) => b.revenue_cents - a.revenue_cents)
+    .slice(0, 5)
+    .map((r) => ({ label: r.name, value: r.revenue_cents }));
   return (
     <AppShell title={__('Shops')}>
       <Head title={__('Shops')} />
@@ -52,73 +54,112 @@ export default function ShopsOverview({ rows, totals }: Props) {
             'Every business that sells online, the last 30 days (updated hourly). “Needs help” = people look but nobody buys.',
           )}
         />
-        <div className="grid gap-4 sm:grid-cols-4">
-          {[
-            ['Shops selling', String(totals.shops)],
-            ['Sales', moneyShort(totals.revenue_cents)],
-            ['Paid orders', String(totals.paid)],
-            ['Brought back by cart reminders', moneyShort(totals.recovered_cents)],
-          ].map(([label, value]) => (
-            <Card key={label}>
-              <CardContent className="grid gap-1 pt-6">
-                <p className="text-fg-muted text-sm">{__(label as string)}</p>
-                <p className="font-display text-2xl font-bold">{value}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-        {rows.length === 0 ? (
-          <EmptyState
-            icon={ShoppingBag}
-            title={__('No shops yet')}
-            description={__('Businesses appear here once they can sell online.')}
-          />
-        ) : (
-          <Table label={__('Shops')}>
-            <TableHeader>
-              <TableRow>
-                <TableHead>{__('Business')}</TableHead>
-                <TableHead className="text-right">{__('Views')}</TableHead>
-                <TableHead className="text-right">{__('Checkouts')}</TableHead>
-                <TableHead className="text-right">{__('Paid')}</TableHead>
-                <TableHead className="text-right">{__('Sales')}</TableHead>
-                <TableHead className="text-right">{__('Views → paid')}</TableHead>
-                <TableHead className="text-right">{__('Brought back')}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((r) => (
-                <TableRow key={r.id}>
-                  <TableCell className="font-medium">
-                    <Link
-                      href={`/businesses/${r.id}`}
-                      className="underline-offset-4 hover:underline"
-                    >
-                      {r.name}
-                    </Link>
-                    {r.views >= 50 && r.paid === 0 && (
-                      <Badge tone="warning" dot className="ml-2">
-                        {__('Needs help')}
-                      </Badge>
-                    )}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">{r.views}</TableCell>
-                  <TableCell className="text-right tabular-nums">{r.checkouts}</TableCell>
-                  <TableCell className="text-right tabular-nums">{r.paid}</TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {moneyShort(r.revenue_cents)}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {r.conversion === null ? '—' : `${r.conversion}%`}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {moneyShort(r.recovered_cents)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+        <KeyNumbers
+          items={[
+            { label: __('Shops selling'), value: String(totals.shops) },
+            { label: __('Sales'), value: moneyShort(totals.revenue_cents) },
+            {
+              label: __('Paid orders'),
+              value: String(totals.paid),
+              hint: __(':n checkouts started', { n: totals.checkouts }),
+            },
+            {
+              label: __('Brought back by cart reminders'),
+              value: moneyShort(totals.recovered_cents),
+            },
+          ]}
+        />
+        {top.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Top shops by sales')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <RankBars title={__('Top shops by sales')} points={top} format={moneyShort} />
+            </CardContent>
+          </Card>
         )}
+        <DataTable
+          label={__('Shops')}
+          rows={rows}
+          rowKey={(r) => r.id}
+          search={(r) => `${r.name} ${r.handle}`}
+          searchPlaceholder={__('Find a business')}
+          filters={[
+            { key: 'help', label: __('Needs help'), test: needsHelp },
+            { key: 'selling', label: __('Selling'), test: (r) => r.paid > 0 },
+          ]}
+          initialSort={{ key: 'sales', dir: 'desc' }}
+          empty={
+            <EmptyState
+              icon={ShoppingBag}
+              title={__('No shops yet')}
+              description={__('Businesses appear here once they can sell online.')}
+            />
+          }
+          columns={[
+            {
+              key: 'name',
+              header: __('Business'),
+              primary: true,
+              sort: (r) => r.name,
+              cell: (r) => (
+                <>
+                  <Link href={`/businesses/${r.id}`} className="underline-offset-4 hover:underline">
+                    {r.name}
+                  </Link>
+                  {needsHelp(r) && (
+                    <Badge tone="warning" dot className="ml-2">
+                      {__('Needs help')}
+                    </Badge>
+                  )}
+                </>
+              ),
+            },
+            {
+              key: 'views',
+              header: __('Views'),
+              align: 'right',
+              sort: (r) => r.views,
+              cell: (r) => r.views,
+            },
+            {
+              key: 'checkouts',
+              header: __('Checkouts'),
+              align: 'right',
+              sort: (r) => r.checkouts,
+              cell: (r) => r.checkouts,
+            },
+            {
+              key: 'paid',
+              header: __('Paid'),
+              align: 'right',
+              sort: (r) => r.paid,
+              cell: (r) => r.paid,
+            },
+            {
+              key: 'sales',
+              header: __('Sales'),
+              align: 'right',
+              sort: (r) => r.revenue_cents,
+              cell: (r) => moneyShort(r.revenue_cents),
+            },
+            {
+              key: 'conversion',
+              header: __('Views → paid'),
+              align: 'right',
+              sort: (r) => r.conversion,
+              cell: (r) => (r.conversion === null ? '—' : `${r.conversion}%`),
+            },
+            {
+              key: 'recovered',
+              header: __('Brought back'),
+              align: 'right',
+              sort: (r) => r.recovered_cents,
+              cell: (r) => moneyShort(r.recovered_cents),
+            },
+          ]}
+        />
       </div>
     </AppShell>
   );

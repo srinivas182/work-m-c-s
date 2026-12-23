@@ -6,6 +6,9 @@ import { Checkbox } from '@/design-system/components/choice';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { JumpNav } from '@/components/page-kit/JumpNav';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
+import { StickySave } from '@/components/page-kit/StickySave';
 import AppShell from '@/layouts/AppShell';
 import { __, currencySymbol } from '@/i18n';
 
@@ -60,6 +63,34 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
             'Reward customers for buying and for bringing others: a percentage back on their own purchases, and on purchases by people they referred — up to several levels.',
           )}
         />
+        <KeyNumbers
+          items={[
+            {
+              label: __('Programme'),
+              value: rules.enabled ? __('On') : __('Off'),
+              tone: rules.enabled ? 'success' : undefined,
+            },
+            {
+              label: __('Given back in total'),
+              value: `${toPct(total)}%`,
+              hint: __('Your package allows up to :max%', { max: toPct(limits.max_bp) }),
+              tone: over ? 'danger' : undefined,
+            },
+            {
+              label: __('Levels'),
+              value: `${form.data.level_bp.filter((b) => b > 0).length} / ${limits.max_levels}`,
+            },
+          ]}
+        />
+        <JumpNav
+          items={[
+            ['programme', __('Programme')],
+            ['percentages', __('Percentages')],
+            ['partners', __('Partners’ rates')],
+            ['counting', __('How referrals count')],
+            ['wallets', __('Wallets')],
+          ]}
+        />
         <form
           aria-label={__('Referral programme')}
           className="grid gap-6"
@@ -68,7 +99,7 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
             form.put(base, { preserveScroll: true });
           }}
         >
-          <Card>
+          <Card id="programme" className="scroll-mt-32">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 {__('Programme')}{' '}
@@ -95,7 +126,7 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
             </CardContent>
           </Card>
 
-          <Card>
+          <Card id="percentages" className="scroll-mt-32">
             <CardHeader>
               <CardTitle>{__('Percentages')}</CardTitle>
             </CardHeader>
@@ -167,7 +198,7 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
             </CardContent>
           </Card>
 
-          <Card>
+          <Card id="partners" className="scroll-mt-32">
             <CardHeader>
               <CardTitle>{__('Partners’ rates')}</CardTitle>
             </CardHeader>
@@ -260,7 +291,7 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
             </CardContent>
           </Card>
 
-          <Card>
+          <Card id="counting" className="scroll-mt-32">
             <CardHeader>
               <CardTitle>{__('How referrals count')}</CardTitle>
             </CardHeader>
@@ -316,9 +347,7 @@ export default function ReferralSettings({ rules, limits, returnDays, wallet }: 
             </CardContent>
           </Card>
 
-          <Button type="submit" className="justify-self-start" loading={form.processing}>
-            {__('Save')}
-          </Button>
+          <StickySave label={__('Save')} processing={form.processing} dirty={form.isDirty} />
         </form>
         <WalletRules wallet={wallet} base={base} />
       </div>
@@ -331,7 +360,7 @@ function WalletRules({ wallet, base }: { wallet: Wallet; base: string }) {
   const form = useForm<Wallet>(wallet);
   const errors = form.errors as Record<string, string | undefined>;
   return (
-    <Card>
+    <Card id="wallets" className="scroll-mt-32">
       <CardHeader>
         <CardTitle>{__('Wallets')}</CardTitle>
       </CardHeader>

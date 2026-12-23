@@ -65,9 +65,51 @@ export default function PaymentSettings({
             )}
           </div>
         )}
+        {/* 126.1: what's switched on, at a glance; each one jumps to its card. */}
+        {anyOn && (
+          <ul aria-label={__('Your payment methods')} className="flex flex-wrap gap-2 text-sm">
+            {first.map((m) => (
+              <li key={m.provider}>
+                <a
+                  href={`#method-${m.provider}`}
+                  className="border-border bg-surface hover:border-border-strong inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-medium"
+                >
+                  <span
+                    aria-hidden
+                    className={`size-2 rounded-full ${
+                      !isOn(m)
+                        ? 'bg-neutral-8'
+                        : m.account?.mode === 'test'
+                          ? 'bg-warning-9'
+                          : 'bg-success-9'
+                    }`}
+                  />
+                  {m.name}
+                  <span className="text-fg-muted font-normal">
+                    {!isOn(m)
+                      ? __('Off')
+                      : m.account?.mode === 'test'
+                        ? __('Test mode')
+                        : __('Taking payments')}
+                  </span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href="#refunds-title"
+                className="border-border bg-surface hover:border-border-strong inline-flex rounded-full border px-3 py-1.5 font-medium"
+              >
+                {refundDays === 0
+                  ? __('No refunds')
+                  : __('Refunds window: :n days', { n: refundDays })}
+              </a>
+            </li>
+          </ul>
+        )}
         {!anyOn && <GetPaidGuide methods={methods} />}
         {first.map((m) => (
-          <div key={`${m.provider}-${branch}`} id={`method-${m.provider}`} className="scroll-mt-20">
+          <div key={`${m.provider}-${branch}`} id={`method-${m.provider}`} className="scroll-mt-24">
             <MethodCard m={m} base={base} branch={branch || null} />
           </div>
         ))}
@@ -103,7 +145,7 @@ export default function PaymentSettings({
                 <div
                   key={`${m.provider}-${branch}`}
                   id={`method-${m.provider}`}
-                  className="scroll-mt-20"
+                  className="scroll-mt-24"
                 >
                   <MethodCard m={m} base={base} branch={branch || null} />
                 </div>

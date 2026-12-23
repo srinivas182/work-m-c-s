@@ -29,14 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/design-system/components/select';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/design-system/components/table';
+import { DataTable } from '@/components/page-kit/DataTable';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -183,90 +176,111 @@ export default function Staff({ staff, pending, roles }: Props) {
           )}
         />
         <InviteCard roles={roles} />
-        <Table label={__('WURK staff')}>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{__('Person')}</TableHead>
-              <TableHead>{__('Roles')}</TableHead>
-              <TableHead>{__('Security')}</TableHead>
-              <TableHead>{__('Last sign-in')}</TableHead>
-              <TableHead className="w-12">
-                <span className="sr-only">{__('Actions')}</span>
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {staff.map((p) => (
-              <TableRow key={p.id} className={p.active ? undefined : 'opacity-60'}>
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <Avatar name={p.name} size="sm" />
-                    <span>
-                      <span className="block font-medium">{p.name}</span>
-                      <span className="text-fg-muted block text-sm">{p.email}</span>
+        {/* 126.1: find anyone by name, email or role; filter to who still needs an authenticator. */}
+        <DataTable
+          label={__('WURK staff')}
+          rows={staff}
+          rowKey={(p) => p.id}
+          search={(p) => `${p.name} ${p.email ?? ''} ${p.roles.map(name).join(' ')}`}
+          searchPlaceholder={__('Find a person or role')}
+          filters={[
+            { key: 'nomfa', label: __('No authenticator yet'), test: (p) => !p.mfa },
+            { key: 'never', label: __('Never signed in'), test: (p) => p.last_login === null },
+            { key: 'off', label: __('Deactivated'), test: (p) => !p.active },
+          ]}
+          initialSort={{ key: 'name', dir: 'asc' }}
+          columns={[
+            {
+              key: 'name',
+              header: __('Person'),
+              primary: true,
+              sort: (p) => p.name,
+              cell: (p) => (
+                <div className={`flex items-center gap-3 ${p.active ? '' : 'opacity-60'}`}>
+                  <Avatar name={p.name} size="sm" />
+                  <span className="min-w-0">
+                    <span className="block font-medium">{p.name}</span>
+                    <span className="text-fg-muted block text-sm font-normal [overflow-wrap:anywhere]">
+                      {p.email}
                     </span>
-                  </div>
-                </TableCell>
-                <TableCell>
-                  <span className="flex flex-wrap gap-1.5">
-                    {p.roles.map((r) => (
-                      <Badge key={r} tone="brand">
-                        {name(r)}
-                      </Badge>
-                    ))}
-                    {!p.active && <Badge tone="danger">{__('Deactivated')}</Badge>}
                   </span>
-                </TableCell>
-                <TableCell>
-                  {p.mfa ? (
-                    <Badge tone="success">
-                      <ShieldCheck /> {__('Authenticator on')}
+                </div>
+              ),
+            },
+            {
+              key: 'roles',
+              header: __('Roles'),
+              sort: (p) => p.roles.map(name).join(', '),
+              cell: (p) => (
+                <span className="flex flex-wrap gap-1.5">
+                  {p.roles.map((r) => (
+                    <Badge key={r} tone="brand">
+                      {name(r)}
                     </Badge>
-                  ) : (
-                    <Badge tone="warning">
-                      <ShieldOff /> {__('Set up on first sign-in')}
-                    </Badge>
-                  )}
-                </TableCell>
-                <TableCell className="text-fg-muted">
-                  {p.last_login ? new Date(p.last_login).toLocaleString() : 'Never'}
-                </TableCell>
-                <TableCell>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${p.name}`}>
-                        <MoreHorizontal />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onSelect={() => setEditing(p)}>
-                        <UserCog /> {__('Change roles')}
-                      </DropdownMenuItem>
-                      {p.active ? (
-                        <DropdownMenuItem
-                          destructive
-                          onSelect={() =>
-                            router.post(`/staff/${p.id}/deactivate`, {}, { preserveScroll: true })
-                          }
-                        >
-                          <ShieldOff /> {__('Deactivate')}
-                        </DropdownMenuItem>
-                      ) : (
-                        <DropdownMenuItem
-                          onSelect={() =>
-                            router.post(`/staff/${p.id}/reactivate`, {}, { preserveScroll: true })
-                          }
-                        >
-                          <ShieldCheck /> {__('Reactivate')}
-                        </DropdownMenuItem>
-                      )}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+                  ))}
+                  {!p.active && <Badge tone="danger">{__('Deactivated')}</Badge>}
+                </span>
+              ),
+            },
+            {
+              key: 'mfa',
+              header: __('Security'),
+              sort: (p) => (p.mfa ? 1 : 0),
+              cell: (p) =>
+                p.mfa ? (
+                  <Badge tone="success">
+                    <ShieldCheck /> {__('Authenticator on')}
+                  </Badge>
+                ) : (
+                  <Badge tone="warning">
+                    <ShieldOff /> {__('Set up on first sign-in')}
+                  </Badge>
+                ),
+            },
+            {
+              key: 'last',
+              header: __('Last sign-in'),
+              sort: (p) => p.last_login,
+              cell: (p) => (
+                <span className="text-fg-muted">
+                  {p.last_login ? new Date(p.last_login).toLocaleString() : __('Never')}
+                </span>
+              ),
+            },
+          ]}
+          actions={(p) => (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${p.name}`}>
+                  <MoreHorizontal />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={() => setEditing(p)}>
+                  <UserCog /> {__('Change roles')}
+                </DropdownMenuItem>
+                {p.active ? (
+                  <DropdownMenuItem
+                    destructive
+                    onSelect={() =>
+                      router.post(`/staff/${p.id}/deactivate`, {}, { preserveScroll: true })
+                    }
+                  >
+                    <ShieldOff /> {__('Deactivate')}
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem
+                    onSelect={() =>
+                      router.post(`/staff/${p.id}/reactivate`, {}, { preserveScroll: true })
+                    }
+                  >
+                    <ShieldCheck /> {__('Reactivate')}
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        />
         {pending.length > 0 && (
           <Card>
             <CardHeader>
