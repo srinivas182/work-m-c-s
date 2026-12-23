@@ -239,7 +239,7 @@ export default function Edit({ article, categories, screens }: Props) {
                           }
                         />
                         <span>
-                          {screenName(s)} <span className="text-fg-subtle text-xs">{s}</span>
+                          {screenName(s)} <span className="text-fg-muted text-xs">{s}</span>
                         </span>
                       </label>
                     ))}
