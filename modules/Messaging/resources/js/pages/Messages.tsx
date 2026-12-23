@@ -181,6 +181,8 @@ export default function Messages({
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const groups = [...new Set(messages.map((m) => m.group))];
+  // 125.3: one group at a time (it was one page of every message, 12,000 pixels long).
+  const [group, setGroup] = useState(groups[0] ?? '');
   return (
     <AppShell title={__('Messages to customers')}>
       <Head title={__('Messages to customers')} />
@@ -220,55 +222,71 @@ export default function Messages({
             </CardContent>
           </Card>
         )}
-        {groups.map((g) => (
-          <section key={g} aria-label={g} className="grid gap-4">
-            <h2 className="text-lg font-semibold">{g}</h2>
-            {messages
-              .filter((m) => m.group === g)
-              .map((m) => (
-                <Card key={m.key}>
-                  <CardHeader>
-                    <CardTitle className="flex flex-wrap items-center gap-2">
-                      {m.label}
-                      {m.optional &&
-                        (m.enabled ? (
-                          <Badge tone="success">{__('On')}</Badge>
-                        ) : (
-                          <Badge tone="neutral">{__('Off')}</Badge>
-                        ))}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="grid gap-4">
-                    {m.optional && (
-                      <label className="flex items-center gap-2 text-sm">
-                        <Checkbox
-                          checked={m.enabled}
-                          onCheckedChange={(on) =>
-                            router.put(
-                              `${base}/${m.key}`,
-                              { enabled: on === true },
-                              { preserveScroll: true },
-                            )
-                          }
-                        />
-                        {__('Send this message')}
-                      </label>
-                    )}
-                    {m.channels.map((c) => (
-                      <ChannelEditor key={c.channel} m={m} c={c} smsMax={smsMax} />
-                    ))}
-                    {m.whatsapp && (
-                      <p className="text-fg-muted text-sm">
-                        {__(
-                          'WhatsApp uses wording approved by Meta for every WURK business, so it can’t be changed here.',
-                        )}
-                      </p>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-          </section>
-        ))}
+        <div role="tablist" aria-label={__('Which messages')} className="flex flex-wrap gap-2">
+          {groups.map((g) => (
+            <button
+              key={g}
+              type="button"
+              role="tab"
+              aria-selected={g === group}
+              onClick={() => setGroup(g)}
+              className={`focus-visible:outline-ring rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-2 ${g === group ? 'bg-primary text-primary-fg border-transparent' : 'border-border bg-surface hover:border-border-strong'}`}
+            >
+              {g} <span>({messages.filter((m) => m.group === g).length})</span>
+            </button>
+          ))}
+        </div>
+        {groups
+          .filter((g) => g === group)
+          .map((g) => (
+            <section key={g} aria-label={g} role="tabpanel" className="grid gap-4">
+              <h2 className="text-lg font-semibold">{g}</h2>
+              {messages
+                .filter((m) => m.group === g)
+                .map((m) => (
+                  <Card key={m.key}>
+                    <CardHeader>
+                      <CardTitle className="flex flex-wrap items-center gap-2">
+                        {m.label}
+                        {m.optional &&
+                          (m.enabled ? (
+                            <Badge tone="success">{__('On')}</Badge>
+                          ) : (
+                            <Badge tone="neutral">{__('Off')}</Badge>
+                          ))}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="grid gap-4">
+                      {m.optional && (
+                        <label className="flex items-center gap-2 text-sm">
+                          <Checkbox
+                            checked={m.enabled}
+                            onCheckedChange={(on) =>
+                              router.put(
+                                `${base}/${m.key}`,
+                                { enabled: on === true },
+                                { preserveScroll: true },
+                              )
+                            }
+                          />
+                          {__('Send this message')}
+                        </label>
+                      )}
+                      {m.channels.map((c) => (
+                        <ChannelEditor key={c.channel} m={m} c={c} smsMax={smsMax} />
+                      ))}
+                      {m.whatsapp && (
+                        <p className="text-fg-muted text-sm">
+                          {__(
+                            'WhatsApp uses wording approved by Meta for every WURK business, so it can’t be changed here.',
+                          )}
+                        </p>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+            </section>
+          ))}
       </div>
     </AppShell>
   );

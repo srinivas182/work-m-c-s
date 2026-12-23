@@ -10,6 +10,7 @@ test('an owner rewords a booking email within the rails, sends a test and switch
   await expect(page.getByRole('heading', { level: 1, name: 'Messages' })).toBeVisible();
   await expectAccessible(page);
 
+  await page.getByRole('tab', { name: /^Bookings/ }).click(); // 125.3: one group of messages at a time
   const sms = page.getByRole('region', { name: 'Booking confirmed — SMS' });
   await sms.getByLabel('Message').fill('Hi {client}, see you {when}.');
   await sms.getByRole('button', { name: 'Save' }).click();
@@ -35,6 +36,7 @@ test('an owner rewords a booking email within the rails, sends a test and switch
       .filter({ hasText: 'Add an email address to your profile to send yourself a test.' }),
   ).toBeVisible();
 
+  await page.getByRole('tab', { name: /^Forms and chat/ }).click();
   await page.getByRole('checkbox', { name: 'Send this message' }).click();
   // The saved state itself (sturdier than the brief confirmation): ticked, and the message marked On.
   await expect(page.getByRole('checkbox', { name: 'Send this message' })).toBeChecked();

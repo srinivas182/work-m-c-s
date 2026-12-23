@@ -11,6 +11,7 @@ import {
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { TimeGrid } from '@/components/TimeGrid';
 import AppShell from '@/layouts/AppShell';
 import { CalendarDays } from 'lucide-react';
 import { __, currencySymbol } from '@/i18n';
@@ -30,6 +31,8 @@ interface ClassRow {
   paid: boolean;
   when: string;
   minutes: number;
+  start?: string; // "Y-m-d H:i" in the business's time (125.3)
+  end?: string; // "H:i"
   attendees: Attendee[];
 }
 interface Props {
@@ -50,7 +53,7 @@ function ClassCard({ c }: { c: ClassRow }) {
     router.post(`${base()}/attendees/${id}/status`, { status }, { preserveScroll: true });
   const live = c.status === 'scheduled';
   return (
-    <Card>
+    <Card id={`class-${c.id}`} className="scroll-mt-24">
       <CardHeader>
         <CardTitle>
           {c.title} {c.online && <Badge tone="info">{__('Online')}</Badge>}{' '}
@@ -177,6 +180,41 @@ export default function Classes({ team, canGoOnline, canTakePayments, classes }:
             'Group classes, in person or online — people book a place on your website.',
           )}
         />
+        {/* 125.3: the timetable for the days with classes, before the details. */}
+        {classes.some((c) => c.start) && (
+          <TimeGrid
+            label={__('Timetable')}
+            columns={[
+              ...new Set(classes.filter((c) => c.start).map((c) => (c.start ?? '').slice(0, 10))),
+            ]
+              .sort()
+              .slice(0, 7)
+              .map((d) => ({
+                key: d,
+                title: new Date(`${d}T12:00:00Z`).toLocaleDateString('en-ZA', {
+                  weekday: 'short',
+                  day: 'numeric',
+                  month: 'short',
+                  timeZone: 'UTC',
+                }),
+              }))}
+            items={classes
+              .filter((c) => c.start && c.status === 'scheduled')
+              .map((c) => {
+                const taken = c.attendees.filter((a) => a.status !== 'cancelled').length;
+                return {
+                  id: c.id,
+                  column: (c.start ?? '').slice(0, 10),
+                  start: (c.start ?? '').slice(11, 16),
+                  end: c.end ?? (c.start ?? '').slice(11, 16),
+                  title: c.title,
+                  sub: `${taken}/${c.capacity}`,
+                  tone: taken >= c.capacity ? ('warning' as const) : ('primary' as const),
+                  href: `#class-${c.id}`,
+                };
+              })}
+          />
+        )}
         {classes.length === 0 ? (
           <EmptyState
             icon={CalendarDays}

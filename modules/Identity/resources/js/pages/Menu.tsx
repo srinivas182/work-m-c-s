@@ -45,6 +45,7 @@ export default function Menu({
   const set = (item: MenuItem, shown: boolean) =>
     router.put(urls.update, { route: item.route, shown }, opts(item.route));
 
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   return (
     <AppShell title={__('Your menu')}>
       <div className="mx-auto grid w-full max-w-3xl gap-6">
@@ -79,43 +80,65 @@ export default function Menu({
             </Button>
           </CardContent>
         </Card>
-        {groups.map((g) => (
-          <Card key={g.title}>
-            <CardHeader>
-              <CardTitle>{g.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="divide-border grid divide-y">
-                {g.items.map((item) => {
-                  const id = `menu-${item.route.replace(/\./g, '-')}`;
-                  return (
-                    <li
-                      key={item.route}
-                      className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
-                    >
-                      <label htmlFor={id} className="min-w-0 flex-1 font-medium">
-                        {item.label}
-                        {item.locked && (
-                          <span className="text-fg-muted ml-2 inline-flex items-center gap-1 text-xs font-normal">
-                            <Lock aria-hidden className="size-3" />
-                            {__('always in the menu')}
-                          </span>
-                        )}
-                      </label>
-                      <Switch
-                        id={id}
-                        checked={item.shown}
-                        disabled={item.locked || busy !== null}
-                        onCheckedChange={(v) => set(item, v)}
-                        aria-label={`${__('In my menu')}: ${item.label}`}
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
-            </CardContent>
-          </Card>
-        ))}
+        {/* 125.3: each part of the menu folds away with how much of it shows, two side by side on a laptop —
+            the page was 6,000 pixels of switches. */}
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          {groups.map((g) => (
+            <section
+              key={g.title}
+              aria-label={g.title}
+              className="border-border bg-surface rounded-2xl border shadow-xs"
+            >
+              {/* A button, not <details>: a closed <details> keeps its switches' transitions waiting forever. */}
+              <button
+                type="button"
+                aria-expanded={open[g.title] === true}
+                onClick={() => setOpen({ ...open, [g.title]: !open[g.title] })}
+                className="focus-visible:outline-ring flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl p-5 text-left focus-visible:outline-2"
+              >
+                <span className="font-semibold">{g.title}</span>
+                <span className="text-fg-muted text-sm">
+                  {__(':n of :total shown', {
+                    n: g.items.filter((i) => i.shown).length,
+                    total: g.items.length,
+                  })}
+                </span>
+              </button>
+              {open[g.title] === true && (
+                <div className="px-5 pb-5">
+                  <ul className="divide-border grid divide-y">
+                    {g.items.map((item) => {
+                      const id = `menu-${item.route.replace(/\./g, '-')}`;
+                      return (
+                        <li
+                          key={item.route}
+                          className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
+                        >
+                          <label htmlFor={id} className="min-w-0 flex-1 font-medium">
+                            {item.label}
+                            {item.locked && (
+                              <span className="text-fg-muted ml-2 inline-flex items-center gap-1 text-xs font-normal">
+                                <Lock aria-hidden className="size-3" />
+                                {__('always in the menu')}
+                              </span>
+                            )}
+                          </label>
+                          <Switch
+                            id={id}
+                            checked={item.shown}
+                            disabled={item.locked || busy !== null}
+                            onCheckedChange={(v) => set(item, v)}
+                            aria-label={`${__('In my menu')}: ${item.label}`}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
       </div>
     </AppShell>
   );

@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { TimeGrid } from '@/components/TimeGrid';
 import AppShell from '@/layouts/AppShell';
 import { CalendarDays } from 'lucide-react';
 import { __, currencySymbol, money } from '@/i18n';
@@ -48,6 +49,7 @@ const addDays = (iso: string, n: number) => {
   return d.toISOString().slice(0, 10);
 };
 const hm = (iso: string) => iso.slice(11, 16); // local time as sent (with the business's offset)
+const todayIn = (tz: string) => new Date().toLocaleDateString('en-CA', { timeZone: tz }); // YYYY-MM-DD
 const STATUS: Record<string, string> = {
   no_show: 'No-show',
   completed: 'Done',
@@ -125,7 +127,10 @@ function BookingItem({
   const set = (status: string) =>
     router.post(`${base()}/${b.id}/status`, { status }, { preserveScroll: true });
   return (
-    <li className="border-border grid gap-2 rounded-lg border p-3">
+    <li
+      id={`booking-${b.id}`}
+      className="border-border grid scroll-mt-24 gap-2 rounded-lg border p-3"
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-medium">
           {hm(b.starts_at)}–{hm(b.ends_at)} · {b.customer}
@@ -363,6 +368,42 @@ export default function Calendar({
           />
         )}
 
+        {/* 125.3: the diary as a grid — who's busy when — with the details and buttons below. */}
+        <TimeGrid
+          label={view === 'day' ? __('The day at a glance') : __('The week at a glance')}
+          columns={columns.map((c) => ({
+            key: c.key,
+            title:
+              view === 'day'
+                ? c.title
+                : new Date(`${c.key}T12:00:00Z`).toLocaleDateString('en-ZA', {
+                    weekday: 'short',
+                    day: 'numeric',
+                    timeZone: 'UTC',
+                  }),
+          }))}
+          items={bookings
+            .filter((b) => b.status !== 'cancelled')
+            .map((b) => ({
+              id: b.id,
+              column: view === 'day' ? b.member_id : b.starts_at.slice(0, 10),
+              start: hm(b.starts_at),
+              end: hm(b.ends_at),
+              title: b.customer,
+              sub: b.service,
+              tone:
+                b.status === 'completed'
+                  ? 'success'
+                  : b.status === 'no_show'
+                    ? 'danger'
+                    : b.status === 'pending_payment'
+                      ? 'warning'
+                      : 'primary',
+              href: `#booking-${b.id}`,
+            }))}
+          now={date === todayIn(timezone) ? nowLocal.slice(0, 5) : null}
+        />
+        <h2 className="sr-only">{__('Bookings in detail')}</h2>
         <div
           className={`grid gap-4 ${view === 'week' ? 'lg:grid-cols-7' : 'md:grid-cols-2 xl:grid-cols-3'}`}
         >

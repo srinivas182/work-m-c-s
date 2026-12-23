@@ -13,6 +13,7 @@ import { Checkbox } from '@/design-system/components/choice';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { BarChart } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -187,6 +188,37 @@ function SettingsCard({ settings, hours }: Pick<Props, 'settings' | 'hours'>) {
   );
 }
 
+const toMin = (hm: string) => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5));
+const toHm = (m: number) =>
+  `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+/** Guests at their tables at each arrival time of the day (opening hours, else the reservations' own span). */
+function seatedBySlot(
+  rows: Row[],
+  s: Settings,
+  hours: Props['hours'],
+  date: string,
+): { label: string; value: number }[] {
+  const weekday = (new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7; // Monday = 0
+  const open = hours.find((h) => h.weekday === weekday);
+  const kept = rows.filter((r) => r.status !== 'no_show' && r.status !== 'cancelled');
+  const first = open ? toMin(open.starts) : Math.min(...kept.map((r) => toMin(r.time)));
+  const last = open
+    ? toMin(open.ends)
+    : Math.max(...kept.map((r) => toMin(r.time) + s.sitting_minutes));
+  const step = Math.max(15, s.step_minutes || 30);
+  const out: { label: string; value: number }[] = [];
+  for (let m = first; m < last && out.length < 96; m += step) {
+    out.push({
+      label: toHm(m),
+      value: kept
+        .filter((r) => toMin(r.time) <= m && m < toMin(r.time) + s.sitting_minutes)
+        .reduce((n, r) => n + r.party, 0),
+    });
+  }
+  return out;
+}
+
 export default function Tables({ date, timezone, reservations, settings, hours }: Props) {
   const add = useForm({ date, time: '19:00', party: 2, name: '', phone: '', notes: '' });
   const go = (d: string) => router.get(base(), { date: d }, { preserveState: false });
@@ -237,6 +269,29 @@ export default function Tables({ date, timezone, reservations, settings, hours }
             </div>
           }
         />
+        {/* 125.3: how full the room is through the day — guests seated at each time against the covers. */}
+        {reservations.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>{__('Guests seated through the day')}</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-2">
+              <BarChart
+                title={__('Guests seated through the day')}
+                points={seatedBySlot(reservations, settings, hours, date)}
+                format={(v) => `${v} / ${settings.covers}`}
+              />
+              <p className="text-fg-muted text-xs">
+                {__(
+                  'Each bar is the guests at their tables at that time; :covers covers fit at once.',
+                  {
+                    covers: settings.covers,
+                  },
+                )}
+              </p>
+            </CardContent>
+          </Card>
+        )}
         <section aria-label={__('Reservations')} className="grid gap-2">
           {reservations.length === 0 ? (
             <p className="text-fg-muted text-sm">{__('No reservations for this day.')}</p>

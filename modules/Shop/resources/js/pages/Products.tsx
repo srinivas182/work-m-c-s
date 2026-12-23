@@ -767,24 +767,37 @@ export default function Products({
                   key={p.id}
                   className="border-border flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3"
                 >
-                  <div>
-                    <p className="font-medium">
-                      {p.name}{' '}
-                      <Badge tone={p.status === 'published' ? 'success' : 'neutral'}>
-                        {p.status === 'published' ? 'In the shop' : 'Draft'}
-                      </Badge>
-                    </p>
-                    <p className="text-fg-muted text-sm">
-                      {Math.min(...prices) === Math.max(...prices)
-                        ? rand(prices[0] ?? 0)
-                        : `${rand(Math.min(...prices))}–${rand(Math.max(...prices))}`}
-                      {p.variants.length > 1 ? ` · ${p.variants.length} variants` : ''}
-                      {tracked.length > 0
-                        ? stock > 0
-                          ? ` · ${stock} in stock`
-                          : ' · Out of stock'
-                        : ''}
-                    </p>
+                  {/* 125.3: the product's first photo, so owners find it at a glance. */}
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    {p.photos[0] ? (
+                      <img
+                        src={p.photos[0]}
+                        alt=""
+                        loading="lazy"
+                        className="border-border size-14 shrink-0 rounded-md border object-cover"
+                      />
+                    ) : (
+                      <span aria-hidden="true" className="bg-sunken size-14 shrink-0 rounded-md" />
+                    )}
+                    <div className="min-w-0">
+                      <p className="font-medium">
+                        {p.name}{' '}
+                        <Badge tone={p.status === 'published' ? 'success' : 'neutral'}>
+                          {p.status === 'published' ? 'In the shop' : 'Draft'}
+                        </Badge>
+                      </p>
+                      <p className="text-fg-muted text-sm">
+                        {Math.min(...prices) === Math.max(...prices)
+                          ? rand(prices[0] ?? 0)
+                          : `${rand(Math.min(...prices))}–${rand(Math.max(...prices))}`}
+                        {p.variants.length > 1 ? ` · ${p.variants.length} variants` : ''}
+                        {tracked.length > 0
+                          ? stock > 0
+                            ? ` · ${stock} in stock`
+                            : ' · Out of stock'
+                          : ''}
+                      </p>
+                    </div>
                   </div>
                   <span className="flex gap-1">
                     {p.status === 'published' && selling?.shop_url && (

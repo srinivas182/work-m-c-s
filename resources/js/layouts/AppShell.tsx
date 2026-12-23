@@ -395,8 +395,24 @@ function UserMenu({ user }: { user: ShellUser }) {
   );
 }
 
-/** The sections whose pages carry tabs to each other (Sprint 116.3: everything for selling in one place). */
-const TABBED_SECTIONS = ['Shop'];
+/**
+ * The sections whose pages carry tabs to each other (Sprint 116.3: everything for selling in one place). 125.3: every
+ * working section of a business does the same, so the next page is one tap away on a phone too.
+ */
+const TABBED_SECTIONS = [
+  'Shop',
+  'Bookings',
+  'Jobs',
+  'Sell',
+  'Customers',
+  'Partners',
+  'Marketing',
+  'Money',
+  'Team',
+  'Reports',
+  'Website',
+  'Messages',
+];
 
 /**
  * Sprint 116.3: on a page of a tabbed section (Shop), its pages as tabs across the top — Orders, Products, Stock,
