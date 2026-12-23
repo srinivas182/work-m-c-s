@@ -6,6 +6,7 @@ namespace Wurk\Regulars\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Wurk\Tenancy\Contracts\BelongsToTenant;
 
 /**
@@ -15,6 +16,8 @@ use Wurk\Tenancy\Contracts\BelongsToTenant;
  * @property string $member_id
  * @property int $cents
  * @property string $status pending | paid
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at when it was paid, for a paid one (126.2)
  */
 final class MemberPayment extends Model
 {

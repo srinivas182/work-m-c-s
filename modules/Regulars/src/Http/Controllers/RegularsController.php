@@ -11,6 +11,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Payments\Contracts\BusinessPayments;
 use Wurk\Regulars\Models\Member;
+use Wurk\Regulars\Models\MemberPayment;
 use Wurk\Regulars\Models\MemberPlan;
 use Wurk\Regulars\Models\Voucher;
 use Wurk\Regulars\Support\Regulars;
@@ -39,7 +40,53 @@ final readonly class RegularsController
             'gift_vouchers' => Voucher::query()->where('status', '!=', 'pending')->latest()->limit(100)->get()->map(fn (Voucher $v) => [
                 'code' => $v->code, 'amount_cents' => $v->amount_cents, 'balance_cents' => $v->balance_cents, 'buyer' => $v->buyer_name, 'for' => $v->recipient_name,
                 'status' => $v->status, 'expires_at' => $v->expires_at?->toIso8601String()])->all(),
+            'income' => $this->income(),
+            'totals' => $this->totals(),
         ]);
+    }
+
+    /**
+     * 126.2: what memberships, packs and gift vouchers brought in, month by month (the last 6, oldest first), so the
+     * page shows whether this money is growing — not only the forms to set it up.
+     *
+     * @return list<array{month: string, label: string, plans_cents: int, vouchers_cents: int}>
+     */
+    private function income(): array
+    {
+        $from = now()->startOfMonth()->subMonths(5);
+        $months = [];
+        for ($m = $from->copy(); $m <= now(); $m->addMonth()) {
+            $months[$m->format('Y-m')] = ['month' => $m->format('Y-m'), 'label' => $m->format('M'), 'plans_cents' => 0, 'vouchers_cents' => 0];
+        }
+        foreach (MemberPayment::query()->where('status', 'paid')->where('updated_at', '>=', $from)->get(['cents', 'updated_at']) as $p) {
+            $key = $p->updated_at?->format('Y-m');
+            if ($key !== null && isset($months[$key])) {
+                $months[$key]['plans_cents'] += $p->cents;
+            }
+        }
+        foreach (Voucher::query()->whereNotIn('status', ['pending', 'cancelled'])->where('created_at', '>=', $from)->get(['amount_cents', 'created_at']) as $v) {
+            $key = $v->created_at?->format('Y-m');
+            if ($key !== null && isset($months[$key])) {
+                $months[$key]['vouchers_cents'] += $v->amount_cents;
+            }
+        }
+
+        return array_values($months);
+    }
+
+    /** @return array{members: int, overdue: int, monthly_cents: int, voucher_balance_cents: int} */
+    private function totals(): array
+    {
+        $active = Member::query()->with('plan')->whereIn('status', ['active', 'overdue'])->get();
+
+        return [
+            'members' => $active->count(),
+            'overdue' => $active->where('status', 'overdue')->count(),
+            // What the memberships bring in each month at today's prices (packs are one-off, so they're left out).
+            'monthly_cents' => (int) $active->filter(fn (Member $m) => ($m->plan->kind ?? '') === 'membership')->sum(fn (Member $m) => (int) ($m->plan->price_cents ?? 0)),
+            // Vouchers sold but not yet spent: money already taken that customers will still come in for.
+            'voucher_balance_cents' => (int) Voucher::query()->where('status', 'active')->sum('balance_cents'),
+        ];
     }
 
     public function saveSettings(Request $request): RedirectResponse

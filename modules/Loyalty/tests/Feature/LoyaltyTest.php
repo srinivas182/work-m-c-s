@@ -190,6 +190,12 @@ it('answers “my card” on WhatsApp straight away, and shows it on the custome
     ($this->in)(fn () => app(Deposits::class)->paidInPerson($b, 'cash', 20000, null, 'Lindiwe'));
     ($this->in)(fn () => event(new WhatsAppReceived($this->glow->id, '27825550101', 'Thandi', 'wamid.in1', 'text', 'My card?', null, null, null, new DateTimeImmutable)));
     expect($this->wa->texts)->toBe([['+27825550101', '1 of 8 — 7 more to your free cut.']]);
+
+    // 126.2: the owner sees how close customers are, and the stamps given this month.
+    $this->actingAs($this->owner)->get($this->settings)->assertInertia(fn (Assert $p) => $p
+        ->where('progress', [['stamps' => 1, 'cards' => 1]])
+        ->has('stampsByMonth', 6)->where('stampsByMonth.5.value', 1)
+        ->where('brand.name', 'Glow Salon'));
 });
 
 it('takes the reward off at checkout instead of a smaller coupon, once, and gives it back if the order falls away', function () {

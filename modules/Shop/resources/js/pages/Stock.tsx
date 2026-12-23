@@ -13,8 +13,10 @@ import {
 import { PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { ShareBar } from '@/components/charts';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
-import { __ } from '@/i18n';
+import { __, moneyShort } from '@/i18n';
 
 interface Item {
   id: string;
@@ -22,6 +24,8 @@ interface Item {
   sku: string | null;
   barcode: string | null;
   quantity: number;
+  /** 126.2: selling price, for what the stock on the shelf is worth. */
+  price_cents: number;
   low_at: number | null;
   reorder_qty: number | null;
   supplier_id: string | null;
@@ -149,7 +153,11 @@ function ItemRow({
         </span>
         <span className="flex items-center gap-2">
           <span className="text-lg font-semibold tabular-nums">{item.quantity}</span>
-          {low && <Badge tone="warning">{__('Running low')}</Badge>}
+          {item.quantity <= 0 ? (
+            <Badge tone="danger">{__('Out of stock')}</Badge>
+          ) : (
+            low && <Badge tone="warning">{__('Running low')}</Badge>
+          )}
         </span>
       </div>
       <div className="flex flex-wrap items-end gap-2">
@@ -239,6 +247,7 @@ export default function Stock({ branch, branches, items, suppliers, lowWithoutSu
   const [found, setFound] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [camera, setCamera] = useState(false);
+  const [view, setView] = useState<'all' | 'low' | 'out'>('all');
   const canScan =
     typeof window !== 'undefined' && 'BarcodeDetector' in window && !!navigator.mediaDevices;
   const supplier = useForm({ name: '', whatsapp: '', email: '' });
@@ -260,10 +269,18 @@ export default function Stock({ branch, branches, items, suppliers, lowWithoutSu
       .getElementById(`item-${d.id}`)
       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
-  const shown =
+  // 126.2: what needs attention first — out of stock and running low, counted and listed up front.
+  const isOut = (i: Item) => i.quantity <= 0;
+  const isLow = (i: Item) => !isOut(i) && i.low_at !== null && i.quantity <= i.low_at;
+  const out = items.filter(isOut);
+  const low = items.filter(isLow);
+  const supplierName = (id: string | null) => suppliers.find((s) => s.id === id)?.name ?? null;
+  const worth = items.reduce((a, i) => a + Math.max(0, i.quantity) * i.price_cents, 0);
+  const shown = (
     search.trim() === '' || found
       ? items
-      : items.filter((i) => i.name.toLowerCase().includes(search.toLowerCase()));
+      : items.filter((i) => i.name.toLowerCase().includes(search.toLowerCase()))
+  ).filter((i) => (view === 'low' ? isLow(i) : view === 'out' ? isOut(i) : true));
   return (
     <AppShell title={__('Stock')}>
       <Head title={__('Stock')} />
@@ -274,6 +291,135 @@ export default function Stock({ branch, branches, items, suppliers, lowWithoutSu
             'Scan or search, then add a delivery or set what you counted — it works without signal and sends when it’s back. You get a message when something runs low, and can reorder from your supplier on WhatsApp in one tap.',
           )}
         />
+        {items.length > 0 && (
+          <>
+            <KeyNumbers
+              items={[
+                { label: __('Items tracked'), value: String(items.length) },
+                {
+                  label: __('Out of stock'),
+                  value: String(out.length),
+                  tone: out.length > 0 ? 'danger' : undefined,
+                },
+                {
+                  label: __('Running low'),
+                  value: String(low.length),
+                  tone: low.length > 0 ? 'warning' : undefined,
+                },
+                {
+                  label: __('Stock on the shelf'),
+                  value: moneyShort(worth),
+                  hint: __('at your selling prices'),
+                },
+              ]}
+            />
+            <Card>
+              <CardHeader>
+                <CardTitle>{__('Needs you')}</CardTitle>
+                <CardDescription>
+                  {out.length + low.length === 0
+                    ? __(
+                        'Nothing is out or running low. Set “Running low at” on an item to be told in time.',
+                      )
+                    : __('Out of stock first, then what’s running low — with how many to order.')}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-4">
+                <ShareBar
+                  title={__('Your stock')}
+                  points={[
+                    { label: __('Fine'), value: items.length - out.length - low.length },
+                    { label: __('Running low'), value: low.length },
+                    { label: __('Out of stock'), value: out.length },
+                  ]}
+                  format={(v) => String(v)}
+                  colors={[
+                    'var(--color-success-9)',
+                    'var(--color-warning-9)',
+                    'var(--color-danger-9)',
+                  ]}
+                />
+                {out.length + low.length > 0 && (
+                  <div
+                    tabIndex={0}
+                    role="region"
+                    aria-label={__('Out of stock and running low')}
+                    className="overflow-x-auto"
+                  >
+                    <table className="w-full text-sm">
+                      <caption className="sr-only">{__('Out of stock and running low')}</caption>
+                      <thead>
+                        <tr className="text-fg-muted border-border border-b text-left text-xs uppercase">
+                          <th scope="col" className="py-2 pr-3 font-medium">
+                            {__('Item')}
+                          </th>
+                          <th scope="col" className="py-2 pr-3 text-right font-medium">
+                            {__('Have')}
+                          </th>
+                          <th scope="col" className="py-2 pr-3 text-right font-medium">
+                            {__('Low at')}
+                          </th>
+                          <th scope="col" className="py-2 pr-3 text-right font-medium">
+                            {__('Order')}
+                          </th>
+                          <th scope="col" className="py-2 font-medium">
+                            {__('Supplier')}
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {[...out, ...low].slice(0, 12).map((i) => (
+                          <tr key={i.id} className="border-border border-b last:border-0">
+                            <td className="py-2 pr-3">
+                              <a
+                                href={`#item-${i.id}`}
+                                className="font-medium underline-offset-4 hover:underline"
+                              >
+                                {i.name}
+                              </a>
+                            </td>
+                            <td
+                              className={`py-2 pr-3 text-right tabular-nums ${isOut(i) ? 'text-danger-11 font-semibold' : 'text-warning-11'}`}
+                            >
+                              {i.quantity}
+                            </td>
+                            <td className="text-fg-muted py-2 pr-3 text-right tabular-nums">
+                              {i.low_at ?? '—'}
+                            </td>
+                            <td className="py-2 pr-3 text-right tabular-nums">
+                              {i.reorder_qty ?? '—'}
+                            </td>
+                            <td className="text-fg-muted py-2">
+                              {supplierName(i.supplier_id) ?? __('None yet')}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    {lowWithoutSupplier.length > 0 && (
+                      <p className="text-fg-muted mt-2 text-sm">
+                        {__(
+                          ':n of these have no supplier yet. Open an item below and choose one, and you can reorder in one tap.',
+                          { n: lowWithoutSupplier.length },
+                        )}
+                      </p>
+                    )}
+                    {out.length + low.length > 12 && (
+                      <p className="text-fg-muted mt-2 text-sm">
+                        {__(
+                          ':n more below — use “Running low” or “Out of stock” to see them all.',
+                          {
+                            n: out.length + low.length - 12,
+                          },
+                        )}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </>
+        )}
         {branches.length > 1 && (
           <select
             aria-label={__('Branch')}
@@ -328,10 +474,11 @@ export default function Stock({ branch, branches, items, suppliers, lowWithoutSu
           </p>
         )}
 
-        {(suppliers.some((s) => s.low.length > 0) || lowWithoutSupplier.length > 0) && (
+        {/* 126.2: "Needs you" above lists what's low; this card is only the one-tap reorders. */}
+        {suppliers.some((s) => s.low.length > 0) && (
           <Card>
             <CardHeader>
-              <CardTitle>{__('Running low')}</CardTitle>
+              <CardTitle>{__('Reorder from your suppliers')}</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3">
               {suppliers
@@ -364,16 +511,35 @@ export default function Stock({ branch, branches, items, suppliers, lowWithoutSu
                     </div>
                   </div>
                 ))}
-              {lowWithoutSupplier.length > 0 && (
-                <p className="text-sm">
-                  {__('No supplier yet:')}{' '}
-                  {lowWithoutSupplier.map((l) => `${l.name} (${l.have})`).join(', ')}
-                </p>
-              )}
             </CardContent>
           </Card>
         )}
 
+        {items.length > 0 && (
+          <div role="group" aria-label={__('Show')} className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['all', __('All'), items.length],
+                ['low', __('Running low'), low.length],
+                ['out', __('Out of stock'), out.length],
+              ] as const
+            ).map(([key, label, n]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={view === key}
+                onClick={() => setView(key)}
+                className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+                  view === key
+                    ? 'border-brand-9 bg-brand-9 text-white'
+                    : 'border-border bg-surface hover:border-border-strong'
+                }`}
+              >
+                {label} <span className={view === key ? undefined : 'text-fg-muted'}>{n}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <ul className="grid gap-2">
           {shown.map((item) => (
             <ItemRow

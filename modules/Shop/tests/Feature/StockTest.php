@@ -88,7 +88,7 @@ it('groups what is low by supplier, with a WhatsApp reorder', function () {
         ->assertSessionHas('status');
 
     $this->actingAs($this->owner)->get($this->url)->assertInertia(fn (Assert $p) => $p->component('Shop::Stock')
-        ->where('items.0.quantity', 10)->where('suppliers.0.low.0.order', 24)
+        ->where('items.0.quantity', 10)->where('items.0.price_cents', 2000)->where('suppliers.0.low.0.order', 24)
         ->where('suppliers.0.reorder.link', fn ($l) => str_starts_with((string) $l, 'https://wa.me/27825551234?text=') && str_contains(rawurldecode((string) $l), '24 × White bread (BRD-W)'))
         ->where('lowWithoutSupplier', []));
 

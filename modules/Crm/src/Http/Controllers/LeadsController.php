@@ -94,7 +94,8 @@ final class LeadsController
             'stages' => $this->stages($l->pipeline_id),
             'team' => array_map(fn ($id, $name) => ['id' => (string) $id, 'name' => $name], array_keys($this->teamNames()), $this->teamNames()),
             'history' => DB::connection($this->context->connectionName())->table('lead_events')->where('lead_id', $l->id)->orderByDesc('at')->orderByDesc('id')->limit(200)->get()
-                ->map(fn ($e) => ['event' => (string) $e->event, 'detail' => $e->detail, 'by' => $e->by, 'at' => CarbonImmutable::parse((string) $e->at)->setTimezone($tz)->format('j M Y, H:i')])->all(),
+                ->map(fn ($e) => ['event' => (string) $e->event, 'detail' => $e->detail, 'by' => $e->by, 'at' => CarbonImmutable::parse((string) $e->at)->setTimezone($tz)->format('j M Y, H:i'),
+                    'at_iso' => CarbonImmutable::parse((string) $e->at)->setTimezone($tz)->toIso8601String()])->all(), // 126.2: for the timeline
             'canManage' => Gate::allows('leads.manage'),
         ]);
     }

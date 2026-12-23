@@ -150,3 +150,22 @@ it('answers a "Buy a gift card" button kindly while vouchers aren’t sold onlin
     ($this->in)(fn () => app(Regulars::class)->saveSettings(['vouchers_on' => false, 'amounts' => [20000, 50000]]));
     $this->get($this->site.'/gift')->assertOk()->assertSee('aren’t sold online yet', false)->assertDontSee('Pay and get the voucher');
 });
+
+it('shows what memberships and vouchers bring in, month by month, and what is still owed in vouchers (126.2)', function () {
+    $plan = ($this->in)(fn () => MemberPlan::query()->create(['kind' => 'membership', 'name' => 'Gold', 'price_cents' => 45000, 'active' => true]));
+    $pay = ($this->in)(fn () => app(Regulars::class)->join($plan, ['name' => 'Thandi', 'phone' => '+27825550101', 'email' => null]));
+    $this->paid['mp_'.$pay->id] = 45000;
+    ($this->in)(fn () => app(Regulars::class)->confirm('mp_'.$pay->id));
+    ($this->in)(fn () => Voucher::query()->create(['code' => 'GLOW-CCCC-DDDD', 'amount_cents' => 50000, 'balance_cents' => 20000, 'buyer_name' => 'S', 'status' => 'active', 'expires_at' => now()->addYear()]));
+    ($this->in)(fn () => Voucher::query()->create(['code' => 'GLOW-EEEE-FFFF', 'amount_cents' => 30000, 'balance_cents' => 30000, 'buyer_name' => 'P', 'status' => 'pending']));
+
+    $this->actingAs($this->owner)->get($this->app('/glow-salon/regulars'))->assertInertia(fn (Assert $p) => $p
+        ->has('income', 6)
+        ->where('income.5.month', now()->format('Y-m'))
+        ->where('income.5.plans_cents', 45000)
+        ->where('income.5.vouchers_cents', 50000) // the unpaid one isn't counted
+        ->where('totals.members', 1)
+        ->where('totals.monthly_cents', 45000)
+        ->where('totals.voucher_balance_cents', 20000)
+        ->where('plans.0.regulars_members', 1));
+});
