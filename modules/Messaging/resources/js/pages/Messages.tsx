@@ -232,8 +232,7 @@ export default function Messages({
               onClick={() => setGroup(g)}
               className={`focus-visible:outline-ring rounded-full border px-3 py-1.5 text-sm font-medium focus-visible:outline-2 ${g === group ? 'bg-primary text-primary-fg border-transparent' : 'border-border bg-surface hover:border-border-strong'}`}
             >
-              {g}{' '}
-              <span>({messages.filter((m) => m.group === g).length})</span>
+              {g} <span>({messages.filter((m) => m.group === g).length})</span>
             </button>
           ))}
         </div>
