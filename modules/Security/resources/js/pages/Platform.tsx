@@ -1,6 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 import { Plus, X } from 'lucide-react';
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Button } from '@/design-system/components/button';
 import {
   Card,
@@ -13,6 +13,8 @@ import { Checkbox } from '@/design-system/components/choice';
 import { Field, Label } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { JumpNav } from '@/components/page-kit/JumpNav';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -94,6 +96,31 @@ export default function Platform({
     Object.fromEntries(
       Object.entries(form.errors).filter(([k]) => k === prefix || k.startsWith(prefix + '.')),
     );
+  const [who, setWho] = useState('');
+  // 126.1: chosen approvers first, then everyone else; a search box instead of scrolling a long list.
+  const approvers = staff.filter((s) => form.data.cash_otp_recipients.includes(s.id));
+  const others = staff
+    .filter((s) => !form.data.cash_otp_recipients.includes(s.id))
+    .filter((s) => s.name.toLowerCase().includes(who.trim().toLowerCase()));
+  const staffBox = (s: Props['staff'][number]) => (
+    <div key={s.id} className="flex items-center gap-3">
+      <Checkbox
+        id={`otp-${s.id}`}
+        checked={form.data.cash_otp_recipients.includes(s.id)}
+        onCheckedChange={(on) =>
+          form.setData(
+            'cash_otp_recipients',
+            on === true
+              ? [...form.data.cash_otp_recipients, s.id]
+              : form.data.cash_otp_recipients.filter((x) => x !== s.id),
+          )
+        }
+      />
+      <Label htmlFor={`otp-${s.id}`} className="font-normal">
+        {s.name}
+      </Label>
+    </div>
+  );
   const submit = (e: FormEvent) => {
     e.preventDefault();
     form.put('/security', { preserveScroll: true });
@@ -109,7 +136,34 @@ export default function Platform({
             'Platform-wide protections. WURK staff always need an authenticator app, whatever is set here.',
           )}
         />
-        <Card>
+        <KeyNumbers
+          items={[
+            {
+              label: __('Admin network lock'),
+              value: allowlist.length === 0 ? __('Off') : __('On'),
+              hint:
+                allowlist.length === 0
+                  ? __('Any network can open the admin')
+                  : __(':n addresses allowed', { n: allowlist.length }),
+              tone: allowlist.length === 0 ? 'warning' : 'success',
+            },
+            {
+              label: __('Cash approvers'),
+              value: String(cashOtpRecipients.length),
+              hint: cashOtpRecipients.length < 2 ? __('Two or more is safer') : undefined,
+              tone: cashOtpRecipients.length < 2 ? 'warning' : undefined,
+            },
+            { label: __('Receipt addresses'), value: String(cashReceiptRecipients.length) },
+          ]}
+        />
+        <JumpNav
+          items={[
+            ['network', __('Admin access by network')],
+            ['cash', __('Cash payments')],
+            ['contacts', __('WURK’s contact addresses')],
+          ]}
+        />
+        <Card id="network" className="scroll-mt-32">
           <CardHeader>
             <CardTitle>{__('Admin access by network')}</CardTitle>
             <CardDescription>
@@ -129,7 +183,7 @@ export default function Platform({
             />
           </CardContent>
         </Card>
-        <Card>
+        <Card id="cash" className="scroll-mt-32">
           <CardHeader>
             <CardTitle>{__('Cash payments')}</CardTitle>
             <CardDescription>
@@ -141,25 +195,29 @@ export default function Platform({
           <CardContent className="grid gap-6">
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-medium">{__('Approval codes go to')}</legend>
-              {staff.map((s) => (
-                <div key={s.id} className="flex items-center gap-3">
-                  <Checkbox
-                    id={`otp-${s.id}`}
-                    checked={form.data.cash_otp_recipients.includes(s.id)}
-                    onCheckedChange={(on) =>
-                      form.setData(
-                        'cash_otp_recipients',
-                        on === true
-                          ? [...form.data.cash_otp_recipients, s.id]
-                          : form.data.cash_otp_recipients.filter((x) => x !== s.id),
-                      )
-                    }
+              {approvers.length === 0 ? (
+                <p className="text-warning-11 text-sm">
+                  {__('Nobody yet — tick at least two people below.')}
+                </p>
+              ) : (
+                <div className="grid gap-2 sm:grid-cols-2">{approvers.map(staffBox)}</div>
+              )}
+              {staff.length > approvers.length && (
+                <div className="border-border grid gap-3 border-t pt-3">
+                  <Input
+                    type="search"
+                    value={who}
+                    onChange={(e) => setWho(e.target.value)}
+                    placeholder={__('Find a team member')}
+                    aria-label={__('Find a team member')}
+                    className="sm:max-w-xs"
                   />
-                  <Label htmlFor={`otp-${s.id}`} className="font-normal">
-                    {s.name}
-                  </Label>
+                  <div className="grid gap-2 sm:grid-cols-2">{others.map(staffBox)}</div>
+                  {others.length === 0 && (
+                    <p className="text-fg-muted text-sm">{__('Nobody matches.')}</p>
+                  )}
                 </div>
-              ))}
+              )}
             </fieldset>
             <div className="grid gap-2">
               <p className="text-sm font-medium">{__('Receipts go to')}</p>
@@ -205,7 +263,8 @@ function Contacts({ contacts }: { contacts: Props['contacts'] }) {
   return (
     <form
       aria-label={__('WURK’s contact addresses')}
-      className="mt-8 grid max-w-3xl gap-4"
+      id="contacts"
+      className="mt-8 grid max-w-3xl scroll-mt-32 gap-4"
       onSubmit={(e) => {
         e.preventDefault();
         f.put('/security/contacts', { preserveScroll: true });

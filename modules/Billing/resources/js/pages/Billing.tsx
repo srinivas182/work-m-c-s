@@ -31,6 +31,7 @@ import {
   TableRow,
 } from '@/design-system/components/table';
 import { HelpTip } from '@/components/HelpTip';
+import { JumpNav } from '@/components/page-kit/JumpNav';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
 import { __ } from '@/i18n';
@@ -186,7 +187,7 @@ function Details({ account }: Pick<Props, 'account'>) {
     form.put('billing/account', { preserveScroll: true });
   };
   return (
-    <Card>
+    <Card id="details" className="scroll-mt-32">
       <CardHeader>
         <CardTitle>{__('Billing details')}</CardTitle>
         <CardDescription>
@@ -263,7 +264,7 @@ function ChangePackage({
   const shown = unchanged ? null : quote;
 
   return (
-    <Card id="change">
+    <Card id="change" className="scroll-mt-32">
       <CardHeader>
         <CardTitle>{__('Change package')}</CardTitle>
         <CardDescription>
@@ -654,7 +655,7 @@ function AddOns({ addons, period }: { addons: Props['addons']; period: string })
   const wanted =
     typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('add');
   return (
-    <Card id="addons">
+    <Card id="addons" className="scroll-mt-32">
       <CardHeader>
         <CardTitle>{__('Add one feature')}</CardTitle>
         <CardDescription>
@@ -983,6 +984,21 @@ export default function Billing({
           title={__('Billing')}
           description={`Your package, payments and WURK Credits. Prices include ${vatPercent}% VAT.`}
         />
+        {/* 126.1: a long page — every part one tap away. */}
+        <JumpNav
+          items={(
+            [
+              subscription && ['plan', __('Your package')],
+              subscription &&
+                packagesOnSale.length > 0 &&
+                !subscription.cancel_at && ['change', __('Change package')],
+              subscription && ['addons', __('Add a feature')],
+              ['details', __('Billing details')],
+              ['card', __('Card')],
+              ['credits', __('Credits')],
+            ] as ([string, string] | false | null)[]
+          ).filter((x): x is [string, string] => Array.isArray(x))}
+        />
 
         {reason === 'card' && subscription && trial && (
           <div role="alert" className="border-brand-6 bg-brand-3 rounded-2xl border p-5">
@@ -1080,7 +1096,7 @@ export default function Billing({
         )}
 
         {subscription && (
-          <Card>
+          <Card id="plan" className="scroll-mt-32">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -1178,7 +1194,7 @@ export default function Billing({
 
         <Details account={account} />
 
-        <Card>
+        <Card id="card" className="scroll-mt-32">
           <CardHeader>
             <CardTitle>{__('Card')}</CardTitle>
             <CardDescription>
@@ -1357,7 +1373,7 @@ function CreditSettings({ credits, packs }: { credits: Props['credits']; packs: 
     usage_summary: credits.usage_summary,
   });
   return (
-    <Card>
+    <Card id="credits" className="scroll-mt-32">
       <CardHeader>
         <CardTitle>{__('Credits')}</CardTitle>
       </CardHeader>

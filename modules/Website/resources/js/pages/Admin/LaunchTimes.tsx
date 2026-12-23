@@ -8,6 +8,9 @@ import {
   CardTitle,
 } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
+import { BarChart } from '@/components/charts';
+import { DataTable } from '@/components/page-kit/DataTable';
+import { KeyNumbers } from '@/components/page-kit/KeyNumbers';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -22,6 +25,26 @@ interface Props {
     launched: string;
   }[];
 }
+
+/** Launch times grouped so the shape is visible at a glance. */
+const buckets = (launches: Props['launches']) => {
+  const edges: [string, number][] = [
+    ['< 15 min', 15],
+    ['15–30 min', 30],
+    ['30–60 min', 60],
+    ['1–2 h', 120],
+    ['2 h – 1 day', 1440],
+    ['> 1 day', Infinity],
+  ];
+  const counts = edges.map(() => 0);
+  for (const l of launches) {
+    const m = l.minutes;
+    if (m === null) continue;
+    const i = edges.findIndex(([, max]) => m < max);
+    counts[i] = (counts[i] ?? 0) + 1;
+  }
+  return edges.map(([label], i) => ({ label, value: counts[i] ?? 0 }));
+};
 
 const duration = (m: number | null) =>
   m === null ? '—' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
@@ -47,51 +70,80 @@ export default function LaunchTimes({ median, withinHour, count, launches }: Pro
           />
         ) : (
           <>
-            <div className="grid gap-4 sm:grid-cols-3">
-              {[
-                ['Median time to launch', duration(median)],
-                ['Launched within an hour', withinHour === null ? '—' : `${withinHour}%`],
-                ['Businesses launched', String(count)],
-              ].map(([label, value]) => (
-                <Card key={label}>
-                  <CardHeader>
-                    <CardDescription>{label}</CardDescription>
-                    <CardTitle className="text-3xl tabular-nums">{value}</CardTitle>
-                  </CardHeader>
-                </Card>
-              ))}
-            </div>
+            <KeyNumbers
+              items={[
+                { label: __('Median time to launch'), value: duration(median) },
+                {
+                  label: __('Launched within an hour'),
+                  value: withinHour === null ? '—' : `${withinHour}%`,
+                  tone: withinHour !== null && withinHour < 50 ? 'warning' : undefined,
+                },
+                { label: __('Businesses launched'), value: String(count) },
+              ]}
+            />
             <Card>
-              <CardContent tabIndex={0} className="overflow-x-auto p-0">
-                <table className="w-full text-sm">
-                  <caption className="sr-only">{__('Recent launches')}</caption>
-                  <thead>
-                    <tr className="text-fg-muted text-left">
-                      <th className="px-4 py-3 font-medium">{__('Business')}</th>
-                      <th className="px-4 py-3 font-medium">{__('Template')}</th>
-                      <th className="px-4 py-3 text-right font-medium">{__('Time to launch')}</th>
-                      <th className="px-4 py-3 text-right font-medium">{__('Launched')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {launches.map((l) => (
-                      <tr key={l.business + l.launched} className="border-border border-t">
-                        <td className="px-4 py-3">{l.business}</td>
-                        <td className="text-fg-muted px-4 py-3">{l.template ?? '—'}</td>
-                        <td
-                          className={`px-4 py-3 text-right tabular-nums ${l.minutes !== null && l.minutes > 60 ? 'text-warning-11' : ''}`}
-                        >
-                          {duration(l.minutes)}
-                        </td>
-                        <td className="text-fg-muted px-4 py-3 text-right">
-                          {new Date(l.launched).toLocaleDateString('en-ZA')}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <CardHeader>
+                <CardTitle>{__('How long launches take')}</CardTitle>
+                <CardDescription>
+                  {__('Most should sit on the left. Anything over an hour is worth a look.')}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <BarChart
+                  title={__('How long launches take')}
+                  points={buckets(launches)}
+                  format={(v) => String(v)}
+                />
               </CardContent>
             </Card>
+            <DataTable
+              label={__('Recent launches')}
+              rows={launches}
+              rowKey={(l) => l.business + l.launched}
+              search={(l) => `${l.business} ${l.template ?? ''}`}
+              searchPlaceholder={__('Find a business')}
+              filters={[
+                {
+                  key: 'slow',
+                  label: __('Over an hour'),
+                  test: (l) => l.minutes !== null && l.minutes > 60,
+                },
+              ]}
+              initialSort={{ key: 'launched', dir: 'desc' }}
+              columns={[
+                {
+                  key: 'business',
+                  header: __('Business'),
+                  primary: true,
+                  sort: (l) => l.business,
+                  cell: (l) => l.business,
+                },
+                {
+                  key: 'template',
+                  header: __('Template'),
+                  sort: (l) => l.template,
+                  cell: (l) => <span className="text-fg-muted">{l.template ?? '—'}</span>,
+                },
+                {
+                  key: 'minutes',
+                  header: __('Time to launch'),
+                  align: 'right',
+                  sort: (l) => l.minutes,
+                  cell: (l) => (
+                    <span className={l.minutes !== null && l.minutes > 60 ? 'text-warning-11' : ''}>
+                      {duration(l.minutes)}
+                    </span>
+                  ),
+                },
+                {
+                  key: 'launched',
+                  header: __('Launched'),
+                  align: 'right',
+                  sort: (l) => l.launched,
+                  cell: (l) => new Date(l.launched).toLocaleDateString('en-ZA'),
+                },
+              ]}
+            />
           </>
         )}
       </div>

@@ -11,6 +11,7 @@ import {
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
 import { PageHeader } from '@/design-system/components/feedback';
+import { JumpNav } from '@/components/page-kit/JumpNav';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -61,7 +62,7 @@ function ExtrasSettings({ extras }: { extras: Extras }) {
         form.put('/billing/extras', { preserveScroll: true });
       }}
     >
-      <Card id="extras" className="scroll-mt-24">
+      <Card id="extras" className="scroll-mt-32">
         <CardHeader>
           <CardTitle>{__('Package extras')}</CardTitle>
           <CardDescription>
@@ -201,7 +202,7 @@ function TrialSettings({ trials }: { trials: Props['trials'] }) {
         form.put('/billing/trials', { preserveScroll: true });
       }}
     >
-      <Card id="trials" className="scroll-mt-24">
+      <Card id="trials" className="scroll-mt-32">
         <CardHeader>
           <CardTitle>{__('Free trials')}</CardTitle>
           <CardDescription>
@@ -309,22 +310,14 @@ export default function InvoiceSettings({
           )}
         />
         {/* 125.4: a long page — jump straight to the part you need. */}
-        <nav aria-label={__('On this page')} className="flex flex-wrap gap-2 text-sm">
-          {[
+        <JumpNav
+          items={[
             ['supplier', __('Supplier on invoices')],
             ['failed', __('Failed payments')],
             ['trials', __('Free trials')],
             ['extras', __('Package extras')],
-          ].map(([id, label]) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className="border-border bg-surface hover:border-border-strong rounded-full border px-3 py-1.5 font-medium"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
+          ]}
+        />
         {placeholder && (
           <div role="alert" className="border-danger-6 bg-danger-3 rounded-2xl border p-5 text-sm">
             <p className="font-semibold">{__('These are placeholder company details.')}</p>
@@ -335,7 +328,7 @@ export default function InvoiceSettings({
             </p>
           </div>
         )}
-        <Card id="supplier" className="scroll-mt-24">
+        <Card id="supplier" className="scroll-mt-32">
           <CardHeader>
             <CardTitle>{__('Supplier on invoices')}</CardTitle>
             <CardDescription>
@@ -377,7 +370,7 @@ export default function InvoiceSettings({
             </Field>
           </CardContent>
         </Card>
-        <Card id="failed" className="scroll-mt-24">
+        <Card id="failed" className="scroll-mt-32">
           <CardHeader>
             <CardTitle>{__('Failed payments')}</CardTitle>
             <CardDescription>
