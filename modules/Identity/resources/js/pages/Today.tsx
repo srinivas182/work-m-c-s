@@ -6,6 +6,7 @@ import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { askWurk } from '@/components/AskWurk';
+import { type Trend, WeekStrip } from '@/components/TrendPanel';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -38,6 +39,7 @@ interface Section {
 interface Props {
   date: string;
   sections: Section[];
+  week?: Trend[];
 }
 
 const variant = (tone: Action['tone']) =>
@@ -50,7 +52,7 @@ const variant = (tone: Action['tone']) =>
  * open Ask WURK with the words already in. Works with lite mode: on a weak signal,
  * the buttons queue and send when the phone is back online.
  */
-export default function Today({ date, sections }: Props) {
+export default function Today({ date, sections, week = [] }: Props) {
   const [busy, setBusy] = useState<string | null>(null);
   const run = (key: string, a: Action) => {
     if (a.ask) {
@@ -74,6 +76,13 @@ export default function Today({ date, sections }: Props) {
       {/* Sprint 111: on wide screens the cards sit side by side instead of one long narrow column. */}
       <div className="mx-auto grid max-w-6xl gap-6">
         <PageHeader title={__('Today')} description={date} />
+        {/* 125.2: how the week went, at a glance; the home has the 30-day picture. */}
+        <WeekStrip
+          trends={week}
+          href={
+            typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/today$/, '')
+          }
+        />
         {sections.length === 0 && (
           <EmptyState
             icon={Sun}

@@ -17,6 +17,7 @@ use Wurk\Platform\Contracts\BusinessFacts;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\GlobalSearch;
@@ -83,6 +84,7 @@ use Wurk\Platform\Support\TeamHoursRegistry;
 use Wurk\Platform\Support\TeamTakingsRegistry;
 use Wurk\Platform\Support\TileRegistry;
 use Wurk\Platform\Support\TodayRegistry;
+use Wurk\Platform\Support\TrendRegistry;
 use Wurk\Platform\Support\WurkResultsRegistry;
 
 /**
@@ -98,6 +100,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         // Dates bound to queries are moved to the app's zone first, as stored (fix, 18 Nov 2026).
         Connection::resolverFor('sqlite', fn ($pdo, string $database, string $prefix, array $config) => new AppTimezoneSQLiteConnection($pdo, $database, $prefix, $config));
         $this->app->singleton(DashboardTiles::class, TileRegistry::class);
+        $this->app->singleton(DashboardTrends::class, TrendRegistry::class); // 125.2
         $this->app->singleton(TodayList::class, TodayRegistry::class); // 26.2: the team's Today
         $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
         $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins

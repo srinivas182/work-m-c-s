@@ -25,7 +25,9 @@ export default function Contacts({
   q,
   tag,
   canManage,
+  stats,
 }: {
+  stats?: { total: number; new_month: number; seen_30: number; agreed: number };
   contacts: Row[];
   pages: { current: number; last: number; total: number };
   q: string;
@@ -54,6 +56,28 @@ export default function Contacts({
             ) : undefined
           }
         />
+        {/* 125.2: the customer book at a glance. */}
+        {stats && (
+          <ul
+            aria-label={__('Your customers at a glance')}
+            className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+          >
+            {[
+              [__('Customers'), stats.total],
+              [__('New this month'), stats.new_month],
+              [__('Seen in the last 30 days'), stats.seen_30],
+              [__('Agreed to hear from you'), stats.agreed],
+            ].map(([label, n]) => (
+              <li
+                key={String(label)}
+                className="border-border bg-surface grid gap-1 rounded-xl border p-4"
+              >
+                <span className="text-fg-muted text-sm">{label}</span>
+                <span className="text-2xl font-semibold tabular-nums">{n}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {canManage && <ImportCustomers base={base} />}
         <form
           role="search"
@@ -92,59 +116,78 @@ export default function Contacts({
             }
           />
         ) : (
-          <div tabIndex={0} className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <caption className="sr-only">{__('Contacts')}</caption>
-              <thead>
-                <tr className="border-border border-b">
-                  <th scope="col" className="py-2">
-                    {__('Name')}
-                  </th>
-                  <th scope="col" className="py-2">
-                    {__('Phone')}
-                  </th>
-                  <th scope="col" className="py-2">
-                    {__('Email')}
-                  </th>
-                  <th scope="col" className="py-2">
-                    {__('Tags')}
-                  </th>
-                  <th scope="col" className="py-2">
-                    {__('Last seen')}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {contacts.map((c) => (
-                  <tr key={c.id} className="border-border border-b">
-                    <td className="py-2">
-                      <Link className="underline" href={`${base}/${c.id}`}>
-                        {c.name}
-                      </Link>
-                    </td>
-                    <td className="py-2">{c.phone ?? '—'}</td>
-                    <td className="py-2">{c.email ?? '—'}</td>
-                    <td className="py-2">
-                      <span className="flex flex-wrap gap-1">
-                        {c.tags.map((t) => (
-                          <button
-                            key={t}
-                            type="button"
-                            className="underline"
-                            onClick={() => go({ q, tag: t })}
-                            aria-label={`Show contacts tagged ${t}`}
-                          >
-                            {t}
-                          </button>
-                        ))}
-                      </span>
-                    </td>
-                    <td className="py-2">{c.last_seen ?? '—'}</td>
+          <>
+            {/* 125.3: on phones a card per customer — the table squashed name, phone and email together. */}
+            <ul aria-label={__('Contacts')} className="grid gap-2 md:hidden">
+              {contacts.map((c) => (
+                <li key={c.id} className="border-border bg-surface rounded-xl border p-3">
+                  <Link className="font-medium underline" href={`${base}/${c.id}`}>
+                    {c.name}
+                  </Link>
+                  <p className="text-fg-muted text-sm break-all">
+                    {[c.phone, c.email].filter(Boolean).join(' · ') || '—'}
+                  </p>
+                  <p className="text-fg-muted text-xs">
+                    {__('Last seen')}: {c.last_seen ?? '—'}
+                    {c.tags.length > 0 && ` · ${c.tags.join(', ')}`}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div tabIndex={0} className="hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-sm">
+                <caption className="sr-only">{__('Contacts')}</caption>
+                <thead>
+                  <tr className="border-border border-b">
+                    <th scope="col" className="py-2">
+                      {__('Name')}
+                    </th>
+                    <th scope="col" className="py-2">
+                      {__('Phone')}
+                    </th>
+                    <th scope="col" className="py-2">
+                      {__('Email')}
+                    </th>
+                    <th scope="col" className="py-2">
+                      {__('Tags')}
+                    </th>
+                    <th scope="col" className="py-2">
+                      {__('Last seen')}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {contacts.map((c) => (
+                    <tr key={c.id} className="border-border border-b">
+                      <td className="py-2">
+                        <Link className="underline" href={`${base}/${c.id}`}>
+                          {c.name}
+                        </Link>
+                      </td>
+                      <td className="py-2">{c.phone ?? '—'}</td>
+                      <td className="py-2">{c.email ?? '—'}</td>
+                      <td className="py-2">
+                        <span className="flex flex-wrap gap-1">
+                          {c.tags.map((t) => (
+                            <button
+                              key={t}
+                              type="button"
+                              className="underline"
+                              onClick={() => go({ q, tag: t })}
+                              aria-label={`Show contacts tagged ${t}`}
+                            >
+                              {t}
+                            </button>
+                          ))}
+                        </span>
+                      </td>
+                      <td className="py-2">{c.last_seen ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
         {pages.last > 1 && (
           <nav aria-label={__('Pages')} className="flex items-center gap-3 text-sm">

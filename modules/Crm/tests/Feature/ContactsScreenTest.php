@@ -42,7 +42,8 @@ beforeEach(function () {
 
 it('finds contacts by number however it’s written, and by tag', function () {
     $this->actingAs($this->owner)->get("{$this->base}?q=".urlencode('+27 82 555 0101'))->assertInertia(fn (Assert $p) => $p->component('Crm::Contacts')->has('contacts', 1)->where('contacts.0.name', 'Sipho'));
-    $this->actingAs($this->owner)->get("{$this->base}?tag=vip")->assertInertia(fn (Assert $p) => $p->has('contacts', 1)->where('contacts.0.name', 'Lerato'));
+    $this->actingAs($this->owner)->get("{$this->base}?tag=vip")->assertInertia(fn (Assert $p) => $p->has('contacts', 1)->where('contacts.0.name', 'Lerato')
+        ->where('stats.total', fn ($n) => $n >= 2)->has('stats.new_month')->has('stats.agreed')); // 125.2: the book at a glance, whatever the search
 });
 
 it('finds contacts to merge by name, number or email (owners only)', function () {

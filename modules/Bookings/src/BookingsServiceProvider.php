@@ -72,6 +72,7 @@ use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\CannotRestore;
+use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -126,6 +127,10 @@ final class BookingsServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 125.2: bookings day by day on the business's home (by the day they're for, cancelled ones left out).
+        $this->callAfterResolving(DashboardTrends::class, fn (DashboardTrends $t) => $t->register('bookings.count', 20, 'Bookings', 'count',
+            fn (): bool => app(TenantContext::class)->has() && Gate::allows('bookings.view') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings'),
+            fn (CarbonImmutable $from, CarbonImmutable $to): int => Booking::query()->where('starts_at', '>=', $from)->where('starts_at', '<', $to)->where('status', '!=', 'cancelled')->count()));
         $this->callAfterResolving(OwnerDigest::class, fn (OwnerDigest $d) => $d->register(BookingsDigest::class)); // the owner's evening WhatsApp summary (21.6)
         $this->callAfterResolving(BusinessSetup::class, fn (BusinessSetup $s) => $s->register(BookingsSetupStep::class)); // set up by talking (23.1)
         // Recently deleted (16.6b): services. One with bookings is kept (hidden) after 30 days, so those bookings keep its name.

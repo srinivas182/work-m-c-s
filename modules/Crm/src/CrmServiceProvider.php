@@ -37,6 +37,7 @@ use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\CannotRestore;
+use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -59,6 +60,10 @@ final class CrmServiceProvider extends ModuleServiceProvider
 
     public function boot(): void
     {
+        // 125.2: new customers day by day on the business's home.
+        $this->callAfterResolving(DashboardTrends::class, fn (DashboardTrends $t) => $t->register('crm.new', 30, 'New customers', 'count',
+            fn (): bool => app(TenantContext::class)->has() && Gate::allows('contacts.view'),
+            fn (CarbonImmutable $from, CarbonImmutable $to): int => Contact::query()->where('created_at', '>=', $from)->where('created_at', '<', $to)->count()));
         parent::boot();
         // Sprint 99: customers in the top bar's search — by name, email or number, as far as this person may see.
         app(GlobalSearch::class)->register('business', 'Customers', 20, function (string $q, Request $request): array {

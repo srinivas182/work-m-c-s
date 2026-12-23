@@ -102,7 +102,8 @@ it('adds expenses typed or read from a slip (confirmed first), and says what the
     $this->actingAs($this->owner)->get($this->base.'/expenses/'.$e->id.'/slip')->assertOk()->assertHeader('Content-Type', 'image/jpeg');
 
     $this->actingAs($this->owner)->get($this->base.'/expenses')->assertInertia(fn (Assert $p) => $p->component('Money::Expenses')
-        ->where('profit.took', 120000)->where('profit.spent', 35000 + 18950)->where('profit.made', 120000 - 53950));
+        ->where('profit.took', 120000)->where('profit.spent', 35000 + 18950)->where('profit.made', 120000 - 53950)
+        ->has('months', 6)->where('months.5.took', 120000)->where('months.5.made', 120000 - 53950)); // 125.2: this month last
 });
 
 it('sends Monday’s summary to the owner on WhatsApp, once a week, until they reply STOP', function () {

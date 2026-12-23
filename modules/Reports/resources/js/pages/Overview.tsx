@@ -4,6 +4,7 @@ import { BarChart3 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { type Section, SectionCard } from '@/components/ReportSections';
+import { type Trend, TrendPanel } from '@/components/TrendPanel';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
 
@@ -15,6 +16,7 @@ interface Props {
   allBranches: boolean;
   range: { from: string; to: string };
   highlights: string[];
+  trends?: Trend[];
   sections: Section[];
   summary: 'weekly' | 'monthly' | 'off' | null; // owners only
 }
@@ -146,6 +148,7 @@ export default function Overview(p: Props) {
           )}
         </div>
 
+        <TrendPanel trends={p.trends ?? []} days={30} title={__('Last 30 days, day by day')} />
         {p.highlights.length > 0 && (
           <Card>
             <CardHeader>

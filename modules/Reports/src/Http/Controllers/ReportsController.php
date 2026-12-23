@@ -12,6 +12,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Access\Contracts\TeamDirectory;
 use Wurk\Platform\Contracts\BusinessReports;
+use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Support\ReportPeriod;
 use Wurk\Reports\Support\ReportExport;
 use Wurk\Reports\Support\ReportSummaries;
@@ -81,6 +82,8 @@ final class ReportsController
             'range' => ['from' => $period->from->setTimezone($context->current()->timezone())->toDateString(), 'to' => $period->to->subSecond()->setTimezone($context->current()->timezone())->toDateString()],
             'highlights' => array_values(array_merge(...array_map(fn ($s) => (array) ($s['highlights'] ?? []), $sections ?: [[]]))),
             'sections' => $sections,
+            // 125.2: the same 30-day trends as the home, drawn at the top of Reports.
+            'trends' => app(DashboardTrends::class)->series(30, $context->current()->timezone(), $context->id()),
             'summary' => Gate::allows('billing.manage') ? app(ReportSummaries::class)->setting() : null,
         ]);
     }

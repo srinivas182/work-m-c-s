@@ -103,3 +103,21 @@ it('keeps other people’s bookings to those who manage bookings, and shows the 
 it('opens the installed app on Today', function () {
     $this->actingAs($this->stylist)->get('http://'.config('wurk.domains.app').'/businesses?to=today')->assertRedirect($this->today);
 });
+
+it('shows the week at a glance: bookings and new customers for anyone who may see them, takings only for the money (125.2)', function () {
+    $this->actingAs($this->owner)->get($this->today)->assertInertia(fn (Assert $p) => $p
+        ->where('week', fn ($week) => collect($week)->pluck('key')->all() === ['money.took', 'bookings.count', 'crm.new'])
+        ->where('week.1.points', fn ($pts) => count($pts) === 7 && collect($pts)->last()['label'] === '5 May' && collect($pts)->last()['value'] === 3) // today's 3, not tomorrow's
+        ->where('week.1.total', 3));
+    $this->actingAs($this->stylist)->get($this->today)->assertInertia(fn (Assert $p) => $p
+        ->where('week', fn ($week) => ! collect($week)->pluck('key')->contains('money.took')));
+});
+
+it('draws the last 30 days on the business’s home, with the 30 days before to compare (125.2)', function () {
+    ($this->in)(fn () => DB::connection(app(TenantContext::class)->connectionName())->table('contact_purchases')->insert([
+        ['tenant_id' => $this->glow->id, 'source_type' => 'sale', 'source_id' => 's1', 'paid_cents' => 20000, 'refunded_cents' => 0, 'created_at' => now()->subDays(2)],
+        ['tenant_id' => $this->glow->id, 'source_type' => 'sale', 'source_id' => 's2', 'paid_cents' => 5000, 'refunded_cents' => 0, 'created_at' => now()->subDays(40)],
+    ]));
+    $this->actingAs($this->owner)->get($this->app('/glow-salon'))->assertInertia(fn (Assert $p) => $p->component('Identity::Workspace')
+        ->where('trends.0.key', 'money.took')->where('trends.0.total', 20000)->where('trends.0.previous', 5000)->has('trends.0.points', 30));
+});
