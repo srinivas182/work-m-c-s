@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Wurk\Billing;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -49,6 +51,7 @@ use Wurk\Credits\Events\LowCreditBalance;
 use Wurk\Payments\Contracts\PlatformPaymentReceived;
 use Wurk\Plans\Contracts\CreditPricing;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\HqTrends;
 use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\PlatformMetrics;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -104,6 +107,11 @@ final class BillingServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 125.4: what WURK received day by day (excl. VAT), for staff who see the SaaS numbers.
+        $this->callAfterResolving(HqTrends::class, fn (HqTrends $t) => $t->register('billing.received', 10, 'Received (excl. VAT)', 'money',
+            fn (): bool => Gate::allows('metrics.view'),
+            fn (CarbonImmutable $from, CarbonImmutable $to): int => (int) DB::table('payments')->whereIn('status', ['succeeded', 'refunded', 'charged_back'])
+                ->where('paid_at', '>=', $from)->where('paid_at', '<', $to)->sum('amount_excl_cents')));
         // 122.5: HQ sees how many bank transfers are waiting next to the menu item.
         $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => $c->register('admin.billing.eft', fn (): int => BankTransfersController::waiting()));
         $this->callAfterResolving(Schedule::class, fn (Schedule $sch) => $sch->command('billing:usage-summaries')->hourly()->onOneServer()->withoutOverlapping()); // 15.5b

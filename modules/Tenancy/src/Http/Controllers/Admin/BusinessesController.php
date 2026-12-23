@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Platform\Contracts\HqBusinessFacts;
 use Wurk\Tenancy\Actions\CreateTenant;
 use Wurk\Tenancy\Events\OwnerInvitationRequested;
 use Wurk\Tenancy\Events\TenantStatusChanged;
@@ -43,8 +44,15 @@ final class BusinessesController
             'filters' => array_filter($filters),
             'shards' => Shard::query()->orderBy('name')->pluck('name')->all(),
             'canCreate' => Gate::allows('create', Tenant::class),
+            // 125.4: package, paying and health beside each business, from the modules that know.
+            'columns' => app(HqBusinessFacts::class)->columns(),
             'businesses' => [
-                'data' => collect($page->items())->map(fn (Tenant $t) => self::summary($t))->all(),
+                'data' => (function () use ($page): array {
+                    $items = collect($page->items());
+                    $facts = app(HqBusinessFacts::class)->for(array_values($items->map(fn (Tenant $t) => (string) $t->id)->all()));
+
+                    return $items->map(fn (Tenant $t) => self::summary($t) + ['facts' => $facts[(string) $t->id] ?? []])->all();
+                })(),
                 'total' => $page->total(),
                 'next' => $page->nextPageUrl(),
                 'prev' => $page->previousPageUrl(),
@@ -99,6 +107,8 @@ final class BusinessesController
                 'domains' => $tenant->domains->map(fn ($d) => ['host' => $d->host, 'type' => $d->type, 'primary' => $d->is_primary, 'verified' => $d->verified_at !== null])->all(),
             ],
             'canManage' => Gate::allows('update', $tenant),
+            'columns' => app(HqBusinessFacts::class)->columns(), // 125.4: a snapshot at the top
+            'facts' => app(HqBusinessFacts::class)->for([(string) $tenant->id])[(string) $tenant->id] ?? [],
             'auditUrl' => route('admin.audit', ['subject' => $tenant->id]),
         ]);
     }

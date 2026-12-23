@@ -29,7 +29,8 @@ it('lists and filters businesses for staff who may see them', function () {
     $support = $this->staffWithRole('support');
 
     $this->actingAs($support)->get($this->admin('/businesses?search=spa'))
-        ->assertInertia(fn (Assert $p) => $p->component('Tenancy::Admin/Businesses')->where('businesses.total', 1)->where('businesses.data.0.name', 'Glow Spa')->where('canCreate', false));
+        ->assertInertia(fn (Assert $p) => $p->component('Tenancy::Admin/Businesses')->where('businesses.total', 1)->where('businesses.data.0.name', 'Glow Spa')->where('canCreate', false)
+            ->where('columns', fn ($c) => collect($c)->pluck('key')->all() === ['plans.package', 'plans.status', 'success.health'])->has('businesses.data.0.facts')); // 125.4
 });
 
 it('creates a business and emails its owner an invitation', function () {

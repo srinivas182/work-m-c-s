@@ -22,6 +22,7 @@ use Wurk\Plans\Http\Middleware\EnsureEntitled;
 use Wurk\Plans\Metrics\MovementSection;
 use Wurk\Plans\Metrics\SubscriptionsSection;
 use Wurk\Plans\Models\Package;
+use Wurk\Plans\Models\TenantSubscription;
 use Wurk\Plans\Support\ConfiguredPackageExtras;
 use Wurk\Plans\Support\EloquentCatalog;
 use Wurk\Plans\Support\EntitlementService;
@@ -30,6 +31,8 @@ use Wurk\Plans\Support\PackageSeatPolicy;
 use Wurk\Plans\Support\PaymentSignal;
 use Wurk\Plans\Support\StaffMeter;
 use Wurk\Platform\Contracts\HealthSignals;
+use Wurk\Platform\Contracts\HqBreakdowns;
+use Wurk\Platform\Contracts\HqBusinessFacts;
 use Wurk\Platform\Contracts\PlatformMetrics;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Support\ReportPeriod;
@@ -71,6 +74,31 @@ final class PlansServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 125.4: package and where the business is with paying, beside it in HQ's list and on its page.
+        $this->callAfterResolving(HqBusinessFacts::class, function (HqBusinessFacts $f): void {
+            $subs = fn (array $ids) => TenantSubscription::query()->with('package')->whereIn('tenant_id', $ids)->get()->keyBy('tenant_id');
+            $f->register('plans.package', 10, 'Package', fn (array $ids): array => $subs($ids)->map(fn (TenantSubscription $s) => ['value' => (string) ($s->package->name ?? '—')])->all());
+            $f->register('plans.status', 20, 'Paying', fn (array $ids): array => $subs($ids)->map(fn (TenantSubscription $s) => match ($s->status) {
+                'trial' => ['value' => 'Trial'.($s->trial_ends_at ? ' to '.$s->trial_ends_at->format('j M') : ''), 'tone' => 'info'],
+                'active' => ['value' => 'Paying', 'tone' => 'success'],
+                'pending_payment' => ['value' => 'Waiting to pay', 'tone' => 'warning'],
+                'past_due' => ['value' => 'Payment late', 'tone' => 'danger'],
+                'cancelled' => ['value' => 'Closed', 'tone' => 'neutral'],
+                default => ['value' => ucfirst(str_replace('_', ' ', (string) $s->status)), 'tone' => 'neutral'],
+            })->all());
+        });
+        // 125.4: how businesses split by package and by where they are with paying, on HQ's dashboard.
+        $this->callAfterResolving(HqBreakdowns::class, function (HqBreakdowns $b): void {
+            $b->register('plans.package', 10, 'Businesses by package', fn (): array => array_values(TenantSubscription::query()->toBase()->where('tenant_subscriptions.status', '!=', 'cancelled')
+                ->join('packages', 'packages.id', '=', 'tenant_subscriptions.package_id')->groupBy('packages.name')->orderByRaw('count(*) desc')
+                ->selectRaw('packages.name as label, count(*) as value')->get()->map(fn (object $r) => ['label' => (string) $r->label, 'value' => (int) $r->value])->all()));
+            $b->register('plans.status', 20, 'Where businesses are with paying', function (): array {
+                $names = ['trial' => 'Free trial', 'active' => 'Paying', 'pending_payment' => 'Waiting to pay', 'past_due' => 'Payment late', 'paused' => 'Paused', 'cancelled' => 'Closed'];
+                $counts = TenantSubscription::query()->selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status');
+
+                return array_values(array_filter(array_map(fn (string $k) => ['label' => $names[$k], 'value' => (int) ($counts[$k] ?? 0)], array_keys($names)), fn ($p) => $p['value'] > 0));
+            });
+        });
         $this->callAfterResolving(HealthSignals::class, fn (HealthSignals $s) => $s->register('plans', fn (string $t) => $this->app->make(PaymentSignal::class)($t))); // business health (16.5)
         // WURK's SaaS metrics (Sprint 15.4a): the daily subscription snapshot, and Admin → Metrics → Subscriptions.
         if ($this->app->runningInConsole()) {

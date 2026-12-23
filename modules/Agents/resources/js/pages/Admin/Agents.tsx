@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { EmptyState, PageHeader } from '@/design-system/components/feedback';
 import { Field } from '@/design-system/components/field';
 import { Input } from '@/design-system/components/input';
+import { RankBars } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { rand } from '@/lib/money';
 import { __ } from '@/i18n';
@@ -109,6 +110,68 @@ export default function Agents({ agents, canManage }: { agents: Agent[]; canMana
               </form>
             </CardContent>
           </Card>
+        )}
+        {/* 125.4: the team at a glance — who brings businesses in, and what's owed. */}
+        {agents.length > 0 && (
+          <>
+            <ul
+              aria-label={__('Agents at a glance')}
+              className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+            >
+              {[
+                [__('Agents'), String(agents.filter((a) => a.status === 'active').length)],
+                [__('Businesses brought'), String(agents.reduce((n, a) => n + a.businesses, 0))],
+                [
+                  __('Commission to pay'),
+                  rand(agents.reduce((n, a) => n + a.commission.available, 0)),
+                ],
+                [__('Paid out'), rand(agents.reduce((n, a) => n + a.commission.paid_out, 0))],
+              ].map(([label, v]) => (
+                <li
+                  key={label}
+                  className="border-border bg-surface grid gap-1 rounded-xl border p-4"
+                >
+                  <span className="text-fg-muted text-sm">{label}</span>
+                  <span className="text-2xl font-semibold tabular-nums">{v}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <Card>
+                <CardHeader>
+                  <CardTitle>{__('Most businesses brought')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <RankBars
+                    title={__('Most businesses brought')}
+                    points={[...agents]
+                      .sort((x, y) => y.businesses - x.businesses)
+                      .slice(0, 6)
+                      .map((a) => ({ label: a.name, value: a.businesses }))}
+                  />
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>{__('Most earned')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <RankBars
+                    title={__('Most earned')}
+                    points={[...agents]
+                      .map((a) => ({
+                        label: a.name,
+                        value:
+                          a.commission.pending + a.commission.available + a.commission.paid_out,
+                      }))
+                      .sort((x, y) => y.value - x.value)
+                      .slice(0, 6)}
+                    format={rand}
+                  />
+                </CardContent>
+              </Card>
+            </div>
+          </>
         )}
         {agents.length === 0 ? (
           <EmptyState

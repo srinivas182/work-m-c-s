@@ -1,7 +1,6 @@
 import { Head, router, useForm } from '@inertiajs/react';
-import { Lock, Plus, Trash2 } from 'lucide-react';
+import { Check, Lock, Plus, Trash2 } from 'lucide-react';
 import type { FormEvent } from 'react';
-import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import {
   Card,
@@ -24,7 +23,10 @@ interface Props {
 }
 
 export default function Roles({ permissions, system, custom }: Props) {
-  const label = (k: string) => permissions.find((p) => p.key === k)?.label ?? k;
+  const roles = [
+    ...system.map((r) => ({ ...r, builtIn: true as const, id: r.key })),
+    ...custom.map((r) => ({ ...r, builtIn: false as const })),
+  ];
   const form = useForm<{ name: string; permissions: string[] }>({ name: '', permissions: [] });
   const toggle = (k: string, on: boolean) =>
     form.setData(
@@ -46,40 +48,72 @@ export default function Roles({ permissions, system, custom }: Props) {
             'What each WURK staff role can do. Built-in roles are always up to date; create custom roles for special cases.',
           )}
         />
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {[
-            ...system.map((r) => ({ ...r, builtIn: true as const, id: r.key })),
-            ...custom.map((r) => ({ ...r, builtIn: false as const })),
-          ].map((r) => (
-            <Card key={r.id}>
-              <CardHeader>
-                <div className="flex items-center justify-between gap-3">
-                  <CardTitle>{r.name}</CardTitle>
-                  {r.builtIn ? (
-                    <Badge>
-                      <Lock /> {__('Built-in')}
-                    </Badge>
-                  ) : (
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Delete ${r.name}`}
-                      onClick={() => router.delete(`/roles/${r.id}`, { preserveScroll: true })}
-                    >
-                      <Trash2 />
-                    </Button>
-                  )}
-                </div>
-              </CardHeader>
-              <CardContent>
-                <ul className="grid gap-1.5 text-sm">
-                  {r.permissions.map((p) => (
-                    <li key={p}>{label(p)}</li>
+        {/* 125.4: the roles side by side — one row per thing staff can do, a tick where a role allows it — so
+            two roles can be compared at a glance (it was a card of text per role). */}
+        <div
+          className="border-border bg-surface overflow-x-auto rounded-2xl border"
+          tabIndex={0}
+          role="region"
+          aria-label={__('What each role can do')}
+        >
+          <table className="w-full min-w-[40rem] text-sm">
+            <caption className="sr-only">{__('What each role can do')}</caption>
+            <thead>
+              <tr className="border-border border-b">
+                <th
+                  scope="col"
+                  className="bg-surface sticky left-0 px-4 py-3 text-left font-medium"
+                >
+                  {__('Can')}
+                </th>
+                {roles.map((r) => (
+                  <th key={r.id} scope="col" className="px-3 py-3 text-center font-medium">
+                    <span className="inline-flex items-center gap-1">
+                      {r.name}
+                      {r.builtIn ? (
+                        <Lock aria-label={__('Built-in')} className="text-fg-muted size-3.5" />
+                      ) : (
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Delete ${r.name}`}
+                          onClick={() => router.delete(`/roles/${r.id}`, { preserveScroll: true })}
+                        >
+                          <Trash2 />
+                        </Button>
+                      )}
+                    </span>
+                    <span className="text-fg-muted block text-xs font-normal">
+                      {__(':n of :total', { n: r.permissions.length, total: permissions.length })}
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {permissions.map((p) => (
+                <tr key={p.key} className="border-border border-b last:border-0">
+                  <th
+                    scope="row"
+                    className="bg-surface sticky left-0 px-4 py-2 text-left font-normal"
+                  >
+                    {p.label}
+                  </th>
+                  {roles.map((r) => (
+                    <td key={r.id} className="px-3 py-2 text-center">
+                      {r.permissions.includes(p.key) ? (
+                        <Check aria-label={__('Yes')} className="text-success-11 mx-auto size-4" />
+                      ) : (
+                        <span aria-label={__('No')} className="text-fg-subtle">
+                          ·
+                        </span>
+                      )}
+                    </td>
                   ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <Card>
           <CardHeader>

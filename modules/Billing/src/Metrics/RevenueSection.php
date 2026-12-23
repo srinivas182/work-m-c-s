@@ -36,11 +36,36 @@ final class RevenueSection
             'title' => 'Revenue',
             'metrics' => [$metric('Received (excl. VAT)', 'received'), $metric('Refunds', 'refunds'), $metric('Chargebacks', 'chargebacks'), $metric('Net revenue', 'net'),
                 $metric('VAT collected', 'vat'), $metric('Failed payments', 'failed', 'count')],
-            'chart' => null,
+            'chart' => ['label' => 'Received (excl. VAT, rand) by day', 'points' => $this->byDay($p)], // 125.4
             'rows' => ['columns' => ['From', 'Payments', 'Received (excl. VAT)'], 'data' => $now['purposes']],
             'extra' => $this->byPackageAndCountry($p),
             'highlights' => $highlights,
         ];
+    }
+
+    /**
+     * 125.4: what arrived each day of the period, in rand, every day listed (a quiet day is a zero, not a gap).
+     *
+     * @return list<array{label: string, value: int}>
+     */
+    private function byDay(ReportPeriod $p): array
+    {
+        $tz = 'Africa/Johannesburg';
+        $rows = DB::table('payments')->whereIn('status', self::RECEIVED)->whereBetween('paid_at', [$p->from, $p->to])->get(['paid_at', 'amount_excl_cents']);
+        $days = [];
+        $day = CarbonImmutable::parse((string) $p->from)->setTimezone($tz)->startOfDay();
+        $last = CarbonImmutable::parse((string) $p->to)->setTimezone($tz)->startOfDay();
+        for ($i = 0; $day <= $last && $i < 92; $i++, $day = $day->addDay()) {
+            $days[$day->format('j M')] = 0;
+        }
+        foreach ($rows as $r) {
+            $key = CarbonImmutable::parse((string) $r->paid_at)->setTimezone($tz)->format('j M');
+            if (isset($days[$key])) {
+                $days[$key] += intdiv((int) $r->amount_excl_cents, 100);
+            }
+        }
+
+        return array_map(fn (string $d, int $v) => ['label' => $d, 'value' => $v], array_keys($days), array_values($days));
     }
 
     /**

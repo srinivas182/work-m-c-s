@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Tenancy;
 
+use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Http\Kernel;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Octane\Events\RequestReceived;
 use Laravel\Octane\Events\RequestTerminated;
 use Wurk\Platform\Contracts\GlobalSearch;
+use Wurk\Platform\Contracts\HqTrends;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Tenancy\Actions\TenantProvisioning;
 use Wurk\Tenancy\Console\CheckCustomDomainsCommand;
@@ -97,6 +99,11 @@ final class TenancyServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 125.4: sign-ups day by day on HQ's dashboard (real businesses, not agents' demos).
+        $this->callAfterResolving(HqTrends::class, fn (HqTrends $t) => $t->register('tenancy.signups', 20, 'New businesses', 'count',
+            fn (): bool => true,
+            fn (CarbonImmutable $from, CarbonImmutable $to): int => Tenant::query()->where('created_at', '>=', $from)->where('created_at', '<', $to)
+                ->where(fn ($q) => $q->whereNull('is_demo')->orWhere('is_demo', false))->count()));
         // Sprint 99: businesses in WURK HQ's top bar search — by name or web address.
         app(GlobalSearch::class)->register('hq', 'Businesses', 20, fn (string $q): array => Tenant::query()
             ->where(fn ($w) => $w->where('name', 'like', '%'.$q.'%')->orWhere('handle', 'like', '%'.mb_strtolower($q).'%'))

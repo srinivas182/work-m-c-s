@@ -29,7 +29,7 @@ import { Field } from '@/design-system/components/field';
 import { PageHeader } from '@/design-system/components/feedback';
 import { Textarea } from '@/design-system/components/input';
 import AppShell from '@/layouts/AppShell';
-import { statusTone, type BusinessSummary } from './Businesses';
+import { factTone, statusTone, type BusinessSummary } from './Businesses';
 import { __ } from '@/i18n';
 
 interface Props {
@@ -40,6 +40,8 @@ interface Props {
   };
   canManage: boolean;
   auditUrl: string;
+  columns?: { key: string; label: string }[];
+  facts?: Record<string, { value: string; tone?: string }>;
 }
 
 function StatusChange({ business }: { business: Props['business'] }) {
@@ -92,7 +94,13 @@ function StatusChange({ business }: { business: Props['business'] }) {
   );
 }
 
-export default function Business({ business, canManage, auditUrl }: Props) {
+export default function Business({
+  business,
+  canManage,
+  auditUrl,
+  columns = [],
+  facts = {},
+}: Props) {
   const details: [string, string][] = [
     ['Handle', business.handle],
     ['Country', business.country],
@@ -124,6 +132,23 @@ export default function Business({ business, canManage, auditUrl }: Props) {
             </>
           }
         />
+        {/* 125.4: the business at a glance — package, paying, health — before the details. */}
+        {columns.length > 0 && (
+          <ul aria-label={__('At a glance')} className="grid gap-3 sm:grid-cols-3">
+            {columns.map((c) => (
+              <li key={c.key} className="border-border bg-surface grid gap-1 rounded-xl border p-4">
+                <span className="text-fg-muted text-sm">{c.label}</span>
+                {facts[c.key] ? (
+                  <Badge tone={factTone(facts[c.key]?.tone)} className="justify-self-start text-sm">
+                    {facts[c.key]?.value}
+                  </Badge>
+                ) : (
+                  <span className="text-fg-muted">—</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>

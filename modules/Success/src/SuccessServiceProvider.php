@@ -10,9 +10,11 @@ use Illuminate\Foundation\Exceptions\Handler;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 use Wurk\Platform\Contracts\HealthSignals;
+use Wurk\Platform\Contracts\HqBusinessFacts;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Success\Console\DigestCommand;
 use Wurk\Success\Console\ScoreCommand;
+use Wurk\Success\Models\BusinessHealth;
 use Wurk\Success\Support\HealthScores;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -30,6 +32,12 @@ final class SuccessServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 125.4: the health score beside each business in HQ's list and on its page.
+        $this->callAfterResolving(HqBusinessFacts::class, fn (HqBusinessFacts $f) => $f->register('success.health', 30, 'Health', fn (array $ids): array => BusinessHealth::query()
+            ->whereIn('tenant_id', $ids)->get()->mapWithKeys(fn (BusinessHealth $h) => [$h->tenant_id => ['value' => $h->score.' · '.ucfirst(str_replace('_', ' ', $h->grade)),
+                'tone' => match ($h->grade) {
+                    'healthy' => 'success', 'watch' => 'warning', default => 'danger'
+                }]])->all()));
         $this->loadViewsFrom($this->modulePath('resources/views'), 'success');
         if ($this->app->runningInConsole()) {
             $this->commands([ScoreCommand::class, DigestCommand::class]);

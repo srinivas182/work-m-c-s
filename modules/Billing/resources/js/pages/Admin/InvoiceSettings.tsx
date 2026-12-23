@@ -61,7 +61,7 @@ function ExtrasSettings({ extras }: { extras: Extras }) {
         form.put('/billing/extras', { preserveScroll: true });
       }}
     >
-      <Card>
+      <Card id="extras" className="scroll-mt-24">
         <CardHeader>
           <CardTitle>{__('Package extras')}</CardTitle>
           <CardDescription>
@@ -201,7 +201,7 @@ function TrialSettings({ trials }: { trials: Props['trials'] }) {
         form.put('/billing/trials', { preserveScroll: true });
       }}
     >
-      <Card>
+      <Card id="trials" className="scroll-mt-24">
         <CardHeader>
           <CardTitle>{__('Free trials')}</CardTitle>
           <CardDescription>
@@ -305,9 +305,26 @@ export default function InvoiceSettings({
         <PageHeader
           title={__('Invoice settings')}
           description={__(
-            'The supplier details printed on every tax invoice, and how WURK chases failed payments.',
+            'The supplier details printed on every tax invoice, how WURK chases failed payments, free trials and package extras.',
           )}
         />
+        {/* 125.4: a long page — jump straight to the part you need. */}
+        <nav aria-label={__('On this page')} className="flex flex-wrap gap-2 text-sm">
+          {[
+            ['supplier', __('Supplier on invoices')],
+            ['failed', __('Failed payments')],
+            ['trials', __('Free trials')],
+            ['extras', __('Package extras')],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="border-border bg-surface hover:border-border-strong rounded-full border px-3 py-1.5 font-medium"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
         {placeholder && (
           <div role="alert" className="border-danger-6 bg-danger-3 rounded-2xl border p-5 text-sm">
             <p className="font-semibold">{__('These are placeholder company details.')}</p>
@@ -318,7 +335,7 @@ export default function InvoiceSettings({
             </p>
           </div>
         )}
-        <Card>
+        <Card id="supplier" className="scroll-mt-24">
           <CardHeader>
             <CardTitle>{__('Supplier on invoices')}</CardTitle>
             <CardDescription>
@@ -360,7 +377,7 @@ export default function InvoiceSettings({
             </Field>
           </CardContent>
         </Card>
-        <Card>
+        <Card id="failed" className="scroll-mt-24">
           <CardHeader>
             <CardTitle>{__('Failed payments')}</CardTitle>
             <CardDescription>

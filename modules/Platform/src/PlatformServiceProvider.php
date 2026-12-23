@@ -22,6 +22,9 @@ use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\HealthSignals;
+use Wurk\Platform\Contracts\HqBreakdowns;
+use Wurk\Platform\Contracts\HqBusinessFacts;
+use Wurk\Platform\Contracts\HqTrends;
 use Wurk\Platform\Contracts\LoyaltyCards;
 use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -55,13 +58,16 @@ use Wurk\Platform\Navigation\RegisteredMenuCounts;
 use Wurk\Platform\Support\AssistantRegistry;
 use Wurk\Platform\Support\AudienceFiltersRegistry;
 use Wurk\Platform\Support\AudienceRegistry;
+use Wurk\Platform\Support\BreakdownRegistry;
 use Wurk\Platform\Support\BusinessSetupRegistry;
 use Wurk\Platform\Support\ConfiguredPlatformCredit;
 use Wurk\Platform\Support\DeletedRegistry;
 use Wurk\Platform\Support\ExportRegistry;
+use Wurk\Platform\Support\FactRegistry;
 use Wurk\Platform\Support\FinishedVisitsRegistry;
 use Wurk\Platform\Support\GlobalSearchRegistry;
 use Wurk\Platform\Support\HealthRegistry;
+use Wurk\Platform\Support\HqTrendRegistry;
 use Wurk\Platform\Support\MetricsRegistry;
 use Wurk\Platform\Support\MoneyFindersRegistry;
 use Wurk\Platform\Support\MoneyOwedRegistry;
@@ -101,6 +107,9 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         Connection::resolverFor('sqlite', fn ($pdo, string $database, string $prefix, array $config) => new AppTimezoneSQLiteConnection($pdo, $database, $prefix, $config));
         $this->app->singleton(DashboardTiles::class, TileRegistry::class);
         $this->app->singleton(DashboardTrends::class, TrendRegistry::class); // 125.2
+        $this->app->singleton(HqTrends::class, HqTrendRegistry::class); // 125.4: HQ's own trends, a separate registry
+        $this->app->singleton(HqBreakdowns::class, BreakdownRegistry::class);
+        $this->app->singleton(HqBusinessFacts::class, FactRegistry::class); // 125.4
         $this->app->singleton(TodayList::class, TodayRegistry::class); // 26.2: the team's Today
         $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
         $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins
