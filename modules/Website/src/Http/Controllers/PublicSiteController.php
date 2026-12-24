@@ -85,6 +85,11 @@ final class PublicSiteController
                     return new RedirectResponse($now->is_home ? '/' : '/'.$now->slug, 301, $this->securityHeaders()); // shared links keep working
                 }
             }
+            // Sprint 129: "Contact us" never leads nowhere. Many designs keep contact details as a section rather than a
+            // page, so /contact goes to the published page that has them (or the home page) instead of "Page not found".
+            if ($page === null && in_array($slug, ['contact', 'contact-us', 'contacts'], true) && ($to = $this->contactSection()) !== null) {
+                return new RedirectResponse($to, 302, $this->securityHeaders());
+            }
             // Only pages that are published now. Prefer the published version's render; while a new
             // publish is still rendering, the previous render stays live.
             $render = $page === null || $page->published_version_id === null ? null
@@ -102,6 +107,21 @@ final class PublicSiteController
     }
 
     /** The address the visitor used: the business's own domain (17.3, always HTTPS) or its WURK address. */
+    /** Where a visitor finds the business's contact details: the first published page with a contact section. */
+    private function contactSection(): ?string
+    {
+        $pages = Page::query()->whereNotNull('published_version_id')->orderByDesc('is_home')->get(['id', 'slug', 'is_home', 'published_version_id']);
+        $withContact = PageVersion::query()->whereIn('id', $pages->pluck('published_version_id')->filter())
+            ->where(fn ($q) => $q->where('content', 'like', '%"type":"Contact"%')->orWhere('content', 'like', '%"type": "Contact"%'))->pluck('id')->all();
+        $page = $pages->first(fn (Page $p) => ! $p->is_home && in_array($p->published_version_id, $withContact, true))
+            ?? $pages->first(fn (Page $p) => $p->is_home && in_array($p->published_version_id, $withContact, true));
+        if ($page !== null) {
+            return ($page->is_home ? '/' : '/'.$page->slug).'#contact';
+        }
+
+        return $pages->contains(fn (Page $p) => $p->is_home) ? '/' : null;
+    }
+
     private static function origin(): string
     {
         $custom = request()->attributes->get(CustomDomains::REQUEST_HOST);

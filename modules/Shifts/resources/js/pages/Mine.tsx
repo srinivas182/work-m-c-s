@@ -27,7 +27,7 @@ interface Props {
   shifts: Shift[];
   requests: Ask[];
   others: { id: string; name: string }[];
-  clockedIn: { id: string; in_at: string } | null;
+  clockedIn: { id: string; in_at: string; time: string } | null;
   check: 'none' | 'wifi' | 'location';
 }
 
@@ -72,11 +72,24 @@ export default function Mine({ shifts, requests, others, clockedIn, check }: Pro
         <PageHeader title={__('My shifts')} />
         <Card>
           <CardContent className="flex flex-wrap items-center justify-between gap-3 pt-6">
-            <p role="status">
-              {clockedIn
-                ? `${__('Clocked in at')} ${new Date(clockedIn.in_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                : __('Not clocked in')}
-            </p>
+            {/* 129: the same time as the message and Today (the business's time), and what you are now. */}
+            <div role="status" className="grid gap-1">
+              <p className="flex items-center gap-2 font-medium">
+                {clockedIn ? (
+                  <>
+                    <Badge tone="success">{__('Working')}</Badge>
+                    {__('Clocked in at :time', { time: clockedIn.time })}
+                  </>
+                ) : (
+                  __('Not clocked in')
+                )}
+              </p>
+              <p className="text-fg-muted text-sm">
+                {clockedIn
+                  ? __('Tap Clock out when you finish.')
+                  : __('Tap Clock in when you start work.')}
+              </p>
+            </div>
             {clockedIn ? (
               <Button
                 variant="secondary"

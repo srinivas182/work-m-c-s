@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { BlockDefinition } from '../types';
+import { AskForATime } from './BookOnline';
 import { Heading, Section } from './shared';
 
 export interface ContactProps extends Record<string, unknown> {
@@ -108,6 +109,17 @@ export const Contact: BlockDefinition<ContactProps> = {
               </div>
             </li>
           ))}
+          {/* 129: no details filled in yet — visitors can still send a message, never an empty section. */}
+          {rows.length === 0 && !site.editing && site.formAction && (
+            <li className="sm:col-span-2">
+              <AskForATime
+                action={site.formAction}
+                label="Send a message"
+                question="Your message"
+                placeholder="How can we help?"
+              />
+            </li>
+          )}
           {rows.length === 0 && site.editing && (
             <li className="text-[var(--s-fg-muted)]">
               Add your address, phone, WhatsApp or email.

@@ -423,13 +423,19 @@ const TABBED_SECTIONS = [
  * Sprint 116.3: on a page of a tabbed section (Shop), its pages as tabs across the top — Orders, Products, Stock,
  * Coupons, Delivery, Shop settings — so everything for selling is one tap away, on phones too.
  */
-function SectionTabs({ items }: { items: NavigationItem[] }) {
+function SectionTabs({ items, collapsed }: { items: NavigationItem[]; collapsed: boolean }) {
   const current = items.find((i) => i.active);
   if (!current || !TABBED_SECTIONS.some((s) => __(s) === current.section)) return null;
   const tabs = items.filter((i) => i.section === current.section);
   if (tabs.length < 2) return null;
   return (
-    <nav aria-label={current.section} className="-mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    // 129: where the menu already lists the section (laptops, menu open) the tabs would repeat it — so they show on
+    // phones, and on a laptop only while the menu is folded to icons.
+    <nav
+      data-app-chrome
+      aria-label={current.section}
+      className={`-mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:px-0 ${collapsed ? '' : 'md:hidden'}`}
+    >
       <ul className="border-border flex min-w-max gap-1 border-b">
         {tabs.map((t) => (
           <li key={t.href}>
@@ -452,6 +458,7 @@ function BottomNav({ items, onMore }: { items: NavigationItem[]; onMore: () => v
   const primary = items.slice(0, 4);
   return (
     <nav
+      data-app-chrome
       aria-label={__('Quick')}
       className="border-border bg-surface/90 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-lg md:hidden"
     >
@@ -618,7 +625,10 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="border-border bg-canvas/80 sticky top-0 z-30 flex h-16 items-center gap-3 border-b px-4 backdrop-blur-lg sm:px-6">
+          <header
+            data-app-chrome
+            className="border-border bg-canvas/80 sticky top-0 z-30 flex h-16 items-center gap-3 border-b px-4 backdrop-blur-lg sm:px-6"
+          >
             <Button
               variant="ghost"
               size="icon"
@@ -673,7 +683,7 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
           <OfflineBar />
           <main id="main" className="flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-10 lg:px-10 lg:pt-10">
             <div className="mx-auto w-full max-w-7xl">
-              <SectionTabs items={navigation} />
+              <SectionTabs items={navigation} collapsed={collapsed} />
               {/* 128.4: the next page's shape while it opens; this page stays mounted underneath. */}
               {loading && <PageSkeleton />}
               <div className={loading ? 'hidden' : 'contents'}>

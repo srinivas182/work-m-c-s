@@ -85,6 +85,8 @@ it('lets the team ask for leave and swaps, which only count once the owner appro
 
 it('clocks in and out — from anywhere by default, or only on the Wi-Fi or near the business', function () {
     $this->actingAs($this->stylist)->post($this->mine.'/clock-in')->assertSessionHas('status', 'Clocked in at 08:00.');
+    // 129: the card says the same time as the message (the business's time, not the phone's).
+    $this->actingAs($this->stylist)->get($this->mine)->assertInertia(fn (Assert $p) => $p->where('clockedIn.time', '08:00'));
     $this->actingAs($this->stylist)->post($this->mine.'/clock-in')->assertSessionHasErrors(['clock' => 'You’re already clocked in.']);
     $this->travel(4)->hours();
     $this->travel(30)->minutes();

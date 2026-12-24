@@ -51,7 +51,7 @@ beforeEach(function () {
         'key' => 'all', 'name' => 'All', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
         'monthly_price_cents' => 26000, 'yearly_price_cents' => 260000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 5,
         'multi_branch' => false, 'max_branches' => 1, 'custom_domain' => false, 'monthly_credits' => 0, 'referral_max_levels' => 1,
-        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['crm', 'money', 'bookings', 'shop', 'jobs'],
+        'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['crm', 'money', 'bookings', 'shop', 'jobs', 'website'],
     ], null);
     app(Catalog::class)->subscribe($this->biz->id, $pkg->id, 'monthly', allowTrial: true);
     app(Entitlements::class)->flush();
@@ -80,4 +80,10 @@ it('falls back to what this person can do', function () {
     homeAs('car-mechanics'); // staff can't open jobs for others…
     $this->actingAs($this->stylist)->get($this->app('/glow-salon'))->assertInertia(fn (Assert $p) => $p
         ->where('focus.focus', fn ($f) => $f !== 'jobs'));
+});
+
+it('shows the business its website address on home, to open or copy (129)', function () {
+    homeAs('salon-beauty');
+    $this->actingAs($this->owner)->get($this->app('/glow-salon'))->assertInertia(fn (Assert $p) => $p
+        ->where('website', fn ($u) => str_ends_with((string) $u, '://glow-salon.'.config('wurk.domains.root'))));
 });

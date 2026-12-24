@@ -402,3 +402,22 @@
     animation: none;
   }
 }
+
+/*
+ * Sprint 129: printing shows only the page — payslips, invoices, posters — never the app around it (the menus,
+ * the top bar, page tabs, the menu bar on phones, Ask WURK, pop-ups and messages).
+ */
+@media print {
+  .wurk-sidebar,
+  [data-app-chrome],
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  #main {
+    padding: 0 !important;
+  }
+}

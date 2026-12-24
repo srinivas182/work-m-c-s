@@ -29,6 +29,7 @@ use Wurk\Crm\Reports\LeadsSection;
 use Wurk\Crm\Search\LeadSearch;
 use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\Contacts;
+use Wurk\Crm\Support\CrmMenuCounts;
 use Wurk\Crm\Support\Leads;
 use Wurk\Crm\Support\LeadsGetStarted;
 use Wurk\Crm\Support\MarketingAudiences;
@@ -43,6 +44,7 @@ use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -54,6 +56,7 @@ final class CrmServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
+        $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => CrmMenuCounts::register($c)); // 129: new leads and customers in the menu
         // 128.2: search across everything — this module's records in the top bar.
         $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
             $s->register('business', 'Leads', 45, fn (string $q, Request $r): array => app(LeadSearch::class)($q, $r));
