@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Inertia\Middleware;
 use Symfony\Component\HttpFoundation\Response;
 use Wurk\Identity\Models\Identity;
@@ -79,6 +80,13 @@ final class HandleInertiaRequests extends Middleware
                 $request->user() === null || Surface::of($request) === Surface::PORTAL => null,
                 app(TenantContext::class)->has() => route('tenant.search', [], false),
                 strtolower($request->getHost()) === strtolower((string) config('wurk.domains.admin')) => route('admin.search', [], false),
+                default => null,
+            },
+            // Sprint 127: measuring ease — "Was that easy?" after a key task, where to send speed signals, the SUS survey.
+            'ux' => fn () => match (true) {
+                $request->user() === null || Surface::of($request) === Surface::PORTAL => null,
+                ($u = $request->attributes->get('wurk.ux')) instanceof \Closure => $u(),
+                strtolower($request->getHost()) === strtolower((string) config('wurk.domains.admin')) && Route::has('admin.ux.signals') => ['task' => null, 'signals_url' => route('admin.ux.signals', [], false), 'sus' => false],
                 default => null,
             },
             // "Contact support" in a business's back office (Sprint 16.3).
