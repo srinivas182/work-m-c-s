@@ -86,7 +86,7 @@ return [
             'admin', 'api', 'app', 'assets', 'auth', 'billing', 'blog', 'cdn', 'dashboard', 'docs',
             '.well-known', 'robots.txt', 'help', 'login', 'logout', 'mail', 'my', 'agent', 'partners', 'register', 'signup', 'static',
             'status', 'support', 'i18n', 'www', 'wurk', 'sign-in', 'sign-out', 'account', 'businesses',
-            'forgot-password', 'mfa', 'health', 'build', 'storage', 'invitations', '_blocks', 'templates', 'forms', 'settings', 'webhooks', 'whatsapp', 'signup', 'oauth',
+            'forgot-password', 'secure-account', 'mfa', 'health', 'build', 'storage', 'invitations', '_blocks', 'templates', 'forms', 'settings', 'webhooks', 'whatsapp', 'signup', 'oauth',
             'pay',
             'payments',
             'origin', 'sites', 'files', 'staging', // the cloud's own addresses (Sprint 17)
