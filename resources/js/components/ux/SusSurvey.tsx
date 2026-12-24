@@ -53,7 +53,7 @@ export default function SusSurvey({ url }: { url: string }) {
     <>
       <section
         aria-label={__('Quick survey')}
-        className="border-border bg-surface-raised fixed right-3 bottom-20 z-40 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border p-4 shadow-lg md:right-6 md:bottom-6"
+        className="border-border bg-surface-raised fixed inset-x-3 top-16 z-40 rounded-2xl border p-4 shadow-lg md:inset-x-auto md:top-auto md:bottom-6 md:left-1/2 md:w-[22rem] md:-translate-x-1/2"
       >
         <button
           type="button"

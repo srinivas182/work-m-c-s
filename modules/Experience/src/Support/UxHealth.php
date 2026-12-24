@@ -36,7 +36,10 @@ final class UxHealth
         $withTime = array_filter($tasks, fn ($t) => $t['within'] !== null);
         $within = $withTime === [] ? null : (int) round(array_sum(array_column($withTime, 'within')) / count($withTime));
         $tickets = DB::table('support_tickets')->where('created_at', '>=', $since)->count();
-        $weekly = DB::table('ux_active_days')->where('day', '>=', CarbonImmutable::now()->subDays(7)->toDateString())->distinct()->count('tenant_id');
+        // Only once a full week has been counted: a week that started today would read as nobody active.
+        $counting = DB::table('ux_active_days')->min('day');
+        $weekly = $counting !== null && $counting <= CarbonImmutable::now()->subDays(7)->toDateString()
+            ? DB::table('ux_active_days')->where('day', '>=', CarbonImmutable::now()->subDays(7)->toDateString())->distinct()->count('tenant_id') : null;
 
         $kpis = [
             $this->kpi('ease', 'Ease after key tasks', $ease === null ? null : $ease.' / 5', $ease, '≥ 4.5 / 5', fn ($v) => $v >= 4.5, fn ($v) => $v >= 4.0, $rated.' answers'),
@@ -45,7 +48,7 @@ final class UxHealth
             $this->kpi('sus', 'SUS survey score', $sus['score'] === null ? null : (string) $sus['score'], $sus['score'], '≥ 80', fn ($v) => $v >= 80, fn ($v) => $v >= 68, $sus['count'].' answers'),
             $this->kpi('dead', 'Saves that came back with a problem', $dead['rate'] === null ? null : $dead['rate'].'%', $dead['rate'], '< 5%', fn ($v) => $v < 5, fn ($v) => $v < 10, $dead['crashes'].' screens crashed'),
             $this->kpi('tickets', 'Support tickets per 100 businesses', $active > 0 ? (string) round($tickets / $active * 100, 1) : null, $active > 0 ? $tickets / $active * 100 : null, '< 5 a month', fn ($v) => $v < 5, fn ($v) => $v < 10, $tickets.' tickets, '.$active.' businesses'),
-            $this->kpi('weekly', 'Businesses active this week', $active > 0 ? round($weekly / $active * 100).'%' : null, $active > 0 ? $weekly / $active * 100 : null, '≥ 80%', fn ($v) => $v >= 80, fn ($v) => $v >= 60, $weekly.' of '.$active),
+            $this->kpi('weekly', 'Businesses active this week', $active > 0 && $weekly !== null ? round($weekly / $active * 100).'%' : null, $active > 0 && $weekly !== null ? $weekly / $active * 100 : null, '≥ 80%', fn ($v) => $v >= 80, fn ($v) => $v >= 60, $weekly === null ? 'counts once a full week has been seen' : $weekly.' of '.$active),
             $this->kpi('load', 'Page shows on a phone (75% of visits)', $speed['load'] === null ? null : self::ms($speed['load']), $speed['load'], '< 2.5 s', fn ($v) => $v < 2500, fn ($v) => $v < 4000, 'first page of a visit'),
             $this->kpi('nav', 'Next page on a phone (75% of moves)', $speed['nav'] === null ? null : self::ms($speed['nav']), $speed['nav'], '< 1 s', fn ($v) => $v < 1000, fn ($v) => $v < 2000, 'moving between pages'),
             $this->kpi('tap', 'Tap gets an answer on a phone (75%)', $speed['tap'] === null ? null : self::ms($speed['tap']), $speed['tap'], '< 0.2 s', fn ($v) => $v < 200, fn ($v) => $v < 500, 'slowest tap on each page'),

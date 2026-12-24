@@ -136,3 +136,13 @@ it('shows HQ each KPI against its target — and says when there is not enough d
 it('keeps UX health to staff who may see it', function () {
     $this->actingAs($this->staffWithRole('support', 'help@wurk.co.za'))->get($this->admin('/ux-health'))->assertForbidden();
 });
+
+it('waits for a full week before saying how many businesses were active', function () {
+    DB::table('tenants')->update(['status' => 'active']);
+    DB::table('ux_active_days')->insert(['tenant_id' => $this->glow->id, 'day' => now()->toDateString(), 'module' => 'money']);
+    expect(collect(app(UxHealth::class)->summary()['kpis'])->keyBy('key')['weekly']['status'])->toBe('none');
+
+    DB::table('ux_active_days')->insert(['tenant_id' => $this->glow->id, 'day' => now()->subDays(8)->toDateString(), 'module' => 'money']);
+    $weekly = collect(app(UxHealth::class)->summary()['kpis'])->keyBy('key')['weekly'];
+    expect($weekly['value'])->toBe('100%')->and($weekly['status'])->toBe('good');
+});
