@@ -29,6 +29,7 @@ use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\ContactImport;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Phone;
+use Wurk\Platform\Support\Undo;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -212,7 +213,7 @@ final class ContactsController
         $c->delete();
         $this->audit->record('contacts.deleted', 'contact', $c->id, ['erase_after_days' => 30]);
 
-        return redirect()->route('tenant.contacts')->with('status', "{$c->name} deleted. You can restore them from Recently deleted for 30 days — after that their details are erased.");
+        return redirect()->route('tenant.contacts')->with('status', "{$c->name} deleted. Their details are erased after 30 days.")->with('undo', Undo::restore('customers', $c->id)); // 128.4
     }
 
     public function merge(Request $request, string $contact): RedirectResponse

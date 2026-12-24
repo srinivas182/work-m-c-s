@@ -69,7 +69,8 @@ final class HandleInertiaRequests extends Middleware
             'i18n' => fn () => ['locale' => app()->getLocale(), 'languages' => Locales::offered()],
             'currency' => fn () => Money::business()->toArray(), // 25.1b: how the business's money is written
             'lite' => fn () => ['on' => Lite::on($request), 'choice' => in_array($request->cookie(Lite::COOKIE), ['on', 'off'], true) ? $request->cookie(Lite::COOKIE) : 'auto'], // 24.4
-            'flash' => fn () => ['status' => self::translated($request->session()->get('status')), 'warning' => self::translated($request->session()->get('warning'))],
+            'flash' => fn () => ['status' => self::translated($request->session()->get('status')), 'warning' => self::translated($request->session()->get('warning')),
+                'undo' => is_array($u = $request->session()->get('undo')) && is_string($u['url'] ?? null) ? ['url' => $u['url']] : null], // 128.4
             // A page-wide notice a module attached to this request (e.g. Billing's payment reminder).
             'banner' => fn () => $request->attributes->get('wurk.banner'),
             // "Ask WURK" in a business's back office (Sprint 16.2), when on.

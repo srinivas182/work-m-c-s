@@ -18,6 +18,7 @@ use Wurk\Ai\Contracts\AiActionRefused;
 use Wurk\Ai\Contracts\AiActions;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Plans\Contracts\Entitlements;
+use Wurk\Platform\Support\Undo;
 use Wurk\Shipping\Contracts\Couriers;
 use Wurk\Shop\Models\Product;
 use Wurk\Shop\Models\ShopCategory;
@@ -209,9 +210,9 @@ final class ProductsController
 
     public function destroy(string $product): RedirectResponse
     {
-        app(DeletedCatalog::class)->deleteProduct(Product::query()->whereKey($product)->firstOrFail());
+        app(DeletedCatalog::class)->deleteProduct($p = Product::query()->whereKey($product)->firstOrFail());
 
-        return back()->with('status', 'Product deleted. You can restore it from Recently deleted for 30 days.');
+        return back()->with('status', 'Product deleted.')->with('undo', Undo::restore('products', $p->id)); // 128.4: Undo, not "Are you sure?"
     }
 
     public function addCategory(Request $request): RedirectResponse

@@ -8,6 +8,7 @@ import { type Trend, TrendPanel, showTrend } from '@/components/TrendPanel';
 import AppShell from '@/layouts/AppShell';
 import ReadyCard, { type ReadyStep } from '../components/ReadyCard';
 import { __ } from '@/i18n';
+import { MainAction } from '@/components/page-kit/MainAction';
 
 interface Tile {
   key: string;
@@ -114,6 +115,7 @@ export default function Workspace({
   trends = [],
   days = 30,
   report = null,
+  focus = null,
 }: {
   business: { name: string; handle: string };
   tiles?: Tile[];
@@ -122,7 +124,9 @@ export default function Workspace({
   trends?: Trend[];
   days?: number;
   report?: string | null;
+  focus?: { focus: string; actions: { label: string; href: string }[] } | null;
 }) {
+  const [first, ...more] = focus?.actions ?? [];
   // 125.2: one line that says how the month went, in the owner's words.
   const summary = trends
     .map((t) => `${showTrend(t, t.total)} ${t.label.toLowerCase()}`)
@@ -137,7 +141,23 @@ export default function Workspace({
           description={
             summary ? __('Last :days days: :summary', { days: String(days), summary }) : undefined
           }
+          actions={
+            first ? (
+              <div className="hidden flex-wrap gap-2 md:flex">
+                <Button asChild>
+                  <Link href={first.href}>{first.label}</Link>
+                </Button>
+                {more.map((a) => (
+                  <Button key={a.href} variant="secondary" asChild>
+                    <Link href={a.href}>{a.label}</Link>
+                  </Button>
+                ))}
+              </div>
+            ) : undefined
+          }
         />
+        {/* 128.4: the main job for this kind of business, one thumb away on phones. */}
+        {first && <MainAction label={first.label} href={first.href} />}
         <TrendPanel
           trends={trends}
           days={days}

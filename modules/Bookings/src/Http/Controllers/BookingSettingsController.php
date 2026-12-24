@@ -33,6 +33,7 @@ use Wurk\Bookings\Support\MeetingLinks;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Messaging\Contracts\ProviderCredentials;
 use Wurk\Payments\Contracts\BusinessPayments;
+use Wurk\Platform\Support\Undo;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -90,7 +91,8 @@ final class BookingSettingsController
         $model->delete();
         $this->audit->record('bookings.service_deleted', 'service', $model->id, ['name' => $model->name]);
 
-        return back()->with('status', "“{$model->name}” deleted. Bookings already made for it stay; you can restore it from Recently deleted for 30 days.");
+        // 128.4: no "Are you sure?" — the message carries an Undo.
+        return back()->with('status', "“{$model->name}” deleted. Bookings already made for it stay.")->with('undo', Undo::restore('services', $model->id));
     }
 
     public function saveService(Request $request, ?string $service = null): RedirectResponse

@@ -289,14 +289,7 @@ export default function Contact({
                 variant="ghost"
                 size="sm"
                 className="text-danger-11 justify-self-start"
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      `Delete ${c.name}? You can restore them for 30 days; after that their details are erased.`,
-                    )
-                  )
-                    router.delete(window.location.pathname);
-                }}
+                onClick={() => router.delete(window.location.pathname)} // 128.4: the message offers Undo
               >
                 {__('Delete customer')}
               </Button>
