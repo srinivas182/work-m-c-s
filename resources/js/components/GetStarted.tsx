@@ -15,8 +15,8 @@ interface Started {
  * next step to do is picked out; the owner can put it away (for them, in this business).
  */
 export function GetStarted() {
-  const { started = null, search = null } = usePage<{
-    started?: Started | null;
+  const { getStarted: started = null, search = null } = usePage<{
+    getStarted?: Started | null;
     search?: string | null;
   }>().props;
   // Beside the business's search: /{handle}/_search → /{handle}/ux/started/dismiss.
@@ -25,7 +25,7 @@ export function GetStarted() {
       ? search.replace(/\/_search$/, '/ux/started/dismiss')
       : null;
   const [busy, setBusy] = useState(false);
-  if (!started) return null;
+  if (!started || !Array.isArray(started.steps)) return null;
   const total = started.steps.length;
   const next = started.steps.findIndex((s) => !s.done);
   return (

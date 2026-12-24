@@ -48,21 +48,21 @@ beforeEach(function () {
 
 it('shows "Get started with money" on its pages until each step is done, ticking them off from what really happened', function () {
     $this->actingAs($this->owner)->get($this->base.'/money/expenses')->assertInertia(fn (Assert $p) => $p
-        ->where('started.module', 'money')->where('started.title', 'Get started with money')->where('started.done', 0)->has('started.steps', 3)
-        ->where('started.steps.0.url', fn ($u) => str_ends_with((string) $u, '/glow-salon/money/owed')));
+        ->where('getStarted.module', 'money')->where('getStarted.title', 'Get started with money')->where('getStarted.done', 0)->has('getStarted.steps', 3)
+        ->where('getStarted.steps.0.url', fn ($u) => str_ends_with((string) $u, '/glow-salon/money/owed')));
     ($this->in)(fn () => Expense::query()->create(['spent_on' => now()->toDateString(), 'amount_cents' => 35000, 'category' => 'rent']));
     $this->actingAs($this->owner)->get($this->base.'/money/owed')->assertInertia(fn (Assert $p) => $p
-        ->where('started.done', 1)->where('started.steps.1.done', true)->where('started.steps.0.done', false));
+        ->where('getStarted.done', 1)->where('getStarted.steps.1.done', true)->where('getStarted.steps.0.done', false));
 
     // Other pages don't carry it, and staff who can't do the work never see it.
-    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p->where('started', null));
-    $this->actingAs($this->staff)->get($this->base.'/today')->assertInertia(fn (Assert $p) => $p->where('started', null));
+    $this->actingAs($this->owner)->get($this->base)->assertInertia(fn (Assert $p) => $p->where('getStarted', null));
+    $this->actingAs($this->staff)->get($this->base.'/today')->assertInertia(fn (Assert $p) => $p->where('getStarted', null));
 });
 
 it('lets each person put a checklist away, for them only', function () {
     $this->actingAs($this->owner)->post($this->base.'/ux/started/dismiss', ['module' => 'money'])->assertRedirect();
-    $this->actingAs($this->owner)->get($this->base.'/money/expenses')->assertInertia(fn (Assert $p) => $p->where('started', null));
-    $this->actingAs($this->partner)->get($this->base.'/money/expenses')->assertInertia(fn (Assert $p) => $p->where('started.module', 'money'));
+    $this->actingAs($this->owner)->get($this->base.'/money/expenses')->assertInertia(fn (Assert $p) => $p->where('getStarted', null));
+    $this->actingAs($this->partner)->get($this->base.'/money/expenses')->assertInertia(fn (Assert $p) => $p->where('getStarted.module', 'money'));
     $this->actingAs($this->owner)->post($this->base.'/ux/started/dismiss', ['module' => 'made-up'])->assertStatus(422);
 });
 
@@ -83,5 +83,5 @@ it('is done when every step is', function () {
         CashUp::query()->create(['day' => now()->toDateString(), 'expected' => ['cash' => 0, 'card_machine' => 0, 'qr' => 0], 'counted' => ['cash' => 0, 'card_machine' => 0, 'qr' => 0],
             'difference_cents' => 0, 'status' => 'closed', 'counted_by' => 'x', 'counted_by_name' => 'Zodwa']);
     });
-    $this->actingAs($this->owner)->get($this->base.'/money/expenses')->assertInertia(fn (Assert $p) => $p->where('started', null));
+    $this->actingAs($this->owner)->get($this->base.'/money/expenses')->assertInertia(fn (Assert $p) => $p->where('getStarted', null));
 });
