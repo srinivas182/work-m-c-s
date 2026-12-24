@@ -1,6 +1,6 @@
 import { Head, Link, router } from '@inertiajs/react';
 import { Sun } from 'lucide-react';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Badge } from '@/design-system/components/badge';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
@@ -42,6 +42,50 @@ interface Props {
   week?: Trend[];
 }
 
+/** 129: the longer lists of things to do (set-up steps, quick wins, money to find); the rest is "your day". */
+const TODO = ['ready', 'quick_wins', 'money_finders', 'wurk_results'];
+
+/** One card on Today. A long list shows its first few, with "Show all". */
+function SectionCard({
+  s,
+  render,
+  limit,
+}: {
+  s: Section;
+  render: (item: Item) => ReactNode;
+  limit?: number;
+}) {
+  const [all, setAll] = useState(false);
+  const shown = limit && !all ? s.items.slice(0, limit) : s.items;
+  const hidden = s.items.length - shown.length;
+  return (
+    <Card className="h-full">
+      <CardHeader className="flex flex-row items-center justify-between gap-3">
+        <CardTitle>{s.title}</CardTitle>
+        {s.link && (
+          <Link href={s.link.url} className="text-sm font-medium underline">
+            {s.link.label}
+          </Link>
+        )}
+      </CardHeader>
+      <CardContent>
+        {s.items.length === 0 ? (
+          <p className="text-fg-muted text-sm">{s.empty}</p>
+        ) : (
+          <ul className="divide-border grid divide-y" aria-label={s.title}>
+            {shown.map(render)}
+          </ul>
+        )}
+        {hidden > 0 && (
+          <Button variant="ghost" size="sm" className="mt-2" onClick={() => setAll(true)}>
+            {__('Show all :n', { n: String(s.items.length) })}
+          </Button>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 const variant = (tone: Action['tone']) =>
   tone === 'primary' ? 'primary' : tone === 'danger' ? 'ghost' : 'secondary';
 
@@ -70,6 +114,45 @@ export default function Today({ date, sections, week = [] }: Props) {
     });
   };
 
+  const renderItem = (item: Item) => (
+    <li key={item.id} className="grid gap-3 py-3 first:pt-0 last:pb-0">
+      <div className="flex items-start gap-3">
+        {item.time && <span className="w-12 shrink-0 font-semibold tabular-nums">{item.time}</span>}
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">
+            {item.url ? (
+              <Link href={item.url} className="underline-offset-2 hover:underline">
+                {item.title}
+              </Link>
+            ) : (
+              item.title
+            )}
+          </p>
+          {item.detail && <p className="text-fg-muted text-sm">{item.detail}</p>}
+        </div>
+        {item.badge && <Badge>{item.badge}</Badge>}
+      </div>
+      {item.actions.length > 0 && (
+        <div className="flex flex-wrap gap-2">
+          {item.actions.map((a, i) => (
+            <Button
+              key={i}
+              size="sm"
+              variant={variant(a.tone)}
+              disabled={busy !== null}
+              aria-label={`${a.label}: ${item.title}`}
+              onClick={() => run(`${item.id}:${i}`, a)}
+            >
+              {a.label}
+            </Button>
+          ))}
+        </div>
+      )}
+    </li>
+  );
+  const day = sections.filter((x) => !TODO.includes(x.key));
+  const todo = sections.filter((x) => TODO.includes(x.key));
+
   return (
     <AppShell title={__('Today')}>
       <Head title={__('Today')} />
@@ -92,71 +175,22 @@ export default function Today({ date, sections, week = [] }: Props) {
             description={__('Your bookings, chats and orders show here when there are some.')}
           />
         )}
-        <div className="grid items-start gap-6 lg:grid-cols-2 2xl:grid-cols-3">
-          {sections.map((s) => (
-            <Card key={s.key}>
-              <CardHeader className="flex flex-row items-center justify-between gap-3">
-                <CardTitle>{s.title}</CardTitle>
-                {s.link && (
-                  <Link href={s.link.url} className="text-sm font-medium underline">
-                    {s.link.label}
-                  </Link>
-                )}
-              </CardHeader>
-              <CardContent>
-                {s.items.length === 0 ? (
-                  <p className="text-fg-muted text-sm">{s.empty}</p>
-                ) : (
-                  <ul className="divide-border grid divide-y" aria-label={s.title}>
-                    {s.items.map((item) => (
-                      <li key={item.id} className="grid gap-3 py-3 first:pt-0 last:pb-0">
-                        <div className="flex items-start gap-3">
-                          {item.time && (
-                            <span className="w-12 shrink-0 font-semibold tabular-nums">
-                              {item.time}
-                            </span>
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <p className="font-medium">
-                              {item.url ? (
-                                <Link
-                                  href={item.url}
-                                  className="underline-offset-2 hover:underline"
-                                >
-                                  {item.title}
-                                </Link>
-                              ) : (
-                                item.title
-                              )}
-                            </p>
-                            {item.detail && <p className="text-fg-muted text-sm">{item.detail}</p>}
-                          </div>
-                          {item.badge && <Badge>{item.badge}</Badge>}
-                        </div>
-                        {item.actions.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
-                            {item.actions.map((a, i) => (
-                              <Button
-                                key={i}
-                                size="sm"
-                                variant={variant(a.tone)}
-                                disabled={busy !== null}
-                                aria-label={`${a.label}: ${item.title}`}
-                                onClick={() => run(`${item.id}:${i}`, a)}
-                              >
-                                {a.label}
-                              </Button>
-                            ))}
-                          </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        {/* 129: your day first — short status cards in even rows — then the longer to-do lists side by side, each
+            showing its next few steps (the rest one tap away), so the page scans at a glance. */}
+        {day.length > 0 && (
+          <section aria-label={__('Your day')} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {day.map((s) => (
+              <SectionCard key={s.key} s={s} render={renderItem} />
+            ))}
+          </section>
+        )}
+        {todo.length > 0 && (
+          <section aria-label={__('To do')} className="grid items-start gap-4 lg:grid-cols-2">
+            {todo.map((s) => (
+              <SectionCard key={s.key} s={s} render={renderItem} limit={3} />
+            ))}
+          </section>
+        )}
       </div>
     </AppShell>
   );

@@ -15,6 +15,7 @@ use Wurk\Platform\Contracts\DashboardTiles;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\ReadySteps;
+use Wurk\Tenancy\Contracts\CustomDomains;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /** The business home: trends, tiles, what needs the owner now and getting ready (13.9a, 26.3, 115.1, 125.2). */
@@ -41,7 +42,21 @@ final class WorkspaceController
             'days' => $days,
             'report' => $this->report($tenant->handle(), $tenant->timezone(), $days),
             'focus' => $focus,
+            'website' => $this->website($tenant->handle()), // 129: View website / Copy link
         ]);
+    }
+
+    /** 129: the business's website address — its own domain when that's its main address, else its WURK address. */
+    private function website(string $handle): ?string
+    {
+        if (! Gate::allows('use-module', 'website')) {
+            return null;
+        }
+        $scheme = parse_url((string) config('app.url'), PHP_URL_SCHEME) ?: 'https';
+        $own = collect(app(CustomDomains::class)->list())->first(fn (array $d) => $d['primary'] && $d['status'] === 'active');
+        $host = $own['host'] ?? $handle.'.'.config('wurk.domains.root');
+
+        return $scheme.'://'.$host;
     }
 
     /** Reports for the same days, when this person may see them (else null, and the home shows no link). */

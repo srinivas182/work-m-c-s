@@ -30,6 +30,7 @@ export function GetStarted() {
   const next = started.steps.findIndex((s) => !s.done);
   return (
     <section
+      data-app-chrome
       aria-labelledby="get-started-title"
       className="border-border bg-surface mb-6 rounded-2xl border p-4 shadow-xs sm:p-5"
     >

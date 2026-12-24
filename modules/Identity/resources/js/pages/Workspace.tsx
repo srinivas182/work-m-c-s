@@ -1,5 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { ChevronRight, CircleCheck, Rocket } from 'lucide-react';
+import { Check, ChevronRight, CircleCheck, Copy, ExternalLink, Globe, Rocket } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
@@ -107,6 +107,43 @@ function NeedsYouNow({ needs }: { needs: Need[] }) {
   );
 }
 
+/** 129: the business's website, one tap away from home — open it, or copy its link to share. */
+function WebsiteLink({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+  const host = url.replace(/^https?:\/\//, '');
+  return (
+    <div className="border-border bg-surface -mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border px-4 py-2.5 text-sm">
+      <Globe aria-hidden className="text-fg-muted size-4 shrink-0" />
+      <span className="text-fg-muted">{__('Your website')}</span>
+      <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{host}</span>
+      <span className="ml-auto flex flex-wrap gap-2">
+        <Button size="sm" variant="secondary" asChild>
+          <a href={url} target="_blank" rel="noopener">
+            <ExternalLink aria-hidden /> {__('View website')}
+            <span className="sr-only">{__('(opens in a new tab)')}</span>
+          </a>
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
+            void navigator.clipboard?.writeText(url).then(() => {
+              setCopied(true);
+              window.setTimeout(() => setCopied(false), 2000);
+            });
+          }}
+        >
+          {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
+          {copied ? __('Copied') : __('Copy link')}
+        </Button>
+        <span role="status" className="sr-only">
+          {copied ? __('Website link copied') : ''}
+        </span>
+      </span>
+    </div>
+  );
+}
+
 export default function Workspace({
   business,
   tiles = [],
@@ -116,6 +153,7 @@ export default function Workspace({
   days = 30,
   report = null,
   focus = null,
+  website = null,
 }: {
   business: { name: string; handle: string };
   tiles?: Tile[];
@@ -125,6 +163,7 @@ export default function Workspace({
   days?: number;
   report?: string | null;
   focus?: { focus: string; actions: { label: string; href: string }[] } | null;
+  website?: string | null;
 }) {
   const [first, ...more] = focus?.actions ?? [];
   // 125.2: one line that says how the month went, in the owner's words.
@@ -156,6 +195,7 @@ export default function Workspace({
             ) : undefined
           }
         />
+        {website && <WebsiteLink url={website} />}
         {/* 128.4: the main job for this kind of business, one thumb away on phones. */}
         {first && <MainAction label={first.label} href={first.href} />}
         <TrendPanel

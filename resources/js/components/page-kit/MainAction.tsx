@@ -40,13 +40,14 @@ export function MainAction({ label, href, target, onClick, icon: Icon = Plus }: 
   );
   if (href)
     return (
-      <Link href={href} className={cls}>
+      <Link data-app-chrome href={href} className={cls}>
         {body}
       </Link>
     );
   return (
     <button
       type="button"
+      data-app-chrome
       className={cls}
       onClick={() => {
         onClick?.();

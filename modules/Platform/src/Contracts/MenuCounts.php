@@ -14,6 +14,18 @@ interface MenuCounts
     /** @param  \Closure(): int  $count */
     public function register(string $route, \Closure $count): void;
 
+    /**
+     * 129: "new since you last looked" — leads or customers added since this person last opened that item (a week,
+     * the first time). Opening the item clears it. @param \Closure(\Carbon\CarbonImmutable): int $count given the moment they last looked
+     */
+    public function registerNew(string $route, \Closure $count): void;
+
+    /** 129: this person has just opened the item (the menu calls it for the page being shown). */
+    public function seen(string $route): void;
+
+    /** A first look counts what came in over this many days. */
+    public const FIRST_LOOK_DAYS = 7;
+
     /** The count for a menu item, or null when there's none (or it's 0, or it failed: a count never breaks the menu). */
     public function for(string $route): ?int;
 }

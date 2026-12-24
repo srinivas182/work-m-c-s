@@ -126,6 +126,9 @@ final class NavigationBuilder
                     continue;
                 }
                 $routes[count($items)] = $entry['route'];
+                if ($request->isMethod('GET') && $request->routeIs($entry['route'])) {
+                    $this->app->make(MenuCounts::class)->seen($entry['route']); // 129: opening it clears its "new" count
+                }
                 $items[] = new NavigationItem(
                     label: __($entry['label']), // the person's language (24.1)
                     href: $href,

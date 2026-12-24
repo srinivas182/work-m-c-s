@@ -30,7 +30,9 @@ final class MyShiftsController
             'shifts' => array_map(fn (array $s) => [...$s, 'label' => CarbonImmutable::parse($s['on'], $tz)->format('D j M')], $this->roster->shifts($monday, $monday->addWeeks(2), $me['id'])),
             'requests' => $this->roster->requests($me['id']),
             'others' => $others,
-            'clockedIn' => $this->clock->open($me['id']),
+            // 129: one clock-in time everywhere — in the business's time, as the message and Today say it.
+            'clockedIn' => ($open = $this->clock->open($me['id'])) === null ? null
+                : [...$open, 'time' => CarbonImmutable::parse($open['in_at'])->setTimezone($tz)->format('H:i')],
             'check' => $this->clock->settings()['clock_check'],
         ]);
     }

@@ -317,7 +317,8 @@
   }
   @media (width < 48rem) {
     html {
-      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+      /* 129: and of the floating buttons above it (Ask WURK, the page's main action): 5rem up, 3rem tall. */
+      scroll-padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
     }
   }
 
@@ -400,5 +401,24 @@
 @media (prefers-reduced-motion: reduce) {
   .wurk-boot-mark {
     animation: none;
+  }
+}
+
+/*
+ * Sprint 129: printing shows only the page — payslips, invoices, posters — never the app around it (the menus,
+ * the top bar, page tabs, the menu bar on phones, Ask WURK, pop-ups and messages).
+ */
+@media print {
+  .wurk-sidebar,
+  [data-app-chrome],
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  #main {
+    padding: 0 !important;
   }
 }

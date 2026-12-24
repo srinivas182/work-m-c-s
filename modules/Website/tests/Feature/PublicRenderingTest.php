@@ -56,6 +56,19 @@ it('answers 404 for unknown businesses and pages', function () {
     $this->get($this->site.'no-such-page')->assertNotFound();
 });
 
+it('sends /contact to the page with the contact details when the design has no contact page (129)', function () {
+    Process::fake(['*' => Process::result(output: json_encode(['html' => '<h1>Hi</h1>']))]);
+    $this->ctx->run($this->glow, function () {
+        foreach (Page::query()->get() as $p) {
+            app(Pages::class)->publish($p, null, null);
+        }
+        Page::query()->where('slug', 'contact')->update(['slug' => 'reach-us']); // as if the design had no page called "contact"
+    });
+    $to = $this->get($this->site.'contact')->assertRedirect()->headers->get('Location');
+    expect($to)->toEndWith('#contact');
+    $this->get($this->site.'no-such-page')->assertNotFound(); // other unknown pages still say so
+});
+
 it('keeps the publishing request’s business context after a render runs inline (sync queue)', function () {
     Process::fake(['*' => Process::result(output: json_encode(['html' => '<h1>Hi</h1>']))]);
     $this->ctx->run($this->glow, function () {
