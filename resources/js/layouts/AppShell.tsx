@@ -680,8 +680,39 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
       </Sheet>
 
       <Toaster theme={resolved} />
+      <UxQuestion />
     </TooltipProvider>
   );
+}
+
+const TaskRating = lazy(() => import('@/components/ux/TaskRating'));
+const SusSurvey = lazy(() => import('@/components/ux/SusSurvey'));
+
+/** Sprint 127: "Was that easy?" after a key task, or the SUS survey once — one question at a time, loaded only then. */
+function UxQuestion() {
+  const { props } = usePage<{
+    ux?: {
+      task?: { id: string; label: string; ask: boolean } | null;
+      sus?: boolean;
+      sus_url?: string;
+    } | null;
+  }>();
+  const ux = props.ux;
+  if (ux?.task?.ask) {
+    return (
+      <Suspense fallback={null}>
+        <TaskRating key={ux.task.id} task={ux.task} />
+      </Suspense>
+    );
+  }
+  if (ux?.sus && ux.sus_url) {
+    return (
+      <Suspense fallback={null}>
+        <SusSurvey url={ux.sus_url} />
+      </Suspense>
+    );
+  }
+  return null;
 }
 
 /** Sprint 102: the thank-you pop-ups for owners' ideas, when this person has one to see. */

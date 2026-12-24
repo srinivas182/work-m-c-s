@@ -1,0 +1,13 @@
+{
+    "name": "Experience",
+    "key": "experience",
+    "version": "0.1.0",
+    "description": "Measuring how easy WURK is to use (Sprint 127): a one-tap \"Was this easy?\" after key tasks with the time they took, phone speed and dead ends from real visits, a SUS survey once per owner, timed task tests, and HQ's UX health page that sets each KPI against its target. First-party, no outside scripts, no personal details kept.",
+    "core": true,
+    "depends_on": [
+        "platform",
+        "tenancy",
+        "identity",
+        "access"
+    ]
+}

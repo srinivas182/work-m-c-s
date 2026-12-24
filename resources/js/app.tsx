@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import type { ComponentType } from 'react';
 import { type Currency, setCurrency } from '@/i18n';
 import { startNeverSilent } from '@/lib/never-silent';
+import { signal, startUx } from '@/lib/ux';
 import { reportCrash, watchForErrors } from '@/lib/recent-error';
 import { resolvePage } from '@/lib/resolve-page';
 import { startLite } from '@/lite';
@@ -26,6 +27,7 @@ void createInertiaApp({
     startLite(); // lite mode and the data counter (24.4)
     startOffline(); // saved now, sent later (24.5)
     startNeverSilent(); // 115.3: nothing fails without a word (after the outbox, which may keep it)
+    startUx(props.initialPage.props); // 127: speed, saves and crashes from real visits; how long key tasks took
     // Money is written in the business's currency (25.1b): each page carries it.
     const currencyOf = (p: { props: Record<string, unknown> }) =>
       p.props.currency as Currency | null;
@@ -35,6 +37,7 @@ void createInertiaApp({
     // Sprint 113: and says so — React empties the screen after such a crash, which looked like a blank page.
     const onUncaughtError = (error: unknown) => {
       if (error instanceof Error) reportCrash(error.message, error.stack, 'render');
+      signal('crash');
       console.error(error);
       showCrashNotice(el);
     };
