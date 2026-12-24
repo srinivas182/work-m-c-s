@@ -731,7 +731,10 @@ export default function Products({
           )}
           actions={
             editing ? undefined : (
-              <Button onClick={() => setEditing('new')}>{__('Add a product')}</Button>
+              // 128.4: on phones the same button sits at thumb reach (MainAction), so it's shown here from tablets up.
+              <Button className="hidden md:inline-flex" onClick={() => setEditing('new')}>
+                {__('Add a product')}
+              </Button>
             )
           }
         />

@@ -96,7 +96,7 @@ export default function Board({
                     {mine ? __('All jobs') : __('My jobs')}
                   </Link>
                 </Button>
-                <Button asChild>
+                <Button asChild className="hidden md:inline-flex">
                   <Link href={`${base()}/new`}>
                     <Plus /> {__('New job')}
                   </Link>
