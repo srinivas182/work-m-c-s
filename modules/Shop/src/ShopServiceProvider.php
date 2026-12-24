@@ -29,6 +29,7 @@ use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\CounterStock;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
@@ -72,6 +73,7 @@ use Wurk\Shop\Support\OrderPayments;
 use Wurk\Shop\Support\OrderStatusChanged;
 use Wurk\Shop\Support\ShopCatalog;
 use Wurk\Shop\Support\ShopCounterStock;
+use Wurk\Shop\Support\ShopGetStarted;
 use Wurk\Shop\Support\StockKeeping;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
@@ -87,6 +89,7 @@ final class ShopServiceProvider extends ModuleServiceProvider
             $s->register('business', 'Orders', 30, fn (string $q, Request $r): array => app(ShopSearch::class)->orders($q, $r));
             $s->register('business', 'Products', 50, fn (string $q, Request $r): array => app(ShopSearch::class)->products($q, $r));
         });
+        $this->callAfterResolving(GetStarted::class, fn (GetStarted $g) => ShopGetStarted::register($g)); // 128.3: "Get started" on this module's pages
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void {
             foreach (OrderUpdateMail::definitions() as $key => $def) {
                 $t->define($key, $def); // Settings → Messages to customers

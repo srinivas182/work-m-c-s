@@ -12,6 +12,7 @@ Route::tenant(function (): void {
         Route::post('/rate', [ExperienceController::class, 'rate'])->middleware('throttle:60,1,ux-rate')->name('rate');
         Route::post('/signals', [ExperienceController::class, 'signals'])->middleware('throttle:30,1,ux-signals')->name('signals');
         Route::post('/survey', [ExperienceController::class, 'survey'])->middleware('throttle:10,60,ux-survey')->name('survey');
+        Route::post('/started/dismiss', [ExperienceController::class, 'dismissStarted'])->middleware('throttle:30,1,ux-started')->name('started.dismiss'); // 128.3
     });
 });
 

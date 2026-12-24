@@ -10,6 +10,7 @@ use Inertia\Middleware;
 use Symfony\Component\HttpFoundation\Response;
 use Wurk\Identity\Models\Identity;
 use Wurk\Identity\Support\Surface;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\PublicBrand;
 use Wurk\Platform\I18n\Lite;
 use Wurk\Platform\I18n\Locales;
@@ -75,6 +76,9 @@ final class HandleInertiaRequests extends Middleware
             'assistant' => fn () => $request->attributes->get('wurk.assistant'),
             // Sprint 102: thank-you pop-ups for owners' ideas, looked up only when the page renders.
             'notices' => fn () => ($n = $request->attributes->get('wurk.notices')) instanceof \Closure ? $n() : null,
+            // Sprint 128.3: "Get started with …" at the top of a module's own pages, until it's set up (or put away).
+            'getStarted' => fn () => $request->user() !== null && app(TenantContext::class)->has() && Surface::of($request) !== Surface::PORTAL
+                ? app(GetStarted::class)->forRoute((string) $request->route()?->getName()) : null,
             // Sprint 99: where the top bar's search asks — this business's back office, or WURK HQ.
             'search' => fn () => match (true) {
                 $request->user() === null || Surface::of($request) === Surface::PORTAL => null,

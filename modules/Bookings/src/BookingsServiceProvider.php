@@ -53,6 +53,7 @@ use Wurk\Bookings\Reports\BookingsSection;
 use Wurk\Bookings\Search\BookingSearch;
 use Wurk\Bookings\Setup\BookingsSetupStep;
 use Wurk\Bookings\Support\Booker;
+use Wurk\Bookings\Support\BookingsGetStarted;
 use Wurk\Bookings\Support\BookingsNextOpening;
 use Wurk\Bookings\Support\Deposits;
 use Wurk\Bookings\Support\HealthPractice;
@@ -76,6 +77,7 @@ use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
@@ -121,6 +123,7 @@ final class BookingsServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
             $s->register('business', 'Bookings', 25, fn (string $q, Request $r): array => app(BookingSearch::class)($q, $r));
         });
+        $this->callAfterResolving(GetStarted::class, fn (GetStarted $g) => BookingsGetStarted::register($g)); // 128.3: "Get started" on this module's pages
         $this->app->bind(NextOpening::class, BookingsNextOpening::class); // 35: the directory's "next free"
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void {
             foreach (MessageWording::definitions() as $key => $def) {

@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace Wurk\Experience\Http\Controllers;
 
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Wurk\Access\Contracts\TeamDirectory;
 use Wurk\Experience\Models\UxSurvey;
 use Wurk\Experience\Models\UxTaskEvent;
 use Wurk\Experience\Support\Signals;
 use Wurk\Experience\Support\Tasks;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /** Sprint 127, from a business's back office: "Was that easy?", signals from real visits, and the SUS survey. */
@@ -56,6 +59,16 @@ final class ExperienceController
     }
 
     /** The 10 SUS statements, answered 1 (strongly disagree) to 5 (strongly agree) — or "not now". */
+    /** 128.3: put a "Get started" checklist away — for this person, in this business. */
+    public function dismissStarted(Request $request, TenantContext $context, GetStarted $started): RedirectResponse
+    {
+        $module = (string) $request->validate(['module' => ['required', 'string', 'max:40']])['module'];
+        abort_unless($started->has($module), 422);
+        DB::table('ux_started_dismissed')->insertOrIgnore(['tenant_id' => $context->id(), 'who' => Tasks::who((string) $request->user()?->getAuthIdentifier()), 'module' => $module, 'at' => now()]);
+
+        return back()->with('status', __('Put away. You’ll find each step in the menu.'));
+    }
+
     public function survey(Request $request, TeamDirectory $team): Response
     {
         $data = $request->validate([
