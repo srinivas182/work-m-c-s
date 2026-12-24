@@ -152,6 +152,7 @@ final class AgentAreaController
     public function request(Request $request): RedirectResponse
     {
         $agent = $this->agent();
+        /** @var array{holder: string, bank: string, branch_code: string, account_type: string, account: string} $d Larastan 3.16 no longer reads the shape from the rules. */
         $d = $request->validate([
             'holder' => ['required', 'string', 'max:120'], 'bank' => ['required', Rule::in(self::BANKS)],
             'branch_code' => ['required', 'regex:/^\d{6}$/'], 'account_type' => ['required', Rule::in(['cheque', 'savings', 'transmission'])],

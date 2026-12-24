@@ -22,7 +22,8 @@ FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION}-trixie AS base
 
 COPY --from=extension-installer /usr/bin/install-php-extensions /usr/local/bin/install-php-extensions
 
-RUN install-php-extensions pdo_mysql redis pcntl intl zip bcmath opcache gd exif
+# phpredis pinned to 6.3.0: 6.4.0 (Dec 2026) fails to build with this installer (it asks for phpser headers).
+RUN install-php-extensions pdo_mysql redis-6.3.0 pcntl intl zip bcmath opcache gd exif
 
 # Use PHP's recommended production settings when the base image ships them;
 # our own overrides (zz-wurk.ini) apply either way.

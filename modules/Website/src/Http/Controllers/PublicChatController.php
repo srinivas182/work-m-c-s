@@ -136,6 +136,7 @@ final class PublicChatController
         if (trim((string) $request->input('website', '')) !== '') {
             return new JsonResponse(['ok' => true]); // bots fill in every field; people never see this one
         }
+        /** @var array{name: string, phone?: string|null, email?: string|null, message?: string|null, transcript?: list<array{from: string, text: string}>|null} $data Larastan 3.16 no longer reads the shape from the rules. */
         $data = $request->validate([
             'name' => ['required', 'string', 'max:80'],
             'phone' => ['nullable', 'string', 'max:20', 'regex:/^[+0-9 ()-]{6,20}$/', 'required_without:email'],

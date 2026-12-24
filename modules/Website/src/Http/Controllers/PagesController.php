@@ -71,6 +71,7 @@ final class PagesController
 
     public function update(Request $request, string $page): RedirectResponse
     {
+        /** @var array{title: string, slug: string, seo_title?: string|null, seo_description?: string|null} $data Larastan 3.16 no longer reads the shape from the rules. */
         $data = $request->validate([
             'title' => ['required', 'string', 'max:120'], 'slug' => ['required', 'string', 'max:80'],
             'seo_title' => ['nullable', 'string', 'max:70'], 'seo_description' => ['nullable', 'string', 'max:170'],
