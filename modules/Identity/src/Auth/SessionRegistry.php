@@ -79,6 +79,12 @@ final class SessionRegistry
         }
     }
 
+    /** Dec 2026: every session of this person ends (a password reset, "Secure my account"). */
+    public function revokeAll(Identity $identity): int
+    {
+        return IdentitySession::query()->where('identity_id', $identity->id)->whereNull('revoked_at')->update(['revoked_at' => now()]);
+    }
+
     public function revokeOthers(Identity $identity, Request $request): int
     {
         return IdentitySession::query()->where('identity_id', $identity->id)

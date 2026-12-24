@@ -1,0 +1,31 @@
+# Dec 2026 security: a daily check for vulnerabilities announced after a merge, in the PHP and JavaScript packages
+# WURK ships. Pull requests already run the same audits (ci.yml); this catches a new advisory in a package that hasn't
+# changed. A failure emails the repository's watchers; Dependabot then proposes the fix.
+name: Daily package vulnerability check
+
+on:
+  schedule:
+    - cron: '23 3 * * *' # 05:23 South African time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+      - name: PHP dependencies (composer audit — any advisory fails)
+        run: composer audit --locked --no-interaction
+      - uses: pnpm/action-setup@v6
+      - name: JavaScript production dependencies (high or critical fails)
+        run: pnpm audit --prod --audit-level high

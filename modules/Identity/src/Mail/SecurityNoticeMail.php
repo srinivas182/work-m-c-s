@@ -22,7 +22,7 @@ final class SecurityNoticeMail extends Mailable
     ];
 
     public function __construct(public readonly string $kind, public readonly string $name, public readonly string $when, public readonly ?string $device,
-        public readonly ?string $ip, public readonly string $securityUrl) {}
+        public readonly ?string $ip, public readonly string $securityUrl, public readonly ?string $secureUrl = null) {}
 
     public function envelope(): Envelope
     {

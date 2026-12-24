@@ -8,6 +8,7 @@ use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Identity\Models\Identity;
 use Wurk\Identity\Models\IdentityMfa;
+use Wurk\Identity\Models\IdentitySession;
 use Wurk\Identity\Models\Membership;
 use Wurk\Messaging\Otp\PhoneOtpChannel;
 
@@ -17,6 +18,7 @@ beforeEach(fn () => $this->useFakeOtpChannel());
 
 it('resets a forgotten password with a one-time code', function () {
     $person = $this->person(['password' => 'a very good passphrase']);
+    $old = IdentitySession::query()->create(['id' => hash('sha256', 'old-phone'), 'identity_id' => $person->id, 'surface' => 'app', 'last_active_at' => now()]);
 
     $this->post($this->app('/forgot-password'), ['identifier' => 'thandi@glow.co.za'])->assertRedirect(route('identity.forgot.code'));
     $this->post($this->app('/forgot-password/code'), ['code' => FakeOtpChannel::$codes['thandi@glow.co.za']])->assertRedirect(route('identity.forgot.new'));
@@ -26,6 +28,7 @@ it('resets a forgotten password with a one-time code', function () {
 
     expect(Hash::check('sunny days in durban', $person->fresh()->password))->toBeTrue();
     $this->assertGuest();
+    expect($old->fresh()->revoked_at)->not->toBeNull(); // Dec 2026: a reset signs out every device
 });
 
 it('will not set a new password without a verified code', function () {

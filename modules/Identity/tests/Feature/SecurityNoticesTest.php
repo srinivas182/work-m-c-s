@@ -12,6 +12,7 @@ use Wurk\Identity\Events\MfaEnabled;
 use Wurk\Identity\Listeners\SendSecurityNotice;
 use Wurk\Identity\Mail\OtpCodeMail;
 use Wurk\Identity\Mail\SecurityNoticeMail;
+use Wurk\Identity\Models\IdentitySession;
 use Wurk\Plans\Actions\PackageCatalog;
 use Wurk\Plans\Contracts\Catalog;
 use Wurk\Plans\Contracts\Entitlements;
@@ -107,4 +108,24 @@ describe('confirm it’s you before downloading all of a business’s data', fun
             ->assertRedirect('/');                                          // only a path on this site
         $this->actingAs($this->person)->post($this->data.'/export')->assertSessionHas('status');
     });
+});
+
+it('signs out everywhere from "Secure my account" in the email, and only with the real link (Dec 2026)', function () {
+    ($this->signIn)(CHROME_ANDROID);
+    auth()->logout();
+    ($this->signIn)(FIREFOX_WINDOWS);
+    $mail = null;
+    Mail::assertSent(SecurityNoticeMail::class, function (SecurityNoticeMail $m) use (&$mail) {
+        $mail = $m;
+
+        return $m->kind === 'new_device';
+    });
+    expect($mail->secureUrl)->toContain('/secure-account/')->toContain('signature=')
+        ->and($mail->render())->toContain('Secure your account now');
+    expect(IdentitySession::query()->where('identity_id', $this->person->id)->whereNull('revoked_at')->count())->toBeGreaterThan(0);
+
+    $path = (string) parse_url($mail->secureUrl, PHP_URL_PATH).'?'.parse_url($mail->secureUrl, PHP_URL_QUERY);
+    $this->get($this->app(preg_replace('/signature=[a-f0-9]+/', 'signature=forged', $path)))->assertForbidden();
+    $this->get($this->app($path))->assertRedirect(route('identity.forgot'));
+    expect(IdentitySession::query()->where('identity_id', $this->person->id)->whereNull('revoked_at')->count())->toBe(0);
 });

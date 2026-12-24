@@ -43,6 +43,10 @@ return [
         'host' => env('CLAMAV_HOST', 'clamav'),
         'port' => (int) env('CLAMAV_PORT', 3310),
         'timeout' => (int) env('CLAMAV_TIMEOUT', 30),
+        // Dec 2026: back-office uploads are scanned too. Bigger files than clamd's stream limit (25 MB) pass, logged.
+        'max_bytes' => (int) env('CLAMAV_MAX_BYTES', 25 * 1024 * 1024),
+        // Scanner down: "block" refuses the upload, "allow" lets it through (logged). Unset: block in production only.
+        'when_unavailable' => env('WURK_UPLOAD_SCAN_UNAVAILABLE'),
     ],
 
     // ffmpeg and ffprobe re-encode website videos and take their poster frame (Sprint 20.2; installed in the image).

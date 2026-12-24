@@ -10,6 +10,7 @@ use Wurk\Identity\Http\Controllers\InvitationController;
 use Wurk\Identity\Http\Controllers\MenuController;
 use Wurk\Identity\Http\Controllers\MfaController;
 use Wurk\Identity\Http\Controllers\PasswordResetController;
+use Wurk\Identity\Http\Controllers\SecureAccountController;
 use Wurk\Identity\Http\Controllers\SignInController;
 use Wurk\Identity\Http\Controllers\TodayController;
 use Wurk\Identity\Http\Controllers\WorkspaceController;
@@ -36,6 +37,9 @@ Route::middleware('guest')->group(function (): void {
     Route::get('/forgot-password/new', [PasswordResetController::class, 'showNew'])->name('identity.forgot.new');
     Route::post('/forgot-password/new', [PasswordResetController::class, 'reset'])->name('identity.forgot.reset');
 });
+
+// Dec 2026 security: "Not you? Secure my account" from a security email — signed, a day, signs out everywhere.
+Route::get('/secure-account/{identity}', SecureAccountController::class)->middleware(['signed:relative', 'throttle:10,1'])->name('identity.secure-account');
 
 Route::get('/invitations/{token}', [InvitationController::class, 'show'])->name('identity.invitation');
 Route::post('/invitations/{token}', [InvitationController::class, 'accept'])->middleware('throttle:10,1,identity.invitation.accept')->name('identity.invitation.accept');
