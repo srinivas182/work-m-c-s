@@ -295,16 +295,25 @@ export default function Stock({ branch, branches, items, suppliers, lowWithoutSu
           <>
             <KeyNumbers
               items={[
-                { label: __('Items tracked'), value: String(items.length) },
+                {
+                  label: __('Items tracked'),
+                  value: String(items.length),
+                  onSelect: () => setView('all'),
+                  active: view === 'all',
+                },
                 {
                   label: __('Out of stock'),
                   value: String(out.length),
                   tone: out.length > 0 ? 'danger' : undefined,
+                  onSelect: () => setView('out'),
+                  active: view === 'out',
                 },
                 {
                   label: __('Running low'),
                   value: String(low.length),
                   tone: low.length > 0 ? 'warning' : undefined,
+                  onSelect: () => setView('low'),
+                  active: view === 'low',
                 },
                 {
                   label: __('Stock on the shelf'),

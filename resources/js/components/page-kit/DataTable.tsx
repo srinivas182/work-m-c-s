@@ -45,6 +45,8 @@ interface DataTableProps<T> {
   search?: (row: T) => string;
   searchPlaceholder?: string;
   filters?: QuickFilter<T>[];
+  /** 128.1: the quick filter to start on, e.g. from a tapped key number (?only=overdue). */
+  initialFilter?: string | null;
   initialSort?: { key: string; dir: 'asc' | 'desc' };
   pageSize?: number;
   /** Shown when there are no rows at all. */
@@ -69,6 +71,7 @@ export function DataTable<T>({
   search,
   searchPlaceholder,
   filters = [],
+  initialFilter = null,
   initialSort,
   pageSize = 25,
   empty,
@@ -76,7 +79,9 @@ export function DataTable<T>({
   actions,
 }: DataTableProps<T>) {
   const [q, setQ] = useState('');
-  const [filter, setFilter] = useState<string | null>(null);
+  const [filter, setFilter] = useState<string | null>(
+    initialFilter && filters.some((f) => f.key === initialFilter) ? initialFilter : null,
+  );
   const [sort, setSort] = useState(initialSort ?? null);
   const [page, setPage] = useState(0);
 

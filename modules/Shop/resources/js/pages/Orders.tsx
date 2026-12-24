@@ -79,9 +79,21 @@ export default function Orders({
               label: __('To pack or hand over'),
               value: String(counts.todo ?? 0),
               tone: (counts.todo ?? 0) > 0 ? 'warning' : undefined,
+              href: `${base}?show=todo`,
+              active: show === 'todo',
             },
-            { label: __('Awaiting payment'), value: String(counts.awaiting ?? 0) },
-            { label: __('On their way or ready'), value: String(counts.sent ?? 0) },
+            {
+              label: __('Awaiting payment'),
+              value: String(counts.awaiting ?? 0),
+              href: `${base}?show=awaiting`,
+              active: show === 'awaiting',
+            },
+            {
+              label: __('On their way or ready'),
+              value: String(counts.sent ?? 0),
+              href: `${base}?show=sent`,
+              active: show === 'sent',
+            },
             {
               label: __('Sales, last 7 days'),
               value: rand(weekCents),
