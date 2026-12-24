@@ -58,7 +58,7 @@ it('puts a deleted product back with its options and stock — its address kept 
 
         return [$p->id, $v->id];
     });
-    $this->actingAs($this->owner)->delete($this->app("/glow-salon/shop/products/{$product}"))->assertSessionHas('status', 'Product deleted. You can restore it from Recently deleted for 30 days.');
+    $this->actingAs($this->owner)->delete($this->app("/glow-salon/shop/products/{$product}"))->assertSessionHas('status', 'Product deleted.')->assertSessionHas('undo', ['url' => "/glow-salon/settings/recently-deleted/products/{$product}"]);
     expect(($this->in)(fn () => [Product::query()->count(), Variant::query()->count()]))->toBe([0, 0]);
     ($this->groups)()->assertInertia(fn (Assert $p) => $p->component('Data::RecentlyDeleted')->where('groups.0.type', 'products')->where('groups.0.items.0.name', 'Hair oil'));
     ($this->groups)($this->staff)->assertInertia(fn (Assert $p) => $p->where('groups', [])); // staff can't manage the shop
@@ -102,7 +102,7 @@ it('deletes a service from the booking page while its bookings keep it — and r
         return [$cut->id, $colour->id];
     });
     $this->actingAs($this->owner)->delete($this->app("/glow-salon/bookings/services/{$cut}"))
-        ->assertSessionHas('status', '“Cut” deleted. Bookings already made for it stay; you can restore it from Recently deleted for 30 days.');
+        ->assertSessionHas('status', '“Cut” deleted. Bookings already made for it stay.')->assertSessionHas('undo');
     $this->actingAs($this->owner)->delete($this->app("/glow-salon/bookings/services/{$colour}"));
     $day = ($this->in)(fn () => now($this->ctx->current()->timezone())->addDay()->toDateString());
     $this->actingAs($this->owner)->get($this->app("/glow-salon/bookings?date={$day}"))
@@ -128,7 +128,7 @@ it('deletes only draft campaigns — never sent, never sent later — and restor
         }
     });
     $this->actingAs($this->owner)->delete($this->app("/glow-salon/campaigns/{$sent}"))->assertSessionHas('warning', 'Only drafts can be deleted — cancel the schedule first.');
-    $this->actingAs($this->owner)->delete($this->app("/glow-salon/campaigns/{$draft}"))->assertRedirect()->assertSessionHas('status', 'Draft “Win back” deleted. You can restore it from Recently deleted for 30 days.');
+    $this->actingAs($this->owner)->delete($this->app("/glow-salon/campaigns/{$draft}"))->assertRedirect()->assertSessionHas('status', 'Draft “Win back” deleted.')->assertSessionHas('undo');
     $this->actingAs($this->owner)->get($this->app("/glow-salon/campaigns/{$draft}"))->assertNotFound();
     $this->actingAs($this->owner)->post($this->app("/glow-salon/campaigns/{$draft}/send"), ['when' => 'now'])->assertNotFound();
     $this->actingAs($this->owner)->get($this->app('/glow-salon/campaigns'))->assertInertia(fn (Assert $p) => $p->has('campaigns', 1));

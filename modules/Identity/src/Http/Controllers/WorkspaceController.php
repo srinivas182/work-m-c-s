@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Identity\Support\HomeFocus;
 use Wurk\Platform\Contracts\DashboardTiles;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\NeedsYouNow;
@@ -26,6 +27,7 @@ final class WorkspaceController
     {
         $tenant = $context->current();
         $days = array_key_exists((int) $request->query('days'), self::DAYS) ? (int) $request->query('days') : 30;
+        $focus = app(HomeFocus::class)->pick(); // 128.4: a home that suits the kind of business
 
         return Inertia::render('Identity::Workspace', [
             'business' => ['name' => $tenant->displayName(), 'handle' => $tenant->handle()],
@@ -35,9 +37,10 @@ final class WorkspaceController
             'ready' => Gate::allows('growth.coach') ? app(ReadySteps::class)->steps() : [],
             // 125.2: the last 30 days, day by day, with the 30 days before to compare — only what this person may see.
             // 128.1: …or the last 7 or 90 days, with "See the full report" for the same days.
-            'trends' => app(DashboardTrends::class)->series($days, $tenant->timezone(), $tenant->tenantId()),
+            'trends' => HomeFocus::lead(app(DashboardTrends::class)->series($days, $tenant->timezone(), $tenant->tenantId()), $focus['lead']),
             'days' => $days,
             'report' => $this->report($tenant->handle(), $tenant->timezone(), $days),
+            'focus' => $focus,
         ]);
     }
 

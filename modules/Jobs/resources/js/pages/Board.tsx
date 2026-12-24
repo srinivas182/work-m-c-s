@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/compon
 import { EmptyState, PageHeader, StatCard } from '@/design-system/components/feedback';
 import AppShell from '@/layouts/AppShell';
 import { __ } from '@/i18n';
+import { MainAction } from '@/components/page-kit/MainAction';
 
 interface Stage {
   key: string;
@@ -80,6 +81,7 @@ export default function Board({
   return (
     <AppShell title={mine ? __('My jobs') : __('Jobs')}>
       <Head title={mine ? __('My jobs') : __('Jobs')} />
+      {canManage && <MainAction label={__('New job')} href={`${base()}/new`} />}
       <div className="grid gap-6">
         <PageHeader
           title={mine ? __('My jobs') : __('Jobs')}
@@ -94,7 +96,7 @@ export default function Board({
                     {mine ? __('All jobs') : __('My jobs')}
                   </Link>
                 </Button>
-                <Button asChild>
+                <Button asChild className="hidden md:inline-flex">
                   <Link href={`${base()}/new`}>
                     <Plus /> {__('New job')}
                   </Link>

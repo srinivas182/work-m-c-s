@@ -18,6 +18,7 @@ import { PhotoPicker } from '@modules/Website/resources/js/editor/PhotoPicker';
 import { Package } from 'lucide-react';
 import { __, currencySymbol, moneyShort } from '@/i18n';
 import StartSelling, { type Selling } from '../components/StartSelling';
+import { MainAction } from '@/components/page-kit/MainAction';
 
 interface VariantRow {
   id?: string;
@@ -721,6 +722,7 @@ export default function Products({
   return (
     <AppShell title={__('Products')}>
       <Head title={__('Products')} />
+      {!editing && <MainAction label={__('Add a product')} onClick={() => setEditing('new')} />}
       <div className="grid max-w-5xl gap-6">
         <PageHeader
           title={__('Products')}
@@ -729,7 +731,10 @@ export default function Products({
           )}
           actions={
             editing ? undefined : (
-              <Button onClick={() => setEditing('new')}>{__('Add a product')}</Button>
+              // 128.4: on phones the same button sits at thumb reach (MainAction), so it's shown here from tablets up.
+              <Button className="hidden md:inline-flex" onClick={() => setEditing('new')}>
+                {__('Add a product')}
+              </Button>
             )
           }
         />

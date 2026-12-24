@@ -8,6 +8,7 @@ import { PageHeader } from '@/design-system/components/feedback';
 import { ShareBar } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { __, currencySymbol, money } from '@/i18n';
+import { MainAction } from '@/components/page-kit/MainAction';
 
 interface Owed {
   key: string;
@@ -387,6 +388,7 @@ export default function Owed({
   return (
     <AppShell title={__('Who owes me')}>
       <Head title={__('Who owes me')} />
+      <MainAction label={__('New invoice')} target="new-invoice" />
       <div className="grid max-w-4xl gap-6">
         <PageHeader
           title={__('Who owes me')}
@@ -450,7 +452,7 @@ export default function Owed({
             </CardContent>
           )}
         </Card>
-        <Card>
+        <Card id="new-invoice" className="scroll-mt-24">
           <CardHeader>
             <CardTitle>{__('New invoice')}</CardTitle>
           </CardHeader>

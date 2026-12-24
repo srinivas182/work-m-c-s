@@ -8,6 +8,7 @@ import { PageHeader } from '@/design-system/components/feedback';
 import { PairBars, RankBars } from '@/components/charts';
 import AppShell from '@/layouts/AppShell';
 import { __, currencySymbol, money } from '@/i18n';
+import { MainAction } from '@/components/page-kit/MainAction';
 
 interface Props {
   profit: { took: number; spent: number; made: number; by_category: Record<string, number> };
@@ -79,6 +80,7 @@ export default function Expenses({
   return (
     <AppShell title={__('Expenses and profit')}>
       <Head title={__('Expenses and profit')} />
+      <MainAction label={__('Add an expense')} target="add-expense" />
       <div className="grid max-w-3xl gap-6">
         <PageHeader
           title={__('Expenses and profit')}
@@ -130,7 +132,7 @@ export default function Expenses({
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card id="add-expense" className="scroll-mt-24">
           <CardHeader>
             <CardTitle>{__('Add an expense')}</CardTitle>
           </CardHeader>

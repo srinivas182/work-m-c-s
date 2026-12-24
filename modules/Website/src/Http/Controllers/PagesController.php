@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Platform\Support\Undo;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\Site;
@@ -98,9 +99,9 @@ final class PagesController
 
     public function destroy(string $page): RedirectResponse
     {
-        $this->pages->delete(Page::query()->findOrFail($page));
+        $this->pages->delete($p = Page::query()->findOrFail($page));
 
-        return back()->with('status', 'Page deleted. You can restore it for '.Pages::RESTORE_DAYS.' days.');
+        return back()->with('status', 'Page deleted.')->with('undo', Undo::restore('pages', $p->id)); // 128.4: Undo, not "Are you sure?"
     }
 
     public function restore(string $page): RedirectResponse

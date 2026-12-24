@@ -53,7 +53,7 @@ it('hides a deleted customer everywhere — never in a campaign — puts them ba
     expect($audience())->toBe(1);
 
     $this->actingAs($this->owner)->delete($this->app("/glow-salon/contacts/{$id}"))->assertRedirect()
-        ->assertSessionHas('status', 'Lerato Mokoena deleted. You can restore them from Recently deleted for 30 days — after that their details are erased.');
+        ->assertSessionHas('status', 'Lerato Mokoena deleted. Their details are erased after 30 days.')->assertSessionHas('undo');
     expect($audience())->toBe(0);                                                     // never messaged while deleted
     $this->actingAs($this->owner)->get($this->app("/glow-salon/contacts/{$id}"))->assertNotFound();
     $this->actingAs($this->owner)->get($this->bin)->assertInertia(fn (Assert $p) => $p->where('groups.0.type', 'customers')->where('groups.0.items.0.name', 'Lerato Mokoena'));

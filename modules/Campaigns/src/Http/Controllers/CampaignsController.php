@@ -25,6 +25,7 @@ use Wurk\Crm\Contracts\Takings;
 use Wurk\Identity\Contracts\PeopleDirectory;
 use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
+use Wurk\Platform\Support\Undo;
 use Wurk\Tenancy\Contracts\BranchDirectory;
 use Wurk\Tenancy\Contracts\TenantContext;
 
@@ -166,7 +167,7 @@ final class CampaignsController
         DB::connection($this->context->connectionName())->table('campaigns')->where('tenant_id', $this->context->id())->where('id', $c->id)->update(['deleted_at' => now()]);
         $audit->record('campaigns.draft_deleted', 'campaign', $c->id, ['name' => $c->name]);
 
-        return redirect()->route('tenant.campaigns')->with('status', "Draft “{$c->name}” deleted. You can restore it from Recently deleted for 30 days.");
+        return redirect()->route('tenant.campaigns')->with('status', "Draft “{$c->name}” deleted.")->with('undo', Undo::restore('campaigns', $c->id)); // 128.4
     }
 
     public function send(Request $request, string $campaign): RedirectResponse

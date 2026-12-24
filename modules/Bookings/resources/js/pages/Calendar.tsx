@@ -10,6 +10,7 @@ import { TimeGrid } from '@/components/TimeGrid';
 import AppShell from '@/layouts/AppShell';
 import { CalendarDays } from 'lucide-react';
 import { __, currencySymbol, money } from '@/i18n';
+import { MainAction } from '@/components/page-kit/MainAction';
 
 interface BookingRow {
   id: string;
@@ -311,6 +312,9 @@ export default function Calendar({
   return (
     <AppShell title={__('Calendar')}>
       <Head title={__('Calendar')} />
+      {canManage && services.length > 0 && (
+        <MainAction label={__('Add a booking')} target="add-booking" />
+      )}
       <div className="grid gap-6">
         <PageHeader
           title={__('Calendar')}
@@ -424,7 +428,7 @@ export default function Calendar({
         </div>
 
         {canManage && services.length > 0 && (
-          <Card>
+          <Card id="add-booking" className="scroll-mt-24">
             <CardHeader>
               <CardTitle>{__('Add a booking')}</CardTitle>
             </CardHeader>
