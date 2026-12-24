@@ -46,7 +46,10 @@ final class ScanUploads
                 throw ValidationException::withMessages([$field => __('This file has a virus or other harmful content, so it wasn’t uploaded. Please check the file and try again.')]);
             }
             if ($verdict === null) {
-                logger()->error('upload.virus_scan_unavailable', ['path' => $request->path()]);
+                // An error where uploads are refused (production); a warning on test servers, so Watchtower isn't flooded.
+                self::blockWhenUnavailable()
+                    ? logger()->error('upload.virus_scan_unavailable', ['path' => $request->path()])
+                    : logger()->warning('upload.virus_scan_unavailable', ['path' => $request->path()]);
                 if (self::blockWhenUnavailable()) {
                     throw ValidationException::withMessages([$field => __('We couldn’t check this file for viruses just now, so it wasn’t uploaded. Please try again in a few minutes.')]);
                 }
