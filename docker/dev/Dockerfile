@@ -6,7 +6,8 @@ FROM dunglas/frankenphp:1.13.0-php8.4-trixie
 
 COPY --from=extension-installer /usr/bin/install-php-extensions /usr/local/bin/install-php-extensions
 
-RUN install-php-extensions pdo_mysql redis pcntl intl zip bcmath opcache gd exif \
+# phpredis pinned to 6.3.0: 6.4.0 (Dec 2026) fails to build with this installer (it asks for phpser headers).
+RUN install-php-extensions pdo_mysql redis-6.3.0 pcntl intl zip bcmath opcache gd exif \
  && apt-get update \
  && apt-get install -y --no-install-recommends git unzip nodejs \
  && rm -rf /var/lib/apt/lists/*

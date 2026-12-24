@@ -85,6 +85,7 @@ final class ClassesController
     /** Add someone by hand (a phone booking, a walk-in) — the capacity still holds. */
     public function addAttendee(Request $request, string $session): RedirectResponse
     {
+        /** @var array{name: string, phone?: string|null, email?: string|null} $data Larastan 3.16 no longer reads the shape from the rules. */
         $data = $request->validate(['name' => ['required', 'string', 'max:120'], 'phone' => ['nullable', 'string', 'max:40'], 'email' => ['nullable', 'email', 'max:160']]);
         try {
             $this->booker->attend(ClassSession::query()->whereKey($session)->firstOrFail(), $data, 'owner');

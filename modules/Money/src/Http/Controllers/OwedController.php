@@ -46,6 +46,7 @@ final class OwedController
 
     public function store(Request $request): RedirectResponse
     {
+        /** @var array{customer_name: string, customer_phone?: string|null, customer_email?: string|null, lines: list<array{description: string, quantity: float|int|string, unit: float|int|string}>, due_on: string, vat?: bool, vat_number?: string|null, send?: bool, quote?: bool} $data Larastan 3.16 no longer reads the shape from the rules. */
         $data = $request->validate([
             'customer_name' => ['required', 'string', 'max:120'], 'customer_phone' => ['nullable', 'string', 'max:30'], 'customer_email' => ['nullable', 'email:rfc', 'max:255'],
             'lines' => ['required', 'array', 'min:1', 'max:'.Invoices::MAX_LINES], 'lines.*.description' => ['required', 'string', 'max:200'],

@@ -88,6 +88,7 @@ final class MoneyBookController
 
     public function addExpense(Request $request): RedirectResponse
     {
+        /** @var array{amount: float|int|string, category: string, spent_on: string, note?: string|null, vat?: float|int|string|null, slip_id?: string|null} $data Larastan 3.16 no longer reads the shape from the rules. */
         $data = $request->validate(['amount' => ['required', 'numeric', 'min:0.01', 'max:1000000'], 'category' => ['required', 'string', 'max:20'],
             'spent_on' => ['required', 'date_format:Y-m-d', 'before_or_equal:today'], 'note' => ['nullable', 'string', 'max:200'], 'vat' => ['nullable', 'numeric', 'min:0', 'max:150000'], 'slip_id' => ['nullable', 'string', 'size:26']]);
         $e = $this->book->addExpense($data, (string) $request->user()?->getAuthIdentifier(), $data['slip_id'] ?? null);

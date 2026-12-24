@@ -181,16 +181,17 @@ final readonly class Regulars
     {
         $sent = 0;
         foreach (Member::query()->with('plan')->where('status', 'active')->whereNull('reminded_at')->where('paid_until', '<=', now()->addDays(3))->get() as $m) {
-            if ($m->plan?->kind !== 'membership') {
+            $plan = $m->plan;
+            if ($plan === null || $plan->kind !== 'membership') {
                 continue;
             }
-            $text = 'Hi '.$m->name.', your '.$m->plan->name.' at '.$this->context->current()->displayName().' renews on '.$m->paid_until?->format('j M').'. Pay '
-                .$this->rand($m->plan->price_cents).' here: '.$this->renewLink($m);
+            $text = 'Hi '.$m->name.', your '.$plan->name.' at '.$this->context->current()->displayName().' renews on '.$m->paid_until?->format('j M').'. Pay '
+                .$this->rand($plan->price_cents).' here: '.$this->renewLink($m);
             if ($m->phone !== null) {
                 app(Messenger::class)->sms($m->phone, $text, 'membership_renewal');
             }
             if ($m->email !== null) {
-                Mail::raw($text, fn ($mail) => $mail->to($m->email)->subject('Your '.$m->plan->name.' renews soon'));
+                Mail::raw($text, fn ($mail) => $mail->to($m->email)->subject('Your '.$plan->name.' renews soon'));
             }
             $m->update(['reminded_at' => now()]);
             $sent++;

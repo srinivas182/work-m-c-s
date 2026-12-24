@@ -31,6 +31,7 @@ final class AgentOnboardingController
 
     public function start(Request $request): RedirectResponse
     {
+        /** @var array{business_name: string, first_name: string, last_name: string, mobile: string, use_demo?: bool} $data Larastan 3.16 no longer reads the shape from the rules. */
         $data = $request->validate([
             'business_name' => ['required', 'string', 'min:2', 'max:120'], 'first_name' => ['required', 'string', 'max:80'],
             'last_name' => ['required', 'string', 'max:80'], 'mobile' => ['required', 'string', 'max:30'], 'use_demo' => ['boolean'],
