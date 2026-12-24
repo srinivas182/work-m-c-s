@@ -20,6 +20,7 @@ use Wurk\Platform\Contracts\DashboardTiles;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\HqBreakdowns;
@@ -66,6 +67,7 @@ use Wurk\Platform\Support\DeletedRegistry;
 use Wurk\Platform\Support\ExportRegistry;
 use Wurk\Platform\Support\FactRegistry;
 use Wurk\Platform\Support\FinishedVisitsRegistry;
+use Wurk\Platform\Support\GetStartedRegistry;
 use Wurk\Platform\Support\GlobalSearchRegistry;
 use Wurk\Platform\Support\HealthRegistry;
 use Wurk\Platform\Support\HqTrendRegistry;
@@ -115,6 +117,7 @@ final class PlatformServiceProvider extends ModuleServiceProvider
         $this->app->singleton(TodayList::class, TodayRegistry::class); // 26.2: the team's Today
         $this->app->singleton(WurkResults::class, WurkResultsRegistry::class); // 85: what WURK brought the business
         $this->app->singleton(QuickWins::class, QuickWinsRegistry::class); // 85: the first week's quick wins
+        $this->app->singleton(GetStarted::class, GetStartedRegistry::class); // 128.3: each module's "Get started"
         $this->app->singleton(ReadySteps::class, ReadyStepsRegistry::class); // 115.1: "Get your business ready"
         $this->app->singleton(MenuCounts::class, RegisteredMenuCounts::class); // 122.5
         $this->app->singleton(GlobalSearch::class, GlobalSearchRegistry::class); // 99: the top bar's search

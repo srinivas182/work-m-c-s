@@ -24,6 +24,7 @@ use Wurk\Money\Models\Invoice;
 use Wurk\Money\Search\InvoiceSearch;
 use Wurk\Money\Support\Invoices;
 use Wurk\Money\Support\MoneyBook;
+use Wurk\Money\Support\MoneyGetStarted;
 use Wurk\Money\Support\MoneyJobInvoices;
 use Wurk\Money\Support\WeeklySummary;
 use Wurk\Payments\Contracts\BusinessPaymentReceived;
@@ -33,6 +34,7 @@ use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\ExpenseSlips;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\JobInvoices;
 use Wurk\Platform\Contracts\MoneyFinders;
@@ -51,6 +53,7 @@ final class MoneyServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
             $s->register('business', 'Invoices', 35, fn (string $q, Request $r): array => app(InvoiceSearch::class)($q, $r));
         });
+        $this->callAfterResolving(GetStarted::class, fn (GetStarted $g) => MoneyGetStarted::register($g)); // 128.3: "Get started" on this module's pages
         // 125.2: takings day by day on the business's home, for those who see the money.
         $this->callAfterResolving(DashboardTrends::class, fn (DashboardTrends $t) => $t->register('money.took', 10, 'Takings', 'money',
             fn (): bool => app(TenantContext::class)->has() && Gate::allows('money.manage') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'money'),

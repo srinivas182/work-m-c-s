@@ -30,6 +30,7 @@ use Wurk\Crm\Search\LeadSearch;
 use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Leads;
+use Wurk\Crm\Support\LeadsGetStarted;
 use Wurk\Crm\Support\MarketingAudiences;
 use Wurk\Crm\Support\Phone;
 use Wurk\Crm\Support\SignedCustomerIdentity;
@@ -40,6 +41,7 @@ use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\RecentlyDeleted;
@@ -56,6 +58,7 @@ final class CrmServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
             $s->register('business', 'Leads', 45, fn (string $q, Request $r): array => app(LeadSearch::class)($q, $r));
         });
+        $this->callAfterResolving(GetStarted::class, fn (GetStarted $g) => LeadsGetStarted::register($g)); // 128.3: "Get started" on this module's pages
         $this->app->bind(Takings::class, CustomersSection::class);
         $this->app->bind(Audiences::class, MarketingAudiences::class);
         $this->app->bind(CustomerIdentity::class, SignedCustomerIdentity::class);

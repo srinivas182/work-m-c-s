@@ -45,6 +45,7 @@ const GlobalSearch = lazy(() => import('@/components/GlobalSearch')); // 99: loa
 const IdeaNotices = lazy(() => import('@/components/IdeaNotices')); // 102: loaded only when there's a thank-you to show
 import { HelpPanel } from '@/components/HelpPanel';
 import { OfflineBar } from '@/components/OfflineBar';
+import { GetStarted } from '@/components/GetStarted';
 import { icon } from '@/design-system/icons';
 import type { NavigationItem, SharedProps } from '@/types/global';
 import { __ } from '@/i18n';
@@ -657,6 +658,7 @@ export default function AppShell({ title, user: userProp, children }: AppShellPr
           <main id="main" className="flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-10 lg:px-10 lg:pt-10">
             <div className="mx-auto w-full max-w-7xl">
               <SectionTabs items={navigation} />
+              <GetStarted />
               {children}
             </div>
           </main>
@@ -695,13 +697,18 @@ const SusSurvey = lazy(() => import('@/components/ux/SusSurvey'));
 function UxQuestion() {
   const { props } = usePage<{
     ux?: {
-      task?: { id: string; label: string; ask: boolean } | null;
+      task?: {
+        id: string;
+        label: string;
+        ask: boolean;
+        next?: { label: string; href: string } | null;
+      } | null;
       sus?: boolean;
       sus_url?: string;
     } | null;
   }>();
   const ux = props.ux;
-  if (ux?.task?.ask) {
+  if (ux?.task?.ask || ux?.task?.next) {
     return (
       <Suspense fallback={null}>
         <TaskRating key={ux.task.id} task={ux.task} />

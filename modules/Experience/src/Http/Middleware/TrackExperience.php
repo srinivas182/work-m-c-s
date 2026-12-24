@@ -56,10 +56,12 @@ final readonly class TrackExperience
     {
         $event = UxTaskEvent::query()->create(['tenant_id' => $tenant, 'task' => $task['key'], 'who' => $who, 'created_at' => now()]);
         // The first time a business does each task (time to first value reads the ones marked first_value).
-        DB::table('ux_firsts')->insertOrIgnore(['tenant_id' => $tenant, 'task' => $task['key'], 'at' => now()]);
+        $first = DB::table('ux_firsts')->insertOrIgnore(['tenant_id' => $tenant, 'task' => $task['key'], 'at' => now()]) === 1;
         $asked = UxTaskEvent::query()->where('who', $who)->where('task', $task['key'])->whereNotNull('rated_at')
             ->where('rated_at', '>=', now()->subDays(7))->exists();
-        $request->session()->flash('ux.task', ['id' => $event->id, 'task' => $task['key'], 'label' => $task['label'], 'ask' => ! $asked]);
+        // 128.3: the first time, "First one done — next: …" leads on to the natural next step.
+        $request->session()->flash('ux.task', ['id' => $event->id, 'task' => $task['key'], 'label' => $task['label'], 'ask' => ! $asked,
+            'first' => $first, 'next' => $first ? Tasks::next($task['key']) : null]);
     }
 
     /** Once a day per business and part of WURK (tenant.shop.products → shop). */

@@ -13,10 +13,12 @@ use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
 use Wurk\Jobs\Search\JobSearch;
 use Wurk\Jobs\Support\JobSettingsStore;
+use Wurk\Jobs\Support\JobsGetStarted;
 use Wurk\Jobs\Support\JobsShown;
 use Wurk\Jobs\Support\WebsiteJobRequests;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\JobRequests;
 use Wurk\Platform\Contracts\ReadySteps;
@@ -37,6 +39,7 @@ final class JobsServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
             $s->register('business', 'Jobs', 40, fn (string $q, Request $r): array => app(JobSearch::class)($q, $r));
         });
+        $this->callAfterResolving(GetStarted::class, fn (GetStarted $g) => JobsGetStarted::register($g)); // 128.3: "Get started" on this module's pages
         $this->app->bind(JobRequests::class, WebsiteJobRequests::class); // 105
     }
 

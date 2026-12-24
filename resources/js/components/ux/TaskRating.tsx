@@ -1,4 +1,5 @@
-import { X } from 'lucide-react';
+import { Link } from '@inertiajs/react';
+import { ArrowRight, PartyPopper, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { cn } from '@/design-system/lib/cn';
@@ -17,7 +18,12 @@ const SCALE = [
  * Sprint 127: one quick question after a key task — "Was that easy?" — answered with one tap. A hard one asks, in a
  * line, what made it hard. Never asked twice in a week for the same task. Closing it counts as "not now".
  */
-export default function TaskRating({ task }: { task: { id: string; label: string } }) {
+export default function TaskRating({
+  task,
+}: {
+  task: { id: string; label: string; ask?: boolean; next?: { label: string; href: string } | null };
+}) {
+  const ask = task.ask ?? true;
   const [score, setScore] = useState<number | null>(null);
   const [comment, setComment] = useState('');
   const [done, setDone] = useState(false);
@@ -47,7 +53,7 @@ export default function TaskRating({ task }: { task: { id: string; label: string
       <button
         type="button"
         onClick={() => {
-          if (score === null) rateTask(task.id, { score: 0 });
+          if (score === null && ask) rateTask(task.id, { score: 0 });
           setOpen(false);
         }}
         className="text-fg-muted hover:text-fg absolute top-2 right-2 grid size-8 place-items-center rounded-lg"
@@ -55,7 +61,24 @@ export default function TaskRating({ task }: { task: { id: string; label: string
       >
         <X className="size-4" aria-hidden />
       </button>
-      {done ? (
+      {/* 128.3: the first time — well done, and the natural next step. */}
+      {task.next && (
+        <div className={cn('grid gap-1 pr-8', ask && !done && 'border-border mb-3 border-b pb-3')}>
+          <p className="flex items-center gap-2 text-sm font-semibold">
+            <PartyPopper aria-hidden className="text-brand-11 size-4" />
+            {__('First one done: :task', { task: __(task.label).toLowerCase() })}
+          </p>
+          <Link
+            href={task.next.href}
+            onClick={() => setOpen(false)}
+            className="text-brand-11 inline-flex items-center gap-1 text-sm font-medium underline-offset-2 hover:underline"
+          >
+            {__('Next: :step', { step: task.next.label })}
+            <ArrowRight aria-hidden className="size-3.5" />
+          </Link>
+        </div>
+      )}
+      {!ask ? null : done ? (
         <p role="status" className="pr-8 text-sm font-medium">
           {__('Thanks — that helps us make WURK easier.')}
         </p>

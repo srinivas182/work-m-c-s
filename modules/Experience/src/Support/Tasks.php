@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Wurk\Experience\Support;
 
+use Illuminate\Support\Facades\Route;
+
 /**
  * The key jobs an owner or their team does (Sprint 127): the save that finishes each one, what to call it, the time it
  * should take at most for a 9 out of 10, and whether doing it the first time counts as "first value" — the moment a new
@@ -27,6 +29,34 @@ final class Tasks
         'tenant.bookings.classes.store' => ['key' => 'class', 'label' => 'Schedule a class', 'target' => 60, 'first_value' => false],
         'tenant.jobs.store' => ['key' => 'job', 'label' => 'Create a job', 'target' => 60, 'first_value' => false],
     ];
+
+    /**
+     * 128.3: after doing a task for the first time, the natural next step — task key => [what to do, where].
+     *
+     * @var array<string, array{0: string, 1: string}>
+     */
+    public const NEXT = [
+        'sale' => ['Send an invoice to anyone who still owes you', 'tenant.money.owed'],
+        'booking' => ['Share your booking link, so customers book themselves', 'tenant.website.share'],
+        'invoice' => ['Let customers pay by card or instant EFT', 'tenant.payments.settings'],
+        'product' => ['Share your shop with your customers', 'tenant.website.share'],
+        'publish' => ['Share your website on WhatsApp and socials', 'tenant.website.share'],
+        'lead' => ['Give it a follow-up date, so it doesn’t go cold', 'tenant.leads'],
+        'campaign' => ['See who opened it and who came back', 'tenant.campaigns'],
+        'cashup' => ['Add today’s expenses, to see what you really made', 'tenant.money.expenses'],
+        'invite' => ['Check what each role can see and do', 'tenant.team'],
+        'expense' => ['See this month’s profit', 'tenant.money.expenses'],
+        'class' => ['Share your class timetable', 'tenant.website.share'],
+        'job' => ['Send the customer a quote from the job', 'tenant.jobs'],
+    ];
+
+    /** @return array{label: string, href: string}|null the next step after a first, where this page exists */
+    public static function next(string $key): ?array
+    {
+        $n = self::NEXT[$key] ?? null;
+
+        return $n === null || ! Route::has($n[1]) ? null : ['label' => __($n[0]), 'href' => route($n[1], [], false)];
+    }
 
     /** @return array{key: string, label: string, target: int, first_value: bool}|null */
     public static function forRoute(?string $route): ?array
