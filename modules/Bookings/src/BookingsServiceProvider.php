@@ -50,6 +50,7 @@ use Wurk\Bookings\Receptionist\ReserveTableTool;
 use Wurk\Bookings\Receptionist\ServicesTool;
 use Wurk\Bookings\Receptionist\TableTimesTool;
 use Wurk\Bookings\Reports\BookingsSection;
+use Wurk\Bookings\Search\BookingSearch;
 use Wurk\Bookings\Setup\BookingsSetupStep;
 use Wurk\Bookings\Support\Booker;
 use Wurk\Bookings\Support\BookingsNextOpening;
@@ -75,6 +76,7 @@ use Wurk\Platform\Contracts\CannotRestore;
 use Wurk\Platform\Contracts\DashboardTrends;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NextOpening;
@@ -115,6 +117,10 @@ final class BookingsServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
+        // 128.2: search across everything — this module's records in the top bar.
+        $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
+            $s->register('business', 'Bookings', 25, fn (string $q, Request $r): array => app(BookingSearch::class)($q, $r));
+        });
         $this->app->bind(NextOpening::class, BookingsNextOpening::class); // 35: the directory's "next free"
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void {
             foreach (MessageWording::definitions() as $key => $def) {

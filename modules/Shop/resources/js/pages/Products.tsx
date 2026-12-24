@@ -680,7 +680,12 @@ export default function Products({
   const unweighed = (p: ProductRow) =>
     p.weight_kg === null && p.variants.every((v) => (v.weight_kg ?? null) === null);
   // 126.3: find a product among many — search, a few quick filters, and an order that suits the job.
-  const [q, setQ] = useState('');
+  // 128.2: opened from the top bar's search (?find=name), it starts filtered to that product.
+  const [q, setQ] = useState(
+    () =>
+      (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('find')) ||
+      '',
+  );
   const [view, setView] = useState<'all' | 'live' | 'draft' | 'out'>('all');
   const [order, setOrder] = useState<'name' | 'cheap' | 'dear'>('name');
   const isOut = (p: ProductRow) =>

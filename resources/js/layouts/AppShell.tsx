@@ -296,7 +296,10 @@ function SearchButton() {
         <Search />
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent title={__('Search')} description={__('Find screens and customers.')}>
+        <DialogContent
+          title={__('Search')}
+          description={__('Find screens, people and records by name or number.')}
+        >
           {searchUrl ? (
             <Suspense fallback={null}>
               <GlobalSearch url={searchUrl} done={() => setOpen(false)} />

@@ -5,18 +5,21 @@ declare(strict_types=1);
 namespace Wurk\Agents;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Agents\Console\CreateAgentCommand;
 use Wurk\Agents\Console\SweepDemosCommand;
 use Wurk\Agents\Metrics\CommissionSection;
 use Wurk\Agents\Sales\YourAgentTool;
+use Wurk\Agents\Search\AgentSearch;
 use Wurk\Agents\Support\AgentAttribution;
 use Wurk\Agents\Support\AgentCommission;
 use Wurk\Agents\Support\AgentDemos;
 use Wurk\Billing\Events\CreditNoteIssued;
 use Wurk\Billing\Events\PaymentChargedBack;
 use Wurk\Billing\Events\PaymentSucceeded;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\PlatformMetrics;
 use Wurk\Platform\Contracts\SalesTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
@@ -28,6 +31,10 @@ final class AgentsServiceProvider extends ModuleServiceProvider
 {
     protected function bootModule(): void
     {
+        // 128.2: search across everything — this module's records in the top bar.
+        $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
+            $s->register('hq', 'Agents', 40, fn (string $q, Request $r): array => app(AgentSearch::class)($q, $r));
+        });
         // WURK's sales assistant (19.5) can pass a visitor to the agent whose link they followed.
         $this->callAfterResolving(SalesTools::class, fn (SalesTools $t) => $t->register(YourAgentTool::class));
         // Admin → Metrics → Agent commission (Sprint 15.4b).

@@ -7,6 +7,7 @@ namespace Wurk\Access;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
@@ -22,9 +23,11 @@ use Wurk\Access\Http\Middleware\RequirePermission;
 use Wurk\Access\Listeners\GrantAccessOnMembership;
 use Wurk\Access\Models\PlatformRole;
 use Wurk\Access\Permissions\PermissionRegistry;
+use Wurk\Access\Search\TeamSearch;
 use Wurk\Access\Support\MemberCount;
 use Wurk\Identity\Events\MembershipGranted;
 use Wurk\Identity\Events\StaffGranted;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Tenancy\Events\TenantEntered;
 use Wurk\Tenancy\Events\TenantLeft;
@@ -33,6 +36,10 @@ final class AccessServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        // 128.2: search across everything — this module's records in the top bar.
+        $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
+            $s->register('business', 'Team', 60, fn (string $q, Request $r): array => app(TeamSearch::class)($q, $r));
+        });
         $this->app->bind(BranchRestriction::class, fn ($app) => $app->make(AccessManager::class));
         $this->app->singleton(TeamSize::class, MemberCount::class);
         $this->app->singleton(TeamDirectory::class, MemberCount::class);

@@ -56,7 +56,10 @@ function MemberRow({
   };
   const roleName = roles.find((r) => r.key === m.role)?.name ?? m.role;
   return (
-    <li className="border-border grid gap-3 rounded-lg border p-3 text-sm">
+    <li
+      id={`member-${m.id}`}
+      className="border-border target:bg-accent target:ring-primary grid scroll-mt-24 gap-3 rounded-lg border p-3 text-sm target:ring-2"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span>
           <strong>{m.name}</strong> {self && <Badge tone="neutral">{__('You')}</Badge>}
