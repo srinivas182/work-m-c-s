@@ -1,4 +1,6 @@
-import { ArrowDown, ArrowUp } from 'lucide-react';
+import { Link } from '@inertiajs/react';
+import { ArrowDown, ArrowUp, ChevronRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { cn } from '@/design-system/lib/cn';
 import { __ } from '@/i18n';
 
@@ -11,6 +13,11 @@ export interface KeyNumber {
   change?: number | null;
   lowerIsBetter?: boolean;
   tone?: 'warning' | 'danger' | 'success';
+  /** 128.1: tap the number to see what's behind it — a page… */
+  href?: string;
+  /** …or a filter on this page (pressed while it's the one showing). */
+  onSelect?: () => void;
+  active?: boolean;
 }
 
 export function KeyNumbers({ items, className }: { items: KeyNumber[]; className?: string }) {
@@ -30,11 +37,10 @@ export function KeyNumbers({ items, className }: { items: KeyNumber[]; className
               ? n.change <= 0
               : n.change >= 0;
         return (
-          <div
-            key={n.label}
-            className="border-border bg-surface flex min-w-0 flex-col rounded-2xl border p-4 shadow-xs"
-          >
-            <dt className="text-fg-muted text-sm font-medium">{n.label}</dt>
+          <Tile key={n.label} n={n}>
+            <dt className="text-fg-muted flex items-center justify-between gap-2 text-sm font-medium">
+              <Label n={n} />
+            </dt>
             <dd
               className={cn(
                 'font-display mt-1.5 text-2xl font-semibold tracking-tight [overflow-wrap:anywhere] tabular-nums',
@@ -66,9 +72,53 @@ export function KeyNumbers({ items, className }: { items: KeyNumber[]; className
                 {n.hint && <span>{n.hint}</span>}
               </dd>
             )}
-          </div>
+          </Tile>
         );
       })}
     </dl>
+  );
+}
+
+const box = 'border-border bg-surface flex min-w-0 flex-col rounded-2xl border p-4 shadow-xs';
+const live =
+  'hover:border-border-strong focus-visible:outline-ring relative text-left transition-colors focus-within:outline-2 focus-visible:outline-2';
+
+const stretch =
+  'after:absolute after:inset-0 after:rounded-2xl after:content-[""] focus-visible:outline-none text-left';
+
+/** 128.1: the label is the link or button, stretched over the card, so the whole card is the tap target. */
+function Label({ n }: { n: KeyNumber }) {
+  if (n.href)
+    return (
+      <>
+        <Link href={n.href} className={stretch}>
+          {n.label}
+        </Link>
+        <ChevronRight aria-hidden className="text-fg-subtle size-4 shrink-0" />
+      </>
+    );
+  if (n.onSelect)
+    return (
+      <>
+        <button
+          type="button"
+          onClick={n.onSelect}
+          aria-pressed={n.active ?? false}
+          className={stretch}
+        >
+          {n.label}
+        </button>
+        <ChevronRight aria-hidden className="text-fg-subtle size-4 shrink-0" />
+      </>
+    );
+  return <>{n.label}</>;
+}
+
+function Tile({ n, children }: { n: KeyNumber; children: ReactNode }) {
+  const tappable = Boolean(n.href || n.onSelect);
+  return (
+    <div className={cn(box, tappable && live, n.active && 'border-primary ring-primary ring-1')}>
+      {children}
+    </div>
   );
 }

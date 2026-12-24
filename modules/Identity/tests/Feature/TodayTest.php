@@ -121,3 +121,19 @@ it('draws the last 30 days on the business’s home, with the 30 days before to 
     $this->actingAs($this->owner)->get($this->app('/glow-salon'))->assertInertia(fn (Assert $p) => $p->component('Identity::Workspace')
         ->where('trends.0.key', 'money.took')->where('trends.0.total', 20000)->where('trends.0.previous', 5000)->has('trends.0.points', 30));
 });
+
+it('shows the home for 7, 30 or 90 days, with the full report for the same days (128.1)', function () {
+    ($this->in)(fn () => DB::connection(app(TenantContext::class)->connectionName())->table('contact_purchases')->insert([
+        ['tenant_id' => $this->glow->id, 'source_type' => 'sale', 'source_id' => 's1', 'paid_cents' => 20000, 'refunded_cents' => 0, 'created_at' => now()->subDays(2)],
+        ['tenant_id' => $this->glow->id, 'source_type' => 'sale', 'source_id' => 's2', 'paid_cents' => 5000, 'refunded_cents' => 0, 'created_at' => now()->subDays(40)],
+    ]));
+    $this->actingAs($this->owner)->get($this->app('/glow-salon?days=7'))->assertInertia(fn (Assert $p) => $p
+        ->where('days', 7)->has('trends.0.points', 7)->where('trends.0.total', 20000)->where('trends.0.previous', 0)
+        ->where('report', fn ($r) => str_ends_with((string) $r, '/glow-salon/reports?period=7d')));
+    $this->actingAs($this->owner)->get($this->app('/glow-salon?days=90'))->assertInertia(fn (Assert $p) => $p
+        ->where('days', 90)->has('trends.0.points', 90)->where('trends.0.total', 25000)
+        ->where('report', fn ($r) => str_contains((string) $r, 'period=custom') && str_contains((string) $r, 'from=')));
+    // Anything else is the usual 30 days; someone who can't see Reports gets no link.
+    $this->actingAs($this->owner)->get($this->app('/glow-salon?days=5000'))->assertInertia(fn (Assert $p) => $p->where('days', 30)->has('trends.0.points', 30));
+    $this->actingAs($this->stylist)->get($this->app('/glow-salon'))->assertInertia(fn (Assert $p) => $p->where('report', null));
+});

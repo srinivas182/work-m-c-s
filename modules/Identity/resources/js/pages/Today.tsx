@@ -80,7 +80,9 @@ export default function Today({ date, sections, week = [] }: Props) {
         <WeekStrip
           trends={week}
           href={
-            typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/today$/, '')
+            typeof window === 'undefined'
+              ? '/'
+              : `${window.location.pathname.replace(/\/today$/, '')}?days=7` /* 128.1: the same 7 days */
           }
         />
         {sections.length === 0 && (

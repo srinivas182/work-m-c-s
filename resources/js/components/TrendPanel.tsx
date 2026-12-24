@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { Sparkline, TrendChart } from '@/components/charts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
@@ -43,10 +44,16 @@ export function TrendPanel({
   trends,
   days,
   title,
+  periods,
+  report,
 }: {
   trends: Trend[];
   days: number;
   title: string;
+  /** 128.1: other lengths of time to show — each a link that reloads the page (`?days=7`). */
+  periods?: { days: number; href: string }[];
+  /** 128.1: "See the full report" for the same days. */
+  report?: string | null;
 }) {
   const [picked, setPicked] = useState(trends[0]?.key ?? '');
   const current = trends.find((t) => t.key === picked) ?? trends[0];
@@ -54,8 +61,23 @@ export function TrendPanel({
   const period = __('on the :days days before', { days: String(days) });
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
         <CardTitle>{title}</CardTitle>
+        {periods && periods.length > 1 && (
+          <nav aria-label={__('Period')} className="flex gap-1">
+            {periods.map((p) => (
+              <Link
+                key={p.days}
+                href={p.href}
+                preserveScroll
+                aria-current={p.days === days ? 'true' : undefined}
+                className={`rounded-full border px-3 py-1 text-sm ${p.days === days ? 'border-primary bg-primary text-primary-fg' : 'border-border hover:border-border-strong'}`}
+              >
+                {__(':n days', { n: String(p.days) })}
+              </Link>
+            ))}
+          </nav>
+        )}
       </CardHeader>
       <CardContent className="grid gap-5">
         <div role="tablist" aria-label={title} className="grid gap-3 sm:grid-cols-3">
@@ -81,6 +103,11 @@ export function TrendPanel({
             points={current.points}
             format={(v) => showTrend(current, v)}
           />
+          {report && (
+            <Link href={report} className="text-sm font-medium underline underline-offset-2">
+              {__('See the full report for these :days days', { days: String(days) })}
+            </Link>
+          )}
         </div>
       </CardContent>
     </Card>

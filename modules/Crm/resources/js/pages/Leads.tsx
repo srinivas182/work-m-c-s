@@ -189,6 +189,7 @@ export default function Leads({
 }) {
   const base = window.location.pathname.replace(/\/$/, '');
   const [editing, setEditing] = useState(false);
+  const only = new URLSearchParams(window.location.search).get('only'); // 128.1: from a tapped number
   const worth = leads.reduce((a, l) => a + (l.value_cents ?? 0), 0);
   const overdue = leads.filter((l) => l.overdue).length;
   const unassigned = leads.filter((l) => !l.assignee).length;
@@ -335,11 +336,15 @@ export default function Leads({
                 label: __('Follow-ups overdue'),
                 value: String(overdue),
                 tone: overdue > 0 ? 'danger' : undefined,
+                href: `${base}?view=list&only=overdue`,
+                active: view === 'list' && only === 'overdue',
               },
               {
                 label: __('Not assigned'),
                 value: String(unassigned),
                 tone: unassigned > 0 ? 'warning' : undefined,
+                href: `${base}?view=list&only=unassigned`,
+                active: view === 'list' && only === 'unassigned',
               },
             ]}
           />
@@ -460,6 +465,8 @@ export default function Leads({
             rowKey={(l) => l.id}
             search={(l) => `${l.title} ${l.contact} ${l.assignee ?? ''}`}
             searchPlaceholder={__('Find a lead or contact')}
+            key={only ?? ''}
+            initialFilter={only}
             filters={[
               { key: 'overdue', label: __('Overdue'), test: (l) => l.overdue },
               { key: 'unassigned', label: __('Not assigned'), test: (l) => !l.assignee },

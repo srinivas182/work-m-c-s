@@ -18,10 +18,11 @@ const rows: Row[] = Array.from({ length: 30 }, (_, i) => ({
   sales: (i * 7) % 30,
 }));
 
-const table = () =>
+const table = (initialFilter?: string) =>
   render(
     <DataTable
       label="Shops"
+      initialFilter={initialFilter}
       rows={rows}
       rowKey={(r) => r.id}
       search={(r) => r.name}
@@ -85,6 +86,18 @@ describe('DataTable', () => {
     );
   });
 
+  it('can start on a quick filter, e.g. from a tapped number (128.1)', () => {
+    table('none');
+    expect(screen.getByRole('button', { name: 'No sales 1' }).getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    cleanup();
+    table('made-up');
+    expect(screen.getByRole('button', { name: 'No sales 1' }).getAttribute('aria-pressed')).toBe(
+      'false',
+    );
+  });
+
   it('says so when nothing matches, and shows the empty state when there are no rows', () => {
     table();
     fireEvent.change(screen.getByLabelText('Find a shop'), { target: { value: 'zzz' } });
@@ -116,6 +129,27 @@ describe('KeyNumbers and Timeline', () => {
     const up = screen.getAllByText('12%');
     expect(up[0]!.closest('span')!.className).toContain('text-success-11');
     expect(up[1]!.closest('span')!.className).toContain('text-danger-11');
+  });
+
+  it('lets a number be tapped to filter or to open what is behind it (128.1)', () => {
+    let picked = '';
+    render(
+      <KeyNumbers
+        items={[
+          { label: 'Out of stock', value: '3', onSelect: () => (picked = 'out'), active: true },
+          { label: 'Awaiting payment', value: '2', href: '/glow/shop/orders?show=awaiting' },
+          { label: 'Products', value: '9' },
+        ]}
+      />,
+    );
+    const out = screen.getByRole('button', { name: 'Out of stock' });
+    expect(out.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(out);
+    expect(picked).toBe('out');
+    expect(screen.getByRole('link', { name: 'Awaiting payment' }).getAttribute('href')).toBe(
+      '/glow/shop/orders?show=awaiting',
+    );
+    expect(screen.queryByRole('button', { name: 'Products' })).toBeNull();
   });
 
   it('lists what happened, or says nothing has yet', () => {

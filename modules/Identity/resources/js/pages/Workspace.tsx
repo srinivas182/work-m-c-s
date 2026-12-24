@@ -1,5 +1,5 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { CircleCheck, Rocket } from 'lucide-react';
+import { ChevronRight, CircleCheck, Rocket } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/design-system/components/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/design-system/components/card';
@@ -112,12 +112,16 @@ export default function Workspace({
   needs = [],
   ready = [],
   trends = [],
+  days = 30,
+  report = null,
 }: {
   business: { name: string; handle: string };
   tiles?: Tile[];
   needs?: Need[];
   ready?: ReadyStep[];
   trends?: Trend[];
+  days?: number;
+  report?: string | null;
 }) {
   // 125.2: one line that says how the month went, in the owner's words.
   const summary = trends
@@ -130,9 +134,17 @@ export default function Workspace({
         <PageHeader
           eyebrow="Business back office"
           title={`Welcome to ${business.name}`}
-          description={summary ? __('Last 30 days: :summary', { summary }) : undefined}
+          description={
+            summary ? __('Last :days days: :summary', { days: String(days), summary }) : undefined
+          }
         />
-        <TrendPanel trends={trends} days={30} title={__('How you’re doing — last 30 days')} />
+        <TrendPanel
+          trends={trends}
+          days={days}
+          title={__('How you’re doing — last :days days', { days: String(days) })}
+          periods={[7, 30, 90].map((d) => ({ days: d, href: `/${business.handle}?days=${d}` }))}
+          report={report}
+        />
         <div className="grid gap-8 lg:grid-cols-2">
           <NeedsYouNow needs={needs} />
           <ReadyCard steps={ready} base={`/${business.handle}`} />
@@ -141,16 +153,28 @@ export default function Workspace({
           <ul aria-label={__('At a glance')} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tiles.map((t) => (
               <li key={t.key}>
-                <Card>
+                {/* 128.1: the whole tile is the way in, not a small link under it. */}
+                <Card
+                  className={
+                    t.href
+                      ? 'hover:border-border-strong focus-within:outline-ring relative h-full transition-colors focus-within:outline-2'
+                      : 'h-full'
+                  }
+                >
                   <CardContent className="grid gap-1 pt-6">
-                    <span className="text-fg-muted text-sm">{t.label}</span>
+                    {t.href ? (
+                      <Link
+                        href={t.href}
+                        className="text-fg-muted flex items-center justify-between text-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                      >
+                        {t.label}
+                        <ChevronRight aria-hidden className="size-4" />
+                      </Link>
+                    ) : (
+                      <span className="text-fg-muted text-sm">{t.label}</span>
+                    )}
                     <span className="text-2xl font-semibold">{t.value}</span>
                     {t.hint && <span className="text-fg-muted text-sm">{t.hint}</span>}
-                    {t.href && (
-                      <Link className="text-sm underline" href={t.href}>
-                        {__('See the report')}
-                      </Link>
-                    )}
                   </CardContent>
                 </Card>
               </li>

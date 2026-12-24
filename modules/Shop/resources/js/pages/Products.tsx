@@ -786,13 +786,31 @@ export default function Products({
           <>
             <KeyNumbers
               items={[
-                { label: __('Products'), value: String(counts.all) },
-                { label: __('In the shop'), value: String(counts.live), tone: 'success' },
-                { label: __('Drafts'), value: String(counts.draft) },
+                {
+                  label: __('Products'),
+                  value: String(counts.all),
+                  onSelect: () => setView('all'),
+                  active: view === 'all',
+                },
+                {
+                  label: __('In the shop'),
+                  value: String(counts.live),
+                  tone: 'success',
+                  onSelect: () => setView('live'),
+                  active: view === 'live',
+                },
+                {
+                  label: __('Drafts'),
+                  value: String(counts.draft),
+                  onSelect: () => setView('draft'),
+                  active: view === 'draft',
+                },
                 {
                   label: __('Out of stock'),
                   value: String(counts.out),
                   tone: counts.out > 0 ? 'danger' : undefined,
+                  onSelect: () => setView('out'),
+                  active: view === 'out',
                 },
               ]}
             />
