@@ -166,9 +166,12 @@ async function booking(root: HTMLElement): Promise<void> {
   let services: BookService[] = [];
   let health: HealthTerms = null;
   let branches: BookBranch[] = [];
+  // 129: no times to book (or booking can't load) — show "Ask for a time", so the visitor is never stuck.
+  const askInstead = () =>
+    root.querySelector<HTMLElement>('[data-booking-ask]')?.removeAttribute('hidden');
   try {
     const r = await fetch(`${api}/services`, { headers: { Accept: 'application/json' } });
-    if (!r.ok) return; // not available: keep the "call or message us" fallback
+    if (!r.ok) return askInstead(); // not available: keep the "call or message us" fallback
     const body = (await r.json()) as {
       services: BookService[];
       health?: HealthTerms;
@@ -178,9 +181,9 @@ async function booking(root: HTMLElement): Promise<void> {
     branches = body.branches ?? [];
     health = body.health ?? null;
   } catch {
-    return;
+    return askInstead();
   }
-  if (services.length === 0) return;
+  if (services.length === 0) return askInstead();
 
   const status = el('p', { class: 'text-sm text-[var(--s-fg-muted)]' });
   status.setAttribute('role', 'status');

@@ -144,6 +144,18 @@ describe('booking island', () => {
   const settle = () =>
     new Promise((r) => setTimeout(r, 0)).then(() => new Promise((r) => setTimeout(r, 0)));
 
+  it('shows "Ask for a time" when there are no times to book yet (129)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => respond(200, { services: [] })),
+    );
+    document.body.innerHTML =
+      '<div data-island="booking" data-api="/book"><p data-booking-fallback>Call us</p><form data-booking-ask hidden aria-label="Ask for a time"></form></div>';
+    startIslands(document);
+    await settle();
+    expect(document.querySelector('[data-booking-ask]')!.hasAttribute('hidden')).toBe(false);
+  });
+
   it('books: service → time → details → confirmation (focused)', async () => {
     const fetchMock = vi.fn((url: string, init?: RequestInit) => {
       if (url.startsWith('/account/wallet-pass')) return respond(200, { signed_in: false });

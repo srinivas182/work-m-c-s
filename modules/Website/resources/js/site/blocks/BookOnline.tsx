@@ -16,19 +16,29 @@ export function AskForATime({
   question = 'When suits you?',
   placeholder = 'e.g. Tuesday after 5pm',
   form = 'enquiry',
+  hidden = false,
 }: {
   action: string;
   label?: string;
   question?: string;
   placeholder?: string;
   form?: string;
+  /** Shown by the booking island only when there are no times to book (or booking can't load). */
+  hidden?: boolean;
 }) {
   const id = useId();
   return (
-    <form method="post" action={action} className="mt-5 grid gap-4" aria-label={label}>
+    <form
+      method="post"
+      action={action}
+      className="mt-5 grid gap-4"
+      aria-label={label}
+      data-booking-ask={hidden ? '' : undefined}
+      hidden={hidden}
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5" htmlFor={`${id}-name`}>
-          <span className="font-medium">Your name</span>
+          <span className="font-medium">Your full name</span>
           <input
             id={`${id}-name`}
             name="name"
@@ -39,7 +49,7 @@ export function AskForATime({
           />
         </label>
         <label className="grid gap-1.5" htmlFor={`${id}-phone`}>
-          <span className="font-medium">Phone or WhatsApp</span>
+          <span className="font-medium">Mobile or WhatsApp number</span>
           <input
             id={`${id}-phone`}
             name="phone"
@@ -166,7 +176,9 @@ export const BookOnline: BlockDefinition<BookOnlineProps> = {
               {p.fallbackLabel}
             </a>
           </p>
-          {site.formAction && p.mode === 'appointments' && <AskForATime action={site.formAction} />}
+          {site.formAction && p.mode === 'appointments' && (
+            <AskForATime action={site.formAction} hidden />
+          )}
         </div>
       )}
     </Section>

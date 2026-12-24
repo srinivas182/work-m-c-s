@@ -317,7 +317,8 @@
   }
   @media (width < 48rem) {
     html {
-      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+      /* 129: and of the floating buttons above it (Ask WURK, the page's main action): 5rem up, 3rem tall. */
+      scroll-padding-bottom: calc(8.5rem + env(safe-area-inset-bottom));
     }
   }
 

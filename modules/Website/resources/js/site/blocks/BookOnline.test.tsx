@@ -18,9 +18,10 @@ describe('BookOnline', () => {
         })}
       </>,
     );
-    const form = screen.getByRole('form', { name: 'Ask for a time' });
+    const form = document.querySelector('form[data-booking-ask]')!; // shown by the island when there are no times
+    expect(form.hasAttribute('hidden')).toBe(true);
     expect(form.getAttribute('action')).toBe('/forms/quote');
-    expect(screen.getByLabelText('When suits you?')).toBeTruthy();
+    expect(form.querySelector('input[name="message"]')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'contact us' }).getAttribute('href')).toBe('#contact');
   });
 
@@ -30,7 +31,7 @@ describe('BookOnline', () => {
         {BookOnline.render(props, { businessName: 'x', editing: true, formAction: '/forms/quote' })}
       </>,
     );
-    expect(screen.queryByRole('form', { name: 'Ask for a time' })).toBeNull();
+    expect(document.querySelector('form[data-booking-ask]')).toBeNull();
     cleanup();
     render(
       <>
@@ -40,6 +41,6 @@ describe('BookOnline', () => {
         )}
       </>,
     );
-    expect(screen.queryByRole('form', { name: 'Ask for a time' })).toBeNull();
+    expect(document.querySelector('form[data-booking-ask]')).toBeNull();
   });
 });
