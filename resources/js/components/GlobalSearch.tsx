@@ -16,11 +16,13 @@ interface Group {
 }
 
 /**
- * Sprint 99: the top bar's search — screens ("leads" → Leads), customers, and whatever else each module finds. Loaded the
+ * Sprint 99: the top bar's search — screens ("leads" → Leads), customers, and whatever else each module finds (128.2:
+ * bookings, orders, invoices, jobs, leads, products, the team; in HQ, tickets and agents). Loaded the
  * first time search opens. Arrow keys move through the results; Enter opens one.
  */
 export default function GlobalSearch({ url, done }: { url: string; done: () => void }) {
   const [q, setQ] = useState('');
+  const hq = url.replace(/^https?:\/\/[^/]+/, '') === '/_search'; // WURK HQ's search, not a business's
   const [groups, setGroups] = useState<Group[]>([]);
   const [busy, setBusy] = useState(false);
   const [active, setActive] = useState(0);
@@ -67,7 +69,11 @@ export default function GlobalSearch({ url, done }: { url: string; done: () => v
           aria-expanded={flat.length > 0}
           aria-controls="global-search-results"
           aria-activedescendant={flat.length > 0 ? `global-search-${active}` : undefined}
-          placeholder={__('Type a screen, a customer’s name or number…')}
+          placeholder={
+            hq
+              ? __('Search screens, businesses, tickets, agents…')
+              : __('Search screens, people, orders, invoices, bookings…')
+          }
           aria-label={__('Search')}
           value={q}
           onChange={(e) => setQ(e.target.value)}
@@ -130,13 +136,19 @@ export default function GlobalSearch({ url, done }: { url: string; done: () => v
         {!busy && q.trim().length >= 2 && shown.length === 0 && (
           <p role="status" className="text-fg-muted px-2 text-sm">
             {__(
-              'Nothing found for that. Try a screen’s name (like “Leads” or “Bookings”) or a customer’s name.',
+              'Nothing found for that. Try a screen (like “Leads”), a name, or a number like INV-0012 or #1001.',
             )}
           </p>
         )}
         {q.trim().length < 2 && (
           <p className="text-fg-muted px-2 text-sm">
-            {__('Find any screen, and customers by name, email or number.')}
+            {hq
+              ? __(
+                  'Find any screen — and businesses by name or address, support tickets by number or subject, and agents by code.',
+                )
+              : __(
+                  'Find any screen — and customers, bookings, orders, invoices, jobs, leads, products and your team by name or number.',
+                )}
           </p>
         )}
       </div>

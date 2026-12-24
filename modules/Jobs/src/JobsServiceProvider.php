@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace Wurk\Jobs;
 
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Http\Request;
 use Wurk\Jobs\Console\JobNudgesCommand;
 use Wurk\Jobs\Console\RepairSwitchedOffCommand;
 use Wurk\Jobs\Models\Job;
 use Wurk\Jobs\Receptionist\JobStatusTool;
 use Wurk\Jobs\Receptionist\RequestJobTool;
+use Wurk\Jobs\Search\JobSearch;
 use Wurk\Jobs\Support\JobSettingsStore;
 use Wurk\Jobs\Support\JobsShown;
 use Wurk\Jobs\Support\WebsiteJobRequests;
 use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\JobRequests;
 use Wurk\Platform\Contracts\ReadySteps;
 use Wurk\Platform\Contracts\ReceptionistTools;
@@ -30,6 +33,10 @@ final class JobsServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        // 128.2: search across everything — this module's records in the top bar.
+        $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
+            $s->register('business', 'Jobs', 40, fn (string $q, Request $r): array => app(JobSearch::class)($q, $r));
+        });
         $this->app->bind(JobRequests::class, WebsiteJobRequests::class); // 105
     }
 

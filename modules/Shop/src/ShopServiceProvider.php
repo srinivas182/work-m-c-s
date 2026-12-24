@@ -29,6 +29,7 @@ use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\CounterStock;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
@@ -63,6 +64,7 @@ use Wurk\Shop\Receptionist\ProductsTool;
 use Wurk\Shop\Receptionist\ReorderTool;
 use Wurk\Shop\Reports\SalesSection;
 use Wurk\Shop\Reports\StockSection;
+use Wurk\Shop\Search\ShopSearch;
 use Wurk\Shop\Setup\ShopSetupStep;
 use Wurk\Shop\Support\DeletedCatalog;
 use Wurk\Shop\Support\OrderMessages;
@@ -80,6 +82,11 @@ final class ShopServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
+        // 128.2: search across everything — this module's records in the top bar.
+        $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
+            $s->register('business', 'Orders', 30, fn (string $q, Request $r): array => app(ShopSearch::class)->orders($q, $r));
+            $s->register('business', 'Products', 50, fn (string $q, Request $r): array => app(ShopSearch::class)->products($q, $r));
+        });
         $this->callAfterResolving(MessageTemplates::class, function (MessageTemplates $t): void {
             foreach (OrderUpdateMail::definitions() as $key => $def) {
                 $t->define($key, $def); // Settings → Messages to customers

@@ -230,7 +230,10 @@ function AgentRow({ a, agents, canManage }: { a: Agent; agents: Agent[]; canMana
     months: a.months === null ? '' : String(a.months),
   });
   return (
-    <li className="border-border grid gap-2 rounded-lg border p-4 text-sm">
+    <li
+      id={`agent-${a.id}`}
+      className="border-border target:bg-accent target:ring-primary grid scroll-mt-24 gap-2 rounded-lg border p-4 text-sm target:ring-2"
+    >
       <div className="flex flex-wrap items-center gap-2">
         <strong>{a.name}</strong>
         <span className="font-mono">{a.code}</span>

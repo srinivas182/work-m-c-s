@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace Wurk\Support;
 
+use Illuminate\Http\Request;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Event;
 use Wurk\Messaging\Events\WurkWhatsAppReceived;
+use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\SupportSessions;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Support\Http\Middleware\GuardSupportSession;
 use Wurk\Support\Http\Middleware\ShareSupport;
 use Wurk\Support\Jobs\AnswerHelpLine;
+use Wurk\Support\Search\TicketSearch;
 use Wurk\Support\Support\SupportAccess;
 use Wurk\Support\Support\TicketSignal;
 use Wurk\Tenancy\Events\TenantEntered;
@@ -22,6 +25,10 @@ final class SupportServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
+        // 128.2: search across everything — this module's records in the top bar.
+        $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
+            $s->register('hq', 'Support tickets', 30, fn (string $q, Request $r): array => app(TicketSearch::class)($q, $r));
+        });
         // One per request: the answer is asked on every permission check (and never outlives the request in Octane).
         $this->app->scoped(SupportAccess::class);
         $this->app->scoped(SupportSessions::class, fn ($app) => $app->make(SupportAccess::class));

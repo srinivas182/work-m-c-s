@@ -469,7 +469,7 @@ export default function Owed({
                   <li
                     id={`invoice-${i.id}`}
                     key={i.id}
-                    className="border-border grid gap-2 border-b pb-3 last:border-0"
+                    className="border-border target:bg-accent target:ring-primary grid scroll-mt-24 gap-2 rounded-md border-b pb-3 last:border-0 target:ring-2"
                   >
                     <p className="flex flex-wrap justify-between gap-2">
                       <span className="font-medium">

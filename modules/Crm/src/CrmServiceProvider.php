@@ -26,6 +26,7 @@ use Wurk\Crm\Growth\WinBackFinder;
 use Wurk\Crm\Models\Contact;
 use Wurk\Crm\Reports\CustomersSection;
 use Wurk\Crm\Reports\LeadsSection;
+use Wurk\Crm\Search\LeadSearch;
 use Wurk\Crm\Support\Birthdays;
 use Wurk\Crm\Support\Contacts;
 use Wurk\Crm\Support\Leads;
@@ -51,6 +52,10 @@ final class CrmServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
+        // 128.2: search across everything — this module's records in the top bar.
+        $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
+            $s->register('business', 'Leads', 45, fn (string $q, Request $r): array => app(LeadSearch::class)($q, $r));
+        });
         $this->app->bind(Takings::class, CustomersSection::class);
         $this->app->bind(Audiences::class, MarketingAudiences::class);
         $this->app->bind(CustomerIdentity::class, SignedCustomerIdentity::class);
