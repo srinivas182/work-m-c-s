@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Identity\Auth\SessionRegistry;
 use Wurk\Identity\Events\PasswordChanged;
 use Wurk\Identity\Exceptions\OtpThrottled;
 use Wurk\Identity\Models\Identity;
@@ -91,6 +92,7 @@ final class PasswordResetController
         $data = $request->validate(['password' => [...PasswordPolicy::rules(), 'confirmed']]);
 
         $identity->forceFill(['password' => $data['password']])->save();
+        app(SessionRegistry::class)->revokeAll($identity); // Dec 2026: a reset signs out every device (as the email says)
         $request->session()->forget(['reset.identifier', 'reset.identity', 'reset.verified_at']);
         event(new PasswordChanged($identity));
 

@@ -18,10 +18,16 @@ Two-step sign-in (an authenticator app) was turned off for your WURK account on 
 If this was you, there's nothing to do.
 
 If it wasn't you:
+@if($secureUrl)
+1. Secure your account now — this signs you out on every device and lets you set a new password: {!! $secureUrl !!}
+2. Turn on two-step sign-in: {!! $securityUrl !!}
+3. Tell us at {!! config('wurk.support_email') !!} — we'll help.
+@else
 1. Sign in and change your password: {!! $securityUrl !!}
 2. On the same page, choose "Sign out other devices".
 3. Turn on two-step sign-in if it's off.
 4. Tell us at {!! config('wurk.support_email') !!} — we'll help.
+@endif
 
 WURK will never ask for your password or a code by email, SMS or phone.
 

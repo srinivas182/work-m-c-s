@@ -43,6 +43,10 @@ return [
         'host' => env('CLAMAV_HOST', 'clamav'),
         'port' => (int) env('CLAMAV_PORT', 3310),
         'timeout' => (int) env('CLAMAV_TIMEOUT', 30),
+        // Dec 2026: back-office uploads are scanned too. Bigger files than clamd's stream limit (25 MB) pass, logged.
+        'max_bytes' => (int) env('CLAMAV_MAX_BYTES', 25 * 1024 * 1024),
+        // Scanner down: "block" refuses the upload, "allow" lets it through (logged). Unset: block in production only.
+        'when_unavailable' => env('WURK_UPLOAD_SCAN_UNAVAILABLE'),
     ],
 
     // ffmpeg and ffprobe re-encode website videos and take their poster frame (Sprint 20.2; installed in the image).
@@ -82,7 +86,7 @@ return [
             'admin', 'api', 'app', 'assets', 'auth', 'billing', 'blog', 'cdn', 'dashboard', 'docs',
             '.well-known', 'robots.txt', 'help', 'login', 'logout', 'mail', 'my', 'agent', 'partners', 'register', 'signup', 'static',
             'status', 'support', 'i18n', 'www', 'wurk', 'sign-in', 'sign-out', 'account', 'businesses',
-            'forgot-password', 'mfa', 'health', 'build', 'storage', 'invitations', '_blocks', 'templates', 'forms', 'settings', 'webhooks', 'whatsapp', 'signup', 'oauth',
+            'forgot-password', 'secure-account', 'mfa', 'health', 'build', 'storage', 'invitations', '_blocks', 'templates', 'forms', 'settings', 'webhooks', 'whatsapp', 'signup', 'oauth',
             'pay',
             'payments',
             'origin', 'sites', 'files', 'staging', // the cloud's own addresses (Sprint 17)

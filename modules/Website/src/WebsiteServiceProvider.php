@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -86,6 +87,7 @@ use Wurk\Website\Contracts\SiteLaunches;
 use Wurk\Website\Contracts\SiteTemplates;
 use Wurk\Website\Digest\ChatsDigest;
 use Wurk\Website\Digest\ChatsResults;
+use Wurk\Website\Http\Middleware\ScanUploads;
 use Wurk\Website\Jobs\RenderPublishedPage;
 use Wurk\Website\Listeners\MakeShopPage;
 use Wurk\Website\Listeners\RerenderAllPages;
@@ -192,6 +194,8 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // Dec 2026 security: every file uploaded anywhere in WURK's back offices is virus-checked first.
+        $this->app->make(Router::class)->pushMiddlewareToGroup('web', ScanUploads::class);
         Framing::allowRoute('website.template-preview'); // signup's live preview of a design (27.3)
         $this->callAfterResolving(OwnerDigest::class, fn (OwnerDigest $d) => $d->register(ChatsDigest::class)); // the owner's evening WhatsApp summary (21.6)
         $this->callAfterResolving(BusinessSetup::class, fn (BusinessSetup $s) => $s->register(WebsiteSetupStep::class)); // set up by talking (23.1)

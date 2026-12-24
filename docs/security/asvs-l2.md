@@ -24,8 +24,8 @@ Status: ✅ met and tested · 🟡 met, partly tested or manual · ⏳ gap, sche
 |---|---|---|---|
 | 2.1 Passwords | Minimum 10 characters, up to 128, all characters allowed, no composition rules, common passwords refused | `PasswordPolicy`, `NotCommonPassword` + tests | ✅ |
 | 2.2 Anti-automation | Password lockout after 5 attempts for 15 minutes; one-time codes rate-limited per destination (5/hour) and per IP (20/hour); every public write route throttled | `SignInController`, `OtpManager`, **`tests/Architecture/RateLimitsTest.php`** | ✅ |
-| 2.2.3 Notify on security events | Email on a sign-in from a device the person hasn't used before (browser and system, partial IP), a password change, and two-step sign-in turned on or off — with what to do if it wasn't them. Phone-only accounts see devices under Account → Security (no paid SMS per sign-in) | `SendSecurityNotice`, `SecurityNoticesTest` | ✅ |
-| 2.5 Credential recovery | Reset by one-time link/code, expires, single use; no hints or secret questions | `PasswordResetController` + tests | ✅ |
+| 2.2.3 Notify on security events | Email on a sign-in from a device the person hasn't used before (browser and system, partial IP), a password change, and two-step sign-in turned on or off — with what to do if it wasn't them and a one-tap **"Secure your account now"** (signed, one day: signs out every device and opens Set a new password; Dec 2026). Phone-only accounts see devices under Account → Security (no paid SMS per sign-in) | `SendSecurityNotice`, `SecurityNoticesTest` | ✅ |
+| 2.5 Credential recovery | Reset by one-time link/code, expires, single use; no hints or secret questions; a reset signs out every device (Dec 2026) | `PasswordResetController` + tests | ✅ |
 | 2.7 Out-of-band verifiers | One-time codes: 6 digits, 5 minutes, 5 attempts, hashed at rest, single use | `OtpManager` + tests | ✅ |
 | 2.8 One-time passwords (TOTP) | TOTP for WURK staff (required) and business teams (optional or required by the owner), with recovery codes | `Mfa\Totp`, `RecoveryCodes`, `RequireTeamMfa` + tests | ✅ |
 | 2.10 Service credentials | No credentials in code; provider keys in `.env` or encrypted in the database; secret scanning on every change | gitleaks in CI (18.1b) | ✅ |
@@ -93,7 +93,7 @@ Status: ✅ met and tested · 🟡 met, partly tested or manual · ⏳ gap, sche
 | Control | How WURK meets it | Proof | Status |
 |---|---|---|---|
 | 12.1 Upload limits | Size and count limits per upload type; storage quota per package | module tests | ✅ |
-| 12.2 File integrity | Type checked by content, not name; images re-encoded; other files scanned by ClamAV before release | `VirusScanner`, CI job "malware scanner (real ClamAV)" | ✅ |
+| 12.2 File integrity | Type checked by content, not name; images re-encoded; visitors' files held until ClamAV clears them; **every back-office upload checked by ClamAV before any page sees it** (Dec 2026; refused when the scanner is down in production) | `VirusScanner`, `ScanUploads` + `ScanUploadsTest`, CI job "malware scanner (real ClamAV)" | ✅ |
 | 12.3 File execution | Uploads stored outside the web root with generated names; never executed | disk config | ✅ |
 | 12.6 SSRF | Server fetches only allow-listed provider hosts; AI and image providers by fixed URLs | code review | 🟡 |
 
@@ -110,7 +110,7 @@ There is no public API yet (the module system reserves `/api/v1`). Every JSON en
 | Control | How WURK meets it | Proof | Status |
 |---|---|---|---|
 | 14.1 Build | Reproducible builds from lock files; CI on every change; production image built in CI | `.github/workflows/ci.yml` | ✅ |
-| 14.2 Dependencies | Audits, Dependabot, no assets from third-party CDNs | `tests/Architecture/NoExternalAssetsTest.php` | ✅ |
+| 14.2 Dependencies | Audits on every pull request and every day (Dec 2026), Dependabot on main, no assets from third-party CDNs | `tests/Architecture/NoExternalAssetsTest.php` | ✅ |
 | 14.3 Unintended disclosure | `APP_DEBUG=false`; `expose_php = Off`; security headers on every response | production image, `SecurityHeadersTest` | ✅ |
 | 14.4 HTTP security headers | CSP, HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` on WURK's responses; the basic ones also on static files (production Caddyfile) | `SecurityHeadersTest`; OWASP ZAP baseline in CI (`.zap/rules.tsv`: a missing header fails) | ✅ |
 | 14.5 Request validation | Requests are routed by host: WURK's own domains and businesses' addresses; anything else finds no business | tenancy resolution tests | 🟡 |

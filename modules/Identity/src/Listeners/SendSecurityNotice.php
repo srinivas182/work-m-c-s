@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Wurk\Identity\Listeners;
 
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\URL;
 use Throwable;
 use Wurk\Identity\Events\MfaDisabled;
 use Wurk\Identity\Events\MfaEnabled;
@@ -39,6 +40,8 @@ final class SendSecurityNotice
                 $event instanceof NewDeviceSignedIn ? $event->device : null,
                 $event instanceof NewDeviceSignedIn ? self::partialIp($event->ip) : null,
                 'https://'.config('wurk.domains.app').'/account/security',
+                // Dec 2026: one tap signs out everywhere and opens "Set a new password".
+                'https://'.config('wurk.domains.app').URL::temporarySignedRoute('identity.secure-account', now()->addDay(), ['identity' => $identity->getKey()], absolute: false),
             ));
         } catch (Throwable $e) {
             report($e); // a notice that can't be sent must never block signing in

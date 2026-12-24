@@ -1,10 +1,10 @@
 # Dependency updates (Sprint 18.1b): a weekly PR per ecosystem, security fixes as soon as they're published.
+# Dec 2026: updates go to main (the branch that deploys); the old develop branch is no longer used.
 # Updates are grouped so CI runs once per ecosystem per week, not once per package.
 version: 2
 updates:
   - package-ecosystem: composer
     directory: /
-    target-branch: develop
     schedule: { interval: weekly, day: monday, time: '05:00', timezone: Africa/Johannesburg }
     open-pull-requests-limit: 3
     groups:
@@ -14,7 +14,6 @@ updates:
 
   - package-ecosystem: npm # pnpm-lock.yaml
     directory: /
-    target-branch: develop
     schedule: { interval: weekly, day: monday, time: '05:00', timezone: Africa/Johannesburg }
     open-pull-requests-limit: 3
     groups:
@@ -24,7 +23,6 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: develop
     schedule: { interval: monthly }
     groups:
       actions:
@@ -33,6 +31,5 @@ updates:
 
   - package-ecosystem: docker
     directory: /docker/production
-    target-branch: develop
     schedule: { interval: monthly }
     labels: [dependencies]
