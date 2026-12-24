@@ -15,7 +15,7 @@ return new class extends Migration
             $t->string('tenant_id', 26);
             $t->string('who', 32); // the same one-way code as ux_task_events — never the person's id
             $t->string('module', 40);
-            $t->timestamp('at')->nullable();
+            $t->dateTime('at')->nullable();
             $t->primary(['tenant_id', 'who', 'module']);
         });
     }

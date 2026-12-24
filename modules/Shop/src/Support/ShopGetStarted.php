@@ -10,12 +10,12 @@ use Wurk\Shop\Models\Order;
 use Wurk\Shop\Models\Product;
 use Wurk\Shop\Models\ShopSettings;
 
-/** 128.3: "Get started with your shop" on Products, Orders and Stock, until the first order. */
+/** 128.3: "Get started with your shop" on Orders and Stock, until the first order (Products has its own "Start selling online"). */
 final class ShopGetStarted
 {
     public static function register(GetStarted $g): void
     {
-        $g->register('shop', __('Get started with your shop'), ['tenant.shop.products', 'tenant.shop.orders', 'tenant.shop.stock'], [
+        $g->register('shop', __('Get started with your shop'), ['tenant.shop.orders', 'tenant.shop.stock'], [
             ['title' => __('Add your first product'), 'url' => fn () => route('tenant.shop.products'), 'done' => fn (): bool => Product::query()->exists()],
             ['title' => __('Give a product a photo'), 'url' => fn () => route('tenant.shop.products'),
                 'done' => fn (): bool => Product::query()->whereNotNull('photos')->where('photos', '!=', '[]')->exists()],
