@@ -22,6 +22,17 @@ final class EloquentTenantDirectory implements TenantDirectory
         return Tenant::query()->where('handle', strtolower($handle))->first();
     }
 
+    public function findByHost(string $host): ?CurrentTenant
+    {
+        $host = strtolower(trim($host));
+        $root = strtolower((string) config('wurk.domains.root'));
+        if ($root !== '' && str_ends_with($host, '.'.$root)) {
+            return $this->findByHandle(substr($host, 0, -strlen('.'.$root)));
+        }
+
+        return app(TenantResolver::class)->byHost($host);
+    }
+
     public function summary(): array
     {
         $counts = Tenant::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');

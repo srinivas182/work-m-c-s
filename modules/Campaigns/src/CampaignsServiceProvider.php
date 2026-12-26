@@ -7,11 +7,13 @@ namespace Wurk\Campaigns;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Wurk\Campaigns\Assistant\CreateCouponTool;
 use Wurk\Campaigns\Assistant\DraftCampaignTool;
 use Wurk\Campaigns\Console\RunJourneysCommand;
 use Wurk\Campaigns\Console\SendDueCommand;
+use Wurk\Campaigns\Listeners\FinishCampaignReview;
 use Wurk\Campaigns\Support\CampaignResults;
 use Wurk\Campaigns\Support\CouponBook;
 use Wurk\Campaigns\Support\Journeys;
@@ -24,6 +26,7 @@ use Wurk\Platform\Contracts\RecentlyDeleted;
 use Wurk\Platform\Contracts\RetentionTools;
 use Wurk\Platform\Contracts\WurkResults;
 use Wurk\Platform\Modules\ModuleServiceProvider;
+use Wurk\Security\Events\TrustFlagResolved;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 final class CampaignsServiceProvider extends ModuleServiceProvider
@@ -49,6 +52,7 @@ final class CampaignsServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        Event::listen(TrustFlagResolved::class, FinishCampaignReview::class); // 130: WURK's check of a first big campaign
         // Sprint 121.1: on "Bring customers back".
         $this->callAfterResolving(RetentionTools::class, fn (RetentionTools $r) => $r->register('journeys', 5, [
             'title' => __('Automatic journeys'), 'why' => __('Win back customers who stopped coming, remind them when they’re due, and send a birthday treat — by itself, each morning.'),

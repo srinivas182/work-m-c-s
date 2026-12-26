@@ -54,6 +54,10 @@
 {{-- The developer credit (Sprint 28.3): set by WURK, not part of the owner's page. nofollow: one link on every business site would look like a link scheme to Google. --}}
 <p data-wurk-credit style="margin:0;padding:12px 88px 16px 16px;text-align:center;font:12px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#4b5563;background:#fff">@if ($credit['url'] !== '')<a href="{{ $credit['url'] }}" rel="nofollow noopener" target="_blank" style="color:inherit;text-decoration:underline">{{ $credit['text'] }}</a>@else{{ $credit['text'] }}@endif</p>
 @endif
+@if (empty($demo))
+{{-- Sprint 130: anyone can tell WURK about a fake or harmful website. Drawn here, outside the owner's content, so it can't be edited away. --}}
+<p data-wurk-report style="margin:0;padding:{{ empty($credit) ? '12px' : '0' }} 88px 16px 16px;text-align:center;font:12px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#4b5563;background:#fff"><a href="https://{{ config('wurk.domains.root') }}/report-abuse?site={{ rawurlencode(request()->getHost()) }}" rel="nofollow noopener" style="color:inherit;text-decoration:underline">Report this website</a></p>
+@endif
 @if ($whatsapp)
 {{-- WhatsApp's darker green: white on it meets the 3:1 contrast graphics need (the bright green doesn't). --}}
 <a href="https://wa.me/{{ $whatsapp }}{{ !empty($whatsappText) ? '?text='.rawurlencode($whatsappText) : '' }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"

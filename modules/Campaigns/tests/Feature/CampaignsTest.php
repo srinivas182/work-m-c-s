@@ -207,3 +207,36 @@ it('gives the new-campaign page every prop it draws (125.1: branches had slipped
     $this->actingAs($this->owner)->get($this->base.'/new')->assertInertia(fn (Assert $p) => $p->component('Campaigns::Compose')
         ->has('segments')->has('filters')->has('saved')->has('branches')->where('draft', null));
 });
+
+it('holds a new business’s first big campaign for WURK’s check — rejected, it goes back to drafts; approved, it sends (130)', function () {
+    config(['wurk.campaigns.review_over' => 2]);
+    ($this->make)(['segment' => 'all']);
+    $id = ($this->latest)();
+    $status = fn () => $this->ctx->run($this->glow, fn () => DB::connection($this->ctx->connectionName())->table('campaigns')->where('id', $id)->value('status'));
+    $send = fn () => $this->actingAs($this->owner)->post($this->base."/{$id}/send", ['when' => 'now']);
+
+    $send()->assertSessionHas('status', fn (string $s) => str_starts_with($s, 'This is your first big campaign, so WURK checks it'));
+    expect($status())->toBe('review');
+    Mail::assertNotSent(CampaignMail::class, fn (CampaignMail $m) => $m->hasTo('thandi@example.com'));
+    $flag = DB::table('trust_flags')->where('kind', 'campaign_review')->sole();
+    expect($flag->summary)->toContain('Glow Salon: email to 2 customers')->and($flag->subject_id)->toBe($id);
+    $send()->assertSessionHas('status', fn (string $s) => str_starts_with($s, 'This is your first big campaign')); // pressing again changes nothing
+    expect(DB::table('trust_flags')->count())->toBe(1);
+
+    $hq = $this->staffWithRole('super-admin', 'admin@wurk.co.za');
+    $this->actingAs($hq)->get($this->admin('/trust'))->assertInertia(fn (Assert $p) => $p->component('Security::Trust')->where('open', 1)
+        ->where('flags.0.business.name', 'Glow Salon')->where('flags.0.details.message', fn (string $m) => str_contains($m, 'Subject: We miss you')));
+    $this->actingAs($hq)->post($this->admin('/trust/'.$flag->id), ['decision' => 'rejected'])->assertSessionHas('status', 'Rejected — the campaign is back in the business’s drafts and won’t send.');
+    expect($status())->toBe('draft');
+
+    $send()->assertSessionHas('status', fn (string $s) => str_starts_with($s, 'This is your first big campaign'));
+    $again = DB::table('trust_flags')->where('status', 'open')->sole();
+    $this->actingAs($this->owner)->post($this->admin('/trust/'.$again->id), ['decision' => 'approved'])->assertForbidden(); // not WURK staff
+    $this->actingAs($hq)->post($this->admin('/trust/'.$again->id), ['decision' => 'approved'])->assertSessionHas('status', 'Approved — the campaign is sending now.');
+    expect($status())->toBe('sent');
+    Mail::assertSent(CampaignMail::class, fn (CampaignMail $m) => $m->hasTo('thandi@example.com'));
+
+    ($this->make)(['segment' => 'all', 'name' => 'Spring']); // it has sent a big one before: straight out
+    $spring = $this->ctx->run($this->glow, fn () => (string) DB::connection($this->ctx->connectionName())->table('campaigns')->where('name', 'Spring')->value('id'));
+    $this->actingAs($this->owner)->post($this->base.'/'.$spring.'/send', ['when' => 'now'])->assertSessionHasNoErrors()->assertSessionHas('status', fn (?string $s) => str_starts_with((string) $s, 'Sending to 2'));
+});

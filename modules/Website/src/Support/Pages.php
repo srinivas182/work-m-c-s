@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Platform\Contracts\SearchPings;
+use Wurk\Security\Contracts\TrustFlags;
 use Wurk\Tenancy\Contracts\CustomDomains;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Website\Exceptions\DraftConflict;
@@ -162,6 +163,7 @@ final class Pages
      */
     public function publish(Page $page, ?string $note, ?string $by, bool $refreshOthers = true): PageVersion
     {
+        $this->guard($page, $by);
         $first = $page->published_version_id === null;
         $version = DB::connection($this->context->connectionName())->transaction(function () use ($page, $note, $by): PageVersion {
             $locked = Page::query()->whereKey($page->id)->lockForUpdate()->firstOrFail();
@@ -290,6 +292,26 @@ final class Pages
      * Sprint 98: publishes every page of the site at once (a new business at sign-up, or "Publish all pages"), then
      * renders them all again so each page's menu links to every other. Returns how many pages were published.
      */
+    /**
+     * Sprint 130: a page that asks for passwords or card details, or looks like a bank's or a well-known company's
+     * login page, never goes live — whoever or whatever publishes it. WURK HQ hears about it.
+     *
+     * @throws ValidationException
+     */
+    private function guard(Page $page, ?string $by): void
+    {
+        $tenant = $this->context->current();
+        $problem = app(PageSafety::class)->check((array) json_decode((string) $page->draft, true), $tenant->displayName());
+        if ($problem === null) {
+            return;
+        }
+        $this->audit->record('website.publish_blocked', 'page', $page->id, ['title' => $page->title, 'reason' => $problem['reason'], 'detail' => $problem['detail']]);
+        app(TrustFlags::class)->raise(TrustFlags::SITE_BLOCKED, $tenant->tenantId(), $tenant->displayName().': “'.$page->title.'” was stopped ('.($problem['reason'] === 'sensitive' ? 'asks for sensitive details' : 'looks like a login or bank page').')',
+            ['message' => $problem['detail'], 'reason' => $problem['reason'], 'by' => $by], $page->id, $tenant->handle().'.'.config('wurk.domains.root').'/'.ltrim((string) $page->slug, '/'));
+
+        throw ValidationException::withMessages(['content' => $problem['message']]);
+    }
+
     public function publishAll(?string $note, ?string $by): int
     {
         $pages = Page::query()->get();

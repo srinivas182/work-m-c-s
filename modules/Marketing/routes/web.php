@@ -11,6 +11,7 @@ use Wurk\Marketing\Http\Controllers\CreatorController;
 use Wurk\Marketing\Http\Controllers\DirectoryController;
 use Wurk\Marketing\Http\Controllers\InfluencersController;
 use Wurk\Marketing\Http\Controllers\MarketingController;
+use Wurk\Marketing\Http\Controllers\ReportAbuseController;
 use Wurk\Marketing\Http\Controllers\SeoController;
 use Wurk\Marketing\Http\Controllers\Tenant\CollaborationsController;
 use Wurk\Marketing\Http\Controllers\Tenant\InfluencersController as TenantInfluencersController;
@@ -26,6 +27,8 @@ Route::domain((string) config('wurk.domains.root'))->group(function (): void {
     Route::get('/legal/{page}', [MarketingController::class, 'legal'])->name('marketing.legal');
     Route::get('/trust', [MarketingController::class, 'trust'])->name('marketing.trust');           // 18.1b
     Route::get('/security', [MarketingController::class, 'security'])->name('marketing.security'); // 18.1b
+    Route::get('/report-abuse', [ReportAbuseController::class, 'show'])->name('marketing.report-abuse'); // 130
+    Route::post('/report-abuse', [ReportAbuseController::class, 'store'])->middleware('throttle:5,10,marketing.report-abuse.send')->name('marketing.report-abuse.send');
     Route::get('/accessibility', [MarketingController::class, 'accessibility'])->name('marketing.accessibility'); // 18.5b
     // Being found (28.4).
     Route::get('/robots.txt', [SeoController::class, 'robots'])->name('marketing.robots');

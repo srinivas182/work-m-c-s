@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Campaigns\Exceptions\CampaignHeld;
 use Wurk\Campaigns\Jobs\SendCampaignBatch;
 use Wurk\Campaigns\Mail\CampaignMail;
 use Wurk\Credits\Contracts\CreditWallet;
@@ -15,6 +16,7 @@ use Wurk\Crm\Contracts\Audiences;
 use Wurk\Messaging\Contracts\Messenger;
 use Wurk\Platform\Contracts\AudienceFilters;
 use Wurk\Platform\Contracts\AudienceSegments;
+use Wurk\Security\Contracts\TrustFlags;
 use Wurk\Tenancy\Contracts\TenantContext;
 
 /**
@@ -86,17 +88,30 @@ final readonly class CampaignSender
      *
      * @throws \DomainException a plain reason
      */
-    public function send(string $campaignId): int
+    public function send(string $campaignId, bool $reviewed = false): int
     {
         $db = DB::connection($this->context->connectionName());
         $t = $this->context->id();
         $c = $db->table('campaigns')->where('tenant_id', $t)->where('id', $campaignId)->whereNull('deleted_at')->first() ?? throw new \DomainException('No such campaign.');
+        if ($c->status === 'review') {
+            throw new CampaignHeld((int) ($c->recipients ?? 0));
+        }
         if (! in_array($c->status, ['draft', 'scheduled'], true)) {
             throw new \DomainException('This campaign has already been sent.');
         }
         $estimate = $this->estimate((string) $c->channel, (string) $c->segment, $c->branch_id, self::decode($c->rules ?? null));
         if (! $estimate['enough']) {
             throw new \DomainException("You need about {$estimate['credits']} credits for this; you have {$estimate['spendable']}. Top up, or choose fewer customers.");
+        }
+        if (! $reviewed && $this->needsReview($c, $estimate['recipients'])) {
+            $db->table('campaigns')->where('tenant_id', $t)->where('id', $campaignId)->whereIn('status', ['draft', 'scheduled'])->update(['status' => 'review', 'updated_at' => now()]);
+            $tenant = $this->context->current();
+            app(TrustFlags::class)->raise(TrustFlags::CAMPAIGN_REVIEW, $t, $tenant->displayName().': '.($c->channel === 'sms' ? 'SMS' : 'email').' to '.$estimate['recipients'].' customers — “'.$c->name.'”',
+                ['message' => trim(($c->channel === 'email' ? 'Subject: '.$c->subject."\n\n" : '').mb_substr((string) $c->body, 0, 1500)), 'recipients' => $estimate['recipients'], 'channel' => $c->channel],
+                $campaignId, $tenant->handle().'.'.config('wurk.domains.root'));
+            $this->audit->record('campaigns.held_for_review', 'campaign', $campaignId, ['recipients' => $estimate['recipients']]);
+
+            throw new CampaignHeld($estimate['recipients']);
         }
         $started = $db->table('campaigns')->where('tenant_id', $t)->where('id', $campaignId)->whereIn('status', ['draft', 'scheduled'])->update(['status' => 'sending', 'updated_at' => now()]);
         if ($started === 0) {
@@ -105,6 +120,26 @@ final readonly class CampaignSender
         SendCampaignBatch::dispatch($t, $campaignId, true);
 
         return $estimate['recipients'];
+    }
+
+    /**
+     * Sprint 130: a new business's first big campaign is checked by WURK first — spammers sign up, import a bought list
+     * and send at once. Journeys (to a few customers each) and businesses that have sent a big one before go straight out.
+     */
+    private function needsReview(\stdClass $c, int $recipients): bool
+    {
+        $over = (int) config('wurk.campaigns.review_over', 500);
+        $tenant = $this->context->current();
+        if ($over <= 0 || $recipients < $over || $c->segment === 'list' || $tenant->isDemo()) {
+            return false;
+        }
+        $created = $tenant->createdAt();
+        if ($created !== null && $created < now()->subDays((int) config('wurk.campaigns.review_days', 60))) {
+            return false;
+        }
+
+        return ! DB::connection($this->context->connectionName())->table('campaigns')->where('tenant_id', $this->context->id())->where('status', 'sent')
+            ->where('recipients', '>=', $over)->exists();
     }
 
     /** The first step: who it goes to, each with their own tracking token, waiting to be sent. Returns true. */

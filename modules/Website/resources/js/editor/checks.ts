@@ -7,9 +7,9 @@ import { BLOCKS } from '../site/registry';
 import type { StoredBlock } from '../site/types';
 
 export interface PageCheck {
-  kind: 'tip' | 'price' | 'alt' | 'contact' | 'photos';
-  /** "fix" is worth doing before visitors see it; "idea" makes the page better. */
-  level: 'fix' | 'idea';
+  kind: 'tip' | 'price' | 'alt' | 'contact' | 'photos' | 'unsafe';
+  /** "fix" is worth doing before visitors see it; "idea" makes the page better; "block" stops it publishing (130). */
+  level: 'fix' | 'idea' | 'block';
   message: string;
   /** The sections it's in, by their names in the editor. */
   where: string[];
@@ -19,6 +19,13 @@ export interface PageCheck {
 const TIP =
   /^(Tell|Describe|Mention|Explain|Write|Share|List|Say|Introduce|Show|Give|Replace|Add your|Add the)\b/;
 const TIP_FIELDS = new Set(['text', 'intro', 'body', 'description', 'story', 'note']);
+
+/**
+ * Sprint 130: questions a website may never ask — the same rule as the server's PageSafety::SENSITIVE, shown here so
+ * the owner knows before pressing Publish.
+ */
+export const SENSITIVE =
+  /\b(pass ?words?|pass ?codes?|pin( number| code)?(?! location)|one[- ]time (pin|password|code)|otps?|verification codes?|security codes?|cvv|cvc|cvv2|card numbers?|credit card|debit card|card details|id numbers?|identity numbers?|passport numbers?|online banking|banking (login|password|details)|internet banking|seed phrase|recovery phrase|private key|login details|sign[- ]in details)\b/i;
 
 const label = (type: string) => BLOCKS[type]?.label ?? type;
 
@@ -41,6 +48,7 @@ export function pageChecks(blocks: StoredBlock[]): PageCheck[] {
   const alts = { count: 0, where: new Set<string>() };
   const samples = { count: 0, where: new Set<string>() };
   const contact: string[] = [];
+  const unsafe = new Set<string>();
 
   for (const b of blocks) {
     const name = label(b.type);
@@ -70,6 +78,14 @@ export function pageChecks(blocks: StoredBlock[]): PageCheck[] {
         }
       }
     }
+    const props = b.props as Record<string, unknown>;
+    const questions = [
+      ...(Array.isArray(props.questions) ? props.questions : []).map((q) =>
+        q && typeof q === 'object' ? (q as Record<string, unknown>).label : null,
+      ),
+      props.detailsLabel,
+    ];
+    if (questions.some((q) => typeof q === 'string' && SENSITIVE.test(q))) unsafe.add(name);
     if (b.type === 'Contact') {
       const p = b.props as Record<string, unknown>;
       if (!['phone', 'whatsapp', 'email'].some((k) => typeof p[k] === 'string' && p[k] !== ''))
@@ -78,6 +94,14 @@ export function pageChecks(blocks: StoredBlock[]): PageCheck[] {
   }
 
   const out: PageCheck[] = [];
+  if (unsafe.size > 0)
+    out.push({
+      kind: 'unsafe',
+      level: 'block',
+      message:
+        'A form asks for a password, PIN, one-time code, card details or an ID number. Websites on WURK can’t ask for these, so this page won’t publish until you change that question.',
+      where: [...unsafe],
+    });
   if (tips.size > 0)
     out.push({
       kind: 'tip',
