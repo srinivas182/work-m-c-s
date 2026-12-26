@@ -15,7 +15,7 @@ interface Campaign {
   id: string;
   name: string;
   channel: 'email' | 'sms';
-  status: 'draft' | 'scheduled' | 'sending' | 'sent';
+  status: 'draft' | 'scheduled' | 'review' | 'sending' | 'sent';
   scheduled_at: string | null;
   sent_at: string | null;
   sent: number;
@@ -197,7 +197,7 @@ export default function Index({
                   tone={
                     c.status === 'sent'
                       ? 'success'
-                      : c.status === 'scheduled'
+                      : c.status === 'scheduled' || c.status === 'review'
                         ? 'warning'
                         : 'neutral'
                   }
@@ -208,7 +208,9 @@ export default function Index({
                       ? 'Scheduled'
                       : c.status === 'sending'
                         ? 'Sending'
-                        : 'Draft'}
+                        : c.status === 'review'
+                          ? __('Waiting for WURK’s check')
+                          : 'Draft'}
                 </Badge>
                 {c.status === 'sending' && (
                   <span className="text-fg-muted" aria-live="polite">

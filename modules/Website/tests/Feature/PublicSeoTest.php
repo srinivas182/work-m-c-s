@@ -111,6 +111,16 @@ it('carries WURK’s credit at the foot of every page, nofollow, outside the own
         ->toContain('Developed by Mayura Consultancy Services');
 });
 
+it('lets any visitor report the website to WURK, from a link the owner can’t remove (130)', function () {
+    ($this->launch)();
+    $html = (string) $this->get($this->base.'/')->assertOk()->getContent();
+    $host = parse_url($this->base, PHP_URL_HOST);
+
+    expect($html)->toContain('data-wurk-report')
+        ->toContain('<a href="https://'.config('wurk.domains.root').'/report-abuse?site='.rawurlencode((string) $host).'" rel="nofollow noopener"')
+        ->toContain('Report this website');
+});
+
 it('serves robots.txt with its sitemap on the business’s address — not a file shared by every site (28.4)', function () {
     ($this->launch)();
     expect(is_file(public_path('robots.txt')))->toBeFalse(); // it would answer for every website before WURK could

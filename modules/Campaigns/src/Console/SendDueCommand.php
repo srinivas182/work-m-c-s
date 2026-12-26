@@ -6,6 +6,7 @@ namespace Wurk\Campaigns\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Wurk\Campaigns\Exceptions\CampaignHeld;
 use Wurk\Campaigns\Support\CampaignSender;
 use Wurk\Tenancy\Contracts\TenantContext;
 use Wurk\Tenancy\Contracts\TenantDirectory;
@@ -31,6 +32,8 @@ final class SendDueCommand extends Command
                 foreach ($due as $campaign) {
                     try {
                         app(CampaignSender::class)->send((string) $campaign);
+                    } catch (CampaignHeld) {
+                        // 130: waiting for WURK's check; it sends once approved
                     } catch (\DomainException $e) {
                         DB::connection($context->connectionName())->table('campaigns')->where('tenant_id', $context->id())->where('id', $campaign)->update(['status' => 'draft', 'updated_at' => now()]); // e.g. not enough credits: back to the owner
                     }

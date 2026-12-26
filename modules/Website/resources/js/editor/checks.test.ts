@@ -48,4 +48,23 @@ describe('Before you publish (30b)', () => {
       ]),
     ).toEqual([]);
   });
+
+  it('warns before publishing that a form asking for a password or card number won’t go live (130)', () => {
+    const checks = pageChecks([
+      block('Form', {
+        questions: [{ label: 'Your name' }, { label: 'Card number and CVV' }],
+      }),
+      block('Contact', { phone: '021 555 0101', whatsapp: '', email: '' }),
+    ]);
+    expect(checks.map((c) => [c.kind, c.level])).toEqual([['unsafe', 'block']]);
+    expect(
+      pageChecks([
+        block('Form', {
+          questions: [{ label: 'Drop a pin location' }],
+          detailsLabel: 'Anything else?',
+        }),
+        block('Contact', { phone: '021 555 0101', whatsapp: '', email: '' }),
+      ]),
+    ).toEqual([]);
+  });
 });

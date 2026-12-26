@@ -11,6 +11,9 @@ interface TenantDirectory
 
     public function findByHandle(string $handle): ?CurrentTenant;
 
+    /** The business a website address belongs to — its wurk.co.za address or its own domain (Sprint 130). */
+    public function findByHost(string $host): ?CurrentTenant;
+
     /** @return array{active: int, suspended: int, provisioning: int, shards: int, capacity: int, used: int} */
     public function summary(): array;
 

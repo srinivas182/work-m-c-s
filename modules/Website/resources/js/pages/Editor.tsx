@@ -125,7 +125,7 @@ const TIPS = [
 const TIPS_KEY = 'wurk.editor.tips-dismissed';
 
 /** Short tips for the moments owners get stuck; dismissed once, stays dismissed on this device. */
-/** "Before you publish" (30b): advice from the page as it is now; publishing is never blocked. */
+/** "Before you publish" (30b): advice from the page as it is now; only an unsafe form (130) stops publishing. */
 function PublishChecks({ data }: { data: Data }) {
   const checks = pageChecks(fromPuck(data).blocks);
   if (checks.length === 0)
@@ -143,10 +143,14 @@ function PublishChecks({ data }: { data: Data }) {
         {checks.map((c) => (
           <li
             key={c.kind}
-            className={`rounded-lg p-3 ${c.level === 'fix' ? 'bg-warning-3' : 'bg-sunken'}`}
+            className={`rounded-lg p-3 ${c.level === 'block' ? 'bg-danger-3 text-danger-11' : c.level === 'fix' ? 'bg-warning-3' : 'bg-sunken'}`}
           >
             <span className="font-medium">
-              {c.level === 'fix' ? __('Worth fixing: ') : __('Idea: ')}
+              {c.level === 'block'
+                ? __('Must change: ')
+                : c.level === 'fix'
+                  ? __('Worth fixing: ')
+                  : __('Idea: ')}
             </span>
             {__(c.message)}
             <span className="text-fg-muted block text-xs">{`In: ${c.where.join(', ')}`}</span>

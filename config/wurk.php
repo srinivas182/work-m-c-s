@@ -39,6 +39,13 @@ return [
         'hosts' => array_values(array_filter(array_map('trim', explode(',', (string) env('WURK_MAP_HOSTS', 'https://tiles.openfreemap.org'))))),
     ],
 
+    // Sprint 130: a new business's first big campaign (this many customers or more) waits for WURK HQ's check
+    // (Admin → Trust and safety). 0 switches the check off. Businesses older than review_days are trusted.
+    'campaigns' => [
+        'review_over' => (int) env('WURK_CAMPAIGN_REVIEW_OVER', 500),
+        'review_days' => (int) env('WURK_CAMPAIGN_REVIEW_DAYS', 60),
+    ],
+
     'clamav' => [
         'host' => env('CLAMAV_HOST', 'clamav'),
         'port' => (int) env('CLAMAV_PORT', 3310),
@@ -126,6 +133,10 @@ return [
             'min_length' => 10,
             'max_attempts' => 5,
             'lockout_seconds' => 900,
+            // Sprint 130: refuse new passwords found in data breaches (Have I Been Pwned's range API: only the
+            // first 5 characters of the password's SHA-1 leave the server). If the check can't be reached, the
+            // password is allowed — sign-up never depends on another company's service.
+            'breach_check' => (bool) env('WURK_PASSWORD_BREACH_CHECK', true),
         ],
         // Minutes. "remember" allows a 30-day remember-me cookie on that surface.
         'sessions' => [

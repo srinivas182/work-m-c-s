@@ -29,6 +29,8 @@ WURK_ADMIN_DOMAIN=localhost
 WURK_OTP_PER_IP_PER_HOUR=500
 # The browser suite signs in code-first (122.6 made password-first the default).
 WURK_SIGN_IN_FIRST=code
+# Sprint 130: the browser suite runs offline; feature tests cover the breached-password check.
+WURK_PASSWORD_BREACH_CHECK=false
 ENV
 
 export APP_ENV=e2e

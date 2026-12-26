@@ -46,6 +46,14 @@ export default function Show({ campaign: c, segment, estimate }: Props) {
             {errors.send}
           </p>
         )}
+        {c.status === 'review' && (
+          // Sprint 130: a new business's first big campaign waits for WURK's check.
+          <p role="status" className="bg-warning-3 text-warning-12 rounded-lg p-3 text-sm">
+            {__(
+              'Waiting for WURK’s check. This is your first big campaign, so WURK looks at it before it goes out — usually within a few working hours. It sends by itself once approved, and you’ll get a notification.',
+            )}
+          </p>
+        )}
         <PhonePreview channel={c.channel} subject={c.subject} body={c.body} />
         <Card>
           <CardContent className="grid gap-2 pt-6 text-sm">

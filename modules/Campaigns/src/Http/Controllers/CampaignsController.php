@@ -16,6 +16,7 @@ use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
+use Wurk\Campaigns\Exceptions\CampaignHeld;
 use Wurk\Campaigns\Support\CampaignResults;
 use Wurk\Campaigns\Support\CampaignSender;
 use Wurk\Campaigns\Support\Journeys;
@@ -184,9 +185,13 @@ final class CampaignsController
             return back()->with('status', 'Scheduled.');
         }
         $sent = 0;
-        $this->act(function () use ($campaign, &$sent) {
-            $sent = $this->sender->send($campaign);
-        });
+        try {
+            $this->act(function () use ($campaign, &$sent) {
+                $sent = $this->sender->send($campaign);
+            });
+        } catch (CampaignHeld $held) { // 130: not an error — it waits for WURK's check
+            return back()->with('status', $held->getMessage());
+        }
 
         return back()->with('status', "Sending to {$sent} ".($sent === 1 ? 'customer' : 'customers').' — it goes out in the background; this page shows how far it’s got.');
     }
@@ -219,6 +224,8 @@ final class CampaignsController
     {
         try {
             $fn();
+        } catch (CampaignHeld $e) {
+            throw $e;
         } catch (\DomainException $e) {
             throw ValidationException::withMessages(['send' => $e->getMessage()]);
         }

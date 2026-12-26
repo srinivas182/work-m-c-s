@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use Wurk\Security\Http\Controllers\SecurityController;
 use Wurk\Security\Http\Controllers\SecurityTxtController;
+use Wurk\Security\Http\Controllers\TrustController;
 
 Route::domain((string) config('wurk.domains.admin'))
     ->middleware(['auth', 'staff'])
@@ -12,6 +13,8 @@ Route::domain((string) config('wurk.domains.admin'))
         Route::get('/security', [SecurityController::class, 'platform'])->name('admin.security');
         Route::put('/security', [SecurityController::class, 'updatePlatform'])->name('admin.security.update');
         Route::put('/security/contacts', [SecurityController::class, 'updateContacts'])->name('admin.security.contacts'); // 19.6
+        Route::get('/trust', [TrustController::class, 'index'])->name('admin.trust'); // 130
+        Route::post('/trust/{flag}', [TrustController::class, 'resolve'])->name('admin.trust.resolve');
     });
 
 Route::tenant(function (): void {

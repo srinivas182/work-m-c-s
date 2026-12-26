@@ -693,7 +693,9 @@
    drawn after the page with only a little room below it, gets enough room to scroll clear of the button, so the link
    is never hidden behind it (WCAG 2.4.11, focus not obscured). The credit's style is inline, so this needs !important. */
 @media (width < 48rem) {
-  body:has(.s-dock) [data-wurk-credit] {
+  /* 130: "Report this website" comes last when it's there, so the room goes below it instead. */
+  body:has(.s-dock) [data-wurk-credit]:not(:has(+ [data-wurk-report])),
+  body:has(.s-dock) [data-wurk-report] {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
   }
 }
