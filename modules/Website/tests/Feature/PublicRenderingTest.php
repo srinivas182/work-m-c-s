@@ -37,7 +37,7 @@ it('renders a page once at publish, with the same blocks, and serves the stored 
         && json_decode((string) $p->input, true)['site']['formAction'] === '/forms/quote');
 
     $this->get($this->site)->assertOk()->assertHeader('Content-Type', 'text/html; charset=UTF-8')
-        ->assertSee('<h1>Braids that last</h1>', false)->assertSee('<title>Braids, natural hair and colour — Glow Salon</title>', false);
+        ->assertSee('<h1>Braids that last</h1>', false)->assertSee('<title>Braids, locs and natural hair — Glow Salon</title>', false);
 });
 
 it('keeps the live site on its last version when a new render fails', function () {

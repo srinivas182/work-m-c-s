@@ -39,7 +39,8 @@ export type HeroLayout =
   | 'search'
   | 'lodge'
   | 'host'
-  | 'coast';
+  | 'coast'
+  | 'picker';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -103,6 +104,7 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   lodge: 1,
   host: 1,
   coast: 2,
+  picker: 1,
 };
 
 function AddPhotos({
@@ -1444,6 +1446,69 @@ const withService = (href: string, service: string) =>
   `${href}${href.includes('?') ? '&' : '?'}service=${encodeURIComponent(service)}`;
 
 /**
+ * Signature — picker (Sprint 133b): the salon's opening — the promise on the left with a card asking “What are you
+ * booking?”: each choice (the facts) opens the booking with that service chosen; a tall portrait on the right. The
+ * client starts booking from the first screen instead of hunting for the price list.
+ */
+function Picker({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-picker overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-5 text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)]">
+            {p.text}
+          </p>
+          <div className="mt-8 max-w-xl rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-surface)] p-5 shadow-xl shadow-black/5 sm:p-6">
+            {p.facts.length > 0 && (
+              <nav aria-label={p.factsLabel || 'What are you booking?'}>
+                <p className="text-sm font-semibold">{p.factsLabel || 'What are you booking?'}</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {p.facts.map((f, i) => (
+                    <li key={i}>
+                      <a
+                        href={site.editing ? undefined : withService(p.primaryHref, f.text)}
+                        className="inline-flex min-h-11 items-center rounded-full border border-[var(--s-border)] bg-[var(--s-bg)] px-4 text-sm font-semibold transition hover:border-[var(--s-fg)]"
+                      >
+                        {f.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a
+                href={site.editing ? undefined : p.primaryHref}
+                className="s-btn inline-flex min-h-12 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)]"
+              >
+                {p.primaryLabel || 'Book now'}
+              </a>
+              {p.secondaryLabel && (
+                <a
+                  href={site.editing ? undefined : p.secondaryHref}
+                  className="text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline"
+                >
+                  {p.secondaryLabel} →
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+        <div className="relative">
+          {heroImg(
+            photo,
+            'aspect-[4/5] w-full rounded-[calc(var(--s-radius)*2)] object-cover shadow-2xl shadow-black/15',
+            '(min-width: 1024px) 45vw, 100vw',
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
  * Signature — feast (Sprint 47): the event caterer's opening — a table spread across the whole screen, two smaller
  * photos floating at its edges, the heading in large capitals, and “Planning a …” occasions (the facts) that open the
  * quote form with the occasion already chosen.
@@ -2118,6 +2183,10 @@ export const Hero: BlockDefinition<HeroProps> = {
           label: 'Signature — words and a round dates bar beside a tall photo of the house',
         },
         {
+          value: 'picker',
+          label: 'Signature — words with “What are you booking?” choices, beside a tall photo',
+        },
+        {
           value: 'coast',
           label: 'Signature — words with a booking card beside two photos (self-catering units)',
         },
@@ -2139,7 +2208,7 @@ export const Hero: BlockDefinition<HeroProps> = {
       kind: 'list',
       label: 'Quick facts',
       item: { text: { kind: 'text', inline: true, label: 'Fact', max: 50 } },
-      max: 3,
+      max: 6,
     },
     images: {
       kind: 'list',
@@ -2232,6 +2301,7 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'lodge') return <Lodge p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'host') return <Host p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'coast') return <Coast p={p} site={site} photos={photos} />;
+    if (p.layout === 'picker') return <Picker p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

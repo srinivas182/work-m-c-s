@@ -1,19 +1,5 @@
 [
   {
-    "template": "salon-hair-braids",
-    "slot": "work-2",
-    "link": "https://images.pexels.com/photos/33664383/pexels-photo-33664383.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/top-view-of-stylish-braided-hairstyle-on-woman-33664383/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "work-3",
-    "link": "https://images.pexels.com/photos/11215202/pexels-photo-11215202.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/portrait-of-a-afro-haired-woman-smiling-11215202/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "spa-day-spa",
     "slot": "room",
     "link": "https://images.pexels.com/photos/11774389/pexels-photo-11774389.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -259,13 +245,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "beauty-makeup-bridal",
-    "slot": "lesson",
-    "link": "https://images.pexels.com/photos/6953575/pexels-photo-6953575.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6953575/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "beauty-salon-wholesale",
     "slot": "basin",
     "link": "https://images.pexels.com/photos/7195805/pexels-photo-7195805.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -368,55 +347,6 @@
     "slot": "tools",
     "link": "https://images.pexels.com/photos/7697654/pexels-photo-7697654.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/7697654/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "bride",
-    "link": "https://images.pexels.com/photos/4097330/pexels-photo-4097330.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/4097330/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "colour",
-    "link": "https://images.pexels.com/photos/7389083/pexels-photo-7389083.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7389083/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "kids",
-    "link": "https://images.pexels.com/photos/32437463/pexels-photo-32437463.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/32437463/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "locs",
-    "link": "https://images.pexels.com/photos/36808842/pexels-photo-36808842.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/36808842/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "wig",
-    "link": "https://images.pexels.com/photos/6923437/pexels-photo-6923437.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6923437/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "brows",
-    "link": "https://images.pexels.com/photos/5177990/pexels-photo-5177990.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/5177990/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "pedi",
-    "link": "https://images.pexels.com/photos/34930123/pexels-photo-34930123.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/34930123/",
     "licence": "Pexels licence"
   },
   {
@@ -550,370 +480,6 @@
     "slot": "yoga",
     "link": "https://images.pexels.com/photos/6697192/pexels-photo-6697192.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/6697192/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/18006319/pexels-photo-18006319.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/18006319/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "story",
-    "link": "https://images.pexels.com/photos/7624555/pexels-photo-7624555.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7624555/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "work-1",
-    "link": "https://images.pexels.com/photos/2474255/pexels-photo-2474255.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/2474255/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "work-4",
-    "link": "https://images.pexels.com/photos/34191088/pexels-photo-34191088.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/34191088/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "work-5",
-    "link": "https://images.pexels.com/photos/16563139/pexels-photo-16563139.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/16563139/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "work-6",
-    "link": "https://images.pexels.com/photos/7206751/pexels-photo-7206751.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7206751/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "work-7",
-    "link": "https://images.pexels.com/photos/7190007/pexels-photo-7190007.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7190007/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "inside",
-    "link": "https://images.pexels.com/photos/13068377/pexels-photo-13068377.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/13068377/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "cta",
-    "link": "https://images.pexels.com/photos/19177101/pexels-photo-19177101.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/19177101/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "stylist-1",
-    "link": "https://images.pexels.com/photos/7759977/pexels-photo-7759977.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7759977/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "stylist-3",
-    "link": "https://images.pexels.com/photos/6960735/pexels-photo-6960735.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6960735/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "work-8",
-    "link": "https://images.pexels.com/photos/33747945/pexels-photo-33747945.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/33747945/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "hero-a",
-    "link": "https://images.pexels.com/photos/34373400/pexels-photo-34373400.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/34373400/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "hero-b",
-    "link": "https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/21412169/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "collage-1",
-    "link": "https://images.pexels.com/photos/7755218/pexels-photo-7755218.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7755218/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "collage-2",
-    "link": "https://images.pexels.com/photos/8554941/pexels-photo-8554941.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/8554941/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "collage-3",
-    "link": "https://images.pexels.com/photos/39559270/pexels-photo-39559270.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/39559270/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "studio",
-    "link": "https://images.pexels.com/photos/6899544/pexels-photo-6899544.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6899544/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "work-1",
-    "link": "https://images.pexels.com/photos/35491156/pexels-photo-35491156.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/35491156/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "acrylic",
-    "link": "https://images.pexels.com/photos/35031996/pexels-photo-35031996.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/35031996/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "lashes",
-    "link": "https://images.pexels.com/photos/35013077/pexels-photo-35013077.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/35013077/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "beard",
-    "link": "https://images.pexels.com/photos/39559325/pexels-photo-39559325.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/39559325/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "menu",
-    "link": "https://images.pexels.com/photos/34997574/pexels-photo-34997574.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/34997574/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "detail",
-    "link": "https://images.pexels.com/photos/6941115/pexels-photo-6941115.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6941115/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "cta",
-    "link": "https://images.pexels.com/photos/6143820/pexels-photo-6143820.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6143820/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "art",
-    "link": "https://images.pexels.com/photos/10182680/pexels-photo-10182680.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/10182680/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "fade",
-    "link": "https://images.pexels.com/photos/12074386/pexels-photo-12074386.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/12074386/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "groom",
-    "link": "https://images.pexels.com/photos/12706272/pexels-photo-12706272.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/12706272/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "artist-1",
-    "link": "https://images.pexels.com/photos/6774877/pexels-photo-6774877.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6774877/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "artist-2",
-    "link": "https://images.pexels.com/photos/5128222/pexels-photo-5128222.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/5128222/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-nails-lashes-barbers",
-    "slot": "artist-3",
-    "link": "https://images.pexels.com/photos/7518688/pexels-photo-7518688.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7518688/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "look-1",
-    "link": "https://images.pexels.com/photos/36897260/pexels-photo-36897260.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/36897260/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "look-2",
-    "link": "https://images.pexels.com/photos/22619770/pexels-photo-22619770.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/22619770/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "look-3",
-    "link": "https://images.pexels.com/photos/2556273/pexels-photo-2556273.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/2556273/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "party",
-    "link": "https://images.pexels.com/photos/36897265/pexels-photo-36897265.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/36897265/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "shoot",
-    "link": "https://images.pexels.com/photos/5149734/pexels-photo-5149734.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/5149734/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "artist",
-    "link": "https://images.pexels.com/photos/30068114/pexels-photo-30068114.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/30068114/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "trial",
-    "link": "https://images.pexels.com/photos/37710473/pexels-photo-37710473.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/37710473/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "prep",
-    "link": "https://images.pexels.com/photos/35538643/pexels-photo-35538643.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/35538643/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "kit",
-    "link": "https://images.pexels.com/photos/12490383/pexels-photo-12490383.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/12490383/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "menu",
-    "link": "https://images.pexels.com/photos/38839322/pexels-photo-38839322.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/38839322/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "veil",
-    "link": "https://images.pexels.com/photos/29723869/pexels-photo-29723869.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/29723869/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "cta",
-    "link": "https://images.pexels.com/photos/16577700/pexels-photo-16577700.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/16577700/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "bride-2",
-    "link": "https://images.pexels.com/photos/34618263/pexels-photo-34618263.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/34618263/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "pearls",
-    "link": "https://images.pexels.com/photos/29258125/pexels-photo-29258125.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/29258125/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "glow",
-    "link": "https://images.pexels.com/photos/5579643/pexels-photo-5579643.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/5579643/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "menu",
-    "link": "https://images.pexels.com/photos/13641265/pexels-photo-13641265.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/13641265/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "detail",
-    "link": "https://images.pexels.com/photos/10963948/pexels-photo-10963948.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/10963948/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "stylist-2",
-    "link": "https://images.pexels.com/photos/14883868/pexels-photo-14883868.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/14883868/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "cta-2",
-    "link": "https://images.pexels.com/photos/35334311/pexels-photo-35334311.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/35334311/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "salon-hair-braids",
-    "slot": "cta-3",
-    "link": "https://images.pexels.com/photos/32772990/pexels-photo-32772990.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/32772990/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "beauty-makeup-bridal",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/24554127/pexels-photo-24554127.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/24554127/",
     "licence": "Pexels licence"
   },
   {
@@ -7683,6 +7249,370 @@
     "slot": "window",
     "link": "https://images.pexels.com/photos/34009161/pexels-photo-34009161.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/34009161/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/7759977/pexels-photo-7759977.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7759977/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "knotless",
+    "link": "https://images.pexels.com/photos/35334311/pexels-photo-35334311.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35334311/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "box",
+    "link": "https://images.pexels.com/photos/18006319/pexels-photo-18006319.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18006319/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "cornrows",
+    "link": "https://images.pexels.com/photos/14883868/pexels-photo-14883868.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14883868/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "stitch",
+    "link": "https://images.pexels.com/photos/33664383/pexels-photo-33664383.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33664383/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "locs",
+    "link": "https://images.pexels.com/photos/7389083/pexels-photo-7389083.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7389083/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "natural",
+    "link": "https://images.pexels.com/photos/11215202/pexels-photo-11215202.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11215202/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "twists",
+    "link": "https://images.pexels.com/photos/34191088/pexels-photo-34191088.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34191088/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "crown",
+    "link": "https://images.pexels.com/photos/16563139/pexels-photo-16563139.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16563139/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "kids",
+    "link": "https://images.pexels.com/photos/32437463/pexels-photo-32437463.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32437463/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "wash",
+    "link": "https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3993449/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "detail",
+    "link": "https://images.pexels.com/photos/10963948/pexels-photo-10963948.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10963948/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "portrait",
+    "link": "https://images.pexels.com/photos/13641265/pexels-photo-13641265.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13641265/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "red",
+    "link": "https://images.pexels.com/photos/32772990/pexels-photo-32772990.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32772990/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "gold",
+    "link": "https://images.pexels.com/photos/19177101/pexels-photo-19177101.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19177101/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "studio",
+    "link": "https://images.pexels.com/photos/6899544/pexels-photo-6899544.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6899544/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "work",
+    "link": "https://images.pexels.com/photos/36808842/pexels-photo-36808842.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36808842/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-hair-braids",
+    "slot": "bw",
+    "link": "https://images.pexels.com/photos/7206751/pexels-photo-7206751.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7206751/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/4355346/pexels-photo-4355346.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4355346/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "curl",
+    "link": "https://images.pexels.com/photos/3065170/pexels-photo-3065170.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3065170/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "waves",
+    "link": "https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3065171/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "salon",
+    "link": "https://images.pexels.com/photos/3993133/pexels-photo-3993133.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3993133/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "tools",
+    "link": "https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3992874/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "basin",
+    "link": "https://images.pexels.com/photos/3993320/pexels-photo-3993320.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3993320/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "nails",
+    "link": "https://images.pexels.com/photos/10182680/pexels-photo-10182680.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10182680/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "nails-2",
+    "link": "https://images.pexels.com/photos/35031996/pexels-photo-35031996.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35031996/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "lashes",
+    "link": "https://images.pexels.com/photos/5128267/pexels-photo-5128267.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5128267/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "brows",
+    "link": "https://images.pexels.com/photos/5177990/pexels-photo-5177990.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5177990/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "facial",
+    "link": "https://images.pexels.com/photos/3762466/pexels-photo-3762466.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3762466/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "makeup",
+    "link": "https://images.pexels.com/photos/35538643/pexels-photo-35538643.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35538643/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "glam",
+    "link": "https://images.pexels.com/photos/29258125/pexels-photo-29258125.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29258125/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "bride",
+    "link": "https://images.pexels.com/photos/37710473/pexels-photo-37710473.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37710473/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "stylist-1",
+    "link": "https://images.pexels.com/photos/16577700/pexels-photo-16577700.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16577700/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "stylist-2",
+    "link": "https://images.pexels.com/photos/5579643/pexels-photo-5579643.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5579643/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "stylist-3",
+    "link": "https://images.pexels.com/photos/6960735/pexels-photo-6960735.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6960735/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-luxury",
+    "slot": "stylist-4",
+    "link": "https://images.pexels.com/photos/22619770/pexels-photo-22619770.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/22619770/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/7697361/pexels-photo-7697361.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7697361/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "fade",
+    "link": "https://images.pexels.com/photos/39559270/pexels-photo-39559270.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39559270/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "beard",
+    "link": "https://images.pexels.com/photos/7697287/pexels-photo-7697287.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7697287/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "lineup",
+    "link": "https://images.pexels.com/photos/7447148/pexels-photo-7447148.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7447148/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "tools",
+    "link": "https://images.pexels.com/photos/7447152/pexels-photo-7447152.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7447152/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "shop",
+    "link": "https://images.pexels.com/photos/35157693/pexels-photo-35157693.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/35157693/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "chairs",
+    "link": "https://images.pexels.com/photos/7451207/pexels-photo-7451207.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7451207/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "kid",
+    "link": "https://images.pexels.com/photos/7697390/pexels-photo-7697390.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7697390/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "ladies",
+    "link": "https://images.pexels.com/photos/7624555/pexels-photo-7624555.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7624555/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "gel",
+    "link": "https://images.pexels.com/photos/7755218/pexels-photo-7755218.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7755218/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "nails",
+    "link": "https://images.pexels.com/photos/34373400/pexels-photo-34373400.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34373400/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "lash",
+    "link": "https://images.pexels.com/photos/21412169/pexels-photo-21412169.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/21412169/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "lash-work",
+    "link": "https://images.pexels.com/photos/8554941/pexels-photo-8554941.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8554941/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "barber",
+    "link": "https://images.pexels.com/photos/7697276/pexels-photo-7697276.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7697276/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "cut",
+    "link": "https://images.pexels.com/photos/12706272/pexels-photo-12706272.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12706272/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "salon-nails-lashes-barbers",
+    "slot": "curls",
+    "link": "https://images.pexels.com/photos/19028067/pexels-photo-19028067.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19028067/",
     "licence": "Pexels licence"
   }
 ]

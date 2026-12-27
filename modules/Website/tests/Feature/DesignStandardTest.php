@@ -20,7 +20,7 @@ uses(InteractsWithShards::class);
 
 /** Designs rebuilt to the standard so far (beauty & wellness first; each trade group joins as it is done). */
 const UPGRADED_DESIGNS = [
-    'salon-hair-braids', 'salon-nails-lashes-barbers', 'beauty-makeup-bridal',
+    'salon-hair-braids', 'salon-luxury', 'salon-nails-lashes-barbers',
     'barbershop-classic', 'barbershop-studio', 'barbershop-mobile',
     'spa-day-spa', 'spa-mobile-massage', 'spa-wellness-practitioner',
     'beauty-supply-store', 'beauty-skincare-brand', 'beauty-salon-wholesale',
@@ -114,7 +114,7 @@ it('refuses an example business that breaks a page or points at a section that i
     expect(collect($content['blocks'])->firstWhere('id', 'reviews')['props']['heading'])->toBe('What clients say');
 
     $real['pages'] = [...$real['pages'], ...LegalPages::pages()];
-    expect(TemplateDefinition::validate($real)['sample']['business'])->toBe('Maison Amara'); // the real one passes
+    expect(TemplateDefinition::validate($real)['sample']['business'])->toBe('Crown & Coil'); // the real one passes
     $definition = fn (array $sample) => [...$real, 'sample' => $sample];
     expect(fn () => TemplateDefinition::validate($definition(['business' => '', 'blocks' => []])))->toThrow(ValidationException::class)
         ->and(fn () => TemplateDefinition::validate($definition(['business' => 'Glow', 'blocks' => ['home:nope' => ['heading' => 'x']]])))->toThrow(ValidationException::class)
@@ -132,7 +132,7 @@ it('gives every design in a category its own look and ground: never the same sty
         expect($seen[$t['category']][$look] ?? null)->toBeNull("{$t['key']} looks like ".($seen[$t['category']][$look] ?? ''));
         $seen[$t['category']][$look] = $t['key'];
     }
-    foreach (['salon-hair-braids', 'salon-nails-lashes-barbers', 'beauty-makeup-bridal'] as $key) {
+    foreach (['salon-hair-braids', 'salon-luxury', 'salon-nails-lashes-barbers'] as $key) {
         $b = json_decode((string) file_get_contents(base_path("modules/Website/templates/{$key}.json")), true)['definition']['branding'];
         $grounds[] = ($b['style'] ?? 'minimal').'|'.strtoupper((string) ($b['secondary'] ?? $b['primary']));
     }

@@ -59,5 +59,5 @@ return [
     'form_files_months' => 12,
     // Sprint 133: designs replaced by the redesign. Their files are gone; each deploy's website:install-templates retires them
     // here, so new businesses no longer see them. Sites already built from one keep their pages — a site copies its design.
-    'retired_templates' => ['hospitality-hotel'],
+    'retired_templates' => ['hospitality-hotel', 'beauty-makeup-bridal'],
 ];

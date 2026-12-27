@@ -161,6 +161,7 @@ const PREVIEW_ISLANDS = new Set([
   'video-play',
   'slideshow',
   'prefill',
+  'product-filter',
 ]);
 
 async function startPreviewIslands(scope: HTMLElement, bookApi: string): Promise<void> {
