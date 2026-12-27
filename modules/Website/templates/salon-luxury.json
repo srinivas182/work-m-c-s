@@ -1,0 +1,1767 @@
+{
+  "category": "salon-beauty",
+  "key": "salon-luxury",
+  "name": "Luxury hair & beauty",
+  "position": 2,
+  "description": "A luxury hair and beauty salon: the promise beside a portrait with reassurance cards, services in tabs (hair, colour, nails, lashes) each with a Book button, the stylists to choose from, gift cards and a visit section.",
+  "definition": {
+    "branding": {
+      "primary": "#1E1B18",
+      "secondary": "#C2A27C",
+      "font_pairing": "couture",
+      "corners": "square",
+      "style": "luxury"
+    },
+    "menus": {
+      "header": [
+        {
+          "label": "Services",
+          "type": "page",
+          "page": "services"
+        },
+        {
+          "label": "Colour",
+          "type": "page",
+          "page": "colour"
+        },
+        {
+          "label": "Nails & lashes",
+          "type": "page",
+          "page": "nails-lashes"
+        },
+        {
+          "label": "Stylists",
+          "type": "page",
+          "page": "stylists"
+        },
+        {
+          "label": "Gift cards",
+          "type": "page",
+          "page": "gift-cards"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Services",
+          "type": "page",
+          "page": "services"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
+        {
+          "label": "Privacy policy",
+          "type": "page",
+          "page": "privacy"
+        },
+        {
+          "label": "Terms of use",
+          "type": "page",
+          "page": "terms"
+        },
+        {
+          "label": "Cookies",
+          "type": "page",
+          "page": "cookies"
+        }
+      ]
+    },
+    "pages": [
+      {
+        "key": "home",
+        "title": "Home",
+        "slug": "home",
+        "is_home": true,
+        "seo_title": "Hair, colour, nails and lashes — {{business}}",
+        "seo_description": "Senior stylists, honest advice and colour that suits your skin tone. Free consultation, book online.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book a consultation",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Leave looking like the best version of you.",
+                "text": "Senior stylists, honest advice and colour that suits your skin tone. Every visit starts with a free consultation.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See prices",
+                "secondaryHref": "/services",
+                "facts": [
+                  {
+                    "text": "12 years in Rosebank"
+                  },
+                  {
+                    "text": "Open today until 19:00"
+                  },
+                  {
+                    "text": "Free consultation"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/hero-1600.webp",
+                    "alt": "A woman with a full natural afro in warm light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Hair · Colour · Nails · Lashes — Rosebank"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Clear prices, no surprises.",
+                "intro": "Final prices depend on length and thickness — your stylist confirms before starting.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Cut & blow-dry",
+                    "description": "Consultation, wash, cut and finish.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Silk press",
+                    "description": "Natural hair, heat-protected, glossy finish.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Wig install",
+                    "description": "Lace melt, cut and style.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Full colour",
+                    "description": "One colour, root to tip, with a gloss.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Colour"
+                  },
+                  {
+                    "name": "Balayage",
+                    "description": "Hand-painted, soft and low-maintenance.",
+                    "duration": "3 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Colour"
+                  },
+                  {
+                    "name": "Gel manicure",
+                    "description": "Shape, cuticle care and gel colour.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Nails"
+                  },
+                  {
+                    "name": "Gel pedicure",
+                    "description": "Soak, scrub, shape and gel colour.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Nails"
+                  },
+                  {
+                    "name": "Classic lash set",
+                    "description": "Natural, one extension per lash.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Lashes & brows"
+                  },
+                  {
+                    "name": "Brow shape & tint",
+                    "description": "Shaped to your face, tinted to suit.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Lashes & brows"
+                  }
+                ],
+                "layout": "bookable",
+                "kicker": "Services & prices",
+                "bookHref": "/booking"
+              }
+            },
+            {
+              "id": "promise",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our promise",
+                "text": "We’ll tell you honestly what suits you, what it will cost and how to look after it — before we pick up the scissors. If you’re not happy within seven days, come back and we’ll put it right.",
+                "signature": "",
+                "linkLabel": "Meet the stylists",
+                "linkHref": "/stylists"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Choose who does your hair.",
+                "intro": "Every stylist has a speciality — book with a favourite, or ask us to match you.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Stylists"
+              }
+            },
+            {
+              "id": "colour",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Colour that suits you",
+                "text": "Every colour starts with a strand test and a conversation about your skin tone, your routine and your budget. We’ll show you how it will grow out — before you commit.",
+                "image": "/images/templates/salon-luxury/curl-1600.webp",
+                "imageAlt": "A stylist setting curls in a client’s hair",
+                "imageSide": "left",
+                "buttonLabel": "See colour",
+                "buttonHref": "/colour",
+                "layout": "overlap",
+                "kicker": "Colour",
+                "image2": "/images/templates/salon-luxury/waves-1600.webp",
+                "image2Alt": "Soft waves being finished by hand"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Clients say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "spotlight",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "gift",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "The gift they’ll actually use.",
+                "text": "Buy a gift card online in two minutes and send it by WhatsApp or email. Valid for 12 months on any service.",
+                "buttonLabel": "Buy a gift card",
+                "buttonHref": "/gift-cards",
+                "kicker": "Gift cards",
+                "image": "/images/templates/salon-luxury/glam-1600.webp",
+                "imageAlt": "A woman with flawless makeup and pearls"
+              }
+            },
+            {
+              "id": "salon",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Inside {{business}}",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/salon-1600.webp",
+                    "alt": "Inside the salon: mirrors, chairs and warm lights"
+                  },
+                  {
+                    "src": "/images/templates/salon-luxury/tools-1600.webp",
+                    "alt": "Scissors and combs laid out on a wooden counter"
+                  },
+                  {
+                    "src": "/images/templates/salon-luxury/basin-1600.webp",
+                    "alt": "A client’s hair being washed at the basin"
+                  },
+                  {
+                    "src": "/images/templates/salon-luxury/nails-1600.webp",
+                    "alt": "Pale gel nails on a soft background"
+                  },
+                  {
+                    "src": "/images/templates/salon-luxury/lashes-1600.webp",
+                    "alt": "A lash technician at work"
+                  },
+                  {
+                    "src": "/images/templates/salon-luxury/facial-1600.webp",
+                    "alt": "A client smiling with a face mask on"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "The salon",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "items": [
+                  {
+                    "question": "Is the consultation really free?",
+                    "answer": "Yes — 15 minutes before every service, and a free strand test before colour."
+                  },
+                  {
+                    "question": "Do you need a deposit?",
+                    "answer": "For colour and appointments over two hours: R200, off your total."
+                  },
+                  {
+                    "question": "Can I book nails and hair together?",
+                    "answer": "Yes — book back-to-back and we’ll plan it so you’re never waiting."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Consultations, deposits and booking.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Find us in Rosebank",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Visit",
+                "image": "/images/templates/salon-luxury/salon-1600.webp",
+                "imageAlt": "Inside the salon: mirrors, chairs and warm lights",
+                "linkLabel": "Get directions",
+                "linkHref": "/visit"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Your best hair day starts here.",
+                "text": "Book online in a minute — or ask us anything on WhatsApp.",
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Appointments",
+                "image": "/images/templates/salon-luxury/hero-1600.webp",
+                "imageAlt": "A woman with a full natural afro in warm light",
+                "secondaryLabel": "Visit us",
+                "secondaryHref": "/visit"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "services",
+        "title": "Services",
+        "slug": "services",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Services & prices",
+                "text": "Hair, colour, nails, lashes and brows — every price on one page.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free consultation"
+                  },
+                  {
+                    "text": "Senior stylists"
+                  },
+                  {
+                    "text": "Open Saturdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/waves-1600.webp",
+                    "alt": "Soft waves being finished by hand"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "services",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "All services",
+                "intro": "",
+                "note": "Prices from. Your stylist confirms the final price before starting.",
+                "items": [
+                  {
+                    "name": "Cut & blow-dry",
+                    "description": "Consultation, wash, cut and finish.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Silk press",
+                    "description": "Natural hair, heat-protected, glossy finish.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Wig install",
+                    "description": "Lace melt, cut and style.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Full colour",
+                    "description": "One colour, root to tip, with a gloss.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Colour"
+                  },
+                  {
+                    "name": "Balayage",
+                    "description": "Hand-painted, soft and low-maintenance.",
+                    "duration": "3 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Colour"
+                  },
+                  {
+                    "name": "Gel manicure",
+                    "description": "Shape, cuticle care and gel colour.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Nails"
+                  },
+                  {
+                    "name": "Gel pedicure",
+                    "description": "Soak, scrub, shape and gel colour.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Nails"
+                  },
+                  {
+                    "name": "Classic lash set",
+                    "description": "Natural, one extension per lash.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Lashes & brows"
+                  },
+                  {
+                    "name": "Brow shape & tint",
+                    "description": "Shaped to your face, tinted to suit.",
+                    "duration": "30 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Lashes & brows"
+                  },
+                  {
+                    "name": "Blow-dry & style",
+                    "description": "Volume, waves or sleek.",
+                    "duration": "45 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Keratin treatment",
+                    "description": "Smooth and frizz-free for up to four months.",
+                    "duration": "2½ hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  },
+                  {
+                    "name": "Root touch-up",
+                    "description": "Regrowth up to 2 cm.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Colour"
+                  },
+                  {
+                    "name": "Colour correction",
+                    "description": "After a consultation and strand test.",
+                    "duration": "3–5 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Colour"
+                  },
+                  {
+                    "name": "Lash refill",
+                    "description": "Within three weeks of your set.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Lashes & brows"
+                  },
+                  {
+                    "name": "Bridal hair trial",
+                    "description": "Plan your look, with photos to take home.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "Hair"
+                  }
+                ],
+                "layout": "bookable",
+                "kicker": "Prices",
+                "bookHref": "/booking"
+              }
+            },
+            {
+              "id": "policy",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Deposits & cancellations",
+                "text": "Colour and appointments over two hours need a R200 deposit, which comes off your total. Cancel or move up to 24 hours before at no cost."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "colour",
+        "title": "Colour",
+        "slug": "colour",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Colour",
+                "text": "Strand test first. Colour that suits your skin and your routine.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free consultation"
+                  },
+                  {
+                    "text": "Senior stylists"
+                  },
+                  {
+                    "text": "Open Saturdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/curl-1600.webp",
+                    "alt": "A stylist setting curls in a client’s hair"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "consult",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "It starts with a conversation",
+                "text": "We look at your skin tone, your hair’s history and how much upkeep you want — then show you shades on your own hair before we start.",
+                "image": "/images/templates/salon-luxury/curl-1600.webp",
+                "imageAlt": "A stylist setting curls in a client’s hair",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "kinds",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Our colour services",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "palette",
+                    "title": "Full colour",
+                    "text": "One rich colour, root to tip."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Balayage",
+                    "text": "Soft, hand-painted and easy to grow out."
+                  },
+                  {
+                    "icon": "gem",
+                    "title": "Gloss",
+                    "text": "Shine and tone between colours."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Correction",
+                    "text": "For colour that went wrong elsewhere."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "care",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Keep it bright",
+                "text": "Sulphate-free shampoo, a cool rinse and a gloss every six weeks. We’ll send your aftercare on WhatsApp.",
+                "image": "/images/templates/salon-luxury/waves-1600.webp",
+                "imageAlt": "Soft waves being finished by hand",
+                "imageSide": "left",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "nails-lashes",
+        "title": "Nails & lashes",
+        "slug": "nails-lashes",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Nails, lashes & brows",
+                "text": "In our quiet back room — book back-to-back with your hair.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free consultation"
+                  },
+                  {
+                    "text": "Senior stylists"
+                  },
+                  {
+                    "text": "Open Saturdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/nails-1600.webp",
+                    "alt": "Pale gel nails on a soft background"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "beauty",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Beauty",
+                "heading": "Finishing touches",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Gel manicure",
+                    "text": "Shape, cuticles and a gel colour that lasts three weeks.",
+                    "image": "/images/templates/salon-luxury/nails-2-1600.webp",
+                    "imageAlt": "A hand with glossy almond nails",
+                    "price": 0,
+                    "linkHref": "/booking?service=Gel%20manicure"
+                  },
+                  {
+                    "title": "Lash extensions",
+                    "text": "Classic or volume, always natural on you.",
+                    "image": "/images/templates/salon-luxury/lashes-1600.webp",
+                    "imageAlt": "A lash technician at work",
+                    "price": 0,
+                    "linkHref": "/booking?service=Classic%20lash%20set"
+                  },
+                  {
+                    "title": "Brows",
+                    "text": "Shaped and tinted to suit your face.",
+                    "image": "/images/templates/salon-luxury/brows-1600.webp",
+                    "imageAlt": "Brows being shaped with care",
+                    "price": 0,
+                    "linkHref": "/booking?service=Brow%20shape%20%26%20tint"
+                  }
+                ],
+                "layout": "mosaic"
+              }
+            },
+            {
+              "id": "hygiene",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Clean, always",
+                "text": "Single-use files and buffers, sterilised metal tools and fresh towels for every client."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "stylists",
+        "title": "Stylists",
+        "slug": "stylists",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Our stylists",
+                "text": "Senior stylists with a speciality each.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free consultation"
+                  },
+                  {
+                    "text": "Senior stylists"
+                  },
+                  {
+                    "text": "Open Saturdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/stylist-1-1600.webp",
+                    "alt": "Portrait of the creative director"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Meet the team",
+                "intro": "Book with anyone — or ask us to match you.",
+                "people": [],
+                "layout": "portraits",
+                "kicker": "Team"
+              }
+            },
+            {
+              "id": "training",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Always learning",
+                "text": "Every stylist trains for a week every year — so the cut you ask for from social media is one we already know how to do.",
+                "signature": "",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "gift-cards",
+        "title": "Gift cards",
+        "slug": "gift-cards",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Gift cards",
+                "text": "Any amount, any service, valid for 12 months.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free consultation"
+                  },
+                  {
+                    "text": "Senior stylists"
+                  },
+                  {
+                    "text": "Open Saturdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/glam-1600.webp",
+                    "alt": "A woman with flawless makeup and pearls"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose an amount",
+                    "text": "From R250, or a named service."
+                  },
+                  {
+                    "title": "Add a message",
+                    "text": "We send it by WhatsApp or email."
+                  },
+                  {
+                    "title": "They book",
+                    "text": "Online, with the code on their card."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "terms",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "The small print",
+                "text": "Gift cards are valid for 12 months on any service or product. They can’t be exchanged for cash, but any balance stays on the card."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "visit",
+        "title": "Visit",
+        "slug": "visit",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Visit us",
+                "text": "Shop 12, The Zone, Rosebank — free parking for two hours.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free consultation"
+                  },
+                  {
+                    "text": "Senior stylists"
+                  },
+                  {
+                    "text": "Open Saturdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/salon-1600.webp",
+                    "alt": "Inside the salon: mirrors, chairs and warm lights"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Contact",
+                "intro": "WhatsApp is quickest — we answer during opening hours.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Ground floor of The Zone, next to the bookshop",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "FAQs",
+                "text": "Consultations, deposits, colour and parking.",
+                "primaryLabel": "Book an appointment",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free consultation"
+                  },
+                  {
+                    "text": "Senior stylists"
+                  },
+                  {
+                    "text": "Open Saturdays"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-luxury/tools-1600.webp",
+                    "alt": "Scissors and combs laid out on a wooden counter"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "Is the consultation free?",
+                    "answer": "Yes, 15 minutes before every service."
+                  },
+                  {
+                    "question": "Do I need a deposit?",
+                    "answer": "For colour and long appointments: R200, off your total."
+                  },
+                  {
+                    "question": "What if I don’t like my hair?",
+                    "answer": "Tell us within seven days and we’ll put it right, free."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Free for two hours at The Zone."
+                  },
+                  {
+                    "question": "Can I bring my child?",
+                    "answer": "Yes — but a quiet one, please. It’s a calm salon."
+                  },
+                  {
+                    "question": "Do you sell products?",
+                    "answer": "Yes, the ones we use, at the front desk."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book an appointment",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "book-online",
+              "type": "BookOnline",
+              "version": 1,
+              "props": {
+                "mode": "appointments",
+                "heading": "Book an appointment",
+                "intro": "Choose a service, a stylist and a time.",
+                "fallbackText": "Call or message us to book.",
+                "fallbackLabel": "Contact us",
+                "fallbackHref": "/contact"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Questions first?",
+                "intro": "Send us a photo on WhatsApp — we’ll suggest the right service.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Hair, colour, nails and lashes in Rosebank — senior stylists, honest advice and a free consultation with every visit."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "sample": {
+      "business": "Maison Noir",
+      "place": "Rosebank",
+      "blocks": {
+        "home:services": {
+          "items": [
+            {
+              "name": "Cut & blow-dry",
+              "description": "Consultation, wash, cut and finish.",
+              "duration": "60 min",
+              "price": 45000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Silk press",
+              "description": "Natural hair, heat-protected, glossy finish.",
+              "duration": "90 min",
+              "price": 52000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Wig install",
+              "description": "Lace melt, cut and style.",
+              "duration": "2 hrs",
+              "price": 85000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Full colour",
+              "description": "One colour, root to tip, with a gloss.",
+              "duration": "2 hrs",
+              "price": 95000,
+              "from": true,
+              "group": "Colour"
+            },
+            {
+              "name": "Balayage",
+              "description": "Hand-painted, soft and low-maintenance.",
+              "duration": "3 hrs",
+              "price": 165000,
+              "from": true,
+              "group": "Colour"
+            },
+            {
+              "name": "Gel manicure",
+              "description": "Shape, cuticle care and gel colour.",
+              "duration": "45 min",
+              "price": 28000,
+              "from": false,
+              "group": "Nails"
+            },
+            {
+              "name": "Gel pedicure",
+              "description": "Soak, scrub, shape and gel colour.",
+              "duration": "60 min",
+              "price": 35000,
+              "from": false,
+              "group": "Nails"
+            },
+            {
+              "name": "Classic lash set",
+              "description": "Natural, one extension per lash.",
+              "duration": "90 min",
+              "price": 55000,
+              "from": false,
+              "group": "Lashes & brows"
+            },
+            {
+              "name": "Brow shape & tint",
+              "description": "Shaped to your face, tinted to suit.",
+              "duration": "30 min",
+              "price": 22000,
+              "from": false,
+              "group": "Lashes & brows"
+            }
+          ]
+        },
+        "home:team": {
+          "people": [
+            {
+              "name": "Lindiwe",
+              "role": "Creative director · colour",
+              "bio": "Colour that suits your skin, and fixes for colour gone wrong.",
+              "photo": "/images/templates/salon-luxury/stylist-1-1600.webp"
+            },
+            {
+              "name": "Thandi",
+              "role": "Senior stylist · cuts",
+              "bio": "Precise cuts and blow-dries that last.",
+              "photo": "/images/templates/salon-luxury/stylist-2-1600.webp"
+            },
+            {
+              "name": "Ayesha",
+              "role": "Natural hair & silk press",
+              "bio": "Healthy shine, without the heat damage.",
+              "photo": "/images/templates/salon-luxury/stylist-3-1600.webp"
+            },
+            {
+              "name": "Mpho",
+              "role": "Nails & lashes",
+              "bio": "Clean, quiet and very precise.",
+              "photo": "/images/templates/salon-luxury/stylist-4-1600.webp"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Lindiwe fixed a colour another salon ruined and explained exactly how to keep it. I won’t go anywhere else.",
+              "name": "Kgomotso",
+              "detail": "Parkhurst · Colour correction",
+              "rating": 5
+            },
+            {
+              "quote": "The calmest salon in Joburg. My silk press lasted two weeks.",
+              "name": "Ayesha",
+              "detail": "Rosebank · Silk press",
+              "rating": 5
+            },
+            {
+              "quote": "Nails and lashes in one visit, both perfect. Booking online took a minute.",
+              "name": "Refilwe",
+              "detail": "Melrose · Gel & lashes",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ],
+          "address": "Shop 12, The Zone, Oxford Road\nRosebank, Johannesburg"
+        },
+        "home:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "home:promise": {
+          "signature": "Lindiwe, creative director"
+        },
+        "services:services": {
+          "items": [
+            {
+              "name": "Cut & blow-dry",
+              "description": "Consultation, wash, cut and finish.",
+              "duration": "60 min",
+              "price": 45000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Silk press",
+              "description": "Natural hair, heat-protected, glossy finish.",
+              "duration": "90 min",
+              "price": 52000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Wig install",
+              "description": "Lace melt, cut and style.",
+              "duration": "2 hrs",
+              "price": 85000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Full colour",
+              "description": "One colour, root to tip, with a gloss.",
+              "duration": "2 hrs",
+              "price": 95000,
+              "from": true,
+              "group": "Colour"
+            },
+            {
+              "name": "Balayage",
+              "description": "Hand-painted, soft and low-maintenance.",
+              "duration": "3 hrs",
+              "price": 165000,
+              "from": true,
+              "group": "Colour"
+            },
+            {
+              "name": "Gel manicure",
+              "description": "Shape, cuticle care and gel colour.",
+              "duration": "45 min",
+              "price": 28000,
+              "from": false,
+              "group": "Nails"
+            },
+            {
+              "name": "Gel pedicure",
+              "description": "Soak, scrub, shape and gel colour.",
+              "duration": "60 min",
+              "price": 35000,
+              "from": false,
+              "group": "Nails"
+            },
+            {
+              "name": "Classic lash set",
+              "description": "Natural, one extension per lash.",
+              "duration": "90 min",
+              "price": 55000,
+              "from": false,
+              "group": "Lashes & brows"
+            },
+            {
+              "name": "Brow shape & tint",
+              "description": "Shaped to your face, tinted to suit.",
+              "duration": "30 min",
+              "price": 22000,
+              "from": false,
+              "group": "Lashes & brows"
+            },
+            {
+              "name": "Blow-dry & style",
+              "description": "Volume, waves or sleek.",
+              "duration": "45 min",
+              "price": 32000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Keratin treatment",
+              "description": "Smooth and frizz-free for up to four months.",
+              "duration": "2½ hrs",
+              "price": 180000,
+              "from": true,
+              "group": "Hair"
+            },
+            {
+              "name": "Root touch-up",
+              "description": "Regrowth up to 2 cm.",
+              "duration": "90 min",
+              "price": 65000,
+              "from": true,
+              "group": "Colour"
+            },
+            {
+              "name": "Colour correction",
+              "description": "After a consultation and strand test.",
+              "duration": "3–5 hrs",
+              "price": 220000,
+              "from": true,
+              "group": "Colour"
+            },
+            {
+              "name": "Lash refill",
+              "description": "Within three weeks of your set.",
+              "duration": "60 min",
+              "price": 35000,
+              "from": false,
+              "group": "Lashes & brows"
+            },
+            {
+              "name": "Bridal hair trial",
+              "description": "Plan your look, with photos to take home.",
+              "duration": "90 min",
+              "price": 65000,
+              "from": false,
+              "group": "Hair"
+            }
+          ]
+        },
+        "services:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "colour:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "nails-lashes:beauty": {
+          "items": [
+            {
+              "title": "Gel manicure",
+              "text": "Shape, cuticles and a gel colour that lasts three weeks.",
+              "image": "/images/templates/salon-luxury/nails-2-1600.webp",
+              "imageAlt": "A hand with glossy almond nails",
+              "price": 28000,
+              "linkHref": "/booking?service=Gel%20manicure"
+            },
+            {
+              "title": "Lash extensions",
+              "text": "Classic or volume, always natural on you.",
+              "image": "/images/templates/salon-luxury/lashes-1600.webp",
+              "imageAlt": "A lash technician at work",
+              "price": 55000,
+              "linkHref": "/booking?service=Classic%20lash%20set"
+            },
+            {
+              "title": "Brows",
+              "text": "Shaped and tinted to suit your face.",
+              "image": "/images/templates/salon-luxury/brows-1600.webp",
+              "imageAlt": "Brows being shaped with care",
+              "price": 22000,
+              "linkHref": "/booking?service=Brow%20shape%20%26%20tint"
+            }
+          ]
+        },
+        "nails-lashes:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "stylists:team": {
+          "people": [
+            {
+              "name": "Lindiwe",
+              "role": "Creative director · colour",
+              "bio": "Fifteen years in colour; trained in London and Johannesburg.",
+              "photo": "/images/templates/salon-luxury/stylist-1-1600.webp"
+            },
+            {
+              "name": "Thandi",
+              "role": "Senior stylist · cuts",
+              "bio": "Precise cuts for every texture.",
+              "photo": "/images/templates/salon-luxury/stylist-2-1600.webp"
+            },
+            {
+              "name": "Ayesha",
+              "role": "Natural hair & silk press",
+              "bio": "Shine without the damage.",
+              "photo": "/images/templates/salon-luxury/stylist-3-1600.webp"
+            },
+            {
+              "name": "Mpho",
+              "role": "Nails & lashes",
+              "bio": "The steadiest hands in Rosebank.",
+              "photo": "/images/templates/salon-luxury/stylist-4-1600.webp"
+            }
+          ]
+        },
+        "stylists:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "gift-cards:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "visit:contact": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "email": "hello@maisonnoir.co.za"
+        },
+        "visit:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "19:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
+            }
+          ]
+        },
+        "visit:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "faqs:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "booking:contact": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "email": ""
+        },
+        "booking:footer": {
+          "address": "Shop 12, The Zone, Oxford Road, Rosebank, Johannesburg",
+          "phone": "011 000 0234",
+          "whatsapp": "072 000 0234",
+          "instagram": "maisonnoir",
+          "hours": "Tue–Fri 08:00–19:00\nSat 08:00–16:00 · Sun–Mon closed"
+        },
+        "home:promo": {
+          "text": "New clients: a free gloss with any colour this month."
+        }
+      }
+    }
+  }
+}

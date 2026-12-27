@@ -297,7 +297,9 @@ export const FeatureGrid: BlockDefinition<FeatureGridProps> = {
         <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
           {p.heading}
         </SignatureHeading>
-        <ol className="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ol
+          className={`mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 ${p.items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+        >
           {p.items.map((item, i) => (
             <li key={i} className="border-t border-[var(--s-fg)]/20 pt-7">
               <span aria-hidden className="s-numeral text-[var(--s-brand-text)]">
@@ -319,7 +321,9 @@ export const FeatureGrid: BlockDefinition<FeatureGridProps> = {
             </EmptyHint>
           </div>
         ) : (
-          <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul
+            className={`mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 ${p.items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+          >
             {p.items.map((item, i) => {
               const Icon = ICONS[item.icon] ?? Sparkles;
               return (

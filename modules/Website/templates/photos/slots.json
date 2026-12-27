@@ -783,186 +783,142 @@
   },
   "salon-hair-braids": {
     "hero": {
-      "shows": "An editorial portrait: a woman with long, neat braids in soft, dramatic light (landscape)",
-      "search": "woman long braids portrait dramatic light"
+      "shows": "A happy client with fresh braids (portrait)",
+      "search": "woman braids smiling portrait"
     },
-    "story": {
-      "shows": "A calm, elegant portrait of a client with braids or locs, warm neutral tones",
-      "search": "woman braids calm portrait neutral"
-    },
-    "detail": {
-      "shows": "Close detail of a finished braided style",
-      "search": "braids profile black and white cuffs"
-    },
-    "menu": {
-      "shows": "A tall portrait of a client with long braids, neutral background",
-      "search": "woman long braids portrait neutral"
-    },
-    "work-1": {
-      "shows": "Finished long knotless braids, full length",
+    "knotless": {
+      "shows": "Long knotless braids (portrait)",
       "search": "long knotless braids woman"
     },
-    "work-2": {
-      "shows": "Finished cornrows / stitch braids",
-      "search": "cornrows braids"
+    "box": {
+      "shows": "Box braids (portrait)",
+      "search": "box braids woman portrait"
     },
-    "work-3": {
-      "shows": "Healthy natural hair, styled",
-      "search": "natural afro hair woman"
+    "cornrows": {
+      "shows": "Cornrows (portrait)",
+      "search": "cornrows woman portrait"
     },
-    "work-4": {
-      "shows": "Close-up of finished twists or braids, showing texture",
-      "search": "twist braids texture close up"
-    },
-    "work-5": {
-      "shows": "A braided bun or crown seen from above",
-      "search": "braided bun from above"
-    },
-    "work-6": {
-      "shows": "A black-and-white portrait with long braids",
-      "search": "black and white braids portrait"
-    },
-    "work-8": {
-      "shows": "A black-and-white photo of an elegant braided style",
-      "search": "black and white braided hairstyle elegant"
-    },
-    "work-7": {
-      "shows": "A braided half-up or high style, side view",
-      "search": "braids half up profile"
+    "stitch": {
+      "shows": "Stitch braids from above (portrait)",
+      "search": "stitch braids top view"
     },
     "locs": {
-      "shows": "Locs being retwisted or styled",
-      "search": "locs hairstyle retwist"
+      "shows": "Locs or coils being styled (portrait)",
+      "search": "natural hair stylist coils"
     },
-    "colour": {
-      "shows": "Hair colour being applied in the salon",
-      "search": "hair colour salon black woman"
+    "natural": {
+      "shows": "Healthy natural hair (portrait)",
+      "search": "natural afro woman smiling"
     },
-    "wig": {
-      "shows": "A wig install or styled wig",
-      "search": "wig install salon"
+    "twists": {
+      "shows": "Twists, close up (portrait)",
+      "search": "twist braids texture close up"
+    },
+    "crown": {
+      "shows": "A braided updo (portrait)",
+      "search": "braided bun from above"
     },
     "kids": {
-      "shows": "A child with neat braids or cornrows",
-      "search": "child braids hairstyle"
+      "shows": "A child with braids (portrait)",
+      "search": "child braids beads"
     },
-    "bride": {
-      "shows": "A bride with an elegant natural-hair updo",
-      "search": "african bride hairstyle"
+    "wash": {
+      "shows": "Washing hair at the basin (portrait)",
+      "search": "salon hair wash basin"
     },
-    "inside": {
-      "shows": "An elegant, modern salon interior",
-      "search": "luxury hair salon interior"
+    "detail": {
+      "shows": "A braids detail (portrait)",
+      "search": "braids profile black and white"
     },
-    "cta": {
-      "shows": "A warm, close portrait with braids, for the booking band (landscape)",
-      "search": "woman braids hoop earrings portrait warm"
+    "portrait": {
+      "shows": "A braids portrait (portrait)",
+      "search": "woman braids over shoulder"
     },
-    "cta-2": {
-      "shows": "A braids portrait for a booking band",
-      "search": "woman long braids portrait"
-    },
-    "cta-3": {
-      "shows": "A striking braids portrait for a booking band",
+    "red": {
+      "shows": "Bold coloured braids (portrait)",
       "search": "woman red braids portrait"
     },
-    "stylist-1": {
-      "shows": "A portrait of a stylist (for the team)",
-      "search": "woman braids portrait smiling"
+    "gold": {
+      "shows": "Golden braids (landscape)",
+      "search": "woman golden braids"
     },
-    "stylist-2": {
-      "shows": "A portrait of a stylist (for the team)",
-      "search": "woman cornrow braids portrait"
+    "studio": {
+      "shows": "The salon (landscape)",
+      "search": "bright modern hair salon interior"
     },
-    "stylist-3": {
-      "shows": "A portrait of a stylist (for the team)",
-      "search": "woman braids portrait close"
+    "work": {
+      "shows": "A stylist at work (portrait)",
+      "search": "stylist braiding hair"
+    },
+    "bw": {
+      "shows": "A black-and-white braids portrait (portrait)",
+      "search": "black and white braids portrait"
     }
   },
   "salon-nails-lashes-barbers": {
-    "hero-a": {
-      "shows": "A tall, light, elegant nail photo (nude or soft colours)",
-      "search": "nude manicure hand elegant light"
-    },
-    "hero-b": {
-      "shows": "A close-up of finished lashes",
-      "search": "eyelash extensions close up eye"
-    },
-    "collage-1": {
-      "shows": "Nails being painted at the nail bar",
-      "search": "manicure gel nails salon"
-    },
-    "collage-2": {
-      "shows": "Lash extensions being applied",
-      "search": "eyelash extensions application"
-    },
-    "collage-3": {
-      "shows": "A barber finishing a fade",
-      "search": "barber fade haircut"
-    },
-    "studio": {
-      "shows": "The studio: calm, light and elegant",
-      "search": "beauty salon reception interior light"
-    },
-    "work-1": {
-      "shows": "Finished nail art close-up",
-      "search": "nail art close up nude floral"
-    },
-    "acrylic": {
-      "shows": "A full set of sculpted nails",
-      "search": "acrylic nails set pink"
-    },
-    "pedi": {
-      "shows": "A pedicure in progress",
-      "search": "pedicure spa feet"
-    },
-    "lashes": {
-      "shows": "Finished lash extensions, close-up",
-      "search": "eyelash extensions close up"
-    },
-    "brows": {
-      "shows": "Brows being shaped or tinted",
-      "search": "eyebrow shaping tint"
-    },
-    "beard": {
-      "shows": "A finished fade and beard line-up",
-      "search": "barber beard fade profile"
-    },
-    "menu": {
-      "shows": "A tall, elegant nail photo for the price menu",
-      "search": "manicure almond nails ring dark"
-    },
-    "detail": {
-      "shows": "Hands with a finished manicure, soft and light (landscape)",
-      "search": "nude nails hands white fabric"
-    },
-    "cta": {
-      "shows": "A dramatic close-up of manicured hands (landscape)",
-      "search": "manicured hands rings dark background"
-    },
-    "art": {
-      "shows": "Nail art styled with flowers",
-      "search": "manicure flowers white table"
+    "hero": {
+      "shows": "A happy client (portrait)",
+      "search": "man barber chair smiling"
     },
     "fade": {
-      "shows": "A finished fade, seen from behind",
-      "search": "fade haircut back of head"
+      "shows": "A fade (landscape)",
+      "search": "barber fade clipper"
     },
-    "groom": {
-      "shows": "A finished gentleman’s cut, portrait",
-      "search": "gentleman haircut side part fade"
+    "beard": {
+      "shows": "A cut in progress (landscape)",
+      "search": "barber cutting hair client"
     },
-    "artist-1": {
-      "shows": "A portrait for the nail artist",
-      "search": "woman hands face pastel nails portrait"
+    "lineup": {
+      "shows": "A line-up (landscape)",
+      "search": "barber clipper close up"
     },
-    "artist-2": {
-      "shows": "A portrait of the lash artist at work",
-      "search": "lash artist working"
+    "tools": {
+      "shows": "The tools (landscape)",
+      "search": "barber tools razor scissors"
     },
-    "artist-3": {
-      "shows": "A portrait of the barber",
-      "search": "barber portrait waistcoat"
+    "shop": {
+      "shows": "The shop (portrait)",
+      "search": "barbershop client black and white"
+    },
+    "chairs": {
+      "shows": "Afro styling (landscape)",
+      "search": "stylist afro hair man"
+    },
+    "kid": {
+      "shows": "A kid’s cut (landscape)",
+      "search": "boy haircut barber"
+    },
+    "ladies": {
+      "shows": "Hair (portrait)",
+      "search": "stylist braids salon"
+    },
+    "gel": {
+      "shows": "Nails (landscape)",
+      "search": "nail technician gel manicure"
+    },
+    "nails": {
+      "shows": "Nails, close up (portrait)",
+      "search": "sparkly nails hand"
+    },
+    "lash": {
+      "shows": "Lashes (portrait)",
+      "search": "lash extensions close up"
+    },
+    "lash-work": {
+      "shows": "Lashes being done (landscape)",
+      "search": "lash technician tweezers"
+    },
+    "barber": {
+      "shows": "A barber (landscape)",
+      "search": "barber working client"
+    },
+    "cut": {
+      "shows": "A finished cut (portrait)",
+      "search": "mens haircut profile"
+    },
+    "curls": {
+      "shows": "Curls (landscape)",
+      "search": "curly hair stylist"
     }
   },
   "spa-day-spa": {
@@ -3669,76 +3625,6 @@
       "search": "african businesswomen smiling laptops"
     }
   },
-  "beauty-makeup-bridal": {
-    "hero": {
-      "shows": "A bride having her makeup done on the morning (landscape, warm light)",
-      "search": "african bride makeup applied"
-    },
-    "look-1": {
-      "shows": "A bride in her finished look",
-      "search": "african bride portrait gown"
-    },
-    "look-2": {
-      "shows": "A soft glam makeup look, close-up",
-      "search": "soft glam makeup black woman gold earrings"
-    },
-    "look-3": {
-      "shows": "Matric dance or evening glam",
-      "search": "evening glam makeup red lip"
-    },
-    "kit": {
-      "shows": "A professional makeup kit laid out",
-      "search": "makeup artist kit brushes"
-    },
-    "party": {
-      "shows": "A bridal party getting ready together",
-      "search": "bride bridesmaids"
-    },
-    "shoot": {
-      "shows": "Makeup at a photo shoot",
-      "search": "makeup artist photoshoot ring light"
-    },
-    "artist": {
-      "shows": "The makeup artist at work",
-      "search": "makeup artist at work black and white"
-    },
-    "prep": {
-      "shows": "A finishing touch on a bride’s makeup",
-      "search": "makeup artist applying lipstick bride"
-    },
-    "trial": {
-      "shows": "A bride-to-be having makeup done in natural light",
-      "search": "bride robe makeup natural light"
-    },
-    "lesson": {
-      "shows": "A makeup lesson: client applying her own makeup with guidance",
-      "search": "makeup lesson woman applying makeup mirror"
-    },
-    "menu": {
-      "shows": "A tall bridal portrait for the packages",
-      "search": "bride bouquet portrait dark"
-    },
-    "veil": {
-      "shows": "A black-and-white bridal portrait with a veil (landscape)",
-      "search": "bride veil black and white portrait"
-    },
-    "cta": {
-      "shows": "A warm beauty portrait for the booking band (landscape)",
-      "search": "african woman beauty portrait earrings warm"
-    },
-    "bride-2": {
-      "shows": "A second bride portrait",
-      "search": "bride lace gown golden"
-    },
-    "pearls": {
-      "shows": "Glam makeup close-up with jewellery",
-      "search": "glam makeup pearls necklace"
-    },
-    "glow": {
-      "shows": "A glowing-skin beauty portrait",
-      "search": "glowing skin makeup portrait warm"
-    }
-  },
   "health-physio": {
     "hero": {
       "shows": "Hands-on treatment (portrait)",
@@ -4566,6 +4452,80 @@
     "window": {
       "shows": "Morning light (portrait)",
       "search": "window sea view sunlight"
+    }
+  },
+  "salon-luxury": {
+    "hero": {
+      "shows": "A striking client portrait (portrait)",
+      "search": "woman afro portrait dramatic light"
+    },
+    "curl": {
+      "shows": "Styling in progress (landscape)",
+      "search": "stylist curling hair salon"
+    },
+    "waves": {
+      "shows": "A blow-dry finish (landscape)",
+      "search": "stylist styling waves"
+    },
+    "salon": {
+      "shows": "The salon (portrait)",
+      "search": "luxury hair salon interior"
+    },
+    "tools": {
+      "shows": "The tools (landscape)",
+      "search": "hair stylist tools wooden"
+    },
+    "basin": {
+      "shows": "The wash (portrait)",
+      "search": "salon hair wash basin"
+    },
+    "nails": {
+      "shows": "Nails (portrait)",
+      "search": "gel nails neutral"
+    },
+    "nails-2": {
+      "shows": "Nails, close up (portrait)",
+      "search": "almond nails close up"
+    },
+    "lashes": {
+      "shows": "Lashes (landscape)",
+      "search": "lash extensions technician"
+    },
+    "brows": {
+      "shows": "Brows (portrait)",
+      "search": "eyebrow shaping salon"
+    },
+    "facial": {
+      "shows": "A treatment (portrait)",
+      "search": "facial mask smiling woman"
+    },
+    "makeup": {
+      "shows": "Makeup (portrait)",
+      "search": "makeup artist applying"
+    },
+    "glam": {
+      "shows": "A beauty portrait (portrait)",
+      "search": "woman makeup pearls portrait"
+    },
+    "bride": {
+      "shows": "A bride (portrait)",
+      "search": "bride getting ready salon"
+    },
+    "stylist-1": {
+      "shows": "A stylist portrait (landscape)",
+      "search": "woman portrait hoop earrings"
+    },
+    "stylist-2": {
+      "shows": "A stylist portrait (portrait)",
+      "search": "woman portrait warm light"
+    },
+    "stylist-3": {
+      "shows": "A stylist portrait (portrait)",
+      "search": "woman braids portrait"
+    },
+    "stylist-4": {
+      "shows": "A stylist portrait (portrait)",
+      "search": "woman braids portrait elegant"
     }
   }
 }

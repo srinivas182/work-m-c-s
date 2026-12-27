@@ -27,13 +27,17 @@ it('takes old sample lines off the LIVE pages of an existing site, and fixes the
     $ctx->run($glow, function () {
         app(SiteBuilder::class)->apply('salon-hair-braids');
         // As the site was before Sprint 112: the old lines and the old menu, published.
+        // (Sprint 133b: the braids design was rebuilt, so the old lines and menu are put back by hand.)
         $home = Page::query()->where('is_home', true)->firstOrFail();
-        $home->forceFill(['draft' => str_replace(['Open on Saturdays — see our hours', 'Ask us about braiding hair'], ['Open Saturdays from 07:00', 'Premium braiding hair included'], (string) json_encode(json_decode($home->draft, true), JSON_UNESCAPED_UNICODE))])->save();
+        $doc = json_decode($home->draft, true);
+        $at = collect($doc['blocks'])->search(fn (array $b) => $b['type'] === 'Hero');
+        $doc['blocks'][$at]['props']['facts'] = [['text' => 'Open Saturdays from 07:00'], ['text' => 'Premium braiding hair included'], ['text' => 'R150 deposit, off your total']];
+        $home->forceFill(['draft' => json_encode($doc, JSON_UNESCAPED_UNICODE)])->save();
         app(Pages::class)->publish($home, null, null);
         $site = Site::query()->first();
         $menus = $site->menus;
-        $menus['header'][0]['label'] = 'Menu';
-        $menus['header'][0]['children'][0]['label'] = 'The menu';
+        $first = $menus['header'][0];
+        $menus['header'][0] = [...$first, 'label' => 'Menu', 'children' => [[...$first, 'label' => 'The menu']]];
         $site->update(['menus' => $menus]);
         // The owner's later, unpublished edit.
         $home->refresh()->forceFill(['draft' => str_replace('R150 deposit, off your total', 'Owner draft edit', $home->draft)])->save();

@@ -1,48 +1,41 @@
 {
   "category": "salon-beauty",
   "key": "salon-hair-braids",
-  "name": "Hair & braids salon",
+  "name": "Braids & natural hair",
   "position": 1,
-  "description": "Signature: an editorial, photo-led braids and natural hair house — full-screen portraits, a printed price menu, stylist portraits and online booking.",
+  "description": "A braids and natural-hair salon: “What are you booking?” choices on the first screen, every style with its time, price and a Book button, how booking works (deposit, reminder, care guide), our work and honest reviews.",
   "definition": {
     "branding": {
-      "primary": "#5A3E36",
-      "secondary": "#B08D57",
-      "font_pairing": "elegant",
-      "corners": "square",
-      "style": "luxury"
+      "primary": "#B4532A",
+      "secondary": "#F3C98B",
+      "font_pairing": "editorial",
+      "corners": "round",
+      "style": "bold"
     },
     "menus": {
       "header": [
         {
-          "label": "Services",
+          "label": "Styles & prices",
           "type": "page",
-          "page": "services",
-          "children": [
-            {
-              "label": "Price list",
-              "type": "page",
-              "page": "services"
-            },
-            {
-              "label": "Braids & locs",
-              "type": "page",
-              "page": "braids"
-            },
-            {
-              "label": "Natural hair & colour",
-              "type": "page",
-              "page": "natural-hair"
-            },
-            {
-              "label": "Bridal & events",
-              "type": "page",
-              "page": "bridal"
-            }
-          ]
+          "page": "services"
         },
         {
-          "label": "Portfolio",
+          "label": "Braids",
+          "type": "page",
+          "page": "braids"
+        },
+        {
+          "label": "Natural & locs",
+          "type": "page",
+          "page": "natural-hair"
+        },
+        {
+          "label": "Kids",
+          "type": "page",
+          "page": "kids"
+        },
+        {
+          "label": "Our work",
           "type": "page",
           "page": "gallery"
         },
@@ -50,38 +43,18 @@
           "label": "About",
           "type": "page",
           "page": "about"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Prices",
+          "type": "page",
+          "page": "services"
         },
         {
           "label": "FAQs",
           "type": "page",
           "page": "faqs"
-        },
-        {
-          "label": "Book",
-          "type": "page",
-          "page": "booking"
-        }
-      ],
-      "footer": [
-        {
-          "label": "The menu",
-          "type": "page",
-          "page": "services"
-        },
-        {
-          "label": "Braids & locs",
-          "type": "page",
-          "page": "braids"
-        },
-        {
-          "label": "Portfolio",
-          "type": "page",
-          "page": "gallery"
-        },
-        {
-          "label": "About",
-          "type": "page",
-          "page": "about"
         },
         {
           "label": "Book",
@@ -111,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Braids, natural hair and colour — {{business}}",
-        "seo_description": "Knotless and boho braids, locs, silk press and colour in a calm studio. Book online with a R150 deposit.",
+        "seo_title": "Braids, locs and natural hair — {{business}}",
+        "seo_description": "Knotless braids, box braids, cornrows and locs. See the price and time, book online with a R150 deposit.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -121,11 +94,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book now",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -134,7 +106,7 @@
               "version": 1,
               "props": {
                 "text": "",
-                "linkLabel": "Book a chair",
+                "linkLabel": "Book a style",
                 "linkHref": "/booking",
                 "starts": "",
                 "ends": ""
@@ -145,199 +117,156 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
-                "heading": "Braids, beautifully done.",
-                "text": "Knotless braids, locs and natural hair care in a calm studio, by stylists who take their time with you.",
-                "primaryLabel": "Book an appointment",
+                "layout": "picker",
+                "heading": "Braids that last. Edges that don’t break.",
+                "text": "Knotless, box braids, cornrows and locs. Neat parts, gentle hands — and we tell you the time and the price before you sit down.",
+                "primaryLabel": "Book a style",
                 "primaryHref": "/booking",
-                "secondaryLabel": "View the menu",
+                "secondaryLabel": "See all prices",
                 "secondaryHref": "/services",
                 "facts": [
                   {
-                    "text": "Ask us about braiding hair"
+                    "text": "Knotless braids"
                   },
                   {
-                    "text": "R150 deposit, off your total"
+                    "text": "Box braids"
                   },
                   {
-                    "text": "Open on Saturdays — see our hours"
+                    "text": "Cornrows & stitch braids"
+                  },
+                  {
+                    "text": "Locs retwist"
+                  },
+                  {
+                    "text": "Kids’ braids"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/salon-hair-braids/hero-1600.webp",
-                    "alt": "A woman with long braids, eyes lowered, in soft light"
+                    "alt": "A woman with long braids smiling, hands in her hair"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Braids · Locs · Natural hair"
+                "kicker": "Braids · Locs · Natural hair — Soweto",
+                "factsLabel": "What are you booking?"
               }
             },
             {
-              "id": "promise",
-              "type": "Statement",
+              "id": "facts",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "kicker": "The house philosophy",
-                "text": "The best braids are the ones you forget you’re wearing: light at the root, kind to your edges, and neat to the very last strand.",
-                "signature": "",
-                "linkLabel": "Our story",
-                "linkHref": "/about"
-              }
-            },
-            {
-              "id": "services",
-              "type": "ServiceCards",
-              "version": 1,
-              "props": {
-                "kicker": "Services",
-                "heading": "Choose your look",
-                "intro": "Every service begins with a consultation, so your style suits your hair and your life.",
+                "heading": "Why clients choose us",
+                "note": "",
                 "items": [
                   {
-                    "title": "Braids & knotless",
-                    "text": "Knotless, boho, box, Fulani and stitch braids, with premium hair included.",
-                    "image": "/images/templates/salon-hair-braids/work-1-1600.webp",
-                    "imageAlt": "Waist-length knotless braids",
-                    "price": 0,
-                    "linkHref": "/braids"
+                    "value": "6–8 wks",
+                    "label": "how long our braids last"
                   },
                   {
-                    "title": "Locs & natural hair",
-                    "text": "Starter locs, retwists, twists, treatments and silk presses.",
-                    "image": "/images/templates/salon-hair-braids/work-4-1600.webp",
-                    "imageAlt": "Copper twists, close up",
-                    "price": 0,
-                    "linkHref": "/natural-hair"
+                    "value": "Deposit",
+                    "label": "comes off your total"
                   },
                   {
-                    "title": "Bridal & events",
-                    "text": "Braided crowns and updos for your wedding day and bridal party.",
-                    "image": "/images/templates/salon-hair-braids/bride-1600.webp",
-                    "imageAlt": "A bride with an elegant updo",
-                    "price": 0,
-                    "linkHref": "/bridal"
+                    "value": "Hair",
+                    "label": "included on braids"
+                  },
+                  {
+                    "value": "On time",
+                    "label": "start and finish agreed upfront"
                   }
                 ]
               }
             },
             {
-              "id": "popular",
+              "id": "styles",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "The menu",
-                "intro": "Our most-booked styles. Every appointment begins with a consultation.",
-                "note": "Prices from. Longer lengths and smaller sizes take longer and cost more.",
+                "heading": "Know the price before you book.",
+                "intro": "Prices include washing and blow-drying. Braiding hair included — or bring your own and save R100.",
+                "note": "Prices from, for mid-back length. Smaller sizes and longer lengths take longer.",
                 "items": [
                   {
-                    "name": "Knotless braids — medium, mid-back",
-                    "description": "Premium hair included. Neat parts, light at the root.",
-                    "duration": "5–6 hrs",
+                    "name": "Knotless braids",
+                    "description": "Small, medium or large — shoulder to waist. Hair included.",
+                    "duration": "4–7 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Braids"
                   },
                   {
-                    "name": "Boho knotless braids",
-                    "description": "Soft curls left out through the length.",
-                    "duration": "6–7 hrs",
+                    "name": "Box braids",
+                    "description": "Classic box braids, sealed ends. Hair included.",
+                    "duration": "4–6 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Braids"
                   },
                   {
-                    "name": "Stitch braids",
-                    "description": "Six to ten clean, drawn rows.",
+                    "name": "Cornrows & stitch braids",
+                    "description": "Straight-back or a design you choose.",
+                    "duration": "2–3 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Braids"
+                  },
+                  {
+                    "name": "Wash, treat & style",
+                    "description": "Deep condition, trim and a silk press or twist-out.",
+                    "duration": "1½ hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Natural"
+                  },
+                  {
+                    "name": "Locs retwist",
+                    "description": "Wash, retwist and style, with a scalp treatment.",
                     "duration": "2 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Natural"
                   },
                   {
-                    "name": "Locs retwist & style",
-                    "description": "Wash, retwist and a finished style.",
-                    "duration": "2 hrs",
+                    "name": "Kids’ braids",
+                    "description": "Gentle styles for ages 4–12, with beads if they like.",
+                    "duration": "1–3 hrs",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Silk press",
-                    "description": "Wash, treatment, press and trim.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Frontal wig install",
-                    "description": "Bleached knots, plucked, laid and styled.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Kids"
                   }
                 ],
-                "layout": "menu",
-                "kicker": "Most booked",
-                "image": "/images/templates/salon-hair-braids/menu-1600.webp",
-                "imageAlt": "A woman with long golden-brown braids against a pale wall"
+                "layout": "bookable",
+                "kicker": "Styles & prices",
+                "bookHref": "/booking"
               }
             },
             {
-              "id": "story",
-              "type": "ImageText",
+              "id": "how",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "A quiet room, an unhurried hand",
-                "text": "{{business}} began with two chairs and one rule: never rush a client. Today our stylists work from a light-filled studio in Rosebank — and the rule hasn’t changed.\n\nWe’ll tell you honestly which style suits your hair, how long it will last and how to care for it, so it looks as good in week six as it did on day one.",
-                "image": "/images/templates/salon-hair-braids/story-1600.webp",
-                "imageAlt": "A client relaxed after her braids are finished",
-                "imageSide": "left",
-                "buttonLabel": "Meet the stylists",
-                "buttonHref": "/about",
-                "layout": "overlap",
-                "kicker": "Our story",
-                "image2": "/images/templates/salon-hair-braids/detail-1600.webp",
-                "image2Alt": "Braids with silver cuffs, in profile, black and white"
-              }
-            },
-            {
-              "id": "why",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Why our clients stay",
-                "intro": "Six things our regulars tell their friends.",
+                "heading": "Booked in a minute. Done on time.",
+                "intro": "",
                 "items": [
                   {
-                    "icon": "heart",
-                    "title": "Kind to your edges",
-                    "text": "No tension at the hairline. We size every braid to your hair, not to the clock."
+                    "title": "Pick your style",
+                    "text": "Choose the style, size and length — you see the price and time straight away."
                   },
                   {
-                    "icon": "clock",
-                    "title": "Your time, respected",
-                    "text": "We start on time, tell you the finish time upfront and never double-book your chair."
+                    "title": "Choose a time",
+                    "text": "Pay a R150 deposit to hold your chair. It comes off your total."
                   },
                   {
-                    "icon": "sparkles",
-                    "title": "Finished like couture",
-                    "text": "Even parts, sealed ends, and a final check in the mirror with you before you leave."
+                    "title": "Get ready",
+                    "text": "We send a reminder the day before, with how to prep your hair."
                   },
                   {
-                    "icon": "message",
-                    "title": "One chat, start to finish",
-                    "text": "Inspiration photos, advice, reminders and aftercare — all on WhatsApp."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "A spotless studio",
-                    "text": "Sanitised tools, fresh towels and a clean station for every guest."
-                  },
-                  {
-                    "icon": "wallet",
-                    "title": "Honest, clear prices",
-                    "text": "Premium hair included on braids. The price on the menu is the price you pay."
+                    "title": "Walk out happy",
+                    "text": "Neat parts, sealed ends, and a care guide on WhatsApp."
                   }
-                ],
-                "layout": "numbered",
-                "kicker": "The experience"
+                ]
               }
             },
             {
@@ -345,48 +274,97 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Fresh from the chair",
-                "intro": "Every photo is our own work — real clients, photographed in our studio.",
+                "heading": "Fresh from the chair.",
+                "intro": "Every photo is our own work.",
                 "images": [
                   {
-                    "src": "/images/templates/salon-hair-braids/work-1-1600.webp",
-                    "alt": "Waist-length knotless braids"
+                    "src": "/images/templates/salon-hair-braids/knotless-1600.webp",
+                    "alt": "Waist-length knotless braids, full length"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-4-1600.webp",
+                    "src": "/images/templates/salon-hair-braids/box-1600.webp",
+                    "alt": "Medium box braids framing a calm face"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/cornrows-1600.webp",
+                    "alt": "Neat straight-back cornrows"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/twists-1600.webp",
                     "alt": "Copper twists, close up"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-5-1600.webp",
-                    "alt": "A braided crown from above"
+                    "src": "/images/templates/salon-hair-braids/crown-1600.webp",
+                    "alt": "A braided crown seen from above"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-6-1600.webp",
-                    "alt": "Long braids in black and white"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-7-1600.webp",
-                    "alt": "A braided half-up style in profile"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-8-1600.webp",
-                    "alt": "A braided style in black and white, from behind"
+                    "src": "/images/templates/salon-hair-braids/red-1600.webp",
+                    "alt": "A woman with red cornrow braids"
                   }
                 ],
                 "layout": "editorial",
-                "kicker": "Portfolio"
+                "kicker": "Our work"
               }
             },
             {
-              "id": "team",
-              "type": "Team",
+              "id": "edges",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "The stylists",
-                "intro": "Book with a favourite, or let us match you to the stylist who suits your style.",
-                "people": [],
-                "layout": "portraits",
-                "kicker": "The hands behind the hair"
+                "heading": "Kind to your edges",
+                "text": "We size every braid to your hair, not to the clock, and never pull at the hairline. If a style would damage your edges, we’ll tell you — and suggest one that won’t.",
+                "image": "/images/templates/salon-hair-braids/work-1600.webp",
+                "imageAlt": "A stylist braiding a client’s hair",
+                "imageSide": "left",
+                "buttonLabel": "Meet the team",
+                "buttonHref": "/about",
+                "layout": "overlap",
+                "kicker": "Our promise",
+                "image2": "/images/templates/salon-hair-braids/detail-1600.webp",
+                "image2Alt": "Braids in profile, black and white"
+              }
+            },
+            {
+              "id": "why",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What every visit includes",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "A finish time",
+                    "text": "Agreed before we start, and kept."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Clear prices",
+                    "text": "Hair included — the price you see is the price you pay."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Gentle hands",
+                    "text": "No tension at the hairline."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "WhatsApp care guide",
+                    "text": "How to sleep, wash and refresh your style."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "A clean station",
+                    "text": "Sanitised tools and fresh towels for everyone."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Kids welcome",
+                    "text": "Patient stylists and beads for the brave."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Included"
               }
             },
             {
@@ -394,64 +372,11 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "What our clients say",
+                "heading": "Clients say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "spotlight",
-                "kicker": "Kind words"
-              }
-            },
-            {
-              "id": "vouchers",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Give the gift of a new look",
-                "text": "Gift vouchers for any amount, sent by WhatsApp or email in a minute — perfect for birthdays, matric and Christmas.",
-                "buttonLabel": "Buy a gift voucher",
-                "buttonHref": "/gift",
-                "kicker": "Gift vouchers",
-                "image": "/images/templates/salon-hair-braids/cta-3-1600.webp",
-                "imageAlt": "A woman with red braids and a bold gaze"
-              }
-            },
-            {
-              "id": "insta",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Fresh on our Instagram",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-5-1600.webp",
-                    "alt": "A braided crown from above"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-8-1600.webp",
-                    "alt": "A braided style in black and white, from behind"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/menu-1600.webp",
-                    "alt": "A woman with long golden-brown braids against a pale wall"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-4-1600.webp",
-                    "alt": "Copper twists, close up"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-7-1600.webp",
-                    "alt": "A braided half-up style in profile"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/detail-1600.webp",
-                    "alt": "Braids with silver cuffs, in profile, black and white"
-                  }
-                ],
-                "layout": "strip",
-                "kicker": "@ the studio",
-                "linkLabel": "",
-                "linkHref": ""
+                "layout": "cards",
+                "kicker": "Reviews"
               }
             },
             {
@@ -459,30 +384,30 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Good to know before you book",
+                "heading": "Before you book",
                 "items": [
                   {
                     "question": "Do I need to pay a deposit?",
-                    "answer": "Yes — a R150 deposit secures your appointment and comes off your total. It’s refunded if you cancel at least 24 hours before."
+                    "answer": "Yes — R150 secures your time and comes off your total. Cancel 24 hours before and we refund it."
                   },
                   {
-                    "question": "Is hair included in the price?",
-                    "answer": "Our braid prices include premium pre-stretched braiding hair in the colours on our list. Bring your own if you prefer — let us know when you book."
+                    "question": "Is braiding hair included?",
+                    "answer": "Yes, on all braids. Bring your own and we take R100 off."
                   },
                   {
-                    "question": "How long do knotless braids take?",
-                    "answer": "Medium knotless at mid-back length take about 5–6 hours. Smaller sizes and longer lengths take longer — the time is shown on each service."
+                    "question": "How should I come?",
+                    "answer": "With hair washed and blow-dried — or add a wash when you book. We send prep tips the day before."
                   },
                   {
-                    "question": "How should I arrive?",
-                    "answer": "With hair washed, detangled and blow-dried — or add our wash, treatment and blow-dry when you book. Tea, coffee and Wi-Fi are on us."
+                    "question": "How long will my braids last?",
+                    "answer": "Six to eight weeks with our care guide. We’ll tell you honestly when it’s time to take them out."
                   }
                 ],
                 "layout": "split",
-                "kicker": "Questions",
-                "intro": "The things clients ask before their first visit.",
-                "linkLabel": "Ask us on WhatsApp",
-                "linkHref": "/booking"
+                "kicker": "Good to know",
+                "intro": "Deposits, hair and how to come.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
               }
             },
             {
@@ -490,14 +415,14 @@
               "type": "OpeningHours",
               "version": 1,
               "props": {
-                "heading": "Find the studio",
+                "heading": "Find us on Vilakazi Street",
                 "note": "Public holidays: please check with us.",
                 "layout": "visit",
                 "kicker": "Visit us",
-                "image": "/images/templates/salon-hair-braids/inside-1600.webp",
-                "imageAlt": "Inside the salon: black chairs, white basins, soft light",
+                "image": "/images/templates/salon-hair-braids/studio-1600.webp",
+                "imageAlt": "A bright, clean salon with white chairs",
                 "linkLabel": "Get directions",
-                "linkHref": "/booking"
+                "linkHref": "/contact"
               }
             },
             {
@@ -505,14 +430,16 @@
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Your chair is waiting.",
-                "text": "Book online in a minute, or send us a photo on WhatsApp and we’ll suggest a style.",
-                "buttonLabel": "Book an appointment",
+                "heading": "Book your style in a minute.",
+                "text": "Or send us a photo on WhatsApp and we’ll tell you the price and time.",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "layout": "photo",
-                "kicker": "Appointments",
-                "image": "/images/templates/salon-hair-braids/cta-1600.webp",
-                "imageAlt": "A woman with braids and gold hoops, eyes closed"
+                "kicker": "Your chair is waiting",
+                "image": "/images/templates/salon-hair-braids/gold-1600.webp",
+                "imageAlt": "A woman with golden braids, eyes lowered",
+                "secondaryLabel": "Ask us first",
+                "secondaryHref": "/booking"
               }
             },
             {
@@ -521,7 +448,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
               }
             }
           ]
@@ -529,11 +456,11 @@
       },
       {
         "key": "services",
-        "title": "The menu",
+        "title": "Styles & prices",
         "slug": "services",
         "is_home": false,
-        "seo_title": "The menu — braids, locs, natural hair, colour and wigs",
-        "seo_description": "Full price menu: knotless braids, boho braids, locs, silk press, colour and wig installs.",
+        "seo_title": null,
+        "seo_description": null,
         "content": {
           "schema": 1,
           "blocks": [
@@ -542,7 +469,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book now",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -553,248 +480,145 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
-                "heading": "The menu",
-                "text": "Every appointment includes a consultation. Tell us if you’re bringing your own braiding hair — we’ll confirm what’s included when you book.",
-                "primaryLabel": "Book now",
+                "layout": "picker",
+                "heading": "Styles & prices",
+                "text": "Every style with its time and price. Braiding hair included.",
+                "primaryLabel": "Book a style",
                 "primaryHref": "/booking",
-                "secondaryLabel": "Ask on WhatsApp",
-                "secondaryHref": "/booking",
-                "facts": [],
-                "images": [
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "src": "/images/templates/salon-hair-braids/menu-1600.webp",
-                    "alt": "A woman with long golden-brown braids against a pale wall"
+                    "text": "Knotless braids"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/detail-1600.webp",
-                    "alt": "Braids with silver cuffs, in profile, black and white"
+                    "text": "Box braids"
+                  },
+                  {
+                    "text": "Cornrows & stitch braids"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/knotless-1600.webp",
+                    "alt": "Waist-length knotless braids, full length"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Services & prices"
+                "kicker": "{{business}}",
+                "factsLabel": "What are you booking?"
               }
             },
             {
-              "id": "braids",
+              "id": "styles",
               "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Braids",
+                "heading": "All styles",
                 "intro": "",
                 "note": "Prices from, for mid-back length. Add R150 for waist length.",
                 "items": [
                   {
-                    "name": "Knotless braids — large",
-                    "description": "Premium hair included.",
-                    "duration": "4 hrs",
+                    "name": "Knotless braids",
+                    "description": "Small, medium or large — shoulder to waist. Hair included.",
+                    "duration": "4–7 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Braids"
                   },
                   {
-                    "name": "Knotless braids — medium",
-                    "description": "Premium hair included.",
-                    "duration": "5–6 hrs",
+                    "name": "Box braids",
+                    "description": "Classic box braids, sealed ends. Hair included.",
+                    "duration": "4–6 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Braids"
                   },
                   {
-                    "name": "Knotless braids — small",
-                    "description": "Premium hair included.",
-                    "duration": "7–8 hrs",
+                    "name": "Cornrows & stitch braids",
+                    "description": "Straight-back or a design you choose.",
+                    "duration": "2–3 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Braids"
+                  },
+                  {
+                    "name": "Wash, treat & style",
+                    "description": "Deep condition, trim and a silk press or twist-out.",
+                    "duration": "1½ hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Natural"
+                  },
+                  {
+                    "name": "Locs retwist",
+                    "description": "Wash, retwist and style, with a scalp treatment.",
+                    "duration": "2 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Natural"
+                  },
+                  {
+                    "name": "Kids’ braids",
+                    "description": "Gentle styles for ages 4–12, with beads if they like.",
+                    "duration": "1–3 hrs",
+                    "price": 0,
+                    "from": false,
+                    "group": "Kids"
                   },
                   {
                     "name": "Boho knotless",
-                    "description": "Human-hair curls left out through the length.",
+                    "description": "Curls left out through the length. Human-hair curls included.",
                     "duration": "6–7 hrs",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Box braids — medium",
-                    "description": "Premium hair included.",
-                    "duration": "5 hrs",
-                    "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Braids"
                   },
                   {
                     "name": "Fulani braids",
-                    "description": "Cornrows at the front, braids at the back, with cuffs.",
+                    "description": "Cornrows in front, braids at the back, with cuffs.",
                     "duration": "4 hrs",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Stitch braids / freestyle",
-                    "description": "Your design, drawn with clean parts.",
-                    "duration": "2–3 hrs",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "layout": "menu",
-                "kicker": "Signature",
-                "image": "/images/templates/salon-hair-braids/work-1-1600.webp",
-                "imageAlt": "Waist-length knotless braids"
-              }
-            },
-            {
-              "id": "natural",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Natural hair & locs",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Wash, treatment & blow-dry",
-                    "description": "Steam treatment for dry or tired hair.",
-                    "duration": "1 hr",
-                    "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Braids"
                   },
                   {
                     "name": "Silk press",
                     "description": "Wash, treatment, press and trim.",
                     "duration": "2 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Natural"
                   },
                   {
-                    "name": "Twist-out or braid-out",
-                    "description": "Defined, set and styled.",
-                    "duration": "1.5 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Locs — starter",
+                    "name": "Starter locs",
                     "description": "Comb coils or two-strand twists.",
                     "duration": "3 hrs",
                     "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Natural"
                   },
-                  {
-                    "name": "Locs — retwist & style",
-                    "description": "Wash, retwist and style.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Trim & shape",
-                    "description": "A dusting or a shaped cut for your curl pattern.",
-                    "duration": "45 min",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "layout": "menu",
-                "kicker": "Care",
-                "image": "/images/templates/salon-hair-braids/work-3-1600.webp",
-                "imageAlt": "Healthy natural hair"
-              }
-            },
-            {
-              "id": "colour",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Colour & wigs",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Full colour",
-                    "description": "One colour, root to tip.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Highlights / balayage",
-                    "description": "Bond protection included; strand-tested first.",
-                    "duration": "3 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Frontal wig install",
-                    "description": "Bleached knots, plucked and laid.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Closure install",
-                    "description": "Glueless or glued.",
-                    "duration": "1.5 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Wig revamp",
-                    "description": "Wash, condition and restyle your unit.",
-                    "duration": "1.5 hrs",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "layout": "menu",
-                "kicker": "Colour",
-                "image": "/images/templates/salon-hair-braids/colour-1600.webp",
-                "imageAlt": "A colour being applied"
-              }
-            },
-            {
-              "id": "kids",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "For little ones (4–12)",
-                "intro": "",
-                "note": "",
-                "items": [
                   {
                     "name": "Kids’ cornrows",
-                    "description": "With beads if you like.",
+                    "description": "Straight-back, ages 4–12.",
                     "duration": "1 hr",
                     "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Kids’ knotless — short",
-                    "description": "Shoulder length, hair included.",
-                    "duration": "3 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Kids’ wash & style",
-                    "description": "Gentle detangle and puffs.",
-                    "duration": "45 min",
-                    "price": 0,
-                    "from": false
+                    "from": false,
+                    "group": "Kids"
                   }
-                ]
+                ],
+                "layout": "bookable",
+                "kicker": "Prices",
+                "bookHref": "/booking"
               }
             },
             {
-              "id": "book",
-              "type": "CallToAction",
+              "id": "extras",
+              "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Found your style?",
-                "text": "Book online, or WhatsApp us a photo of the look you love.",
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "Appointments",
-                "image": "/images/templates/salon-hair-braids/cta-2-1600.webp",
-                "imageAlt": "A woman with long golden braids"
+                "heading": "Extras",
+                "text": "Wash and blow-dry before braiding: R120. Take-down of old braids: from R150. Beads and cuffs: from R30. Bring your own hair: R100 off."
               }
             },
             {
@@ -803,7 +627,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
               }
             }
           ]
@@ -811,11 +635,11 @@
       },
       {
         "key": "braids",
-        "title": "Braids & locs",
+        "title": "Braids",
         "slug": "braids",
         "is_home": false,
-        "seo_title": "Knotless braids, boho braids, Fulani and locs",
-        "seo_description": "Tension-free braids and locs with premium hair included. Book online with a R150 deposit.",
+        "seo_title": null,
+        "seo_description": null,
         "content": {
           "schema": 1,
           "blocks": [
@@ -824,236 +648,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "editorial",
-                "heading": "Braids that feel like nothing at all.",
-                "text": "Knotless, boho, box, Fulani and stitch braids — sized for your hairline and installed without tension.",
-                "primaryLabel": "Book braids",
-                "primaryHref": "/booking",
-                "secondaryLabel": "See prices",
-                "secondaryHref": "/services",
-                "facts": [
-                  {
-                    "text": "Premium hair included"
-                  },
-                  {
-                    "text": "Sized to your hairline"
-                  },
-                  {
-                    "text": "Aftercare kit with every install"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-1-1600.webp",
-                    "alt": "Waist-length knotless braids"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "Braids & locs"
-              }
-            },
-            {
-              "id": "styles",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Our signature styles",
-                "intro": "Every style begins with a consultation about your hair, your lifestyle and how long you want it to last.",
-                "items": [
-                  {
-                    "icon": "sparkles",
-                    "title": "Knotless braids",
-                    "text": "Started with your own hair at the root, so they lie flat and feel light from day one."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Boho knotless",
-                    "text": "Braids with soft human-hair curls through the length — romantic and effortless."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Box braids",
-                    "text": "Classic, full and long-lasting, in every size from jumbo to small."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Fulani & tribal",
-                    "text": "Cornrows at the front, braids at the back, finished with beads and cuffs."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Stitch braids",
-                    "text": "Sharp straight-back or freestyle designs, drawn with clean parts."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Locs",
-                    "text": "Starter locs, retwists and styling, from neat updos to barrel twists."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "Styles"
-              }
-            },
-            {
-              "id": "size",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Which size should I choose?",
-                "text": "Large braids are quickest and lightest. Medium is our most loved — neat, versatile and easy to style up. Small braids take longest and last longest.\n\nNot sure? Send a photo of your hair and the look you love on WhatsApp, and your stylist will advise before you book.",
-                "image": "/images/templates/salon-hair-braids/work-6-1600.webp",
-                "imageAlt": "Long braids in black and white",
-                "imageSide": "right",
-                "buttonLabel": "Ask on WhatsApp",
-                "buttonHref": "/booking",
-                "layout": "overlap",
-                "kicker": "Advice",
-                "image2": "/images/templates/salon-hair-braids/work-4-1600.webp",
-                "image2Alt": "Copper twists, close up"
-              }
-            },
-            {
-              "id": "aftercare",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "Make your braids last",
-                "intro": "Your stylist walks you through it before you leave, and it’s in your aftercare card.",
-                "items": [
-                  {
-                    "title": "Sleep in silk",
-                    "text": "A satin bonnet or pillowcase stops frizz and keeps your parts neat."
-                  },
-                  {
-                    "title": "Moisturise the scalp",
-                    "text": "A light oil or braid spray every two to three days — never heavy grease."
-                  },
-                  {
-                    "title": "Wash gently",
-                    "text": "Dilute shampoo, focus on the scalp, and let them dry fully."
-                  },
-                  {
-                    "title": "Take them out on time",
-                    "text": "Six to eight weeks for knotless. Longer can strain your edges."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "looks",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Braids by our team",
-                "intro": "Real clients, photographed in our studio.",
-                "images": [
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-1-1600.webp",
-                    "alt": "Waist-length knotless braids"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-5-1600.webp",
-                    "alt": "A braided crown from above"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-7-1600.webp",
-                    "alt": "A braided half-up style in profile"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-2-1600.webp",
-                    "alt": "Neat cornrows"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/locs-1600.webp",
-                    "alt": "Freshly retwisted locs"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/kids-1600.webp",
-                    "alt": "A child with neat braids"
-                  }
-                ],
-                "layout": "editorial",
-                "kicker": "Portfolio"
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Braids questions",
-                "items": [
-                  {
-                    "question": "Is braiding hair included?",
-                    "answer": "Yes — premium pre-stretched hair in black, 1B, 2, 4, 30 and 613. Other colours cost R80 a pack extra."
-                  },
-                  {
-                    "question": "Will braids damage my edges?",
-                    "answer": "Not when they’re done right. We leave your edges out, choose the right size and never braid too tight."
-                  },
-                  {
-                    "question": "Can I wash my braids?",
-                    "answer": "Yes — gently, with diluted shampoo. Dry them fully to avoid odour."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "book",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Book your braids",
-                "text": "Choose your size and length online and pay the R150 deposit.",
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "Appointments",
-                "image": "/images/templates/salon-hair-braids/cta-3-1600.webp",
-                "imageAlt": "A woman with red braids and a bold gaze"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "natural-hair",
-        "title": "Natural hair & colour",
-        "slug": "natural-hair",
-        "is_home": false,
-        "seo_title": "Natural hair care, silk press and colour",
-        "seo_description": "Treatments, silk press, trims and bond-protected colour for natural hair.",
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book now",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -1064,26 +659,98 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
-                "heading": "Healthy hair, beautifully styled.",
-                "text": "Wash days, treatments, silk presses and colour that protect your curls.",
-                "primaryLabel": "Book a treatment",
+                "layout": "picker",
+                "heading": "Braids",
+                "text": "Knotless, box, Fulani, boho and stitch braids — light at the root.",
+                "primaryLabel": "Book a style",
                 "primaryHref": "/booking",
-                "secondaryLabel": "Natural hair prices",
-                "secondaryHref": "/services",
-                "facts": [],
-                "images": [
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "src": "/images/templates/salon-hair-braids/work-3-1600.webp",
-                    "alt": "Healthy natural hair"
+                    "text": "Knotless braids"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/colour-1600.webp",
-                    "alt": "A colour being applied"
+                    "text": "Box braids"
+                  },
+                  {
+                    "text": "Cornrows & stitch braids"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/box-1600.webp",
+                    "alt": "Medium box braids framing a calm face"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Natural hair & colour"
+                "kicker": "{{business}}",
+                "factsLabel": "What are you booking?"
+              }
+            },
+            {
+              "id": "knotless",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Knotless braids",
+                "text": "Our most-booked style. We start each braid with your own hair and feed in the extension gradually, so there’s no knot and no pull at the root — lighter, flatter and kinder to your edges.",
+                "image": "/images/templates/salon-hair-braids/knotless-1600.webp",
+                "imageAlt": "Waist-length knotless braids, full length",
+                "imageSide": "right",
+                "buttonLabel": "Book knotless",
+                "buttonHref": "/booking?service=Knotless%20braids"
+              }
+            },
+            {
+              "id": "cornrows",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Cornrows & stitch braids",
+                "text": "Straight-back, zig-zag or a design you bring. Stitch braids give crisp, even rows that last two to three weeks.",
+                "image": "/images/templates/salon-hair-braids/cornrows-1600.webp",
+                "imageAlt": "Neat straight-back cornrows",
+                "imageSide": "left",
+                "buttonLabel": "Book cornrows",
+                "buttonHref": "/booking?service=Cornrows%20%26%20stitch%20braids"
+              }
+            },
+            {
+              "id": "braids",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Braids we’ve done",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/knotless-1600.webp",
+                    "alt": "Waist-length knotless braids, full length"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/box-1600.webp",
+                    "alt": "Medium box braids framing a calm face"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/stitch-1600.webp",
+                    "alt": "Stitch braids seen from above"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/red-1600.webp",
+                    "alt": "A woman with red cornrow braids"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/portrait-1600.webp",
+                    "alt": "A woman with long braids over one shoulder"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/bw-1600.webp",
+                    "alt": "Long braids in black and white"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery"
               }
             },
             {
@@ -1091,119 +758,30 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "What we do for natural hair",
+                "heading": "Make them last",
                 "intro": "",
                 "items": [
                   {
                     "icon": "droplets",
-                    "title": "Deep treatments",
-                    "text": "Steam with protein or moisture, chosen after we look closely at your hair."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Silk press",
-                    "text": "Glass-like shine with heat protection — and curls that bounce back on wash day."
-                  },
-                  {
-                    "icon": "scissors",
-                    "title": "Trims & shaping",
-                    "text": "A healthy dusting or a full shape to suit your curl pattern."
-                  },
-                  {
-                    "icon": "palette",
-                    "title": "Colour & highlights",
-                    "text": "Bond-protected colour, always strand-tested first."
+                    "title": "Wrap at night",
+                    "text": "A satin scarf or bonnet keeps them neat."
                   },
                   {
                     "icon": "leaf",
-                    "title": "Healthy-hair plans",
-                    "text": "A routine for home and a visit plan to grow length."
+                    "title": "Light oil",
+                    "text": "On the scalp, twice a week."
                   },
                   {
-                    "icon": "smile",
-                    "title": "Little ones",
-                    "text": "Gentle detangling and pretty protective styles."
+                    "icon": "clock",
+                    "title": "Six to eight weeks",
+                    "text": "Then give your hair a rest."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Ask us",
+                    "text": "Send a photo on WhatsApp if you’re unsure."
                   }
-                ],
-                "layout": "numbered",
-                "kicker": "Care"
-              }
-            },
-            {
-              "id": "colour",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Colour without the damage",
-                "text": "We use bond protection on every lightening service and always do a strand test first. If your hair isn’t ready for the colour you want, we’ll tell you — and plan how to get there safely over a few visits.",
-                "image": "/images/templates/salon-hair-braids/colour-1600.webp",
-                "imageAlt": "A colour being applied",
-                "imageSide": "right",
-                "buttonLabel": "Book a colour consultation",
-                "buttonHref": "/booking",
-                "layout": "overlap",
-                "kicker": "Colour",
-                "image2": "/images/templates/salon-hair-braids/work-4-1600.webp",
-                "image2Alt": "Copper twists, close up"
-              }
-            },
-            {
-              "id": "prices",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Popular natural hair services",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Wash, treatment & blow-dry",
-                    "description": "Steam treatment.",
-                    "duration": "1 hr",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Silk press",
-                    "description": "Wash, treatment, press and trim.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Full colour",
-                    "description": "One colour, root to tip.",
-                    "duration": "2 hrs",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Highlights / balayage",
-                    "description": "Bond protection included.",
-                    "duration": "3 hrs",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "layout": "menu",
-                "kicker": "Prices",
-                "image": "/images/templates/salon-hair-braids/work-3-1600.webp",
-                "imageAlt": "Healthy natural hair"
-              }
-            },
-            {
-              "id": "book",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Your hair, at its healthiest",
-                "text": "Book a treatment or a free 15-minute consultation.",
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "Appointments",
-                "image": "/images/templates/salon-hair-braids/cta-3-1600.webp",
-                "imageAlt": "A woman with red braids and a bold gaze"
+                ]
               }
             },
             {
@@ -1212,7 +790,250 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "natural-hair",
+        "title": "Natural & locs",
+        "slug": "natural-hair",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a style",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Natural hair & locs",
+                "text": "Treatments, silk presses, twists, starter locs and retwists.",
+                "primaryLabel": "Book a style",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Wash, treat & style"
+                  },
+                  {
+                    "text": "Locs retwist"
+                  },
+                  {
+                    "text": "Silk press"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/natural-1600.webp",
+                    "alt": "A woman with a big natural afro, laughing"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you booking?"
+              }
+            },
+            {
+              "id": "healthy",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Healthy hair first",
+                "text": "Every natural-hair visit starts with a look at your scalp and ends with advice you can use at home. We trim what needs trimming and nothing more.",
+                "image": "/images/templates/salon-hair-braids/natural-1600.webp",
+                "imageAlt": "A woman with a big natural afro, laughing",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "locs",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Locs, started and kept",
+                "text": "Starter locs by comb coils or two-strand twists, and retwists every four to six weeks, with a scalp treatment so they grow strong.",
+                "image": "/images/templates/salon-hair-braids/locs-1600.webp",
+                "imageAlt": "A stylist working on natural coils",
+                "imageSide": "left",
+                "buttonLabel": "Book a retwist",
+                "buttonHref": "/booking?service=Locs%20retwist"
+              }
+            },
+            {
+              "id": "natural",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Natural hair we love",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/natural-1600.webp",
+                    "alt": "A woman with a big natural afro, laughing"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/twists-1600.webp",
+                    "alt": "Copper twists, close up"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/crown-1600.webp",
+                    "alt": "A braided crown seen from above"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/wash-1600.webp",
+                    "alt": "Hair being washed at the basin"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/detail-1600.webp",
+                    "alt": "Braids in profile, black and white"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/locs-1600.webp",
+                    "alt": "A stylist working on natural coils"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Gallery",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "kids",
+        "title": "Kids",
+        "slug": "kids",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a style",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Kids’ braids",
+                "text": "Gentle styles for ages 4–12 — and beads for the brave.",
+                "primaryLabel": "Book a style",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Kids’ braids"
+                  },
+                  {
+                    "text": "Kids’ cornrows"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/kids-1600.webp",
+                    "alt": "A little girl with neat braids and beads"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you booking?"
+              }
+            },
+            {
+              "id": "gentle",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Gentle hands, short sittings",
+                "text": "Children’s styles are lighter and quicker, sized for young hair, with breaks when they need them. Bring a tablet and snacks — we have cartoons too.",
+                "image": "/images/templates/salon-hair-braids/kids-1600.webp",
+                "imageAlt": "A little girl with neat braids and beads",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "tips",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Before you come",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "Quiet times",
+                    "text": "Weekday afternoons are calmest."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Washed hair",
+                    "text": "Or add a wash when you book."
+                  },
+                  {
+                    "icon": "smile",
+                    "title": "Something to do",
+                    "text": "A tablet or a book helps."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Stay with them",
+                    "text": "There’s a chair right beside them."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
               }
             }
           ]
@@ -1220,11 +1041,11 @@
       },
       {
         "key": "gallery",
-        "title": "Portfolio",
+        "title": "Our work",
         "slug": "gallery",
         "is_home": false,
-        "seo_title": "Portfolio — braids, locs and natural hair",
-        "seo_description": "Knotless, boho and stitch braids, locs, colour and bridal styles by our team.",
+        "seo_title": null,
+        "seo_description": null,
         "content": {
           "schema": 1,
           "blocks": [
@@ -1233,11 +1054,10 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book now",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -1245,98 +1065,107 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
-                "heading": "The portfolio.",
-                "text": "Real clients, real styles — every one finished in our studio.",
-                "primaryLabel": "Book this look",
+                "layout": "picker",
+                "heading": "Our work",
+                "text": "Real clients, photographed in our salon.",
+                "primaryLabel": "Book a style",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Knotless braids"
+                  },
+                  {
+                    "text": "Box braids"
+                  },
+                  {
+                    "text": "Cornrows & stitch braids"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/salon-hair-braids/work-6-1600.webp",
-                    "alt": "Long braids in black and white"
+                    "src": "/images/templates/salon-hair-braids/portrait-1600.webp",
+                    "alt": "A woman with long braids over one shoulder"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Our work"
+                "kicker": "{{business}}",
+                "factsLabel": "What are you booking?"
               }
             },
             {
-              "id": "all",
+              "id": "gallery",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Braids, locs, colour and more",
-                "intro": "Screenshot a look you love and send it to us — we’ll tell you the time and price.",
+                "heading": "Braids",
+                "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/salon-hair-braids/work-1-1600.webp",
-                    "alt": "Waist-length knotless braids"
+                    "src": "/images/templates/salon-hair-braids/knotless-1600.webp",
+                    "alt": "Waist-length knotless braids, full length"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-4-1600.webp",
-                    "alt": "Copper twists, close up"
+                    "src": "/images/templates/salon-hair-braids/box-1600.webp",
+                    "alt": "Medium box braids framing a calm face"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-5-1600.webp",
-                    "alt": "A braided crown from above"
+                    "src": "/images/templates/salon-hair-braids/cornrows-1600.webp",
+                    "alt": "Neat straight-back cornrows"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-7-1600.webp",
-                    "alt": "A braided half-up style in profile"
+                    "src": "/images/templates/salon-hair-braids/stitch-1600.webp",
+                    "alt": "Stitch braids seen from above"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-8-1600.webp",
-                    "alt": "A braided style in black and white, from behind"
+                    "src": "/images/templates/salon-hair-braids/red-1600.webp",
+                    "alt": "A woman with red cornrow braids"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/work-6-1600.webp",
-                    "alt": "Long braids in black and white"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-3-1600.webp",
-                    "alt": "Healthy natural hair"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/locs-1600.webp",
-                    "alt": "Freshly retwisted locs"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/colour-1600.webp",
-                    "alt": "A colour being applied"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/wig-1600.webp",
-                    "alt": "A wig being styled on a client"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/kids-1600.webp",
-                    "alt": "A child with neat braids"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/bride-1600.webp",
-                    "alt": "A bride with an elegant updo"
+                    "src": "/images/templates/salon-hair-braids/gold-1600.webp",
+                    "alt": "A woman with golden braids, eyes lowered"
                   }
                 ],
                 "layout": "editorial",
-                "kicker": "Portfolio"
+                "kicker": "Braids"
               }
             },
             {
-              "id": "book",
-              "type": "CallToAction",
+              "id": "natural",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Seen a style you love?",
-                "text": "Send it to us on WhatsApp — we’ll tell you the time and price.",
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "Appointments",
-                "image": "/images/templates/salon-hair-braids/cta-1600.webp",
-                "imageAlt": "A woman with braids and gold hoops, eyes closed"
+                "heading": "Natural hair & locs",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/natural-1600.webp",
+                    "alt": "A woman with a big natural afro, laughing"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/twists-1600.webp",
+                    "alt": "Copper twists, close up"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/crown-1600.webp",
+                    "alt": "A braided crown seen from above"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/locs-1600.webp",
+                    "alt": "A stylist working on natural coils"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/detail-1600.webp",
+                    "alt": "Braids in profile, black and white"
+                  },
+                  {
+                    "src": "/images/templates/salon-hair-braids/bw-1600.webp",
+                    "alt": "Long braids in black and white"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Natural"
               }
             },
             {
@@ -1345,7 +1174,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
               }
             }
           ]
@@ -1353,11 +1182,11 @@
       },
       {
         "key": "about",
-        "title": "About & stylists",
+        "title": "About us",
         "slug": "about",
         "is_home": false,
-        "seo_title": "About {{business}} and our stylists",
-        "seo_description": "A small team trained in tension-free braiding and natural hair care.",
+        "seo_title": null,
+        "seo_description": null,
         "content": {
           "schema": 1,
           "blocks": [
@@ -1366,7 +1195,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book now",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -1377,44 +1206,45 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
-                "heading": "The hands behind the hair.",
-                "text": "A small team, eleven years of braiding and a studio built for calm.",
-                "primaryLabel": "Book with us",
+                "layout": "picker",
+                "heading": "About {{business}}",
+                "text": "A family salon on Vilakazi Street since 2015.",
+                "primaryLabel": "Book a style",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/salon-hair-braids/inside-1600.webp",
-                    "alt": "Inside the salon: black chairs, white basins, soft light"
+                    "text": "Knotless braids"
                   },
                   {
-                    "src": "/images/templates/salon-hair-braids/stylist-1-1600.webp",
-                    "alt": "A stylist with braids, smiling"
+                    "text": "Box braids"
+                  },
+                  {
+                    "text": "Cornrows & stitch braids"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/salon-hair-braids/work-1600.webp",
+                    "alt": "A stylist braiding a client’s hair"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "About {{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What are you booking?"
               }
             },
             {
               "id": "story",
-              "type": "ImageText",
+              "type": "Statement",
               "version": 1,
               "props": {
-                "heading": "Our story",
-                "text": "{{business}} began in 2015 with two chairs and one rule: never rush a client. We’ve grown into a light-filled studio, but the rule hasn’t changed.\n\nEvery stylist is trained in tension-free braiding and natural hair care, and we keep learning — new styles, safer colour and better aftercare.",
-                "image": "/images/templates/salon-hair-braids/story-1600.webp",
-                "imageAlt": "A client relaxed after her braids are finished",
-                "imageSide": "left",
-                "buttonLabel": "",
-                "buttonHref": "",
-                "layout": "overlap",
-                "kicker": "Since 2015",
-                "image2": "/images/templates/salon-hair-braids/detail-1600.webp",
-                "image2Alt": "Braids with silver cuffs, in profile, black and white"
+                "kicker": "Our story",
+                "text": "We started with two chairs and one rule: tell the client the price and the time before we touch their hair. Ten years on there are six chairs, and the rule hasn’t changed.",
+                "signature": "Lindiwe Mokoena, founder",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -1422,76 +1252,11 @@
               "type": "Team",
               "version": 1,
               "props": {
-                "heading": "Our stylists",
+                "heading": "The team",
                 "intro": "Book with a favourite, or let us match you.",
                 "people": [],
                 "layout": "portraits",
-                "kicker": "The team"
-              }
-            },
-            {
-              "id": "promise",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Our promise",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "heart",
-                    "title": "Kind to your edges",
-                    "text": "No tension at the hairline. We size every braid to your hair, not to the clock."
-                  },
-                  {
-                    "icon": "clock",
-                    "title": "Your time, respected",
-                    "text": "We start on time, tell you the finish time upfront and never double-book your chair."
-                  },
-                  {
-                    "icon": "sparkles",
-                    "title": "Finished like couture",
-                    "text": "Even parts, sealed ends, and a final check in the mirror with you before you leave."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "A spotless studio",
-                    "text": "Sanitised tools, fresh towels and a clean station for every guest."
-                  },
-                  {
-                    "icon": "wallet",
-                    "title": "Honest, clear prices",
-                    "text": "Premium hair included on braids. The price on the menu is the price you pay."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "The house rules"
-              }
-            },
-            {
-              "id": "reviews",
-              "type": "Testimonials",
-              "version": 1,
-              "props": {
-                "heading": "Kind words",
-                "items": [],
-                "real": "not-yet",
-                "layout": "spotlight",
-                "kicker": "Kind words"
-              }
-            },
-            {
-              "id": "book",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Come and meet us",
-                "text": "Book online or pop in for a free consultation.",
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "Appointments",
-                "image": "/images/templates/salon-hair-braids/cta-2-1600.webp",
-                "imageAlt": "A woman with long golden braids"
+                "kicker": "Stylists"
               }
             },
             {
@@ -1500,150 +1265,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "bridal",
-        "title": "Bridal & events",
-        "slug": "bridal",
-        "is_home": false,
-        "seo_title": "Bridal hair and wedding styling",
-        "seo_description": "Bridal updos, braided crowns and bridal party styling, at our studio or your venue.",
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "arch",
-                "heading": "Wedding hair, done calmly.",
-                "text": "Bridal updos, braided crowns and styling for your bridal party — in the studio or at your venue.",
-                "primaryLabel": "Ask about your date",
-                "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [],
-                "images": [
-                  {
-                    "src": "/images/templates/salon-hair-braids/bride-1600.webp",
-                    "alt": "A bride with an elegant updo"
-                  },
-                  {
-                    "src": "/images/templates/salon-hair-braids/work-5-1600.webp",
-                    "alt": "A braided crown from above"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "Bridal & events"
-              }
-            },
-            {
-              "id": "packages",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Bridal packages",
-                "intro": "Travel within 25 km included.",
-                "items": [
-                  {
-                    "name": "Bride",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Trial styling session\nWedding-day styling\nPins, flowers or accessories fitted",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Enquire",
-                    "buttonHref": "/booking"
-                  },
-                  {
-                    "name": "Bride & party",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Bride package\nStyling for up to four bridesmaids\nA stylist at your venue",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Enquire",
-                    "buttonHref": "/booking"
-                  },
-                  {
-                    "name": "Mother of the bride",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Consultation\nElegant updo or set\nTouch-up kit",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Enquire",
-                    "buttonHref": "/booking"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "plan",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "How we plan your wedding hair",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Tell us your date",
-                    "text": "We hold it for 48 hours while you decide."
-                  },
-                  {
-                    "title": "Book a trial",
-                    "text": "We try your look a few weeks before, and refine it."
-                  },
-                  {
-                    "title": "Pay 50% to confirm",
-                    "text": "Your stylist is reserved for your day."
-                  },
-                  {
-                    "title": "Relax on the day",
-                    "text": "We arrive early with everything we need."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "enquire",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Getting married?",
-                "text": "Tell us your date and venue and we’ll send a quote.",
-                "buttonLabel": "Ask about your date",
-                "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "Bridal",
-                "image": "/images/templates/salon-hair-braids/bride-1600.webp",
-                "imageAlt": "A bride with an elegant updo"
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
               }
             }
           ]
@@ -1654,8 +1276,8 @@
         "title": "FAQs",
         "slug": "faqs",
         "is_home": false,
-        "seo_title": "FAQs — deposits, braiding hair, timing and kids",
-        "seo_description": "Answers about deposits, braiding hair, how long styles take, and children’s hair.",
+        "seo_title": null,
+        "seo_description": null,
         "content": {
           "schema": 1,
           "blocks": [
@@ -1664,7 +1286,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book now",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -1675,26 +1297,33 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "arch",
-                "heading": "Good to know.",
-                "text": "Deposits, hair, timing, children and more.",
-                "primaryLabel": "Book now",
+                "layout": "picker",
+                "heading": "FAQs",
+                "text": "Deposits, hair, timing and children.",
+                "primaryLabel": "Book a style",
                 "primaryHref": "/booking",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
-                "images": [
+                "facts": [
                   {
-                    "src": "/images/templates/salon-hair-braids/work-7-1600.webp",
-                    "alt": "A braided half-up style in profile"
+                    "text": "Knotless braids"
                   },
                   {
+                    "text": "Box braids"
+                  },
+                  {
+                    "text": "Cornrows & stitch braids"
+                  }
+                ],
+                "images": [
+                  {
                     "src": "/images/templates/salon-hair-braids/detail-1600.webp",
-                    "alt": "Braids with silver cuffs, in profile, black and white"
+                    "alt": "Braids in profile, black and white"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Questions"
+                "kicker": "{{business}}",
+                "factsLabel": "What are you booking?"
               }
             },
             {
@@ -1702,60 +1331,33 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Bookings & deposits",
+                "heading": "Questions",
                 "items": [
                   {
                     "question": "Do I need to pay a deposit?",
-                    "answer": "Yes — a R150 deposit secures your appointment and comes off your total. It’s refunded if you cancel at least 24 hours before."
+                    "answer": "Yes — R150 secures your time and comes off your total. Cancel 24 hours before and we refund it."
                   },
                   {
-                    "question": "Is hair included in the price?",
-                    "answer": "Our braid prices include premium pre-stretched braiding hair in the colours on our list. Bring your own if you prefer — let us know when you book."
+                    "question": "Is braiding hair included?",
+                    "answer": "Yes, on all braids. Bring your own and we take R100 off."
                   },
                   {
-                    "question": "How long do knotless braids take?",
-                    "answer": "Medium knotless at mid-back length take about 5–6 hours. Smaller sizes and longer lengths take longer — the time is shown on each service."
+                    "question": "How should I come?",
+                    "answer": "With hair washed and blow-dried — or add a wash when you book. We send prep tips the day before."
                   },
                   {
-                    "question": "How should I arrive?",
-                    "answer": "With hair washed, detangled and blow-dried — or add our wash, treatment and blow-dry when you book. Tea, coffee and Wi-Fi are on us."
+                    "question": "How long will my braids last?",
+                    "answer": "Six to eight weeks with our care guide. We’ll tell you honestly when it’s time to take them out."
                   },
                   {
                     "question": "Do you do children’s hair?",
-                    "answer": "Yes, from age 4, with lighter styles that are kind to young edges. Weekday afternoons are quietest."
+                    "answer": "Yes, from age 4 — gentle styles that are kind to young edges."
                   },
                   {
-                    "question": "What if I’m running late?",
-                    "answer": "Message us on WhatsApp. More than 20 minutes late, we may need to shorten the style or move your appointment."
-                  },
-                  {
-                    "question": "Can I change my appointment?",
-                    "answer": "Yes — reschedule free up to 24 hours before. Your deposit moves with you."
-                  },
-                  {
-                    "question": "How can I pay?",
-                    "answer": "Card, tap, cash, SnapScan and EFT."
-                  },
-                  {
-                    "question": "Is there parking?",
-                    "answer": "Yes, secure parking in the building, with a lift to our floor."
+                    "question": "What if I’m late?",
+                    "answer": "Message us. More than 20 minutes late, we may shorten the style or move your time."
                   }
                 ]
-              }
-            },
-            {
-              "id": "ask",
-              "type": "CallToAction",
-              "version": 1,
-              "props": {
-                "heading": "Still wondering?",
-                "text": "Ask us on WhatsApp — we usually reply within the hour.",
-                "buttonLabel": "Book now",
-                "buttonHref": "/booking",
-                "layout": "photo",
-                "kicker": "We’re here",
-                "image": "/images/templates/salon-hair-braids/cta-3-1600.webp",
-                "imageAlt": "A woman with red braids and a bold gaze"
               }
             },
             {
@@ -1764,7 +1366,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
               }
             }
           ]
@@ -1775,8 +1377,8 @@
         "title": "Book",
         "slug": "booking",
         "is_home": false,
-        "seo_title": "Book a braids or hair appointment",
-        "seo_description": "Book online in a minute with a R150 deposit, or WhatsApp us.",
+        "seo_title": null,
+        "seo_description": null,
         "content": {
           "schema": 1,
           "blocks": [
@@ -1785,7 +1387,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book now",
+                "buttonLabel": "Book a style",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -1797,8 +1399,8 @@
               "version": 1,
               "props": {
                 "mode": "appointments",
-                "heading": "Book your appointment",
-                "intro": "Choose your service and a time. A R150 deposit secures it.",
+                "heading": "Book a style",
+                "intro": "Choose your style and a free time. A R150 deposit holds your chair.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -1809,8 +1411,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Prefer to chat?",
-                "intro": "WhatsApp us a photo of the style you want and we’ll suggest a time.",
+                "heading": "Ask us first",
+                "intro": "Send a photo of the style you want on WhatsApp — we reply with the price and time.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -1833,7 +1435,7 @@
               "props": {
                 "heading": "Find us",
                 "address": "",
-                "landmark": "Around the corner from the Rosebank Gautrain station",
+                "landmark": "On Vilakazi Street, two doors from the corner café",
                 "showMap": true
               }
             },
@@ -1843,7 +1445,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Braids, locs and natural hair, done slowly and beautifully. By appointment, six days a week."
+                "text": "Braids, locs and natural hair in Soweto — neat parts, gentle hands, and the price before you sit down."
               }
             }
           ]
@@ -1851,503 +1453,89 @@
       }
     ],
     "sample": {
-      "business": "Maison Amara",
-      "place": "Rosebank",
+      "business": "Crown & Coil",
+      "place": "Soweto",
       "blocks": {
-        "home:promise": {
-          "signature": "Amara Dlamini, founder"
-        },
-        "home:hours": {
-          "address": "Studio 3, 15 Baker Street\nRosebank, Johannesburg",
-          "hours": [
-            {
-              "opens": "08:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "08:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "08:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "08:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "08:00",
-              "closes": "18:00"
-            },
-            {
-              "opens": "07:00",
-              "closes": "17:00"
-            },
-            {
-              "opens": "09:00",
-              "closes": "14:00"
-            }
-          ]
-        },
-        "home:insta": {
-          "linkLabel": "Follow @maisonamara on Instagram",
-          "linkHref": "https://instagram.com/maisonamara"
-        },
-        "home:services": {
+        "home:styles": {
           "items": [
             {
-              "title": "Braids & knotless",
-              "text": "Knotless, boho, box, Fulani and stitch braids, with premium hair included.",
-              "image": "/images/templates/salon-hair-braids/work-1-1600.webp",
-              "imageAlt": "Waist-length knotless braids",
-              "price": 70000,
-              "linkHref": "/braids"
-            },
-            {
-              "title": "Locs & natural hair",
-              "text": "Starter locs, retwists, twists, treatments and silk presses.",
-              "image": "/images/templates/salon-hair-braids/work-4-1600.webp",
-              "imageAlt": "Copper twists, close up",
-              "price": 32000,
-              "linkHref": "/natural-hair"
-            },
-            {
-              "title": "Bridal & events",
-              "text": "Braided crowns and updos for your wedding day and bridal party.",
-              "image": "/images/templates/salon-hair-braids/bride-1600.webp",
-              "imageAlt": "A bride with an elegant updo",
-              "price": 240000,
-              "linkHref": "/bridal"
-            }
-          ]
-        },
-        "home:popular": {
-          "items": [
-            {
-              "name": "Knotless braids — medium, mid-back",
-              "description": "Premium hair included. Neat parts, light at the root.",
-              "duration": "5–6 hrs",
-              "price": 85000,
-              "from": false
-            },
-            {
-              "name": "Boho knotless braids",
-              "description": "Soft curls left out through the length.",
-              "duration": "6–7 hrs",
-              "price": 110000,
-              "from": false
-            },
-            {
-              "name": "Stitch braids",
-              "description": "Six to ten clean, drawn rows.",
-              "duration": "2 hrs",
-              "price": 38000,
-              "from": false
-            },
-            {
-              "name": "Locs retwist & style",
-              "description": "Wash, retwist and a finished style.",
-              "duration": "2 hrs",
-              "price": 45000,
-              "from": false
-            },
-            {
-              "name": "Silk press",
-              "description": "Wash, treatment, press and trim.",
-              "duration": "2 hrs",
+              "name": "Knotless braids",
+              "description": "Small, medium or large — shoulder to waist. Hair included.",
+              "duration": "4–7 hrs",
               "price": 55000,
-              "from": false
+              "from": true,
+              "group": "Braids"
             },
             {
-              "name": "Frontal wig install",
-              "description": "Bleached knots, plucked, laid and styled.",
+              "name": "Box braids",
+              "description": "Classic box braids, sealed ends. Hair included.",
+              "duration": "4–6 hrs",
+              "price": 50000,
+              "from": true,
+              "group": "Braids"
+            },
+            {
+              "name": "Cornrows & stitch braids",
+              "description": "Straight-back or a design you choose.",
+              "duration": "2–3 hrs",
+              "price": 30000,
+              "from": true,
+              "group": "Braids"
+            },
+            {
+              "name": "Wash, treat & style",
+              "description": "Deep condition, trim and a silk press or twist-out.",
+              "duration": "1½ hrs",
+              "price": 38000,
+              "from": false,
+              "group": "Natural"
+            },
+            {
+              "name": "Locs retwist",
+              "description": "Wash, retwist and style, with a scalp treatment.",
               "duration": "2 hrs",
-              "price": 75000,
-              "from": false
-            }
-          ]
-        },
-        "home:team": {
-          "people": [
-            {
-              "name": "Amara Dlamini",
-              "role": "Founder · Knotless & boho",
-              "bio": "Eleven years behind the chair. Known for featherlight knotless.",
-              "photo": "/images/templates/salon-hair-braids/stylist-1-1600.webp"
+              "price": 42000,
+              "from": false,
+              "group": "Natural"
             },
             {
-              "name": "Ayanda Zulu",
-              "role": "Natural hair & silk press",
-              "bio": "Healthy hair first — treatments, trims and shine.",
-              "photo": "/images/templates/salon-hair-braids/stylist-2-1600.webp"
-            },
-            {
-              "name": "Lerato Nkosi",
-              "role": "Locs & stitch braids",
-              "bio": "Clean parts, sharp designs and starter locs.",
-              "photo": "/images/templates/salon-hair-braids/stylist-3-1600.webp"
+              "name": "Kids’ braids",
+              "description": "Gentle styles for ages 4–12, with beads if they like.",
+              "duration": "1–3 hrs",
+              "price": 25000,
+              "from": true,
+              "group": "Kids"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "My knotless lasted eight weeks and my edges have never been happier. It’s the calmest five hours of my month.",
-              "name": "Nomsa M.",
-              "detail": "Knotless braids",
+              "quote": "My knotless lasted eight weeks and my edges were fine. Finished exactly when they said.",
+              "name": "Naledi",
+              "detail": "Soweto · Knotless braids",
               "rating": 5
             },
             {
-              "quote": "Booked on WhatsApp at ten at night, reminded the day before, started on the dot. This is how a salon should be.",
-              "name": "Palesa K.",
-              "detail": "Stitch braids",
+              "quote": "They did my daughter’s cornrows so gently she didn’t cry once. Booking online is easy.",
+              "name": "Zanele",
+              "detail": "Orlando East · Kids’ braids",
               "rating": 5
             },
             {
-              "quote": "They talked me out of a style that would have damaged my hair. Honest people, beautiful work.",
-              "name": "Zinhle D.",
-              "detail": "Silk press",
-              "rating": 5
-            }
-          ],
-          "real": "yes"
-        },
-        "home:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "services:braids": {
-          "items": [
-            {
-              "name": "Knotless braids — large",
-              "description": "Premium hair included.",
-              "duration": "4 hrs",
-              "price": 70000,
-              "from": false
-            },
-            {
-              "name": "Knotless braids — medium",
-              "description": "Premium hair included.",
-              "duration": "5–6 hrs",
-              "price": 85000,
-              "from": false
-            },
-            {
-              "name": "Knotless braids — small",
-              "description": "Premium hair included.",
-              "duration": "7–8 hrs",
-              "price": 110000,
-              "from": false
-            },
-            {
-              "name": "Boho knotless",
-              "description": "Human-hair curls left out through the length.",
-              "duration": "6–7 hrs",
-              "price": 110000,
-              "from": false
-            },
-            {
-              "name": "Box braids — medium",
-              "description": "Premium hair included.",
-              "duration": "5 hrs",
-              "price": 80000,
-              "from": false
-            },
-            {
-              "name": "Fulani braids",
-              "description": "Cornrows at the front, braids at the back, with cuffs.",
-              "duration": "4 hrs",
-              "price": 70000,
-              "from": false
-            },
-            {
-              "name": "Stitch braids / freestyle",
-              "description": "Your design, drawn with clean parts.",
-              "duration": "2–3 hrs",
-              "price": 38000,
-              "from": false
-            }
-          ]
-        },
-        "services:natural": {
-          "items": [
-            {
-              "name": "Wash, treatment & blow-dry",
-              "description": "Steam treatment for dry or tired hair.",
-              "duration": "1 hr",
-              "price": 32000,
-              "from": false
-            },
-            {
-              "name": "Silk press",
-              "description": "Wash, treatment, press and trim.",
-              "duration": "2 hrs",
-              "price": 55000,
-              "from": false
-            },
-            {
-              "name": "Twist-out or braid-out",
-              "description": "Defined, set and styled.",
-              "duration": "1.5 hrs",
-              "price": 38000,
-              "from": false
-            },
-            {
-              "name": "Locs — starter",
-              "description": "Comb coils or two-strand twists.",
-              "duration": "3 hrs",
-              "price": 85000,
-              "from": false
-            },
-            {
-              "name": "Locs — retwist & style",
-              "description": "Wash, retwist and style.",
-              "duration": "2 hrs",
-              "price": 45000,
-              "from": false
-            },
-            {
-              "name": "Trim & shape",
-              "description": "A dusting or a shaped cut for your curl pattern.",
-              "duration": "45 min",
-              "price": 25000,
-              "from": false
-            }
-          ]
-        },
-        "services:colour": {
-          "items": [
-            {
-              "name": "Full colour",
-              "description": "One colour, root to tip.",
-              "duration": "2 hrs",
-              "price": 85000,
-              "from": false
-            },
-            {
-              "name": "Highlights / balayage",
-              "description": "Bond protection included; strand-tested first.",
-              "duration": "3 hrs",
-              "price": 125000,
-              "from": false
-            },
-            {
-              "name": "Frontal wig install",
-              "description": "Bleached knots, plucked and laid.",
-              "duration": "2 hrs",
-              "price": 75000,
-              "from": false
-            },
-            {
-              "name": "Closure install",
-              "description": "Glueless or glued.",
-              "duration": "1.5 hrs",
-              "price": 55000,
-              "from": false
-            },
-            {
-              "name": "Wig revamp",
-              "description": "Wash, condition and restyle your unit.",
-              "duration": "1.5 hrs",
-              "price": 45000,
-              "from": false
-            }
-          ]
-        },
-        "services:kids": {
-          "items": [
-            {
-              "name": "Kids’ cornrows",
-              "description": "With beads if you like.",
-              "duration": "1 hr",
-              "price": 22000,
-              "from": false
-            },
-            {
-              "name": "Kids’ knotless — short",
-              "description": "Shoulder length, hair included.",
-              "duration": "3 hrs",
-              "price": 48000,
-              "from": false
-            },
-            {
-              "name": "Kids’ wash & style",
-              "description": "Gentle detangle and puffs.",
-              "duration": "45 min",
-              "price": 18000,
-              "from": false
-            }
-          ]
-        },
-        "services:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "braids:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "natural-hair:prices": {
-          "items": [
-            {
-              "name": "Wash, treatment & blow-dry",
-              "description": "Steam treatment.",
-              "duration": "1 hr",
-              "price": 32000,
-              "from": false
-            },
-            {
-              "name": "Silk press",
-              "description": "Wash, treatment, press and trim.",
-              "duration": "2 hrs",
-              "price": 55000,
-              "from": false
-            },
-            {
-              "name": "Full colour",
-              "description": "One colour, root to tip.",
-              "duration": "2 hrs",
-              "price": 85000,
-              "from": false
-            },
-            {
-              "name": "Highlights / balayage",
-              "description": "Bond protection included.",
-              "duration": "3 hrs",
-              "price": 125000,
-              "from": false
-            }
-          ]
-        },
-        "natural-hair:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "gallery:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "about:team": {
-          "people": [
-            {
-              "name": "Amara Dlamini",
-              "role": "Founder · Knotless & boho",
-              "bio": "Eleven years behind the chair. Known for featherlight knotless.",
-              "photo": "/images/templates/salon-hair-braids/stylist-1-1600.webp"
-            },
-            {
-              "name": "Ayanda Zulu",
-              "role": "Natural hair & silk press",
-              "bio": "Healthy hair first — treatments, trims and shine.",
-              "photo": "/images/templates/salon-hair-braids/stylist-2-1600.webp"
-            },
-            {
-              "name": "Lerato Nkosi",
-              "role": "Locs & stitch braids",
-              "bio": "Clean parts, sharp designs and starter locs.",
-              "photo": "/images/templates/salon-hair-braids/stylist-3-1600.webp"
-            }
-          ]
-        },
-        "about:reviews": {
-          "items": [
-            {
-              "quote": "The most beautiful salon experience in Johannesburg. Calm, spotless, and they actually finish on time.",
-              "name": "Mpho S.",
-              "detail": "Client since 2019",
-              "rating": 5
-            },
-            {
-              "quote": "Ayanda saved my hair after a bad relaxer. I trust her completely.",
-              "name": "Kgomotso R.",
-              "detail": "Natural hair",
+              "quote": "Clear prices, no surprises. The WhatsApp reminder with prep tips was a nice touch.",
+              "name": "Thembi",
+              "detail": "Diepkloof · Box braids",
               "rating": 5
             }
           ],
           "real": "yes"
         },
-        "about:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "bridal:packages": {
-          "items": [
-            {
-              "name": "Bride",
-              "price": 240000,
-              "from": false,
-              "inclusions": "Trial styling session\nWedding-day styling\nPins, flowers or accessories fitted",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Enquire",
-              "buttonHref": "/booking"
-            },
-            {
-              "name": "Bride & party",
-              "price": 520000,
-              "from": false,
-              "inclusions": "Bride package\nStyling for up to four bridesmaids\nA stylist at your venue",
-              "validUntil": "",
-              "highlight": true,
-              "buttonLabel": "Enquire",
-              "buttonHref": "/booking"
-            },
-            {
-              "name": "Mother of the bride",
-              "price": 85000,
-              "from": false,
-              "inclusions": "Consultation\nElegant updo or set\nTouch-up kit",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Enquire",
-              "buttonHref": "/booking"
-            }
-          ]
-        },
-        "bridal:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "faqs:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
-        },
-        "booking:contact": {
-          "address": "Studio 3, 15 Baker Street, Rosebank",
-          "phone": "071 000 0001",
-          "whatsapp": "071 000 0001",
-          "email": ""
-        },
-        "booking:hours": {
+        "home:hours": {
           "hours": [
             {
-              "opens": "08:00",
-              "closes": "18:00"
+              "opens": "",
+              "closes": ""
             },
             {
               "opens": "08:00",
@@ -2367,23 +1555,232 @@
             },
             {
               "opens": "07:00",
-              "closes": "17:00"
+              "closes": "16:00"
             },
             {
               "opens": "09:00",
-              "closes": "14:00"
+              "closes": "13:00"
+            }
+          ],
+          "address": "Shop 4, Vilakazi Street\nOrlando West, Soweto"
+        },
+        "home:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "services:styles": {
+          "items": [
+            {
+              "name": "Knotless braids",
+              "description": "Small, medium or large — shoulder to waist. Hair included.",
+              "duration": "4–7 hrs",
+              "price": 55000,
+              "from": true,
+              "group": "Braids"
+            },
+            {
+              "name": "Box braids",
+              "description": "Classic box braids, sealed ends. Hair included.",
+              "duration": "4–6 hrs",
+              "price": 50000,
+              "from": true,
+              "group": "Braids"
+            },
+            {
+              "name": "Cornrows & stitch braids",
+              "description": "Straight-back or a design you choose.",
+              "duration": "2–3 hrs",
+              "price": 30000,
+              "from": true,
+              "group": "Braids"
+            },
+            {
+              "name": "Wash, treat & style",
+              "description": "Deep condition, trim and a silk press or twist-out.",
+              "duration": "1½ hrs",
+              "price": 38000,
+              "from": false,
+              "group": "Natural"
+            },
+            {
+              "name": "Locs retwist",
+              "description": "Wash, retwist and style, with a scalp treatment.",
+              "duration": "2 hrs",
+              "price": 42000,
+              "from": false,
+              "group": "Natural"
+            },
+            {
+              "name": "Kids’ braids",
+              "description": "Gentle styles for ages 4–12, with beads if they like.",
+              "duration": "1–3 hrs",
+              "price": 25000,
+              "from": true,
+              "group": "Kids"
+            },
+            {
+              "name": "Boho knotless",
+              "description": "Curls left out through the length. Human-hair curls included.",
+              "duration": "6–7 hrs",
+              "price": 95000,
+              "from": true,
+              "group": "Braids"
+            },
+            {
+              "name": "Fulani braids",
+              "description": "Cornrows in front, braids at the back, with cuffs.",
+              "duration": "4 hrs",
+              "price": 60000,
+              "from": true,
+              "group": "Braids"
+            },
+            {
+              "name": "Silk press",
+              "description": "Wash, treatment, press and trim.",
+              "duration": "2 hrs",
+              "price": 48000,
+              "from": false,
+              "group": "Natural"
+            },
+            {
+              "name": "Starter locs",
+              "description": "Comb coils or two-strand twists.",
+              "duration": "3 hrs",
+              "price": 75000,
+              "from": false,
+              "group": "Natural"
+            },
+            {
+              "name": "Kids’ cornrows",
+              "description": "Straight-back, ages 4–12.",
+              "duration": "1 hr",
+              "price": 18000,
+              "from": false,
+              "group": "Kids"
+            }
+          ]
+        },
+        "services:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "braids:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "natural-hair:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "kids:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "gallery:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "about:team": {
+          "people": [
+            {
+              "name": "Lindiwe Mokoena",
+              "role": "Founder · knotless & boho",
+              "bio": "Known for featherlight knotless.",
+              "photo": "/images/templates/salon-hair-braids/portrait-1600.webp"
+            },
+            {
+              "name": "Ayanda Zulu",
+              "role": "Natural hair & locs",
+              "bio": "Treatments, silk presses and starter locs.",
+              "photo": "/images/templates/salon-hair-braids/natural-1600.webp"
+            },
+            {
+              "name": "Palesa Khumalo",
+              "role": "Cornrows & kids",
+              "bio": "Crisp designs and endless patience.",
+              "photo": "/images/templates/salon-hair-braids/red-1600.webp"
+            }
+          ]
+        },
+        "about:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "faqs:footer": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
+        },
+        "booking:contact": {
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "email": ""
+        },
+        "booking:hours": {
+          "hours": [
+            {
+              "opens": "",
+              "closes": ""
+            },
+            {
+              "opens": "08:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "08:00",
+              "closes": "18:00"
+            },
+            {
+              "opens": "07:00",
+              "closes": "16:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "13:00"
             }
           ]
         },
         "booking:footer": {
-          "address": "Studio 3, 15 Baker Street, Rosebank, Johannesburg",
-          "phone": "011 000 0001",
-          "whatsapp": "071 000 0001",
-          "instagram": "maisonamara",
-          "hours": "Mon–Fri 08:00–18:00\nSat 07:00–17:00 · Sun 09:00–14:00"
+          "address": "Shop 4, Vilakazi Street, Orlando West, Soweto",
+          "phone": "011 000 0233",
+          "whatsapp": "071 000 0233",
+          "instagram": "crownandcoil",
+          "hours": "Tue–Fri 08:00–18:00\nSat 07:00–16:00 · Sun 09:00–13:00"
         },
         "home:promo": {
-          "text": "Now booking December: secure your holiday braids with a R150 deposit."
+          "text": "Book December now — holiday braids fill fast. R150 deposit secures your chair."
         }
       }
     }

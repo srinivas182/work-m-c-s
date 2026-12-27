@@ -65,7 +65,7 @@ it('builds a site with the business’s name in its legal pages, and switches de
         app(TemplateSwitcher::class)->switch('salon-nails-lashes-barbers', null);
         $hero = collect(json_decode(Page::query()->where('is_home', true)->value('draft'), true)['blocks'])->firstWhere('type', 'Hero');
         expect($hero['props']['heading'])->toBe('Glow: braids in Durban North')   // the owner's words
-            ->and($hero['props']['layout'])->toBe('arch')                            // the new design's look (Sprint 43)
+            ->and($hero['props']['layout'])->toBe('picker')                          // the new design's look (Sprint 133b)
             ->and(Page::query()->pluck('slug')->all())->toContain('gallery', 'privacy'); // nothing dropped
     });
 });
@@ -85,7 +85,7 @@ it('previews a design in each of its three styles, which owners can choose and k
     $url = 'http://'.config('wurk.domains.app').'/templates/salon-hair-braids/preview';
     $this->get($url.'?style=luxury')->assertOk()
         ->assertInertia(fn ($p) => $p->where('branding.style', 'luxury')->where('branding.font_pairing', 'elegant')->where('branding.corners', 'square'));
-    $this->get($url.'?style=gaudy')->assertOk()->assertInertia(fn ($p) => $p->where('branding.style', 'luxury')); // only real styles: the design's own (Sprint 43: Luxury)
+    $this->get($url.'?style=gaudy')->assertOk()->assertInertia(fn ($p) => $p->where('branding.style', 'bold')); // only real styles: the design's own (Sprint 133b: Bold)
 
     $clean = app(Branding::class)->validate(['primary' => '#9D174D', 'font_pairing' => 'bold', 'corners' => 'round', 'style' => 'bold']);
     expect($clean['style'])->toBe('bold')

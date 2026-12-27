@@ -47,7 +47,9 @@ export const Team: BlockDefinition<TeamProps> = {
         <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
           {p.heading}
         </SignatureHeading>
-        <ul className="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          className={`mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 ${p.people.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}
+        >
           {p.people.map((m, i) => (
             <li key={i}>
               <div className="s-zoom relative overflow-hidden rounded-[var(--s-radius)] bg-[var(--s-surface-2)]">

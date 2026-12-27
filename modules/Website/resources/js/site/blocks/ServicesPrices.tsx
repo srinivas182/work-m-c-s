@@ -9,6 +9,8 @@ export interface ServiceItem {
   /** Price in cents (ZAR); 0 hides the price ("ask us"). */
   price: number;
   from: boolean;
+  /** Sprint 133b: the group it is listed under in the bookable look's tabs, e.g. “Braids” or “Nails”. */
+  group?: string;
 }
 
 export interface ServicesPricesProps extends Record<string, unknown> {
@@ -17,7 +19,9 @@ export interface ServicesPricesProps extends Record<string, unknown> {
   items: ServiceItem[];
   note: string;
   /** Signature (Sprint 43): a printed salon menu beside a tall photo. */
-  layout?: 'list' | 'menu' | 'columns' | 'board';
+  layout?: 'list' | 'menu' | 'columns' | 'board' | 'bookable';
+  /** Sprint 133b (bookable look): where each service's “Book” goes; the service is chosen there (?service=). */
+  bookHref?: string;
   kicker?: string;
   image?: string;
   imageAlt?: string;
@@ -25,6 +29,78 @@ export interface ServicesPricesProps extends Record<string, unknown> {
 
 const price = (item: ServiceItem) =>
   item.price > 0 ? `${item.from ? 'from ' : ''}${rand(item.price)}` : 'Ask us';
+
+/** “Book” for one service: the booking page with that service chosen (Sprint 133b). */
+const bookFor = (href: string, service: string) =>
+  `${href}${href.includes('?') ? '&' : '?'}service=${encodeURIComponent(service)}`;
+
+/**
+ * Signature — bookable (Sprint 133b): the price list that sells — each service a row with what's included, how long it
+ * takes, the price and its own “Book” button, so a client goes from “how much?” to a time in one tap. With groups
+ * (Braids, Nails…), tabs above filter the rows; without JavaScript every row simply shows.
+ */
+function Bookable({ p, editing }: { p: ServicesPricesProps; editing: boolean }) {
+  const groups = [...new Set(p.items.map((i) => (i.group ?? '').trim()).filter(Boolean))];
+  const href = p.bookHref || '/booking';
+  return (
+    <section id="prices" className="px-5 py-16 sm:px-8 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
+          {p.heading}
+        </SignatureHeading>
+        <div data-island={groups.length > 1 ? 'product-filter' : undefined}>
+          {groups.length > 1 && (
+            <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Show">
+              {['', ...groups].map((g) => (
+                <button
+                  key={g || 'all'}
+                  type="button"
+                  data-filter={g}
+                  aria-pressed={g === '' ? 'true' : 'false'}
+                  className="min-h-11 rounded-full border border-[var(--s-border)] px-5 text-sm font-semibold aria-pressed:border-[var(--s-fg)] aria-pressed:bg-[var(--s-fg)] aria-pressed:text-[var(--s-bg)]"
+                >
+                  {g || 'All'}
+                </button>
+              ))}
+            </div>
+          )}
+          <ul className="mt-8 grid gap-3 lg:grid-cols-2 lg:gap-4">
+            {p.items.map((item, i) => (
+              <li
+                key={i}
+                data-cats={(item.group ?? '').trim()}
+                className="flex items-center justify-between gap-4 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-surface)] p-5 sm:p-6"
+              >
+                <div className="min-w-0">
+                  <h3 className="font-semibold">{item.name}</h3>
+                  {item.description && (
+                    <p className="mt-1 text-[15px] leading-relaxed text-[var(--s-fg-muted)]">
+                      {item.description}
+                    </p>
+                  )}
+                  <p className="mt-2 text-sm text-[var(--s-fg-muted)]">
+                    <span className="font-semibold text-[var(--s-fg)] tabular-nums">
+                      {price(item)}
+                    </span>
+                    {item.duration ? ` · ${item.duration}` : ''}
+                  </p>
+                </div>
+                <a
+                  href={editing ? undefined : bookFor(href, item.name)}
+                  aria-label={`Book ${item.name}`}
+                  className="s-btn inline-flex min-h-11 shrink-0 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-5 text-sm font-semibold text-[var(--s-on-brand)]"
+                >
+                  Book
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {p.note && <p className="mt-8 text-sm text-[var(--s-fg-muted)]">{p.note}</p>}
+      </div>
+    </section>
+  );
+}
 
 /**
  * Signature (Sprint 43): the price list as a printed salon menu — names in the display face, hairlines between them,
@@ -169,6 +245,7 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
         description: { kind: 'text', inline: true, label: 'Description', max: 140 },
         duration: { kind: 'text', label: 'Duration', max: 20 },
         price: { kind: 'money', label: 'Price' },
+        group: { kind: 'text', label: 'Group (tabs in the bookable look)', max: 24 },
         from: {
           kind: 'select',
           label: 'Price is',
@@ -188,11 +265,13 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
         { value: 'menu', label: 'Menu card with a photo (Signature)' },
         { value: 'columns', label: 'Two columns, clean (Signature)' },
         { value: 'board', label: 'A shop’s price board, on your brand colour (Signature)' },
+        { value: 'bookable', label: 'Rows with the time, price and a Book button (Signature)' },
       ],
     },
     kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
     image: { kind: 'image', label: 'Photo (menu card look)' },
     imageAlt: { kind: 'text', label: 'Describe the photo', max: 140 },
+    bookHref: { kind: 'link', label: 'Book buttons go to (bookable look)' },
   },
   isEmpty: (p) => p.items.length === 0,
   defaults: {
@@ -204,9 +283,12 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
     kicker: '',
     image: '',
     imageAlt: '',
+    bookHref: '/booking',
   },
-  render: (p) =>
-    p.layout === 'menu' ? (
+  render: (p, site) =>
+    p.layout === 'bookable' ? (
+      <Bookable p={p} editing={site.editing} />
+    ) : p.layout === 'menu' ? (
       <Menu p={p} />
     ) : p.layout === 'columns' ? (
       <Columns p={p} />

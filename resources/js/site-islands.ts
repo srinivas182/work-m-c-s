@@ -217,6 +217,11 @@ async function booking(root: HTMLElement): Promise<void> {
     if ([...serviceSelect.options].some((o) => o.value === keep)) serviceSelect.value = keep;
   };
   fillServices();
+  // Sprint 133b: a service's “Book” link (?service=Knotless%20braids) opens the booking with that service chosen.
+  const wanted = (new URLSearchParams(location.search).get('service') ?? '').trim().toLowerCase();
+  const match = wanted ? services.find((s) => s.name.trim().toLowerCase() === wanted) : undefined;
+  if (match && [...serviceSelect.options].some((o) => o.value === match.id))
+    serviceSelect.value = match.id;
   const bookWallet = walletOption(
     `${api.replace(/\W/g, '')}-use-wallet`,
     (c) => `Use up to ${randOf(c)} from your wallet`,
