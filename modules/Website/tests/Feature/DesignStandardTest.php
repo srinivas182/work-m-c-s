@@ -26,7 +26,7 @@ const UPGRADED_DESIGNS = [
     'beauty-supply-store', 'beauty-skincare-brand', 'beauty-salon-wholesale',
     'fitness-gym-studio', 'fitness-personal-trainer', 'fitness-yoga-dance',
     'health-dental', 'health-doctor', 'health-physio',
-    'stay-safari-lodge', 'stay-boutique-guesthouse', 'stay-coastal', 'hospitality-restaurant', 'hospitality-cafe-bakery',
+    'stay-safari-lodge', 'stay-boutique-guesthouse', 'stay-coastal', 'hospitality-restaurant', 'hospitality-cafe-bakery', 'hospitality-takeaway',
     'catering-events', 'catering-corporate', 'catering-home-kitchen',
     'tailor-made-to-measure', 'fashion-label', 'alterations-repairs',
     'retail-boutique', 'retail-general-store', 'retail-gifts-homeware',

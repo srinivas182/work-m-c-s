@@ -559,6 +559,18 @@ async function tables(root: HTMLElement): Promise<void> {
     min: iso(today),
     max: iso(new Date(today.getTime() + 60 * 864e5)),
   });
+  // Sprint 133c: the restaurant's "Find a table" bar opens this with its date and party size (?date=&guests=).
+  const asked = new URLSearchParams(location.search);
+  const askedDate = asked.get('date') ?? '';
+  if (
+    /^\d{4}-\d{2}-\d{2}$/.test(askedDate) &&
+    askedDate >= dateInput.min &&
+    askedDate <= dateInput.max
+  )
+    dateInput.value = askedDate;
+  const askedParty = Number(asked.get('guests') ?? '');
+  if (Number.isInteger(askedParty) && askedParty >= 1 && askedParty <= maxParty)
+    party.value = String(askedParty);
   const times = el('div', { class: 'mt-2 flex flex-wrap gap-2' });
   times.setAttribute('role', 'group');
   times.setAttribute('aria-label', 'Free times');
@@ -2513,7 +2525,7 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
  * Sprint 117.1: a shop page's category filters — a tap shows only that category's products (its sub-categories too);
  * "All" shows everything again. Without JavaScript every product simply shows.
  */
-export function productFilter(root: HTMLElement): void {
+export function productFilter(root: HTMLElement, search: string = location.search): void {
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
   const items = [...root.querySelectorAll<HTMLElement>('li[data-cats]')];
   for (const b of buttons) {
@@ -2525,6 +2537,14 @@ export function productFilter(root: HTMLElement): void {
       });
     });
   }
+  // Sprint 133c: a link can open a group (?service=Burgers); a menu opens on its first section (data-start).
+  const wanted = (new URLSearchParams(search).get('service') ?? '').trim().toLowerCase();
+  const pick =
+    (wanted && buttons.find((b) => (b.dataset.filter ?? '').toLowerCase() === wanted)) ||
+    (root.dataset.start !== undefined
+      ? buttons.find((b) => b.dataset.filter === root.dataset.start)
+      : undefined);
+  pick?.click();
 }
 
 const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -2583,7 +2603,7 @@ function openNow(root: HTMLElement): void {
 
 const ISLANDS: Record<string, (root: HTMLElement) => void> = {
   'open-now': openNow,
-  'product-filter': productFilter,
+  'product-filter': (root) => productFilter(root),
   prefill: (root) => prefill(root),
   lightbox,
   'before-after': beforeAfter,

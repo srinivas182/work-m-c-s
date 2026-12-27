@@ -1,0 +1,1828 @@
+{
+  "category": "hospitality",
+  "key": "hospitality-takeaway",
+  "name": "Takeaway & delivery",
+  "position": 6,
+  "description": "A takeaway and delivery kitchen: “What are you craving?” choices that open the menu on that tab, the most-ordered dishes, order online for delivery or collection, delivery zones and fees, and the family deal.",
+  "definition": {
+    "branding": {
+      "primary": "#E63946",
+      "secondary": "#FFB703",
+      "font_pairing": "bold",
+      "corners": "round",
+      "style": "bold"
+    },
+    "menus": {
+      "header": [
+        {
+          "label": "Menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "Order",
+          "type": "page",
+          "page": "order"
+        },
+        {
+          "label": "Deals",
+          "type": "page",
+          "page": "deals"
+        },
+        {
+          "label": "Delivery",
+          "type": "page",
+          "page": "delivery"
+        },
+        {
+          "label": "About",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "Find us",
+          "type": "page",
+          "page": "find-us"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Menu",
+          "type": "page",
+          "page": "menu"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Find us",
+          "type": "page",
+          "page": "find-us"
+        },
+        {
+          "label": "Privacy policy",
+          "type": "page",
+          "page": "privacy"
+        },
+        {
+          "label": "Terms of use",
+          "type": "page",
+          "page": "terms"
+        },
+        {
+          "label": "Cookies",
+          "type": "page",
+          "page": "cookies"
+        }
+      ]
+    },
+    "pages": [
+      {
+        "key": "home",
+        "title": "Home",
+        "slug": "home",
+        "is_home": true,
+        "seo_title": "Burgers, wraps and curries delivered — {{business}}",
+        "seo_description": "Smash burgers, wraps and curries made fresh. Delivery in 25–35 minutes or collect in 15. Card or cash on delivery.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Order now",
+                "linkHref": "/order",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Hungry? Order in three taps.",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North. Delivered hot or ready to collect — pay online, by card or cash on delivery.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "See the menu",
+                "secondaryHref": "/menu",
+                "facts": [
+                  {
+                    "text": "Burgers"
+                  },
+                  {
+                    "text": "Wraps"
+                  },
+                  {
+                    "text": "Curries"
+                  },
+                  {
+                    "text": "Sides"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/hero-1600.webp",
+                    "alt": "A double burger and fries on a dark board"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Open daily · Delivery 25–35 min",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "facts",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Fast facts",
+                "note": "",
+                "items": [
+                  {
+                    "value": "25–35",
+                    "label": "minutes to your door"
+                  },
+                  {
+                    "value": "15",
+                    "label": "minutes to collect"
+                  },
+                  {
+                    "value": "8 km",
+                    "label": "delivery area"
+                  },
+                  {
+                    "value": "Cash",
+                    "label": "or card on delivery"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "popular",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Most ordered this week.",
+                "intro": "Add to your order and check out in seconds.",
+                "category": "",
+                "limit": "up-to-6",
+                "layout": "feature",
+                "kicker": "Popular right now"
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Pick a tab, pick a meal.",
+                "intro": "Made fresh to order — no heat lamps.",
+                "note": "",
+                "sections": [
+                  {
+                    "name": "Burgers",
+                    "dishes": [
+                      {
+                        "name": "Double smash burger",
+                        "description": "Two patties, cheese, pickles, house sauce, chips.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Classic cheeseburger",
+                        "description": "Beef patty, cheddar, tomato, lettuce, chips.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Crispy chicken burger",
+                        "description": "Buttermilk chicken, slaw, chips.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Wraps",
+                    "dishes": [
+                      {
+                        "name": "Peri-peri chicken wrap",
+                        "description": "Grilled chicken, slaw, peri-peri mayo.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Falafel wrap",
+                        "description": "Hummus, pickles, salad.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Curries",
+                    "dishes": [
+                      {
+                        "name": "Chicken curry & naan",
+                        "description": "Slow-cooked, with sambals and rice.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Veg curry & rolls",
+                        "description": "Mixed vegetables, buttered rolls.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Mutton bunny chow",
+                        "description": "Quarter loaf, Durban style.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Sides",
+                    "dishes": [
+                      {
+                        "name": "Chips",
+                        "description": "Regular or large.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Onion rings",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chicken caesar salad",
+                        "description": "Croutons, parmesan.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  }
+                ],
+                "layout": "tabs",
+                "kicker": "The menu",
+                "linkLabel": "Order now",
+                "linkHref": "/order"
+              }
+            },
+            {
+              "id": "family",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "The family deal",
+                "text": "4 burgers, 4 chips and a 2 L cooldrink. Feeds four, every day after 16:00.",
+                "buttonLabel": "Add the family deal",
+                "buttonHref": "/order",
+                "kicker": "Feeds four",
+                "image": "/images/templates/hospitality-takeaway/family-1600.webp",
+                "imageAlt": "Friends sharing food around a table"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Where we deliver",
+                "intro": "Up to 8 km from Broadway. Free over R350 within 5 km.",
+                "areas": [],
+                "note": "Up to 5 km: R25 · 5–8 km: R40 · free over R350 within 5 km.",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How ordering works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose",
+                    "text": "Burgers, wraps, curries — add what you like."
+                  },
+                  {
+                    "title": "Delivery or collect",
+                    "text": "Enter your address, or pick a time to collect."
+                  },
+                  {
+                    "title": "Pay",
+                    "text": "Online, by card, or cash on delivery."
+                  },
+                  {
+                    "title": "Track",
+                    "text": "We WhatsApp you when it leaves the kitchen."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "People are talking",
+                "items": [],
+                "real": "not-yet",
+                "layout": "cards",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Collect on Broadway",
+                "note": "Public holidays: please check with us.",
+                "layout": "visit",
+                "kicker": "Collect",
+                "image": "/images/templates/hospitality-takeaway/counter-1600.webp",
+                "imageAlt": "The counter and kitchen at night",
+                "linkLabel": "Get directions",
+                "linkHref": "/find-us"
+              }
+            },
+            {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Hungry already?",
+                "text": "Order online in three taps — delivered hot, or ready to collect in 15 minutes.",
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "layout": "photo",
+                "kicker": "Order now",
+                "image": "/images/templates/hospitality-takeaway/box-1600.webp",
+                "imageAlt": "A burger and fries in a takeaway box",
+                "secondaryLabel": "See the menu",
+                "secondaryHref": "/menu"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "menu",
+        "title": "Menu",
+        "slug": "menu",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "The menu",
+                "text": "Burgers, wraps, curries and sides — made fresh to order.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Burgers"
+                  },
+                  {
+                    "text": "Wraps"
+                  },
+                  {
+                    "text": "Curries"
+                  },
+                  {
+                    "text": "Sides"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/curries-1600.webp",
+                    "alt": "Bowls of curry and rice on a table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "menu",
+              "type": "FoodMenu",
+              "version": 1,
+              "props": {
+                "heading": "Everything we make",
+                "intro": "",
+                "note": "Spicy dishes can be made mild — just ask in your order notes.",
+                "sections": [
+                  {
+                    "name": "Burgers",
+                    "dishes": [
+                      {
+                        "name": "Double smash burger",
+                        "description": "Two patties, cheese, pickles, house sauce, chips.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Classic cheeseburger",
+                        "description": "Beef patty, cheddar, tomato, lettuce, chips.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Crispy chicken burger",
+                        "description": "Buttermilk chicken, slaw, chips.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Wraps",
+                    "dishes": [
+                      {
+                        "name": "Peri-peri chicken wrap",
+                        "description": "Grilled chicken, slaw, peri-peri mayo.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Falafel wrap",
+                        "description": "Hummus, pickles, salad.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegan"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Curries",
+                    "dishes": [
+                      {
+                        "name": "Chicken curry & naan",
+                        "description": "Slow-cooked, with sambals and rice.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Veg curry & rolls",
+                        "description": "Mixed vegetables, buttered rolls.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Vegetarian"
+                          }
+                        ]
+                      },
+                      {
+                        "name": "Mutton bunny chow",
+                        "description": "Quarter loaf, Durban style.",
+                        "price": 0,
+                        "tags": [
+                          {
+                            "tag": "Spicy"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Sides",
+                    "dishes": [
+                      {
+                        "name": "Chips",
+                        "description": "Regular or large.",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Onion rings",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Chicken caesar salad",
+                        "description": "Croutons, parmesan.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "Drinks",
+                    "dishes": [
+                      {
+                        "name": "Cooldrink 440 ml",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "2 L cooldrink",
+                        "description": "",
+                        "price": 0,
+                        "tags": []
+                      },
+                      {
+                        "name": "Milkshake",
+                        "description": "Chocolate, vanilla or strawberry.",
+                        "price": 0,
+                        "tags": []
+                      }
+                    ]
+                  }
+                ],
+                "layout": "tabs",
+                "kicker": "Menu",
+                "linkLabel": "Order now",
+                "linkHref": "/order"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "order",
+        "title": "Order",
+        "slug": "order",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Order online",
+                "text": "Delivery or collection — pay online, by card or cash on delivery.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Burgers"
+                  },
+                  {
+                    "text": "Wraps"
+                  },
+                  {
+                    "text": "Curries"
+                  },
+                  {
+                    "text": "Sides"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/box-1600.webp",
+                    "alt": "A burger and fries in a takeaway box"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "shop",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Order now",
+                "intro": "",
+                "category": "",
+                "limit": "all",
+                "layout": "grid"
+              }
+            },
+            {
+              "id": "notes",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "text": "Delivery 25–35 minutes, collection in about 15. Add notes for allergies or to make a dish mild."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "deals",
+        "title": "Deals",
+        "slug": "deals",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Deals",
+                "text": "Feed the family, feed the office, feed yourself for less.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Family deal"
+                  },
+                  {
+                    "text": "Lunch combo"
+                  },
+                  {
+                    "text": "Office order"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/family-1600.webp",
+                    "alt": "Friends sharing food around a table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "deals",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "This week’s deals",
+                "intro": "Family deal every day after 16:00. Lunch combo 11:00–15:00 on weekdays.",
+                "items": [
+                  {
+                    "name": "Family deal",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "4 burgers\n4 chips\n2 L cooldrink",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Add to order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Lunch combo",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Any wrap or burger\nChips\nA cooldrink",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Add to order",
+                    "buttonHref": "/order"
+                  },
+                  {
+                    "name": "Office order",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "10+ meals\nFree delivery within 5 km\nInvoice for your company",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask us",
+                    "buttonHref": "/find-us"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "delivery",
+        "title": "Delivery",
+        "slug": "delivery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Delivery",
+                "text": "Up to 8 km from Broadway, in 25–35 minutes.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Burgers"
+                  },
+                  {
+                    "text": "Curries"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/packing-1600.webp",
+                    "alt": "An order packed into a paper bag"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Where we deliver",
+                "intro": "Enter your address at checkout to see your fee.",
+                "areas": [],
+                "note": "Up to 5 km: R25 · 5–8 km: R40 · free over R350 within 5 km.",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "pay",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Paying",
+                "text": "Pay online with card, Instant EFT or SnapScan — or pay the driver by card or cash."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "About {{business}}",
+                "text": "A small kitchen on Broadway, cooking to order since 2020.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Burgers"
+                  },
+                  {
+                    "text": "Wraps"
+                  },
+                  {
+                    "text": "Curries"
+                  },
+                  {
+                    "text": "Sides"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/kitchen-1600.webp",
+                    "alt": "The cook smiling in the kitchen"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We started in lockdown with one grill, one bike and a family curry recipe. Now there are six of us, four bikes and a burger people drive across town for — but every order is still cooked when you place it.",
+                "signature": "Yusuf & Ama, owners",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "food",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The food",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/smash-1600.webp",
+                    "alt": "A tall burger with all the toppings"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-takeaway/cheeseburger-1600.webp",
+                    "alt": "A cheeseburger and fries on a plate"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-takeaway/wrap-1600.webp",
+                    "alt": "A chicken wrap cut in half"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-takeaway/curries-1600.webp",
+                    "alt": "Bowls of curry and rice on a table"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-takeaway/bowl-1600.webp",
+                    "alt": "A colourful bowl with sweet potato and salad"
+                  },
+                  {
+                    "src": "/images/templates/hospitality-takeaway/pasta-1600.webp",
+                    "alt": "A bowl of pasta with prawns"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "find-us",
+        "title": "Find us",
+        "slug": "find-us",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Find us",
+                "text": "Broadway, Durban North — collect in about 15 minutes.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Burgers"
+                  },
+                  {
+                    "text": "Wraps"
+                  },
+                  {
+                    "text": "Curries"
+                  },
+                  {
+                    "text": "Sides"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/counter-1600.webp",
+                    "alt": "The counter and kitchen at night"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Contact",
+                "intro": "WhatsApp orders welcome.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Directions",
+                "address": "",
+                "landmark": "On Broadway, next to the petrol station",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Order now",
+                "buttonHref": "/order",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "FAQs",
+                "text": "Delivery, payment, allergies and collection.",
+                "primaryLabel": "Order now",
+                "primaryHref": "/order",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Burgers"
+                  },
+                  {
+                    "text": "Wraps"
+                  },
+                  {
+                    "text": "Curries"
+                  },
+                  {
+                    "text": "Sides"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/hospitality-takeaway/fries-1600.webp",
+                    "alt": "Boxes of fries with sauces"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What are you craving?"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How long does delivery take?",
+                    "answer": "Usually 25–35 minutes; longer on Friday nights."
+                  },
+                  {
+                    "question": "Can I pay cash?",
+                    "answer": "Yes — cash or card on delivery."
+                  },
+                  {
+                    "question": "Do you have vegetarian options?",
+                    "answer": "Yes — the falafel wrap, veg curry and salads."
+                  },
+                  {
+                    "question": "Is the food halaal?",
+                    "answer": "Ask us about each dish — we’ll tell you honestly."
+                  },
+                  {
+                    "question": "What’s the minimum order?",
+                    "answer": "R80 for delivery; none for collection."
+                  },
+                  {
+                    "question": "Can you make it mild?",
+                    "answer": "Yes — add a note to your order."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Smash burgers, wraps and curries made fresh in Durban North — delivered hot or ready to collect."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "sample": {
+      "business": "Bite Box",
+      "place": "Durban North",
+      "blocks": {
+        "home:popular": {
+          "samples": [
+            {
+              "name": "Double smash burger",
+              "price_cents": 11900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/smash-1600.webp"
+            },
+            {
+              "name": "Peri-peri chicken wrap",
+              "price_cents": 8900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/wrap-1600.webp"
+            },
+            {
+              "name": "Chicken curry & naan",
+              "price_cents": 10900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/curry-1600.webp"
+            },
+            {
+              "name": "Classic cheeseburger",
+              "price_cents": 9500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/cheeseburger-1600.webp"
+            },
+            {
+              "name": "Chicken caesar salad",
+              "price_cents": 8500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/salad-1600.webp"
+            },
+            {
+              "name": "Fried chicken box",
+              "price_cents": 9900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/chicken-1600.webp"
+            }
+          ]
+        },
+        "home:menu": {
+          "sections": [
+            {
+              "name": "Burgers",
+              "dishes": [
+                {
+                  "name": "Double smash burger",
+                  "description": "Two patties, cheese, pickles, house sauce, chips.",
+                  "price": 11900,
+                  "tags": []
+                },
+                {
+                  "name": "Classic cheeseburger",
+                  "description": "Beef patty, cheddar, tomato, lettuce, chips.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Crispy chicken burger",
+                  "description": "Buttermilk chicken, slaw, chips.",
+                  "price": 9900,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Wraps",
+              "dishes": [
+                {
+                  "name": "Peri-peri chicken wrap",
+                  "description": "Grilled chicken, slaw, peri-peri mayo.",
+                  "price": 8900,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Falafel wrap",
+                  "description": "Hummus, pickles, salad.",
+                  "price": 7900,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Curries",
+              "dishes": [
+                {
+                  "name": "Chicken curry & naan",
+                  "description": "Slow-cooked, with sambals and rice.",
+                  "price": 10900,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Veg curry & rolls",
+                  "description": "Mixed vegetables, buttered rolls.",
+                  "price": 7900,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Mutton bunny chow",
+                  "description": "Quarter loaf, Durban style.",
+                  "price": 11500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Sides",
+              "dishes": [
+                {
+                  "name": "Chips",
+                  "description": "Regular or large.",
+                  "price": 3000,
+                  "tags": []
+                },
+                {
+                  "name": "Onion rings",
+                  "description": "",
+                  "price": 3500,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken caesar salad",
+                  "description": "Croutons, parmesan.",
+                  "price": 8500,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "home:areas": {
+          "areas": [
+            {
+              "name": "Durban North"
+            },
+            {
+              "name": "Glenashley"
+            },
+            {
+              "name": "La Lucia"
+            },
+            {
+              "name": "Broadway"
+            },
+            {
+              "name": "Umhlanga"
+            },
+            {
+              "name": "Morningside"
+            },
+            {
+              "name": "Greenwood Park"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Best smash burger in Durban. Arrived hot in 25 minutes.",
+              "name": "Sibusiso",
+              "detail": "Glenashley",
+              "rating": 5
+            },
+            {
+              "quote": "The family deal saves our Friday nights. Kids love it.",
+              "name": "Fatima",
+              "detail": "Durban North",
+              "rating": 5
+            },
+            {
+              "quote": "Proper bunny chow, ordered in three taps. Cash on delivery is a bonus.",
+              "name": "Kevin",
+              "detail": "La Lucia",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:hours": {
+          "hours": [
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            }
+          ],
+          "address": "Broadway\nDurban North"
+        },
+        "home:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "menu:menu": {
+          "sections": [
+            {
+              "name": "Burgers",
+              "dishes": [
+                {
+                  "name": "Double smash burger",
+                  "description": "Two patties, cheese, pickles, house sauce, chips.",
+                  "price": 11900,
+                  "tags": []
+                },
+                {
+                  "name": "Classic cheeseburger",
+                  "description": "Beef patty, cheddar, tomato, lettuce, chips.",
+                  "price": 9500,
+                  "tags": []
+                },
+                {
+                  "name": "Crispy chicken burger",
+                  "description": "Buttermilk chicken, slaw, chips.",
+                  "price": 9900,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Wraps",
+              "dishes": [
+                {
+                  "name": "Peri-peri chicken wrap",
+                  "description": "Grilled chicken, slaw, peri-peri mayo.",
+                  "price": 8900,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Falafel wrap",
+                  "description": "Hummus, pickles, salad.",
+                  "price": 7900,
+                  "tags": [
+                    {
+                      "tag": "Vegan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Curries",
+              "dishes": [
+                {
+                  "name": "Chicken curry & naan",
+                  "description": "Slow-cooked, with sambals and rice.",
+                  "price": 10900,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                },
+                {
+                  "name": "Veg curry & rolls",
+                  "description": "Mixed vegetables, buttered rolls.",
+                  "price": 7900,
+                  "tags": [
+                    {
+                      "tag": "Vegetarian"
+                    }
+                  ]
+                },
+                {
+                  "name": "Mutton bunny chow",
+                  "description": "Quarter loaf, Durban style.",
+                  "price": 11500,
+                  "tags": [
+                    {
+                      "tag": "Spicy"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Sides",
+              "dishes": [
+                {
+                  "name": "Chips",
+                  "description": "Regular or large.",
+                  "price": 3000,
+                  "tags": []
+                },
+                {
+                  "name": "Onion rings",
+                  "description": "",
+                  "price": 3500,
+                  "tags": []
+                },
+                {
+                  "name": "Chicken caesar salad",
+                  "description": "Croutons, parmesan.",
+                  "price": 8500,
+                  "tags": []
+                }
+              ]
+            },
+            {
+              "name": "Drinks",
+              "dishes": [
+                {
+                  "name": "Cooldrink 440 ml",
+                  "description": "",
+                  "price": 2200,
+                  "tags": []
+                },
+                {
+                  "name": "2 L cooldrink",
+                  "description": "",
+                  "price": 3500,
+                  "tags": []
+                },
+                {
+                  "name": "Milkshake",
+                  "description": "Chocolate, vanilla or strawberry.",
+                  "price": 4500,
+                  "tags": []
+                }
+              ]
+            }
+          ]
+        },
+        "menu:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "order:shop": {
+          "samples": [
+            {
+              "name": "Double smash burger",
+              "price_cents": 11900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/smash-1600.webp"
+            },
+            {
+              "name": "Classic cheeseburger",
+              "price_cents": 9500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/cheeseburger-1600.webp"
+            },
+            {
+              "name": "Peri-peri chicken wrap",
+              "price_cents": 8900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/wrap-1600.webp"
+            },
+            {
+              "name": "Chicken curry & naan",
+              "price_cents": 10900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/curry-1600.webp"
+            },
+            {
+              "name": "Chicken caesar salad",
+              "price_cents": 8500,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/salad-1600.webp"
+            },
+            {
+              "name": "Fried chicken box",
+              "price_cents": 9900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/chicken-1600.webp"
+            },
+            {
+              "name": "Chips",
+              "price_cents": 3000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/fries-1600.webp"
+            },
+            {
+              "name": "Family deal",
+              "price_cents": 39900,
+              "compare_at_cents": null,
+              "photo": "/images/templates/hospitality-takeaway/family-1600.webp"
+            }
+          ]
+        },
+        "order:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "deals:deals": {
+          "items": [
+            {
+              "name": "Family deal",
+              "price": 39900,
+              "from": false,
+              "inclusions": "4 burgers\n4 chips\n2 L cooldrink",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Add to order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Lunch combo",
+              "price": 11900,
+              "from": false,
+              "inclusions": "Any wrap or burger\nChips\nA cooldrink",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Add to order",
+              "buttonHref": "/order"
+            },
+            {
+              "name": "Office order",
+              "price": 0,
+              "from": false,
+              "inclusions": "10+ meals\nFree delivery within 5 km\nInvoice for your company",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask us",
+              "buttonHref": "/find-us"
+            }
+          ]
+        },
+        "deals:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "delivery:areas": {
+          "areas": [
+            {
+              "name": "Durban North"
+            },
+            {
+              "name": "Glenashley"
+            },
+            {
+              "name": "La Lucia"
+            },
+            {
+              "name": "Broadway"
+            },
+            {
+              "name": "Umhlanga"
+            },
+            {
+              "name": "Morningside"
+            },
+            {
+              "name": "Greenwood Park"
+            }
+          ]
+        },
+        "delivery:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "about:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "find-us:contact": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "email": ""
+        },
+        "find-us:hours": {
+          "hours": [
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            },
+            {
+              "opens": "11:00",
+              "closes": "22:00"
+            }
+          ]
+        },
+        "find-us:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "faqs:footer": {
+          "address": "Broadway, Durban North, KwaZulu-Natal",
+          "phone": "031 000 0335",
+          "whatsapp": "076 000 0335",
+          "instagram": "biteboxdbn",
+          "hours": "Every day 11:00–22:00"
+        },
+        "home:promo": {
+          "text": "Free delivery over R350 within 5 km — every day."
+        }
+      }
+    }
+  }
+}

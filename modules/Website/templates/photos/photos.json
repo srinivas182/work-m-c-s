@@ -1484,230 +1484,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "hospitality-restaurant",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/36861445/pexels-photo-36861445.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/36861445/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "room",
-    "link": "https://images.pexels.com/photos/32477666/pexels-photo-32477666.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/32477666/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "bar",
-    "link": "https://images.pexels.com/photos/32477668/pexels-photo-32477668.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/32477668/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "table",
-    "link": "https://images.pexels.com/photos/36747296/pexels-photo-36747296.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/36747296/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "candle",
-    "link": "https://images.pexels.com/photos/19269784/pexels-photo-19269784.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/19269784/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "chef",
-    "link": "https://images.pexels.com/photos/36494033/pexels-photo-36494033.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/36494033/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "plating",
-    "link": "https://images.pexels.com/photos/37923425/pexels-photo-37923425.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/37923425/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "garnish",
-    "link": "https://images.pexels.com/photos/37923437/pexels-photo-37923437.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/37923437/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "dessert",
-    "link": "https://images.pexels.com/photos/33523067/pexels-photo-33523067.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/33523067/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "chicken",
-    "link": "https://images.pexels.com/photos/40262791/pexels-photo-40262791.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/40262791/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "fish",
-    "link": "https://images.pexels.com/photos/16627892/pexels-photo-16627892.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/16627892/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "prawns",
-    "link": "https://images.pexels.com/photos/10914154/pexels-photo-10914154.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/10914154/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "curry",
-    "link": "https://images.pexels.com/photos/10718120/pexels-photo-10718120.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/10718120/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "guests",
-    "link": "https://images.pexels.com/photos/32103517/pexels-photo-32103517.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/32103517/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-restaurant",
-    "slot": "share",
-    "link": "https://images.pexels.com/photos/18609561/pexels-photo-18609561.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/18609561/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/30632253/pexels-photo-30632253.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/30632253/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "coffee",
-    "link": "https://images.pexels.com/photos/997670/pexels-photo-997670.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/997670/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "baker",
-    "link": "https://images.pexels.com/photos/14588376/pexels-photo-14588376.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/14588376/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "cakes",
-    "link": "https://images.pexels.com/photos/31143679/pexels-photo-31143679.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/31143679/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "dough",
-    "link": "https://images.pexels.com/photos/8433242/pexels-photo-8433242.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/8433242/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "bread",
-    "link": "https://images.pexels.com/photos/7005216/pexels-photo-7005216.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7005216/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "barista",
-    "link": "https://images.pexels.com/photos/8937274/pexels-photo-8937274.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/8937274/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "display",
-    "link": "https://images.pexels.com/photos/36602914/pexels-photo-36602914.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/36602914/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "muffins",
-    "link": "https://images.pexels.com/photos/29445730/pexels-photo-29445730.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/29445730/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "natas",
-    "link": "https://images.pexels.com/photos/10885488/pexels-photo-10885488.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/10885488/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "cream",
-    "link": "https://images.pexels.com/photos/19499019/pexels-photo-19499019.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/19499019/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "berry",
-    "link": "https://images.pexels.com/photos/27304295/pexels-photo-27304295.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/27304295/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "basket",
-    "link": "https://images.pexels.com/photos/16543350/pexels-photo-16543350.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/16543350/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "tray",
-    "link": "https://images.pexels.com/photos/17104937/pexels-photo-17104937.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/17104937/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "flaky",
-    "link": "https://images.pexels.com/photos/441486/pexels-photo-441486.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/441486/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "inside",
-    "link": "https://images.pexels.com/photos/32477657/pexels-photo-32477657.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/32477657/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-cafe-bakery",
-    "slot": "friends",
-    "link": "https://images.pexels.com/photos/32103497/pexels-photo-32103497.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/32103497/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "catering-events",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/34079357/pexels-photo-34079357.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -7613,6 +7389,370 @@
     "slot": "curls",
     "link": "https://images.pexels.com/photos/19028067/pexels-photo-19028067.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/19028067/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/36861445/pexels-photo-36861445.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36861445/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "room",
+    "link": "https://images.pexels.com/photos/32477668/pexels-photo-32477668.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32477668/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "candle",
+    "link": "https://images.pexels.com/photos/19269784/pexels-photo-19269784.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19269784/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "chef",
+    "link": "https://images.pexels.com/photos/36494033/pexels-photo-36494033.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36494033/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "chicken",
+    "link": "https://images.pexels.com/photos/40262791/pexels-photo-40262791.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/40262791/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "prawn",
+    "link": "https://images.pexels.com/photos/10718120/pexels-photo-10718120.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10718120/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "dessert",
+    "link": "https://images.pexels.com/photos/33523067/pexels-photo-33523067.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/33523067/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "platter",
+    "link": "https://images.pexels.com/photos/16627892/pexels-photo-16627892.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16627892/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "plating",
+    "link": "https://images.pexels.com/photos/37923437/pexels-photo-37923437.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37923437/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "couple",
+    "link": "https://images.pexels.com/photos/32103517/pexels-photo-32103517.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32103517/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "prawns",
+    "link": "https://images.pexels.com/photos/10914154/pexels-photo-10914154.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10914154/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "private",
+    "link": "https://images.pexels.com/photos/32477666/pexels-photo-32477666.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32477666/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "hands",
+    "link": "https://images.pexels.com/photos/18609561/pexels-photo-18609561.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18609561/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "wine",
+    "link": "https://images.pexels.com/photos/36747296/pexels-photo-36747296.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36747296/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "garnish",
+    "link": "https://images.pexels.com/photos/37923425/pexels-photo-37923425.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37923425/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "waiter",
+    "link": "https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/262978/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "red-room",
+    "link": "https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/941861/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-restaurant",
+    "slot": "pass",
+    "link": "https://images.pexels.com/photos/4253312/pexels-photo-4253312.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4253312/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/19499019/pexels-photo-19499019.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/19499019/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "latte",
+    "link": "https://images.pexels.com/photos/997670/pexels-photo-997670.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/997670/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "pastries",
+    "link": "https://images.pexels.com/photos/36602914/pexels-photo-36602914.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36602914/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "basket",
+    "link": "https://images.pexels.com/photos/16543350/pexels-photo-16543350.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16543350/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "tarts",
+    "link": "https://images.pexels.com/photos/27304295/pexels-photo-27304295.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27304295/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "cake",
+    "link": "https://images.pexels.com/photos/31143679/pexels-photo-31143679.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31143679/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "baker",
+    "link": "https://images.pexels.com/photos/8433242/pexels-photo-8433242.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8433242/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "barista",
+    "link": "https://images.pexels.com/photos/8937274/pexels-photo-8937274.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8937274/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "shelf",
+    "link": "https://images.pexels.com/photos/29445730/pexels-photo-29445730.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29445730/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "plate",
+    "link": "https://images.pexels.com/photos/10885488/pexels-photo-10885488.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10885488/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "puff",
+    "link": "https://images.pexels.com/photos/17104937/pexels-photo-17104937.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/17104937/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "inside",
+    "link": "https://images.pexels.com/photos/32477657/pexels-photo-32477657.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32477657/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "flat-white",
+    "link": "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/312418/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "pancakes",
+    "link": "https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/376464/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "bowl",
+    "link": "https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1099680/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "owner",
+    "link": "https://images.pexels.com/photos/14588376/pexels-photo-14588376.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14588376/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "twist",
+    "link": "https://images.pexels.com/photos/30632253/pexels-photo-30632253.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30632253/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-cafe-bakery",
+    "slot": "friends",
+    "link": "https://images.pexels.com/photos/32103497/pexels-photo-32103497.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32103497/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2983101/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "smash",
+    "link": "https://images.pexels.com/photos/1199957/pexels-photo-1199957.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1199957/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "cheeseburger",
+    "link": "https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/70497/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "wrap",
+    "link": "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/461198/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "curry",
+    "link": "https://images.pexels.com/photos/5410400/pexels-photo-5410400.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5410400/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "curries",
+    "link": "https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/958545/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "salad",
+    "link": "https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2097090/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "bowl",
+    "link": "https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1640772/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "chicken",
+    "link": "https://images.pexels.com/photos/38644468/pexels-photo-38644468.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/38644468/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "fries",
+    "link": "https://images.pexels.com/photos/4628431/pexels-photo-4628431.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4628431/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "box",
+    "link": "https://images.pexels.com/photos/8228281/pexels-photo-8228281.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/8228281/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "packing",
+    "link": "https://images.pexels.com/photos/6969765/pexels-photo-6969765.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6969765/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "family",
+    "link": "https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3184183/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "kitchen",
+    "link": "https://images.pexels.com/photos/887827/pexels-photo-887827.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/887827/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "pasta",
+    "link": "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1279330/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "hospitality-takeaway",
+    "slot": "counter",
+    "link": "https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/260922/",
     "licence": "Pexels licence"
   }
 ]
