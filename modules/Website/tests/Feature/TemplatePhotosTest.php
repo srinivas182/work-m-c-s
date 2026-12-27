@@ -48,7 +48,7 @@ it('lists every photo place of a design, with what it should show and where to f
     $this->actingAs($this->staff)->get($this->base)->assertOk()->assertInertia(fn (Assert $p) => $p
         ->component('Website::Admin/Template')
         ->where('demoPhotos.0.slot', 'calm')
-        ->where('demoPhotos.0.shows', 'A welcoming member of the team (landscape)')
+        ->where('demoPhotos.0.shows', 'A calm visit (landscape)')
         ->where('demoPhotos.0.photo', '/images/templates/health-dental/calm-640.webp')
         ->where('demoPhotos.0.chosen', null)
         ->where('demoPhotos.0.find.0.site', 'Nappy')
@@ -216,7 +216,7 @@ it('offers owners the design’s demo set: HQ’s photo where there is one, the 
     $set = app(TemplatePhotos::class)->demoSet($this->dental);
     $byName = array_column($set, 'src', 'name');
     expect($set)->toHaveCount(12) // Sprint 45: the rebuilt dental design has twelve photo places
-        ->and($byName['A relaxed, smiling patient in the chair (landscape)'])->toBe('/images/templates/health-dental/hero-1600.webp')
-        ->and($byName['The treatment room (portrait)'])->toContain('templates/health-dental/')->toEndWith('-1600.webp')->not->toBe('/images/templates/health-dental/room-1600.webp')
-        ->and(TemplatePhotos::isDemo($byName['The treatment room (portrait)']))->toBeTrue();
+        ->and($byName['A calm patient (portrait)'])->toBe('/images/templates/health-dental/hero-1600.webp')
+        ->and($byName['The room (landscape)'])->toContain('templates/health-dental/')->toEndWith('-1600.webp')->not->toBe('/images/templates/health-dental/room-1600.webp')
+        ->and(TemplatePhotos::isDemo($byName['The room (landscape)']))->toBeTrue();
 });
