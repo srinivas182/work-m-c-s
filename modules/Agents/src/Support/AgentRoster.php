@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Wurk\Agents\Support;
 
+use Wurk\Agents\Events\AgentJoinedTeam;
 use Wurk\Agents\Models\Agent;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\Accounts;
@@ -26,16 +27,44 @@ final readonly class AgentRoster
         if ($sponsorId !== null && ! Agent::query()->whereKey($sponsorId)->exists()) {
             throw new \DomainException('That sponsor isn’t an agent.');
         }
+        $agent = Agent::query()->create(['identity_id' => $identity, 'code' => self::newCode(), 'sponsor_id' => $sponsorId, 'status' => 'active', 'commission_months' => $months]);
+        $this->audit->record('agents.created', 'agent', $agent->id, ['sponsor' => $sponsorId, 'months' => $months]);
+
+        return $agent;
+    }
+
+    /**
+     * 132: makes an existing WURK ID an agent — a business owner (active straight away) or someone who joined from a
+     * join page ('pending' until HQ approves, unless HQ switched approval off). Returns the agent they already are, if so.
+     */
+    public function enrol(string $identityId, ?string $sponsorId, string $source, string $status = 'active'): Agent
+    {
+        $existing = Agent::query()->where('identity_id', $identityId)->first();
+        if ($existing !== null) {
+            return $existing;
+        }
+        if ($sponsorId !== null && ! Agent::query()->whereKey($sponsorId)->exists()) {
+            $sponsorId = null;
+        }
+        $agent = Agent::query()->create(['identity_id' => $identityId, 'code' => self::newCode(), 'sponsor_id' => $sponsorId, 'status' => $status, 'source' => $source]);
+        $this->audit->record('agents.enrolled', 'agent', $agent->id, ['sponsor' => $sponsorId, 'source' => $source, 'status' => $status], ['platform' => true, 'actor_id' => $identityId]);
+        if ($sponsorId !== null) {
+            event(new AgentJoinedTeam($agent->id, $sponsorId));
+        }
+
+        return $agent;
+    }
+
+    private static function newCode(): string
+    {
         do {
             $code = '';
             for ($i = 0; $i < 7; $i++) {
                 $code .= self::ALPHABET[random_int(0, strlen(self::ALPHABET) - 1)];
             }
         } while (Agent::query()->where('code', $code)->exists());
-        $agent = Agent::query()->create(['identity_id' => $identity, 'code' => $code, 'sponsor_id' => $sponsorId, 'status' => 'active', 'commission_months' => $months]);
-        $this->audit->record('agents.created', 'agent', $agent->id, ['sponsor' => $sponsorId, 'months' => $months]);
 
-        return $agent;
+        return $code;
     }
 
     /** @throws \DomainException a loop, or an unknown sponsor */

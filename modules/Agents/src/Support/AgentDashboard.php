@@ -104,7 +104,7 @@ final readonly class AgentDashboard
             'pending' => now()->lt($l->available_at)])->all());
     }
 
-    /** @return list<array{level: int, name: string, code: string, status: string, businesses: int}> the downline by level — counts only, never their earnings */
+    /** @return list<array{id: string, sponsor_id: string, level: int, name: string, code: string, status: string, businesses: int, joined: string, team: int}> the downline by level — counts only, never their earnings */
     public function team(Agent $agent): array
     {
         $out = [];
@@ -114,12 +114,19 @@ final readonly class AgentDashboard
             $names = app(PeopleDirectory::class)->names(array_values(array_map('strval', $members->pluck('identity_id')->all())));
             $counts = DB::table('agent_businesses')->whereIn('agent_id', $members->pluck('id'))->selectRaw('agent_id, count(*) as n')->groupBy('agent_id')->pluck('n', 'agent_id');
             foreach ($members as $m) {
-                $out[] = ['level' => $depth, 'name' => $names[$m->identity_id] ?? 'Agent', 'code' => $m->code, 'status' => $m->status, 'businesses' => (int) ($counts[$m->id] ?? 0)];
+                $out[] = ['id' => (string) $m->id, 'sponsor_id' => (string) $m->sponsor_id, 'level' => $depth, 'name' => $names[$m->identity_id] ?? 'Agent', 'code' => $m->code,
+                    'status' => $m->status, 'businesses' => (int) ($counts[$m->id] ?? 0), 'joined' => (string) $m->created_at?->toDateString(), 'team' => 0]; // 132: the tree
             }
             $level = array_values(array_map('strval', $members->pluck('id')->all()));
         }
+        // 132: how many are in each member's own team, below them.
+        $below = [];
+        foreach (array_reverse($out) as $m) {
+            $below[$m['sponsor_id']] = ($below[$m['sponsor_id']] ?? 0) + 1 + ($below[$m['id']] ?? 0);
+        }
+        $out = array_map(fn (array $m): array => [...$m, 'team' => $below[$m['id']] ?? 0], $out);
 
-        return $out;
+        return array_values($out);
     }
 
     /** @return list<array{reference: string, date: string, cents: int, bank: string, status: string}> newest first */

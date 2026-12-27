@@ -20,7 +20,7 @@ use Wurk\Billing\Contracts\WurkRefundWindow;
  */
 final readonly class AgentCommission
 {
-    public const MAX_LEVELS = 7;
+    public const MAX_LEVELS = 10; // 132: up to 10 levels above the business's own agent (was 7)
 
     public function __construct(private SubscriptionPayments $payments, private AuditLog $audit) {}
 

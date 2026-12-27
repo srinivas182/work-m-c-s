@@ -1,4 +1,5 @@
 import { Badge } from '@/design-system/components/badge';
+import { Button } from '@/design-system/components/button';
 import { EmptyState } from '@/design-system/components/feedback';
 import { Users } from 'lucide-react';
 import { RankBars } from '@/components/charts';
@@ -10,12 +11,24 @@ interface Member {
   level: number;
   name: string;
   code: string;
-  status: 'active' | 'suspended';
+  status: 'active' | 'suspended' | 'pending';
   businesses: number;
+  id: string;
+  sponsor_id: string;
+  joined: string;
+  team: number;
 }
 
 /** The agent's team by level — counts only, never others' earnings. */
-export default function AgentTeam({ team }: { team: Member[] }) {
+export default function AgentTeam({
+  team,
+  self,
+  recruit,
+}: {
+  team: Member[];
+  self: string;
+  recruit: string;
+}) {
   const levels = [...new Set(team.map((m) => m.level))];
   return (
     <AgentLayout title={__('Your team')}>
@@ -23,7 +36,20 @@ export default function AgentTeam({ team }: { team: Member[] }) {
         <EmptyState
           icon={Users}
           title={__('No team yet')}
-          description={__('Agents WURK places under you appear here.')}
+          description={__(
+            'Share your join link — everyone who joins with it appears here, and you earn when the businesses they bring pay for WURK.',
+          )}
+          action={
+            <Button asChild>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`Join my WURK team and earn by helping businesses get online: ${recruit}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {__('Invite on WhatsApp')}
+              </a>
+            </Button>
+          }
         />
       ) : (
         <div className="grid gap-6">
@@ -54,26 +80,58 @@ export default function AgentTeam({ team }: { team: Member[] }) {
               />
             </section>
           )}
-          {levels.map((lvl) => (
-            <section key={lvl} aria-label={`Level ${lvl}`} className="grid gap-2">
-              <h2 className="font-medium">
-                {lvl === 1 ? 'Level 1 — your direct team' : `Level ${lvl}`}
-              </h2>
-              <ul className="grid gap-1 text-sm">
-                {team
-                  .filter((m) => m.level === lvl)
-                  .map((m) => (
-                    <li key={m.code} className="flex flex-wrap items-center gap-2">
-                      {m.name} <span className="font-mono">{m.code}</span> ·{' '}
-                      {m.businesses === 1 ? '1 business' : `${m.businesses} businesses`}
-                      {m.status === 'suspended' && <Badge tone="warning">{__('Suspended')}</Badge>}
-                    </li>
-                  ))}
-              </ul>
-            </section>
-          ))}
+          {/* 132: the whole team as a tree — who joined under whom. */}
+          <section
+            aria-label={__('Your team tree')}
+            className="border-border bg-surface grid gap-2 rounded-2xl border p-4"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-medium">{__('Your team tree')}</h2>
+              <a
+                className="text-primary text-sm font-semibold underline-offset-4 hover:underline"
+                href={`https://wa.me/?text=${encodeURIComponent(`Join my WURK team and earn by helping businesses get online: ${recruit}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {__('Invite someone')}
+              </a>
+            </div>
+            <Tree team={team} parent={self} depth={0} />
+          </section>
         </div>
       )}
     </AgentLayout>
+  );
+}
+
+function Tree({ team, parent, depth }: { team: Member[]; parent: string; depth: number }) {
+  const kids = team.filter((m) => m.sponsor_id === parent);
+  if (kids.length === 0) return null;
+  return (
+    <ul className={depth === 0 ? 'grid gap-1' : 'border-border ml-3 grid gap-1 border-l pl-3'}>
+      {kids.map((m) => (
+        <li key={m.id}>
+          <details open={depth < 1} className="group">
+            <summary className="hover:bg-neutral-3 flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-2 rounded-lg px-2 text-sm">
+              <span
+                aria-hidden
+                className="text-fg-muted w-4 text-center group-open:rotate-90 motion-safe:transition-transform"
+              >
+                {m.team > 0 ? '›' : '·'}
+              </span>
+              <span className="font-medium">{m.name}</span>
+              <span className="text-fg-muted font-mono text-xs">{m.code}</span>
+              <span className="text-fg-muted">
+                · {m.businesses === 1 ? '1 business' : `${m.businesses} businesses`}
+                {m.team > 0 ? ` · ${m.team} in their team` : ''} · {__('joined')} {m.joined}
+              </span>
+              {m.status === 'pending' && <Badge tone="neutral">{__('Waiting for approval')}</Badge>}
+              {m.status === 'suspended' && <Badge tone="warning">{__('Suspended')}</Badge>}
+            </summary>
+            <Tree team={team} parent={m.id} depth={depth + 1} />
+          </details>
+        </li>
+      ))}
+    </ul>
   );
 }

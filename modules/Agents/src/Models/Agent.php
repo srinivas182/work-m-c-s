@@ -6,6 +6,7 @@ namespace Wurk\Agents\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Wurk\Tenancy\Contracts\CentralModel;
 
 /**
@@ -15,6 +16,8 @@ use Wurk\Tenancy\Contracts\CentralModel;
  * @property string|null $sponsor_id
  * @property string $status
  * @property int|null $commission_months
+ * @property string $source
+ * @property Carbon|null $created_at
  */
 final class Agent extends Model implements CentralModel
 {

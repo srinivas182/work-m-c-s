@@ -12,14 +12,18 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Wurk\Agents\Mail\AgentApprovedMail;
 use Wurk\Agents\Models\Agent;
 use Wurk\Agents\Support\AgentCommission;
 use Wurk\Agents\Support\AgentRoster;
+use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\PeopleDirectory;
+use Wurk\Security\Contracts\PlatformSettings;
 
 /** Admin → Agents: the sponsor hierarchy (Sprint 14.1). */
 final class AgentsController
@@ -37,8 +41,11 @@ final class AgentsController
 
         return Inertia::render('Agents::Admin/Agents', [
             'canManage' => Gate::allows('agents.manage'),
+            'approveJoins' => self::approveJoins(), // 132
+            'pending' => $agents->where('status', 'pending')->count(),
             'agents' => $agents->map(fn (Agent $a) => [
-                'id' => $a->id, 'name' => $names[$a->identity_id] ?? 'Agent', 'code' => $a->code, 'status' => $a->status, 'months' => $a->commission_months,
+                'id' => $a->id, 'name' => $names[$a->identity_id] ?? 'Agent', 'code' => $a->code, 'status' => $a->status, 'source' => $a->source ?? 'hq',
+                'joined' => $a->created_at?->toDateString(), 'months' => $a->commission_months,
                 'sponsor_id' => $a->sponsor_id, 'sponsor' => $a->sponsor_id === null ? null : ($names[$byId[$a->sponsor_id]->identity_id ?? ''] ?? 'Agent'),
                 'direct' => (int) ($team[$a->id] ?? 0), 'team' => count($this->roster->downline($a->id)), 'businesses' => (int) ($businesses[$a->id] ?? 0),
                 'link' => route('agents.link', ['code' => $a->code]), 'commission' => app(AgentCommission::class)->balance($a->id),
@@ -64,7 +71,7 @@ final class AgentsController
     {
         Gate::authorize('agents.manage');
         $a = Agent::query()->findOrFail($agent);
-        $d = $request->validate(['status' => ['required', Rule::in(['active', 'suspended'])], 'months' => ['nullable', 'integer', 'min:1', 'max:600'],
+        $d = $request->validate(['status' => ['required', Rule::in(['active', 'suspended', 'pending'])], 'months' => ['nullable', 'integer', 'min:1', 'max:600'],
             'sponsor_id' => ['nullable', 'string', 'max:26']]);
 
         return $this->act(function () use ($a, $d) {
@@ -73,6 +80,36 @@ final class AgentsController
             }
             $this->roster->update($a->refresh(), $d['status'], isset($d['months']) ? (int) $d['months'] : null);
         }, 'Saved.');
+    }
+
+    /** 132: lets someone who joined from a join page start (their link works from now). */
+    public function approve(string $agent, AuditLog $audit): RedirectResponse
+    {
+        Gate::authorize('agents.manage');
+        $a = Agent::query()->where('status', 'pending')->findOrFail($agent);
+        $a->update(['status' => 'active']);
+        $audit->record('agents.approved', 'agent', $a->id);
+        $person = $this->people->contacts([$a->identity_id])[$a->identity_id] ?? null;
+        if (($person['email'] ?? null) !== null) {
+            Mail::to((string) $person['email'])->queue(new AgentApprovedMail((string) $person['name'], 'https://'.config('wurk.domains.app').'/agent'));
+        }
+
+        return back()->with('status', 'Approved — their link works now, and they’ve been emailed.');
+    }
+
+    /** 132: whether people who join from a join page wait for HQ's approval (on by default). */
+    public function joining(Request $request, PlatformSettings $settings): RedirectResponse
+    {
+        Gate::authorize('agents.manage');
+        $on = (bool) $request->validate(['approve' => ['required', 'boolean']])['approve'];
+        $settings->set('agents', [...(array) $settings->get('agents', []), 'approve_joins' => $on], (string) $request->user()?->getAuthIdentifier());
+
+        return back()->with('status', $on ? 'New agents now wait for approval.' : 'New agents can start straight away.');
+    }
+
+    public static function approveJoins(): bool
+    {
+        return (bool) (((array) app(PlatformSettings::class)->get('agents', []))['approve_joins'] ?? true);
     }
 
     /** The agent's link as a QR code (SVG), for their marketing. */

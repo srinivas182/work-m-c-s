@@ -11,6 +11,7 @@ use Wurk\Identity\Console\SetPasswordCommand;
 use Wurk\Identity\Contracts\Accounts;
 use Wurk\Identity\Contracts\Invitations;
 use Wurk\Identity\Contracts\PeopleDirectory;
+use Wurk\Identity\Contracts\PhoneNumbers;
 use Wurk\Identity\Contracts\TeamActivity;
 use Wurk\Identity\Contracts\TextMessenger;
 use Wurk\Identity\Contracts\Verification;
@@ -29,6 +30,7 @@ use Wurk\Identity\Otp\LogTextMessenger;
 use Wurk\Identity\People\EloquentPeopleDirectory;
 use Wurk\Identity\People\EloquentTeamActivity;
 use Wurk\Identity\People\SignInSignal;
+use Wurk\Identity\Support\PhoneNumberBook;
 use Wurk\Identity\Support\TenantMenuChoices;
 use Wurk\Platform\Contracts\HealthSignals;
 use Wurk\Platform\Contracts\MenuChoices;
@@ -46,6 +48,7 @@ final class IdentityServiceProvider extends ModuleServiceProvider
         $this->app->singletonIf(TextMessenger::class, LogTextMessenger::class);
         $this->app->singleton(Verification::class, VerificationService::class);
         $this->app->singleton(Accounts::class, AccountService::class);
+        $this->app->singleton(PhoneNumbers::class, PhoneNumberBook::class); // 131–132
     }
 
     protected function bootModule(): void

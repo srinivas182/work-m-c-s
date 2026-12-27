@@ -7,7 +7,7 @@ import { __ } from '@/i18n';
 interface Props {
   code: string;
   link: string;
-  status: 'active' | 'suspended';
+  status: 'active' | 'suspended' | 'pending';
   hasBank: boolean;
   businesses: {
     total: number;
@@ -35,6 +35,13 @@ export default function AgentHome(p: Props) {
   const max = Math.max(1, ...p.months.map((m) => m.cents));
   return (
     <AgentLayout title={__('Your agent area')}>
+      {p.status === 'pending' && (
+        <p role="status" className="bg-warning-3 text-warning-12 rounded-lg p-3 text-sm">
+          {__(
+            'Thanks for joining. WURK checks new agents first — usually within one working day. Your link starts working once you’re approved, and we’ll email you.',
+          )}
+        </p>
+      )}
       {p.status === 'suspended' && (
         <p role="alert" className="text-danger text-sm">
           {__('Your agent account is suspended. Contact WURK.')}

@@ -10,6 +10,7 @@
         "identity",
         "access",
         "audit",
+        "security",
         "billing",
         "plans",
         "website"
