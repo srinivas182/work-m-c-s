@@ -2,33 +2,50 @@
   "category": "trades-home",
   "key": "trades-builder-renovations",
   "name": "Builder & renovations",
-  "position": 3,
-  "description": "Signature poster: a builder — the promise above a wide photo of the site, extensions, renovations and new homes, kitchens and bathrooms, the process, guarantees and a site visit to book.",
+  "position": 2,
+  "description": "A builder for renovations and extensions: the promise with the numbers beneath, recent projects and a before & after, a free-quote form in plain questions, how we work week by week, the guarantee and track my job.",
   "definition": {
     "branding": {
-      "primary": "#27272A",
-      "secondary": "#FACC15",
-      "font_pairing": "technical",
+      "primary": "#1F2937",
+      "secondary": "#D97706",
+      "font_pairing": "bold",
       "corners": "square",
       "style": "bold"
     },
     "menus": {
       "header": [
         {
+          "label": "Projects",
+          "type": "page",
+          "page": "projects"
+        },
+        {
+          "label": "Kitchens",
+          "type": "page",
+          "page": "kitchens"
+        },
+        {
           "label": "Extensions",
           "type": "page",
           "page": "extensions"
         },
         {
-          "label": "Kitchens & bathrooms",
+          "label": "How we work",
           "type": "page",
-          "page": "renovations"
+          "page": "how-we-work"
         },
         {
-          "label": "New homes",
+          "label": "About",
           "type": "page",
-          "page": "new-homes"
+          "page": "about"
         },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        }
+      ],
+      "footer": [
         {
           "label": "Projects",
           "type": "page",
@@ -37,27 +54,10 @@
         {
           "label": "How we work",
           "type": "page",
-          "page": "process"
+          "page": "how-we-work"
         },
         {
-          "label": "About",
-          "type": "page",
-          "page": "about"
-        }
-      ],
-      "footer": [
-        {
-          "label": "Track my job",
-          "type": "link",
-          "href": "/track"
-        },
-        {
-          "label": "FAQs",
-          "type": "page",
-          "page": "faqs"
-        },
-        {
-          "label": "Site visit",
+          "label": "Free quote",
           "type": "page",
           "page": "quote"
         },
@@ -84,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Builder — extensions, renovations and new homes | {{business}}",
-        "seo_description": "NHBRC-registered builder for extensions, kitchens, bathrooms and new homes and Midrand. Fixed-price quotes and a 5-year guarantee.",
+        "seo_title": "Renovations, kitchens and extensions — {{business}}",
+        "seo_description": "One team from plans to final clean. A fixed price after a free site visit, weekly photo updates and a 5-year guarantee.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -94,7 +94,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a site visit",
+                "buttonLabel": "Get a free quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -105,210 +105,171 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "poster",
-                "heading": "Built properly. Finished on time.",
-                "text": "Extensions, renovations and new homes in Centurion and Midrand — with a fixed-price quote, a site manager who answers the phone and a site that’s swept every Friday.",
-                "primaryLabel": "Book a site visit",
+                "layout": "ledger",
+                "heading": "Renovations finished on time and on budget.",
+                "text": "One team from plans to final clean. A fixed price after a free site visit, weekly photo updates, and a 5-year workmanship guarantee.",
+                "primaryLabel": "Get a free quote",
                 "primaryHref": "/quote",
                 "secondaryLabel": "See our projects",
                 "secondaryHref": "/projects",
                 "facts": [
                   {
-                    "text": "NHBRC registered"
+                    "text": "Fixed price"
                   },
                   {
-                    "text": "Fixed-price quotes"
+                    "text": "Weekly photo updates"
                   },
                   {
-                    "text": "5-year workmanship guarantee"
+                    "text": "5-year guarantee"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/trades-builder-renovations/hero-1600.webp",
-                    "alt": "Our builders on the scaffolding against a blue sky"
+                    "alt": "An open-plan kitchen with an island and pendant lights"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Builders · Centurion"
+                "kicker": "Renovations · Kitchens · Extensions — Durban"
               }
             },
             {
-              "id": "trades",
-              "type": "Marquee",
-              "version": 1,
-              "props": {
-                "items": [
-                  {
-                    "text": "Extensions"
-                  },
-                  {
-                    "text": "Second storeys"
-                  },
-                  {
-                    "text": "Kitchens"
-                  },
-                  {
-                    "text": "Bathrooms"
-                  },
-                  {
-                    "text": "Paving"
-                  },
-                  {
-                    "text": "Roofing"
-                  },
-                  {
-                    "text": "New homes"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "services",
+              "id": "projects",
               "type": "ServiceCards",
               "version": 1,
               "props": {
-                "kicker": "What we build",
-                "heading": "From one room to a whole house",
-                "intro": "Extension and new-home prices are per square metre, a guide before your site visit.",
+                "kicker": "Recent projects",
+                "heading": "Homes we’ve transformed.",
+                "intro": "",
                 "items": [
                   {
-                    "title": "Extensions & second storeys",
-                    "text": "More room without moving house.",
-                    "image": "/images/templates/trades-builder-renovations/scaffold-1600.webp",
-                    "imageAlt": "Digging the foundation trench for an extension",
+                    "title": "Open-plan kitchen, Umhlanga",
+                    "text": "Walls out, island in — six weeks.",
+                    "image": "/images/templates/trades-builder-renovations/island-1600.webp",
+                    "imageAlt": "A kitchen with an island and stools",
                     "price": 0,
-                    "linkHref": "/extensions"
+                    "linkHref": "/projects"
                   },
                   {
-                    "title": "Kitchens & bathrooms",
-                    "text": "Gutted, rebuilt and tiled in four weeks.",
-                    "image": "/images/templates/trades-builder-renovations/kitchen-1600.webp",
-                    "imageAlt": "A finished kitchen with wooden floors and white cabinets",
+                    "title": "Kitchen & dining, Berea",
+                    "text": "New layout and timber floors — five weeks.",
+                    "image": "/images/templates/trades-builder-renovations/dining-1600.webp",
+                    "imageAlt": "An open dining room with timber floors",
                     "price": 0,
-                    "linkHref": "/renovations"
+                    "linkHref": "/projects"
                   },
                   {
-                    "title": "New homes",
-                    "text": "From plans to keys, NHBRC enrolled.",
-                    "image": "/images/templates/trades-builder-renovations/foundation-1600.webp",
-                    "imageAlt": "Laying the first courses of brick on a foundation",
+                    "title": "Lounge refit, Ballito",
+                    "text": "Bigger windows, new ceiling — three weeks.",
+                    "image": "/images/templates/trades-builder-renovations/lounge-1600.webp",
+                    "imageAlt": "A bright lounge with big windows",
                     "price": 0,
-                    "linkHref": "/new-homes"
+                    "linkHref": "/projects"
+                  }
+                ],
+                "layout": "mosaic"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "No chasing. No surprises.",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Week 0 — free site visit",
+                    "text": "We measure, listen and suggest options that fit your budget."
+                  },
+                  {
+                    "title": "Within 5 days — fixed quote",
+                    "text": "An itemised price and timeline that only changes if you change the plan."
+                  },
+                  {
+                    "title": "Build — weekly updates",
+                    "text": "Photos and next week’s plan on WhatsApp every Friday."
+                  },
+                  {
+                    "title": "Handover — final clean",
+                    "text": "A snag walk-through, a clean house and your guarantee."
                   }
                 ]
               }
             },
             {
               "id": "promise",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Our promise",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "wallet",
-                    "title": "Fixed price",
-                    "text": "Agreed in writing before we start."
-                  },
-                  {
-                    "icon": "calendar",
-                    "title": "A real programme",
-                    "text": "Week by week, shared with you."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Guaranteed",
-                    "text": "5 years on workmanship."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "Why us"
-              }
-            },
-            {
-              "id": "process",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "You’ll always know what’s happening",
-                "text": "Every client gets a site manager, a week-by-week programme and a Friday WhatsApp with photos and the next week’s plan. Payments follow milestones — never ahead of the work.",
-                "image": "/images/templates/trades-builder-renovations/foreman-1600.webp",
-                "imageAlt": "Our foreman on site in his helmet",
+                "heading": "A fixed price that stays fixed",
+                "text": "Your quote lists every item, so you can see where the money goes. If something unexpected comes up behind a wall, we show you photos and a price before we do anything — and nothing changes without your yes.",
+                "image": "/images/templates/trades-builder-renovations/planning-1600.webp",
+                "imageAlt": "Two builders checking the plans",
                 "imageSide": "left",
                 "buttonLabel": "How we work",
-                "buttonHref": "/process",
+                "buttonHref": "/how-we-work",
                 "layout": "overlap",
-                "kicker": "The process",
-                "image2": "/images/templates/trades-builder-renovations/ramp-1600.webp",
-                "image2Alt": "Carrying materials up the ramp"
+                "kicker": "Our promise",
+                "image2": "/images/templates/trades-builder-renovations/plaster-1600.webp",
+                "image2Alt": "Finishing a wall before paint"
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
+              "id": "trust",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Since 2008",
-                "note": "",
+                "heading": "Why homeowners choose us",
+                "intro": "",
                 "items": [
                   {
-                    "value": "300+",
-                    "label": "homes built or extended"
+                    "icon": "shield",
+                    "title": "NHBRC registered",
+                    "text": "For new builds and extensions."
                   },
                   {
-                    "value": "15",
-                    "label": "full-time builders"
+                    "icon": "award",
+                    "title": "5-year guarantee",
+                    "text": "On our workmanship, in writing."
                   },
                   {
-                    "value": "5 yrs",
-                    "label": "workmanship guarantee"
+                    "icon": "camera",
+                    "title": "Weekly photos",
+                    "text": "See progress without visiting."
                   },
                   {
-                    "value": "4.8",
-                    "label": "average Google rating"
+                    "icon": "calendar",
+                    "title": "A real timeline",
+                    "text": "Week by week, from day one."
+                  },
+                  {
+                    "icon": "users",
+                    "title": "Our own team",
+                    "text": "No strangers on your site."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Clean every day",
+                    "text": "Dust sheets, tidy site, final clean."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Trust"
               }
             },
             {
-              "id": "projects",
-              "type": "Gallery",
+              "id": "track",
+              "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Recent projects",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/trades-builder-renovations/kitchen2-1600.webp",
-                    "alt": "A bright new kitchen in grey and white"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/island-1600.webp",
-                    "alt": "A kitchen with an island and steel appliances"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/hallway-1600.webp",
-                    "alt": "A renovated room with new flooring"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/scaffold-1600.webp",
-                    "alt": "Digging the foundation trench for an extension"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/crew-1600.webp",
-                    "alt": "The site crew in high spirits at the end of the day"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/bricks-1600.webp",
-                    "alt": "Bricks and materials ready on site"
-                  }
-                ],
-                "layout": "editorial",
-                "kicker": "Projects",
-                "linkLabel": "All projects",
-                "linkHref": "/projects"
+                "heading": "Track your job.",
+                "text": "Enter your job number to see where we are, approve the quote line by line and see photos of the work — no phone calls needed.",
+                "buttonLabel": "Track my job",
+                "buttonHref": "/track",
+                "kicker": "Building with us?",
+                "image": "/images/templates/trades-builder-renovations/foreman-1600.webp",
+                "imageAlt": "The site foreman on site"
               }
             },
             {
@@ -316,10 +277,10 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Clients say",
+                "heading": "Homeowners say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "band",
+                "layout": "cards",
                 "kicker": "Reviews"
               }
             },
@@ -331,38 +292,40 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Are you NHBRC registered?",
-                    "answer": "Yes — and new homes are enrolled before we start."
+                    "question": "Is the site visit really free?",
+                    "answer": "Yes — and there’s no obligation."
                   },
                   {
-                    "question": "Do you draw plans?",
-                    "answer": "Our architect draws plans and submits them to council."
+                    "question": "Do you handle plans and approvals?",
+                    "answer": "Yes, with our architect, for extensions."
                   },
                   {
                     "question": "How do payments work?",
-                    "answer": "A deposit, then payments at agreed milestones."
+                    "answer": "A deposit, then stage payments as work is signed off."
                   }
                 ],
                 "layout": "split",
                 "kicker": "Good to know",
-                "intro": "Registration, plans and payments.",
+                "intro": "Site visits, plans and payments.",
                 "linkLabel": "All questions",
                 "linkHref": "/faqs"
               }
             },
             {
-              "id": "visit",
+              "id": "quote",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Let’s walk your site.",
-                "text": "A free site visit and a written, fixed-price quote within a week.",
-                "buttonLabel": "Book a site visit",
+                "heading": "Tell us about your project.",
+                "text": "A free site visit and a fixed quote within five days.",
+                "buttonLabel": "Get a free quote",
                 "buttonHref": "/quote",
                 "layout": "photo",
-                "kicker": "Quote",
-                "image": "/images/templates/trades-builder-renovations/team-1600.webp",
-                "imageAlt": "The team smiling in hard hats and vests"
+                "kicker": "Free quote",
+                "image": "/images/templates/trades-builder-renovations/kitchen-1600.webp",
+                "imageAlt": "A finished kitchen with timber cabinets",
+                "secondaryLabel": "See our projects",
+                "secondaryHref": "/projects"
               }
             },
             {
@@ -371,344 +334,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "extensions",
-        "title": "Extensions",
-        "slug": "extensions",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book a site visit",
-                "buttonHref": "/quote",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "poster",
-                "heading": "Extensions & second storeys",
-                "text": "More room without moving — designed, approved and built.",
-                "primaryLabel": "Book a site visit",
-                "primaryHref": "/quote",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [
-                  {
-                    "text": "NHBRC registered"
-                  },
-                  {
-                    "text": "Fixed-price quotes"
-                  },
-                  {
-                    "text": "5-year workmanship guarantee"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/trades-builder-renovations/scaffold-1600.webp",
-                    "alt": "Digging the foundation trench for an extension"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "ext",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "An extension, step by step",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Site visit",
-                    "text": "We measure and listen."
-                  },
-                  {
-                    "title": "Plans & council",
-                    "text": "Drawn and submitted for you."
-                  },
-                  {
-                    "title": "Build",
-                    "text": "Usually 10–16 weeks."
-                  },
-                  {
-                    "title": "Handover",
-                    "text": "Snag list, certificates and a clean site."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "prices",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Guide prices",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Ground-floor extension",
-                    "description": "Per m², finished.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Second storey",
-                    "description": "Per m², finished.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Garage conversion",
-                    "description": "Into a room, from.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Covered patio",
-                    "description": "Per m², from.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "renovations",
-        "title": "Kitchens & bathrooms",
-        "slug": "renovations",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book a site visit",
-                "buttonHref": "/quote",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "poster",
-                "heading": "Kitchens & bathrooms",
-                "text": "Gutted, rebuilt and tiled — in four weeks for most kitchens.",
-                "primaryLabel": "Book a site visit",
-                "primaryHref": "/quote",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [
-                  {
-                    "text": "NHBRC registered"
-                  },
-                  {
-                    "text": "Fixed-price quotes"
-                  },
-                  {
-                    "text": "5-year workmanship guarantee"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/trades-builder-renovations/kitchen-1600.webp",
-                    "alt": "A finished kitchen with wooden floors and white cabinets"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "rooms",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Finished rooms",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/trades-builder-renovations/kitchen-1600.webp",
-                    "alt": "A finished kitchen with wooden floors and white cabinets"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/kitchen2-1600.webp",
-                    "alt": "A bright new kitchen in grey and white"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/island-1600.webp",
-                    "alt": "A kitchen with an island and steel appliances"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/hallway-1600.webp",
-                    "alt": "A renovated room with new flooring"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "trades",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "One team, every trade",
-                "text": "Our own builders, plumbers, electricians and tilers do the work, so nobody waits for anyone else. Electrical work comes with a certificate of compliance."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "new-homes",
-        "title": "New homes",
-        "slug": "new-homes",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book a site visit",
-                "buttonHref": "/quote",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "poster",
-                "heading": "New homes",
-                "text": "From plans to keys — NHBRC enrolled and built to last.",
-                "primaryLabel": "Book a site visit",
-                "primaryHref": "/quote",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [
-                  {
-                    "text": "NHBRC registered"
-                  },
-                  {
-                    "text": "Fixed-price quotes"
-                  },
-                  {
-                    "text": "5-year workmanship guarantee"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/trades-builder-renovations/foundation-1600.webp",
-                    "alt": "Laying the first courses of brick on a foundation"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "home",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "Building your home",
-                "intro": "",
-                "items": [
-                  {
-                    "title": "Plans",
-                    "text": "Our architect, your brief."
-                  },
-                  {
-                    "title": "Approval & enrolment",
-                    "text": "Council and NHBRC."
-                  },
-                  {
-                    "title": "Build",
-                    "text": "Eight to ten months for most homes."
-                  },
-                  {
-                    "title": "Keys",
-                    "text": "Occupation certificate and a guarantee."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "price",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "What a new home costs",
-                "text": "Most homes we build cost R7,200 to R9,500 per square metre, depending on finishes. You’ll get a fixed price before we start, with allowances for the choices you haven’t made yet."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
               }
             }
           ]
@@ -729,7 +355,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a site visit",
+                "buttonLabel": "Get a free quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -740,28 +366,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "poster",
-                "heading": "Our projects",
-                "text": "Extensions, kitchens and new homes from the last two years.",
-                "primaryLabel": "Book a site visit",
+                "layout": "ledger",
+                "heading": "Projects",
+                "text": "Kitchens, bathrooms, extensions and whole homes.",
+                "primaryLabel": "Get a free quote",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "NHBRC registered"
+                    "text": "Fixed price"
                   },
                   {
-                    "text": "Fixed-price quotes"
+                    "text": "Weekly photo updates"
                   },
                   {
-                    "text": "5-year workmanship guarantee"
+                    "text": "5-year guarantee"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/trades-builder-renovations/crew-1600.webp",
-                    "alt": "The site crew in high spirits at the end of the day"
+                    "src": "/images/templates/trades-builder-renovations/island-1600.webp",
+                    "alt": "A kitchen with an island and stools"
                   }
                 ],
                 "autoplay": false,
@@ -769,46 +395,77 @@
               }
             },
             {
-              "id": "projects",
+              "id": "kitchens",
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Projects",
+                "heading": "Kitchens",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/trades-builder-renovations/kitchen2-1600.webp",
-                    "alt": "A bright new kitchen in grey and white"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/island-1600.webp",
-                    "alt": "A kitchen with an island and steel appliances"
-                  },
-                  {
-                    "src": "/images/templates/trades-builder-renovations/hallway-1600.webp",
-                    "alt": "A renovated room with new flooring"
+                    "src": "/images/templates/trades-builder-renovations/hero-1600.webp",
+                    "alt": "An open-plan kitchen with an island and pendant lights"
                   },
                   {
                     "src": "/images/templates/trades-builder-renovations/kitchen-1600.webp",
-                    "alt": "A finished kitchen with wooden floors and white cabinets"
+                    "alt": "A finished kitchen with timber cabinets"
                   },
                   {
-                    "src": "/images/templates/trades-builder-renovations/scaffold-1600.webp",
-                    "alt": "Digging the foundation trench for an extension"
+                    "src": "/images/templates/trades-builder-renovations/kitchen2-1600.webp",
+                    "alt": "A kitchen renovation finished in white"
                   },
                   {
-                    "src": "/images/templates/trades-builder-renovations/foundation-1600.webp",
-                    "alt": "Laying the first courses of brick on a foundation"
+                    "src": "/images/templates/trades-builder-renovations/island-1600.webp",
+                    "alt": "A kitchen with an island and stools"
                   },
                   {
-                    "src": "/images/templates/trades-builder-renovations/bricks-1600.webp",
-                    "alt": "Bricks and materials ready on site"
+                    "src": "/images/templates/trades-builder-renovations/dining-1600.webp",
+                    "alt": "An open dining room with timber floors"
                   },
                   {
-                    "src": "/images/templates/trades-builder-renovations/crew-1600.webp",
-                    "alt": "The site crew in high spirits at the end of the day"
+                    "src": "/images/templates/trades-builder-renovations/hallway-1600.webp",
+                    "alt": "A finished room with new floors"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Kitchens"
+              }
+            },
+            {
+              "id": "homes",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Rooms & extensions",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/trades-builder-renovations/lounge-1600.webp",
+                    "alt": "A bright lounge with big windows"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/facade-1600.webp",
+                    "alt": "A house with a new stoep and painted facade"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/hallway-1600.webp",
+                    "alt": "A finished room with new floors"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/ceiling-1600.webp",
+                    "alt": "Plastering a new ceiling"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/plaster-1600.webp",
+                    "alt": "Finishing a wall before paint"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/gutted-1600.webp",
+                    "alt": "A room stripped back with ladders, ready for work"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Homes"
               }
             },
             {
@@ -817,16 +474,16 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
               }
             }
           ]
         }
       },
       {
-        "key": "process",
-        "title": "How we work",
-        "slug": "process",
+        "key": "kitchens",
+        "title": "Kitchens",
+        "slug": "kitchens",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -838,7 +495,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a site visit",
+                "buttonLabel": "Get a free quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -849,28 +506,139 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "poster",
-                "heading": "How we work",
-                "text": "A site manager, a programme and a Friday update — every job.",
-                "primaryLabel": "Book a site visit",
+                "layout": "ledger",
+                "heading": "Kitchens",
+                "text": "New layouts, islands, cabinets and tiling — in four to six weeks.",
+                "primaryLabel": "Get a free quote",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "NHBRC registered"
+                    "text": "Fixed price"
                   },
                   {
-                    "text": "Fixed-price quotes"
+                    "text": "Weekly photo updates"
                   },
                   {
-                    "text": "5-year workmanship guarantee"
+                    "text": "5-year guarantee"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/trades-builder-renovations/foreman-1600.webp",
-                    "alt": "Our foreman on site in his helmet"
+                    "src": "/images/templates/trades-builder-renovations/kitchen2-1600.webp",
+                    "alt": "A kitchen renovation finished in white"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "layout",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A layout that works",
+                "text": "We start with how you cook and live — then move walls, plumbing and lights to suit, not the other way round.",
+                "image": "/images/templates/trades-builder-renovations/kitchen-1600.webp",
+                "imageAlt": "A finished kitchen with timber cabinets",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "include",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Every kitchen includes",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "home",
+                    "title": "Design",
+                    "text": "3D drawings before we start."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Plumbing & electrics",
+                    "text": "Moved and certified."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Finishes",
+                    "text": "Tiles, tops and paint."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Final clean",
+                    "text": "Ready to cook in."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "extensions",
+        "title": "Extensions",
+        "slug": "extensions",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a free quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "Extensions",
+                "text": "More room without moving — plans, approvals and the build.",
+                "primaryLabel": "Get a free quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Fixed price"
+                  },
+                  {
+                    "text": "Weekly photo updates"
+                  },
+                  {
+                    "text": "5-year guarantee"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-builder-renovations/facade-1600.webp",
+                    "alt": "A house with a new stoep and painted facade"
                   }
                 ],
                 "autoplay": false,
@@ -882,24 +650,139 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Step by step",
+                "heading": "From idea to keys",
                 "intro": "",
                 "items": [
                   {
                     "title": "Site visit",
-                    "text": "Free, within a week."
+                    "text": "Free."
                   },
                   {
-                    "title": "Fixed-price quote",
-                    "text": "Itemised, in writing."
+                    "title": "Plans",
+                    "text": "Drawn by our architect."
                   },
                   {
-                    "title": "Programme",
-                    "text": "Week by week, shared with you."
+                    "title": "Approval",
+                    "text": "We submit to the council."
                   },
                   {
-                    "title": "Friday updates",
-                    "text": "Photos and next week’s plan."
+                    "title": "Build",
+                    "text": "With weekly photos."
+                  },
+                  {
+                    "title": "Handover",
+                    "text": "With your guarantee."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "team",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Our own team, start to finish",
+                "text": "Foundations, brickwork, roofing and finishes by the same crew — no handovers between strangers.",
+                "image": "/images/templates/trades-builder-renovations/team-1600.webp",
+                "imageAlt": "The team on site",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "how-we-work",
+        "title": "How we work",
+        "slug": "how-we-work",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get a free quote",
+                "buttonHref": "/quote",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "ledger",
+                "heading": "How we work",
+                "text": "Week by week, with no surprises.",
+                "primaryLabel": "Get a free quote",
+                "primaryHref": "/quote",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Fixed price"
+                  },
+                  {
+                    "text": "Weekly photo updates"
+                  },
+                  {
+                    "text": "5-year guarantee"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-builder-renovations/planning-1600.webp",
+                    "alt": "Two builders checking the plans"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "weeks",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Your project, step by step",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Free site visit",
+                    "text": "We measure and listen."
+                  },
+                  {
+                    "title": "Fixed quote",
+                    "text": "Itemised, within five days."
+                  },
+                  {
+                    "title": "Plan",
+                    "text": "A start date and a weekly timeline."
+                  },
+                  {
+                    "title": "Build",
+                    "text": "Photos every Friday on WhatsApp."
+                  },
+                  {
+                    "title": "Handover",
+                    "text": "Snag list, final clean, guarantee."
                   }
                 ]
               }
@@ -910,7 +793,7 @@
               "version": 1,
               "props": {
                 "heading": "Payments",
-                "text": "A 10% deposit secures your start date. After that you pay at agreed milestones — foundations, wall plate, roof, finishes — and never ahead of the work."
+                "text": "A 20% deposit books your start date. The rest is paid in stages as each part of the work is signed off by you — never upfront for work not yet done."
               }
             },
             {
@@ -919,7 +802,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
               }
             }
           ]
@@ -940,7 +823,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a site visit",
+                "buttonLabel": "Get a free quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -951,28 +834,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "poster",
-                "heading": "About us",
-                "text": "A family building firm in Centurion since 2008.",
-                "primaryLabel": "Book a site visit",
+                "layout": "ledger",
+                "heading": "About {{business}}",
+                "text": "A Durban building company since 2009.",
+                "primaryLabel": "Get a free quote",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "NHBRC registered"
+                    "text": "Fixed price"
                   },
                   {
-                    "text": "Fixed-price quotes"
+                    "text": "Weekly photo updates"
                   },
                   {
-                    "text": "5-year workmanship guarantee"
+                    "text": "5-year guarantee"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/trades-builder-renovations/tools-1600.webp",
-                    "alt": "A builder holding his tools"
+                    "src": "/images/templates/trades-builder-renovations/crew-1600.webp",
+                    "alt": "The crew on site"
                   }
                 ],
                 "autoplay": false,
@@ -985,36 +868,49 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "I started as a bricklayer on my uncle’s sites. Now I run fifteen builders who have worked together for years — and I still visit every site every week.",
-                "signature": "Sipho Khanyile, founder",
+                "text": "We started as two brothers with a bakkie and a cement mixer. Today we run three crews — and still visit every site ourselves.",
+                "signature": "Sibusiso & Themba Ndlovu, founders",
                 "linkLabel": "",
                 "linkHref": ""
               }
             },
             {
-              "id": "accreditations",
-              "type": "Accreditations",
+              "id": "team",
+              "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Registered",
+                "heading": "On site",
                 "intro": "",
-                "items": [
+                "images": [
                   {
-                    "name": "NHBRC",
-                    "logo": "",
-                    "detail": "Registered home builder"
+                    "src": "/images/templates/trades-builder-renovations/crew-1600.webp",
+                    "alt": "The crew on site"
                   },
                   {
-                    "name": "CIDB",
-                    "logo": "",
-                    "detail": "Grade 4 GB"
+                    "src": "/images/templates/trades-builder-renovations/team-1600.webp",
+                    "alt": "The team on site"
                   },
                   {
-                    "name": "Master Builders",
-                    "logo": "",
-                    "detail": "Member, North"
+                    "src": "/images/templates/trades-builder-renovations/foreman-1600.webp",
+                    "alt": "The site foreman on site"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/tools-1600.webp",
+                    "alt": "A builder on the tools"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/bricks-1600.webp",
+                    "alt": "Materials stacked on site"
+                  },
+                  {
+                    "src": "/images/templates/trades-builder-renovations/ceiling-1600.webp",
+                    "alt": "Plastering a new ceiling"
                   }
-                ]
+                ],
+                "layout": "strip",
+                "kicker": "Team",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -1023,7 +919,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
               }
             }
           ]
@@ -1044,7 +940,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a site visit",
+                "buttonLabel": "Get a free quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -1055,28 +951,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "poster",
+                "layout": "ledger",
                 "heading": "FAQs",
-                "text": "Plans, council, payments and guarantees.",
-                "primaryLabel": "Book a site visit",
+                "text": "Site visits, quotes, payments and timelines.",
+                "primaryLabel": "Get a free quote",
                 "primaryHref": "/quote",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "NHBRC registered"
+                    "text": "Fixed price"
                   },
                   {
-                    "text": "Fixed-price quotes"
+                    "text": "Weekly photo updates"
                   },
                   {
-                    "text": "5-year workmanship guarantee"
+                    "text": "5-year guarantee"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/trades-builder-renovations/bricks-1600.webp",
-                    "alt": "Bricks and materials ready on site"
+                    "src": "/images/templates/trades-builder-renovations/gutted-1600.webp",
+                    "alt": "A room stripped back with ladders, ready for work"
                   }
                 ],
                 "autoplay": false,
@@ -1091,28 +987,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Are you NHBRC registered?",
-                    "answer": "Yes."
+                    "question": "Is the site visit free?",
+                    "answer": "Yes, with no obligation."
                   },
                   {
-                    "question": "Do you draw plans?",
-                    "answer": "Yes, with council submission."
+                    "question": "Will the price change?",
+                    "answer": "Only if you change the plan."
                   },
                   {
-                    "question": "How long does an extension take?",
-                    "answer": "10 to 16 weeks."
+                    "question": "How long does a kitchen take?",
+                    "answer": "Usually four to six weeks."
                   },
                   {
-                    "question": "Do I need to move out?",
-                    "answer": "Not usually, except for kitchens."
+                    "question": "Do you need plans?",
+                    "answer": "For extensions, yes — we arrange them."
                   },
                   {
-                    "question": "What guarantee do you give?",
-                    "answer": "5 years on workmanship."
+                    "question": "Can I track progress?",
+                    "answer": "Weekly photos on WhatsApp, and your job page online."
                   },
                   {
-                    "question": "Do you work outside Centurion?",
-                    "answer": "Pretoria and Midrand."
+                    "question": "What’s the guarantee?",
+                    "answer": "Five years on workmanship, in writing."
                   }
                 ]
               }
@@ -1123,7 +1019,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
               }
             }
           ]
@@ -1131,7 +1027,7 @@
       },
       {
         "key": "quote",
-        "title": "Site visit",
+        "title": "Free quote",
         "slug": "quote",
         "is_home": false,
         "seo_title": null,
@@ -1144,7 +1040,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a site visit",
+                "buttonLabel": "Get a free quote",
                 "buttonHref": "/quote",
                 "sticky": true,
                 "mobileBar": true
@@ -1155,36 +1051,33 @@
               "type": "QuoteForm",
               "version": 1,
               "props": {
-                "heading": "Book a site visit",
-                "intro": "Tell us about the project — we’ll visit within a week.",
+                "heading": "Tell us about your project",
+                "intro": "Answer a few quick questions — we call within one working day to book a free site visit.",
                 "services": [
+                  {
+                    "name": "Kitchen"
+                  },
+                  {
+                    "name": "Bathroom"
+                  },
                   {
                     "name": "Extension"
                   },
                   {
-                    "name": "Second storey"
+                    "name": "Whole home"
                   },
                   {
-                    "name": "Kitchen or bathroom"
+                    "name": "Roof & waterproofing"
                   },
                   {
-                    "name": "New home"
-                  },
-                  {
-                    "name": "Other"
+                    "name": "Something else"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Book my visit",
+                "detailsLabel": "What are you planning?",
+                "submitLabel": "Get my free quote",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
-                  {
-                    "label": "Street address",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
                   {
                     "label": "Suburb",
                     "type": "short",
@@ -1192,14 +1085,26 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Do you have plans?",
-                    "type": "yesno",
+                    "label": "Street address",
+                    "type": "short",
                     "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Budget",
+                    "type": "choice",
+                    "choices": "Under R100 000, R100 000–R300 000, R300 000–R700 000, Over R700 000",
                     "required": "no"
                   },
                   {
-                    "label": "Rough budget",
-                    "type": "short",
+                    "label": "When would you like to start?",
+                    "type": "choice",
+                    "choices": "As soon as possible, In 1–3 months, Later this year",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Photos or plans",
+                    "type": "file",
                     "choices": "",
                     "required": "no"
                   }
@@ -1211,8 +1116,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Talk to us",
-                "intro": "WhatsApp for quick questions.",
+                "heading": "Rather talk?",
+                "intro": "Call or WhatsApp — we answer during office hours.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -1225,7 +1130,7 @@
               "version": 1,
               "props": {
                 "layout": "signature",
-                "text": "Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday."
+                "text": "Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates."
               }
             }
           ]
@@ -1233,160 +1138,121 @@
       }
     ],
     "sample": {
-      "business": "Khanyisa Builders",
-      "place": "Centurion",
+      "business": "Stone & Beam",
+      "place": "Durban",
       "blocks": {
-        "home:services": {
+        "home:projects": {
           "items": [
             {
-              "title": "Extensions & second storeys",
-              "text": "More room without moving house.",
-              "image": "/images/templates/trades-builder-renovations/scaffold-1600.webp",
-              "imageAlt": "Digging the foundation trench for an extension",
-              "price": 480000,
-              "linkHref": "/extensions"
+              "title": "Open-plan kitchen, Umhlanga",
+              "text": "Walls out, island in — six weeks.",
+              "image": "/images/templates/trades-builder-renovations/island-1600.webp",
+              "imageAlt": "A kitchen with an island and stools",
+              "price": 28000000,
+              "linkHref": "/projects"
             },
             {
-              "title": "Kitchens & bathrooms",
-              "text": "Gutted, rebuilt and tiled in four weeks.",
-              "image": "/images/templates/trades-builder-renovations/kitchen-1600.webp",
-              "imageAlt": "A finished kitchen with wooden floors and white cabinets",
-              "price": 8500000,
-              "linkHref": "/renovations"
+              "title": "Kitchen & dining, Berea",
+              "text": "New layout and timber floors — five weeks.",
+              "image": "/images/templates/trades-builder-renovations/dining-1600.webp",
+              "imageAlt": "An open dining room with timber floors",
+              "price": 0,
+              "linkHref": "/projects"
             },
             {
-              "title": "New homes",
-              "text": "From plans to keys, NHBRC enrolled.",
-              "image": "/images/templates/trades-builder-renovations/foundation-1600.webp",
-              "imageAlt": "Laying the first courses of brick on a foundation",
-              "price": 720000,
-              "linkHref": "/new-homes"
+              "title": "Lounge refit, Ballito",
+              "text": "Bigger windows, new ceiling — three weeks.",
+              "image": "/images/templates/trades-builder-renovations/lounge-1600.webp",
+              "imageAlt": "A bright lounge with big windows",
+              "price": 0,
+              "linkHref": "/projects"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "A double-storey extension in 14 weeks, on budget, and they swept the site every Friday.",
-              "name": "The Mokoenas",
-              "detail": "Extension, Eldoraigne",
+              "quote": "Finished a week early and exactly on the quote. The Friday photos meant we never had to chase.",
+              "name": "Priya & Dev",
+              "detail": "Umhlanga · Kitchen",
               "rating": 5
             },
             {
-              "quote": "Our kitchen was gutted on Monday and cooked in four weeks later.",
-              "name": "Priya S.",
-              "detail": "Kitchen, Midstream",
+              "quote": "They found rot behind the wall, showed us photos and a price, and waited for our yes. Honest people.",
+              "name": "Mark T.",
+              "detail": "Berea · Bathroom",
               "rating": 5
             },
             {
-              "quote": "Honest about what we didn’t need. That’s rare.",
-              "name": "Jacques B.",
-              "detail": "New home, Irene",
+              "quote": "The extension looks like it was always there.",
+              "name": "Zanele N.",
+              "detail": "Westville · Extension",
               "rating": 5
             }
           ],
           "real": "yes"
         },
         "home:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
-        },
-        "extensions:prices": {
-          "items": [
-            {
-              "name": "Ground-floor extension",
-              "description": "Per m², finished.",
-              "duration": "",
-              "price": 980000,
-              "from": true
-            },
-            {
-              "name": "Second storey",
-              "description": "Per m², finished.",
-              "duration": "",
-              "price": 1250000,
-              "from": true
-            },
-            {
-              "name": "Garage conversion",
-              "description": "Into a room, from.",
-              "duration": "",
-              "price": 8500000,
-              "from": true
-            },
-            {
-              "name": "Covered patio",
-              "description": "Per m², from.",
-              "duration": "",
-              "price": 480000,
-              "from": true
-            }
-          ]
-        },
-        "extensions:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
-        },
-        "renovations:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
-        },
-        "new-homes:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
         },
         "projects:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
         },
-        "process:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
+        "kitchens:footer": {
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
+        },
+        "extensions:footer": {
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
+        },
+        "how-we-work:footer": {
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
         },
         "about:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
         },
         "faqs:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
         },
         "quote:contact": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "071 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": ""
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za"
         },
         "quote:footer": {
-          "address": "Unit 9, 14 Lenchen Avenue North, Centurion",
-          "phone": "012 000 0034",
-          "whatsapp": "071 000 0034",
-          "email": "projects@khanyisabuilders.co.za",
-          "hours": "Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00"
+          "address": "Umgeni Road, Durban",
+          "phone": "031 000 0434",
+          "whatsapp": "078 000 0434",
+          "email": "projects@stoneandbeam.co.za",
+          "hours": "Mon–Fri 07:30–17:00\nSat site visits by appointment"
         }
       }
     }

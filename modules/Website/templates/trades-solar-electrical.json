@@ -1,23 +1,23 @@
 {
   "category": "trades-home",
   "key": "trades-solar-electrical",
-  "name": "Solar & electrical",
-  "position": 1,
-  "description": "Signature blueprint: a solar and backup-power installer — the words on a drafting grid with a spec sheet, systems with prices, how it works, finance, maintenance and a free site assessment.",
+  "name": "Solar & backup power",
+  "position": 3,
+  "description": "Solar and backup power: the promise beside an install with reassurance cards, packages with installed prices and monthly finance, how it works, what’s in every install, track my job and a free site assessment.",
   "definition": {
     "branding": {
       "primary": "#14532D",
       "secondary": "#EAB308",
-      "font_pairing": "office",
+      "font_pairing": "clean",
       "corners": "soft",
       "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Systems & prices",
+          "label": "Packages",
           "type": "page",
-          "page": "systems"
+          "page": "packages"
         },
         {
           "label": "How it works",
@@ -30,29 +30,34 @@
           "page": "business"
         },
         {
-          "label": "Finance",
+          "label": "Service",
           "type": "page",
-          "page": "finance"
+          "page": "service"
         },
         {
-          "label": "Maintenance",
+          "label": "About",
           "type": "page",
-          "page": "maintenance"
+          "page": "about"
+        },
+        {
+          "label": "Free assessment",
+          "type": "page",
+          "page": "assessment"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Packages",
+          "type": "page",
+          "page": "packages"
         },
         {
           "label": "FAQs",
           "type": "page",
           "page": "faqs"
-        }
-      ],
-      "footer": [
-        {
-          "label": "Track my job",
-          "type": "link",
-          "href": "/track"
         },
         {
-          "label": "Site assessment",
+          "label": "Free assessment",
           "type": "page",
           "page": "assessment"
         },
@@ -79,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Solar and backup power installer — inverters, batteries and panels | {{business}}",
-        "seo_description": "Solar, inverters and batteries designed around your usage, from R65,000 installed with COC and SSEG registration. Free site assessment.",
+        "seo_title": "Solar and battery backup installers — {{business}}",
+        "seo_description": "Solar panels and battery backup for homes and businesses. Accredited installers, COC included, finance available.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -89,7 +94,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Free site assessment",
+                "buttonLabel": "Get my quote",
                 "buttonHref": "/assessment",
                 "sticky": true,
                 "mobileBar": true
@@ -101,7 +106,7 @@
               "version": 1,
               "props": {
                 "text": "",
-                "linkLabel": "Book now",
+                "linkLabel": "Book yours",
                 "linkHref": "/assessment",
                 "starts": "",
                 "ends": ""
@@ -112,101 +117,73 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "blueprint",
-                "heading": "Keep the lights on. Cut the bill.",
-                "text": "Solar, inverters and batteries designed around how your home actually uses power — installed by our own team, certified and registered with the City.",
-                "primaryLabel": "Free site assessment",
+                "layout": "care",
+                "heading": "Keep the lights on and cut your bill.",
+                "text": "Solar and battery backup for homes and small businesses in Gauteng. Accredited installers, tier-1 panels, and finance available.",
+                "primaryLabel": "Get my quote",
                 "primaryHref": "/assessment",
-                "secondaryLabel": "See systems & prices",
-                "secondaryHref": "/systems",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages",
                 "facts": [
                   {
-                    "text": "From R65,000 for a 5 kW backup system"
+                    "text": "Accredited installers, COC included"
                   },
                   {
-                    "text": "Tier-1 panels, 10-year battery warranty"
+                    "text": "Battery warranty in writing"
                   },
                   {
-                    "text": "COC and SSEG registration included"
+                    "text": "Most homes installed in a day"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/trades-solar-electrical/hero-1600.webp",
-                    "alt": "An installer fixing a panel on a rooftop"
+                    "alt": "Installers fitting solar panels on a roof"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Solar & backup power · Pretoria East"
+                "kicker": "Solar · Batteries · Backup — Gauteng"
               }
             },
             {
-              "id": "systems",
+              "id": "packages",
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Systems & prices",
-                "intro": "Installed prices including VAT, COC and SSEG registration; your quote follows the site assessment.",
+                "heading": "Pick a package, or let us size it for you.",
+                "intro": "Installed prices including VAT, COC and a free follow-up check after three months. Final price after a free site assessment.",
                 "items": [
                   {
-                    "name": "Backup essentials",
+                    "name": "Backup Lite",
                     "price": 0,
                     "from": false,
-                    "inclusions": "5 kW inverter, 5 kWh battery\nLights, Wi-Fi, TV, fridge\nNo panels — add later",
+                    "inclusions": "Lights, Wi-Fi, TV and laptops\n3 kW inverter\n5 kWh lithium battery\nPanel-ready for later",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Get a quote",
+                    "buttonLabel": "Choose Backup Lite",
                     "buttonHref": "/assessment"
                   },
                   {
-                    "name": "Home hybrid",
+                    "name": "Home Solar",
                     "price": 0,
                     "from": false,
-                    "inclusions": "8 kW inverter, 10 kWh battery\n10 panels (5.5 kWp)\nMost of the house, day and night",
+                    "inclusions": "Most family homes\n5 kW inverter\n10 kWh lithium battery\n8 × 550 W panels\nApp to track savings",
                     "validUntil": "",
                     "highlight": true,
-                    "buttonLabel": "Get a quote",
+                    "buttonLabel": "Choose Home Solar",
                     "buttonHref": "/assessment"
                   },
                   {
-                    "name": "Business",
+                    "name": "Business Pro",
                     "price": 0,
                     "from": false,
-                    "inclusions": "From 15 kW three-phase\nPanels sized to your bill\nFinance available",
+                    "inclusions": "Shops, salons and offices\n8 kW inverter\n15 kWh lithium battery\n14 × 550 W panels",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Get a quote",
-                    "buttonHref": "/business"
+                    "buttonLabel": "Choose Business Pro",
+                    "buttonHref": "/assessment"
                   }
                 ]
-              }
-            },
-            {
-              "id": "why",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "Why {{business}}",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "award",
-                    "title": "Designed, not guessed",
-                    "text": "Sized from your real usage."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Certified",
-                    "text": "COC and SSEG registration on every install."
-                  },
-                  {
-                    "icon": "wallet",
-                    "title": "Finance",
-                    "text": "From R1,650 a month over five years."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "Good to know"
               }
             },
             {
@@ -214,24 +191,24 @@
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "From assessment to switch-on",
+                "heading": "From quote to power in a week",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Assessment",
-                    "text": "We look at your roof, DB and bills."
+                    "title": "Free site assessment",
+                    "text": "We check your roof, DB board and bills."
                   },
                   {
-                    "title": "Design & quote",
-                    "text": "A system sized to your usage."
+                    "title": "Your design",
+                    "text": "A system sized to what must keep running."
                   },
                   {
-                    "title": "Install",
-                    "text": "One to two days for most homes."
+                    "title": "Installed in a day",
+                    "text": "Most homes, with a COC."
                   },
                   {
-                    "title": "Monitor",
-                    "text": "Your system on your phone."
+                    "title": "Track your savings",
+                    "text": "On the app, from day one."
                   }
                 ]
               }
@@ -241,44 +218,74 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Our own installers, start to finish",
-                "text": "We don’t sub-contract. The same team that designs your system mounts the panels, wires the inverter and registers it with the City — and comes back for the six-month check.",
-                "image": "/images/templates/trades-solar-electrical/array-1600.webp",
-                "imageAlt": "Installing a row of panels",
+                "heading": "Installed properly, by our own team",
+                "text": "Accredited electricians, neat cabling, a new DB board where it’s needed and a COC on handover. We never subcontract — the team that quotes is the team that installs.",
+                "image": "/images/templates/trades-solar-electrical/engineers-1600.webp",
+                "imageAlt": "Engineers testing the system",
                 "imageSide": "left",
                 "buttonLabel": "How it works",
                 "buttonHref": "/how-it-works",
                 "layout": "overlap",
                 "kicker": "Installation",
                 "image2": "/images/templates/trades-solar-electrical/board-1600.webp",
-                "image2Alt": "A neatly wired distribution board"
+                "image2Alt": "A neat new DB board"
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
+              "id": "every",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Since 2017",
-                "note": "",
+                "heading": "In every install",
+                "intro": "",
                 "items": [
                   {
-                    "value": "1,400+",
-                    "label": "systems installed"
+                    "icon": "shield",
+                    "title": "COC included",
+                    "text": "Signed off by an accredited electrician."
                   },
                   {
-                    "value": "9 MW",
-                    "label": "of panels on Pretoria roofs"
+                    "icon": "award",
+                    "title": "Tier-1 panels",
+                    "text": "From manufacturers with a track record."
                   },
                   {
-                    "value": "4.9",
-                    "label": "Google rating"
+                    "icon": "clock",
+                    "title": "Follow-up check",
+                    "text": "Free, three months after install."
                   },
                   {
-                    "value": "48 h",
-                    "label": "average fault response"
+                    "icon": "phone",
+                    "title": "App monitoring",
+                    "text": "See what you generate and save."
+                  },
+                  {
+                    "icon": "wallet",
+                    "title": "Finance available",
+                    "text": "Monthly options through our partners."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Insurance letter",
+                    "text": "For your insurer, on handover."
                   }
-                ]
+                ],
+                "layout": "numbered",
+                "kicker": "Included"
+              }
+            },
+            {
+              "id": "track",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Track your job.",
+                "text": "Enter your job number to see where we are, approve the quote line by line and see photos of the work — no phone calls needed.",
+                "buttonLabel": "Track my job",
+                "buttonHref": "/track",
+                "kicker": "Install booked?",
+                "image": "/images/templates/trades-solar-electrical/service-1600.webp",
+                "imageAlt": "A technician servicing an installation"
               }
             },
             {
@@ -289,47 +296,8 @@
                 "heading": "Customers say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "spotlight",
+                "layout": "cards",
                 "kicker": "Reviews"
-              }
-            },
-            {
-              "id": "installs",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Recent installs",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/trades-solar-electrical/red-1600.webp",
-                    "alt": "Panels on a red tiled roof"
-                  },
-                  {
-                    "src": "/images/templates/trades-solar-electrical/team-1600.webp",
-                    "alt": "Our team on a large rooftop install"
-                  },
-                  {
-                    "src": "/images/templates/trades-solar-electrical/rooftop-1600.webp",
-                    "alt": "Panels going up on a house roof"
-                  },
-                  {
-                    "src": "/images/templates/trades-solar-electrical/carry-1600.webp",
-                    "alt": "Carrying a panel across the roof"
-                  },
-                  {
-                    "src": "/images/templates/trades-solar-electrical/service-1600.webp",
-                    "alt": "Servicing panels on a sunny day"
-                  },
-                  {
-                    "src": "/images/templates/trades-solar-electrical/mount-1600.webp",
-                    "alt": "Mounting a panel on the rails"
-                  }
-                ],
-                "layout": "strip",
-                "kicker": "Gallery",
-                "linkLabel": "",
-                "linkHref": ""
               }
             },
             {
@@ -337,26 +305,43 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Good to know",
                 "items": [
                   {
-                    "question": "Do I need panels for backup?",
-                    "answer": "No — start with an inverter and battery, add panels later."
+                    "question": "Do I need panels, or just a battery?",
+                    "answer": "A battery alone keeps you running; panels cut your bill too. We’ll show you both."
                   },
                   {
-                    "question": "Is registration needed?",
-                    "answer": "Yes, with the City of Tshwane; we do it for you."
+                    "question": "Is finance available?",
+                    "answer": "Yes, through our partners, with monthly options."
                   },
                   {
-                    "question": "What about hail?",
-                    "answer": "Tier-1 panels are hail-rated; we also add them to your insurance schedule."
+                    "question": "Do you register the system?",
+                    "answer": "Yes, with your municipality where required."
                   }
                 ],
                 "layout": "split",
-                "kicker": "Good to know",
-                "intro": "Panels, registration and hail.",
+                "kicker": "Questions",
+                "intro": "Batteries, panels, finance and registration.",
                 "linkLabel": "All questions",
                 "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Find out what you could save.",
+                "text": "Book a free site assessment — we’ll design a system for what must keep running.",
+                "buttonLabel": "Get my quote",
+                "buttonHref": "/assessment",
+                "layout": "photo",
+                "kicker": "Free assessment",
+                "image": "/images/templates/trades-solar-electrical/rooftop-1600.webp",
+                "imageAlt": "A home with solar panels on the roof",
+                "secondaryLabel": "See packages",
+                "secondaryHref": "/packages"
               }
             },
             {
@@ -365,16 +350,16 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
               }
             }
           ]
         }
       },
       {
-        "key": "systems",
-        "title": "Systems & prices",
-        "slug": "systems",
+        "key": "packages",
+        "title": "Packages",
+        "slug": "packages",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -386,7 +371,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Free site assessment",
+                "buttonLabel": "Get my quote",
                 "buttonHref": "/assessment",
                 "sticky": true,
                 "mobileBar": true
@@ -397,28 +382,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "blueprint",
-                "heading": "Systems & prices",
-                "text": "Three starting points — every system is sized to your home.",
-                "primaryLabel": "Free site assessment",
+                "layout": "care",
+                "heading": "Packages",
+                "text": "Three starting points — sized for you after a free assessment.",
+                "primaryLabel": "Get my quote",
                 "primaryHref": "/assessment",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "From R65,000 for a 5 kW backup system"
+                    "text": "Accredited installers"
                   },
                   {
-                    "text": "Tier-1 panels, 10-year battery warranty"
+                    "text": "COC included"
                   },
                   {
-                    "text": "COC and SSEG registration included"
+                    "text": "Finance available"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/trades-solar-electrical/rooftop-1600.webp",
-                    "alt": "Panels going up on a house roof"
+                    "src": "/images/templates/trades-solar-electrical/array-1600.webp",
+                    "alt": "A rooftop solar array in the sun"
                   }
                 ],
                 "autoplay": false,
@@ -426,53 +411,53 @@
               }
             },
             {
-              "id": "systems",
+              "id": "packages",
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Choose a starting point",
-                "intro": "",
+                "heading": "Packages",
+                "intro": "Installed prices including VAT and COC.",
                 "items": [
                   {
-                    "name": "Backup essentials",
+                    "name": "Backup Lite",
                     "price": 0,
                     "from": false,
-                    "inclusions": "5 kW inverter\n5 kWh battery",
+                    "inclusions": "Lights, Wi-Fi, TV and laptops\n3 kW inverter\n5 kWh lithium battery",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Get a quote",
+                    "buttonLabel": "Choose Backup Lite",
                     "buttonHref": "/assessment"
                   },
                   {
-                    "name": "Home hybrid",
+                    "name": "Home Solar",
                     "price": 0,
                     "from": false,
-                    "inclusions": "8 kW inverter\n10 kWh battery\n10 panels",
+                    "inclusions": "Most family homes\n5 kW inverter\n10 kWh battery\n8 × 550 W panels",
                     "validUntil": "",
                     "highlight": true,
-                    "buttonLabel": "Get a quote",
+                    "buttonLabel": "Choose Home Solar",
                     "buttonHref": "/assessment"
                   },
                   {
-                    "name": "Whole home",
+                    "name": "Business Pro",
                     "price": 0,
                     "from": false,
-                    "inclusions": "12 kW inverter\n15 kWh battery\n16 panels",
+                    "inclusions": "Shops and offices\n8 kW inverter\n15 kWh battery\n14 × 550 W panels",
                     "validUntil": "",
                     "highlight": false,
-                    "buttonLabel": "Get a quote",
+                    "buttonLabel": "Choose Business Pro",
                     "buttonHref": "/assessment"
                   }
                 ]
               }
             },
             {
-              "id": "included",
+              "id": "size",
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Every installation includes",
-                "text": "Tier-1 panels and mounting, the inverter and battery, all cabling and protection, a certificate of compliance, SSEG registration with the City, app monitoring and a six-month check."
+                "heading": "Not sure which?",
+                "text": "Tell us your monthly bill and what must keep running in an outage — we’ll suggest a size, and confirm it at your free site assessment."
               }
             },
             {
@@ -481,7 +466,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
               }
             }
           ]
@@ -502,7 +487,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Free site assessment",
+                "buttonLabel": "Get my quote",
                 "buttonHref": "/assessment",
                 "sticky": true,
                 "mobileBar": true
@@ -513,28 +498,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "blueprint",
+                "layout": "care",
                 "heading": "How it works",
-                "text": "Assessment, design, install and monitoring — by one team.",
-                "primaryLabel": "Free site assessment",
+                "text": "From a free assessment to power in about a week.",
+                "primaryLabel": "Get my quote",
                 "primaryHref": "/assessment",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "From R65,000 for a 5 kW backup system"
+                    "text": "Accredited installers"
                   },
                   {
-                    "text": "Tier-1 panels, 10-year battery warranty"
+                    "text": "COC included"
                   },
                   {
-                    "text": "COC and SSEG registration included"
+                    "text": "Finance available"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/trades-solar-electrical/check-1600.webp",
-                    "alt": "Checking the wiring under a panel"
+                    "src": "/images/templates/trades-solar-electrical/survey-1600.webp",
+                    "alt": "Two engineers checking a site"
                   }
                 ],
                 "autoplay": false,
@@ -551,33 +536,37 @@
                 "items": [
                   {
                     "title": "Assessment",
-                    "text": "Roof, DB board and twelve months of bills."
+                    "text": "Roof, DB board and bills — free."
                   },
                   {
-                    "title": "Design",
-                    "text": "A system sized to your usage."
+                    "title": "Design & quote",
+                    "text": "Within three working days."
                   },
                   {
                     "title": "Install",
-                    "text": "One to two days."
+                    "text": "Usually one day."
                   },
                   {
-                    "title": "Registration",
-                    "text": "COC and SSEG, done for you."
+                    "title": "Handover",
+                    "text": "COC, app set-up and insurance letter."
+                  },
+                  {
+                    "title": "Follow-up",
+                    "text": "A free check after three months."
                   }
                 ]
               }
             },
             {
-              "id": "monitor",
+              "id": "safety",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Your system on your phone",
-                "text": "Every system comes with monitoring, so you can see what your panels are producing, how full the battery is and what the house is using — live.",
-                "image": "/images/templates/trades-solar-electrical/service-1600.webp",
-                "imageAlt": "Servicing panels on a sunny day",
-                "imageSide": "left",
+                "heading": "Safety first",
+                "text": "Harnesses on every roof, isolators fitted, and every connection tested before we switch on.",
+                "image": "/images/templates/trades-solar-electrical/ppe-1600.webp",
+                "imageAlt": "An installer in safety gear on the roof",
+                "imageSide": "right",
                 "buttonLabel": "",
                 "buttonHref": ""
               }
@@ -588,7 +577,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
               }
             }
           ]
@@ -596,7 +585,7 @@
       },
       {
         "key": "business",
-        "title": "For business",
+        "title": "Business",
         "slug": "business",
         "is_home": false,
         "seo_title": null,
@@ -609,7 +598,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Free site assessment",
+                "buttonLabel": "Get my quote",
                 "buttonHref": "/assessment",
                 "sticky": true,
                 "mobileBar": true
@@ -620,32 +609,46 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "blueprint",
+                "layout": "care",
                 "heading": "Solar for business",
-                "text": "Shops, offices and farms — sized to your bill, with finance.",
-                "primaryLabel": "Book an assessment",
+                "text": "Stay open through outages, and cut your daytime bill.",
+                "primaryLabel": "Get my quote",
                 "primaryHref": "/assessment",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "From R65,000 for a 5 kW backup system"
+                    "text": "Accredited installers"
                   },
                   {
-                    "text": "Tier-1 panels, 10-year battery warranty"
+                    "text": "COC included"
                   },
                   {
-                    "text": "COC and SSEG registration included"
+                    "text": "Finance available"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/trades-solar-electrical/team-1600.webp",
-                    "alt": "Our team on a large rooftop install"
+                    "alt": "Installers on a business roof"
                   }
                 ],
                 "autoplay": false,
                 "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "why",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Built for daytime use",
+                "text": "Shops, salons and offices use most power when the sun is up — the best fit for solar. We size it to your trading hours.",
+                "image": "/images/templates/trades-solar-electrical/team-1600.webp",
+                "imageAlt": "Installers on a business roof",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -653,30 +656,214 @@
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "For business",
+                "heading": "For businesses",
                 "intro": "",
                 "items": [
                   {
+                    "icon": "clock",
+                    "title": "No lost trading",
+                    "text": "Tills, Wi-Fi and lights stay on."
+                  },
+                  {
                     "icon": "wallet",
-                    "title": "Tax incentive",
-                    "text": "Section 12B allowances on renewable energy."
+                    "title": "Tax benefits",
+                    "text": "Ask your accountant about allowances."
+                  },
+                  {
+                    "icon": "phone",
+                    "title": "Monitoring",
+                    "text": "See usage by the hour."
                   },
                   {
                     "icon": "calendar",
-                    "title": "Finance",
-                    "text": "Rent-to-own over five years."
-                  },
-                  {
-                    "icon": "award",
-                    "title": "Three-phase",
-                    "text": "Up to 100 kW."
-                  },
-                  {
-                    "icon": "shield",
-                    "title": "Maintenance",
-                    "text": "Annual service contracts."
+                    "title": "Service plans",
+                    "text": "Annual checks and cleaning."
                   }
                 ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "service",
+        "title": "Service",
+        "slug": "service",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get my quote",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "Service & repairs",
+                "text": "Checks, cleaning and repairs — for our installs and others.",
+                "primaryLabel": "Get my quote",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Accredited installers"
+                  },
+                  {
+                    "text": "COC included"
+                  },
+                  {
+                    "text": "Finance available"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-solar-electrical/service-1600.webp",
+                    "alt": "A technician servicing an installation"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "plans",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Service plans",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Once-off check",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Inspection and report\nPanel clean\nFirmware update",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book a check",
+                    "buttonHref": "/assessment"
+                  },
+                  {
+                    "name": "Annual plan",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Two visits a year\nPanel cleaning\nPriority call-outs",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Choose annual",
+                    "buttonHref": "/assessment"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "others",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Installed by someone else?",
+                "text": "We service most inverter and battery brands. We’ll tell you honestly what’s working and what isn’t."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "About",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Get my quote",
+                "buttonHref": "/assessment",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "care",
+                "heading": "About SunSure",
+                "text": "Accredited installers in Gauteng since 2015.",
+                "primaryLabel": "Get my quote",
+                "primaryHref": "/assessment",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Accredited installers"
+                  },
+                  {
+                    "text": "COC included"
+                  },
+                  {
+                    "text": "Finance available"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/trades-solar-electrical/engineers-1600.webp",
+                    "alt": "Engineers testing the system"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We started installing geysers and DB boards, and moved to solar when our own customers asked for it. Today our own teams install every system — we never subcontract — and we come back after three months to check it.",
+                "signature": "Kabelo Mokoena, founder",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -684,26 +871,36 @@
               "type": "Gallery",
               "version": 1,
               "props": {
-                "heading": "Business installs",
+                "heading": "Recent installs",
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/trades-solar-electrical/team-1600.webp",
-                    "alt": "Our team on a large rooftop install"
-                  },
-                  {
-                    "src": "/images/templates/trades-solar-electrical/engineers-1600.webp",
-                    "alt": "Engineers testing the system"
+                    "src": "/images/templates/trades-solar-electrical/rooftop-1600.webp",
+                    "alt": "A home with solar panels on the roof"
                   },
                   {
                     "src": "/images/templates/trades-solar-electrical/red-1600.webp",
                     "alt": "Panels on a red tiled roof"
                   },
                   {
+                    "src": "/images/templates/trades-solar-electrical/array-1600.webp",
+                    "alt": "A rooftop solar array in the sun"
+                  },
+                  {
+                    "src": "/images/templates/trades-solar-electrical/mount-1600.webp",
+                    "alt": "Mounting panels on the rails"
+                  },
+                  {
+                    "src": "/images/templates/trades-solar-electrical/carry-1600.webp",
+                    "alt": "Carrying a panel across the roof"
+                  },
+                  {
                     "src": "/images/templates/trades-solar-electrical/cables-1600.webp",
-                    "alt": "Connecting cables on the roof"
+                    "alt": "Cables neatly run along a wall"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Installs"
               }
             },
             {
@@ -712,221 +909,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "finance",
-        "title": "Finance",
-        "slug": "finance",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Free site assessment",
-                "buttonHref": "/assessment",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "blueprint",
-                "heading": "Finance",
-                "text": "Pay monthly — often less than you save.",
-                "primaryLabel": "Free site assessment",
-                "primaryHref": "/assessment",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [
-                  {
-                    "text": "From R65,000 for a 5 kW backup system"
-                  },
-                  {
-                    "text": "Tier-1 panels, 10-year battery warranty"
-                  },
-                  {
-                    "text": "COC and SSEG registration included"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/trades-solar-electrical/tighten-1600.webp",
-                    "alt": "Tightening the panel clamps"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "monthly",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Monthly options",
-                "intro": "",
-                "note": "Subject to credit approval. Ask us for the full terms.",
-                "items": [
-                  {
-                    "name": "Backup essentials",
-                    "description": "Over 60 months.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Home hybrid",
-                    "description": "Over 60 months.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Whole home",
-                    "description": "Over 60 months.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "home-loan",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Adding it to your bond",
-                "text": "Many banks will add solar to your home loan at your bond rate. We provide the quote and paperwork your bank needs."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "maintenance",
-        "title": "Maintenance",
-        "slug": "maintenance",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Free site assessment",
-                "buttonHref": "/assessment",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "blueprint",
-                "heading": "Maintenance & repairs",
-                "text": "Six-month checks, panel cleaning and fault repairs — for any system.",
-                "primaryLabel": "Free site assessment",
-                "primaryHref": "/assessment",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [
-                  {
-                    "text": "From R65,000 for a 5 kW backup system"
-                  },
-                  {
-                    "text": "Tier-1 panels, 10-year battery warranty"
-                  },
-                  {
-                    "text": "COC and SSEG registration included"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/trades-solar-electrical/service-1600.webp",
-                    "alt": "Servicing panels on a sunny day"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "service",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Service prices",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Six-month check",
-                    "description": "Inverter, battery, wiring.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Panel cleaning",
-                    "description": "Up to 16 panels.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Fault call-out",
-                    "description": "First hour.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Battery health test",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
               }
             }
           ]
@@ -947,7 +930,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Free site assessment",
+                "buttonLabel": "Get my quote",
                 "buttonHref": "/assessment",
                 "sticky": true,
                 "mobileBar": true
@@ -958,28 +941,28 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "blueprint",
+                "layout": "care",
                 "heading": "FAQs",
-                "text": "Panels, batteries, registration and finance.",
-                "primaryLabel": "Free site assessment",
+                "text": "Batteries, panels, finance and warranties.",
+                "primaryLabel": "Get my quote",
                 "primaryHref": "/assessment",
                 "secondaryLabel": "",
                 "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "From R65,000 for a 5 kW backup system"
+                    "text": "Accredited installers"
                   },
                   {
-                    "text": "Tier-1 panels, 10-year battery warranty"
+                    "text": "COC included"
                   },
                   {
-                    "text": "COC and SSEG registration included"
+                    "text": "Finance available"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/trades-solar-electrical/ppe-1600.webp",
-                    "alt": "An installer in full safety gear"
+                    "src": "/images/templates/trades-solar-electrical/panel-1600.webp",
+                    "alt": "An installer lifting a panel into place"
                   }
                 ],
                 "autoplay": false,
@@ -994,28 +977,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "Do I need panels?",
-                    "answer": "Not for backup only."
-                  },
-                  {
-                    "question": "How long do batteries last?",
-                    "answer": "Ten years or 6,000 cycles."
-                  },
-                  {
-                    "question": "Is registration required?",
-                    "answer": "Yes — we handle it."
-                  },
-                  {
-                    "question": "Can I sell power back?",
-                    "answer": "In Tshwane, on approved systems."
-                  },
-                  {
                     "question": "How long does installation take?",
-                    "answer": "One to two days."
+                    "answer": "Most homes in one day."
                   },
                   {
-                    "question": "Do you service other brands?",
-                    "answer": "Yes."
+                    "question": "Do you include a COC?",
+                    "answer": "Always."
+                  },
+                  {
+                    "question": "Can I add panels later?",
+                    "answer": "Yes — Backup Lite is panel-ready."
+                  },
+                  {
+                    "question": "What warranties do I get?",
+                    "answer": "Manufacturer warranties on equipment, plus our workmanship guarantee."
+                  },
+                  {
+                    "question": "Is finance available?",
+                    "answer": "Yes, through our partners."
+                  },
+                  {
+                    "question": "Can I track my install?",
+                    "answer": "Yes — on our Track my job page with your job number."
                   }
                 ]
               }
@@ -1026,7 +1009,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
               }
             }
           ]
@@ -1034,7 +1017,7 @@
       },
       {
         "key": "assessment",
-        "title": "Site assessment",
+        "title": "Free assessment",
         "slug": "assessment",
         "is_home": false,
         "seo_title": null,
@@ -1047,7 +1030,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Free site assessment",
+                "buttonLabel": "Get my quote",
                 "buttonHref": "/assessment",
                 "sticky": true,
                 "mobileBar": true
@@ -1059,7 +1042,7 @@
               "version": 1,
               "props": {
                 "heading": "Book a free site assessment",
-                "intro": "We’ll look at your roof, DB board and bills — and send a design within a week.",
+                "intro": "We check your roof, DB board and bills — and send a design within three working days.",
                 "services": [
                   {
                     "name": "Backup only"
@@ -1074,17 +1057,11 @@
                     "name": "Service or repair"
                   }
                 ],
-                "detailsLabel": "Tell us more",
+                "detailsLabel": "Anything we should know?",
                 "submitLabel": "Book my assessment",
                 "leads": "yes",
                 "askNews": "yes",
                 "questions": [
-                  {
-                    "label": "Street address",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
                   {
                     "label": "Suburb",
                     "type": "short",
@@ -1092,13 +1069,25 @@
                     "required": "yes"
                   },
                   {
-                    "label": "Average monthly electricity bill",
+                    "label": "Street address",
                     "type": "short",
                     "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Monthly electricity bill",
+                    "type": "choice",
+                    "choices": "Under R1 000, R1 000–R2 500, R2 500–R5 000, Over R5 000",
                     "required": "no"
                   },
                   {
-                    "label": "A photo of your DB board",
+                    "label": "What must keep running?",
+                    "type": "choice",
+                    "choices": "Lights & Wi-Fi, Plus fridge & TV, The whole home",
+                    "required": "no"
+                  },
+                  {
+                    "label": "Photo of your DB board",
                     "type": "file",
                     "choices": "",
                     "required": "no"
@@ -1111,8 +1100,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Talk to an engineer",
-                "intro": "WhatsApp for quick questions.",
+                "heading": "Rather talk?",
+                "intro": "Call or WhatsApp during office hours.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -1125,7 +1114,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration."
+                "text": "Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available."
               }
             }
           ]
@@ -1134,220 +1123,187 @@
     ],
     "sample": {
       "business": "SunSure Solar",
-      "place": "Pretoria East",
+      "place": "Gauteng",
       "blocks": {
-        "home:systems": {
+        "home:packages": {
           "items": [
             {
-              "name": "Backup essentials",
-              "price": 6500000,
+              "name": "Backup Lite",
+              "price": 3890000,
               "from": false,
-              "inclusions": "5 kW inverter, 5 kWh battery\nLights, Wi-Fi, TV, fridge\nNo panels — add later",
+              "inclusions": "Lights, Wi-Fi, TV and laptops\n3 kW inverter\n5 kWh lithium battery\nPanel-ready for later",
               "validUntil": "",
               "highlight": false,
-              "buttonLabel": "Get a quote",
+              "buttonLabel": "Choose Backup Lite",
               "buttonHref": "/assessment"
             },
             {
-              "name": "Home hybrid",
-              "price": 16500000,
+              "name": "Home Solar",
+              "price": 8950000,
               "from": false,
-              "inclusions": "8 kW inverter, 10 kWh battery\n10 panels (5.5 kWp)\nMost of the house, day and night",
+              "inclusions": "Most family homes\n5 kW inverter\n10 kWh lithium battery\n8 × 550 W panels\nApp to track savings",
               "validUntil": "",
               "highlight": true,
-              "buttonLabel": "Get a quote",
+              "buttonLabel": "Choose Home Solar",
               "buttonHref": "/assessment"
             },
             {
-              "name": "Business",
-              "price": 32000000,
+              "name": "Business Pro",
+              "price": 16500000,
               "from": false,
-              "inclusions": "From 15 kW three-phase\nPanels sized to your bill\nFinance available",
+              "inclusions": "Shops, salons and offices\n8 kW inverter\n15 kWh lithium battery\n14 × 550 W panels",
               "validUntil": "",
               "highlight": false,
-              "buttonLabel": "Get a quote",
-              "buttonHref": "/business"
+              "buttonLabel": "Choose Business Pro",
+              "buttonHref": "/assessment"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "Our bill dropped from R4,800 to R900, and we haven’t noticed load-shedding in two years.",
-              "name": "The Pretoriuses",
-              "detail": "Home hybrid, Faerie Glen",
+              "quote": "Installed in a day, and we haven’t noticed load-shedding since.",
+              "name": "Neo M.",
+              "detail": "Midrand · Home Solar",
               "rating": 5
             },
             {
-              "quote": "They talked us out of a system we didn’t need. Honest people.",
-              "name": "Mpho K.",
-              "detail": "Backup essentials, Moreleta Park",
+              "quote": "They sized it honestly — we didn’t need the biggest system and they said so.",
+              "name": "Riaan V.",
+              "detail": "Centurion · Backup Lite",
               "rating": 5
             },
             {
-              "quote": "Our shop runs all day on the sun.",
-              "name": "Ravi N.",
-              "detail": "Business, Garsfontein",
+              "quote": "Our salon stays open through every outage now.",
+              "name": "Ayanda K.",
+              "detail": "Sandton · Business Pro",
               "rating": 5
             }
           ],
           "real": "yes"
         },
         "home:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
-        "systems:systems": {
+        "packages:packages": {
           "items": [
             {
-              "name": "Backup essentials",
-              "price": 6500000,
+              "name": "Backup Lite",
+              "price": 3890000,
               "from": false,
-              "inclusions": "5 kW inverter\n5 kWh battery",
+              "inclusions": "Lights, Wi-Fi, TV and laptops\n3 kW inverter\n5 kWh lithium battery",
               "validUntil": "",
               "highlight": false,
-              "buttonLabel": "Get a quote",
+              "buttonLabel": "Choose Backup Lite",
               "buttonHref": "/assessment"
             },
             {
-              "name": "Home hybrid",
-              "price": 16500000,
+              "name": "Home Solar",
+              "price": 8950000,
               "from": false,
-              "inclusions": "8 kW inverter\n10 kWh battery\n10 panels",
+              "inclusions": "Most family homes\n5 kW inverter\n10 kWh battery\n8 × 550 W panels",
               "validUntil": "",
               "highlight": true,
-              "buttonLabel": "Get a quote",
+              "buttonLabel": "Choose Home Solar",
               "buttonHref": "/assessment"
             },
             {
-              "name": "Whole home",
-              "price": 24500000,
+              "name": "Business Pro",
+              "price": 16500000,
               "from": false,
-              "inclusions": "12 kW inverter\n15 kWh battery\n16 panels",
+              "inclusions": "Shops and offices\n8 kW inverter\n15 kWh battery\n14 × 550 W panels",
               "validUntil": "",
               "highlight": false,
-              "buttonLabel": "Get a quote",
+              "buttonLabel": "Choose Business Pro",
               "buttonHref": "/assessment"
             }
           ]
         },
-        "systems:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+        "packages:footer": {
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
         "how-it-works:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
         "business:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
-        "finance:monthly": {
+        "service:plans": {
           "items": [
             {
-              "name": "Backup essentials",
-              "description": "Over 60 months.",
-              "duration": "",
-              "price": 165000,
-              "from": false
+              "name": "Once-off check",
+              "price": 145000,
+              "from": false,
+              "inclusions": "Inspection and report\nPanel clean\nFirmware update",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Book a check",
+              "buttonHref": "/assessment"
             },
             {
-              "name": "Home hybrid",
-              "description": "Over 60 months.",
-              "duration": "",
-              "price": 395000,
-              "from": false
-            },
-            {
-              "name": "Whole home",
-              "description": "Over 60 months.",
-              "duration": "",
-              "price": 580000,
-              "from": false
+              "name": "Annual plan",
+              "price": 240000,
+              "from": false,
+              "inclusions": "Two visits a year\nPanel cleaning\nPriority call-outs",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Choose annual",
+              "buttonHref": "/assessment"
             }
           ]
         },
-        "finance:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+        "service:footer": {
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
-        "maintenance:service": {
-          "items": [
-            {
-              "name": "Six-month check",
-              "description": "Inverter, battery, wiring.",
-              "duration": "",
-              "price": 95000,
-              "from": false
-            },
-            {
-              "name": "Panel cleaning",
-              "description": "Up to 16 panels.",
-              "duration": "",
-              "price": 120000,
-              "from": false
-            },
-            {
-              "name": "Fault call-out",
-              "description": "First hour.",
-              "duration": "",
-              "price": 85000,
-              "from": false
-            },
-            {
-              "name": "Battery health test",
-              "description": "",
-              "duration": "",
-              "price": 65000,
-              "from": false
-            }
-          ]
-        },
-        "maintenance:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+        "about:footer": {
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
         "faqs:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
         "assessment:contact": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "071 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": ""
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za"
         },
         "assessment:footer": {
-          "address": "Unit 3, 801 Jan Shoba Street, Pretoria East",
-          "phone": "012 000 0036",
-          "whatsapp": "071 000 0036",
-          "email": "design@sunsuresolar.co.za",
+          "address": "Midrand, Gauteng",
+          "phone": "011 000 0435",
+          "whatsapp": "079 000 0435",
+          "email": "hello@sunsure.co.za",
           "hours": "Mon–Fri 08:00–17:00\nSat 08:00–12:00"
         },
         "home:promo": {
-          "text": "Book a free site assessment in December and get a battery-health check on your current system free."
+          "text": "Free site assessment this month — we check your roof, DB board and bills."
         }
       }
     }
