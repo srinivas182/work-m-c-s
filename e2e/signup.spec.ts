@@ -95,7 +95,11 @@ test('a new owner signs up from the pricing page and lands in their back office'
   await expect(page.getByRole('heading', { level: 1, name: 'Choose your look' })).toBeVisible();
   await expectAccessible(page);
   await page.getByRole('radio', { name: /Warm salon \(sample\)/ }).click();
-  await page.getByRole('radio', { name: /Luxury/ }).click();
+  // Sprint 133b: a design is called “Luxury hair & beauty”, so the style is chosen within its own group.
+  await page
+    .getByRole('radiogroup', { name: 'Style' })
+    .getByRole('radio', { name: /Luxury/ })
+    .click();
   await page.getByRole('button', { name: 'Continue' }).click();
 
   await expect(
