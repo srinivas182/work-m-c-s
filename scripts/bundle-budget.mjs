@@ -13,7 +13,7 @@ import { gzipSync } from 'node:zlib';
 const FIRST_LOAD_KB = 225; // a ceiling that only comes down (target 170)
 const PAGE_KB = 60;
 const HEAVY = {
-    'Website/resources/js/pages/Editor.tsx': 210,
+    'Website/resources/js/pages/Editor.tsx': 216,
     'Website/resources/js/pages/Branding.tsx': 80,
     'Platform/resources/js/pages/DesignSystem.tsx': 80,
     'Website/resources/js/pages/Preview.tsx': 56,
@@ -21,7 +21,7 @@ const HEAVY = {
     // Sprint 80: Easy edit draws the whole website with every section type, like Preview, plus its forms.
     'Website/resources/js/pages/EasyEdit.tsx': 66,
 };
-// Sprint 133: +6 KB for the industry redesign (21 designs: new hero layouts, room showcase, photo mosaic) that every preview
+// Sprint 133: +6 KB (the editor too) for the industry redesign (21 designs: new hero layouts, room showcase, photo mosaic) that every preview
 // renders — previews and the editor only, never the back office's first load.
 // 122.7: +1 KB for the cart count, the product page islands' hooks and the booking form's thank-you wording.
 // Sprint 110: +1 KB for "Ask about this product" in the chat and the quote form's optional details.

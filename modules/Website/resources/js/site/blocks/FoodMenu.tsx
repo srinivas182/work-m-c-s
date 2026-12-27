@@ -28,7 +28,7 @@ export interface FoodMenuProps extends Record<string, unknown> {
    * Sprint 46 (Signature): `card` — a printed menu card, centred, two columns of sections; `board` — the café's
    * counter board, each section a tile with its round photo.
    */
-  layout?: 'list' | 'card' | 'board';
+  layout?: 'list' | 'card' | 'board' | 'tabs';
   kicker?: string;
   linkLabel?: string;
   linkHref?: string;
@@ -49,6 +49,63 @@ const Tags = ({ dish }: { dish: Dish }) =>
       ))}
     </ul>
   ) : null;
+
+/**
+ * Signature — tabs (Sprint 133c): the menu as a restaurant's app shows it — a tab per section (the first one open), each
+ * dish a card with its name, dietary tags, a line and the price. The tabs use the filter island; without JavaScript
+ * every section shows, one after another.
+ */
+function Tabs({ p }: { p: FoodMenuProps }) {
+  const names = p.sections.map((s) => (typeof s.name === 'string' ? s.name : ''));
+  const first = names[0] ?? '';
+  return (
+    <div data-island={p.sections.length > 1 ? 'product-filter' : undefined} data-start={first}>
+      {p.sections.length > 1 && (
+        <div
+          className="mt-10 flex gap-2 overflow-x-auto pb-1"
+          role="group"
+          aria-label="Menu sections"
+        >
+          {names.map((n, i) => (
+            <button
+              key={i}
+              type="button"
+              data-filter={n}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              className="min-h-11 shrink-0 rounded-full border border-[var(--s-border)] px-5 text-sm font-semibold aria-pressed:border-[var(--s-fg)] aria-pressed:bg-[var(--s-fg)] aria-pressed:text-[var(--s-bg)]"
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+      )}
+      <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:gap-4">
+        {p.sections.flatMap((section, i) =>
+          section.dishes.map((dish, j) => (
+            <li
+              key={`${i}-${j}`}
+              data-cats={names[i]}
+              className="flex items-start justify-between gap-4 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-surface)] p-5 sm:p-6"
+            >
+              <div className="min-w-0">
+                <h3 className="font-semibold">{dish.name}</h3>
+                {dish.description && (
+                  <p className="mt-1 text-[15px] leading-relaxed text-[var(--s-fg-muted)]">
+                    {dish.description}
+                  </p>
+                )}
+                <Tags dish={dish} />
+              </div>
+              <span className="shrink-0 font-semibold text-[var(--s-brand-text)] tabular-nums">
+                {price(dish)}
+              </span>
+            </li>
+          )),
+        )}
+      </ul>
+    </div>
+  );
+}
 
 /** Signature — card: the evening's menu on good stock — section names in small capitals between hairlines. */
 function Card({ p }: { p: FoodMenuProps }) {
@@ -179,6 +236,7 @@ export const FoodMenu: BlockDefinition<FoodMenuProps> = {
         { value: 'list', label: 'A simple list' },
         { value: 'card', label: 'A printed menu card (Signature)' },
         { value: 'board', label: 'A counter board, a tile per section (Signature)' },
+        { value: 'tabs', label: 'Tabs per section, dishes as cards (Signature)' },
       ],
     },
     kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
@@ -197,6 +255,29 @@ export const FoodMenu: BlockDefinition<FoodMenuProps> = {
     linkHref: '',
   },
   render: (p, site) => {
+    if (p.layout === 'tabs' && p.sections.length > 0) {
+      return (
+        <Section>
+          <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
+            {p.heading}
+          </SignatureHeading>
+          <Tabs p={p} />
+          {(p.note || p.linkLabel) && (
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              {p.note && <p className="text-sm text-[var(--s-fg-muted)]">{p.note}</p>}
+              {p.linkLabel && (
+                <a
+                  href={site.editing ? undefined : p.linkHref}
+                  className="s-btn inline-flex min-h-12 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-6 font-semibold text-[var(--s-on-brand)]"
+                >
+                  {p.linkLabel}
+                </a>
+              )}
+            </div>
+          )}
+        </Section>
+      );
+    }
     if ((p.layout === 'card' || p.layout === 'board') && p.sections.length > 0) {
       return (
         <Section>

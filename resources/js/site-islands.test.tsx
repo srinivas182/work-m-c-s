@@ -6,7 +6,8 @@ import { SiteRenderer } from '@modules/Website/resources/js/site/SiteRenderer';
 import type { Branding, ContentDocument } from '@modules/Website/resources/js/site/types';
 
 (window as { __noAutoIslands?: boolean }).__noAutoIslands = true;
-const { addFromLink, keepFocusClearOfDock, prefill, startIslands } = await import('./site-islands');
+const { addFromLink, keepFocusClearOfDock, prefill, productFilter, startIslands } =
+  await import('./site-islands');
 
 const branding: Branding = {
   primary: '#9D174D',
@@ -969,6 +970,28 @@ describe('prefill (Sprint 133a: “Book this room”)', () => {
     const other = document.querySelector('form') as HTMLElement;
     prefill(other, '?room=River%20Suite');
     expect(other.querySelector('textarea')?.value).toBe('We’d like the River Suite.');
+  });
+});
+
+describe('productFilter (Sprint 133c: menus and price tabs)', () => {
+  const page = (start = '') =>
+    `<div data-island="product-filter"${start ? ` data-start="${start}"` : ''}><button data-filter="">All</button><button data-filter="Burgers">Burgers</button><button data-filter="Wraps">Wraps</button><ul><li data-cats="Burgers">A</li><li data-cats="Wraps">B</li></ul></div>`;
+
+  it('opens the group a link asks for', () => {
+    document.body.innerHTML = page();
+    productFilter(document.querySelector('div') as HTMLElement, '?service=wraps');
+    const [a, b] = [...document.querySelectorAll('li')];
+    expect(a?.hidden).toBe(true);
+    expect(b?.hidden).toBe(false);
+  });
+
+  it('opens a menu on its first section, and shows everything without a start', () => {
+    document.body.innerHTML = page('Burgers');
+    productFilter(document.querySelector('div') as HTMLElement, '');
+    expect([...document.querySelectorAll('li')].map((li) => li.hidden)).toEqual([false, true]);
+    document.body.innerHTML = page();
+    productFilter(document.querySelector('div') as HTMLElement, '?service=pizza');
+    expect([...document.querySelectorAll('li')].map((li) => li.hidden)).toEqual([false, false]);
   });
 });
 

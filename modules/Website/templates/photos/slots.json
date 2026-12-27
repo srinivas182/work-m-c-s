@@ -429,64 +429,76 @@
   },
   "hospitality-restaurant": {
     "hero": {
-      "shows": "The room full of happy guests (landscape)",
-      "search": "couple dinner upscale restaurant"
+      "shows": "The room at dinner (landscape)",
+      "search": "restaurant diners warm light"
     },
     "room": {
-      "shows": "The dining room, empty and ready (portrait)",
-      "search": "restaurant interior african art"
-    },
-    "bar": {
-      "shows": "The bar (portrait)",
-      "search": "cozy bar warm lighting"
-    },
-    "table": {
-      "shows": "A table ready for the evening (portrait)",
-      "search": "restaurant table wine candle"
+      "shows": "The dining room (landscape)",
+      "search": "restaurant interior night"
     },
     "candle": {
-      "shows": "A table for two (portrait)",
-      "search": "romantic dinner candles"
+      "shows": "Candlelight (portrait)",
+      "search": "candle glasses table dark"
     },
     "chef": {
       "shows": "The chef (portrait)",
-      "search": "black female chef portrait"
-    },
-    "plating": {
-      "shows": "Plating at the pass (landscape)",
-      "search": "chef seasoning plate"
-    },
-    "garnish": {
-      "shows": "Finishing a plate (portrait)",
-      "search": "chef finishing dish"
-    },
-    "dessert": {
-      "shows": "A dessert being finished (portrait)",
-      "search": "chef plating dessert"
+      "search": "african chef portrait knife"
     },
     "chicken": {
       "shows": "A main course (landscape)",
-      "search": "grilled chicken jollof plate"
+      "search": "grilled chicken rice plate"
     },
-    "fish": {
-      "shows": "A fish main (landscape)",
-      "search": "grilled fish plate rice"
-    },
-    "prawns": {
-      "shows": "A seafood dish (landscape)",
-      "search": "grilled prawns spiced rice"
-    },
-    "curry": {
-      "shows": "A curry (portrait)",
+    "prawn": {
+      "shows": "A seafood dish (portrait)",
       "search": "prawn curry bowl"
     },
-    "guests": {
-      "shows": "Guests enjoying dinner (landscape)",
-      "search": "couple sharing dinner restaurant"
+    "dessert": {
+      "shows": "A dessert (portrait)",
+      "search": "plated dessert sauce"
     },
-    "share": {
-      "shows": "Sharing a plate (landscape)",
-      "search": "couple sharing food restaurant"
+    "platter": {
+      "shows": "A sharing plate (landscape)",
+      "search": "sharing platter grilled meat"
+    },
+    "plating": {
+      "shows": "At the pass (portrait)",
+      "search": "chef plating dish"
+    },
+    "couple": {
+      "shows": "A table for two (landscape)",
+      "search": "couple dinner restaurant window"
+    },
+    "prawns": {
+      "shows": "Prawns from the fire (landscape)",
+      "search": "grilled prawns rice"
+    },
+    "private": {
+      "shows": "The private room (portrait)",
+      "search": "private dining room warm"
+    },
+    "hands": {
+      "shows": "Sharing (landscape)",
+      "search": "sharing plate hands table"
+    },
+    "wine": {
+      "shows": "Wine (portrait)",
+      "search": "wine glasses dark restaurant"
+    },
+    "garnish": {
+      "shows": "A finishing touch (landscape)",
+      "search": "chef hand garnish plate"
+    },
+    "waiter": {
+      "shows": "Service (landscape)",
+      "search": "waiter serving plates"
+    },
+    "red-room": {
+      "shows": "The room set for dinner (landscape)",
+      "search": "restaurant tables set red"
+    },
+    "pass": {
+      "shows": "The kitchen (portrait)",
+      "search": "chef kitchen plating"
     }
   },
   "mechanics-panel-auto-electrical": {
@@ -3956,72 +3968,76 @@
   },
   "hospitality-cafe-bakery": {
     "hero": {
-      "shows": "Fresh pastries up close (landscape)",
-      "search": "croissants danish pastries close"
+      "shows": "Today’s bakes (portrait)",
+      "search": "croissants bakery fresh"
     },
-    "coffee": {
-      "shows": "A cup of coffee (landscape)",
-      "search": "cappuccino latte art"
+    "latte": {
+      "shows": "Coffee (landscape)",
+      "search": "flat white latte art"
     },
-    "baker": {
-      "shows": "The baker with a cake (portrait)",
-      "search": "black woman baker cake"
-    },
-    "cakes": {
-      "shows": "A celebration cake being shown (portrait)",
-      "search": "baker decorated cake proud"
-    },
-    "dough": {
-      "shows": "A baker with a tray (portrait)",
-      "search": "african baker tray dough"
-    },
-    "bread": {
-      "shows": "Bread being sliced (portrait)",
-      "search": "woman slicing bread kitchen"
-    },
-    "barista": {
-      "shows": "The barista at work (portrait)",
-      "search": "barista brewing coffee"
-    },
-    "display": {
-      "shows": "The pastry cabinet (portrait)",
-      "search": "croissants bakery display"
-    },
-    "muffins": {
-      "shows": "The morning counter (portrait)",
-      "search": "muffins croissants counter"
-    },
-    "natas": {
-      "shows": "Pastries on a plate (landscape)",
-      "search": "croissant pastel de nata"
-    },
-    "cream": {
-      "shows": "Filled croissants (portrait)",
-      "search": "cream filled croissants"
-    },
-    "berry": {
-      "shows": "Fruit pastries (portrait)",
-      "search": "berry almond pastries"
+    "pastries": {
+      "shows": "Pastries (portrait)",
+      "search": "pastries tray glazed"
     },
     "basket": {
-      "shows": "A bakers’ basket (landscape)",
-      "search": "basket of pastries"
+      "shows": "Bread (landscape)",
+      "search": "bread basket bakery"
     },
-    "tray": {
-      "shows": "Breakfast for two (portrait)",
-      "search": "pastries coffee wooden tray"
+    "tarts": {
+      "shows": "The counter (portrait)",
+      "search": "fruit tarts counter"
     },
-    "flaky": {
-      "shows": "Puff pastry (landscape)",
-      "search": "golden flaky pastries"
+    "cake": {
+      "shows": "A celebration cake (portrait)",
+      "search": "baker celebration cake"
+    },
+    "baker": {
+      "shows": "Baking (portrait)",
+      "search": "baker tray buns"
+    },
+    "barista": {
+      "shows": "The barista (portrait)",
+      "search": "barista making coffee"
+    },
+    "shelf": {
+      "shows": "The shelves (portrait)",
+      "search": "bakery shelves croissants muffins"
+    },
+    "plate": {
+      "shows": "A pastry plate (landscape)",
+      "search": "croissant custard tart plate"
+    },
+    "puff": {
+      "shows": "Pastries on a board (portrait)",
+      "search": "flaky pastries board"
     },
     "inside": {
       "shows": "Inside the café (portrait)",
-      "search": "cafe interior pendant lamps"
+      "search": "cafe interior lamps"
+    },
+    "flat-white": {
+      "shows": "A coffee (portrait)",
+      "search": "cappuccino dark saucer"
+    },
+    "pancakes": {
+      "shows": "Breakfast (landscape)",
+      "search": "pancakes fruit syrup"
+    },
+    "bowl": {
+      "shows": "A smoothie bowl (landscape)",
+      "search": "fruit bowl colourful top view"
+    },
+    "owner": {
+      "shows": "The owner (portrait)",
+      "search": "cafe owner smiling"
+    },
+    "twist": {
+      "shows": "A croissant up close (landscape)",
+      "search": "croissant close up flaky"
     },
     "friends": {
-      "shows": "Customers enjoying coffee (landscape)",
-      "search": "two people coffee cafe"
+      "shows": "Coffee with a friend (landscape)",
+      "search": "friends coffee cafe chatting"
     }
   },
   "trades-builder-renovations": {
@@ -4526,6 +4542,72 @@
     "stylist-4": {
       "shows": "A stylist portrait (portrait)",
       "search": "woman braids portrait elegant"
+    }
+  },
+  "hospitality-takeaway": {
+    "hero": {
+      "shows": "The best seller (landscape)",
+      "search": "burger fries dark board"
+    },
+    "smash": {
+      "shows": "A burger (portrait)",
+      "search": "burger toppings tall"
+    },
+    "cheeseburger": {
+      "shows": "A cheeseburger (landscape)",
+      "search": "cheeseburger fries plate"
+    },
+    "wrap": {
+      "shows": "A wrap (landscape)",
+      "search": "chicken wrap halves"
+    },
+    "curry": {
+      "shows": "A curry (portrait)",
+      "search": "curry bowl rolls"
+    },
+    "curries": {
+      "shows": "Curries (landscape)",
+      "search": "curry bowls rice table"
+    },
+    "salad": {
+      "shows": "A salad (portrait)",
+      "search": "chicken salad bowl"
+    },
+    "bowl": {
+      "shows": "A bowl (landscape)",
+      "search": "healthy bowl sweet potato"
+    },
+    "chicken": {
+      "shows": "Chicken in a box (landscape)",
+      "search": "fried chicken takeaway box"
+    },
+    "fries": {
+      "shows": "Fries (portrait)",
+      "search": "fries boxes sauces"
+    },
+    "box": {
+      "shows": "Packed to go (portrait)",
+      "search": "burger fries takeaway box gloves"
+    },
+    "packing": {
+      "shows": "Packing an order (portrait)",
+      "search": "takeaway order paper bag"
+    },
+    "family": {
+      "shows": "Sharing (landscape)",
+      "search": "friends sharing food table"
+    },
+    "kitchen": {
+      "shows": "The kitchen (landscape)",
+      "search": "chef smiling kitchen"
+    },
+    "pasta": {
+      "shows": "Pasta (landscape)",
+      "search": "pasta prawns bowl"
+    },
+    "counter": {
+      "shows": "The shop (landscape)",
+      "search": "takeaway counter night"
     }
   }
 }
