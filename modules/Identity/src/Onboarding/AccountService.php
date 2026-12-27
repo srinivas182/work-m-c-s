@@ -34,6 +34,17 @@ final readonly class AccountService implements Accounts
         return $identity->id;
     }
 
+    public function addVerifiedPhone(string $identityId, string $phone): bool
+    {
+        $d = Destination::parse($phone, 'phone');
+        if ($d->type !== 'phone' || Identity::query()->where('phone', $d->value)->whereKeyNot($identityId)->exists()) {
+            return false;
+        }
+        Identity::query()->findOrFail($identityId)->forceFill(['phone' => $d->value, 'phone_verified_at' => now()])->save();
+
+        return true;
+    }
+
     public function makeOwner(string $identityId, string $tenantId, string $displayName): void
     {
         Membership::query()->updateOrCreate(

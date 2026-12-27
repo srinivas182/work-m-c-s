@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from './fixtures';
+import { latestEmailCode } from './support';
 
 async function expectAccessible(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -48,14 +49,22 @@ test('a new owner signs up from the pricing page and lands in their back office'
   await expectAccessible(page);
   await page.getByLabel(/^First name/).fill('Ayanda');
   await page.getByLabel(/^Last name/).fill('Khumalo');
-  await page.getByLabel(/^Email or mobile number/).fill(local);
+  // 131: an email and a mobile number (South Africa's +27 is chosen already), each with its own code.
+  const email = `${handle}@example.com`;
+  await page.getByLabel(/^Email/).fill(email);
+  await page.getByLabel(/^Mobile number/).fill(local);
   await page.getByLabel(/^Choose a password/).fill('sunny days in durban');
-  await page.getByRole('button', { name: 'Send my code' }).click();
+  await page.getByRole('button', { name: 'Send my codes' }).click();
 
   await expect(page.getByRole('heading', { level: 1, name: 'Check it’s you' })).toBeVisible();
   await expectAccessible(page);
   await page
-    .getByRole('group', { name: 'One-time code' })
+    .getByRole('group', { name: 'Email code' })
+    .getByRole('textbox')
+    .first()
+    .fill(latestEmailCode(email));
+  await page
+    .getByRole('group', { name: 'Mobile code' })
     .getByRole('textbox')
     .first()
     .fill(latestCode(e164));

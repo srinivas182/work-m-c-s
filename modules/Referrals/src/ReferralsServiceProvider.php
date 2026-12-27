@@ -18,6 +18,7 @@ use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Platform\Contracts\AudienceSegments;
 use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\DashboardTiles;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\RetentionTools;
 use Wurk\Platform\Modules\ModuleServiceProvider;
 use Wurk\Platform\Money\Money;
@@ -28,6 +29,7 @@ use Wurk\Referrals\Contracts\PartnerEnrolment;
 use Wurk\Referrals\Contracts\ReferralRules;
 use Wurk\Referrals\Http\Controllers\PayoutsController;
 use Wurk\Referrals\Http\Controllers\ReportsController;
+use Wurk\Referrals\Models\ReferralPayout;
 use Wurk\Referrals\Support\Attribution;
 use Wurk\Referrals\Support\Commissions;
 use Wurk\Referrals\Support\Partners;
@@ -55,6 +57,8 @@ final class ReferralsServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        // 131: Share and Earn payouts waiting for the owner.
+        $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => $c->register('tenant.payouts', fn (): int => ReferralPayout::query()->where('status', 'requested')->count()));
         $this->loadViewsFrom($this->modulePath('resources/views'), 'referrals'); // 68: "Earn with us"
         // Sprint 121.1: on "Bring customers back".
         $this->callAfterResolving(RetentionTools::class, fn (RetentionTools $r) => $r->register('referrals', 40, [

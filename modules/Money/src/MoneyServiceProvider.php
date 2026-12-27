@@ -37,6 +37,7 @@ use Wurk\Platform\Contracts\ExpenseSlips;
 use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\JobInvoices;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
@@ -49,6 +50,9 @@ final class MoneyServiceProvider extends ModuleServiceProvider
 {
     public function boot(): void
     {
+        // 131: sent invoices past their due date.
+        $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => $c->register('tenant.money.owed', fn (): int => Invoice::query()
+            ->where('status', 'sent')->where('due_on', '<', now()->toDateString())->count()));
         // 128.2: search across everything — this module's records in the top bar.
         $this->callAfterResolving(GlobalSearch::class, function (GlobalSearch $s): void {
             $s->register('business', 'Invoices', 35, fn (string $q, Request $r): array => app(InvoiceSearch::class)($q, $r));

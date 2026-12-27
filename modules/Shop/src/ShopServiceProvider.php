@@ -31,6 +31,7 @@ use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NeedsYouNow;
@@ -122,6 +123,8 @@ final class ShopServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 131: paid orders waiting to be packed or sent, beside Orders in the menu.
+        $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => $c->register('tenant.shop.orders', fn (): int => Order::query()->where('status', 'paid')->count()));
         $this->callAfterResolving(OwnerDigest::class, fn (OwnerDigest $d) => $d->register(ShopDigest::class)); // the owner's evening WhatsApp summary (21.6)
         $this->callAfterResolving(BusinessSetup::class, fn (BusinessSetup $s) => $s->register(ShopSetupStep::class)); // set up by talking (23.1)
         // Recently deleted (16.6b): products and categories.

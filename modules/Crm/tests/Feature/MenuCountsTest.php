@@ -8,7 +8,11 @@ use Tests\Support\InteractsWithShards;
 use Wurk\Access\Actions\Team;
 use Wurk\Crm\Contracts\ContactBook;
 use Wurk\Crm\Contracts\LeadBook;
+use Wurk\Plans\Actions\PackageCatalog;
+use Wurk\Plans\Contracts\Catalog;
+use Wurk\Plans\Contracts\Entitlements;
 use Wurk\Tenancy\Contracts\TenantContext;
+use Wurk\Website\Models\Enquiry;
 
 uses(InteractsWithIdentity::class, InteractsWithShards::class);
 
@@ -42,4 +46,21 @@ it('counts new leads and customers until they are opened', function () {
         app(LeadBook::class)->open($c, 'Matric dance', 'chat');
     });
     expect(($this->count)('Leads'))->toBe(1)->and(($this->count)('All customers'))->toBe(2);
+});
+
+it('shows what needs doing beside other menu items too — unread enquiries clear once read (131)', function () {
+    $package = app(PackageCatalog::class)->create(['key' => 'start', 'name' => 'Start', 'type' => 'self_managed', 'visibility' => 'public', 'display_order' => 1,
+        'monthly_price_cents' => 26000, 'yearly_price_cents' => 260000, 'trial_days' => 14, 'storage_mb' => 1024, 'staff_limit' => 0, 'multi_branch' => false, 'max_branches' => 1,
+        'custom_domain' => true, 'monthly_credits' => 0, 'referral_max_levels' => 7, 'referral_max_commission_bp' => 3000, 'managed_fee_cents' => null, 'modules' => ['website', 'crm']], null);
+    app(Catalog::class)->subscribe($this->biz->id, $package->id, 'monthly', allowTrial: true);
+    app(Entitlements::class)->flush();
+    $add = fn (string $status) => ($this->in)(fn () => Enquiry::query()->create(['form' => 'quote', 'name' => 'Sipho', 'message' => 'A quote please',
+        'consented_at' => now(), 'ip_hash' => str_repeat('a', 64), 'status' => $status, 'created_at' => now()]));
+    $add('new');
+    $add('new');
+    $add('read');
+    expect(($this->count)('Enquiries'))->toBe(2);
+
+    ($this->in)(fn () => Enquiry::query()->where('status', 'new')->update(['status' => 'read']));
+    expect(($this->count)('Enquiries'))->toBeNull();
 });

@@ -64,6 +64,17 @@ final class SignupController
         return redirect('/signup');
     }
 
+    /** Country codes for the mobile number (131): southern Africa first, then the rest of Africa, then the world. */
+    public const DIAL_CODES = [
+        ['ZA', '+27', 'South Africa'], ['NA', '+264', 'Namibia'], ['BW', '+267', 'Botswana'], ['ZW', '+263', 'Zimbabwe'], ['ZM', '+260', 'Zambia'],
+        ['MZ', '+258', 'Mozambique'], ['LS', '+266', 'Lesotho'], ['SZ', '+268', 'Eswatini'], ['MW', '+265', 'Malawi'], ['AO', '+244', 'Angola'],
+        ['KE', '+254', 'Kenya'], ['TZ', '+255', 'Tanzania'], ['UG', '+256', 'Uganda'], ['RW', '+250', 'Rwanda'], ['ET', '+251', 'Ethiopia'],
+        ['NG', '+234', 'Nigeria'], ['GH', '+233', 'Ghana'], ['CI', '+225', 'Côte d’Ivoire'], ['SN', '+221', 'Senegal'], ['CM', '+237', 'Cameroon'],
+        ['CD', '+243', 'DR Congo'], ['EG', '+20', 'Egypt'], ['MA', '+212', 'Morocco'], ['MU', '+230', 'Mauritius'],
+        ['GB', '+44', 'United Kingdom'], ['US', '+1', 'United States / Canada'], ['AU', '+61', 'Australia'], ['NZ', '+64', 'New Zealand'],
+        ['IN', '+91', 'India'], ['AE', '+971', 'United Arab Emirates'], ['DE', '+49', 'Germany'], ['NL', '+31', 'Netherlands'], ['PT', '+351', 'Portugal'],
+    ];
+
     public function show(Request $request, Countries $countries): Response
     {
         $signup = $this->current($request);
@@ -85,7 +96,10 @@ final class SignupController
             $template = $wanted;
         }
 
+        $meta = $this->meta($catalogue, $category);
+
         return Inertia::render('Onboarding::Signup', [
+            'meta' => $meta,
             'step' => $signup?->currentStep() ?? 'details',
             'steps' => $catalogue !== [] ? Signup::STEPS_WITH_TEMPLATES : Signup::STEPS,
             'claim' => $demo === null ? null : ['business' => $demo->displayName(), 'site' => $request->getScheme().'://'.$demo->handle().'.'.config('wurk.domains.root')],
@@ -94,7 +108,8 @@ final class SignupController
                 'business_name' => $data['business_name'] ?? $demo?->displayName() ?? '',
                 'first_name' => $data['first_name'] ?? '',
                 'last_name' => $data['last_name'] ?? '',
-                'contact' => $data['contact'] ?? '',
+                'email' => $data['email'] ?? (str_contains((string) ($data['contact'] ?? ''), '@') ? (string) $data['contact'] : ''),
+                'phone' => $data['phone'] ?? '',
                 'country' => $data['country'] ?? 'ZA',
                 'package_id' => $data['package_id'] ?? $this->packageId($intent['package'] ?? null, $packages),
                 'period' => $data['period'] ?? (($intent['period'] ?? null) === 'yearly' ? 'yearly' : 'monthly'),
@@ -104,6 +119,9 @@ final class SignupController
                 'style' => $data['style'] ?? 'minimal',
             ],
             'maskedContact' => $data['masked'] ?? null,
+            'maskedPhone' => isset($data['phone']) ? ($data['masked_phone'] ?? null) : null, // 131: a second code, to the mobile
+            'confirmed' => ['email' => (bool) ($data['email_ok'] ?? false), 'phone' => (bool) ($data['phone_ok'] ?? false)],
+            'dialCodes' => self::DIAL_CODES,
             // 122.6: test servers say the fixed code (never in production).
             'testCode' => is_string($c = config('wurk.identity.otp.test_code')) && preg_match('/^\d{4,8}$/', $c) === 1 && ! app()->isProduction() ? $c : null,
             'packages' => $packages,
@@ -111,7 +129,29 @@ final class SignupController
             'trialAvailable' => $signup === null || ! $this->trialClaimed($signup->fingerprint),
             'trialCard' => self::trialCard(), // 30.1: the next step is adding a card (nothing charged until the trial ends)
             'rootDomain' => config('wurk.domains.root'),
-        ]);
+        ])->withViewData(['meta' => $meta]); // written into <head> on the server, so search engines and link previews see it (131)
+    }
+
+    /**
+     * The page's title and description (131), for the industry the visitor came from when there is one
+     * (/signup?industry=hospitality → "WURK for guest houses and lodges").
+     *
+     * @param  list<array<string, mixed>>  $catalogue
+     * @return array{title: string, description: string}
+     */
+    private function meta(array $catalogue, string $category): array
+    {
+        $name = null;
+        foreach ($catalogue as $c) {
+            if (($c['key'] ?? null) === $category && is_string($c['name'] ?? null) && $c['name'] !== '') {
+                $name = mb_strtolower($c['name']);
+            }
+        }
+
+        return $name === null
+            ? ['title' => 'Start your free trial', 'description' => 'Start your free WURK trial: your website, online bookings, payments, customers and marketing in one app. Set up in minutes, no card needed.']
+            : ['title' => 'Start your free trial — WURK for '.$name,
+                'description' => 'Get your '.$name.' business online with WURK: a website made for '.$name.', online bookings, payments and customers in one app. Free trial, set up in minutes, no card needed.'];
     }
 
     /** Whether a new trial starts with a card (Admin → Billing settings → trials, Sprint 30.1, when card payments are set up). */
@@ -128,10 +168,16 @@ final class SignupController
             'business_name' => ['nullable', 'string', 'min:2', 'max:120'], // asked on Your business since Sprint 27
             'first_name' => ['required', 'string', 'max:80'],
             'last_name' => ['required', 'string', 'max:80'],
-            'contact' => ['required', 'string', 'max:255'],
+            // 131: both an email and a mobile number (with its country code), each confirmed with a code.
+            'email' => ['required', 'string', 'max:255', 'email:rfc'],
+            'phone_code' => ['required', 'string', 'regex:/^\+[1-9]\d{0,3}$/'],
+            'phone' => ['required', 'string', 'max:30'],
             'country' => ['required', 'string', 'size:2'],
             // 122.6: owners sign in with a password; it's kept only as a hash until the account is made.
             'password' => ['required', 'string', ...$accounts->passwordRules()],
+        ], [
+            'email.email' => 'Enter a valid email address, like name@example.com.',
+            'phone_code.*' => 'Choose your country code.',
         ]);
         $hash = Hash::make((string) $data['password']);
         unset($data['password']);
@@ -142,24 +188,36 @@ final class SignupController
         if (! in_array($data['country'], array_column($countries->enabled(), 'code'), true)) {
             throw ValidationException::withMessages(['country' => 'WURK isn’t available in that country yet.']);
         }
-        if (str_contains($data['contact'], '@') && in_array(strtolower((string) substr(strrchr($data['contact'], '@') ?: '', 1)), (array) config('onboarding.disposable-domains', []), true)) {
-            throw ValidationException::withMessages(['contact' => 'Use an email address you’ll keep — temporary mailboxes can’t be used.']);
+        $email = mb_strtolower(trim((string) $data['email']));
+        if (in_array((string) substr(strrchr($email, '@') ?: '', 1), (array) config('onboarding.disposable-domains', []), true)) {
+            throw ValidationException::withMessages(['email' => 'Use an email address you’ll keep — temporary mailboxes can’t be used.']);
         }
+        $phone = self::internationalNumber((string) $data['phone_code'], (string) $data['phone']);
 
         // 122.6: one WURK account per email or number — someone who already has one signs in instead of starting again.
-        if (! is_string($request->session()->get(self::CLAIM)) && $this->existingAccount($accounts, (string) $data['contact'])) {
-            throw ValidationException::withMessages(['contact' => str_contains($data['contact'], '@')
-                ? 'An account already exists with this email. Sign in instead, or use another email.'
-                : 'An account already exists with this number. Sign in instead, or use another number.']);
+        if (! is_string($request->session()->get(self::CLAIM))) {
+            $taken = [];
+            if ($this->existingAccount($accounts, $email)) {
+                $taken['email'] = 'An account already exists with this email. Sign in instead, or use another email.';
+            }
+            if ($this->existingAccount($accounts, $phone)) {
+                $taken['phone'] = 'An account already exists with this number. Sign in instead, or use another number.';
+            }
+            if ($taken !== []) {
+                throw ValidationException::withMessages($taken);
+            }
         }
 
-        $sent = $this->verification->send($data['contact'], 'signup', $request->ip());
-        $fingerprint = $this->verification->fingerprint($data['contact']);
+        $sentEmail = $this->verification->send($email, 'signup', $request->ip(), 'email');
+        $sentPhone = $this->verification->send($phone, 'signup', $request->ip(), 'phone');
+        $fingerprint = $this->verification->fingerprint($email);
 
         // Same person, unfinished signup within 7 days: carry on with it.
         $signup = Signup::query()->where('fingerprint', $fingerprint)->whereNull('completed_at')->where('created_at', '>', now()->subDays(7))->latest()->first()
             ?? $this->current($request);
-        $merged = [...($signup->data ?? []), ...$data, 'contact' => $sent['value'], 'masked' => $sent['masked'], 'password_hash' => $hash];
+        unset($data['phone_code']);
+        $merged = [...($signup->data ?? []), ...$data, 'email' => $sentEmail['value'], 'phone' => $sentPhone['value'], 'contact' => $sentEmail['value'],
+            'masked' => $sentEmail['masked'], 'masked_phone' => $sentPhone['masked'], 'email_ok' => false, 'phone_ok' => false, 'password_hash' => $hash];
         if (is_string($claim = $request->session()->get(self::CLAIM))) {
             $merged['claim_tenant_id'] = $claim;
         }
@@ -175,21 +233,64 @@ final class SignupController
         return back();
     }
 
+    /** "+27" and "082 123 4567" → "+27821234567" (a leading 0 is the local trunk prefix, dropped). */
+    public static function internationalNumber(string $code, string $number): string
+    {
+        $digits = (string) preg_replace('/\D/', '', $number);
+        $code = (string) preg_replace('/\D/', '', $code);
+        if ($code !== '' && str_starts_with($digits, '00'.$code)) {
+            $digits = substr($digits, 2 + strlen($code));
+        } elseif ($code !== '' && str_starts_with(trim($number), '+') && str_starts_with($digits, $code)) {
+            $digits = substr($digits, strlen($code));
+        }
+        $digits = ltrim($digits, '0');
+        if (preg_match('/^\d{6,14}$/', $digits) !== 1 || strlen($code.$digits) > 15) {
+            throw ValidationException::withMessages(['phone' => 'Enter a valid mobile number, like 82 123 4567.']);
+        }
+
+        return '+'.$code.$digits;
+    }
+
     public function resend(Request $request): RedirectResponse
     {
         $signup = $this->require($request, 'verify');
-        $this->verification->send((string) $signup->data['contact'], 'signup', $request->ip(), 'code');
+        $to = $request->input('to') === 'phone' && is_string($signup->data['phone'] ?? null) ? 'phone' : 'email';
+        $contact = $to === 'phone' ? (string) $signup->data['phone'] : (string) ($signup->data['email'] ?? $signup->data['contact']);
+        $this->verification->send($contact, 'signup', $request->ip(), $to === 'phone' ? 'phone_code' : 'code');
 
-        return back()->with('status', 'We sent a new code.');
+        return back()->with('status', $to === 'phone' ? 'We sent a new code to your mobile.' : 'We sent a new code to your email.');
     }
 
     public function verify(Request $request): RedirectResponse
     {
         $signup = $this->require($request, 'verify');
-        $code = (string) $request->validate(['code' => ['required', 'string', 'max:12']])['code'];
+        $d = $signup->data;
+        $wrong = 'That code isn’t right or has expired. Check it, or ask for a new one.';
 
-        if (! $this->verification->confirm((string) $signup->data['contact'], $code, 'signup')) {
-            throw ValidationException::withMessages(['code' => 'That code isn’t right or has expired. Check it, or ask for a new one.']);
+        if (! is_string($d['phone'] ?? null)) { // a sign-up started before 131: one code, to the one contact
+            $code = (string) $request->validate(['code' => ['required', 'string', 'max:12']])['code'];
+            if (! $this->verification->confirm((string) $d['contact'], $code, 'signup')) {
+                throw ValidationException::withMessages(['code' => $wrong]);
+            }
+        } else {
+            $codes = $request->validate(['code' => ['nullable', 'string', 'max:12'], 'phone_code' => ['nullable', 'string', 'max:12']]);
+            $errors = [];
+            // A code already accepted isn't asked for again (each code works once).
+            foreach (['email' => 'code', 'phone' => 'phone_code'] as $contact => $field) {
+                if (($d[$contact.'_ok'] ?? false) === true) {
+                    continue;
+                }
+                $code = (string) ($codes[$field] ?? '');
+                if ($code !== '' && $this->verification->confirm((string) $d[$contact], $code, 'signup')) {
+                    $d[$contact.'_ok'] = true;
+                } else {
+                    $errors[$field] = $code === '' ? ($contact === 'email' ? 'Enter the code we emailed you.' : 'Enter the code we sent to your mobile.') : $wrong;
+                }
+            }
+            $signup->update(['data' => $d]);
+            if ($errors !== []) {
+                throw ValidationException::withMessages($errors);
+            }
         }
 
         // Resume: what was chosen earlier is kept, and they carry on where they stopped.
@@ -291,6 +392,9 @@ final class SignupController
                 throw ValidationException::withMessages(['signup' => $e->getMessage()]);
             }
             $identityId = $accounts->forVerifiedContact((string) $d['contact'], (string) $d['first_name'], (string) $d['last_name']);
+            if (is_string($d['phone'] ?? null) && ($d['phone_ok'] ?? false) === true && ! $accounts->addVerifiedPhone($identityId, (string) $d['phone'])) {
+                throw ValidationException::withMessages(['signup' => 'Another WURK account now uses this mobile number. Go back and use a different number.']);
+            }
             $accounts->makeOwner($identityId, $tenant->tenantId(), trim($d['first_name'].' '.$d['last_name']));
             if (is_string($d['password_hash'] ?? null)) {
                 $accounts->setPassword($identityId, (string) $d['password_hash']); // already a hash: stored as it is
