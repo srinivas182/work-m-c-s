@@ -12,7 +12,7 @@ PART7=(Ai Security Marketing Messaging Sales Watchtower Access Onboarding) # Cam
 # Website's slowest files run in part 8 (20.1): Website alone takes ~8.5 min on MySQL, and part 1 with all of it was
 # cancelled at 12 min. Website's other files stay in part 1 (~4.5 min with the rest of part 1).
 PART8=(Money Shop) # with Website's slowest files (25.4); Shop from part 4 (26.4: part 4 took 8.5 min normally and was cancelled at 12 on a slow runner; part 8 took 6)
-WEBSITE_PART8=(QuoteFormTest SiteModelTest PhotoUploadTest ChatBotTest ReceptionistTest VideoUploadTest TemplatePhotosTest WhatsAppChatsTest WhatsAppReceptionistTest VoiceNotesTest) # WhatsApp (21)
+WEBSITE_PART8=(QuoteFormTest SiteModelTest PhotoUploadTest ChatBotTest ReceptionistTest VideoUploadTest TemplatePhotosTest WhatsAppChatsTest WhatsAppReceptionistTest VoiceNotesTest InstallTemplatesTest DesignStandardTest) # WhatsApp (21); 133c: the template installs (part 1 reached 18 min and was cancelled at 20 as the redesign added designs; part 8 took 8)
 website_files() { # $1 = in | out (of WEBSITE_PART8)
   find modules/Website/tests -name '*Test.php' | sort | while read -r f; do
     b="$(basename "$f" .php)"
