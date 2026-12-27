@@ -73,7 +73,7 @@ it('skips suspended agents without shifting levels, and stops each agent at the 
 it('lets the super admin set the percentages (logged); finance can look but not change', function () {
     $admin = $this->staffWithRole('super-admin');
     $this->actingAs($admin)->put($this->admin('/agents/commission'), ['level_bp' => [1000, 500, 300]])->assertSessionHas('status', 'Commission percentages saved. They apply to payments from now on.');
-    $this->actingAs($admin)->put($this->admin('/agents/commission'), ['level_bp' => array_fill(0, 9, 100)])->assertSessionHasErrors(['level_bp' => 'Up to 7 levels above the business’s own agent.']);
+    $this->actingAs($admin)->put($this->admin('/agents/commission'), ['level_bp' => array_fill(0, 12, 100)])->assertSessionHasErrors(['level_bp' => 'Up to 10 levels above the business’s own agent.']);
     $this->actingAs($admin)->get($this->admin('/agents/commission'))->assertInertia(fn (Assert $p) => $p->component('Agents::Admin/Commission')->where('levelBp', [1000, 500, 300])->where('refundDays', 30));
     expect(PlatformAuditEvent::query()->where('action', 'agents.percentages')->count())->toBe(1);
     $finance = $this->staffWithRole('finance', 'finance@wurk.co.za');

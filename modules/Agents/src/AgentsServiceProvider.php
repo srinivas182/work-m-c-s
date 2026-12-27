@@ -9,8 +9,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Wurk\Agents\Console\CreateAgentCommand;
+use Wurk\Agents\Console\EnrolOwnersCommand;
 use Wurk\Agents\Console\SweepDemosCommand;
+use Wurk\Agents\Events\AgentJoinedTeam;
+use Wurk\Agents\Listeners\AgentsForEveryone;
 use Wurk\Agents\Metrics\CommissionSection;
+use Wurk\Agents\Models\Agent;
 use Wurk\Agents\Sales\YourAgentTool;
 use Wurk\Agents\Search\AgentSearch;
 use Wurk\Agents\Support\AgentAttribution;
@@ -19,6 +23,7 @@ use Wurk\Agents\Support\AgentDemos;
 use Wurk\Billing\Events\CreditNoteIssued;
 use Wurk\Billing\Events\PaymentChargedBack;
 use Wurk\Billing\Events\PaymentSucceeded;
+use Wurk\Identity\Events\MembershipGranted;
 use Wurk\Platform\Contracts\GlobalSearch;
 use Wurk\Platform\Contracts\PlatformMetrics;
 use Wurk\Platform\Contracts\SalesTools;
@@ -44,7 +49,7 @@ final class AgentsServiceProvider extends ModuleServiceProvider
         $this->loadViewsFrom($this->modulePath('resources/views'), 'agents'); // agents' emails
         $this->callAfterResolving(Schedule::class, fn (Schedule $s) => $s->command('agents:sweep-demos')->dailyAt('03:15')->onOneServer()->withoutOverlapping()); // demo reminders and expiry
         if ($this->app->runningInConsole()) {
-            $this->commands([CreateAgentCommand::class, SweepDemosCommand::class]);
+            $this->commands([CreateAgentCommand::class, SweepDemosCommand::class, EnrolOwnersCommand::class]);
         }
         // A paid WURK subscription: commission for the business's agent and the sponsors above (Sprint 14.3).
         Event::listen(PaymentSucceeded::class, fn (PaymentSucceeded $e) => app(AgentCommission::class)->onPayment($e->paymentId));
@@ -52,6 +57,10 @@ final class AgentsServiceProvider extends ModuleServiceProvider
         Event::listen(CreditNoteIssued::class, fn (CreditNoteIssued $e) => app(AgentCommission::class)->onCredit($e->paymentId, $e->creditedCents, $e->invoiceTotalCents));
         Event::listen(TenantClaimed::class, fn (TenantClaimed $e) => app(AgentDemos::class)->claimed($e->tenantId, $e->ownerIdentityId)); // Make it yours (14.8b)
         Event::listen(PaymentChargedBack::class, fn (PaymentChargedBack $e) => app(AgentCommission::class)->onChargeback($e->paymentId));
+        Gate::define('agents.share', fn ($user): bool => $user !== null && Agent::query()->where('identity_id', (string) $user->getAuthIdentifier())->whereIn('status', ['active', 'pending'])->exists());
+        // 132: every business owner is an agent; an agent hears when someone joins their team.
+        Event::listen(MembershipGranted::class, [AgentsForEveryone::class, 'owner']);
+        Event::listen(AgentJoinedTeam::class, [AgentsForEveryone::class, 'joined']);
         // A business created during signup is credited to the agent whose link the visitor followed (Sprint 14.2).
         Event::listen(TenantProvisioned::class, function (TenantProvisioned $e): void {
             if (app()->bound('request')) {
@@ -63,6 +72,9 @@ final class AgentsServiceProvider extends ModuleServiceProvider
     public function menu(): array
     {
         return [
+            // 132: every business owner is a WURK agent — their agent area, from the business's own menu.
+            ['label' => 'Earn with WURK', 'route' => 'agent.home', 'icon' => 'gift', 'section' => 'Partners', 'permission' => 'agents.share', 'order' => 1],
+            ['label' => 'Agent posts', 'route' => 'admin.agents.posts', 'icon' => 'image', 'section' => 'Platform', 'permission' => 'agents.manage', 'order' => 43],
             ['label' => 'Agents', 'route' => 'admin.agents.index', 'icon' => 'users', 'section' => 'Platform', 'permission' => 'agents.view', 'order' => 40],
             ['label' => 'Agent commission', 'route' => 'admin.agents.commission', 'icon' => 'users', 'section' => 'Platform', 'permission' => 'agents.view', 'order' => 41],
             ['label' => 'Agent payouts', 'route' => 'admin.agents.payouts', 'icon' => 'wallet', 'section' => 'Platform', 'permission' => 'agents.pay', 'order' => 42],

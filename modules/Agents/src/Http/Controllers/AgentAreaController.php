@@ -12,6 +12,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -20,6 +21,7 @@ use Wurk\Agents\Models\Agent;
 use Wurk\Agents\Support\AgentBanking;
 use Wurk\Agents\Support\AgentDashboard;
 use Wurk\Agents\Support\AgentDemos;
+use Wurk\Agents\Support\AgentPosts;
 use Wurk\Website\Contracts\SiteTemplates;
 
 /** The agent area at app.wurk.co.za/agent (Sprint 14.7 starts it; 14.6 completes it). Agents only. */
@@ -70,7 +72,10 @@ final class AgentAreaController
 
     public function team(): Response
     {
-        return Inertia::render('Agents::Agent/Team', ['team' => app(AgentDashboard::class)->team($this->agent())]);
+        $agent = $this->agent();
+
+        return Inertia::render('Agents::Agent/Team', ['team' => app(AgentDashboard::class)->team($agent), 'self' => $agent->id,
+            'recruit' => route('agents.recruit', ['code' => $agent->code])]);
     }
 
     public function payouts(): Response
@@ -84,7 +89,13 @@ final class AgentAreaController
         $link = route('agents.link', ['code' => $agent->code]);
         $message = "I use WURK to run my business online — website, bookings, a shop and more, in one place. Have a look: {$link}";
 
-        return Inertia::render('Agents::Agent/Kit', ['link' => $link, 'code' => $agent->code, 'message' => $message, 'whatsapp' => 'https://wa.me/?text='.rawurlencode($message)]);
+        $recruit = route('agents.recruit', ['code' => $agent->code]); // 132: invite people to join your team
+        $invite = "I earn with WURK by helping businesses get online. Join my team and earn too: {$recruit}";
+        $clicks = DB::table('agent_post_clicks')->where('agent_id', $agent->id)->where('day', '>=', now()->subDays(30)->toDateString())->sum('clicks');
+
+        return Inertia::render('Agents::Agent/Kit', ['link' => $link, 'code' => $agent->code, 'message' => $message, 'whatsapp' => 'https://wa.me/?text='.rawurlencode($message),
+            'recruit' => $recruit, 'invite' => $invite, 'inviteWhatsapp' => 'https://wa.me/?text='.rawurlencode($invite),
+            'posts' => app(AgentPosts::class)->forAgent($agent), 'clicks' => (int) $clicks, 'status' => $agent->status]);
     }
 
     public function qr(): \Symfony\Component\HttpFoundation\Response

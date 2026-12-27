@@ -68,6 +68,14 @@ export function AgentLayout({ title, children }: { title: string; children: Reac
           ))}
         </nav>
         <div className="border-border border-t p-3">
+          {/* 132: business owners are agents too — back to their back office. */}
+          <a
+            href="/"
+            className="text-fg-muted hover:bg-neutral-4 hover:text-fg flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium"
+          >
+            <Building2 className="size-[1.125rem]" aria-hidden />
+            {__('Back to my business')}
+          </a>
           <button
             type="button"
             onClick={() => router.post('/sign-out')}

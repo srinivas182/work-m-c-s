@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Wurk\Agents\Http\Controllers\Admin\AgentsController;
 use Wurk\Agents\Http\Controllers\Admin\BusinessAgentController;
 use Wurk\Agents\Http\Controllers\Admin\CommissionController;
 use Wurk\Agents\Http\Controllers\Admin\PayoutsController;
+use Wurk\Agents\Http\Controllers\Admin\PostsController;
 use Wurk\Agents\Http\Controllers\AgentAreaController;
+use Wurk\Agents\Http\Controllers\AgentJoinController;
 use Wurk\Agents\Http\Controllers\AgentLinkController;
 use Wurk\Agents\Http\Controllers\AgentOnboardingController;
+use Wurk\Agents\Support\AgentAttribution;
+use Wurk\Agents\Support\AgentPosts;
 
 Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff'])->name('admin.')->group(function (): void {
     Route::get('/agents/commission', [CommissionController::class, 'show'])->name('agents.commission');
@@ -24,6 +29,12 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
     Route::get('/agents', [AgentsController::class, 'index'])->name('agents.index');
     Route::post('/agents', [AgentsController::class, 'store'])->name('agents.store');
     Route::put('/agents/{agent}', [AgentsController::class, 'update'])->name('agents.update');
+    Route::get('/agents/posts', [PostsController::class, 'index'])->name('agents.posts'); // 132: the share library
+    Route::post('/agents/posts', [PostsController::class, 'store'])->name('agents.posts.store');
+    Route::post('/agents/posts/{post}', [PostsController::class, 'update'])->name('agents.posts.update'); // POST: it can carry a new image
+    Route::delete('/agents/posts/{post}', [PostsController::class, 'destroy'])->name('agents.posts.destroy');
+    Route::post('/agents/{agent}/approve', [AgentsController::class, 'approve'])->name('agents.approve'); // 132
+    Route::put('/agents-joining', [AgentsController::class, 'joining'])->name('agents.joining');
     Route::get('/agents/{agent}/qr.svg', [AgentsController::class, 'qr'])->name('agents.qr');
     Route::get('/businesses/{tenant}/agent', [BusinessAgentController::class, 'show'])->name('businesses.agent');
     Route::put('/businesses/{tenant}/agent', [BusinessAgentController::class, 'update'])->name('businesses.agent.update');
@@ -32,6 +43,30 @@ Route::domain((string) config('wurk.domains.admin'))->middleware(['auth', 'staff
 // An agent's link (Sprint 14.2): wurk.co.za/a/CODE.
 Route::domain((string) config('wurk.domains.root'))->middleware('throttle:60,1,agent-links')
     ->get('/a/{code}', AgentLinkController::class)->where('code', '[A-Za-z0-9]{7}')->name('agents.link');
+
+// 132: an agent's recruit link (wurk.co.za/a/CODE/join) and the public "Become an agent" link (wurk.co.za/agents/join).
+Route::domain((string) config('wurk.domains.root'))->middleware('throttle:60,1,agent-links')->group(function (): void {
+    Route::get('/a/{code}/join', function (Request $request, string $code) {
+        if (($agent = app(AgentAttribution::class)->activeByCode($code)) !== null) {
+            AgentPosts::click($agent, is_string($request->query('p')) ? $request->query('p') : null);
+        }
+
+        return redirect()->away('https://'.config('wurk.domains.app').'/agent/join?ref='.rawurlencode(strtoupper($code)));
+    })
+        ->where('code', '[A-Za-z0-9]{7}')->name('agents.recruit');
+    Route::get('/agents/join', fn () => redirect()->away('https://'.config('wurk.domains.app').'/agent/join'))->name('agents.join-link');
+});
+
+// 132: becoming an agent — open to anyone (signed in or not).
+Route::domain((string) config('wurk.domains.app'))->middleware(['web'])->prefix('agent/join')->name('agent.join')->group(function (): void {
+    Route::get('/', [AgentJoinController::class, 'show']);
+    Route::post('/', [AgentJoinController::class, 'join'])->middleware(['auth', 'throttle:10,10,agent-join'])->name('.now');
+    Route::post('/details', [AgentJoinController::class, 'details'])->middleware('throttle:10,10,agent-join-details')->name('.details');
+    Route::post('/verify', [AgentJoinController::class, 'verify'])->middleware('throttle:10,10,agent-join-verify')->name('.verify');
+    Route::post('/resend', [AgentJoinController::class, 'resend'])->middleware('throttle:5,10,agent-join-resend')->name('.resend');
+    Route::post('/restart', [AgentJoinController::class, 'restart'])->middleware('throttle:20,10,agent-join-restart')->name('.restart');
+    Route::get('/sign-in', fn () => redirect('/agent/join'))->middleware('auth')->name('.sign-in'); // sign in first, then back here
+});
 
 // The agent area (Sprint 14.7; completed in 14.6): app.wurk.co.za/agent — agents only.
 Route::domain((string) config('wurk.domains.app'))->middleware(['web', 'auth'])->prefix('agent')->name('agent.')->group(function (): void {

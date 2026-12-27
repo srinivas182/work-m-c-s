@@ -14,6 +14,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Wurk\Audit\Contracts\AuditLog;
 use Wurk\Identity\Contracts\Accounts;
+use Wurk\Identity\Contracts\PhoneNumbers;
 use Wurk\Identity\Contracts\Verification;
 use Wurk\Messaging\Contracts\ProviderCredentials;
 use Wurk\Onboarding\Models\Signup;
@@ -64,17 +65,6 @@ final class SignupController
         return redirect('/signup');
     }
 
-    /** Country codes for the mobile number (131): southern Africa first, then the rest of Africa, then the world. */
-    public const DIAL_CODES = [
-        ['ZA', '+27', 'South Africa'], ['NA', '+264', 'Namibia'], ['BW', '+267', 'Botswana'], ['ZW', '+263', 'Zimbabwe'], ['ZM', '+260', 'Zambia'],
-        ['MZ', '+258', 'Mozambique'], ['LS', '+266', 'Lesotho'], ['SZ', '+268', 'Eswatini'], ['MW', '+265', 'Malawi'], ['AO', '+244', 'Angola'],
-        ['KE', '+254', 'Kenya'], ['TZ', '+255', 'Tanzania'], ['UG', '+256', 'Uganda'], ['RW', '+250', 'Rwanda'], ['ET', '+251', 'Ethiopia'],
-        ['NG', '+234', 'Nigeria'], ['GH', '+233', 'Ghana'], ['CI', '+225', 'Côte d’Ivoire'], ['SN', '+221', 'Senegal'], ['CM', '+237', 'Cameroon'],
-        ['CD', '+243', 'DR Congo'], ['EG', '+20', 'Egypt'], ['MA', '+212', 'Morocco'], ['MU', '+230', 'Mauritius'],
-        ['GB', '+44', 'United Kingdom'], ['US', '+1', 'United States / Canada'], ['AU', '+61', 'Australia'], ['NZ', '+64', 'New Zealand'],
-        ['IN', '+91', 'India'], ['AE', '+971', 'United Arab Emirates'], ['DE', '+49', 'Germany'], ['NL', '+31', 'Netherlands'], ['PT', '+351', 'Portugal'],
-    ];
-
     public function show(Request $request, Countries $countries): Response
     {
         $signup = $this->current($request);
@@ -121,7 +111,7 @@ final class SignupController
             'maskedContact' => $data['masked'] ?? null,
             'maskedPhone' => isset($data['phone']) ? ($data['masked_phone'] ?? null) : null, // 131: a second code, to the mobile
             'confirmed' => ['email' => (bool) ($data['email_ok'] ?? false), 'phone' => (bool) ($data['phone_ok'] ?? false)],
-            'dialCodes' => self::DIAL_CODES,
+            'dialCodes' => app(PhoneNumbers::class)->dialCodes(),
             // 122.6: test servers say the fixed code (never in production).
             'testCode' => is_string($c = config('wurk.identity.otp.test_code')) && preg_match('/^\d{4,8}$/', $c) === 1 && ! app()->isProduction() ? $c : null,
             'packages' => $packages,
@@ -192,7 +182,7 @@ final class SignupController
         if (in_array((string) substr(strrchr($email, '@') ?: '', 1), (array) config('onboarding.disposable-domains', []), true)) {
             throw ValidationException::withMessages(['email' => 'Use an email address you’ll keep — temporary mailboxes can’t be used.']);
         }
-        $phone = self::internationalNumber((string) $data['phone_code'], (string) $data['phone']);
+        $phone = app(PhoneNumbers::class)->international((string) $data['phone_code'], (string) $data['phone']);
 
         // 122.6: one WURK account per email or number — someone who already has one signs in instead of starting again.
         if (! is_string($request->session()->get(self::CLAIM))) {
@@ -231,24 +221,6 @@ final class SignupController
         $request->session()->put(self::SESSION, $signup->id);
 
         return back();
-    }
-
-    /** "+27" and "082 123 4567" → "+27821234567" (a leading 0 is the local trunk prefix, dropped). */
-    public static function internationalNumber(string $code, string $number): string
-    {
-        $digits = (string) preg_replace('/\D/', '', $number);
-        $code = (string) preg_replace('/\D/', '', $code);
-        if ($code !== '' && str_starts_with($digits, '00'.$code)) {
-            $digits = substr($digits, 2 + strlen($code));
-        } elseif ($code !== '' && str_starts_with(trim($number), '+') && str_starts_with($digits, $code)) {
-            $digits = substr($digits, strlen($code));
-        }
-        $digits = ltrim($digits, '0');
-        if (preg_match('/^\d{6,14}$/', $digits) !== 1 || strlen($code.$digits) > 15) {
-            throw ValidationException::withMessages(['phone' => 'Enter a valid mobile number, like 82 123 4567.']);
-        }
-
-        return '+'.$code.$digits;
     }
 
     public function resend(Request $request): RedirectResponse

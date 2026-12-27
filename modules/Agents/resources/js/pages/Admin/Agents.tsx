@@ -16,7 +16,9 @@ interface Agent {
   id: string;
   name: string;
   code: string;
-  status: 'active' | 'suspended';
+  status: 'active' | 'suspended' | 'pending';
+  source: 'hq' | 'owner' | 'joined';
+  joined: string | null;
   months: number | null;
   sponsor_id: string | null;
   sponsor: string | null;
@@ -30,7 +32,17 @@ interface Agent {
 }
 
 /** Admin → Agents: the sponsor hierarchy. */
-export default function Agents({ agents, canManage }: { agents: Agent[]; canManage: boolean }) {
+export default function Agents({
+  agents,
+  canManage,
+  approveJoins,
+  pending,
+}: {
+  agents: Agent[];
+  canManage: boolean;
+  approveJoins: boolean;
+  pending: number;
+}) {
   const errors = (usePage().props.errors ?? {}) as Record<string, string | undefined>;
   const add = useForm({ first_name: '', last_name: '', contact: '', sponsor_id: '', months: '' });
   return (
@@ -43,6 +55,39 @@ export default function Agents({ agents, canManage }: { agents: Agent[]; canMana
             'People who sell WURK packages, in their sponsor hierarchy. Commission runs for life, or for a set number of months from each business’s start.',
           )}
         />
+        {/* 132: people who joined from a join page, and whether they wait for approval. */}
+        <Card>
+          <CardContent className="grid gap-3 pt-6 text-sm">
+            <p>
+              {__('Anyone can join at')} <span className="font-mono">wurk.co.za/agents/join</span>
+              {__(', or with an agent’s own join link. Every business owner is an agent too.')}
+            </p>
+            <p role="status">
+              {pending === 0
+                ? __('No one is waiting for approval.')
+                : pending === 1
+                  ? __('1 person is waiting for approval.')
+                  : __(':n people are waiting for approval.', { n: pending })}
+            </p>
+            {canManage && (
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  className="size-4"
+                  checked={approveJoins}
+                  onChange={(e) =>
+                    router.put(
+                      '/agents-joining',
+                      { approve: e.target.checked },
+                      { preserveScroll: true },
+                    )
+                  }
+                />
+                {__('New agents wait for WURK’s approval before their link works')}
+              </label>
+            )}
+          </CardContent>
+        </Card>
         {errors.agent && (
           <p role="alert" className="text-danger text-sm">
             {errors.agent}
@@ -238,6 +283,17 @@ function AgentRow({ a, agents, canManage }: { a: Agent; agents: Agent[]; canMana
         <strong>{a.name}</strong>
         <span className="font-mono">{a.code}</span>
         {a.status === 'suspended' && <Badge tone="warning">{__('Suspended')}</Badge>}
+        {a.status === 'pending' && <Badge tone="warning">{__('Waiting for approval')}</Badge>}
+        {a.source === 'owner' && <Badge tone="neutral">{__('Business owner')}</Badge>}
+        {a.source === 'joined' && <Badge tone="neutral">{__('Joined online')}</Badge>}
+        {canManage && a.status === 'pending' && (
+          <Button
+            size="sm"
+            onClick={() => router.post(`/agents/${a.id}/approve`, {}, { preserveScroll: true })}
+          >
+            {__('Approve')}: {a.name}
+          </Button>
+        )}
         {a.owes_since && (
           <Badge tone={a.owes_flag ? 'danger' : 'warning'}>
             {a.owes_flag
@@ -289,6 +345,9 @@ function AgentRow({ a, agents, canManage }: { a: Agent; agents: Agent[]; canMana
               >
                 <option value="active">{__('Active')}</option>
                 <option value="suspended">{__('Suspended')}</option>
+                {a.status === 'pending' && (
+                  <option value="pending">{__('Waiting for approval')}</option>
+                )}
               </select>
             </Field>
             <Field label={__('Commission for (months; empty = lifetime)')}>

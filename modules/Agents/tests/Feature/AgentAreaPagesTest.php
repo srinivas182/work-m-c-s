@@ -54,8 +54,10 @@ it('shows the agent’s own earnings for a period, and the same as CSV', functio
 
 it('shows the team by level — counts only — and the agent’s own payouts', function () {
     $this->actingAs($this->me)->get(($this->area)('/team'))->assertInertia(fn (Assert $p) => $p->component('Agents::Agent/Team')
-        ->where('team', [['level' => 1, 'name' => 'Ezra Agent', 'code' => $this->ezra->code, 'status' => 'active', 'businesses' => 2],
-            ['level' => 2, 'name' => 'Fezi Agent', 'code' => $this->fezi->code, 'status' => 'suspended', 'businesses' => 0]])); // no earnings fields at all
+        ->where('team', fn ($team) => collect($team)->map(fn ($m) => collect($m)->except(['id', 'sponsor_id', 'joined'])->all())->values()->all() === [
+            ['level' => 1, 'name' => 'Ezra Agent', 'code' => $this->ezra->code, 'status' => 'active', 'businesses' => 2, 'team' => 1],
+            ['level' => 2, 'name' => 'Fezi Agent', 'code' => $this->fezi->code, 'status' => 'suspended', 'businesses' => 0, 'team' => 0]]
+            && collect($team)->every(fn ($m) => ! array_key_exists('cents', $m) && ! array_key_exists('commission', $m)))); // no earnings fields at all
     $this->actingAs($this->me)->get(($this->area)('/payouts'))->assertInertia(fn (Assert $p) => $p->component('Agents::Agent/Payouts')
         ->where('payouts', fn ($ps) => collect($ps)->pluck('status', 'reference')->sortKeys()->all() === ['WURK-AG-B1' => 'paid', 'WURK-AG-B3' => 'bounced'])); // not cancelled, not Ayanda's
 });
