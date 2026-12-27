@@ -29,12 +29,8 @@ test('an owner rewords a booking email within the rails, sends a test and switch
     .getByRole('region', { name: 'Booking confirmed — Email' })
     .getByRole('button', { name: 'Send me a test email' })
     .click();
-  // This owner signed up with a mobile number only: the screen says what to do (the email send itself is covered by the backend tests).
-  await expect(
-    page
-      .getByRole('alert')
-      .filter({ hasText: 'Add an email address to your profile to send yourself a test.' }),
-  ).toBeVisible();
+  // 131: every owner signs up with an email, so the test goes to it.
+  await expect(page.getByText(/^Test email sent to .+@example\.com\.$/)).toBeVisible();
 
   await page.getByRole('tab', { name: /^Forms and chat/ }).click();
   await page.getByRole('checkbox', { name: 'Send this message' }).click();
