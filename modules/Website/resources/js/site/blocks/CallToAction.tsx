@@ -11,6 +11,9 @@ export interface CallToActionProps extends Record<string, unknown> {
   kicker?: string;
   image?: string;
   imageAlt?: string;
+  /** Sprint 133a: a second, quieter button beside the main one — e.g. “WhatsApp us” for guests who would rather ask. */
+  secondaryLabel?: string;
+  secondaryHref?: string;
 }
 
 export const CallToAction: BlockDefinition<CallToActionProps> = {
@@ -23,6 +26,8 @@ export const CallToAction: BlockDefinition<CallToActionProps> = {
     text: { kind: 'text', inline: true, label: 'Text', max: 200 },
     buttonLabel: { kind: 'text', inline: true, label: 'Button', max: 30 },
     buttonHref: { kind: 'link', label: 'Button link' },
+    secondaryLabel: { kind: 'text', inline: true, label: 'Second button (optional)', max: 30 },
+    secondaryHref: { kind: 'link', label: 'Second button link' },
     layout: {
       kind: 'select',
       label: 'Look',
@@ -44,6 +49,8 @@ export const CallToAction: BlockDefinition<CallToActionProps> = {
     kicker: '',
     image: '',
     imageAlt: '',
+    secondaryLabel: '',
+    secondaryHref: '',
   },
   render: (p, site) =>
     p.layout === 'photo' && p.image ? (
@@ -61,14 +68,24 @@ export const CallToAction: BlockDefinition<CallToActionProps> = {
           {p.kicker && <Kicker className="mb-6 justify-center text-white/85">{p.kicker}</Kicker>}
           <SectionTitle className="s-display text-balance">{p.heading}</SectionTitle>
           {p.text && <p className="mx-auto mt-6 max-w-xl text-lg text-white/85">{p.text}</p>}
-          {p.buttonLabel && (
-            <a
-              href={site.editing ? undefined : p.buttonHref}
-              className="s-btn mt-10 inline-flex min-h-13 items-center rounded-[var(--s-radius)] bg-white px-9 font-semibold text-neutral-950 hover:bg-white/90"
-            >
-              {p.buttonLabel}
-            </a>
-          )}
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {p.buttonLabel && (
+              <a
+                href={site.editing ? undefined : p.buttonHref}
+                className="s-btn inline-flex min-h-13 items-center rounded-[var(--s-radius)] bg-white px-9 font-semibold text-neutral-950 hover:bg-white/90"
+              >
+                {p.buttonLabel}
+              </a>
+            )}
+            {p.secondaryLabel && (
+              <a
+                href={site.editing ? undefined : p.secondaryHref}
+                className="s-btn inline-flex min-h-13 items-center rounded-[var(--s-radius)] border border-white/60 px-9 font-semibold text-white hover:bg-white/10"
+              >
+                {p.secondaryLabel}
+              </a>
+            )}
+          </div>
         </div>
       </section>
     ) : p.image ? (
@@ -79,14 +96,24 @@ export const CallToAction: BlockDefinition<CallToActionProps> = {
             {p.kicker && <Kicker>{p.kicker}</Kicker>}
             <SectionTitle className="s-display text-balance">{p.heading}</SectionTitle>
             {p.text && <p className="max-w-md text-lg">{p.text}</p>}
-            {p.buttonLabel && (
-              <a
-                href={site.editing ? undefined : p.buttonHref}
-                className="s-btn inline-flex min-h-13 w-fit items-center rounded-[var(--s-radius)] bg-[var(--s-on-brand)] px-8 font-semibold text-[var(--s-brand)]"
-              >
-                {p.buttonLabel}
-              </a>
-            )}
+            <div className="flex flex-wrap gap-3">
+              {p.buttonLabel && (
+                <a
+                  href={site.editing ? undefined : p.buttonHref}
+                  className="s-btn inline-flex min-h-13 w-fit items-center rounded-[var(--s-radius)] bg-[var(--s-on-brand)] px-8 font-semibold text-[var(--s-brand)]"
+                >
+                  {p.buttonLabel}
+                </a>
+              )}
+              {p.secondaryLabel && (
+                <a
+                  href={site.editing ? undefined : p.secondaryHref}
+                  className="s-btn inline-flex min-h-13 w-fit items-center rounded-[var(--s-radius)] border border-current px-8 font-semibold"
+                >
+                  {p.secondaryLabel}
+                </a>
+              )}
+            </div>
           </div>
           <img
             src={p.image}
@@ -107,14 +134,24 @@ export const CallToAction: BlockDefinition<CallToActionProps> = {
             </SectionTitle>
             {p.text && <p className="mt-3 text-lg">{p.text}</p>}
           </div>
-          {p.buttonLabel && (
-            <a
-              href={site.editing ? undefined : p.buttonHref}
-              className="inline-flex min-h-12 shrink-0 items-center rounded-[var(--s-radius)] bg-[var(--s-on-brand)] px-7 font-semibold text-[var(--s-brand)]"
-            >
-              {p.buttonLabel}
-            </a>
-          )}
+          <div className="flex shrink-0 flex-wrap gap-3">
+            {p.buttonLabel && (
+              <a
+                href={site.editing ? undefined : p.buttonHref}
+                className="inline-flex min-h-12 shrink-0 items-center rounded-[var(--s-radius)] bg-[var(--s-on-brand)] px-7 font-semibold text-[var(--s-brand)]"
+              >
+                {p.buttonLabel}
+              </a>
+            )}
+            {p.secondaryLabel && (
+              <a
+                href={site.editing ? undefined : p.secondaryHref}
+                className="inline-flex min-h-12 shrink-0 items-center rounded-[var(--s-radius)] border border-current px-7 font-semibold"
+              >
+                {p.secondaryLabel}
+              </a>
+            )}
+          </div>
         </div>
       </section>
     ),

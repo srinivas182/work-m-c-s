@@ -1,4 +1,4 @@
-"""Hospitality — Signature (Sprint 46): guesthouse & lodge, restaurant, café & bakery.
+"""Hospitality — Signature (Sprint 46): restaurant, café & bakery (the guesthouse moved to stays.py in Sprint 133a).
 
 Judged side by side with the live demos of the leading ThemeForest hospitality themes (Hoteller, Bellevue, Laurent,
 Dolcino). Three looks, each its own: a lodge on the Sabie River in red earth and sage with a booking bar on its opening
@@ -9,154 +9,8 @@ Example content (prices, reviews, team, addresses) is shown only in previews.
 """
 from lib import *
 
-# ───────────────────────── Guesthouse & lodge — Signature stay ─────────────────────────
-t = T('hospitality', 'hospitality-hotel', 'Guesthouse & lodge', 1,
-      'Signature stay: a guesthouse or lodge — a wide opening photo with a booking bar (dates and guests), rooms with '
-      'large photos, experiences, breakfast on the deck, and an enquiry form that arrives with the dates filled in.',
-      '#8C4A2F', '#9DB08A', 'lodge', 'soft')
-t.branding['style'] = 'luxury'
-t.signature = True
-t.footer_layout = 'centered'
-t.footer_text = 'A riverside guesthouse ten minutes from Kruger’s Phabeni Gate — eight rooms, breakfast on the deck, and safaris arranged for you.'
-t.button = ('Check availability', '/booking')
-t.sample('Ndlovu River Lodge', 'Hazyview')
-t.footer_contact = dict(address='R536, Sabie River, Hazyview, Mpumalanga', phone='013 000 0019', whatsapp='071 000 0019',
-                        email='stay@ndlovuriverlodge.co.za', hours='Reception 07:00–21:00\nCheck-in from 14:00')
-hero_img = t.img('hero', 'The lodge’s thatched roofs and pool beside the water', 'The lodge, its pool and the view (landscape)', 'safari lodge pool thatch', 'waves')
-lodge = t.img('lodge', 'The lodge deck with loungers under the trees', 'The lodge from the garden (landscape)', 'safari lodge deck loungers', 'trees')
-deck = t.img('deck', 'Breakfast chairs on the deck above the bush', 'The deck in the morning (portrait)', 'lodge deck chairs view', 'sun')
-river = t.img('room-river', 'The River Suite, a king bed and the view', 'The best room, with its view (landscape)', 'hotel bedroom view windows', 'bed-double')
-garden = t.img('room-garden', 'The Garden Room in warm afternoon light', 'A warm, simple room (landscape)', 'lodge bedroom south africa', 'bed-double')
-bath = t.img('room-bath', 'A freestanding bath beside a window with a view', 'The bath with a view (landscape)', 'bath with a view', 'bath')
-detail = t.img('detail', 'A soft robe laid out on a freshly made bed', 'A small welcome detail (portrait)', 'hotel bed robe', 'bed-double')
-elephants = t.img('elephants', 'A family of elephants drinking at a waterhole', 'Elephants at the water (landscape)', 'elephants waterhole family', 'binoculars')
-sunset = t.img('sunset', 'Elephants on the riverbank at sunset', 'Sunset over the river (landscape)', 'elephants sunset silhouette', 'sunset')
-waterhole = t.img('waterhole', 'An elephant cooling off in the river', 'An elephant up close (landscape)', 'elephant river water', 'binoculars')
-drive = t.img('drive', 'A game-drive vehicle in the grassland at dusk', 'A game drive (landscape)', 'safari vehicle dusk south africa', 'binoculars')
-rhino = t.img('rhino', 'Rhinos close to a safari vehicle', 'Rhinos on a game drive (landscape)', 'rhino safari vehicle', 'binoculars')
-herd = t.img('herd', 'A herd of elephants crossing the open bush', 'Elephants on the move (landscape)', 'elephant herd kruger', 'binoculars')
-calf = t.img('calf', 'A mother elephant and her calf in the bush', 'A mother and calf (landscape)', 'elephant mother calf bush', 'binoculars')
-savanna = t.img('savanna', 'Elephants gathered on the open savanna', 'The savanna (landscape)', 'elephants savanna south africa', 'trees')
-ranger = t.img('ranger', 'A ranger standing calmly beside an elephant', 'A guide in the bush (portrait)', 'african ranger elephant', 'users')
-
-FACTS = ('10 min from Kruger’s Phabeni Gate', 'Breakfast included', 'Free Wi-Fi & secure parking')
-
-ROOMS = [
-    ('River Suite', river, '2 adults', 2450, 'Our largest room, with a private stoep over the Sabie River — elephants often come down to drink at dusk.',
-     ['King bed', 'River view', 'Private stoep', 'Air-conditioning']),
-    ('Bush Bath Suite', bath, '2 adults', 2650, 'A freestanding bath by a wall of glass, for a long soak after an early game drive.',
-     ['King bed', 'Bath with a view', 'Rain shower', 'Coffee station']),
-    ('Garden Room', garden, '2 adults + 1 child', 1650, 'A warm, quiet room opening onto the garden, a few steps from the pool.',
-     ['Queen bed', 'Garden patio', 'Fan & heater', 'Walk-in shower']),
-]
-
-t.page('home', 'Home', [
-    promo('promo', 'Stay three nights, pay for two — Sunday to Thursday until 31 January.', 'Check dates', '/booking'),
-    sig(hero('stay', 'Wake up to elephants at the river.', 'A small guesthouse on the Sabie River, ten minutes from Kruger — eight rooms, breakfast on the deck, and safaris arranged for you.',
-             ('Check availability', '/booking'), ('See the rooms', '/rooms'), [hero_img], facts=FACTS),
-        kicker='Guesthouse · Hazyview'),
-    statement('welcome', 'Welcome', 'Eight rooms, one river, and a team who know the park by heart. We’ll book your game drives, pack your breakfast for the gate, and have a fire going when you get back.',
-              link=('Our story', '/about')),
-    rooms(t, 'home', 'rooms', 'Rooms & suites', ROOMS, intro='Every room has its own entrance, a good bed and breakfast on the deck.',
-          note='Rates are per room per night, breakfast included. Children under 4 stay free.', kicker='Stay'),
-    cards(t, 'home', 'experiences', 'Experiences', 'Days you’ll talk about for years', [
-        ('Kruger day safari', 'An open vehicle, a guide who grew up here, and a picnic breakfast in the park.', drive, 1450, '/safaris'),
-        ('Sunset on the river', 'A short guided walk to the water as the elephants come down to drink.', sunset, 380, '/safaris'),
-        ('Rhino & big-five drive', 'An early start for the best chance of rhino, lion and leopard.', rhino, 1650, '/safaris'),
-    ], intro='Arranged at reception — tell us when you book and we’ll plan your days.'),
-    sig(image_text('breakfast', 'Breakfast on the deck', 'Every morning from 06:30: filter coffee, fresh fruit, eggs the way you like them and a view of the river. Leaving for the park at dawn? We’ll pack breakfast for you to eat at the gate.', deck, side='left',
-                   button=('Plan your stay', '/booking')),
-        layout='overlap', kicker='Mornings', image2=lodge['src'], image2Alt=lodge['alt']),
-    sig(features('included', 'Every stay includes', [
-        ('clock', 'Breakfast', 'On the deck, or packed for the park.'), ('shield', 'Secure parking', 'Behind the gate, under shade.'),
-        ('message', 'Free Wi-Fi', 'Fast enough for a video call.'), ('droplets', 'Pool', 'Salt-water, beside the river.'),
-        ('leaf', 'Braai & boma', 'Firewood on the house.'), ('calendar', 'Safaris arranged', 'Gate times, guides and permits.')]),
-        layout='numbered', kicker='Included'),
-    sig(said(t, 'home', 'Guests say', [('We watched elephants from our stoep with a coffee. Then Sipho found us a leopard in the park.', 'Anna & Mark', 'River Suite, March', 5),
-                                       ('Warm, unfussy and spotless. The packed breakfast at the gate was genius.', 'Kagiso M.', 'Garden Room', 5),
-                                       ('The best base for Kruger — close to the gate but completely peaceful.', 'The Pillays', 'Family stay', 5)]), layout='spotlight', kicker='Reviews'),
-    sig(gallery('lodge', 'At the lodge', [elephants, detail, waterhole, herd, calf, savanna]), layout='strip', kicker='Gallery', linkLabel='', linkHref=''),
-    sig(faq('faq', 'Questions', [('How far are you from Kruger?', 'Ten minutes to Phabeni Gate and twenty to Paul Kruger Gate.'),
-                                 ('Is breakfast included?', 'Yes — on the deck, or packed for the park if you leave early.'),
-                                 ('Can you book game drives for us?', 'Yes. Tell us your dates and we’ll arrange guides and gate times.')]),
-        layout='split', kicker='Good to know', intro='Kruger, breakfast and safaris.', linkLabel='All questions', linkHref='/faqs'),
-    sig(cta('book', 'Your room by the river is waiting.', 'Choose your dates — we reply within the hour.', 'Check availability', '/booking'),
-        layout='photo', kicker='Book', image=ranger['src'], imageAlt=ranger['alt']),
-], seo_title='Guesthouse near Kruger in Hazyview — rooms on the Sabie River', seo_description='A riverside guesthouse ten minutes from Kruger’s Phabeni Gate. Breakfast included, safaris arranged.')
-t.sb('home', 'welcome', signature='Thabo & Naledi Mokoena, your hosts')
-
-
-def lodge_hero(heading, text, photo, button=('Check availability', '/booking')):
-    return sig(hero('stay', heading, text, button, images=[photo], facts=FACTS), kicker='Ndlovu River Lodge')
-
-
-t.page('rooms', 'Rooms', [
-    lodge_hero('Rooms & suites', 'Eight rooms, each with its own entrance — three with views of the river.', river),
-    rooms(t, 'rooms', 'rooms', 'Choose your room', ROOMS + [
-        ('Family Cottage', detail, '2 adults + 2 children', 2950, 'Two bedrooms, a lounge and a kitchenette in the garden — room for everyone.',
-         ['Two bedrooms', 'Kitchenette', 'Private garden', 'Braai']),
-    ], note='Check-in from 14:00, check-out by 10:00. Rates per room per night, breakfast included.', kicker='Rooms'),
-    text('policies', 'Good to know before you book', 'A 30% deposit secures your booking; the balance is due on arrival. Cancel up to 14 days before for a full refund of the deposit.\n\nChildren of all ages are welcome. We’re sorry, but we can’t accept pets.'),
-])
-
-t.page('safaris', 'Safaris', [
-    lodge_hero('Safaris & experiences', 'Game drives in Kruger, sunset walks and the Panorama Route — planned for you.', drive, ('Plan my safari', '/booking')),
-    cards(t, 'safaris', 'experiences', 'Experiences', 'Choose your days', [
-        ('Kruger day safari', 'Gate at opening, a picnic breakfast, back for a swim.', drive, 1450, '/booking'),
-        ('Rhino & big-five drive', 'The best chance of the big five, with a specialist guide.', rhino, 1650, '/booking'),
-        ('Sunset on the river', 'A guided walk to the water at golden hour.', sunset, 380, '/booking'),
-    ]),
-    steps('day', 'A day in Kruger', [('05:15 — coffee', 'Rusks and coffee on the deck.'), ('05:30 — the gate', 'First in line at Phabeni.'),
-                                     ('08:30 — breakfast', 'A picnic stop inside the park.'), ('13:00 — home', 'Lunch, a swim and a rest.')]),
-    image_text('guides', 'Guides who grew up here', 'Our guides were born in the villages around the park. They know where the lions slept last night — and the story of every tree on the way.', ranger, side='left'),
-])
-
-t.page('about', 'Our story', [
-    lodge_hero('Our story', 'A family home on the river, opened to guests in 2014.', lodge),
-    statement('story', 'Our story', 'We built the first two rooms ourselves, on land Thabo’s grandfather farmed. Ten years later there are eight, the same family runs them, and the elephants still come down to the river every evening.',
-              signature='Thabo & Naledi Mokoena'),
-    gallery('lodge', 'The lodge', [hero_img, deck, detail, lodge]),
-    accreditations('Recognised', [('Graded', 'Tourism Grading Council of South Africa'), ('Member', 'Hazyview Tourism Association'),
-                                  ('Sustainable', 'Solar power and rainwater harvesting')]),
-])
-
-t.page('faqs', 'FAQs', [
-    lodge_hero('FAQs', 'Getting here, rooms, children and safaris.', waterhole),
-    faq('faq', 'Questions', [('How far are you from Kruger?', 'Ten minutes to Phabeni Gate.'), ('What are check-in and check-out times?', 'Check-in from 14:00; check-out by 10:00.'),
-                             ('Do you take children?', 'Yes — under 4s stay free.'), ('Is there secure parking?', 'Yes, behind the gate.'),
-                             ('Can we have dinner at the lodge?', 'Yes, a set menu or a braai at the boma — book by noon.'), ('What’s your cancellation policy?', 'Full refund of the deposit up to 14 days before.')]),
-])
-
-t.page('dining', 'Dining', [
-    lodge_hero('Dinner at the lodge', 'A set menu on the deck, or a braai under the stars at the boma.', deck, ('Book dinner with your stay', '/booking')),
-    features('dinner', 'Evenings at the lodge', [('star', 'Set menu', 'Three courses, changing daily — local and seasonal.'), ('leaf', 'Boma braai', 'Wednesdays and Saturdays around the fire.'),
-                                                 ('heart', 'Dietary needs', 'Vegetarian, halaal and children’s plates.'), ('clock', 'Book by noon', 'So the kitchen can plan.')]),
-    image_text('deck', 'Breakfast, packed or plated', 'Breakfast is served on the deck from 06:30. Leaving for the park before then? Order a packed breakfast the night before — coffee in a flask, muffins, fruit and boiled eggs for the gate.', lodge, side='left'),
-    text('wine', 'Wine and drinks', 'Our small bar stocks South African wines, local craft beer and soft drinks; you’re welcome to bring your own wine for a corkage of R50 a bottle.'),
-])
-
-t.page('getting-here', 'Getting here', [
-    lodge_hero('Getting here', 'Four hours from Johannesburg, forty minutes from Kruger Mpumalanga airport.', hero_img, ('Check availability', '/booking')),
-    steps('drive', 'By road from Johannesburg', [('N4 to Mbombela', 'About three and a half hours on a good toll road.'), ('R40 to Hazyview', 'Through White River, 45 minutes.'),
-                                                 ('R536 towards Kruger', 'We’re 8 km along, on the left.'), ('Through our gate', 'Ring the bell — we’ll meet you at the car.')]),
-    text('fly', 'Flying in', 'Kruger Mpumalanga International Airport (MQP) is 40 minutes away, with daily flights from Johannesburg and Cape Town. We can arrange a transfer, or hire a car at the airport — the roads are good and well signposted.'),
-    directions('Find us', 'On the R536, 8 km from Hazyview towards Paul Kruger Gate'),
-])
-
-t.page('booking', 'Book', [
-    quote('Check availability', 'Tell us your dates — we reply within the hour, with a quote and a link to pay the deposit.', ['River Suite', 'Bush Bath Suite', 'Garden Room', 'Family Cottage'],
-          questions=[('Arriving', 'date', [], True), ('Leaving', 'date', [], True), ('Guests', 'choice', ['1', '2', '3', '4', '5', '6 or more'], True),
-                     ('Would you like us to book safaris?', 'yesno', [], False)],
-          details='Anything we should know?', submit='Check availability'),
-    reach(t, 'booking', 'Contact the lodge', 'WhatsApp is quickest.', 'R536, Sabie River, Hazyview', '071 000 0019'),
-    directions('Find us', 'On the R536, 8 km from Hazyview towards Paul Kruger Gate'),
-], menu=False)
-menu_items(t, [('Rooms', 'rooms'), ('Safaris', 'safaris'), ('Dining', 'dining'), ('Our story', 'about'), ('FAQs', 'faqs'), ('Book', 'booking')])
-footer_links(t, [('Rooms', 'rooms'), ('Getting here', 'getting-here'), ('Book', 'booking')])
-t.write()
-
 # ───────────────────────── Restaurant — Signature table ─────────────────────────
-t = T('hospitality', 'hospitality-restaurant', 'Restaurant', 2,
+t = T('hospitality', 'hospitality-restaurant', 'Restaurant', 4,
       'Signature table: a restaurant by candlelight — the room across the whole screen with a reservation strip, the menu '
       'set like a printed card, the chef’s table, private dining, live music and table booking.',
       '#7B1E2B', '#D6A85C', 'brasserie', 'square')
@@ -301,7 +155,7 @@ footer_links(t, [('Menu', 'menu'), ('Gift vouchers', 'vouchers'), ('Book', 'book
 t.write()
 
 # ───────────────────────── Café & bakery — Signature bakery ─────────────────────────
-t = T('hospitality', 'hospitality-cafe-bakery', 'Café & bakery', 3,
+t = T('hospitality', 'hospitality-cafe-bakery', 'Café & bakery', 5,
       'Signature bakery: a bakehouse and café — round photos and a turning “baked fresh daily” stamp, today’s bakes to '
       'order ahead, a counter-board menu, celebration cakes and the bakers.',
       '#4A2C1D', '#E8A93A', 'bakehouse', 'round')

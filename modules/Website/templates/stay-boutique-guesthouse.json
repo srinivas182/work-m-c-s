@@ -1,0 +1,1544 @@
+{
+  "category": "hospitality",
+  "key": "stay-boutique-guesthouse",
+  "name": "Boutique guest house",
+  "position": 2,
+  "description": "A small guest house run by its hosts: the words and a dates form beside a tall photo of the house, rooms with a “Most booked” label and “Book this room”, breakfast, the hosts’ note, the area and how to get there.",
+  "definition": {
+    "branding": {
+      "primary": "#2F3B2F",
+      "secondary": "#C9A96E",
+      "font_pairing": "elegant",
+      "corners": "soft",
+      "style": "luxury"
+    },
+    "menus": {
+      "header": [
+        {
+          "label": "Rooms",
+          "type": "page",
+          "page": "rooms"
+        },
+        {
+          "label": "Breakfast",
+          "type": "page",
+          "page": "breakfast"
+        },
+        {
+          "label": "The area",
+          "type": "page",
+          "page": "area"
+        },
+        {
+          "label": "Our story",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "Getting here",
+          "type": "page",
+          "page": "getting-here"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Rooms",
+          "type": "page",
+          "page": "rooms"
+        },
+        {
+          "label": "Getting here",
+          "type": "page",
+          "page": "getting-here"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
+        {
+          "label": "Privacy policy",
+          "type": "page",
+          "page": "privacy"
+        },
+        {
+          "label": "Terms of use",
+          "type": "page",
+          "page": "terms"
+        },
+        {
+          "label": "Cookies",
+          "type": "page",
+          "page": "cookies"
+        }
+      ]
+    },
+    "pages": [
+      {
+        "key": "home",
+        "title": "Home",
+        "slug": "home",
+        "is_home": true,
+        "seo_title": "Boutique guest house — {{business}}",
+        "seo_description": "Six quiet rooms in a restored farmhouse, a short walk from town. Breakfast included, wine tastings booked for you.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Book a room",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "host",
+                "heading": "Six quiet rooms, breakfast under the fig tree.",
+                "text": "A restored 1920s farmhouse a short walk from town. Wake to birdsong, swim before lunch, and let us book your wine tastings.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "See the rooms",
+                "secondaryHref": "/rooms",
+                "facts": [
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "9 minutes’ walk to town"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/house-1600.webp",
+                    "alt": "The whitewashed gable of the house behind an old tree"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Guest house · Stellenbosch"
+              }
+            },
+            {
+              "id": "rooms",
+              "type": "RoomsRates",
+              "version": 1,
+              "props": {
+                "heading": "Choose your room.",
+                "intro": "Every room has air-conditioning, fast Wi-Fi, a good coffee machine and breakfast in the rate.",
+                "note": "Rates per room per night, breakfast for two included.",
+                "rooms": [
+                  {
+                    "name": "Garden Room",
+                    "photo": "/images/templates/stay-boutique-guesthouse/room-garden-1600.webp",
+                    "photoAlt": "A calm room with a wooden bed and garden light",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "Opens onto the lawn and the old fig tree. Our most-booked room for couples.",
+                    "features": "King bed\nGarden patio\nRain shower",
+                    "badge": "Most booked"
+                  },
+                  {
+                    "name": "Vineyard Suite",
+                    "photo": "/images/templates/stay-boutique-guesthouse/room-vineyard-1600.webp",
+                    "photoAlt": "A spacious suite with a king bed and soft light",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "Upstairs, with a private balcony over the vines and a deep bath for two.",
+                    "features": "King bed\nBalcony\nBath & shower",
+                    "badge": "Best view"
+                  },
+                  {
+                    "name": "The Loft",
+                    "photo": "/images/templates/stay-boutique-guesthouse/room-loft-1600.webp",
+                    "photoAlt": "A bright room with wooden furniture and green walls",
+                    "sleeps": "2 + 1 child",
+                    "price": 0,
+                    "description": "Under the old roof beams, with a sleeper couch for a child.",
+                    "features": "Queen bed\nSleeper couch\nAir-conditioning",
+                    "badge": ""
+                  }
+                ],
+                "buttonLabel": "Book this room",
+                "buttonHref": "/booking",
+                "layout": "showcase",
+                "kicker": "Rooms"
+              }
+            },
+            {
+              "id": "hosts",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Your hosts",
+                "text": "We bought this house in 2019 and run it ourselves. We’ll show you to your room, tell you where the locals eat, book the tastings worth doing — and then leave you in peace.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "breakfast",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Breakfast under the fig tree",
+                "text": "Every morning from 07:30: bread from the bakery down the road, fruit from the market, eggs any way you like them and proper coffee. In winter we light the fire and serve it in the kitchen.",
+                "image": "/images/templates/stay-boutique-guesthouse/breakfast-1600.webp",
+                "imageAlt": "Breakfast on a wooden table in the garden",
+                "imageSide": "right",
+                "buttonLabel": "See breakfast",
+                "buttonHref": "/breakfast",
+                "layout": "overlap",
+                "kicker": "Mornings",
+                "image2": "/images/templates/stay-boutique-guesthouse/coffee-1600.webp",
+                "image2Alt": "Coffee and a vine on a sunlit table"
+              }
+            },
+            {
+              "id": "included",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Included with every stay",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "heart",
+                    "title": "Cooked breakfast",
+                    "text": "Local bread, fruit and eggs your way."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Saltwater pool",
+                    "text": "With loungers and a mountain view."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "Secure parking",
+                    "text": "Behind the gate, with EV charging."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Tastings booked",
+                    "text": "And dinner tables, when they’re hard to get."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Late check-out",
+                    "text": "Until 12:00, whenever we can."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Fast Wi-Fi",
+                    "text": "In every room and the garden."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "The little things"
+              }
+            },
+            {
+              "id": "area",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "The area",
+                "heading": "Stay a while — there’s plenty to do.",
+                "intro": "Tell us what you enjoy and we’ll plan your days.",
+                "items": [
+                  {
+                    "title": "Wine tastings",
+                    "text": "Over 150 estates within half an hour — we’ll book the best.",
+                    "image": "/images/templates/stay-boutique-guesthouse/wine-1600.webp",
+                    "imageAlt": "Glasses of red wine beside a protea",
+                    "price": 0,
+                    "linkHref": "/area"
+                  },
+                  {
+                    "title": "Dorp Street & the village",
+                    "text": "Galleries, cafés and oak-lined streets, nine minutes’ walk.",
+                    "image": "/images/templates/stay-boutique-guesthouse/mountain-1600.webp",
+                    "imageAlt": "The town beneath the mountain",
+                    "price": 0,
+                    "linkHref": "/area"
+                  },
+                  {
+                    "title": "Long lunches",
+                    "text": "Estate restaurants among the vines, booked for you.",
+                    "image": "/images/templates/stay-boutique-guesthouse/dinner-1600.webp",
+                    "imageAlt": "A table set for dinner under the trees",
+                    "price": 0,
+                    "linkHref": "/area"
+                  }
+                ],
+                "layout": "cards"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Guests say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "cards",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "house",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The house",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/manor-1600.webp",
+                    "alt": "The house among the vines"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/garden-1600.webp",
+                    "alt": "A garden path between roses and a wine barrel"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/pool-1600.webp",
+                    "alt": "The pool with the mountains beyond"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/patio-1600.webp",
+                    "alt": "A rustic breakfast laid on the patio"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/room-cottage-1600.webp",
+                    "alt": "A warm room with a carved bed and a rocking chair"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/vines-1600.webp",
+                    "alt": "Vineyards beneath the mountains in summer"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What time is check-in?",
+                    "answer": "From 14:00 to 19:00. Arriving later? Message us and we’ll leave a key in a lockbox."
+                  },
+                  {
+                    "question": "Is breakfast included?",
+                    "answer": "Always — cooked to order, from 07:30 to 10:00."
+                  },
+                  {
+                    "question": "How far is the airport?",
+                    "answer": "45 minutes to Cape Town International. We can arrange a transfer."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Check-in, breakfast and getting here.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Your room under the fig tree is waiting.",
+                "text": "Our best rate is always here — and a person answers WhatsApp within the hour.",
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Book direct",
+                "image": "/images/templates/stay-boutique-guesthouse/pool-1600.webp",
+                "imageAlt": "The pool with the mountains beyond",
+                "secondaryLabel": "Ask a question",
+                "secondaryHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "rooms",
+        "title": "Rooms",
+        "slug": "rooms",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "host",
+                "heading": "Our rooms",
+                "text": "Six rooms, each different — all quiet, all with breakfast included.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "9 minutes’ walk to town"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/room-vineyard-1600.webp",
+                    "alt": "A spacious suite with a king bed and soft light"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "rooms",
+              "type": "RoomsRates",
+              "version": 1,
+              "props": {
+                "heading": "Choose your room",
+                "intro": "",
+                "note": "Check-in 14:00–19:00, check-out by 10:30. Rates per room per night, breakfast for two included.",
+                "rooms": [
+                  {
+                    "name": "Garden Room",
+                    "photo": "/images/templates/stay-boutique-guesthouse/room-garden-1600.webp",
+                    "photoAlt": "A calm room with a wooden bed and garden light",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "Opens onto the lawn and the old fig tree. Our most-booked room for couples.",
+                    "features": "King bed\nGarden patio\nRain shower",
+                    "badge": "Most booked"
+                  },
+                  {
+                    "name": "Vineyard Suite",
+                    "photo": "/images/templates/stay-boutique-guesthouse/room-vineyard-1600.webp",
+                    "photoAlt": "A spacious suite with a king bed and soft light",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "Upstairs, with a private balcony over the vines and a deep bath for two.",
+                    "features": "King bed\nBalcony\nBath & shower",
+                    "badge": "Best view"
+                  },
+                  {
+                    "name": "The Loft",
+                    "photo": "/images/templates/stay-boutique-guesthouse/room-loft-1600.webp",
+                    "photoAlt": "A bright room with wooden furniture and green walls",
+                    "sleeps": "2 + 1 child",
+                    "price": 0,
+                    "description": "Under the old roof beams, with a sleeper couch for a child.",
+                    "features": "Queen bed\nSleeper couch\nAir-conditioning",
+                    "badge": ""
+                  },
+                  {
+                    "name": "The Cottage",
+                    "photo": "/images/templates/stay-boutique-guesthouse/room-cottage-1600.webp",
+                    "photoAlt": "A warm room with a carved bed and a rocking chair",
+                    "sleeps": "2 + 2 children",
+                    "price": 0,
+                    "description": "A cottage at the bottom of the garden with its own kitchenette and stoep — for families or longer stays.",
+                    "features": "Queen bed\nBunk room\nKitchenette",
+                    "badge": "Families"
+                  }
+                ],
+                "buttonLabel": "Book this room",
+                "buttonHref": "/booking",
+                "layout": "showcase",
+                "kicker": "Rooms"
+              }
+            },
+            {
+              "id": "in-room",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "In every room",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "star",
+                    "title": "Good beds",
+                    "text": "Pocket-sprung mattresses and cotton linen."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Coffee machine",
+                    "text": "And a tin of homemade rusks."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Air-conditioning",
+                    "text": "And heated blankets in winter."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Rain shower",
+                    "text": "Local, refillable soaps."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Details"
+              }
+            },
+            {
+              "id": "policies",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Good to know before you book",
+                "text": "A 50% deposit secures your room; the rest is paid on arrival. Cancel up to 7 days before for a full refund of the deposit.\n\nThe house is not suitable for children under 4, except in The Cottage. Sorry — no pets."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "breakfast",
+        "title": "Breakfast",
+        "slug": "breakfast",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "host",
+                "heading": "Breakfast",
+                "text": "Served under the fig tree from 07:30 — or by the fire in winter.",
+                "primaryLabel": "Book a room",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "9 minutes’ walk to town"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/breakfast-1600.webp",
+                    "alt": "Breakfast on a wooden table in the garden"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "table",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "What’s on the table",
+                "text": "Sourdough from the bakery down the road, butter, preserves we make in summer, fruit from the Saturday market, yoghurt and granola. Then eggs any way you like them, a full farm breakfast, or our French toast with figs from the tree.",
+                "image": "/images/templates/stay-boutique-guesthouse/patio-1600.webp",
+                "imageAlt": "A rustic breakfast laid on the patio",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "diets",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Every diet, gladly",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "leaf",
+                    "title": "Vegetarian & vegan",
+                    "text": "Tell us when you book."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Gluten-free",
+                    "text": "Bread and granola, made for you."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Early starts",
+                    "text": "A packed breakfast for early tastings or flights."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Celebrations",
+                    "text": "Bubbles with breakfast, on request."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "coffee",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Coffee, properly",
+                "text": "Beans roasted in Stellenbosch, ground fresh every morning, and a machine in every room for your second cup."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "area",
+        "title": "The area",
+        "slug": "area",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "host",
+                "heading": "The area",
+                "text": "Wine estates, mountain walks and the oak-lined village — all close by.",
+                "primaryLabel": "Plan my stay",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "9 minutes’ walk to town"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/vines-1600.webp",
+                    "alt": "Vineyards beneath the mountains in summer"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "do",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Things to do",
+                "heading": "Our favourite days out",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Wine tastings",
+                    "text": "From big estates to tiny cellars — we know the people.",
+                    "image": "/images/templates/stay-boutique-guesthouse/wine-1600.webp",
+                    "imageAlt": "Glasses of red wine beside a protea",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "Estate lunches",
+                    "text": "Long tables among the vines; we’ll book.",
+                    "image": "/images/templates/stay-boutique-guesthouse/dinner-1600.webp",
+                    "imageAlt": "A table set for dinner under the trees",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "Old cellars",
+                    "text": "Tours of cellars dug in the 1700s.",
+                    "image": "/images/templates/stay-boutique-guesthouse/cellar-1600.webp",
+                    "imageAlt": "A glass of red on an oak barrel in a cellar",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "Historic estates",
+                    "text": "Gables, oaks and gardens open to visitors.",
+                    "image": "/images/templates/stay-boutique-guesthouse/entrance-1600.webp",
+                    "imageAlt": "Benches at the arched entrance of an old wine estate",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "The village",
+                    "text": "Dorp Street’s galleries and cafés, nine minutes’ walk.",
+                    "image": "/images/templates/stay-boutique-guesthouse/mountain-1600.webp",
+                    "imageAlt": "The town beneath the mountain",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "Mountain walks",
+                    "text": "Trails on Stellenbosch Mountain, from an hour to a day.",
+                    "image": "/images/templates/stay-boutique-guesthouse/manor-1600.webp",
+                    "imageAlt": "The house among the vines",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  }
+                ],
+                "layout": "mosaic"
+              }
+            },
+            {
+              "id": "plan",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Let us plan it",
+                "text": "Tell us what you enjoy when you book — wine, food, walking, art — and we’ll suggest a plan for each day and make the bookings that need making."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "Our story",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "host",
+                "heading": "Our story",
+                "text": "A 1920s farmhouse, restored room by room.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "9 minutes’ walk to town"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/manor-1600.webp",
+                    "alt": "The house among the vines"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We found the house empty in 2019, the fig tree already old. Two years of weekends later it had six rooms, a pool and a kitchen that smells of coffee by seven. We still live here, and we still make breakfast ourselves.",
+                "signature": "Anna & Marco",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "house",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The house",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/house-1600.webp",
+                    "alt": "The whitewashed gable of the house behind an old tree"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/garden-1600.webp",
+                    "alt": "A garden path between roses and a wine barrel"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/pool-1600.webp",
+                    "alt": "The pool with the mountains beyond"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/room-garden-1600.webp",
+                    "alt": "A calm room with a wooden bed and garden light"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/coffee-1600.webp",
+                    "alt": "Coffee and a vine on a sunlit table"
+                  },
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/patio-1600.webp",
+                    "alt": "A rustic breakfast laid on the patio"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Recognised",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Graded",
+                    "logo": "",
+                    "detail": "Tourism Grading Council of South Africa"
+                  },
+                  {
+                    "name": "Member",
+                    "logo": "",
+                    "detail": "Stellenbosch Wine Routes"
+                  },
+                  {
+                    "name": "Green",
+                    "logo": "",
+                    "detail": "Solar power and water-wise garden"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "getting-here",
+        "title": "Getting here",
+        "slug": "getting-here",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "host",
+                "heading": "Getting here",
+                "text": "45 minutes from Cape Town airport, 9 minutes’ walk from the village.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "9 minutes’ walk to town"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/mountain-1600.webp",
+                    "alt": "The town beneath the mountain"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "drive",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "From Cape Town International",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "N2 towards Somerset West",
+                    "text": "About 15 minutes."
+                  },
+                  {
+                    "title": "R310 to Stellenbosch",
+                    "text": "Through the vines, 25 minutes."
+                  },
+                  {
+                    "title": "Into town",
+                    "text": "Follow Merriman Avenue towards the mountain."
+                  },
+                  {
+                    "title": "Fig Lane",
+                    "text": "Third gate on the left — we’ll open it for you."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "parking",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Parking & transfers",
+                "text": "Free, secure parking behind the gate, with an EV charger. We can book an airport transfer, or a driver for wine tastings so nobody has to drive."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Fig Lane, off Merriman Avenue, a short walk from Dorp Street",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "host",
+                "heading": "FAQs",
+                "text": "Check-in, breakfast, children and getting around.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Breakfast included"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "9 minutes’ walk to town"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-boutique-guesthouse/garden-1600.webp",
+                    "alt": "A garden path between roses and a wine barrel"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What time is check-in?",
+                    "answer": "From 14:00 to 19:00. Arriving later? We’ll leave a key in a lockbox."
+                  },
+                  {
+                    "question": "What time is check-out?",
+                    "answer": "By 10:30 — later when we can."
+                  },
+                  {
+                    "question": "Do you welcome children?",
+                    "answer": "Children over 4 in the main house; any age in The Cottage."
+                  },
+                  {
+                    "question": "Do we need a car?",
+                    "answer": "Not for town. For tastings, we can book a driver or a wine tram."
+                  },
+                  {
+                    "question": "Is there load-shedding backup?",
+                    "answer": "Yes — solar power and batteries keep the lights, Wi-Fi and coffee going."
+                  },
+                  {
+                    "question": "What’s your cancellation policy?",
+                    "answer": "Full refund of the deposit up to 7 days before."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a room",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book a room",
+                "intro": "Tell us your dates and which room you’d like — we reply within the hour.",
+                "services": [
+                  {
+                    "name": "Garden Room"
+                  },
+                  {
+                    "name": "Vineyard Suite"
+                  },
+                  {
+                    "name": "The Loft"
+                  },
+                  {
+                    "name": "The Cottage"
+                  }
+                ],
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "Check availability",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Arriving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Leaving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Guests",
+                    "type": "choice",
+                    "choices": "1, 2, 3, 4",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Would you like us to book wine tastings?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest — we answer from 07:00 to 20:00.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A restored 1920s farmhouse a short walk from town — six quiet rooms, breakfast under the fig tree."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "sample": {
+      "business": "The Fig Tree House",
+      "place": "Stellenbosch",
+      "blocks": {
+        "home:rooms": {
+          "rooms": [
+            {
+              "name": "Garden Room",
+              "photo": "/images/templates/stay-boutique-guesthouse/room-garden-1600.webp",
+              "photoAlt": "A calm room with a wooden bed and garden light",
+              "sleeps": "2",
+              "price": 165000,
+              "description": "Opens onto the lawn and the old fig tree. Our most-booked room for couples.",
+              "features": "King bed\nGarden patio\nRain shower",
+              "badge": "Most booked"
+            },
+            {
+              "name": "Vineyard Suite",
+              "photo": "/images/templates/stay-boutique-guesthouse/room-vineyard-1600.webp",
+              "photoAlt": "A spacious suite with a king bed and soft light",
+              "sleeps": "2",
+              "price": 225000,
+              "description": "Upstairs, with a private balcony over the vines and a deep bath for two.",
+              "features": "King bed\nBalcony\nBath & shower",
+              "badge": "Best view"
+            },
+            {
+              "name": "The Loft",
+              "photo": "/images/templates/stay-boutique-guesthouse/room-loft-1600.webp",
+              "photoAlt": "A bright room with wooden furniture and green walls",
+              "sleeps": "2 + 1 child",
+              "price": 185000,
+              "description": "Under the old roof beams, with a sleeper couch for a child.",
+              "features": "Queen bed\nSleeper couch\nAir-conditioning",
+              "badge": ""
+            }
+          ]
+        },
+        "home:area": {
+          "items": [
+            {
+              "title": "Wine tastings",
+              "text": "Over 150 estates within half an hour — we’ll book the best.",
+              "image": "/images/templates/stay-boutique-guesthouse/wine-1600.webp",
+              "imageAlt": "Glasses of red wine beside a protea",
+              "price": 0,
+              "linkHref": "/area"
+            },
+            {
+              "title": "Dorp Street & the village",
+              "text": "Galleries, cafés and oak-lined streets, nine minutes’ walk.",
+              "image": "/images/templates/stay-boutique-guesthouse/mountain-1600.webp",
+              "imageAlt": "The town beneath the mountain",
+              "price": 0,
+              "linkHref": "/area"
+            },
+            {
+              "title": "Long lunches",
+              "text": "Estate restaurants among the vines, booked for you.",
+              "image": "/images/templates/stay-boutique-guesthouse/dinner-1600.webp",
+              "imageAlt": "A table set for dinner under the trees",
+              "price": 0,
+              "linkHref": "/area"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "The breakfast alone is worth the trip. Spotless room, lovely garden.",
+              "name": "Lerato",
+              "detail": "Pretoria · Garden Room",
+              "rating": 5
+            },
+            {
+              "quote": "Walking distance to town but so peaceful. Anna booked us three tastings.",
+              "name": "James",
+              "detail": "Durban · The Loft",
+              "rating": 5
+            },
+            {
+              "quote": "Our third stay. The Vineyard Suite at sunset is perfect.",
+              "name": "Nadia",
+              "detail": "Cape Town · Vineyard Suite",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "home:hosts": {
+          "signature": "Anna & Marco, your hosts"
+        },
+        "rooms:rooms": {
+          "rooms": [
+            {
+              "name": "Garden Room",
+              "photo": "/images/templates/stay-boutique-guesthouse/room-garden-1600.webp",
+              "photoAlt": "A calm room with a wooden bed and garden light",
+              "sleeps": "2",
+              "price": 165000,
+              "description": "Opens onto the lawn and the old fig tree. Our most-booked room for couples.",
+              "features": "King bed\nGarden patio\nRain shower",
+              "badge": "Most booked"
+            },
+            {
+              "name": "Vineyard Suite",
+              "photo": "/images/templates/stay-boutique-guesthouse/room-vineyard-1600.webp",
+              "photoAlt": "A spacious suite with a king bed and soft light",
+              "sleeps": "2",
+              "price": 225000,
+              "description": "Upstairs, with a private balcony over the vines and a deep bath for two.",
+              "features": "King bed\nBalcony\nBath & shower",
+              "badge": "Best view"
+            },
+            {
+              "name": "The Loft",
+              "photo": "/images/templates/stay-boutique-guesthouse/room-loft-1600.webp",
+              "photoAlt": "A bright room with wooden furniture and green walls",
+              "sleeps": "2 + 1 child",
+              "price": 185000,
+              "description": "Under the old roof beams, with a sleeper couch for a child.",
+              "features": "Queen bed\nSleeper couch\nAir-conditioning",
+              "badge": ""
+            },
+            {
+              "name": "The Cottage",
+              "photo": "/images/templates/stay-boutique-guesthouse/room-cottage-1600.webp",
+              "photoAlt": "A warm room with a carved bed and a rocking chair",
+              "sleeps": "2 + 2 children",
+              "price": 245000,
+              "description": "A cottage at the bottom of the garden with its own kitchenette and stoep — for families or longer stays.",
+              "features": "Queen bed\nBunk room\nKitchenette",
+              "badge": "Families"
+            }
+          ]
+        },
+        "rooms:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "breakfast:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "area:do": {
+          "items": [
+            {
+              "title": "Wine tastings",
+              "text": "From big estates to tiny cellars — we know the people.",
+              "image": "/images/templates/stay-boutique-guesthouse/wine-1600.webp",
+              "imageAlt": "Glasses of red wine beside a protea",
+              "price": 0,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "Estate lunches",
+              "text": "Long tables among the vines; we’ll book.",
+              "image": "/images/templates/stay-boutique-guesthouse/dinner-1600.webp",
+              "imageAlt": "A table set for dinner under the trees",
+              "price": 0,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "Old cellars",
+              "text": "Tours of cellars dug in the 1700s.",
+              "image": "/images/templates/stay-boutique-guesthouse/cellar-1600.webp",
+              "imageAlt": "A glass of red on an oak barrel in a cellar",
+              "price": 0,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "Historic estates",
+              "text": "Gables, oaks and gardens open to visitors.",
+              "image": "/images/templates/stay-boutique-guesthouse/entrance-1600.webp",
+              "imageAlt": "Benches at the arched entrance of an old wine estate",
+              "price": 0,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "The village",
+              "text": "Dorp Street’s galleries and cafés, nine minutes’ walk.",
+              "image": "/images/templates/stay-boutique-guesthouse/mountain-1600.webp",
+              "imageAlt": "The town beneath the mountain",
+              "price": 0,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "Mountain walks",
+              "text": "Trails on Stellenbosch Mountain, from an hour to a day.",
+              "image": "/images/templates/stay-boutique-guesthouse/manor-1600.webp",
+              "imageAlt": "The house among the vines",
+              "price": 0,
+              "linkHref": "/booking"
+            }
+          ]
+        },
+        "area:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "about:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "getting-here:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "faqs:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "booking:contact": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za"
+        },
+        "booking:footer": {
+          "address": "12 Fig Lane, Stellenbosch, Western Cape",
+          "phone": "021 000 0133",
+          "whatsapp": "072 000 0133",
+          "email": "hello@figtreehouse.co.za",
+          "hours": "Reception 07:00–20:00\nCheck-in 14:00–19:00"
+        },
+        "home:promo": {
+          "text": "Book direct for our best rate — breakfast always included."
+        }
+      }
+    }
+  }
+}

@@ -14,7 +14,8 @@ use Wurk\Website\Support\Templates;
 /**
  * Installs WURK's templates from modules/Website/templates/*.json. Creates missing ones
  * and publishes a new version only when a file has changed (fingerprint), so it is safe
- * to run on every deploy. Never deletes or retires anything. Then fills the designs' photo places with WURK's chosen
+ * to run on every deploy. Never deletes anything; retires only the designs listed in website.retired_templates (Sprint
+ * 133: replaced by the redesign), so businesses no longer choose them. Then fills the designs' photo places with WURK's chosen
  * demo photos (templates/photos/photos.json; photos already there are skipped), so a new installation looks finished.
  * A photo that can't be fetched is reported and its place keeps its stand-in; the install itself never fails for it.
  */
@@ -56,7 +57,14 @@ final class InstallTemplatesCommand extends Command
             $templates->publish($template->refresh(), 'Installed from WURK’s templates', null);
             $template->forceFill(['source_hash' => $hash, 'position' => (int) ($source['position'] ?? $template->position)])->save();
         }
-        $this->components->info("{$created} templates created, {$updated} updated.");
+        $retired = 0;
+        if ($this->option('only') === []) {
+            foreach (SiteTemplate::query()->whereIn('key', (array) config('website.retired_templates', []))->where('status', '!=', 'retired')->get() as $old) {
+                $templates->retire($old, null);
+                $retired++;
+            }
+        }
+        $this->components->info("{$created} templates created, {$updated} updated".($retired > 0 ? ", {$retired} retired." : '.'));
         $this->importPhotos();
 
         return self::SUCCESS;

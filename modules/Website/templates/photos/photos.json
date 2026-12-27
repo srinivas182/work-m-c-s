@@ -1918,97 +1918,6 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "hospitality-hotel",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6532190/pexels-photo-6532190.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6532190/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "lodge",
-    "link": "https://images.pexels.com/photos/37790193/pexels-photo-37790193.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/37790193/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "deck",
-    "link": "https://images.pexels.com/photos/6790680/pexels-photo-6790680.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6790680/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "room-river",
-    "link": "https://images.pexels.com/photos/34672503/pexels-photo-34672503.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/34672503/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "room-garden",
-    "link": "https://images.pexels.com/photos/9130978/pexels-photo-9130978.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/9130978/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "room-bath",
-    "link": "https://images.pexels.com/photos/27626180/pexels-photo-27626180.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/27626180/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "detail",
-    "link": "https://images.pexels.com/photos/29283854/pexels-photo-29283854.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/29283854/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "elephants",
-    "link": "https://images.pexels.com/photos/7235413/pexels-photo-7235413.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7235413/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "sunset",
-    "link": "https://images.pexels.com/photos/12563366/pexels-photo-12563366.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/12563366/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "waterhole",
-    "link": "https://images.pexels.com/photos/39455726/pexels-photo-39455726.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/39455726/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "drive",
-    "link": "https://images.pexels.com/photos/16448674/pexels-photo-16448674.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/16448674/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "rhino",
-    "link": "https://images.pexels.com/photos/18000463/pexels-photo-18000463.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/18000463/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "ranger",
-    "link": "https://images.pexels.com/photos/16241905/pexels-photo-16241905.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/16241905/",
-    "licence": "Pexels licence"
-  },
-  {
     "template": "hospitality-restaurant",
     "slot": "hero",
     "link": "https://images.pexels.com/photos/36861445/pexels-photo-36861445.jpeg?auto=compress&cs=tinysrgb&w=1920",
@@ -2230,27 +2139,6 @@
     "slot": "friends",
     "link": "https://images.pexels.com/photos/32103497/pexels-photo-32103497.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/32103497/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "herd",
-    "link": "https://images.pexels.com/photos/631317/pexels-photo-631317.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/631317/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "calf",
-    "link": "https://images.pexels.com/photos/25754101/pexels-photo-25754101.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/25754101/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "hospitality-hotel",
-    "slot": "savanna",
-    "link": "https://images.pexels.com/photos/6551958/pexels-photo-6551958.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6551958/",
     "licence": "Pexels licence"
   },
   {
@@ -7438,6 +7326,363 @@
     "slot": "rows",
     "link": "https://images.pexels.com/photos/8877376/pexels-photo-8877376.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/8877376/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "hero",
+    "link": "https://images.pexels.com/photos/1054655/pexels-photo-1054655.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/1054655/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "pool",
+    "link": "https://images.pexels.com/photos/6532190/pexels-photo-6532190.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6532190/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "lodge",
+    "link": "https://images.pexels.com/photos/37790193/pexels-photo-37790193.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37790193/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "deck",
+    "link": "https://images.pexels.com/photos/6790680/pexels-photo-6790680.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6790680/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "lounge",
+    "link": "https://images.pexels.com/photos/3209049/pexels-photo-3209049.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3209049/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "suite-river",
+    "link": "https://images.pexels.com/photos/34672503/pexels-photo-34672503.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34672503/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "suite-family",
+    "link": "https://images.pexels.com/photos/9130978/pexels-photo-9130978.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/9130978/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "suite-bath",
+    "link": "https://images.pexels.com/photos/27626180/pexels-photo-27626180.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/27626180/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "detail",
+    "link": "https://images.pexels.com/photos/29283854/pexels-photo-29283854.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29283854/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "drive",
+    "link": "https://images.pexels.com/photos/16448674/pexels-photo-16448674.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16448674/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "rhino",
+    "link": "https://images.pexels.com/photos/18000463/pexels-photo-18000463.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/18000463/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "sundowner",
+    "link": "https://images.pexels.com/photos/12563366/pexels-photo-12563366.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12563366/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "herd",
+    "link": "https://images.pexels.com/photos/631317/pexels-photo-631317.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/631317/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "elephants",
+    "link": "https://images.pexels.com/photos/7235413/pexels-photo-7235413.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7235413/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "waterhole",
+    "link": "https://images.pexels.com/photos/39455726/pexels-photo-39455726.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39455726/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "calf",
+    "link": "https://images.pexels.com/photos/25754101/pexels-photo-25754101.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/25754101/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "savanna",
+    "link": "https://images.pexels.com/photos/6551958/pexels-photo-6551958.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6551958/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-safari-lodge",
+    "slot": "ranger",
+    "link": "https://images.pexels.com/photos/16241905/pexels-photo-16241905.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/16241905/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "house",
+    "link": "https://images.pexels.com/photos/39142769/pexels-photo-39142769.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39142769/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "manor",
+    "link": "https://images.pexels.com/photos/4350890/pexels-photo-4350890.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4350890/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "garden",
+    "link": "https://images.pexels.com/photos/3873815/pexels-photo-3873815.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3873815/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "breakfast",
+    "link": "https://images.pexels.com/photos/13916176/pexels-photo-13916176.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13916176/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "patio",
+    "link": "https://images.pexels.com/photos/10936679/pexels-photo-10936679.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/10936679/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "coffee",
+    "link": "https://images.pexels.com/photos/31556631/pexels-photo-31556631.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31556631/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "room-garden",
+    "link": "https://images.pexels.com/photos/12119235/pexels-photo-12119235.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12119235/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "room-vineyard",
+    "link": "https://images.pexels.com/photos/7167988/pexels-photo-7167988.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/7167988/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "room-loft",
+    "link": "https://images.pexels.com/photos/11125363/pexels-photo-11125363.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11125363/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "room-cottage",
+    "link": "https://images.pexels.com/photos/3935353/pexels-photo-3935353.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/3935353/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "pool",
+    "link": "https://images.pexels.com/photos/5350463/pexels-photo-5350463.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5350463/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "vines",
+    "link": "https://images.pexels.com/photos/31099779/pexels-photo-31099779.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/31099779/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "wine",
+    "link": "https://images.pexels.com/photos/13772588/pexels-photo-13772588.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/13772588/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "cellar",
+    "link": "https://images.pexels.com/photos/2440524/pexels-photo-2440524.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/2440524/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "dinner",
+    "link": "https://images.pexels.com/photos/39138996/pexels-photo-39138996.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39138996/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "entrance",
+    "link": "https://images.pexels.com/photos/36643884/pexels-photo-36643884.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/36643884/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-boutique-guesthouse",
+    "slot": "mountain",
+    "link": "https://images.pexels.com/photos/37295909/pexels-photo-37295909.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/37295909/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "beach",
+    "link": "https://images.pexels.com/photos/32560923/pexels-photo-32560923.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32560923/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "unit-view",
+    "link": "https://images.pexels.com/photos/14746022/pexels-photo-14746022.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14746022/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "lighthouse",
+    "link": "https://images.pexels.com/photos/11335748/pexels-photo-11335748.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/11335748/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "coast",
+    "link": "https://images.pexels.com/photos/32383518/pexels-photo-32383518.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/32383518/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "promenade",
+    "link": "https://images.pexels.com/photos/14278320/pexels-photo-14278320.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/14278320/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "pier",
+    "link": "https://images.pexels.com/photos/4409261/pexels-photo-4409261.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/4409261/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "dawn",
+    "link": "https://images.pexels.com/photos/39567360/pexels-photo-39567360.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/39567360/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "deck",
+    "link": "https://images.pexels.com/photos/30939175/pexels-photo-30939175.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30939175/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "balcony",
+    "link": "https://images.pexels.com/photos/12475116/pexels-photo-12475116.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12475116/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "lounge",
+    "link": "https://images.pexels.com/photos/29559656/pexels-photo-29559656.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/29559656/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "studio",
+    "link": "https://images.pexels.com/photos/237371/pexels-photo-237371.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/237371/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "suite",
+    "link": "https://images.pexels.com/photos/6775268/pexels-photo-6775268.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/6775268/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "family",
+    "link": "https://images.pexels.com/photos/189296/pexels-photo-189296.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/189296/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "sunset",
+    "link": "https://images.pexels.com/photos/12088874/pexels-photo-12088874.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/12088874/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "dusk",
+    "link": "https://images.pexels.com/photos/30263379/pexels-photo-30263379.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/30263379/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "stay-coastal",
+    "slot": "window",
+    "link": "https://images.pexels.com/photos/34009161/pexels-photo-34009161.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/34009161/",
     "licence": "Pexels licence"
   }
 ]
