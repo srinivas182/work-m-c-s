@@ -25,7 +25,14 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
         {{-- A title from the first byte; each page's own title replaces it (Inertia <Head>). --}}
-        <title inertia>{{ config('app.name', 'WURK') }}</title>
+        <title inertia>{{ isset($meta) ? $meta['title'].' · WURK' : config('app.name', 'WURK') }}</title>
+        @isset($meta)
+            {{-- Pages that pass their own title and description (131, sign-up): in the first byte, with or without JavaScript. --}}
+            <meta name="description" content="{{ $meta['description'] }}" inertia="description">
+            <meta property="og:title" content="{{ $meta['title'] }} · WURK" inertia="og:title">
+            <meta property="og:description" content="{{ $meta['description'] }}" inertia="og:description">
+            <meta property="og:type" content="website" inertia="og:type">
+        @endisset
         @isset($seo)
             {{-- Sign-up and sign-in are on app.<root>: connect early, so "Start free" opens faster. --}}
             <link rel="preconnect" href="https://{{ config('wurk.domains.app') }}">

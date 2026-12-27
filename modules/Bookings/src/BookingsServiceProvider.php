@@ -79,6 +79,7 @@ use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\FinishedVisits;
 use Wurk\Platform\Contracts\GetStarted;
 use Wurk\Platform\Contracts\GlobalSearch;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\MoneyFinders;
 use Wurk\Platform\Contracts\MoneyOwed;
 use Wurk\Platform\Contracts\NextOpening;
@@ -136,6 +137,9 @@ final class BookingsServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 131: bookings that came in since this person last opened the calendar.
+        $this->callAfterResolving(MenuCounts::class, fn (MenuCounts $c) => $c->registerNew('tenant.bookings.calendar', fn (CarbonImmutable $since): int => Booking::query()
+            ->where('status', 'confirmed')->where('created_at', '>', $since)->count()));
         // 125.2: bookings day by day on the business's home (by the day they're for, cancelled ones left out).
         $this->callAfterResolving(DashboardTrends::class, fn (DashboardTrends $t) => $t->register('bookings.count', 20, 'Bookings', 'count',
             fn (): bool => app(TenantContext::class)->has() && Gate::allows('bookings.view') && app(Entitlements::class)->entitled(app(TenantContext::class)->id(), 'bookings'),

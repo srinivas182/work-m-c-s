@@ -86,7 +86,8 @@ interface Props {
     business_name: string;
     first_name: string;
     last_name: string;
-    contact: string;
+    email: string;
+    phone: string;
     country: string;
     package_id: string;
     period: 'monthly' | 'yearly';
@@ -100,6 +101,13 @@ interface Props {
   testCode?: string | null;
   packages: Pkg[];
   countries: { code: string; name: string; vat: number }[];
+  /** The page's title and description (131), for the industry the visitor came from. */
+  meta: { title: string; description: string };
+  /** 131: a second code goes to the mobile number. */
+  maskedPhone: string | null;
+  confirmed: { email: boolean; phone: boolean };
+  /** [country, dial code, name] for the mobile number's country code. */
+  dialCodes: [string, string, string][];
   trialAvailable: boolean;
   /** Sprint 30.1: the trial starts with a card (nothing charged until it ends). */
   trialCard: boolean;
@@ -210,11 +218,16 @@ function Progress({ step, steps }: { step: string; steps: string[] }) {
   );
 }
 
-function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
+function Details({ data, countries, dialCodes }: Pick<Props, 'data' | 'countries' | 'dialCodes'>) {
+  // 131: the mobile number keeps its country code apart, so "082 123 4567" and "+27 82 123 4567" both work.
+  const known = dialCodes.find(([, code]) => data.phone.startsWith(code));
+  const byCountry = dialCodes.find(([c]) => c === data.country) ?? dialCodes[0];
   const form = useForm({
     first_name: data.first_name,
     last_name: data.last_name,
-    contact: data.contact,
+    email: data.email,
+    phone_code: (known ?? byCountry)?.[1] ?? '+27',
+    phone: known ? data.phone.slice(known[1].length) : data.phone,
     country: data.country,
     password: '',
   });
@@ -223,6 +236,9 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
     e.preventDefault();
     form.post('/signup/details', { preserveScroll: true });
   };
+  const taken = [form.errors.email, form.errors.phone].some((m) =>
+    m?.startsWith('An account already exists'),
+  );
   return (
     <form onSubmit={submit} className="grid gap-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -245,20 +261,63 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
         </Field>
       </div>
       <Field
-        label={__('Email or mobile number')}
-        hint={__('We’ll send a code to check it’s you')}
-        error={form.errors.contact}
+        label={__('Email')}
+        hint={__('We’ll email you a code to check it’s you')}
+        error={form.errors.email}
         required
       >
         <Input
-          value={form.data.contact}
-          onChange={(e) => form.setData('contact', e.target.value)}
+          type="email"
+          value={form.data.email}
+          onChange={(e) => form.setData('email', e.target.value)}
           autoComplete="email"
           inputMode="email"
           className="h-12 text-base"
         />
       </Field>
-      {form.errors.contact?.startsWith('An account already exists') && (
+      <Field
+        label={__('Mobile number')}
+        hint={__(
+          'We’ll send a code to this number too. Choose your country code, then your number.',
+        )}
+        error={form.errors.phone ?? form.errors.phone_code}
+        required
+      >
+        {(control) => (
+          <div className="flex gap-2">
+            <Select
+              value={form.data.phone_code}
+              onValueChange={(v) => form.setData('phone_code', v)}
+            >
+              <SelectTrigger
+                className="h-12 w-[6.5rem] shrink-0 text-base"
+                aria-label={__('Country code')}
+              >
+                <SelectValue>{form.data.phone_code}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {dialCodes.map(([country, code, name]) => (
+                  <SelectItem key={country} value={code} textValue={`${name} ${code}`}>
+                    <span className="font-medium">{code}</span>{' '}
+                    <span className="text-fg-muted">{name}</span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Input
+              {...control}
+              type="tel"
+              value={form.data.phone}
+              onChange={(e) => form.setData('phone', e.target.value)}
+              autoComplete="tel-national"
+              inputMode="tel"
+              placeholder="82 123 4567"
+              className="h-12 min-w-0 flex-1 text-base"
+            />
+          </div>
+        )}
+      </Field>
+      {taken && (
         <p className="-mt-3 text-sm">
           <a href="/sign-in" className="font-semibold text-[#5B3FE8] underline underline-offset-4">
             {__('Sign in to your account')}
@@ -267,7 +326,9 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
       )}
       <Field
         label={__('Choose a password')}
-        hint={__('At least 10 characters. You’ll use it with your email or number to sign in.')}
+        hint={__(
+          'At least 10 characters. You’ll use it with your email or mobile number to sign in.',
+        )}
         error={form.errors.password}
         required
       >
@@ -315,7 +376,7 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
         </Field>
       )}
       <Button type="submit" size="lg" className="w-full sm:w-fit" loading={form.processing}>
-        {__('Send my code')}
+        {__('Send my codes')}
       </Button>
     </form>
   );
@@ -323,75 +384,124 @@ function Details({ data, countries }: Pick<Props, 'data' | 'countries'>) {
 
 function Verify({
   maskedContact,
+  maskedPhone,
+  confirmed,
   testCode,
   onEdit,
 }: {
   maskedContact: string | null;
+  maskedPhone: string | null;
+  confirmed: { email: boolean; phone: boolean };
   testCode?: string | null;
   onEdit: () => void;
 }) {
-  const form = useForm({ code: '' });
-  const send = (code: string) => {
-    form.transform(() => ({ code }));
-    form.post('/signup/verify', { preserveScroll: true, onError: () => form.setData('code', '') });
+  // 131: one code to the email and one to the mobile; a code already accepted isn't asked for again.
+  const needEmail = !confirmed.email;
+  const needPhone = maskedPhone !== null && !confirmed.phone;
+  const form = useForm({ code: '', phone_code: '' });
+  const ready =
+    (!needEmail || form.data.code.length === 6) &&
+    (!needPhone || form.data.phone_code.length === 6);
+  const send = (next: { code: string; phone_code: string }) => {
+    form.transform(() => next);
+    form.post('/signup/verify', {
+      preserveScroll: true,
+      onError: (errors) => {
+        if (errors.code) form.setData('code', '');
+        if (errors.phone_code) form.setData('phone_code', '');
+      },
+    });
   };
+  const complete = (next: { code: string; phone_code: string }) => {
+    if ((!needEmail || next.code.length === 6) && (!needPhone || next.phone_code.length === 6))
+      send(next);
+  };
+  const box = (
+    field: 'code' | 'phone_code',
+    label: string,
+    to: string | null,
+    autoFocus: boolean,
+  ) => (
+    <div role="group" aria-label={label} className="grid gap-2">
+      <p className="text-[17px] text-[#1A1433]/75">
+        {field === 'code' ? __('Code we emailed to') : __('Code we sent to your mobile')}{' '}
+        <strong className="font-semibold text-[#1A1433]">{to}</strong>
+      </p>
+      <OtpInput
+        value={form.data[field]}
+        onChange={(v) => form.setData(field, v)}
+        onComplete={(v) => complete({ ...form.data, [field]: v })}
+        invalid={Boolean(form.errors[field])}
+        describedBy={`${field}-error`}
+        autoFocus={autoFocus}
+      />
+      {form.errors[field] && (
+        <p id={`${field}-error`} role="alert" className="text-danger-11 text-sm">
+          {form.errors[field]}
+        </p>
+      )}
+      <button
+        type="button"
+        className="text-primary min-h-11 w-fit text-sm font-semibold underline-offset-4 hover:underline"
+        onClick={() =>
+          router.post(
+            '/signup/resend',
+            { to: field === 'code' ? 'email' : 'phone' },
+            { preserveScroll: true },
+          )
+        }
+      >
+        {field === 'code' ? __('Email me a new code') : __('Text me a new code')}
+      </button>
+    </div>
+  );
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        send(form.data.code);
+        send(form.data);
       }}
       className="grid gap-6"
     >
-      <p className="text-[17px] text-[#1A1433]/75">
-        {__('Enter the 6-digit code we sent to')}{' '}
-        <strong className="font-semibold text-[#1A1433]">{maskedContact}</strong>.
-        {testCode && (
-          <span className="mt-2 block rounded-lg bg-[#FFF4E6] px-3 py-2 text-sm font-medium text-[#8A4B00]">
-            {`Test server: the code is always ${testCode}.`}
-          </span>
-        )}
-      </p>
-      <div role="group" aria-label={__('One-time code')}>
-        <OtpInput
-          value={form.data.code}
-          onChange={(v) => form.setData('code', v)}
-          onComplete={send}
-          invalid={Boolean(form.errors.code)}
-          describedBy="code-error"
-          autoFocus
-        />
-        {form.errors.code && (
-          <p id="code-error" role="alert" className="text-danger-11 mt-3 text-sm">
-            {form.errors.code}
-          </p>
-        )}
-      </div>
+      {maskedPhone === null ? (
+        <p className="text-[17px] text-[#1A1433]/75">
+          {__('Enter the 6-digit code we sent to')}{' '}
+          <strong className="font-semibold text-[#1A1433]">{maskedContact}</strong>.
+        </p>
+      ) : (
+        <p className="text-[17px] text-[#1A1433]/75">
+          {__('We sent a 6-digit code to your email and another to your mobile. Enter both.')}
+        </p>
+      )}
+      {testCode && (
+        <p className="rounded-lg bg-[#FFF4E6] px-3 py-2 text-sm font-medium text-[#8A4B00]">
+          {`Test server: the code is always ${testCode}.`}
+        </p>
+      )}
+      {needEmail && box('code', __('Email code'), maskedContact, true)}
+      {!needEmail && maskedPhone !== null && (
+        <p className="text-success-11 text-sm font-medium">{__('Email confirmed.')}</p>
+      )}
+      {needPhone && box('phone_code', __('Mobile code'), maskedPhone, !needEmail)}
+      {maskedPhone !== null && confirmed.phone && (
+        <p className="text-success-11 text-sm font-medium">{__('Mobile number confirmed.')}</p>
+      )}
       <Button
         type="submit"
         size="lg"
         className="w-full sm:w-fit"
         loading={form.processing}
-        disabled={form.data.code.length < 6}
+        disabled={!ready}
       >
         {__('Verify')}
       </Button>
-      <div className="flex flex-wrap justify-between gap-3 text-sm">
-        <button
-          type="button"
-          className="text-primary min-h-11 font-semibold underline-offset-4 hover:underline"
-          onClick={() => router.post('/signup/resend', {}, { preserveScroll: true })}
-        >
-          {__('Send a new code')}
-        </button>
-        <button
-          type="button"
-          className="min-h-11 text-[#1A1433]/70 underline-offset-4 hover:underline"
-          onClick={onEdit}
-        >
-          {__('Use a different email or number')}
-        </button>
-      </div>
+      <button
+        type="button"
+        className="min-h-11 w-fit text-sm text-[#1A1433]/70 underline-offset-4 hover:underline"
+        onClick={onEdit}
+      >
+        {__('Change my email or number')}
+      </button>
     </form>
   );
 }
@@ -1043,7 +1153,16 @@ export default function Signup(props: Props) {
   return (
     // Always light (Sprint 18.5a): the marketing design is light-only.
     <div data-theme="light" className="flex min-h-dvh flex-wrap bg-[#FFFBF5] text-[#1A1433]">
-      <Head title={`Sign up — ${titles[step] ?? ''}`} />
+      <Head title={step === 'details' ? props.meta.title : `Sign up — ${titles[step] ?? ''}`}>
+        <meta head-key="description" name="description" content={props.meta.description} />
+        <meta head-key="og:title" property="og:title" content={`${props.meta.title} · WURK`} />
+        <meta
+          head-key="og:description"
+          property="og:description"
+          content={props.meta.description}
+        />
+        <meta head-key="og:type" property="og:type" content="website" />
+      </Head>
       <main className="flex min-w-0 flex-[999_1_560px] flex-col bg-white px-5 pt-7 pb-10 sm:px-12 lg:px-20">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <a
@@ -1100,10 +1219,14 @@ export default function Signup(props: Props) {
             </p>
           )}
           <div className="mt-8">
-            {step === 'details' && <Details data={props.data} countries={props.countries} />}
+            {step === 'details' && (
+              <Details data={props.data} countries={props.countries} dialCodes={props.dialCodes} />
+            )}
             {step === 'verify' && (
               <Verify
                 maskedContact={props.maskedContact}
+                maskedPhone={props.maskedPhone}
+                confirmed={props.confirmed}
                 testCode={props.testCode}
                 onEdit={() => setEditing(true)}
               />

@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia as Assert;
-use Tests\Support\FakeOtpChannel;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Access\Contracts\TeamDirectory;
@@ -47,8 +46,8 @@ it('turns the demo into the prospect’s live business — content kept, owner c
     $this->get($this->claimUrl)->assertRedirect('/signup');
     $this->get(($this->app_)('/signup'))->assertInertia(fn (Assert $p) => $p->where('claim.business', 'Thandi’s Braids')
         ->where('data.business_name', 'Thandi’s Braids')->where('data.handle', 'thandis-braids')->where('steps', fn ($s) => ! in_array('template', (array) $s, true)));
-    $this->post(($this->app_)('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => 'thandi@example.com', 'country' => 'ZA', 'password' => 'sunny days in durban'])->assertSessionHasNoErrors();
-    $this->post(($this->app_)('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@example.com']])->assertSessionHasNoErrors();
+    $this->post(($this->app_)('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'email' => 'thandi@example.com', 'phone_code' => '+27', 'phone' => signupPhone('thandi@example.com'), 'country' => 'ZA', 'password' => 'sunny days in durban'])->assertSessionHasNoErrors();
+    $this->post(($this->app_)('/signup/verify'), signupCodes('thandi@example.com'))->assertSessionHasNoErrors();
     $this->post(($this->app_)('/signup/business'), ['business_name' => 'Thandi’s Braids', 'handle' => 'thandis-braids'])->assertSessionHasNoErrors(); // no industry or design: the demo has its site
     $this->post(($this->app_)('/signup/complete'), ['package_id' => $this->package->id, 'period' => 'monthly'])->assertRedirect();
 
@@ -67,8 +66,8 @@ it('turns the demo into the prospect’s live business — content kept, owner c
 
 it('lets the prospect keep the demo’s own address, and turns away expired or forged links', function () {
     $this->get($this->claimUrl);
-    $this->post(($this->app_)('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'M', 'contact' => 'thandi@example.com', 'country' => 'ZA', 'password' => 'sunny days in durban']);
-    $this->post(($this->app_)('/signup/verify'), ['code' => FakeOtpChannel::$codes['thandi@example.com']]);
+    $this->post(($this->app_)('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'M', 'email' => 'thandi@example.com', 'phone_code' => '+27', 'phone' => signupPhone('thandi@example.com'), 'country' => 'ZA', 'password' => 'sunny days in durban']);
+    $this->post(($this->app_)('/signup/verify'), signupCodes('thandi@example.com'));
     $this->post(($this->app_)('/signup/business'), ['business_name' => 'Thandi’s Braids', 'handle' => $this->demo->handle])->assertSessionHasNoErrors(); // its own address is fine
 
     $this->flushSession();

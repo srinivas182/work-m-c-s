@@ -299,6 +299,15 @@
     color: var(--wurk-neutral-12);
     color-scheme: dark;
   }
+  /* 131: a slim, quiet scrollbar for the menu (no grey Windows bar with arrows); brighter while it's being used. */
+  .wurk-sidebar .overflow-y-auto {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+  }
+  .wurk-sidebar .overflow-y-auto:hover,
+  .wurk-sidebar .overflow-y-auto:focus-within {
+    scrollbar-color: rgb(255 255 255 / 0.34) transparent;
+  }
   .wurk-sidebar[data-sidebar='hq'] {
     --wurk-sidebar: #0f2a2f;
     --wurk-surface-raised: #0f2a2f;

@@ -14,6 +14,12 @@ interface Accounts
     /** The WURK ID for a verified contact: the existing one, or a new one. Marks the contact verified. */
     public function forVerifiedContact(string $contact, string $firstName, string $lastName): string;
 
+    /**
+     * Adds a confirmed mobile number to a WURK ID (131: sign-up asks for email and mobile, both confirmed). Returns
+     * false, changing nothing, when another WURK ID already has that number.
+     */
+    public function addVerifiedPhone(string $identityId, string $phone): bool;
+
     public function makeOwner(string $identityId, string $tenantId, string $displayName): void;
 
     /** Completes sign-in (authenticator challenge first if they have one) and continues to $intended. */

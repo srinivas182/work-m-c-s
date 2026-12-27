@@ -36,6 +36,7 @@ use Wurk\Platform\Contracts\BusinessReports;
 use Wurk\Platform\Contracts\BusinessSetup;
 use Wurk\Platform\Contracts\DataExports;
 use Wurk\Platform\Contracts\HealthSignals;
+use Wurk\Platform\Contracts\MenuCounts;
 use Wurk\Platform\Contracts\NeedsYouNow;
 use Wurk\Platform\Contracts\OwnerDigest;
 use Wurk\Platform\Contracts\ProfileSections;
@@ -93,6 +94,7 @@ use Wurk\Website\Listeners\MakeShopPage;
 use Wurk\Website\Listeners\RerenderAllPages;
 use Wurk\Website\Listeners\RerenderReviewPages;
 use Wurk\Website\Listeners\RerenderShopPages;
+use Wurk\Website\Models\ChatHandoff;
 use Wurk\Website\Models\Enquiry;
 use Wurk\Website\Models\Page;
 use Wurk\Website\Models\ReceptionistConversation;
@@ -194,6 +196,11 @@ final class WebsiteServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        // 131: unread enquiries and chats waiting for a person, beside their menu items.
+        $this->callAfterResolving(MenuCounts::class, function (MenuCounts $c): void {
+            $c->register('tenant.website.enquiries', fn (): int => Enquiry::query()->where('status', 'new')->count());
+            $c->register('tenant.website.chats', fn (): int => ChatHandoff::query()->where('status', 'new')->count());
+        });
         // Dec 2026 security: every file uploaded anywhere in WURK's back offices is virus-checked first.
         $this->app->make(Router::class)->pushMiddlewareToGroup('web', ScanUploads::class);
         Framing::allowRoute('website.template-preview'); // signup's live preview of a design (27.3)

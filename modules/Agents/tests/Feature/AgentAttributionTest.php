@@ -5,7 +5,6 @@ declare(strict_types=1);
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
-use Tests\Support\FakeOtpChannel;
 use Tests\Support\InteractsWithIdentity;
 use Tests\Support\InteractsWithShards;
 use Wurk\Agents\Models\Agent;
@@ -32,8 +31,8 @@ beforeEach(function () {
     // The real signup wizard (as in the Onboarding tests).
     $this->signUp = function (string $contact, string $handle) {
         $app = fn (string $path) => 'http://'.config('wurk.domains.app').$path;
-        $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'contact' => $contact, 'country' => 'ZA', 'password' => 'sunny days in durban'])->assertSessionHasNoErrors();
-        $this->post($app('/signup/verify'), ['code' => FakeOtpChannel::$codes[array_key_last(FakeOtpChannel::$codes)]])->assertSessionHasNoErrors();
+        $this->post($app('/signup/details'), ['first_name' => 'Thandi', 'last_name' => 'Mokoena', 'email' => $contact, 'phone_code' => '+27', 'phone' => signupPhone($contact), 'country' => 'ZA', 'password' => 'sunny days in durban'])->assertSessionHasNoErrors();
+        $this->post($app('/signup/verify'), signupCodes($contact))->assertSessionHasNoErrors();
         $this->post($app('/signup/business'), ['business_name' => 'Glow Salon', 'handle' => $handle])->assertSessionHasNoErrors();
         $this->post($app('/signup/complete'), ['package_id' => $this->package->id, 'period' => 'monthly'])->assertRedirect();
 
