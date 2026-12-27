@@ -1,371 +1,396 @@
-"""Trades & home — Signature (Sprint 51): builder & renovations, home services, solar & electrical.
+"""Trades & home services — Sprint 133d: the trades redesign. Three designs, each built to turn a problem into a job:
 
-Judged against the ThemeForest construction and home-service leaders (BuildPress, Constructo, Fixyman, Solaz): a slider,
-an emergency phone bar, service tiles, a projects grid and counting statistics. Three looks, each its own: a builder in
-charcoal and safety yellow opening like a site poster, words above a wide photo (Technical type, the Bold ground); a
-plumbing-and-electrical call-out team in sky blue and orange with reassurance cards on the photo — rating, arrival time,
-certificates (Bold type, round corners); and a solar installer in deep green and sun gold opening on a drafting grid with a
-spec sheet (Office type, the Luxury ground).
-Example content (prices, reviews, team, addresses) is shown only in previews.
+A  Plumber & electrician (Fix Right, Pretoria East) — Modern minimal: "What's wrong?" choices that open the call-out
+   form with the problem chosen, what we fix, upfront prices, how a call-out works, track my job, areas, reviews.
+B  Builder & renovations (Stone & Beam, Durban) — Bold: the promise with the numbers beneath, recent projects and a
+   before & after, a free-quote form in plain questions, how we work week by week, the guarantee, track my job.
+C  Solar & backup power (SunSure Solar, Gauteng) — Luxury: the promise beside an install with reassurance cards,
+   packages with installed prices and monthly finance, how it works, what's in every install, track my job.
+
+Prices, reviews, teams and addresses are the example business's and show only in previews; owners start with
+"Ask us", no reviews and their own name. The three keys are rebuilt in place. "Track my job" opens the Jobs module's
+page (/track), where a customer sees their job, approves the quote line by line and sees photos.
 """
 from lib import *
 
-# ───────────────────────── Builder & renovations — Signature poster ─────────────────────────
-t = T('trades-home', 'trades-builder-renovations', 'Builder & renovations', 3,
-      'Signature poster: a builder — the promise above a wide photo of the site, extensions, renovations and new homes, '
-      'kitchens and bathrooms, the process, guarantees and a site visit to book.',
-      '#27272A', '#FACC15', 'technical', 'square')
-t.branding['style'] = 'bold'
-t.signature = True
-t.footer_layout = 'signature'
-t.footer_text = 'Extensions, renovations and new homes across Centurion and Midrand — NHBRC registered, fixed-price quotes and a site that’s clean every Friday.'
-t.button = ('Book a site visit', '/quote')
-t.sample('Khanyisa Builders', 'Centurion')
-t.footer_contact = dict(address='Unit 9, 14 Lenchen Avenue North, Centurion', phone='012 000 0034', whatsapp='071 000 0034',
-                        email='projects@khanyisabuilders.co.za', hours='Mon–Fri 07:00–17:00\nSite visits Sat 08:00–12:00')
-hero_img = t.img('hero', 'Our builders on the scaffolding against a blue sky', 'The team on site (landscape)', 'construction workers scaffolding', 'hard-hat')
-foundation = t.img('foundation', 'Laying the first courses of brick on a foundation', 'Foundations (portrait)', 'workers laying foundation bricks', 'hard-hat')
-scaffold = t.img('scaffold', 'Digging the foundation trench for an extension', 'Groundworks (portrait)', 'workers foundation trench', 'hard-hat')
-hammer = t.img('hammer', 'A carpenter fixing roof timbers', 'Roof timbers (portrait)', 'black man helmet hammer building house', 'hammer')
-siteteam = t.img('crew', 'The site crew in high spirits at the end of the day', 'The crew (landscape)', 'construction workers group site', 'users')
-foreman = t.img('foreman', 'Our foreman on site in his helmet', 'The site foreman (portrait)', 'smiling construction worker helmet', 'user')
-ramp = t.img('ramp', 'Carrying materials up the ramp', 'Materials going up (portrait)', 'workers carrying materials ramp', 'truck')
-tools = t.img('tools', 'A builder holding his tools', 'On the tools (portrait)', 'african man safety helmet tools', 'hammer')
-team = t.img('team', 'The team smiling in hard hats and vests', 'The team (landscape)', 'smiling construction workers vests helmets', 'users')
-bricks = t.img('bricks', 'Bricks and materials ready on site', 'Materials on site (landscape)', 'construction site bricks materials', 'hard-hat')
-kitchen = t.img('kitchen', 'A finished kitchen with wooden floors and white cabinets', 'A finished kitchen (landscape)', 'renovated kitchen interior', 'home')
-kitchen2 = t.img('kitchen2', 'A bright new kitchen in grey and white', 'A kitchen renovation (landscape)', 'modern kitchen interior', 'home')
-island = t.img('island', 'A kitchen with an island and steel appliances', 'A kitchen with an island (landscape)', 'modern kitchen island', 'home')
-hallway = t.img('hallway', 'A renovated room with new flooring', 'A finished room (portrait)', 'modern kitchen hallway interior', 'home')
 
-t.page('home', 'Home', [
-    sig(hero('poster', 'Built properly. Finished on time.', 'Extensions, renovations and new homes in Centurion and Midrand — with a fixed-price quote, a site manager who answers the phone and a site that’s swept every Friday.',
-             ('Book a site visit', '/quote'), ('See our projects', '/projects'), [hero_img], facts=('NHBRC registered', 'Fixed-price quotes', '5-year workmanship guarantee')),
-        kicker='Builders · Centurion'),
-    marquee('trades', ['Extensions', 'Second storeys', 'Kitchens', 'Bathrooms', 'Paving', 'Roofing', 'New homes']),
-    cards(t, 'home', 'services', 'What we build', 'From one room to a whole house', [
-        ('Extensions & second storeys', 'More room without moving house.', scaffold, 4800, '/extensions'),
-        ('Kitchens & bathrooms', 'Gutted, rebuilt and tiled in four weeks.', kitchen, 85000, '/renovations'),
-        ('New homes', 'From plans to keys, NHBRC enrolled.', foundation, 7200, '/new-homes'),
-    ], intro='Extension and new-home prices are per square metre, a guide before your site visit.'),
-    sig(features('promise', 'Our promise', [('wallet', 'Fixed price', 'Agreed in writing before we start.'), ('calendar', 'A real programme', 'Week by week, shared with you.'),
-                                            ('shield', 'Guaranteed', '5 years on workmanship.')]), layout='numbered', kicker='Why us'),
-    sig(image_text('process', 'You’ll always know what’s happening', 'Every client gets a site manager, a week-by-week programme and a Friday WhatsApp with photos and the next week’s plan. Payments follow milestones — never ahead of the work.', foreman, side='left',
-                   button=('How we work', '/process')),
-        layout='overlap', kicker='The process', image2=ramp['src'], image2Alt=ramp['alt']),
-    stats('numbers', 'Since 2008', [('300+', 'homes built or extended'), ('15', 'full-time builders'), ('5 yrs', 'workmanship guarantee'), ('4.8', 'average Google rating')]),
-    sig(gallery('projects', 'Recent projects', [kitchen2, island, hallway, scaffold, siteteam, bricks]), layout='editorial', kicker='Projects', linkLabel='All projects', linkHref='/projects'),
-    sig(said(t, 'home', 'Clients say', [('A double-storey extension in 14 weeks, on budget, and they swept the site every Friday.', 'The Mokoenas', 'Extension, Eldoraigne', 5),
-                                        ('Our kitchen was gutted on Monday and cooked in four weeks later.', 'Priya S.', 'Kitchen, Midstream', 5),
-                                        ('Honest about what we didn’t need. That’s rare.', 'Jacques B.', 'New home, Irene', 5)]), layout='band', kicker='Reviews'),
-    sig(faq('faq', 'Questions', [('Are you NHBRC registered?', 'Yes — and new homes are enrolled before we start.'),
-                                 ('Do you draw plans?', 'Our architect draws plans and submits them to council.'),
-                                 ('How do payments work?', 'A deposit, then payments at agreed milestones.')]),
-        layout='split', kicker='Good to know', intro='Registration, plans and payments.', linkLabel='All questions', linkHref='/faqs'),
-    sig(cta('visit', 'Let’s walk your site.', 'A free site visit and a written, fixed-price quote within a week.', 'Book a site visit', '/quote'),
-        layout='photo', kicker='Quote', image=team['src'], imageAlt=team['alt']),
-], seo_title='Builder in Centurion — extensions, renovations and new homes', seo_description='NHBRC-registered builder for extensions, kitchens, bathrooms and new homes in Centurion and Midrand. Fixed-price quotes and a 5-year guarantee.')
+def closing(id, kicker, heading, text, photo, label, href, second):
+    b = sig(cta(id, heading, text, label, href), layout='photo', kicker=kicker, image=photo['src'], imageAlt=photo['alt'])
+    b['props'].update(secondaryLabel=second[0], secondaryHref=second[1])
+    return b
 
 
-def bd_hero(heading, text, photo, button=('Book a site visit', '/quote')):
-    return sig(hero('poster', heading, text, button, images=[photo], facts=('NHBRC registered', 'Fixed-price quotes', '5-year workmanship guarantee')), kicker='Khanyisa Builders')
+def track(photo, kicker='Already booked?'):
+    """Track my job (the Jobs module's /track page): job number + the last digits of the phone."""
+    return sig(cta('track', 'Track your job.', 'Enter your job number to see where we are, approve the quote line by line and see photos of the work — no phone calls needed.',
+                   'Track my job', '/track'), kicker=kicker, image=photo['src'], imageAlt=photo['alt'])
 
 
-t.page('extensions', 'Extensions', [
-    bd_hero('Extensions & second storeys', 'More room without moving — designed, approved and built.', scaffold),
-    steps('ext', 'An extension, step by step', [('Site visit', 'We measure and listen.'), ('Plans & council', 'Drawn and submitted for you.'),
-                                                ('Build', 'Usually 10–16 weeks.'), ('Handover', 'Snag list, certificates and a clean site.')]),
-    priced(t, 'extensions', 'prices', 'Guide prices', [('Ground-floor extension', 'Per m², finished.', '', 9800, True), ('Second storey', 'Per m², finished.', '', 12500, True),
-                                                      ('Garage conversion', 'Into a room, from.', '', 85000, True), ('Covered patio', 'Per m², from.', '', 4800, True)]),
-])
-
-t.page('renovations', 'Kitchens & bathrooms', [
-    bd_hero('Kitchens & bathrooms', 'Gutted, rebuilt and tiled — in four weeks for most kitchens.', kitchen),
-    gallery('rooms', 'Finished rooms', [kitchen, kitchen2, island, hallway]),
-    text('trades', 'One team, every trade', 'Our own builders, plumbers, electricians and tilers do the work, so nobody waits for anyone else. Electrical work comes with a certificate of compliance.'),
-])
-
-t.page('new-homes', 'New homes', [
-    bd_hero('New homes', 'From plans to keys — NHBRC enrolled and built to last.', foundation),
-    steps('home', 'Building your home', [('Plans', 'Our architect, your brief.'), ('Approval & enrolment', 'Council and NHBRC.'),
-                                         ('Build', 'Eight to ten months for most homes.'), ('Keys', 'Occupation certificate and a guarantee.')]),
-    text('price', 'What a new home costs', 'Most homes we build cost R7,200 to R9,500 per square metre, depending on finishes. You’ll get a fixed price before we start, with allowances for the choices you haven’t made yet.'),
-])
-
-t.page('projects', 'Projects', [
-    bd_hero('Our projects', 'Extensions, kitchens and new homes from the last two years.', siteteam),
-    gallery('projects', 'Projects', [kitchen2, island, hallway, kitchen, scaffold, foundation, bricks, siteteam]),
-])
-
-t.page('process', 'How we work', [
-    bd_hero('How we work', 'A site manager, a programme and a Friday update — every job.', foreman),
-    steps('steps', 'Step by step', [('Site visit', 'Free, within a week.'), ('Fixed-price quote', 'Itemised, in writing.'),
-                                    ('Programme', 'Week by week, shared with you.'), ('Friday updates', 'Photos and next week’s plan.')]),
-    text('pay', 'Payments', 'A 10% deposit secures your start date. After that you pay at agreed milestones — foundations, wall plate, roof, finishes — and never ahead of the work.'),
-])
-
-t.page('about', 'About', [
-    bd_hero('About us', 'A family building firm in Centurion since 2008.', tools),
-    statement('story', 'Our story', 'I started as a bricklayer on my uncle’s sites. Now I run fifteen builders who have worked together for years — and I still visit every site every week.',
-              signature='Sipho Khanyile, founder'),
-    accreditations('Registered', [('NHBRC', 'Registered home builder'), ('CIDB', 'Grade 4 GB'), ('Master Builders', 'Member, North')]),
-])
-
-t.page('faqs', 'FAQs', [
-    bd_hero('FAQs', 'Plans, council, payments and guarantees.', bricks),
-    faq('faq', 'Questions', [('Are you NHBRC registered?', 'Yes.'), ('Do you draw plans?', 'Yes, with council submission.'), ('How long does an extension take?', '10 to 16 weeks.'),
-                             ('Do I need to move out?', 'Not usually, except for kitchens.'), ('What guarantee do you give?', '5 years on workmanship.'), ('Do you work outside Centurion?', 'Pretoria and Midrand.')]),
-])
-
-t.page('quote', 'Site visit', [
-    quote('Book a site visit', 'Tell us about the project — we’ll visit within a week.', ['Extension', 'Second storey', 'Kitchen or bathroom', 'New home', 'Other'],
-          questions=[('Suburb', 'short', [], True), ('Do you have plans?', 'yesno', [], False), ('Rough budget', 'short', [], False)], submit='Book my visit'),
-    reach(t, 'quote', 'Talk to us', 'WhatsApp for quick questions.', 'Unit 9, 14 Lenchen Avenue North, Centurion', '071 000 0034'),
-], menu=False)
-menu_items(t, [('Extensions', 'extensions'), ('Kitchens & bathrooms', 'renovations'), ('New homes', 'new-homes'), ('Projects', 'projects'), ('How we work', 'process'), ('About', 'about')])
-footer_links(t, [('FAQs', 'faqs'), ('Site visit', 'quote')])
-t.write()
-
-# ───────────────────────── Home services — Signature care ─────────────────────────
-t = T('trades-home', 'trades-home-services', 'Home services', 2,
-      'Signature care: a call-out team — the rating, arrival time and certificates resting on the opening photo, '
-      'plumbing, electrical and handyman services with call-out fees, emergencies 24/7 and a booking form.',
-      '#0369A1', '#F97316', 'bold', 'round')
+# ───────────────────────── A · Plumber & electrician — Fix Right (Modern minimal) ─────────────────────────
+t = T('trades-home', 'trades-home-services', 'Plumber & electrician', 1,
+      'A plumbing and electrical call-out team: “What’s wrong?” choices that open the booking with the problem chosen, '
+      'what we fix, upfront prices, how a call-out works, track my job, the areas we cover and reviews.',
+      '#0B5CAD', '#F59E0B', 'bold', 'round')
 t.branding['style'] = 'minimal'
 t.signature = True
 t.footer_layout = 'columns'
-t.footer_text = 'Plumbers, electricians and handymen across Johannesburg North — on time, upfront prices, and emergencies 24/7.'
+t.footer_text = 'Qualified plumbers and electricians in Pretoria East — an upfront call-out fee, a written quote before we start, and a guarantee on every job.'
 t.button = ('Book a call-out', '/booking')
-t.sample('FixRight Home Services', 'Randburg')
-t.footer_contact = dict(address='5 Bram Fischer Drive, Randburg', phone='011 000 0035', whatsapp='071 000 0035',
+t.sample('Fix Right', 'Pretoria East')
+t.footer_contact = dict(address='Garsfontein Road, Pretoria East', phone='012 000 0433', whatsapp='077 000 0433',
                         email='jobs@fixright.co.za', hours='Mon–Sat 07:00–18:00\nEmergencies 24/7')
-hero_img = t.img('hero', 'Our technician smiling in her hard hat and vest', 'A friendly technician (portrait)', 'black woman technician helmet vest smiling', 'wrench')
-plumber = t.img('plumber', 'A plumber holding her wrench, ready for work', 'A plumber (portrait)', 'female plumber wrench safety gear', 'wrench')
-drill = t.img('drill', 'Fitting a socket with a cordless drill', 'Electrical work (portrait)', 'construction worker drill wall', 'zap')
-smile = t.img('smile', 'A technician with a drill, smiling', 'A happy technician (portrait)', 'smiling woman safety gear drill', 'smile')
-tools = t.img('tools', 'A technician holding a drill and hammer', 'Handyman jobs (portrait)', 'female engineer drill hammer', 'hammer')
-senior = t.img('senior', 'Our senior technician with his tools', 'An experienced technician (portrait)', 'construction worker drill safety gear', 'user')
-worker = t.img('worker', 'Our electrician in his hard hat', 'An electrician (portrait)', 'african american worker hard hat portrait', 'zap')
-seated = t.img('seated', 'A technician in a hard hat between jobs', 'Between jobs (portrait)', 'construction worker hardhat seated', 'user')
-hammer = t.img('hammer', 'A handywoman with a hammer, smiling', 'Handyman (portrait)', 'woman construction worker hammer smiling', 'hammer')
-floor = t.img('floor', 'Drilling a wooden floor panel', 'Carpentry (landscape)', 'handyman drilling wood floor', 'hammer')
-wrench = t.img('wrench', 'An adjustable wrench in a gloved hand', 'Plumbing tools (landscape)', 'gloved hand adjustable wrench', 'wrench')
-toolbox = t.img('toolbox', 'An open toolbox with a spare light bulb', 'The toolbox (landscape)', 'open toolbox tools light bulb', 'wrench')
-vest = t.img('vest', 'A technician in a reflective vest, ready to go', 'Ready to go (portrait)', 'smiling construction worker reflective vest', 'user')
+hero_img = t.img('hero', 'Our technician smiling in her hard hat and vest', 'A friendly technician (portrait)', 'technician helmet vest smiling', 'wrench')
+plumber = t.img('plumber', 'A plumber holding her wrench, ready for work', 'A plumber (portrait)', 'female plumber wrench', 'wrench')
+drill = t.img('drill', 'Fitting a socket with a cordless drill', 'Electrical work (portrait)', 'worker drill wall', 'zap')
+smile = t.img('smile', 'A technician with a drill, smiling', 'A happy technician (portrait)', 'smiling technician drill', 'smile')
+tools = t.img('tools', 'A technician holding a drill and hammer', 'Small jobs (portrait)', 'technician drill hammer', 'hammer')
+senior = t.img('senior', 'Our senior technician with his tools', 'An experienced technician (portrait)', 'technician tools portrait', 'user')
+worker = t.img('worker', 'Our electrician in his hard hat', 'An electrician (portrait)', 'electrician hard hat portrait', 'zap')
+seated = t.img('seated', 'A technician in a hard hat between jobs', 'Between jobs (portrait)', 'worker hardhat seated', 'user')
+hammer = t.img('hammer', 'A technician with a hammer, smiling', 'On the job (portrait)', 'woman worker hammer smiling', 'hammer')
+floor = t.img('floor', 'Drilling a wooden floor panel', 'Repairs (landscape)', 'drilling wood floor', 'hammer')
+wrench = t.img('wrench', 'An adjustable wrench in a gloved hand', 'Plumbing tools (landscape)', 'gloved hand wrench', 'wrench')
+toolbox = t.img('toolbox', 'An open toolbox with a spare light bulb', 'The toolbox (landscape)', 'open toolbox light bulb', 'wrench')
+vest = t.img('vest', 'A technician in a reflective vest, ready to go', 'Ready to go (portrait)', 'worker reflective vest smiling', 'user')
+pipes = t.img('pipes', 'Fixing an insulated pipe with a wrench', 'A leak repair (landscape)', 'plumber fixing pipe', 'wrench')
+geyser = t.img('geyser', 'Valves and a pump on a hot-water system', 'A geyser installation (landscape)', 'hot water valves pump', 'droplets')
+
+A_PROBLEMS = ['Burst geyser', 'No power or tripping', 'Leak or blocked drain', 'New point or COC']
 
 t.page('home', 'Home', [
-    promo('promo', 'Geyser burst? We’re on the road 24/7 — call-out from R450 after hours.', 'Call now', '/emergency'),
-    sig(hero('care', 'Fixed today. Done properly.', 'Plumbers, electricians and handymen across Johannesburg North — with the price before we start and a 90-day guarantee on every job.',
-             ('Book a call-out', '/booking'), ('Our prices', '/prices'), [hero_img], facts=('4.9 from 1,200 Google reviews', 'Most call-outs within 2 hours', 'COCs and plumbing certificates issued')),
-        kicker='Home services · Randburg'),
-    cards(t, 'home', 'services', 'Services', 'One call for the whole house', [
-        ('Plumbing', 'Geysers, leaks, blocked drains and taps.', plumber, 450, '/plumbing'),
-        ('Electrical', 'Faults, plugs, lights and compliance certificates.', worker, 450, '/electrical'),
-        ('Handyman', 'Doors, shelves, curtains, small repairs.', tools, 380, '/handyman'),
-    ], intro='Call-out fees include the first 30 minutes on site.'),
-    sig(priced(t, 'home', 'prices', 'Upfront prices', [
-        ('Call-out, weekdays', 'Includes the first 30 minutes.', '', 450), ('Burst geyser, replace', '150 L, with COC, from.', '', 9800, True),
-        ('Blocked drain', 'Machine clearing, from.', '', 850, True), ('Electrical COC', 'Up to 3 bedrooms.', '', 1950),
-        ('Plug or light point', 'New, from.', '', 650, True), ('After-hours call-out', 'Nights, weekends, holidays.', '', 750)],
-        intro='Prices include VAT. You approve the price before we start.'), layout='columns', kicker='Prices'),
-    steps('how', 'How it works', [('Book', 'Online, WhatsApp or phone.'), ('Live tracking', 'A WhatsApp when we’re on the way.'),
-                                  ('Price first', 'You approve before we start.'), ('Guaranteed', '90 days on every job.')]),
-    sig(image_text('emergency', 'Emergencies, day or night', 'Burst pipes, no power, a flooded geyser cupboard — our standby team is on the road around the clock. Turn off the water at the main and call us; we’ll talk you through what to do while we drive.', smile, side='left',
-                   button=('Emergency help', '/emergency')),
-        layout='overlap', kicker='24/7', image2=toolbox['src'], image2Alt=toolbox['alt']),
-    sig(said(t, 'home', 'Customers say', [('Geyser burst at 23:00 — they were here by midnight and it was fixed by 2.', 'Thabo M.', 'Emergency, Ferndale', 5),
-                                          ('The price they quoted was the price I paid. Refreshing.', 'Annelie K.', 'Blocked drain', 5),
-                                          ('Nomsa sorted our whole snag list in one visit.', 'Kagiso P.', 'Handyman', 5)]), layout='spotlight', kicker='Reviews'),
-    sig(crew(t, 'home', 'Your technicians', 'Qualified, vetted and in uniform.', [('Nomsa Dlamini', 'Plumber', 'PIRB registered, geysers and leaks.', 'plumber'),
-                                                                                 ('Bongani Zwane', 'Electrician', 'Wireman’s licence, COCs and faults.', 'worker'),
-                                                                                 ('Lerato Mokoena', 'Handywoman', 'Carpentry, fixing and fitting.', 'hammer')]),
-        layout='portraits', kicker='Team'),
-    sig(faq('faq', 'Questions', [('Do you give a price before you start?', 'Always — you approve it on WhatsApp first.'),
-                                 ('Are you registered?', 'Our plumbers are PIRB registered; our electricians hold wireman’s licences.'),
-                                 ('Do you guarantee the work?', '90 days on labour; parts carry the maker’s warranty.')]),
-        layout='split', kicker='Good to know', intro='Prices, registration and guarantees.', linkLabel='All questions', linkHref='/faqs'),
-    sig(cta('book', 'Book a technician today.', 'Most call-outs within two hours.', 'Book a call-out', '/booking'),
-        layout='photo', kicker='Book', image=vest['src'], imageAlt=vest['alt']),
-], seo_title='Plumber, electrician and handyman in Randburg — 24/7 call-outs', seo_description='Plumbers, electricians and handymen across Johannesburg North. Upfront prices, COCs, a 90-day guarantee and 24/7 emergencies.')
+    promo('promo', 'Burst geyser or no power? Our emergency team is on the road 24/7.', 'Book now', '/booking'),
+    sig(hero('picker', 'Plumbing & electrical, fixed today.', 'Qualified plumbers and electricians in Pretoria East. An upfront call-out fee, a written quote before we start, and a guarantee on every job.',
+             ('Book a call-out', '/booking'), ('See our prices', '/prices'), images=[hero_img], facts=A_PROBLEMS),
+        kicker='Plumbing · Electrical · 24/7 emergencies', factsLabel='What’s wrong?'),
+    stats('facts', 'Why people call us first', [('Upfront', 'call-out fee, first 30 min included'), ('Written', 'quote before we start'), ('COC', 'certificates issued'), ('24/7', 'emergency team')]),
+    sig(cards(t, 'home', 'fix', 'What we fix', 'Most jobs done in one visit.', [
+        ('Geysers', 'Burst, leaking or no hot water — repairs and same-day replacements, insurance quotes.', geyser, 450, '/plumbing'),
+        ('Electrical faults', 'Tripping, no power, DB boards, plugs and lights — and COCs for selling your home.', drill, 450, '/electrical'),
+        ('Leaks & blockages', 'Taps, toilets, drains and pipes, with leak detection that doesn’t break walls.', pipes, 450, '/plumbing')],
+        intro='Our vans carry the common parts, so we can usually fix it on the spot.'), layout='mosaic'),
+    sig(priced(t, 'home', 'prices', 'No surprises on the bill.', [
+        ('Call-out', 'Includes the first 30 minutes on site.', '', 450), ('After-hours call-out', 'Nights, weekends and public holidays.', '', 750),
+        ('Labour, per extra hour', '', '', 380), ('Electrical COC', 'Up to three bedrooms.', '', 1200, True),
+        ('Geyser replacement (150 L)', 'With certificate.', '', 6900, True), ('Blocked drain', 'Machine clearing.', '', 850, True)],
+        intro='Prices include VAT. You approve the quote before we start.'), layout='columns', kicker='Prices'),
+    steps('how', 'How a call-out works', [('Tell us what’s wrong', 'Online, WhatsApp a photo, or call.'), ('We confirm a time', 'Usually within the hour.'),
+                                          ('Written quote first', 'You approve on WhatsApp before we start.'), ('Fixed & guaranteed', 'Photos of the work, and a guarantee on parts and labour.')]),
+    track(seated),
+    sig(where(t, 'home', 'Do we come to you?', 'We cover Pretoria East and surrounds — usually within the hour.',
+              ['Garsfontein', 'Faerie Glen', 'Moreleta Park', 'Lynnwood', 'Menlo Park', 'Waterkloof', 'Silver Lakes', 'Mooikloof'],
+              note='Outside these areas? Ask — we often still help.')),
+    sig(said(t, 'home', 'Customers say', [
+        ('Geyser burst at 23:00 — they were here before midnight and it was fixed by two.', 'Thabo M.', 'Garsfontein · Emergency', 5),
+        ('The quote came on WhatsApp before they started, and that’s what I paid.', 'Annelie K.', 'Faerie Glen · Blocked drain', 5),
+        ('I followed my job online and approved the extra plug from my desk.', 'Kagiso P.', 'Lynnwood · Electrical', 5)]),
+        layout='cards', kicker='Reviews'),
+    sig(faq('faq', 'Good to know', [('Do you give a price before you start?', 'Always — a written quote you approve on WhatsApp.'),
+                                    ('Are you registered?', 'Our plumbers are PIRB registered and our electricians hold wireman’s licences.'),
+                                    ('Do you guarantee the work?', 'Six months on labour; parts carry the maker’s warranty.')]),
+        layout='split', kicker='Questions', intro='Prices, registration and guarantees.', linkLabel='All questions', linkHref='/faqs'),
+    closing('book', 'Book', 'Book a technician today.', 'Tell us what’s wrong — we confirm a time, usually within the hour.', vest, 'Book a call-out', '/booking', ('Track my job', '/track')),
+], seo_title='Plumber & electrician in Pretoria East — Fix Right', seo_description='Qualified plumbers and electricians. An upfront call-out fee, a written quote before we start, COCs and 24/7 emergencies.')
 
 
-def hs_hero(heading, text, photo, button=('Book a call-out', '/booking')):
-    return sig(hero('care', heading, text, button, images=[photo], facts=('4.9 from 1,200 Google reviews', 'Most call-outs within 2 hours', 'COCs and plumbing certificates issued')),
-               kicker='FixRight Home Services')
+def a_hero(heading, text, photo):
+    return sig(hero('picker', heading, text, ('Book a call-out', '/booking'), images=[photo], facts=A_PROBLEMS), kicker='Fix Right', factsLabel='What’s wrong?')
 
 
 t.page('plumbing', 'Plumbing', [
-    hs_hero('Plumbing', 'Geysers, leaks, drains, taps and toilets — by PIRB-registered plumbers.', plumber),
-    priced(t, 'plumbing', 'prices', 'Plumbing prices', [('Call-out', 'First 30 minutes.', '', 450), ('Replace a geyser', '150 L, from.', '', 9800, True),
-                                                      ('Unblock a drain', 'From.', '', 850, True), ('Fix a leaking tap', '', '', 550), ('Toilet repair', 'From.', '', 650, True)]),
-    text('geyser', 'Geyser insurance claims', 'We handle burst-geyser claims with most insurers: we send the report, photos and certificate directly, so your claim isn’t delayed.'),
+    a_hero('Plumbing', 'Geysers, leaks, drains, taps and toilets — by registered plumbers.', plumber),
+    priced(t, 'plumbing', 'prices', 'Plumbing prices', [('Call-out', 'First 30 minutes.', '', 450), ('Replace a geyser', '150 L, with certificate.', '', 6900, True),
+                                                      ('Unblock a drain', 'Machine clearing.', '', 850, True), ('Fix a leaking tap', '', '', 550), ('Toilet repair', '', '', 650, True)]),
+    image_text('geysers', 'Geysers, sorted the same day', 'We carry common geyser sizes, so a burst geyser is usually replaced the same day — with the certificate your insurer asks for, and photos for your claim.', geyser, side='right', button=('Book a geyser call-out', '/booking?service=Burst%20geyser')),
+    image_text('leaks', 'Leaks found without breaking walls', 'Acoustic and thermal leak detection finds the leak first, so we open one tile, not the whole wall.', pipes, side='left'),
 ])
 
 t.page('electrical', 'Electrical', [
-    hs_hero('Electrical', 'Faults, plugs, lights, DB boards and compliance certificates.', worker),
-    priced(t, 'electrical', 'prices', 'Electrical prices', [('Call-out', 'First 30 minutes.', '', 450), ('Electrical COC', 'Up to 3 bedrooms.', '', 1950),
-                                                          ('New plug point', 'From.', '', 650, True), ('DB board upgrade', 'From.', '', 4800, True), ('Fault finding', 'Per hour.', '', 550)]),
-    text('coc', 'Selling your house?', 'You need an electrical certificate of compliance before transfer. We inspect, fix what’s needed at quoted prices, and issue the COC — usually within three days.'),
-])
-
-t.page('handyman', 'Handyman', [
-    hs_hero('Handyman', 'Doors, shelves, curtain rails, TV mounts and the snag list you’ve been putting off.', tools),
-    offers(t, 'handyman', 'packs', 'Handyman visits', [('One hour', ['Small jobs', 'Tools & fixings'], 380, False, 'Book', '/booking'),
-                                                      ('Half day', ['Four hours', 'A whole snag list'], 1350, True, 'Book', '/booking'),
-                                                      ('Full day', ['Eight hours', 'Two technicians'], 2400, False, 'Book', '/booking')]),
-    gallery('jobs', 'Recent jobs', [floor, drill, toolbox, wrench]),
-])
-
-t.page('emergency', 'Emergencies', [
-    hs_hero('Emergencies, 24/7', 'Burst pipes, no power, flooding — call us now.', smile, ('Call or WhatsApp us', '/booking')),
-    steps('now', 'While you wait', [('Water: turn off the main', 'Usually by the meter at the gate.'), ('Electrical: switch off at the DB', 'And don’t touch wet plugs.'),
-                                    ('Geyser: switch off its breaker', 'And open a hot tap to relieve pressure.'), ('Call us', 'We’ll talk you through it.')]),
-    text('fees', 'After-hours fees', 'After-hours call-outs cost R750, including the first 30 minutes on site. You approve the repair price before we start.'),
+    a_hero('Electrical', 'Faults, DB boards, plugs, lights and COCs — by licensed electricians.', worker),
+    priced(t, 'electrical', 'prices', 'Electrical prices', [('Call-out', 'First 30 minutes.', '', 450), ('Electrical COC', 'Up to three bedrooms.', '', 1200, True),
+                                                          ('New plug or light point', '', '', 650, True), ('DB board replacement', '', '', 4500, True), ('Fault finding', 'Per hour after the first 30 min.', '', 380)]),
+    image_text('coc', 'COCs for selling your home', 'We inspect, fix what’s needed and issue the Certificate of Compliance — usually within two days, so your transfer isn’t held up.', drill, side='right', button=('Book a COC', '/booking?service=New%20point%20or%20COC')),
 ])
 
 t.page('prices', 'Prices', [
-    hs_hero('Our prices', 'Upfront, all-inclusive, approved by you before we start.', senior),
-    priced(t, 'prices', 'callouts', 'Call-outs', [('Weekdays, 07:00–18:00', '', '', 450), ('Evenings & Saturdays', '', '', 650), ('Nights, Sundays & holidays', '', '', 750)]),
-    text('promise', 'Our price promise', 'If the job costs more than we quoted because of something we should have seen, we pay the difference.'),
+    a_hero('Prices', 'Every call-out fee and common job price, upfront.', toolbox),
+    priced(t, 'prices', 'all', 'All prices', [('Call-out', 'Includes 30 minutes.', '', 450), ('After-hours call-out', '', '', 750), ('Labour per extra hour', '', '', 380),
+                                             ('Electrical COC', '', '', 1200, True), ('Geyser replacement', '', '', 6900, True), ('Blocked drain', '', '', 850, True),
+                                             ('Leaking tap', '', '', 550), ('New plug point', '', '', 650, True)], note='All prices include VAT. Parts are quoted before we fit them.'),
+    text('pay', 'Paying', 'Pay by card on site, EFT or a payment link on WhatsApp. Insurance jobs: we send the quote and photos straight to your insurer.'),
+])
+
+t.page('areas', 'Areas', [
+    a_hero('Areas we cover', 'Pretoria East and surrounds — usually within the hour.', vest),
+    where(t, 'areas', 'Where we work', 'Our vans are based in Garsfontein.', ['Garsfontein', 'Faerie Glen', 'Moreleta Park', 'Lynnwood', 'Menlo Park', 'Waterkloof', 'Silver Lakes', 'Mooikloof', 'Olympus', 'Woodhill'],
+          note='Outside these areas? Ask — a travel fee may apply.'),
 ])
 
 t.page('about', 'About', [
-    hs_hero('About us', 'A team of twelve technicians in Johannesburg North since 2014.', seated),
-    statement('story', 'Our story', 'I was a plumber who got tired of hearing customers’ horror stories. So we started a company where the price comes first, the van is clean and the technician says hello.',
-              signature='Michael Sithole, founder'),
-    accreditations('Registered', [('PIRB', 'Licensed plumbers'), ('Department of Labour', 'Registered electricians'), ('Insured', 'R5 million public liability')]),
+    a_hero('About Fix Right', 'A family business in Pretoria East since 2012.', senior),
+    statement('story', 'Our story', 'We started with one bakkie and a promise to give the price before we pick up a tool. Twelve years later there are six vans, and the promise hasn’t changed.',
+              signature='Johan & Thandi, owners'),
+    sig(crew(t, 'about', 'The team', 'Qualified, vetted and in uniform.', [('Thandi', 'Plumber', 'PIRB registered.', 'plumber'), ('Sipho', 'Electrician', 'Wireman’s licence.', 'worker'),
+                                                                           ('Lerato', 'Handywoman', 'Fixing and fitting.', 'hammer')]), layout='portraits', kicker='Team'),
 ])
 
 t.page('faqs', 'FAQs', [
-    hs_hero('FAQs', 'Prices, guarantees, areas and certificates.', vest),
-    faq('faq', 'Questions', [('Which areas do you cover?', 'Randburg, Sandton, Fourways, Northcliff and surrounds.'), ('Do you work on weekends?', 'Yes — and 24/7 for emergencies.'),
-                             ('Do you give a price first?', 'Always.'), ('Do you issue COCs?', 'Yes, electrical and plumbing.'),
-                             ('How do I pay?', 'Card, EFT or SnapScan on completion.'), ('What’s your guarantee?', '90 days on labour.')]),
+    a_hero('FAQs', 'Prices, certificates, guarantees and tracking your job.', smile),
+    faq('faq', 'Questions', [('Do you charge a call-out fee?', 'Yes — it includes the first 30 minutes on site.'), ('Will I get a quote first?', 'Always, in writing, before we start.'),
+                             ('Can I track my job?', 'Yes — use your job number on our Track my job page.'), ('Do you do insurance work?', 'Yes, with quotes and photos for your insurer.'),
+                             ('Do you work weekends?', 'Saturdays as normal; emergencies 24/7.'), ('How do I pay?', 'Card, EFT or a WhatsApp payment link.')]),
 ])
 
 t.page('booking', 'Book', [
-    quote('Book a call-out', 'Tell us what’s wrong — we confirm a time within 15 minutes.', ['Plumbing', 'Electrical', 'Handyman', 'Emergency'],
-          questions=[('Suburb', 'short', [], True), ('Photo of the problem', 'file', [], False), ('When suits you?', 'date', [], False)], submit='Book'),
-    reach(t, 'booking', 'Call or WhatsApp', '24/7 for emergencies.', '5 Bram Fischer Drive, Randburg', '071 000 0035'),
-], menu=False)
-menu_items(t, [('Plumbing', 'plumbing'), ('Electrical', 'electrical'), ('Handyman', 'handyman'), ('Emergencies', 'emergency'), ('Prices', 'prices'), ('About', 'about')])
-footer_links(t, [('FAQs', 'faqs'), ('Book', 'booking')])
+    quote('Book a call-out', 'Tell us what’s wrong — we confirm a time, usually within the hour.', A_PROBLEMS + ['Something else'],
+          questions=[('Suburb', 'short', [], True), ('Street address', 'short', [], True), ('Is it an emergency?', 'yesno', [], False), ('Photo of the problem', 'file', [], False)],
+          details='What’s happening?', submit='Book my call-out'),
+    reach(t, 'booking', 'Rather call?', 'Emergencies: call or WhatsApp any time.', 'Garsfontein Road, Pretoria East', '012 000 0433', '077 000 0433', 'jobs@fixright.co.za'),
+])
+menu_items(t, [('Plumbing', 'plumbing'), ('Electrical', 'electrical'), ('Prices', 'prices'), ('Areas', 'areas'), ('About', 'about'), ('FAQs', 'faqs')])
+footer_links(t, [('Prices', 'prices'), ('Areas', 'areas'), ('Book', 'booking')])
+t.footer_extra.append({'label': 'Track my job', 'type': 'link', 'href': '/track'})  # the Jobs module's page (Sprint 112)
 t.write()
 
-# ───────────────────────── Solar & electrical — Signature blueprint ─────────────────────────
-t = T('trades-home', 'trades-solar-electrical', 'Solar & electrical', 1,
-      'Signature blueprint: a solar and backup-power installer — the words on a drafting grid with a spec sheet, '
-      'systems with prices, how it works, finance, maintenance and a free site assessment.',
-      '#14532D', '#EAB308', 'office', 'soft')
-t.branding['style'] = 'luxury'
-t.signature = True
-t.footer_layout = 'centered'
-t.footer_text = 'Solar, inverters and batteries for homes and small businesses in Pretoria East — designed properly, installed with a COC and SSEG registration.'
-t.button = ('Free site assessment', '/assessment')
-t.sample('SunSure Solar', 'Pretoria East')
-t.footer_contact = dict(address='Unit 3, 801 Jan Shoba Street, Pretoria East', phone='012 000 0036', whatsapp='071 000 0036',
-                        email='design@sunsuresolar.co.za', hours='Mon–Fri 08:00–17:00\nSat 08:00–12:00')
-hero_img = t.img('hero', 'An installer fixing a panel on a rooftop', 'Installing panels (landscape)', 'solar technician installing panel rooftop', 'sun')
-mount = t.img('mount', 'Mounting a panel on the rails', 'Mounting the panels (portrait)', 'technician installs solar panel rooftop', 'sun')
-array = t.img('array', 'Installing a row of panels', 'A rooftop array (landscape)', 'solar technician installing panels', 'sun')
-check = t.img('check', 'Checking the wiring under a panel', 'Wiring check (portrait)', 'solar technician safety gear', 'zap')
-rooftop = t.img('rooftop', 'Panels going up on a house roof', 'A house install (landscape)', 'solar technician inspecting panels', 'sun')
-carry = t.img('carry', 'Carrying a panel across the roof', 'Panels on the roof (portrait)', 'worker installing solar panels rooftop', 'sun')
-tighten = t.img('tighten', 'Tightening the panel clamps', 'Clamping (portrait)', 'technician installing solar panels sunny', 'sun')
-ppe = t.img('ppe', 'An installer in full safety gear', 'Safety first (portrait)', 'solar technician ppe outdoors', 'shield')
-service = t.img('service', 'Servicing panels on a sunny day', 'Maintenance (landscape)', 'solar technician performing maintenance', 'wrench')
-team = t.img('team', 'Our team on a large rooftop install', 'A business install (landscape)', 'team installing solar panels', 'users')
-red = t.img('red', 'Panels on a red tiled roof', 'A tiled-roof install (landscape)', 'solar panels red roof technician', 'sun')
-engineers = t.img('engineers', 'Engineers testing the system', 'Testing the system (landscape)', 'electrical engineers testing solar', 'zap')
-board = t.img('board', 'A neatly wired distribution board', 'The DB board (landscape)', 'circuit breaker panel wiring', 'zap')
-cables = t.img('cables', 'Connecting cables on the roof', 'Cabling (portrait)', 'technician solar panel installation cables', 'zap')
 
-SPECS = ('From R65,000 for a 5 kW backup system', 'Tier-1 panels, 10-year battery warranty', 'COC and SSEG registration included')
+# ───────────────────────── B · Builder & renovations — Stone & Beam (Bold) ─────────────────────────
+t = T('trades-home', 'trades-builder-renovations', 'Builder & renovations', 2,
+      'A builder for renovations and extensions: the promise with the numbers beneath, recent projects and a before & after, '
+      'a free-quote form in plain questions, how we work week by week, the guarantee and track my job.',
+      '#1F2937', '#D97706', 'bold', 'square')
+t.branding['style'] = 'bold'
+t.signature = True
+t.footer_layout = 'signature'
+t.footer_text = 'Renovations, kitchens and extensions in Durban — one team from plans to final clean, a fixed price and weekly photo updates.'
+t.button = ('Get a free quote', '/quote')
+t.sample('Stone & Beam', 'Durban')
+t.footer_contact = dict(address='Umgeni Road, Durban', phone='031 000 0434', whatsapp='078 000 0434',
+                        email='projects@stoneandbeam.co.za', hours='Mon–Fri 07:30–17:00\nSat site visits by appointment')
+hero_b = t.img('hero', 'An open-plan kitchen with an island and pendant lights', 'A finished renovation (landscape)', 'open plan kitchen island renovation', 'home')
+crew_b = t.img('crew', 'The crew on site', 'The crew (landscape)', 'construction crew site', 'users')
+foreman = t.img('foreman', 'The site foreman on site', 'The foreman (portrait)', 'site foreman portrait', 'user')
+tools_b = t.img('tools', 'A builder on the tools', 'On the tools (portrait)', 'builder tools site', 'hammer')
+team_b = t.img('team', 'The team on site', 'The team (landscape)', 'construction team site', 'users')
+bricks = t.img('bricks', 'Materials stacked on site', 'Materials (landscape)', 'bricks materials site', 'package')
+kitchen = t.img('kitchen', 'A finished kitchen with timber cabinets', 'A kitchen (landscape)', 'finished kitchen timber', 'home')
+kitchen2 = t.img('kitchen2', 'A kitchen renovation finished in white', 'A kitchen (landscape)', 'white kitchen renovation', 'home')
+island = t.img('island', 'A kitchen with an island and stools', 'A kitchen island (landscape)', 'kitchen island stools', 'home')
+hallway = t.img('hallway', 'A finished room with new floors', 'A finished room (portrait)', 'finished room new floors', 'home')
+lounge = t.img('lounge', 'A bright lounge with big windows', 'A lounge refit (landscape)', 'bright lounge windows', 'sofa')
+facade = t.img('facade', 'A house with a new stoep and painted facade', 'A facade (portrait)', 'house facade stoep', 'home')
+gutted = t.img('gutted', 'A room stripped back with ladders, ready for work', 'Before (landscape)', 'room stripped renovation ladders', 'hammer')
+dining = t.img('dining', 'An open dining room with timber floors', 'Dining (landscape)', 'dining room timber floors', 'home')
+ceiling = t.img('ceiling', 'Plastering a new ceiling', 'Ceilings (portrait)', 'plastering ceiling', 'hammer')
+plaster = t.img('plaster', 'Finishing a wall before paint', 'Plaster & paint (landscape)', 'plaster wall finishing', 'hammer')
+planning = t.img('planning', 'Two builders checking the plans', 'Planning (landscape)', 'builders checking plans', 'clipboard')
 
 t.page('home', 'Home', [
-    promo('promo', 'Book a free site assessment in December and get a battery-health check on your current system free.', 'Book now', '/assessment'),
-    sig(hero('blueprint', 'Keep the lights on. Cut the bill.', 'Solar, inverters and batteries designed around how your home actually uses power — installed by our own team, certified and registered with the City.',
-             ('Free site assessment', '/assessment'), ('See systems & prices', '/systems'), [hero_img], facts=SPECS),
-        kicker='Solar & backup power · Pretoria East'),
-    sig(offers(t, 'home', 'systems', 'Systems & prices', [
-        ('Backup essentials', ['5 kW inverter, 5 kWh battery', 'Lights, Wi-Fi, TV, fridge', 'No panels — add later'], 65000, False, 'Get a quote', '/assessment'),
-        ('Home hybrid', ['8 kW inverter, 10 kWh battery', '10 panels (5.5 kWp)', 'Most of the house, day and night'], 165000, True, 'Get a quote', '/assessment'),
-        ('Business', ['From 15 kW three-phase', 'Panels sized to your bill', 'Finance available'], 320000, False, 'Get a quote', '/business'),
-    ], intro='Installed prices including VAT, COC and SSEG registration; your quote follows the site assessment.')),
-    sig(features('why', 'Why SunSure', [('award', 'Designed, not guessed', 'Sized from your real usage.'), ('shield', 'Certified', 'COC and SSEG registration on every install.'),
-                                        ('wallet', 'Finance', 'From R1,650 a month over five years.')]), layout='numbered', kicker='Good to know'),
-    steps('how', 'From assessment to switch-on', [('Assessment', 'We look at your roof, DB and bills.'), ('Design & quote', 'A system sized to your usage.'),
-                                                  ('Install', 'One to two days for most homes.'), ('Monitor', 'Your system on your phone.')]),
-    sig(image_text('install', 'Our own installers, start to finish', 'We don’t sub-contract. The same team that designs your system mounts the panels, wires the inverter and registers it with the City — and comes back for the six-month check.', array, side='left',
-                   button=('How it works', '/how-it-works')),
-        layout='overlap', kicker='Installation', image2=board['src'], image2Alt=board['alt']),
-    stats('numbers', 'Since 2017', [('1,400+', 'systems installed'), ('9 MW', 'of panels on Pretoria roofs'), ('4.9', 'Google rating'), ('48 h', 'average fault response')]),
-    sig(said(t, 'home', 'Customers say', [('Our bill dropped from R4,800 to R900, and we haven’t noticed load-shedding in two years.', 'The Pretoriuses', 'Home hybrid, Faerie Glen', 5),
-                                          ('They talked us out of a system we didn’t need. Honest people.', 'Mpho K.', 'Backup essentials, Moreleta Park', 5),
-                                          ('Our shop runs all day on the sun.', 'Ravi N.', 'Business, Garsfontein', 5)]), layout='spotlight', kicker='Reviews'),
-    sig(gallery('installs', 'Recent installs', [red, team, rooftop, carry, service, mount]), layout='strip', kicker='Gallery', linkLabel='', linkHref=''),
-    sig(faq('faq', 'Questions', [('Do I need panels for backup?', 'No — start with an inverter and battery, add panels later.'),
-                                 ('Is registration needed?', 'Yes, with the City of Tshwane; we do it for you.'),
-                                 ('What about hail?', 'Tier-1 panels are hail-rated; we also add them to your insurance schedule.')]),
-        layout='split', kicker='Good to know', intro='Panels, registration and hail.', linkLabel='All questions', linkHref='/faqs'),
-], seo_title='Solar and backup power installer in Pretoria East — inverters, batteries and panels', seo_description='Solar, inverters and batteries designed around your usage, from R65,000 installed with COC and SSEG registration. Free site assessment.')
+    sig(hero('ledger', 'Renovations finished on time and on budget.', 'One team from plans to final clean. A fixed price after a free site visit, weekly photo updates, and a 5-year workmanship guarantee.',
+             ('Get a free quote', '/quote'), ('See our projects', '/projects'), images=[hero_b], facts=('Fixed price', 'Weekly photo updates', '5-year guarantee')),
+        kicker='Renovations · Kitchens · Extensions — Durban'),
+    sig(cards(t, 'home', 'projects', 'Recent projects', 'Homes we’ve transformed.', [
+        ('Open-plan kitchen, Umhlanga', 'Walls out, island in — six weeks.', island, 280000, '/projects'),
+        ('Kitchen & dining, Berea', 'New layout and timber floors — five weeks.', dining, 0, '/projects'),
+        ('Lounge refit, Ballito', 'Bigger windows, new ceiling — three weeks.', lounge, 0, '/projects')]), layout='mosaic'),
+    steps('how', 'No chasing. No surprises.', [('Week 0 — free site visit', 'We measure, listen and suggest options that fit your budget.'),
+                                               ('Within 5 days — fixed quote', 'An itemised price and timeline that only changes if you change the plan.'),
+                                               ('Build — weekly updates', 'Photos and next week’s plan on WhatsApp every Friday.'),
+                                               ('Handover — final clean', 'A snag walk-through, a clean house and your guarantee.')]),
+    sig(image_text('promise', 'A fixed price that stays fixed', 'Your quote lists every item, so you can see where the money goes. If something unexpected comes up behind a wall, we show you photos and a price before we do anything — and nothing changes without your yes.', planning, side='left', button=('How we work', '/how-we-work')),
+        layout='overlap', kicker='Our promise', image2=plaster['src'], image2Alt=plaster['alt']),
+    sig(features('trust', 'Why homeowners choose us', [
+        ('shield', 'NHBRC registered', 'For new builds and extensions.'), ('award', '5-year guarantee', 'On our workmanship, in writing.'),
+        ('camera', 'Weekly photos', 'See progress without visiting.'), ('calendar', 'A real timeline', 'Week by week, from day one.'),
+        ('users', 'Our own team', 'No strangers on your site.'), ('home', 'Clean every day', 'Dust sheets, tidy site, final clean.')]), layout='numbered', kicker='Trust'),
+    track(foreman, 'Building with us?'),
+    sig(said(t, 'home', 'Homeowners say', [
+        ('Finished a week early and exactly on the quote. The Friday photos meant we never had to chase.', 'Priya & Dev', 'Umhlanga · Kitchen', 5),
+        ('They found rot behind the wall, showed us photos and a price, and waited for our yes. Honest people.', 'Mark T.', 'Berea · Bathroom', 5),
+        ('The extension looks like it was always there.', 'Zanele N.', 'Westville · Extension', 5)]), layout='cards', kicker='Reviews'),
+    sig(faq('faq', 'Questions', [('Is the site visit really free?', 'Yes — and there’s no obligation.'), ('Do you handle plans and approvals?', 'Yes, with our architect, for extensions.'),
+                                 ('How do payments work?', 'A deposit, then stage payments as work is signed off.')]),
+        layout='split', kicker='Good to know', intro='Site visits, plans and payments.', linkLabel='All questions', linkHref='/faqs'),
+    closing('quote', 'Free quote', 'Tell us about your project.', 'A free site visit and a fixed quote within five days.', kitchen, 'Get a free quote', '/quote', ('See our projects', '/projects')),
+], seo_title='Renovations, kitchens and extensions in Durban — Stone & Beam', seo_description='One team from plans to final clean. A fixed price after a free site visit, weekly photo updates and a 5-year guarantee.')
 
 
-def sol_hero(heading, text, photo, button=('Free site assessment', '/assessment')):
-    return sig(hero('blueprint', heading, text, button, images=[photo], facts=SPECS), kicker='SunSure Solar')
+def b_hero(heading, text, photo, button=('Get a free quote', '/quote')):
+    return sig(hero('ledger', heading, text, button, images=[photo], facts=('Fixed price', 'Weekly photo updates', '5-year guarantee')), kicker='Stone & Beam')
 
 
-t.page('systems', 'Systems & prices', [
-    sol_hero('Systems & prices', 'Three starting points — every system is sized to your home.', rooftop),
-    offers(t, 'systems', 'systems', 'Choose a starting point', [
-        ('Backup essentials', ['5 kW inverter', '5 kWh battery'], 65000, False, 'Get a quote', '/assessment'),
-        ('Home hybrid', ['8 kW inverter', '10 kWh battery', '10 panels'], 165000, True, 'Get a quote', '/assessment'),
-        ('Whole home', ['12 kW inverter', '15 kWh battery', '16 panels'], 245000, False, 'Get a quote', '/assessment'),
-    ]),
-    text('included', 'Every installation includes', 'Tier-1 panels and mounting, the inverter and battery, all cabling and protection, a certificate of compliance, SSEG registration with the City, app monitoring and a six-month check.'),
+t.page('projects', 'Projects', [
+    b_hero('Projects', 'Kitchens, bathrooms, extensions and whole homes.', island),
+    sig(gallery('kitchens', 'Kitchens', [hero_b, kitchen, kitchen2, island, dining, hallway]), layout='editorial', kicker='Kitchens'),
+    sig(gallery('homes', 'Rooms & extensions', [lounge, facade, hallway, ceiling, plaster, gutted]), layout='editorial', kicker='Homes'),
 ])
 
-t.page('how-it-works', 'How it works', [
-    sol_hero('How it works', 'Assessment, design, install and monitoring — by one team.', check),
-    steps('steps', 'Step by step', [('Assessment', 'Roof, DB board and twelve months of bills.'), ('Design', 'A system sized to your usage.'),
-                                    ('Install', 'One to two days.'), ('Registration', 'COC and SSEG, done for you.')]),
-    image_text('monitor', 'Your system on your phone', 'Every system comes with monitoring, so you can see what your panels are producing, how full the battery is and what the house is using — live.', service, side='left'),
+t.page('kitchens', 'Kitchens', [
+    b_hero('Kitchens', 'New layouts, islands, cabinets and tiling — in four to six weeks.', kitchen2),
+    image_text('layout', 'A layout that works', 'We start with how you cook and live — then move walls, plumbing and lights to suit, not the other way round.', kitchen, side='right'),
+    features('include', 'Every kitchen includes', [('home', 'Design', '3D drawings before we start.'), ('droplets', 'Plumbing & electrics', 'Moved and certified.'),
+                                                   ('sparkles', 'Finishes', 'Tiles, tops and paint.'), ('check', 'Final clean', 'Ready to cook in.')]),
 ])
 
-t.page('business', 'For business', [
-    sol_hero('Solar for business', 'Shops, offices and farms — sized to your bill, with finance.', team, ('Book an assessment', '/assessment')),
-    features('biz', 'For business', [('wallet', 'Tax incentive', 'Section 12B allowances on renewable energy.'), ('calendar', 'Finance', 'Rent-to-own over five years.'),
-                                     ('award', 'Three-phase', 'Up to 100 kW.'), ('shield', 'Maintenance', 'Annual service contracts.')]),
-    gallery('installs', 'Business installs', [team, engineers, red, cables]),
+t.page('extensions', 'Extensions', [
+    b_hero('Extensions', 'More room without moving — plans, approvals and the build.', facade),
+    steps('steps', 'From idea to keys', [('Site visit', 'Free.'), ('Plans', 'Drawn by our architect.'), ('Approval', 'We submit to the council.'), ('Build', 'With weekly photos.'), ('Handover', 'With your guarantee.')]),
+    image_text('team', 'Our own team, start to finish', 'Foundations, brickwork, roofing and finishes by the same crew — no handovers between strangers.', team_b, side='left'),
 ])
 
-t.page('finance', 'Finance', [
-    sol_hero('Finance', 'Pay monthly — often less than you save.', tighten),
-    priced(t, 'finance', 'monthly', 'Monthly options', [('Backup essentials', 'Over 60 months.', '', 1650), ('Home hybrid', 'Over 60 months.', '', 3950), ('Whole home', 'Over 60 months.', '', 5800)],
-           note='Subject to credit approval. Ask us for the full terms.'),
-    text('home-loan', 'Adding it to your bond', 'Many banks will add solar to your home loan at your bond rate. We provide the quote and paperwork your bank needs.'),
+t.page('how-we-work', 'How we work', [
+    b_hero('How we work', 'Week by week, with no surprises.', planning),
+    steps('weeks', 'Your project, step by step', [('Free site visit', 'We measure and listen.'), ('Fixed quote', 'Itemised, within five days.'), ('Plan', 'A start date and a weekly timeline.'),
+                                                  ('Build', 'Photos every Friday on WhatsApp.'), ('Handover', 'Snag list, final clean, guarantee.')]),
+    text('pay', 'Payments', 'A 20% deposit books your start date. The rest is paid in stages as each part of the work is signed off by you — never upfront for work not yet done.'),
 ])
 
-t.page('maintenance', 'Maintenance', [
-    sol_hero('Maintenance & repairs', 'Six-month checks, panel cleaning and fault repairs — for any system.', service),
-    priced(t, 'maintenance', 'service', 'Service prices', [('Six-month check', 'Inverter, battery, wiring.', '', 950), ('Panel cleaning', 'Up to 16 panels.', '', 1200),
-                                                         ('Fault call-out', 'First hour.', '', 850), ('Battery health test', '', '', 650)]),
+t.page('about', 'About', [
+    b_hero('About Stone & Beam', 'A Durban building company since 2009.', crew_b),
+    statement('story', 'Our story', 'We started as two brothers with a bakkie and a cement mixer. Today we run three crews — and still visit every site ourselves.',
+              signature='Sibusiso & Themba Ndlovu, founders'),
+    sig(gallery('team', 'On site', [crew_b, team_b, foreman, tools_b, bricks, ceiling]), layout='strip', kicker='Team', linkLabel='', linkHref=''),
 ])
 
 t.page('faqs', 'FAQs', [
-    sol_hero('FAQs', 'Panels, batteries, registration and finance.', ppe),
-    faq('faq', 'Questions', [('Do I need panels?', 'Not for backup only.'), ('How long do batteries last?', 'Ten years or 6,000 cycles.'),
-                             ('Is registration required?', 'Yes — we handle it.'), ('Can I sell power back?', 'In Tshwane, on approved systems.'),
-                             ('How long does installation take?', 'One to two days.'), ('Do you service other brands?', 'Yes.')]),
+    b_hero('FAQs', 'Site visits, quotes, payments and timelines.', gutted),
+    faq('faq', 'Questions', [('Is the site visit free?', 'Yes, with no obligation.'), ('Will the price change?', 'Only if you change the plan.'),
+                             ('How long does a kitchen take?', 'Usually four to six weeks.'), ('Do you need plans?', 'For extensions, yes — we arrange them.'),
+                             ('Can I track progress?', 'Weekly photos on WhatsApp, and your job page online.'), ('What’s the guarantee?', 'Five years on workmanship, in writing.')]),
 ])
 
-t.page('assessment', 'Site assessment', [
-    quote('Book a free site assessment', 'We’ll look at your roof, DB board and bills — and send a design within a week.', ['Backup only', 'Solar & backup', 'Business', 'Service or repair'],
-          questions=[('Suburb', 'short', [], True), ('Average monthly electricity bill', 'short', [], False), ('A photo of your DB board', 'file', [], False)], submit='Book my assessment'),
-    reach(t, 'assessment', 'Talk to an engineer', 'WhatsApp for quick questions.', 'Unit 3, 801 Jan Shoba Street, Pretoria East', '071 000 0036'),
-], menu=False)
-menu_items(t, [('Systems & prices', 'systems'), ('How it works', 'how-it-works'), ('Business', 'business'), ('Finance', 'finance'), ('Maintenance', 'maintenance'), ('FAQs', 'faqs')])
-footer_links(t, [('Site assessment', 'assessment')])
+t.page('quote', 'Free quote', [
+    quote('Tell us about your project', 'Answer a few quick questions — we call within one working day to book a free site visit.',
+          ['Kitchen', 'Bathroom', 'Extension', 'Whole home', 'Roof & waterproofing', 'Something else'],
+          questions=[('Suburb', 'short', [], True), ('Street address', 'short', [], True), ('Budget', 'choice', ['Under R100 000', 'R100 000–R300 000', 'R300 000–R700 000', 'Over R700 000'], False),
+                     ('When would you like to start?', 'choice', ['As soon as possible', 'In 1–3 months', 'Later this year'], False), ('Photos or plans', 'file', [], False)],
+          details='What are you planning?', submit='Get my free quote'),
+    reach(t, 'quote', 'Rather talk?', 'Call or WhatsApp — we answer during office hours.', 'Umgeni Road, Durban', '031 000 0434', '078 000 0434', 'projects@stoneandbeam.co.za'),
+])
+menu_items(t, [('Projects', 'projects'), ('Kitchens', 'kitchens'), ('Extensions', 'extensions'), ('How we work', 'how-we-work'), ('About', 'about'), ('FAQs', 'faqs')])
+footer_links(t, [('Projects', 'projects'), ('How we work', 'how-we-work'), ('Free quote', 'quote')])
+t.footer_extra.append({'label': 'Track my job', 'type': 'link', 'href': '/track'})  # the Jobs module's page (Sprint 112)
+t.write()
+
+
+# ───────────────────────── C · Solar & backup power — SunSure Solar (Luxury) ─────────────────────────
+t = T('trades-home', 'trades-solar-electrical', 'Solar & backup power', 3,
+      'Solar and backup power: the promise beside an install with reassurance cards, packages with installed prices and '
+      'monthly finance, how it works, what’s in every install, track my job and a free site assessment.',
+      '#14532D', '#EAB308', 'clean', 'soft')
+t.branding['style'] = 'luxury'
+t.signature = True
+t.footer_layout = 'centered'
+t.footer_text = 'Solar and battery backup for homes and small businesses in Gauteng — accredited installers, tier-1 panels and finance available.'
+t.button = ('Get my quote', '/assessment')
+t.sample('SunSure Solar', 'Gauteng')
+t.footer_contact = dict(address='Midrand, Gauteng', phone='011 000 0435', whatsapp='079 000 0435',
+                        email='hello@sunsure.co.za', hours='Mon–Fri 08:00–17:00\nSat 08:00–12:00')
+hero_c = t.img('hero', 'Installers fitting solar panels on a roof', 'Installing panels (landscape)', 'installing solar panels roof', 'sun')
+mount = t.img('mount', 'Mounting panels on the rails', 'Mounting (portrait)', 'mounting solar panels', 'sun')
+array = t.img('array', 'A rooftop solar array in the sun', 'An array (landscape)', 'rooftop solar array', 'sun')
+check = t.img('check', 'Checking the wiring on a panel', 'Wiring check (portrait)', 'solar wiring check', 'zap')
+rooftop = t.img('rooftop', 'A home with solar panels on the roof', 'A home install (landscape)', 'house solar roof', 'home')
+carry = t.img('carry', 'Carrying a panel across the roof', 'On the roof (portrait)', 'carrying solar panel roof', 'sun')
+tighten = t.img('tighten', 'Clamping a panel in place', 'Clamping (portrait)', 'clamping solar panel', 'wrench')
+ppe = t.img('ppe', 'An installer in safety gear on the roof', 'Safety (portrait)', 'solar installer safety harness', 'shield')
+service = t.img('service', 'A technician servicing an installation', 'Maintenance (landscape)', 'solar maintenance technician', 'wrench')
+team_c = t.img('team', 'Installers on a business roof', 'A business install (landscape)', 'solar business install team', 'users')
+red = t.img('red', 'Panels on a red tiled roof', 'A tiled roof (landscape)', 'solar panels tiled roof', 'home')
+engineers = t.img('engineers', 'Engineers testing the system', 'Testing (landscape)', 'engineers testing solar', 'zap')
+board = t.img('board', 'A neat new DB board', 'The DB board (landscape)', 'electrical db board', 'zap')
+cables = t.img('cables', 'Cables neatly run along a wall', 'Cabling (portrait)', 'neat electrical cables', 'zap')
+panel = t.img('panel', 'An installer lifting a panel into place', 'A panel going on (portrait)', 'installer lifting solar panel', 'sun')
+survey = t.img('survey', 'Two engineers checking a site', 'A site assessment (portrait)', 'engineers site assessment hard hat', 'clipboard')
+
+t.page('home', 'Home', [
+    promo('promo', 'Free site assessment this month — we check your roof, DB board and bills.', 'Book yours', '/assessment'),
+    sig(hero('care', 'Keep the lights on and cut your bill.', 'Solar and battery backup for homes and small businesses in Gauteng. Accredited installers, tier-1 panels, and finance available.',
+             ('Get my quote', '/assessment'), ('See packages', '/packages'), [hero_c], facts=('Accredited installers, COC included', 'Battery warranty in writing', 'Most homes installed in a day')),
+        kicker='Solar · Batteries · Backup — Gauteng'),
+    sig(offers(t, 'home', 'packages', 'Pick a package, or let us size it for you.', [
+        ('Backup Lite', ['Lights, Wi-Fi, TV and laptops', '3 kW inverter', '5 kWh lithium battery', 'Panel-ready for later'], 38900, False, 'Choose Backup Lite', '/assessment'),
+        ('Home Solar', ['Most family homes', '5 kW inverter', '10 kWh lithium battery', '8 × 550 W panels', 'App to track savings'], 89500, True, 'Choose Home Solar', '/assessment'),
+        ('Business Pro', ['Shops, salons and offices', '8 kW inverter', '15 kWh lithium battery', '14 × 550 W panels'], 165000, False, 'Choose Business Pro', '/assessment')],
+        intro='Installed prices including VAT, COC and a free follow-up check after three months. Final price after a free site assessment.')),
+    steps('how', 'From quote to power in a week', [('Free site assessment', 'We check your roof, DB board and bills.'), ('Your design', 'A system sized to what must keep running.'),
+                                                   ('Installed in a day', 'Most homes, with a COC.'), ('Track your savings', 'On the app, from day one.')]),
+    sig(image_text('install', 'Installed properly, by our own team', 'Accredited electricians, neat cabling, a new DB board where it’s needed and a COC on handover. We never subcontract — the team that quotes is the team that installs.', engineers, side='left', button=('How it works', '/how-it-works')),
+        layout='overlap', kicker='Installation', image2=board['src'], image2Alt=board['alt']),
+    sig(features('every', 'In every install', [
+        ('shield', 'COC included', 'Signed off by an accredited electrician.'), ('award', 'Tier-1 panels', 'From manufacturers with a track record.'),
+        ('clock', 'Follow-up check', 'Free, three months after install.'), ('phone', 'App monitoring', 'See what you generate and save.'),
+        ('wallet', 'Finance available', 'Monthly options through our partners.'), ('check', 'Insurance letter', 'For your insurer, on handover.')]), layout='numbered', kicker='Included'),
+    track(service, 'Install booked?'),
+    sig(said(t, 'home', 'Customers say', [
+        ('Installed in a day, and we haven’t noticed load-shedding since.', 'Neo M.', 'Midrand · Home Solar', 5),
+        ('They sized it honestly — we didn’t need the biggest system and they said so.', 'Riaan V.', 'Centurion · Backup Lite', 5),
+        ('Our salon stays open through every outage now.', 'Ayanda K.', 'Sandton · Business Pro', 5)]), layout='cards', kicker='Reviews'),
+    sig(faq('faq', 'Good to know', [('Do I need panels, or just a battery?', 'A battery alone keeps you running; panels cut your bill too. We’ll show you both.'),
+                                    ('Is finance available?', 'Yes, through our partners, with monthly options.'),
+                                    ('Do you register the system?', 'Yes, with your municipality where required.')]),
+        layout='split', kicker='Questions', intro='Batteries, panels, finance and registration.', linkLabel='All questions', linkHref='/faqs'),
+    closing('quote', 'Free assessment', 'Find out what you could save.', 'Book a free site assessment — we’ll design a system for what must keep running.', rooftop, 'Get my quote', '/assessment', ('See packages', '/packages')),
+], seo_title='Solar and battery backup installers in Gauteng — SunSure Solar', seo_description='Solar panels and battery backup for homes and businesses. Accredited installers, COC included, finance available.')
+
+
+def c_hero(heading, text, photo, button=('Get my quote', '/assessment')):
+    return sig(hero('care', heading, text, button, images=[photo], facts=('Accredited installers', 'COC included', 'Finance available')), kicker='SunSure Solar')
+
+
+t.page('packages', 'Packages', [
+    c_hero('Packages', 'Three starting points — sized for you after a free assessment.', array),
+    offers(t, 'packages', 'packages', 'Packages', [
+        ('Backup Lite', ['Lights, Wi-Fi, TV and laptops', '3 kW inverter', '5 kWh lithium battery'], 38900, False, 'Choose Backup Lite', '/assessment'),
+        ('Home Solar', ['Most family homes', '5 kW inverter', '10 kWh battery', '8 × 550 W panels'], 89500, True, 'Choose Home Solar', '/assessment'),
+        ('Business Pro', ['Shops and offices', '8 kW inverter', '15 kWh battery', '14 × 550 W panels'], 165000, False, 'Choose Business Pro', '/assessment')],
+           intro='Installed prices including VAT and COC.'),
+    text('size', 'Not sure which?', 'Tell us your monthly bill and what must keep running in an outage — we’ll suggest a size, and confirm it at your free site assessment.'),
+])
+
+t.page('how-it-works', 'How it works', [
+    c_hero('How it works', 'From a free assessment to power in about a week.', survey),
+    steps('steps', 'Step by step', [('Assessment', 'Roof, DB board and bills — free.'), ('Design & quote', 'Within three working days.'), ('Install', 'Usually one day.'),
+                                    ('Handover', 'COC, app set-up and insurance letter.'), ('Follow-up', 'A free check after three months.')]),
+    image_text('safety', 'Safety first', 'Harnesses on every roof, isolators fitted, and every connection tested before we switch on.', ppe, side='right'),
+])
+
+t.page('business', 'Business', [
+    c_hero('Solar for business', 'Stay open through outages, and cut your daytime bill.', team_c),
+    image_text('why', 'Built for daytime use', 'Shops, salons and offices use most power when the sun is up — the best fit for solar. We size it to your trading hours.', team_c, side='right'),
+    features('biz', 'For businesses', [('clock', 'No lost trading', 'Tills, Wi-Fi and lights stay on.'), ('wallet', 'Tax benefits', 'Ask your accountant about allowances.'),
+                                       ('phone', 'Monitoring', 'See usage by the hour.'), ('calendar', 'Service plans', 'Annual checks and cleaning.')]),
+])
+
+t.page('service', 'Service', [
+    c_hero('Service & repairs', 'Checks, cleaning and repairs — for our installs and others.', service),
+    offers(t, 'service', 'plans', 'Service plans', [('Once-off check', ['Inspection and report', 'Panel clean', 'Firmware update'], 1450, False, 'Book a check', '/assessment'),
+                                                    ('Annual plan', ['Two visits a year', 'Panel cleaning', 'Priority call-outs'], 2400, True, 'Choose annual', '/assessment')]),
+    text('others', 'Installed by someone else?', 'We service most inverter and battery brands. We’ll tell you honestly what’s working and what isn’t.'),
+])
+
+t.page('about', 'About', [
+    c_hero('About SunSure', 'Accredited installers in Gauteng since 2015.', engineers),
+    statement('story', 'Our story', 'We started installing geysers and DB boards, and moved to solar when our own customers asked for it. Today our own teams install every system — we never subcontract — and we come back after three months to check it.',
+              signature='Kabelo Mokoena, founder'),
+    sig(gallery('installs', 'Recent installs', [rooftop, red, array, mount, carry, cables]), layout='editorial', kicker='Installs'),
+])
+
+t.page('faqs', 'FAQs', [
+    c_hero('FAQs', 'Batteries, panels, finance and warranties.', panel),
+    faq('faq', 'Questions', [('How long does installation take?', 'Most homes in one day.'), ('Do you include a COC?', 'Always.'),
+                             ('Can I add panels later?', 'Yes — Backup Lite is panel-ready.'), ('What warranties do I get?', 'Manufacturer warranties on equipment, plus our workmanship guarantee.'),
+                             ('Is finance available?', 'Yes, through our partners.'), ('Can I track my install?', 'Yes — on our Track my job page with your job number.')]),
+])
+
+t.page('assessment', 'Free assessment', [
+    quote('Book a free site assessment', 'We check your roof, DB board and bills — and send a design within three working days.', ['Backup only', 'Solar & backup', 'Business', 'Service or repair'],
+          questions=[('Suburb', 'short', [], True), ('Street address', 'short', [], True), ('Monthly electricity bill', 'choice', ['Under R1 000', 'R1 000–R2 500', 'R2 500–R5 000', 'Over R5 000'], False),
+                     ('What must keep running?', 'choice', ['Lights & Wi-Fi', 'Plus fridge & TV', 'The whole home'], False), ('Photo of your DB board', 'file', [], False)],
+          details='Anything we should know?', submit='Book my assessment'),
+    reach(t, 'assessment', 'Rather talk?', 'Call or WhatsApp during office hours.', 'Midrand, Gauteng', '011 000 0435', '079 000 0435', 'hello@sunsure.co.za'),
+])
+menu_items(t, [('Packages', 'packages'), ('How it works', 'how-it-works'), ('Business', 'business'), ('Service', 'service'), ('About', 'about'), ('Free assessment', 'assessment')])
+footer_links(t, [('Packages', 'packages'), ('FAQs', 'faqs'), ('Free assessment', 'assessment')])
+t.footer_extra.append({'label': 'Track my job', 'type': 'link', 'href': '/track'})  # the Jobs module's page (Sprint 112)
 t.write()
 
 if __name__ == '__main__':

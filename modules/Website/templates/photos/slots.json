@@ -1049,113 +1049,129 @@
   "trades-home-services": {
     "hero": {
       "shows": "A friendly technician (portrait)",
-      "search": "black woman technician helmet vest smiling"
+      "search": "technician helmet vest smiling"
     },
     "plumber": {
       "shows": "A plumber (portrait)",
-      "search": "female plumber wrench safety gear"
+      "search": "female plumber wrench"
     },
     "drill": {
       "shows": "Electrical work (portrait)",
-      "search": "construction worker drill wall"
+      "search": "worker drill wall"
     },
     "smile": {
       "shows": "A happy technician (portrait)",
-      "search": "smiling woman safety gear drill"
+      "search": "smiling technician drill"
     },
     "tools": {
-      "shows": "Handyman jobs (portrait)",
-      "search": "female engineer drill hammer"
+      "shows": "Small jobs (portrait)",
+      "search": "technician drill hammer"
     },
     "senior": {
       "shows": "An experienced technician (portrait)",
-      "search": "construction worker drill safety gear"
+      "search": "technician tools portrait"
     },
     "worker": {
       "shows": "An electrician (portrait)",
-      "search": "african american worker hard hat portrait"
+      "search": "electrician hard hat portrait"
     },
     "seated": {
       "shows": "Between jobs (portrait)",
-      "search": "construction worker hardhat seated"
+      "search": "worker hardhat seated"
     },
     "hammer": {
-      "shows": "Handyman (portrait)",
-      "search": "woman construction worker hammer smiling"
+      "shows": "On the job (portrait)",
+      "search": "woman worker hammer smiling"
     },
     "floor": {
-      "shows": "Carpentry (landscape)",
-      "search": "handyman drilling wood floor"
+      "shows": "Repairs (landscape)",
+      "search": "drilling wood floor"
     },
     "wrench": {
       "shows": "Plumbing tools (landscape)",
-      "search": "gloved hand adjustable wrench"
+      "search": "gloved hand wrench"
     },
     "toolbox": {
       "shows": "The toolbox (landscape)",
-      "search": "open toolbox tools light bulb"
+      "search": "open toolbox light bulb"
     },
     "vest": {
       "shows": "Ready to go (portrait)",
-      "search": "smiling construction worker reflective vest"
+      "search": "worker reflective vest smiling"
+    },
+    "pipes": {
+      "shows": "A leak repair (landscape)",
+      "search": "plumber fixing pipe"
+    },
+    "geyser": {
+      "shows": "A geyser installation (landscape)",
+      "search": "hot water valves pump"
     }
   },
   "trades-solar-electrical": {
     "hero": {
       "shows": "Installing panels (landscape)",
-      "search": "solar technician installing panel rooftop"
+      "search": "installing solar panels roof"
     },
     "mount": {
-      "shows": "Mounting the panels (portrait)",
-      "search": "technician installs solar panel rooftop"
+      "shows": "Mounting (portrait)",
+      "search": "mounting solar panels"
     },
     "array": {
-      "shows": "A rooftop array (landscape)",
-      "search": "solar technician installing panels"
+      "shows": "An array (landscape)",
+      "search": "rooftop solar array"
     },
     "check": {
       "shows": "Wiring check (portrait)",
-      "search": "solar technician safety gear"
+      "search": "solar wiring check"
     },
     "rooftop": {
-      "shows": "A house install (landscape)",
-      "search": "solar technician inspecting panels"
+      "shows": "A home install (landscape)",
+      "search": "house solar roof"
     },
     "carry": {
-      "shows": "Panels on the roof (portrait)",
-      "search": "worker installing solar panels rooftop"
+      "shows": "On the roof (portrait)",
+      "search": "carrying solar panel roof"
     },
     "tighten": {
       "shows": "Clamping (portrait)",
-      "search": "technician installing solar panels sunny"
+      "search": "clamping solar panel"
     },
     "ppe": {
-      "shows": "Safety first (portrait)",
-      "search": "solar technician ppe outdoors"
+      "shows": "Safety (portrait)",
+      "search": "solar installer safety harness"
     },
     "service": {
       "shows": "Maintenance (landscape)",
-      "search": "solar technician performing maintenance"
+      "search": "solar maintenance technician"
     },
     "team": {
       "shows": "A business install (landscape)",
-      "search": "team installing solar panels"
+      "search": "solar business install team"
     },
     "red": {
-      "shows": "A tiled-roof install (landscape)",
-      "search": "solar panels red roof technician"
+      "shows": "A tiled roof (landscape)",
+      "search": "solar panels tiled roof"
     },
     "engineers": {
-      "shows": "Testing the system (landscape)",
-      "search": "electrical engineers testing solar"
+      "shows": "Testing (landscape)",
+      "search": "engineers testing solar"
     },
     "board": {
       "shows": "The DB board (landscape)",
-      "search": "circuit breaker panel wiring"
+      "search": "electrical db board"
     },
     "cables": {
       "shows": "Cabling (portrait)",
-      "search": "technician solar panel installation cables"
+      "search": "neat electrical cables"
+    },
+    "panel": {
+      "shows": "A panel going on (portrait)",
+      "search": "installer lifting solar panel"
+    },
+    "survey": {
+      "shows": "A site assessment (portrait)",
+      "search": "engineers site assessment hard hat"
     }
   },
   "transport-couriers-removals": {
@@ -4042,60 +4058,72 @@
   },
   "trades-builder-renovations": {
     "hero": {
-      "shows": "The team on site (landscape)",
-      "search": "construction workers scaffolding"
-    },
-    "foundation": {
-      "shows": "Foundations (portrait)",
-      "search": "workers laying foundation bricks"
-    },
-    "scaffold": {
-      "shows": "Groundworks (portrait)",
-      "search": "workers foundation trench"
-    },
-    "hammer": {
-      "shows": "Roof timbers (portrait)",
-      "search": "black man helmet hammer building house"
+      "shows": "A finished renovation (landscape)",
+      "search": "open plan kitchen island renovation"
     },
     "crew": {
       "shows": "The crew (landscape)",
-      "search": "construction workers group site"
+      "search": "construction crew site"
     },
     "foreman": {
-      "shows": "The site foreman (portrait)",
-      "search": "smiling construction worker helmet"
-    },
-    "ramp": {
-      "shows": "Materials going up (portrait)",
-      "search": "workers carrying materials ramp"
+      "shows": "The foreman (portrait)",
+      "search": "site foreman portrait"
     },
     "tools": {
       "shows": "On the tools (portrait)",
-      "search": "african man safety helmet tools"
+      "search": "builder tools site"
     },
     "team": {
       "shows": "The team (landscape)",
-      "search": "smiling construction workers vests helmets"
+      "search": "construction team site"
     },
     "bricks": {
-      "shows": "Materials on site (landscape)",
-      "search": "construction site bricks materials"
+      "shows": "Materials (landscape)",
+      "search": "bricks materials site"
     },
     "kitchen": {
-      "shows": "A finished kitchen (landscape)",
-      "search": "renovated kitchen interior"
+      "shows": "A kitchen (landscape)",
+      "search": "finished kitchen timber"
     },
     "kitchen2": {
-      "shows": "A kitchen renovation (landscape)",
-      "search": "modern kitchen interior"
+      "shows": "A kitchen (landscape)",
+      "search": "white kitchen renovation"
     },
     "island": {
-      "shows": "A kitchen with an island (landscape)",
-      "search": "modern kitchen island"
+      "shows": "A kitchen island (landscape)",
+      "search": "kitchen island stools"
     },
     "hallway": {
       "shows": "A finished room (portrait)",
-      "search": "modern kitchen hallway interior"
+      "search": "finished room new floors"
+    },
+    "lounge": {
+      "shows": "A lounge refit (landscape)",
+      "search": "bright lounge windows"
+    },
+    "facade": {
+      "shows": "A facade (portrait)",
+      "search": "house facade stoep"
+    },
+    "gutted": {
+      "shows": "Before (landscape)",
+      "search": "room stripped renovation ladders"
+    },
+    "dining": {
+      "shows": "Dining (landscape)",
+      "search": "dining room timber floors"
+    },
+    "ceiling": {
+      "shows": "Ceilings (portrait)",
+      "search": "plastering ceiling"
+    },
+    "plaster": {
+      "shows": "Plaster & paint (landscape)",
+      "search": "plaster wall finishing"
+    },
+    "planning": {
+      "shows": "Planning (landscape)",
+      "search": "builders checking plans"
     }
   },
   "education-driving-school": {
