@@ -427,72 +427,6 @@
       "search": "doctor white coat desk"
     }
   },
-  "hospitality-hotel": {
-    "hero": {
-      "shows": "The lodge, its pool and the view (landscape)",
-      "search": "safari lodge pool thatch"
-    },
-    "lodge": {
-      "shows": "The lodge from the garden (landscape)",
-      "search": "safari lodge deck loungers"
-    },
-    "deck": {
-      "shows": "The deck in the morning (portrait)",
-      "search": "lodge deck chairs view"
-    },
-    "room-river": {
-      "shows": "The best room, with its view (landscape)",
-      "search": "hotel bedroom view windows"
-    },
-    "room-garden": {
-      "shows": "A warm, simple room (landscape)",
-      "search": "lodge bedroom south africa"
-    },
-    "room-bath": {
-      "shows": "The bath with a view (landscape)",
-      "search": "bath with a view"
-    },
-    "detail": {
-      "shows": "A small welcome detail (portrait)",
-      "search": "hotel bed robe"
-    },
-    "elephants": {
-      "shows": "Elephants at the water (landscape)",
-      "search": "elephants waterhole family"
-    },
-    "sunset": {
-      "shows": "Sunset over the river (landscape)",
-      "search": "elephants sunset silhouette"
-    },
-    "waterhole": {
-      "shows": "An elephant up close (landscape)",
-      "search": "elephant river water"
-    },
-    "drive": {
-      "shows": "A game drive (landscape)",
-      "search": "safari vehicle dusk south africa"
-    },
-    "rhino": {
-      "shows": "Rhinos on a game drive (landscape)",
-      "search": "rhino safari vehicle"
-    },
-    "herd": {
-      "shows": "Elephants on the move (landscape)",
-      "search": "elephant herd kruger"
-    },
-    "calf": {
-      "shows": "A mother and calf (landscape)",
-      "search": "elephant mother calf bush"
-    },
-    "savanna": {
-      "shows": "The savanna (landscape)",
-      "search": "elephants savanna south africa"
-    },
-    "ranger": {
-      "shows": "A guide in the bush (portrait)",
-      "search": "african ranger elephant"
-    }
-  },
   "hospitality-restaurant": {
     "hero": {
       "shows": "The room full of happy guests (landscape)",
@@ -4422,6 +4356,216 @@
     "wide": {
       "shows": "Road trains (landscape)",
       "search": "road train sunset"
+    }
+  },
+  "stay-safari-lodge": {
+    "hero": {
+      "shows": "The reserve at golden hour (landscape)",
+      "search": "elephant sunset savanna"
+    },
+    "pool": {
+      "shows": "The lodge and its pool (landscape)",
+      "search": "safari lodge pool thatch"
+    },
+    "lodge": {
+      "shows": "The lodge from the garden (landscape)",
+      "search": "safari lodge deck loungers"
+    },
+    "deck": {
+      "shows": "A private deck (portrait)",
+      "search": "lodge deck chairs view"
+    },
+    "lounge": {
+      "shows": "The open-air lounge (landscape)",
+      "search": "thatched outdoor lounge pool"
+    },
+    "suite-river": {
+      "shows": "The best suite (landscape)",
+      "search": "luxury lodge bedroom"
+    },
+    "suite-family": {
+      "shows": "A family suite (landscape)",
+      "search": "lodge bedroom bush view"
+    },
+    "suite-bath": {
+      "shows": "The bath with a view (landscape)",
+      "search": "bath with a view"
+    },
+    "detail": {
+      "shows": "A small welcome detail (portrait)",
+      "search": "hotel bed robe"
+    },
+    "drive": {
+      "shows": "A game drive (landscape)",
+      "search": "safari vehicle dusk south africa"
+    },
+    "rhino": {
+      "shows": "Rhinos on a drive (landscape)",
+      "search": "rhino safari vehicle"
+    },
+    "sundowner": {
+      "shows": "Sundowners (landscape)",
+      "search": "elephants sunset silhouette"
+    },
+    "herd": {
+      "shows": "Elephants on the move (landscape)",
+      "search": "elephant herd waterhole"
+    },
+    "elephants": {
+      "shows": "Elephants at the water (landscape)",
+      "search": "elephants drinking river"
+    },
+    "waterhole": {
+      "shows": "An elephant up close (landscape)",
+      "search": "elephant river water"
+    },
+    "calf": {
+      "shows": "Mother and calf (landscape)",
+      "search": "elephant mother calf bush"
+    },
+    "savanna": {
+      "shows": "The savanna (landscape)",
+      "search": "elephants savanna south africa"
+    },
+    "ranger": {
+      "shows": "A ranger in the bush (portrait)",
+      "search": "african ranger elephant"
+    }
+  },
+  "stay-boutique-guesthouse": {
+    "house": {
+      "shows": "The house (portrait)",
+      "search": "cape dutch house tree"
+    },
+    "manor": {
+      "shows": "The house and the vines (landscape)",
+      "search": "cape dutch manor vineyard"
+    },
+    "garden": {
+      "shows": "The garden (landscape)",
+      "search": "garden path roses vineyard"
+    },
+    "breakfast": {
+      "shows": "Breakfast outside (portrait)",
+      "search": "breakfast table garden"
+    },
+    "patio": {
+      "shows": "Breakfast on the patio (portrait)",
+      "search": "rustic breakfast patio"
+    },
+    "coffee": {
+      "shows": "A quiet morning (portrait)",
+      "search": "coffee vine table sunlight"
+    },
+    "room-garden": {
+      "shows": "The Garden Room (landscape)",
+      "search": "guest bedroom wooden bed light"
+    },
+    "room-vineyard": {
+      "shows": "The Vineyard Suite (landscape)",
+      "search": "spacious bedroom king bed"
+    },
+    "room-loft": {
+      "shows": "The Loft (landscape)",
+      "search": "bedroom wooden furniture green"
+    },
+    "room-cottage": {
+      "shows": "The Cottage (landscape)",
+      "search": "cosy bedroom wooden bed"
+    },
+    "pool": {
+      "shows": "The pool (landscape)",
+      "search": "pool mountain view winelands"
+    },
+    "vines": {
+      "shows": "The vineyards (landscape)",
+      "search": "vineyard mountains franschhoek"
+    },
+    "wine": {
+      "shows": "Wine tasting (portrait)",
+      "search": "red wine protea"
+    },
+    "cellar": {
+      "shows": "A cellar (portrait)",
+      "search": "wine glass barrel cellar"
+    },
+    "dinner": {
+      "shows": "Dinner outside (portrait)",
+      "search": "dinner table under trees"
+    },
+    "entrance": {
+      "shows": "A wine estate (portrait)",
+      "search": "wine estate entrance benches"
+    },
+    "mountain": {
+      "shows": "The town and mountain (landscape)",
+      "search": "stellenbosch mountain town"
+    }
+  },
+  "stay-coastal": {
+    "beach": {
+      "shows": "The beach (portrait)",
+      "search": "umhlanga beach lighthouse"
+    },
+    "unit-view": {
+      "shows": "A unit and its view (portrait)",
+      "search": "apartment room sea view balcony"
+    },
+    "lighthouse": {
+      "shows": "The beachfront (landscape)",
+      "search": "umhlanga lighthouse beachfront"
+    },
+    "coast": {
+      "shows": "The coastline (portrait)",
+      "search": "umhlanga coastline dunes"
+    },
+    "promenade": {
+      "shows": "The promenade (landscape)",
+      "search": "beach boardwalk greenery"
+    },
+    "pier": {
+      "shows": "The pier at sunset (landscape)",
+      "search": "umhlanga pier sunset"
+    },
+    "dawn": {
+      "shows": "Sunrise (landscape)",
+      "search": "pier sunrise ocean"
+    },
+    "deck": {
+      "shows": "A sea-facing deck (portrait)",
+      "search": "balcony chairs ocean view"
+    },
+    "balcony": {
+      "shows": "A balcony (portrait)",
+      "search": "balcony curtains ocean view"
+    },
+    "lounge": {
+      "shows": "A lounge (portrait)",
+      "search": "covered balcony lounge sea"
+    },
+    "studio": {
+      "shows": "The Ocean Studio (landscape)",
+      "search": "studio apartment bed balcony"
+    },
+    "suite": {
+      "shows": "The Deck Suite (landscape)",
+      "search": "living room open deck sea"
+    },
+    "family": {
+      "shows": "The Family House pool (landscape)",
+      "search": "pool loungers umbrellas"
+    },
+    "sunset": {
+      "shows": "Sunset from a deck (portrait)",
+      "search": "seaside deck sunset"
+    },
+    "dusk": {
+      "shows": "Dusk on the beach (landscape)",
+      "search": "lighthouse dusk beach"
+    },
+    "window": {
+      "shows": "Morning light (portrait)",
+      "search": "window sea view sunlight"
     }
   }
 }

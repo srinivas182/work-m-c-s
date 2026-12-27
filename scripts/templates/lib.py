@@ -51,7 +51,7 @@ class T:
             header['props']['mobileBar'] = True
             if getattr(self, 'footer_contact', None):  # the example's address and numbers: previews only
                 self.sb(key, 'footer', **self.footer_contact)
-            if first and first['type'] == 'Hero' and first['props'].get('layout') in ('editorial', 'table'):
+            if first and first['type'] == 'Hero' and first['props'].get('layout') in ('editorial', 'table', 'lodge'):
                 header['props']['layout'] = 'overlay'
         self.pages.append({'key': key, 'title': title, 'slug': key, 'is_home': key == 'home',
                            'seo_title': seo_title, 'seo_description': seo_description,

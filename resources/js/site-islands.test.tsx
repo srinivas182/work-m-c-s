@@ -957,6 +957,21 @@ describe('prefill (Sprint 46: the guesthouse booking bar)', () => {
   });
 });
 
+describe('prefill (Sprint 133a: “Book this room”)', () => {
+  it('chooses the room when the form lists it, and otherwise names it in the message', () => {
+    document.body.innerHTML = `<form><select name="service"><option value="">Choose</option><option value="Garden Room">Garden Room</option></select><textarea name="message"></textarea></form>`;
+    const form = document.querySelector('form') as HTMLElement;
+    prefill(form, '?room=Garden%20Room');
+    expect(form.querySelector('select')?.value).toBe('Garden Room');
+    expect(form.querySelector('textarea')?.value).toBe('');
+
+    document.body.innerHTML = `<form><input type="date"><input type="date"><textarea name="message"></textarea></form>`;
+    const other = document.querySelector('form') as HTMLElement;
+    prefill(other, '?room=River%20Suite');
+    expect(other.querySelector('textarea')?.value).toBe('We’d like the River Suite.');
+  });
+});
+
 describe('prefill (Sprint 47: the event caterer’s occasions)', () => {
   it('chooses the occasion in the service list, ignoring case, and leaves it alone when nothing matches', () => {
     document.body.innerHTML = `<form><select name="service"><option>Corporate</option><option>Wedding</option></select></form>`;

@@ -11,6 +11,8 @@ export interface Room {
   price: number;
   description: string;
   features: string;
+  /** Sprint 133a: a short label on the photo, e.g. “Most booked” or “Families” (showcase look). */
+  badge?: string;
 }
 
 export interface RoomsRatesProps extends Record<string, unknown> {
@@ -21,7 +23,7 @@ export interface RoomsRatesProps extends Record<string, unknown> {
   buttonHref: string;
   note: string;
   /** Sprint 46 (Signature): `suites` — each room a large photo with its story beside it, alternating sides. */
-  layout?: 'cards' | 'suites';
+  layout?: 'cards' | 'suites' | 'showcase';
   kicker?: string;
 }
 
@@ -32,6 +34,94 @@ const featureList = (room: Room) =>
         .map((f) => f.trim())
         .filter(Boolean)
     : [];
+
+/** The enquiry link for one room: the form's prefill reads ?room= (Sprint 133a). */
+const roomHref = (href: string, room: string) =>
+  `${href}${href.includes('?') ? '&' : '?'}room=${encodeURIComponent(room)}`;
+
+/**
+ * Signature — showcase (Sprint 133a): rooms as tall photo cards — a label on the photo (“Most booked”), the name, one
+ * line, the features as small chips, then the rate and “Book this room” on a ruled line, the way the best boutique
+ * stays sell a room. Swipeable on phones.
+ */
+function Showcase({ p, editing }: { p: RoomsRatesProps; editing: boolean }) {
+  return (
+    <ul
+      className={`-mx-5 mt-14 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 ${p.rooms.length === 2 || p.rooms.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}
+    >
+      {p.rooms.map((room, i) => {
+        const features = featureList(room).slice(0, 4);
+        return (
+          <li
+            key={i}
+            className="flex w-[82%] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-surface)] sm:w-auto"
+          >
+            <div className="s-zoom relative overflow-hidden">
+              {room.photo ? (
+                <img
+                  src={room.photo}
+                  srcSet={photoSrcSet(room.photo)}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 82vw"
+                  alt={room.photoAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              ) : (
+                <PhotoPrompt
+                  editing={editing}
+                  className="aspect-[4/3] w-full rounded-none border-0 border-b-2"
+                  text="Add a photo of the room"
+                />
+              )}
+              {room.badge && (
+                <span className="absolute top-4 left-4 rounded-full bg-[var(--s-bg)]/95 px-3 py-1.5 text-xs font-bold tracking-wide text-[var(--s-fg)] uppercase shadow">
+                  {room.badge}
+                </span>
+              )}
+            </div>
+            <div className="flex flex-1 flex-col gap-3 p-6">
+              <h3 className="s-card-title">{room.name}</h3>
+              {room.description && (
+                <p className="leading-relaxed text-[var(--s-fg-muted)]">{room.description}</p>
+              )}
+              {(features.length > 0 || room.sleeps) && (
+                <ul className="flex flex-wrap gap-2 text-sm" aria-label="In the room">
+                  {room.sleeps && (
+                    <li className="inline-flex items-center gap-1.5 rounded-full border border-[var(--s-border)] px-3 py-1">
+                      <BedDouble className="size-3.5" aria-hidden /> Sleeps {room.sleeps}
+                    </li>
+                  )}
+                  {features.map((f, j) => (
+                    <li key={j} className="rounded-full border border-[var(--s-border)] px-3 py-1">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="mt-auto flex items-end justify-between gap-4 border-t border-[var(--s-border)] pt-4">
+                <p>
+                  <span className="block text-xs text-[var(--s-fg-muted)]">From, per night</span>
+                  <span className="text-xl font-bold">
+                    {room.price > 0 ? rand(room.price) : 'Ask us'}
+                  </span>
+                </p>
+                {p.buttonLabel && (
+                  <a
+                    href={editing ? undefined : roomHref(p.buttonHref, room.name)}
+                    className="font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline"
+                  >
+                    {p.buttonLabel} →
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /** Signature — suites: a room per row — the photo large, the name, who it sleeps and the rate set like a hotel card. */
 function Suites({ p, editing }: { p: RoomsRatesProps; editing: boolean }) {
@@ -147,6 +237,7 @@ export const RoomsRates: BlockDefinition<RoomsRatesProps> = {
           max: 300,
         },
         features: { kind: 'text', label: 'Features (one per line)', multiline: true, max: 300 },
+        badge: { kind: 'text', label: 'Label on the photo (optional), e.g. Most booked', max: 24 },
       },
     },
     buttonLabel: { kind: 'text', inline: true, label: 'Button', max: 30 },
@@ -163,6 +254,7 @@ export const RoomsRates: BlockDefinition<RoomsRatesProps> = {
       options: [
         { value: 'cards', label: 'Room cards' },
         { value: 'suites', label: 'A room per row, large photos (Signature)' },
+        { value: 'showcase', label: 'Photo cards with a label, rate and booking link (Signature)' },
       ],
     },
     kicker: { kind: 'text', label: 'Small line above the heading', max: 48 },
@@ -179,6 +271,17 @@ export const RoomsRates: BlockDefinition<RoomsRatesProps> = {
     kicker: '',
   },
   render: (p, site) => {
+    if (p.layout === 'showcase' && p.rooms.length > 0) {
+      return (
+        <Section>
+          <SignatureHeading kicker={p.kicker} intro={p.intro} align="split">
+            {p.heading}
+          </SignatureHeading>
+          <Showcase p={p} editing={site.editing} />
+          {p.note && <p className="mt-10 text-sm text-[var(--s-fg-muted)]">{p.note}</p>}
+        </Section>
+      );
+    }
     if (p.layout === 'suites' && p.rooms.length > 0) {
       return (
         <Section>

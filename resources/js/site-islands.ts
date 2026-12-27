@@ -2476,6 +2476,16 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
         (parts.length ? `: ${parts.join(', ')}.` : '.');
     }
   }
+  // Sprint 133a: “Book this room” on a room card (?room=Garden%20Room) chooses the room, or notes it in the message.
+  const room = (q.get('room') ?? '').trim().slice(0, 60);
+  if (room) {
+    const pick =
+      select && [...select.options].find((o) => o.value.toLowerCase() === room.toLowerCase());
+    const note = root.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (select && pick) select.value = pick.value;
+    else if (note && !note.value && !arrive && !leave && !guests)
+      note.value = `We’d like the ${room}.`;
+  }
   if (!arrive && !leave && !guests) return;
   const iso = /^\d{4}-\d{2}-\d{2}$/;
   const dates = [...root.querySelectorAll<HTMLInputElement>('input[type="date"]')];
@@ -2489,7 +2499,8 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
       iso.test(leave) ? `leaving ${leave}` : '',
       /^\d\+?$/.test(guests) ? `${guests} ${guests === '1' ? 'guest' : 'guests'}` : '',
     ].filter(Boolean);
-    if (parts.length) message.value = `We’d like to stay: ${parts.join(', ')}.`;
+    if (parts.length)
+      message.value = `We’d like to stay${room && !(select && [...select.options].some((o) => o.value.toLowerCase() === room.toLowerCase())) ? ` in the ${room}` : ''}: ${parts.join(', ')}.`;
   }
 }
 

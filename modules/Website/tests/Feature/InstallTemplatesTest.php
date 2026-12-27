@@ -30,6 +30,20 @@ it('installs WURK’s templates once, with legal pages, and republishes only whe
     expect(SiteTemplateVersion::query()->where('template_id', $hair->id)->count())->toBe(2);
 });
 
+it('retires designs the redesign replaced, once, and leaves every other design published (Sprint 133)', function () {
+    $this->artisan('website:install-templates', ['--only' => ['salon-hair-braids'], '--no-photos' => true])->assertSuccessful();
+    $old = SiteTemplate::query()->where('key', 'salon-hair-braids')->firstOrFail();
+    config(['website.retired_templates' => ['salon-hair-braids']]);
+
+    $this->artisan('website:install-templates', ['--only' => ['salon-hair-braids'], '--no-photos' => true])->assertSuccessful();
+    expect($old->refresh()->status)->toBe('published'); // a partial install never retires
+
+    $this->artisan('website:install-templates', ['--no-photos' => true])->expectsOutputToContain('1 retired');
+    expect($old->refresh()->status)->toBe('retired')
+        ->and(SiteTemplate::query()->where('key', 'health-dental')->value('status'))->toBe('published');
+    $this->artisan('website:install-templates', ['--no-photos' => true])->doesntExpectOutputToContain('retired');
+});
+
 it('builds a site with the business’s name in its legal pages, and switches design keeping the owner’s work', function () {
     $this->artisan('website:install-templates');
     $this->createShards(1);

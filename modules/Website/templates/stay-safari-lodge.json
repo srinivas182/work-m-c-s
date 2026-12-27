@@ -1,0 +1,1555 @@
+{
+  "category": "hospitality",
+  "key": "stay-safari-lodge",
+  "name": "Safari lodge",
+  "position": 1,
+  "description": "A private game lodge: the reserve across the whole screen with the dates bar under the promise, suites as photo cards with rates, game drives and sundowners as a photo mosaic, what’s included, guest reviews and a WhatsApp button.",
+  "definition": {
+    "branding": {
+      "primary": "#C8893C",
+      "secondary": "#6B5B3E",
+      "font_pairing": "lodge",
+      "corners": "soft",
+      "style": "dark"
+    },
+    "menus": {
+      "header": [
+        {
+          "label": "Suites",
+          "type": "page",
+          "page": "suites"
+        },
+        {
+          "label": "Safaris",
+          "type": "page",
+          "page": "safaris"
+        },
+        {
+          "label": "Dining",
+          "type": "page",
+          "page": "dining"
+        },
+        {
+          "label": "Our story",
+          "type": "page",
+          "page": "about"
+        },
+        {
+          "label": "Getting here",
+          "type": "page",
+          "page": "getting-here"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Suites",
+          "type": "page",
+          "page": "suites"
+        },
+        {
+          "label": "Getting here",
+          "type": "page",
+          "page": "getting-here"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
+        {
+          "label": "Privacy policy",
+          "type": "page",
+          "page": "privacy"
+        },
+        {
+          "label": "Terms of use",
+          "type": "page",
+          "page": "terms"
+        },
+        {
+          "label": "Cookies",
+          "type": "page",
+          "page": "cookies"
+        }
+      ]
+    },
+    "pages": [
+      {
+        "key": "home",
+        "title": "Home",
+        "slug": "home",
+        "is_home": true,
+        "seo_title": "Private game lodge in the  — {{business}}",
+        "seo_description": "Eight thatched suites on a private Big Five reserve. All meals, two game drives a day and local drinks included.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Check dates",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "lodge",
+                "heading": "Wake up to elephants at the waterhole.",
+                "text": "Eight thatched suites on a private reserve. Two game drives a day, dinner under the stars, and nothing to plan but your next sundowner.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free cancellation up to 21 days before"
+                  },
+                  {
+                    "text": "Big Five reserve"
+                  },
+                  {
+                    "text": "Fly-in airstrip 20 minutes away"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/hero-1600.webp",
+                    "alt": "An elephant crossing a dry riverbed at sunset"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Greater Kruger · 8 suites · Fully inclusive"
+              }
+            },
+            {
+              "id": "welcome",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Welcome",
+                "text": "A small lodge on a big reserve. Eight suites, one ranger for every six guests, and a team that has lived beside these animals all their lives. You come for the Big Five; you remember the quiet.",
+                "signature": "",
+                "linkLabel": "Our story",
+                "linkHref": "/about"
+              }
+            },
+            {
+              "id": "suites",
+              "type": "RoomsRates",
+              "version": 1,
+              "props": {
+                "heading": "Three ways to stay, all with a view of the bush.",
+                "intro": "Every suite has an outdoor shower, a private deck and a mini bar restocked daily.",
+                "note": "Rates are per person per night sharing and include all meals, two game drives a day and local drinks.",
+                "rooms": [
+                  {
+                    "name": "River Suite",
+                    "photo": "/images/templates/stay-safari-lodge/suite-river-1600.webp",
+                    "photoAlt": "The River Suite, a king bed and arched windows",
+                    "sleeps": "2 adults",
+                    "price": 0,
+                    "description": "A king bed, a lounge deck over the dry riverbed and a plunge pool for hot afternoons.",
+                    "features": "King bed\nPlunge pool\nOutdoor shower\nRiver view",
+                    "badge": "Most booked"
+                  },
+                  {
+                    "name": "Family Suite",
+                    "photo": "/images/templates/stay-safari-lodge/suite-family-1600.webp",
+                    "photoAlt": "A warm suite with a view of the bush",
+                    "sleeps": "2 adults + 2 children",
+                    "price": 0,
+                    "description": "Two bedrooms around a shared lounge, for families with children over six.",
+                    "features": "Two bedrooms\nShared lounge\nAir-conditioning\nBush view",
+                    "badge": "Families"
+                  },
+                  {
+                    "name": "Bath Suite",
+                    "photo": "/images/templates/stay-safari-lodge/suite-bath-1600.webp",
+                    "photoAlt": "A freestanding bath beside a window with a view",
+                    "sleeps": "2 adults",
+                    "price": 0,
+                    "description": "A freestanding bath at a wall of glass, for a long soak after the morning drive.",
+                    "features": "King bed\nBath with a view\nRain shower\nPrivate deck",
+                    "badge": "Couples"
+                  }
+                ],
+                "buttonLabel": "Book this room",
+                "buttonHref": "/booking",
+                "layout": "showcase",
+                "kicker": "Stay"
+              }
+            },
+            {
+              "id": "days",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Days here",
+                "heading": "Mornings on the trail, evenings by the fire.",
+                "intro": "Your ranger plans each day around what the animals are doing — and what you’d like to see.",
+                "items": [
+                  {
+                    "title": "Twice-daily game drives",
+                    "text": "Open vehicles, a ranger and a tracker, and never more than six guests.",
+                    "image": "/images/templates/stay-safari-lodge/drive-1600.webp",
+                    "imageAlt": "A game-drive vehicle in the grassland at dusk",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  },
+                  {
+                    "title": "Sundowners on the ridge",
+                    "text": "Drinks and snacks where the elephants cross at dusk.",
+                    "image": "/images/templates/stay-safari-lodge/sundowner-1600.webp",
+                    "imageAlt": "Elephants silhouetted on a ridge at sunset",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  },
+                  {
+                    "title": "Walking safaris",
+                    "text": "Three hours on foot with an armed guide — tracks, birds and trees.",
+                    "image": "/images/templates/stay-safari-lodge/rhino-1600.webp",
+                    "imageAlt": "Rhinos close to a safari vehicle",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  }
+                ],
+                "layout": "mosaic"
+              }
+            },
+            {
+              "id": "included",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Everything is included",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "All meals",
+                    "text": "Breakfast, lunch, high tea and a three-course dinner."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "Two drives a day",
+                    "text": "Dawn and dusk, with coffee and sundowner stops."
+                  },
+                  {
+                    "icon": "truck",
+                    "title": "Airstrip transfers",
+                    "text": "From the Klaserie airstrip or Hoedspruit airport."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Wi-Fi in every suite",
+                    "text": "Or switch off completely — your call."
+                  },
+                  {
+                    "icon": "leaf",
+                    "title": "Local drinks",
+                    "text": "South African wines, beers and soft drinks."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Park fees",
+                    "text": "Conservation levies are in the rate — no surprises."
+                  }
+                ],
+                "layout": "icons",
+                "kicker": "Included"
+              }
+            },
+            {
+              "id": "evenings",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Dinner in the boma",
+                "text": "When the drive ends, the fire is already lit. Dinner is three courses of local, seasonal food — under the stars in the boma, or on the deck when the evenings are cool. Tell us about allergies and diets when you book and the kitchen will plan for you.",
+                "image": "/images/templates/stay-safari-lodge/lounge-1600.webp",
+                "imageAlt": "A shaded lounge under thatch beside the pool",
+                "imageSide": "left",
+                "buttonLabel": "See dining",
+                "buttonHref": "/dining",
+                "layout": "overlap",
+                "kicker": "Evenings",
+                "image2": "/images/templates/stay-safari-lodge/deck-1600.webp",
+                "image2Alt": "Two chairs on a wooden deck above the bush"
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Guests say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "cards",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "reserve",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "On the reserve",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/elephants-1600.webp",
+                    "alt": "A family of elephants drinking at the river"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/herd-1600.webp",
+                    "alt": "A herd of elephants walking to the waterhole"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/waterhole-1600.webp",
+                    "alt": "An elephant wading through shallow water"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/calf-1600.webp",
+                    "alt": "A mother elephant and her calf in the bush"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/savanna-1600.webp",
+                    "alt": "Elephants gathered on the open savanna"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/pool-1600.webp",
+                    "alt": "The lodge pool beside the thatched main house"
+                  }
+                ],
+                "layout": "strip",
+                "kicker": "Gallery",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How do we get to the lodge?",
+                    "answer": "Fly to Hoedspruit (an hour from Johannesburg) and we collect you, or drive — about six hours from Johannesburg."
+                  },
+                  {
+                    "question": "Are children welcome?",
+                    "answer": "Children over six are welcome on drives; the Family Suite sleeps two adults and two children."
+                  },
+                  {
+                    "question": "What’s included in the rate?",
+                    "answer": "All meals, two game drives a day, local drinks, park fees and Wi-Fi."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Getting here, children and what’s included.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Check your dates — it takes ten seconds.",
+                "text": "Book online, or ask us anything — a person answers within the hour.",
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Dates fill fast in winter",
+                "image": "/images/templates/stay-safari-lodge/ranger-1600.webp",
+                "imageAlt": "A ranger standing calmly beside an elephant",
+                "secondaryLabel": "Ask a question",
+                "secondaryHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "suites",
+        "title": "Suites",
+        "slug": "suites",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "lodge",
+                "heading": "Our suites",
+                "text": "Eight thatched suites, each with a private deck and an outdoor shower.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free cancellation up to 21 days before"
+                  },
+                  {
+                    "text": "Big Five reserve"
+                  },
+                  {
+                    "text": "Fly-in airstrip 20 minutes away"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/suite-river-1600.webp",
+                    "alt": "The River Suite, a king bed and arched windows"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "suites",
+              "type": "RoomsRates",
+              "version": 1,
+              "props": {
+                "heading": "Choose your suite",
+                "intro": "",
+                "note": "Check-in from 14:00, check-out by 11:00 (after the morning drive and brunch).",
+                "rooms": [
+                  {
+                    "name": "River Suite",
+                    "photo": "/images/templates/stay-safari-lodge/suite-river-1600.webp",
+                    "photoAlt": "The River Suite, a king bed and arched windows",
+                    "sleeps": "2 adults",
+                    "price": 0,
+                    "description": "A king bed, a lounge deck over the dry riverbed and a plunge pool for hot afternoons.",
+                    "features": "King bed\nPlunge pool\nOutdoor shower\nRiver view",
+                    "badge": "Most booked"
+                  },
+                  {
+                    "name": "Family Suite",
+                    "photo": "/images/templates/stay-safari-lodge/suite-family-1600.webp",
+                    "photoAlt": "A warm suite with a view of the bush",
+                    "sleeps": "2 adults + 2 children",
+                    "price": 0,
+                    "description": "Two bedrooms around a shared lounge, for families with children over six.",
+                    "features": "Two bedrooms\nShared lounge\nAir-conditioning\nBush view",
+                    "badge": "Families"
+                  },
+                  {
+                    "name": "Bath Suite",
+                    "photo": "/images/templates/stay-safari-lodge/suite-bath-1600.webp",
+                    "photoAlt": "A freestanding bath beside a window with a view",
+                    "sleeps": "2 adults",
+                    "price": 0,
+                    "description": "A freestanding bath at a wall of glass, for a long soak after the morning drive.",
+                    "features": "King bed\nBath with a view\nRain shower\nPrivate deck",
+                    "badge": "Couples"
+                  },
+                  {
+                    "name": "Honeymoon Suite",
+                    "photo": "/images/templates/stay-safari-lodge/detail-1600.webp",
+                    "photoAlt": "A soft robe laid on a freshly made bed",
+                    "sleeps": "2 adults",
+                    "price": 0,
+                    "description": "Our most private suite, at the end of the boardwalk — a deck bed for stargazing and a bath for two.",
+                    "features": "King bed\nDeck bed\nBath for two\nPrivate plunge pool",
+                    "badge": "Most private"
+                  }
+                ],
+                "buttonLabel": "Book this room",
+                "buttonHref": "/booking",
+                "layout": "showcase",
+                "kicker": "Suites"
+              }
+            },
+            {
+              "id": "in-suite",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "In every suite",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "droplets",
+                    "title": "Outdoor shower",
+                    "text": "Hot water, open to the sky."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "Private deck",
+                    "text": "Loungers and a view of the bush."
+                  },
+                  {
+                    "icon": "clock",
+                    "title": "Coffee station",
+                    "text": "Fresh coffee and rusks for early drives."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Safe & mosquito nets",
+                    "text": "For your valuables and your sleep."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Details"
+              }
+            },
+            {
+              "id": "policies",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Good to know before you book",
+                "text": "A 30% deposit secures your suite; the balance is due 30 days before arrival. Cancel up to 21 days before for a full refund of the deposit.\n\nChildren over six are welcome on game drives. The lodge is unfenced, so children under twelve stay with an adult at all times."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "safaris",
+        "title": "Safaris",
+        "slug": "safaris",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "lodge",
+                "heading": "Days on the reserve",
+                "text": "Game drives at dawn and dusk, walks with a tracker and sundowners on the ridge.",
+                "primaryLabel": "Plan my stay",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free cancellation up to 21 days before"
+                  },
+                  {
+                    "text": "Big Five reserve"
+                  },
+                  {
+                    "text": "Fly-in airstrip 20 minutes away"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/drive-1600.webp",
+                    "alt": "A game-drive vehicle in the grassland at dusk"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "days",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Experiences",
+                "heading": "Choose how you spend your days",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Twice-daily game drives",
+                    "text": "Open vehicles, a ranger and a tracker, and never more than six guests.",
+                    "image": "/images/templates/stay-safari-lodge/drive-1600.webp",
+                    "imageAlt": "A game-drive vehicle in the grassland at dusk",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  },
+                  {
+                    "title": "Sundowners on the ridge",
+                    "text": "Drinks and snacks where the elephants cross at dusk.",
+                    "image": "/images/templates/stay-safari-lodge/sundowner-1600.webp",
+                    "imageAlt": "Elephants silhouetted on a ridge at sunset",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  },
+                  {
+                    "title": "Walking safaris",
+                    "text": "Three hours on foot with an armed guide — tracks, birds and trees.",
+                    "image": "/images/templates/stay-safari-lodge/rhino-1600.webp",
+                    "imageAlt": "Rhinos close to a safari vehicle",
+                    "price": 0,
+                    "linkHref": "/safaris"
+                  },
+                  {
+                    "title": "Star beds",
+                    "text": "A night on a raised deck under the stars, with a ranger nearby.",
+                    "image": "/images/templates/stay-safari-lodge/savanna-1600.webp",
+                    "imageAlt": "Elephants gathered on the open savanna",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  }
+                ],
+                "layout": "mosaic"
+              }
+            },
+            {
+              "id": "day",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "A day at Marula Ridge",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "05:30 — coffee",
+                    "text": "Coffee and rusks at the fire."
+                  },
+                  {
+                    "title": "06:00 — morning drive",
+                    "text": "Three hours on the reserve."
+                  },
+                  {
+                    "title": "10:00 — brunch",
+                    "text": "A long brunch on the deck."
+                  },
+                  {
+                    "title": "16:00 — afternoon drive",
+                    "text": "Out again, with sundowners at the ridge."
+                  },
+                  {
+                    "title": "20:00 — dinner",
+                    "text": "Three courses in the boma."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "rangers",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Rangers who grew up here",
+                "text": "Our rangers and trackers come from the villages around the reserve. They read tracks like a newspaper and know where the lions slept last night — and every story on the way there.",
+                "image": "/images/templates/stay-safari-lodge/ranger-1600.webp",
+                "imageAlt": "A ranger standing calmly beside an elephant",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "dining",
+        "title": "Dining",
+        "slug": "dining",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "lodge",
+                "heading": "Dinner under the stars",
+                "text": "Three courses in the boma, brunch on the deck and high tea before the afternoon drive.",
+                "primaryLabel": "Book your stay",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free cancellation up to 21 days before"
+                  },
+                  {
+                    "text": "Big Five reserve"
+                  },
+                  {
+                    "text": "Fly-in airstrip 20 minutes away"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/lounge-1600.webp",
+                    "alt": "A shaded lounge under thatch beside the pool"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "meals",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Every meal is included",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "clock",
+                    "title": "Early coffee",
+                    "text": "Coffee, tea and rusks before the morning drive."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Brunch",
+                    "text": "A long brunch on the deck after the drive."
+                  },
+                  {
+                    "icon": "gift",
+                    "title": "High tea",
+                    "text": "Cakes and savouries before the afternoon drive."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Dinner",
+                    "text": "Three courses in the boma or on the deck."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "kitchen",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Cooked for you",
+                "text": "Our chef cooks with what’s fresh from Hoedspruit’s farms — and plans around you. Vegetarian, halaal, gluten-free and children’s meals are no trouble; just tell us when you book.",
+                "image": "/images/templates/stay-safari-lodge/deck-1600.webp",
+                "imageAlt": "Two chairs on a wooden deck above the bush",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "drinks",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Drinks",
+                "text": "South African wines, local beers, soft drinks and house spirits are included. Premium wines and imported spirits are on a short list, charged to your bill."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "about",
+        "title": "Our story",
+        "slug": "about",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "lodge",
+                "heading": "Our story",
+                "text": "A family lodge on a private reserve, opened in 2011.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free cancellation up to 21 days before"
+                  },
+                  {
+                    "text": "Big Five reserve"
+                  },
+                  {
+                    "text": "Fly-in airstrip 20 minutes away"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/lodge-1600.webp",
+                    "alt": "The lodge deck and loungers under the trees"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "story",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "Our story",
+                "text": "We opened with four suites and one game-drive vehicle. Today there are eight suites, the same family runs them, and a share of every stay funds the anti-poaching team that protects this reserve.",
+                "signature": "Lerato & James Mahlangu",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "lodge",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The lodge",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/pool-1600.webp",
+                    "alt": "The lodge pool beside the thatched main house"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/lodge-1600.webp",
+                    "alt": "The lodge deck and loungers under the trees"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/lounge-1600.webp",
+                    "alt": "A shaded lounge under thatch beside the pool"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/deck-1600.webp",
+                    "alt": "Two chairs on a wooden deck above the bush"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/detail-1600.webp",
+                    "alt": "A soft robe laid on a freshly made bed"
+                  },
+                  {
+                    "src": "/images/templates/stay-safari-lodge/suite-bath-1600.webp",
+                    "alt": "A freestanding bath beside a window with a view"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Recognised",
+                "intro": "",
+                "items": [
+                  {
+                    "name": "Graded",
+                    "logo": "",
+                    "detail": "Tourism Grading Council of South Africa"
+                  },
+                  {
+                    "name": "Member",
+                    "logo": "",
+                    "detail": "Associated Private Nature Reserves"
+                  },
+                  {
+                    "name": "Conservation",
+                    "logo": "",
+                    "detail": "A levy from every stay funds anti-poaching"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "getting-here",
+        "title": "Getting here",
+        "slug": "getting-here",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "lodge",
+                "heading": "Getting here",
+                "text": "An hour’s flight from Johannesburg, or six hours by road.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free cancellation up to 21 days before"
+                  },
+                  {
+                    "text": "Big Five reserve"
+                  },
+                  {
+                    "text": "Fly-in airstrip 20 minutes away"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/pool-1600.webp",
+                    "alt": "The lodge pool beside the thatched main house"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "drive",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "By road from Johannesburg",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "N4 to Belfast",
+                    "text": "About two and a half hours on the toll road."
+                  },
+                  {
+                    "title": "R540 and R36 to Hoedspruit",
+                    "text": "Through Lydenburg and the Abel Erasmus Pass."
+                  },
+                  {
+                    "title": "R40 north to the reserve gate",
+                    "text": "20 minutes from Hoedspruit."
+                  },
+                  {
+                    "title": "Gravel to the lodge",
+                    "text": "25 km — a normal car is fine."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "fly",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Flying in",
+                "text": "Daily flights land at Hoedspruit Eastgate Airport from Johannesburg and Cape Town. We collect you there, or from the Klaserie airstrip if you fly in by light aircraft — transfers are included."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "In the Klaserie Private Nature Reserve, north of Hoedspruit",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true,
+                "layout": "overlay"
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "lodge",
+                "heading": "FAQs",
+                "text": "Getting here, children, malaria and what to pack.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Free cancellation up to 21 days before"
+                  },
+                  {
+                    "text": "Big Five reserve"
+                  },
+                  {
+                    "text": "Fly-in airstrip 20 minutes away"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-safari-lodge/waterhole-1600.webp",
+                    "alt": "An elephant wading through shallow water"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "What are check-in and check-out times?",
+                    "answer": "Check-in from 14:00, in time for the afternoon drive; check-out by 11:00."
+                  },
+                  {
+                    "question": "Is it a malaria area?",
+                    "answer": "The reserve is a low-risk malaria area. Speak to your doctor or a travel clinic before you come."
+                  },
+                  {
+                    "question": "What should we pack?",
+                    "answer": "Neutral colours, a warm jacket for early drives (even in summer), a hat, sunscreen and binoculars."
+                  },
+                  {
+                    "question": "Do you take children?",
+                    "answer": "Children over six are welcome on drives. The Family Suite sleeps two adults and two children."
+                  },
+                  {
+                    "question": "Is there Wi-Fi?",
+                    "answer": "Yes, in every suite and the main lodge."
+                  },
+                  {
+                    "question": "What’s your cancellation policy?",
+                    "answer": "Full refund of the deposit up to 21 days before arrival."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Check availability",
+                "intro": "Tell us your dates — we reply within the hour with a quote and a link to pay the deposit.",
+                "services": [
+                  {
+                    "name": "River Suite"
+                  },
+                  {
+                    "name": "Family Suite"
+                  },
+                  {
+                    "name": "Bath Suite"
+                  },
+                  {
+                    "name": "Honeymoon Suite"
+                  }
+                ],
+                "detailsLabel": "Celebrating something? Any diets we should know about?",
+                "submitLabel": "Check availability",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Arriving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Leaving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Guests",
+                    "type": "choice",
+                    "choices": "1, 2, 3, 4, 5, 6 or more",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Would you like a transfer from Hoedspruit?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Talk to us",
+                "intro": "Reservations answer from 07:00 to 20:00, every day.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "A private game lodge in the Greater Kruger — eight thatched suites, two game drives a day and dinner under the stars."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "sample": {
+      "business": "Marula Ridge Lodge",
+      "place": "Greater Kruger",
+      "blocks": {
+        "home:suites": {
+          "rooms": [
+            {
+              "name": "River Suite",
+              "photo": "/images/templates/stay-safari-lodge/suite-river-1600.webp",
+              "photoAlt": "The River Suite, a king bed and arched windows",
+              "sleeps": "2 adults",
+              "price": 495000,
+              "description": "A king bed, a lounge deck over the dry riverbed and a plunge pool for hot afternoons.",
+              "features": "King bed\nPlunge pool\nOutdoor shower\nRiver view",
+              "badge": "Most booked"
+            },
+            {
+              "name": "Family Suite",
+              "photo": "/images/templates/stay-safari-lodge/suite-family-1600.webp",
+              "photoAlt": "A warm suite with a view of the bush",
+              "sleeps": "2 adults + 2 children",
+              "price": 385000,
+              "description": "Two bedrooms around a shared lounge, for families with children over six.",
+              "features": "Two bedrooms\nShared lounge\nAir-conditioning\nBush view",
+              "badge": "Families"
+            },
+            {
+              "name": "Bath Suite",
+              "photo": "/images/templates/stay-safari-lodge/suite-bath-1600.webp",
+              "photoAlt": "A freestanding bath beside a window with a view",
+              "sleeps": "2 adults",
+              "price": 445000,
+              "description": "A freestanding bath at a wall of glass, for a long soak after the morning drive.",
+              "features": "King bed\nBath with a view\nRain shower\nPrivate deck",
+              "badge": "Couples"
+            }
+          ]
+        },
+        "home:days": {
+          "items": [
+            {
+              "title": "Twice-daily game drives",
+              "text": "Open vehicles, a ranger and a tracker, and never more than six guests.",
+              "image": "/images/templates/stay-safari-lodge/drive-1600.webp",
+              "imageAlt": "A game-drive vehicle in the grassland at dusk",
+              "price": 0,
+              "linkHref": "/safaris"
+            },
+            {
+              "title": "Sundowners on the ridge",
+              "text": "Drinks and snacks where the elephants cross at dusk.",
+              "image": "/images/templates/stay-safari-lodge/sundowner-1600.webp",
+              "imageAlt": "Elephants silhouetted on a ridge at sunset",
+              "price": 0,
+              "linkHref": "/safaris"
+            },
+            {
+              "title": "Walking safaris",
+              "text": "Three hours on foot with an armed guide — tracks, birds and trees.",
+              "image": "/images/templates/stay-safari-lodge/rhino-1600.webp",
+              "imageAlt": "Rhinos close to a safari vehicle",
+              "price": 0,
+              "linkHref": "/safaris"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "We saw lions on the first drive and elephants from our deck at breakfast. The team remembered everything.",
+              "name": "Thandi M.",
+              "detail": "Johannesburg · River Suite",
+              "rating": 5
+            },
+            {
+              "quote": "The family suite was perfect with two children. Our ranger made every drive an adventure.",
+              "name": "Pieter & Lize",
+              "detail": "Cape Town · Family Suite",
+              "rating": 5
+            },
+            {
+              "quote": "Small, quiet and properly wild. Dinner in the boma was the highlight of our trip.",
+              "name": "Amelia R.",
+              "detail": "London · Bath Suite",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "home:welcome": {
+          "signature": "Lerato & James Mahlangu, your hosts"
+        },
+        "suites:suites": {
+          "rooms": [
+            {
+              "name": "River Suite",
+              "photo": "/images/templates/stay-safari-lodge/suite-river-1600.webp",
+              "photoAlt": "The River Suite, a king bed and arched windows",
+              "sleeps": "2 adults",
+              "price": 495000,
+              "description": "A king bed, a lounge deck over the dry riverbed and a plunge pool for hot afternoons.",
+              "features": "King bed\nPlunge pool\nOutdoor shower\nRiver view",
+              "badge": "Most booked"
+            },
+            {
+              "name": "Family Suite",
+              "photo": "/images/templates/stay-safari-lodge/suite-family-1600.webp",
+              "photoAlt": "A warm suite with a view of the bush",
+              "sleeps": "2 adults + 2 children",
+              "price": 385000,
+              "description": "Two bedrooms around a shared lounge, for families with children over six.",
+              "features": "Two bedrooms\nShared lounge\nAir-conditioning\nBush view",
+              "badge": "Families"
+            },
+            {
+              "name": "Bath Suite",
+              "photo": "/images/templates/stay-safari-lodge/suite-bath-1600.webp",
+              "photoAlt": "A freestanding bath beside a window with a view",
+              "sleeps": "2 adults",
+              "price": 445000,
+              "description": "A freestanding bath at a wall of glass, for a long soak after the morning drive.",
+              "features": "King bed\nBath with a view\nRain shower\nPrivate deck",
+              "badge": "Couples"
+            },
+            {
+              "name": "Honeymoon Suite",
+              "photo": "/images/templates/stay-safari-lodge/detail-1600.webp",
+              "photoAlt": "A soft robe laid on a freshly made bed",
+              "sleeps": "2 adults",
+              "price": 565000,
+              "description": "Our most private suite, at the end of the boardwalk — a deck bed for stargazing and a bath for two.",
+              "features": "King bed\nDeck bed\nBath for two\nPrivate plunge pool",
+              "badge": "Most private"
+            }
+          ]
+        },
+        "suites:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "safaris:days": {
+          "items": [
+            {
+              "title": "Twice-daily game drives",
+              "text": "Open vehicles, a ranger and a tracker, and never more than six guests.",
+              "image": "/images/templates/stay-safari-lodge/drive-1600.webp",
+              "imageAlt": "A game-drive vehicle in the grassland at dusk",
+              "price": 0,
+              "linkHref": "/safaris"
+            },
+            {
+              "title": "Sundowners on the ridge",
+              "text": "Drinks and snacks where the elephants cross at dusk.",
+              "image": "/images/templates/stay-safari-lodge/sundowner-1600.webp",
+              "imageAlt": "Elephants silhouetted on a ridge at sunset",
+              "price": 0,
+              "linkHref": "/safaris"
+            },
+            {
+              "title": "Walking safaris",
+              "text": "Three hours on foot with an armed guide — tracks, birds and trees.",
+              "image": "/images/templates/stay-safari-lodge/rhino-1600.webp",
+              "imageAlt": "Rhinos close to a safari vehicle",
+              "price": 0,
+              "linkHref": "/safaris"
+            },
+            {
+              "title": "Star beds",
+              "text": "A night on a raised deck under the stars, with a ranger nearby.",
+              "image": "/images/templates/stay-safari-lodge/savanna-1600.webp",
+              "imageAlt": "Elephants gathered on the open savanna",
+              "price": 0,
+              "linkHref": "/booking"
+            }
+          ]
+        },
+        "safaris:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "dining:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "about:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "getting-here:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "faqs:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "booking:contact": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za"
+        },
+        "booking:footer": {
+          "address": "Klaserie Private Nature Reserve, Hoedspruit, Limpopo",
+          "phone": "015 000 0133",
+          "whatsapp": "071 000 0133",
+          "email": "stay@marularidge.co.za",
+          "hours": "Reservations 07:00–20:00\nCheck-in from 14:00"
+        },
+        "home:promo": {
+          "text": "Winter special: stay four nights, pay for three — May to August."
+        }
+      }
+    }
+  }
+}

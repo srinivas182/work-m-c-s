@@ -1,0 +1,1540 @@
+{
+  "category": "hospitality",
+  "key": "stay-coastal",
+  "name": "Coastal self-catering",
+  "position": 3,
+  "description": "Self-catering units by the sea: a booking card beside the view and the unit, quick facts (beach, sleeps, backup power), units to compare with “Most booked” labels, a gallery, check-in by WhatsApp and booking direct with no fees.",
+  "definition": {
+    "branding": {
+      "primary": "#0E6E8C",
+      "secondary": "#F2C14E",
+      "font_pairing": "clean",
+      "corners": "round",
+      "style": "minimal"
+    },
+    "menus": {
+      "header": [
+        {
+          "label": "Units",
+          "type": "page",
+          "page": "units"
+        },
+        {
+          "label": "Gallery",
+          "type": "page",
+          "page": "gallery"
+        },
+        {
+          "label": "Long stays",
+          "type": "page",
+          "page": "long-stays"
+        },
+        {
+          "label": "The area",
+          "type": "page",
+          "page": "area"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        }
+      ],
+      "footer": [
+        {
+          "label": "Units",
+          "type": "page",
+          "page": "units"
+        },
+        {
+          "label": "Long stays",
+          "type": "page",
+          "page": "long-stays"
+        },
+        {
+          "label": "Getting here",
+          "type": "page",
+          "page": "getting-here"
+        },
+        {
+          "label": "Book",
+          "type": "page",
+          "page": "booking"
+        },
+        {
+          "label": "Privacy policy",
+          "type": "page",
+          "page": "privacy"
+        },
+        {
+          "label": "Terms of use",
+          "type": "page",
+          "page": "terms"
+        },
+        {
+          "label": "Cookies",
+          "type": "page",
+          "page": "cookies"
+        }
+      ]
+    },
+    "pages": [
+      {
+        "key": "home",
+        "title": "Home",
+        "slug": "home",
+        "is_home": true,
+        "seo_title": "Self-catering by the beach — {{business}}",
+        "seo_description": "Four self-catering units 20 m from the beach, with sea-facing decks, braais, fast Wi-Fi and solar backup. Book direct, no fees.",
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "Check dates",
+                "linkHref": "/booking",
+                "starts": "",
+                "ends": ""
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "coast",
+                "heading": "Wake up 20 steps from the sea.",
+                "text": "Four self-catering units on the promenade, with ocean decks, braai areas and fast Wi-Fi. Book direct — no booking fees.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "You won’t pay yet"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "Book direct — no booking fees"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/beach-1600.webp",
+                    "alt": "The beach and lighthouse from the promenade"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/unit-view-1600.webp",
+                    "alt": "A bright room opening onto a sea-view balcony"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "Umhlanga · 4 units · Self-catering"
+              }
+            },
+            {
+              "id": "facts",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "At a glance",
+                "note": "Free, secure parking inside the gate. Pet-friendly ground-floor units on request.",
+                "items": [
+                  {
+                    "value": "20 m",
+                    "label": "to the beach"
+                  },
+                  {
+                    "value": "2–6",
+                    "label": "guests per unit"
+                  },
+                  {
+                    "value": "4",
+                    "label": "units"
+                  },
+                  {
+                    "value": "Solar",
+                    "label": "backup power"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "units",
+              "type": "RoomsRates",
+              "version": 1,
+              "props": {
+                "heading": "Something for every trip.",
+                "intro": "Every unit has a full kitchen, a smart TV, a washing machine and a deck facing the sea.",
+                "note": "Rates per unit per night. Linen, towels and beach towels included.",
+                "rooms": [
+                  {
+                    "name": "Ocean Studio",
+                    "photo": "/images/templates/stay-coastal/studio-1600.webp",
+                    "photoAlt": "A studio with a king bed and a balcony",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "A queen bed, a kitchenette and a balcony facing the sea. Perfect for couples or working away.",
+                    "features": "Queen bed\nSea view\nKitchenette\nDesk",
+                    "badge": "Most booked"
+                  },
+                  {
+                    "name": "Deck Suite",
+                    "photo": "/images/templates/stay-coastal/suite-1600.webp",
+                    "photoAlt": "A living room with an open deck and the sea beyond",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "A king bed and a big private deck with an outdoor shower and a braai.",
+                    "features": "King bed\nPrivate deck\nOutdoor shower\nBraai",
+                    "badge": "Couples"
+                  },
+                  {
+                    "name": "Family House",
+                    "photo": "/images/templates/stay-coastal/family-1600.webp",
+                    "photoAlt": "A pool with loungers and umbrellas in the sun",
+                    "sleeps": "6",
+                    "price": 0,
+                    "description": "Three bedrooms, two bathrooms, a pool and a braai — the beach is across the road.",
+                    "features": "3 bedrooms\nPool\nBraai\nWashing machine",
+                    "badge": "Families"
+                  }
+                ],
+                "buttonLabel": "Book",
+                "buttonHref": "/booking",
+                "layout": "showcase",
+                "kicker": "Units"
+              }
+            },
+            {
+              "id": "gallery",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "See it before you come.",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/lighthouse-1600.webp",
+                    "alt": "The lighthouse and beachfront on a sunny day"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/deck-1600.webp",
+                    "alt": "A balcony with chairs facing the sea and the city"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/balcony-1600.webp",
+                    "alt": "A sliding door open to a sea-view balcony"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/lounge-1600.webp",
+                    "alt": "A lounge on a covered balcony above the sea"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/pier-1600.webp",
+                    "alt": "The pier’s arches at sunset"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/promenade-1600.webp",
+                    "alt": "The boardwalk along the bush above the beach"
+                  }
+                ],
+                "layout": "editorial",
+                "kicker": "Gallery",
+                "linkLabel": "",
+                "linkHref": ""
+              }
+            },
+            {
+              "id": "included",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Everything you need",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "home",
+                    "title": "Full kitchen",
+                    "text": "Oven, hob, fridge, kettle, coffee plunger."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Washing machine",
+                    "text": "In every unit, with pegs and a line."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Fast Wi-Fi",
+                    "text": "Fibre, fast enough for video calls."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Solar backup",
+                    "text": "No load-shedding worries."
+                  },
+                  {
+                    "icon": "car",
+                    "title": "Secure parking",
+                    "text": "One bay per unit, inside the gate."
+                  },
+                  {
+                    "icon": "gift",
+                    "title": "Beach kit",
+                    "text": "Towels, an umbrella and two chairs."
+                  }
+                ],
+                "layout": "icons",
+                "kicker": "Included"
+              }
+            },
+            {
+              "id": "checkin",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Check-in is simple",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Book",
+                    "text": "Choose your dates and unit — you won’t pay yet."
+                  },
+                  {
+                    "title": "Confirm",
+                    "text": "We send a quote; pay 50% to confirm."
+                  },
+                  {
+                    "title": "Arrive",
+                    "text": "Your door code comes by WhatsApp on the day."
+                  },
+                  {
+                    "title": "Relax",
+                    "text": "The beach is across the road."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "reviews",
+              "type": "Testimonials",
+              "version": 1,
+              "props": {
+                "heading": "Guests say",
+                "items": [],
+                "real": "not-yet",
+                "layout": "cards",
+                "kicker": "Reviews"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions guests ask",
+                "items": [
+                  {
+                    "question": "How do I check in?",
+                    "answer": "Self check-in from 14:00, with a code we send by WhatsApp on the day."
+                  },
+                  {
+                    "question": "Do I pay a deposit?",
+                    "answer": "50% to confirm, the rest 7 days before. Cancel free until then."
+                  },
+                  {
+                    "question": "Are towels and linen included?",
+                    "answer": "Yes — plus beach towels and an umbrella for each unit."
+                  }
+                ],
+                "layout": "split",
+                "kicker": "Good to know",
+                "intro": "Check-in, deposits and what’s included.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Check in seconds.",
+                "text": "Or ask us anything on WhatsApp — we answer from 07:00 to 21:00.",
+                "buttonLabel": "Check availability",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Your dates might still be free",
+                "image": "/images/templates/stay-coastal/sunset-1600.webp",
+                "imageAlt": "A deck at sunset looking out to sea",
+                "secondaryLabel": "Ask a question",
+                "secondaryHref": "/booking"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "units",
+        "title": "Units",
+        "slug": "units",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "coast",
+                "heading": "Our units",
+                "text": "Four units on the promenade — from a studio for two to a house for six.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "You won’t pay yet"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "Book direct — no booking fees"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/unit-view-1600.webp",
+                    "alt": "A bright room opening onto a sea-view balcony"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/studio-1600.webp",
+                    "alt": "A studio with a king bed and a balcony"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "units",
+              "type": "RoomsRates",
+              "version": 1,
+              "props": {
+                "heading": "Compare the units",
+                "intro": "",
+                "note": "Rates per unit per night; minimum two nights, five in December.",
+                "rooms": [
+                  {
+                    "name": "Ocean Studio",
+                    "photo": "/images/templates/stay-coastal/studio-1600.webp",
+                    "photoAlt": "A studio with a king bed and a balcony",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "A queen bed, a kitchenette and a balcony facing the sea. Perfect for couples or working away.",
+                    "features": "Queen bed\nSea view\nKitchenette\nDesk",
+                    "badge": "Most booked"
+                  },
+                  {
+                    "name": "Deck Suite",
+                    "photo": "/images/templates/stay-coastal/suite-1600.webp",
+                    "photoAlt": "A living room with an open deck and the sea beyond",
+                    "sleeps": "2",
+                    "price": 0,
+                    "description": "A king bed and a big private deck with an outdoor shower and a braai.",
+                    "features": "King bed\nPrivate deck\nOutdoor shower\nBraai",
+                    "badge": "Couples"
+                  },
+                  {
+                    "name": "Family House",
+                    "photo": "/images/templates/stay-coastal/family-1600.webp",
+                    "photoAlt": "A pool with loungers and umbrellas in the sun",
+                    "sleeps": "6",
+                    "price": 0,
+                    "description": "Three bedrooms, two bathrooms, a pool and a braai — the beach is across the road.",
+                    "features": "3 bedrooms\nPool\nBraai\nWashing machine",
+                    "badge": "Families"
+                  },
+                  {
+                    "name": "Garden Flat",
+                    "photo": "/images/templates/stay-coastal/lounge-1600.webp",
+                    "photoAlt": "A lounge on a covered balcony above the sea",
+                    "sleeps": "4",
+                    "price": 0,
+                    "description": "Two bedrooms on the ground floor, with a garden and a gate to the promenade. Pets welcome.",
+                    "features": "2 bedrooms\nGarden\nPet-friendly\nBraai",
+                    "badge": "Pet-friendly"
+                  }
+                ],
+                "buttonLabel": "Book",
+                "buttonHref": "/booking",
+                "layout": "showcase",
+                "kicker": "Units"
+              }
+            },
+            {
+              "id": "in-unit",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "In every unit",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "home",
+                    "title": "Full kitchen",
+                    "text": "Cook a feast, or just make coffee."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Smart TV",
+                    "text": "Sign in to your own streaming."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Washing machine",
+                    "text": "Sand-proof holidays."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Safe & alarm",
+                    "text": "And 24-hour security on the gate."
+                  }
+                ],
+                "layout": "numbered",
+                "kicker": "Details"
+              }
+            },
+            {
+              "id": "rules",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "text": "Check-in from 14:00, check-out by 10:00. No parties or events, and quiet after 22:00 — the neighbours are on holiday too. Smoking on the decks only."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "gallery",
+        "title": "Gallery",
+        "slug": "gallery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "coast",
+                "heading": "Gallery",
+                "text": "The units, the decks and the beach across the road.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "You won’t pay yet"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "Book direct — no booking fees"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/lighthouse-1600.webp",
+                    "alt": "The lighthouse and beachfront on a sunny day"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/deck-1600.webp",
+                    "alt": "A balcony with chairs facing the sea and the city"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "photos",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The units",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/studio-1600.webp",
+                    "alt": "A studio with a king bed and a balcony"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/suite-1600.webp",
+                    "alt": "A living room with an open deck and the sea beyond"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/family-1600.webp",
+                    "alt": "A pool with loungers and umbrellas in the sun"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/lounge-1600.webp",
+                    "alt": "A lounge on a covered balcony above the sea"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/balcony-1600.webp",
+                    "alt": "A sliding door open to a sea-view balcony"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/window-1600.webp",
+                    "alt": "Sunlight through floor-to-ceiling windows over the sea"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "beach",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "The beach",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/beach-1600.webp",
+                    "alt": "The beach and lighthouse from the promenade"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/coast-1600.webp",
+                    "alt": "Bush-covered dunes running down to the sea"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/promenade-1600.webp",
+                    "alt": "The boardwalk along the bush above the beach"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/pier-1600.webp",
+                    "alt": "The pier’s arches at sunset"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/dawn-1600.webp",
+                    "alt": "The pier lit up at dawn"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/dusk-1600.webp",
+                    "alt": "The lighthouse at dusk over a calm sea"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "area",
+        "title": "The area",
+        "slug": "area",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "coast",
+                "heading": "The area",
+                "text": "The promenade, the pier, rock pools and good coffee — all on foot.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "You won’t pay yet"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "Book direct — no booking fees"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/coast-1600.webp",
+                    "alt": "Bush-covered dunes running down to the sea"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/promenade-1600.webp",
+                    "alt": "The boardwalk along the bush above the beach"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "do",
+              "type": "ServiceCards",
+              "version": 1,
+              "props": {
+                "kicker": "Things to do",
+                "heading": "Out the door and onto the sand",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "The promenade",
+                    "text": "Three kilometres of boardwalk for walks, runs and prams.",
+                    "image": "/images/templates/stay-coastal/promenade-1600.webp",
+                    "imageAlt": "The boardwalk along the bush above the beach",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "The pier at sunset",
+                    "text": "Five minutes’ walk — bring a camera.",
+                    "image": "/images/templates/stay-coastal/pier-1600.webp",
+                    "imageAlt": "The pier’s arches at sunset",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  },
+                  {
+                    "title": "Rock pools & the lighthouse",
+                    "text": "Best at low tide, with children.",
+                    "image": "/images/templates/stay-coastal/lighthouse-1600.webp",
+                    "imageAlt": "The lighthouse and beachfront on a sunny day",
+                    "price": 0,
+                    "linkHref": "/booking"
+                  }
+                ],
+                "layout": "mosaic"
+              }
+            },
+            {
+              "id": "eat",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Eat & shop",
+                "text": "Cafés and restaurants on Lighthouse Road are a five-minute walk; a supermarket is 400 m away for your first shop. Gateway mall is a ten-minute drive."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "long-stays",
+        "title": "Long stays",
+        "slug": "long-stays",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "coast",
+                "heading": "Long stays & remote work",
+                "text": "Weekly and monthly rates, fibre Wi-Fi and a desk with a view.",
+                "primaryLabel": "Ask about long stays",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "You won’t pay yet"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "Book direct — no booking fees"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/window-1600.webp",
+                    "alt": "Sunlight through floor-to-ceiling windows over the sea"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/studio-1600.webp",
+                    "alt": "A studio with a king bed and a balcony"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "work",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "Made for working away",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "message",
+                    "title": "Fibre Wi-Fi",
+                    "text": "Fast enough for video calls, all day."
+                  },
+                  {
+                    "icon": "shield",
+                    "title": "Solar backup",
+                    "text": "Your calls don’t drop when the power does."
+                  },
+                  {
+                    "icon": "home",
+                    "title": "A real desk",
+                    "text": "And a proper chair, facing the sea."
+                  },
+                  {
+                    "icon": "droplets",
+                    "title": "Weekly clean",
+                    "text": "Fresh linen and towels every week."
+                  }
+                ],
+                "layout": "icons",
+                "kicker": "Work"
+              }
+            },
+            {
+              "id": "rates",
+              "type": "Packages",
+              "version": 1,
+              "props": {
+                "heading": "Long-stay rates",
+                "intro": "Outside school holidays. Prices are a guide — ask for your dates.",
+                "items": [
+                  {
+                    "name": "A week",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "7 nights for the price of 6\nMid-stay clean\nAny unit",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask about a week",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "A month",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "30 nights at a monthly rate\nWeekly clean & linen\nOcean Studio or Garden Flat",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Ask about a month",
+                    "buttonHref": "/booking"
+                  },
+                  {
+                    "name": "Three months",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Our best monthly rate\nWeekly clean & linen\nParking for a second car",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Ask about three months",
+                    "buttonHref": "/booking"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "how",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "How long stays work",
+                "text": "Pay a month’s deposit to confirm and then month by month. Utilities, Wi-Fi and a weekly clean are included; we only ask that you give us two weeks’ notice if your plans change."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "getting-here",
+        "title": "Getting here",
+        "slug": "getting-here",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "coast",
+                "heading": "Getting here",
+                "text": "15 minutes from King Shaka International Airport.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "You won’t pay yet"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "Book direct — no booking fees"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/lighthouse-1600.webp",
+                    "alt": "The lighthouse and beachfront on a sunny day"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/window-1600.webp",
+                    "alt": "Sunlight through floor-to-ceiling windows over the sea"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "drive",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "From King Shaka International",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "M4 south",
+                    "text": "Along the coast, about 12 minutes."
+                  },
+                  {
+                    "title": "Umhlanga Rocks Drive",
+                    "text": "Towards the lighthouse."
+                  },
+                  {
+                    "title": "Lagoon Drive",
+                    "text": "Our gate is on the left, before the lagoon."
+                  },
+                  {
+                    "title": "Your bay",
+                    "text": "Your parking number comes with your door code."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "transfers",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Transfers",
+                "text": "We can book an airport transfer for you — about R450 each way for up to four people with luggage."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "On Lagoon Drive, across the road from the beach",
+                "showMap": true
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "coast",
+                "heading": "FAQs",
+                "text": "Check-in, deposits, parking and pets.",
+                "primaryLabel": "Check availability",
+                "primaryHref": "/booking",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "You won’t pay yet"
+                  },
+                  {
+                    "text": "Free cancellation up to 7 days before"
+                  },
+                  {
+                    "text": "Book direct — no booking fees"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/stay-coastal/dusk-1600.webp",
+                    "alt": "The lighthouse at dusk over a calm sea"
+                  },
+                  {
+                    "src": "/images/templates/stay-coastal/balcony-1600.webp",
+                    "alt": "A sliding door open to a sea-view balcony"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How do I check in?",
+                    "answer": "Self check-in from 14:00 — your door code comes by WhatsApp on the day."
+                  },
+                  {
+                    "question": "Do I pay a deposit?",
+                    "answer": "50% to confirm, the rest 7 days before. Cancel for free until then."
+                  },
+                  {
+                    "question": "Is there parking?",
+                    "answer": "Yes — one secure bay per unit, inside the gate."
+                  },
+                  {
+                    "question": "Are pets allowed?",
+                    "answer": "In the Garden Flat, by arrangement."
+                  },
+                  {
+                    "question": "Is there backup power?",
+                    "answer": "Yes — solar and batteries run the lights, Wi-Fi, fridge and TV."
+                  },
+                  {
+                    "question": "Are towels and linen included?",
+                    "answer": "Yes, plus beach towels, an umbrella and two chairs per unit."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book now",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book your stay",
+                "intro": "Choose your dates and unit — you won’t pay yet. We reply within the hour with a quote.",
+                "services": [
+                  {
+                    "name": "Ocean Studio"
+                  },
+                  {
+                    "name": "Deck Suite"
+                  },
+                  {
+                    "name": "Family House"
+                  },
+                  {
+                    "name": "Garden Flat"
+                  }
+                ],
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "Check availability",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Arriving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Leaving",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Guests",
+                    "type": "choice",
+                    "choices": "1, 2, 3, 4, 5, 6",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Bringing a pet?",
+                    "type": "yesno",
+                    "choices": "",
+                    "required": "no"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Talk to us",
+                "intro": "WhatsApp is quickest — we answer from 07:00 to 21:00.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Four self-catering units on the promenade — ocean decks, braai areas and fast Wi-Fi, 20 steps from the sand."
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "sample": {
+      "business": "Bluewater Stays",
+      "place": "Umhlanga",
+      "blocks": {
+        "home:units": {
+          "rooms": [
+            {
+              "name": "Ocean Studio",
+              "photo": "/images/templates/stay-coastal/studio-1600.webp",
+              "photoAlt": "A studio with a king bed and a balcony",
+              "sleeps": "2",
+              "price": 125000,
+              "description": "A queen bed, a kitchenette and a balcony facing the sea. Perfect for couples or working away.",
+              "features": "Queen bed\nSea view\nKitchenette\nDesk",
+              "badge": "Most booked"
+            },
+            {
+              "name": "Deck Suite",
+              "photo": "/images/templates/stay-coastal/suite-1600.webp",
+              "photoAlt": "A living room with an open deck and the sea beyond",
+              "sleeps": "2",
+              "price": 165000,
+              "description": "A king bed and a big private deck with an outdoor shower and a braai.",
+              "features": "King bed\nPrivate deck\nOutdoor shower\nBraai",
+              "badge": "Couples"
+            },
+            {
+              "name": "Family House",
+              "photo": "/images/templates/stay-coastal/family-1600.webp",
+              "photoAlt": "A pool with loungers and umbrellas in the sun",
+              "sleeps": "6",
+              "price": 290000,
+              "description": "Three bedrooms, two bathrooms, a pool and a braai — the beach is across the road.",
+              "features": "3 bedrooms\nPool\nBraai\nWashing machine",
+              "badge": "Families"
+            }
+          ]
+        },
+        "home:reviews": {
+          "items": [
+            {
+              "quote": "Fell asleep to the waves every night. The kitchen had everything we needed.",
+              "name": "Sipho N.",
+              "detail": "Family House · February",
+              "rating": 5
+            },
+            {
+              "quote": "Check-in by WhatsApp was so easy. Spotless, and right on the promenade.",
+              "name": "Megan K.",
+              "detail": "Deck Suite · January",
+              "rating": 5
+            },
+            {
+              "quote": "Solar meant no load-shedding worries. We’ve booked again for July.",
+              "name": "Ravi P.",
+              "detail": "Ocean Studio · January",
+              "rating": 5
+            }
+          ],
+          "real": "yes"
+        },
+        "home:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "units:units": {
+          "rooms": [
+            {
+              "name": "Ocean Studio",
+              "photo": "/images/templates/stay-coastal/studio-1600.webp",
+              "photoAlt": "A studio with a king bed and a balcony",
+              "sleeps": "2",
+              "price": 125000,
+              "description": "A queen bed, a kitchenette and a balcony facing the sea. Perfect for couples or working away.",
+              "features": "Queen bed\nSea view\nKitchenette\nDesk",
+              "badge": "Most booked"
+            },
+            {
+              "name": "Deck Suite",
+              "photo": "/images/templates/stay-coastal/suite-1600.webp",
+              "photoAlt": "A living room with an open deck and the sea beyond",
+              "sleeps": "2",
+              "price": 165000,
+              "description": "A king bed and a big private deck with an outdoor shower and a braai.",
+              "features": "King bed\nPrivate deck\nOutdoor shower\nBraai",
+              "badge": "Couples"
+            },
+            {
+              "name": "Family House",
+              "photo": "/images/templates/stay-coastal/family-1600.webp",
+              "photoAlt": "A pool with loungers and umbrellas in the sun",
+              "sleeps": "6",
+              "price": 290000,
+              "description": "Three bedrooms, two bathrooms, a pool and a braai — the beach is across the road.",
+              "features": "3 bedrooms\nPool\nBraai\nWashing machine",
+              "badge": "Families"
+            },
+            {
+              "name": "Garden Flat",
+              "photo": "/images/templates/stay-coastal/lounge-1600.webp",
+              "photoAlt": "A lounge on a covered balcony above the sea",
+              "sleeps": "4",
+              "price": 185000,
+              "description": "Two bedrooms on the ground floor, with a garden and a gate to the promenade. Pets welcome.",
+              "features": "2 bedrooms\nGarden\nPet-friendly\nBraai",
+              "badge": "Pet-friendly"
+            }
+          ]
+        },
+        "units:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "gallery:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "area:do": {
+          "items": [
+            {
+              "title": "The promenade",
+              "text": "Three kilometres of boardwalk for walks, runs and prams.",
+              "image": "/images/templates/stay-coastal/promenade-1600.webp",
+              "imageAlt": "The boardwalk along the bush above the beach",
+              "price": 0,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "The pier at sunset",
+              "text": "Five minutes’ walk — bring a camera.",
+              "image": "/images/templates/stay-coastal/pier-1600.webp",
+              "imageAlt": "The pier’s arches at sunset",
+              "price": 0,
+              "linkHref": "/booking"
+            },
+            {
+              "title": "Rock pools & the lighthouse",
+              "text": "Best at low tide, with children.",
+              "image": "/images/templates/stay-coastal/lighthouse-1600.webp",
+              "imageAlt": "The lighthouse and beachfront on a sunny day",
+              "price": 0,
+              "linkHref": "/booking"
+            }
+          ]
+        },
+        "area:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "long-stays:rates": {
+          "items": [
+            {
+              "name": "A week",
+              "price": 750000,
+              "from": false,
+              "inclusions": "7 nights for the price of 6\nMid-stay clean\nAny unit",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask about a week",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "A month",
+              "price": 2250000,
+              "from": false,
+              "inclusions": "30 nights at a monthly rate\nWeekly clean & linen\nOcean Studio or Garden Flat",
+              "validUntil": "",
+              "highlight": true,
+              "buttonLabel": "Ask about a month",
+              "buttonHref": "/booking"
+            },
+            {
+              "name": "Three months",
+              "price": 1950000,
+              "from": false,
+              "inclusions": "Our best monthly rate\nWeekly clean & linen\nParking for a second car",
+              "validUntil": "",
+              "highlight": false,
+              "buttonLabel": "Ask about three months",
+              "buttonHref": "/booking"
+            }
+          ]
+        },
+        "long-stays:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "getting-here:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "faqs:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "booking:contact": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za"
+        },
+        "booking:footer": {
+          "address": "Lagoon Drive, Umhlanga, KwaZulu-Natal",
+          "phone": "031 000 0133",
+          "whatsapp": "073 000 0133",
+          "email": "book@bluewaterstays.co.za",
+          "hours": "WhatsApp 07:00–21:00\nSelf check-in from 14:00"
+        },
+        "home:promo": {
+          "text": "Stay 7 nights, pay for 6 — outside school holidays."
+        }
+      }
+    }
+  }
+}

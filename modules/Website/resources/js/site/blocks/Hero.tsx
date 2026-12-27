@@ -36,7 +36,10 @@ export type HeroLayout =
   | 'manifesto'
   | 'checklist'
   | 'reveal'
-  | 'search';
+  | 'search'
+  | 'lodge'
+  | 'host'
+  | 'coast';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -97,6 +100,9 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   checklist: 1,
   reveal: 2,
   search: 1,
+  lodge: 1,
+  host: 1,
+  coast: 2,
 };
 
 function AddPhotos({
@@ -1195,10 +1201,6 @@ function Bakery({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: 
  * opens the enquiry page with the dates filled in — no third-party booking widget, nothing loaded from elsewhere.
  */
 function Stay({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
-  const field =
-    'min-h-12 w-full rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] bg-[var(--s-bg)] px-3 text-[var(--s-fg)]';
-  const label =
-    'grid gap-1.5 text-xs font-semibold tracking-wide text-[var(--s-fg-muted)] uppercase';
   return (
     <section className="s-hero-stay px-3 pt-3 pb-12 sm:px-5 sm:pt-5 sm:pb-20">
       <div className="relative isolate flex min-h-[540px] flex-col justify-end overflow-hidden rounded-[var(--s-radius)] text-white sm:min-h-[min(calc(100svh-12rem),760px)]">
@@ -1228,46 +1230,211 @@ function Stay({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Pho
           )}
         </div>
       </div>
-      <form
-        method="get"
-        action={site.editing ? undefined : p.primaryHref}
-        aria-label="Check availability"
-        className="relative z-10 mx-auto -mt-16 grid max-w-5xl gap-3 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] p-4 shadow-2xl shadow-black/15 sm:mx-6 sm:grid-cols-2 sm:p-5 lg:mx-auto lg:grid-cols-[1fr_1fr_0.8fr_auto] lg:items-end"
+      <DatesForm
+        p={p}
+        site={site}
+        className="relative z-10 mx-auto -mt-16 max-w-5xl rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] p-4 shadow-2xl shadow-black/15 sm:mx-6 sm:p-5 lg:mx-auto"
+      />
+    </section>
+  );
+}
+
+/**
+ * The dates form every stay layout shares (Sprint 133a): arrival, departure, guests and the main button. A plain GET form
+ * to the enquiry page, which reads the dates — no third-party booking widget, nothing loaded from elsewhere.
+ * `compact` lays it out as one rounded row (the host layout); otherwise it is a bar that stacks on phones.
+ */
+function DatesForm({
+  p,
+  site,
+  className,
+  compact = false,
+}: {
+  p: HeroProps;
+  site: SiteContext;
+  className: string;
+  compact?: boolean;
+}) {
+  const field =
+    'min-h-12 w-full rounded-[calc(var(--s-radius)*0.6)] border border-[var(--s-border)] bg-[var(--s-bg)] px-3 text-[var(--s-fg)]';
+  const label =
+    'grid gap-1.5 text-xs font-semibold tracking-wide text-[var(--s-fg-muted)] uppercase';
+  return (
+    <form
+      method="get"
+      action={site.editing ? undefined : p.primaryHref}
+      aria-label="Check availability"
+      className={`grid grid-cols-2 gap-3 text-[var(--s-fg)] ${compact ? '' : 'lg:grid-cols-[1fr_1fr_0.8fr_auto] lg:items-end'} ${className}`}
+    >
+      <label className={label}>
+        Arrive
+        <input type="date" name="arrive" className={field} disabled={site.editing} />
+      </label>
+      <label className={label}>
+        Leave
+        <input type="date" name="leave" className={field} disabled={site.editing} />
+      </label>
+      <label className={`${label} col-span-2 sm:col-span-1`}>
+        Guests
+        <select name="guests" className={field} defaultValue="2" disabled={site.editing}>
+          {['1', '2', '3', '4', '5', '6+'].map((g) => (
+            <option key={g} value={g}>
+              {g}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button
+        type="submit"
+        disabled={site.editing}
+        className={`s-btn col-span-2 min-h-12 self-end rounded-[calc(var(--s-radius)*0.6)] bg-[var(--s-brand)] px-7 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110 sm:col-span-1`}
       >
-        <label className={label}>
-          Arrive
-          <input type="date" name="arrive" className={field} disabled={site.editing} />
-        </label>
-        <label className={label}>
-          Leave
-          <input type="date" name="leave" className={field} disabled={site.editing} />
-        </label>
-        <label className={label}>
-          Guests
-          <select name="guests" className={field} defaultValue="2" disabled={site.editing}>
-            {['1', '2', '3', '4', '5', '6+'].map((g) => (
-              <option key={g} value={g}>
-                {g}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button
-          type="submit"
-          disabled={site.editing}
-          className="s-btn min-h-12 rounded-[calc(var(--s-radius)*0.6)] bg-[var(--s-brand)] px-7 font-semibold text-[var(--s-on-brand)] transition hover:brightness-110"
+        {p.primaryLabel || 'Check availability'}
+      </button>
+      {p.secondaryLabel && (
+        <a
+          href={site.editing ? undefined : p.secondaryHref}
+          className={`col-span-2 text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline ${compact ? '' : 'lg:col-span-4'}`}
         >
-          {p.primaryLabel || 'Check availability'}
-        </button>
-        {p.secondaryLabel && (
-          <a
-            href={site.editing ? undefined : p.secondaryHref}
-            className="text-sm font-semibold text-[var(--s-brand-text)] underline-offset-4 hover:underline sm:col-span-2 lg:col-span-4"
-          >
-            {p.secondaryLabel} →
-          </a>
-        )}
-      </form>
+          {p.secondaryLabel} →
+        </a>
+      )}
+    </form>
+  );
+}
+
+/** Reassurance under a stay's opening (Sprint 133a): free cancellation, the reserve, the airport — each with a tick. */
+function Reassurance({ facts, onPhoto = false }: { facts: { text: string }[]; onPhoto?: boolean }) {
+  if (facts.length === 0) return null;
+  return (
+    <ul
+      aria-label="Good to know"
+      className={`mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium ${onPhoto ? 'text-white/90' : 'text-[var(--s-fg-muted)]'}`}
+    >
+      {facts.map((f, i) => (
+        <li key={i} className="flex items-center gap-2">
+          <Check
+            aria-hidden
+            className={`size-4 shrink-0 ${onPhoto ? 'text-white' : 'text-[var(--s-brand-text)]'}`}
+          />
+          {f.text}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Signature — lodge (Sprint 133a): the game lodge's opening — the reserve across the whole screen, the promise in large
+ * type at its foot, and the dates bar straight under the words (not floating below the photo), so a guest sees the view
+ * and the way to book in the same glance. Reassurance — cancellation, the reserve, the airstrip — sits beneath.
+ */
+function Lodge({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-lodge relative isolate flex min-h-[720px] flex-col justify-end overflow-hidden text-white sm:min-h-[min(100svh,920px)]">
+      {heroImg(photo, 's-kenburns absolute inset-0 -z-20 size-full object-cover', '100vw')}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/10 to-black/85"
+      />
+      {/* A shade from the left, so the words stay readable whatever is in the middle of the photo. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-black/60 via-black/25 to-transparent"
+      />
+      <div className="mx-auto w-full max-w-6xl px-5 pt-36 pb-12 sm:px-8 sm:pb-16">
+        <Kicker className="text-white/85">{p.kicker}</Kicker>
+        <h1 className="s-display s-display-xl mt-5 max-w-4xl text-balance">{p.heading}</h1>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-white/85">{p.text}</p>
+        <DatesForm
+          p={p}
+          site={site}
+          className="mt-9 max-w-4xl rounded-[var(--s-radius)] bg-[var(--s-bg)]/95 p-3 shadow-2xl shadow-black/40 backdrop-blur sm:p-4 [&_a]:hidden"
+        />
+        <Reassurance facts={p.facts} onPhoto />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — host (Sprint 133a): the small guest house's opening — the words, a short dates form and reassurance on the
+ * left; a tall, softly rounded photo of the house on the right. Calm and personal, the way the best independent
+ * guest houses open: it reads as a home, not a hotel chain.
+ */
+function Host({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-host overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-5 text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)]">
+            {p.text}
+          </p>
+          <DatesForm
+            p={p}
+            site={site}
+            compact
+            className="mt-8 max-w-xl rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-surface)] p-4 shadow-xl shadow-black/5"
+          />
+          <Reassurance facts={p.facts} />
+        </div>
+        <div className="relative order-first lg:order-none">
+          {heroImg(
+            photo,
+            'aspect-[4/3] w-full rounded-[calc(var(--s-radius)*2)] object-cover shadow-2xl shadow-black/15 lg:aspect-[4/5]',
+            '(min-width: 1024px) 50vw, 100vw',
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — coast (Sprint 133a): the self-catering stay's opening — words and a booking card on a calm ground, two
+ * photos beside them (the view and the unit), so guests see the sea and the room before they choose dates.
+ */
+function Coast({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const [view, unit] = photos;
+  return (
+    <section className="s-hero-coast overflow-hidden bg-[var(--s-surface)] px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-5 text-balance">{p.heading}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)]">
+            {p.text}
+          </p>
+          <DatesForm
+            p={p}
+            site={site}
+            compact
+            className="mt-8 max-w-xl rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] p-4 shadow-xl shadow-black/5 sm:p-5"
+          />
+          <Reassurance facts={p.facts} />
+        </div>
+        <div className="grid grid-cols-[1.4fr_1fr] gap-3 sm:gap-4">
+          {heroImg(
+            view,
+            'aspect-[3/4] w-full rounded-[calc(var(--s-radius)*1.5)] object-cover',
+            '(min-width: 1024px) 30vw, 60vw',
+            2,
+          )}
+          {unit ? (
+            <img
+              src={unit.src}
+              srcSet={photoSrcSet(unit.src)}
+              sizes="(min-width: 1024px) 20vw, 40vw"
+              alt={unit.alt}
+              className="mt-12 aspect-[3/4] w-full rounded-[calc(var(--s-radius)*1.5)] object-cover"
+            />
+          ) : (
+            <span />
+          )}
+        </div>
+      </div>
     </section>
   );
 }
@@ -1941,6 +2108,19 @@ export const Hero: BlockDefinition<HeroProps> = {
         { value: 'checklist', label: 'Signature — words beside a photo with a ticked checklist' },
         { value: 'reveal', label: 'Signature — before and after, swept by a squeegee line' },
         { value: 'search', label: 'Signature — a wide photo with a property search (buy or rent)' },
+        {
+          value: 'lodge',
+          label:
+            'Signature — a full-screen photo, the dates bar under the words, reassurance beneath',
+        },
+        {
+          value: 'host',
+          label: 'Signature — words and a round dates bar beside a tall photo of the house',
+        },
+        {
+          value: 'coast',
+          label: 'Signature — words with a booking card beside two photos (self-catering units)',
+        },
       ],
     },
     kicker: { kind: 'text', inline: true, label: 'Small line above the heading', max: 48 },
@@ -2049,6 +2229,9 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'checklist') return <Checklist p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'reveal') return <Reveal p={p} site={site} photos={photos} />;
     if (p.layout === 'search') return <Search p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'lodge') return <Lodge p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'host') return <Host p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'coast') return <Coast p={p} site={site} photos={photos} />;
 
     if (p.layout === 'video' && video) {
       return (
