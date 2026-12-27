@@ -148,6 +148,7 @@ t.page('booking', 'Book', [
 ])
 menu_items(t, [('Plumbing', 'plumbing'), ('Electrical', 'electrical'), ('Prices', 'prices'), ('Areas', 'areas'), ('About', 'about'), ('FAQs', 'faqs')])
 footer_links(t, [('Prices', 'prices'), ('Areas', 'areas'), ('Book', 'booking')])
+t.footer_extra.append({'label': 'Track my job', 'type': 'link', 'href': '/track'})  # the Jobs module's page (Sprint 112)
 t.write()
 
 
@@ -266,6 +267,7 @@ t.page('quote', 'Free quote', [
 ])
 menu_items(t, [('Projects', 'projects'), ('Kitchens', 'kitchens'), ('Extensions', 'extensions'), ('How we work', 'how-we-work'), ('About', 'about'), ('FAQs', 'faqs')])
 footer_links(t, [('Projects', 'projects'), ('How we work', 'how-we-work'), ('Free quote', 'quote')])
+t.footer_extra.append({'label': 'Track my job', 'type': 'link', 'href': '/track'})  # the Jobs module's page (Sprint 112)
 t.write()
 
 
@@ -388,6 +390,7 @@ t.page('assessment', 'Free assessment', [
 ])
 menu_items(t, [('Packages', 'packages'), ('How it works', 'how-it-works'), ('Business', 'business'), ('Service', 'service'), ('About', 'about'), ('Free assessment', 'assessment')])
 footer_links(t, [('Packages', 'packages'), ('FAQs', 'faqs'), ('Free assessment', 'assessment')])
+t.footer_extra.append({'label': 'Track my job', 'type': 'link', 'href': '/track'})  # the Jobs module's page (Sprint 112)
 t.write()
 
 if __name__ == '__main__':

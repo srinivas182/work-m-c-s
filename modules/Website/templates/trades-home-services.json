@@ -62,6 +62,11 @@
           "page": "booking"
         },
         {
+          "label": "Track my job",
+          "type": "link",
+          "href": "/track"
+        },
+        {
           "label": "Privacy policy",
           "type": "page",
           "page": "privacy"
