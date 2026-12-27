@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from './fixtures';
+import { latestEmailCode } from './support';
 
 async function expectAccessible(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -22,20 +23,6 @@ function latestCode(e164: string): string {
   ];
   const code = matches.at(-1)?.[1];
   if (!code) throw new Error(`No code logged for ${e164}`);
-  return code;
-}
-
-/** E2E mail goes to the log (MAIL_MAILER=log); the newest code emailed to this address (131). */
-function latestEmailCode(email: string): string {
-  const log = readFileSync('storage/logs/laravel.log', 'utf8');
-  let code: string | undefined;
-  for (let at = log.indexOf(email); at !== -1; at = log.indexOf(email, at + 1)) {
-    const near = log
-      .slice(Math.max(0, at - 600), at + 600)
-      .match(/Subject: (\d{6}) is your WURK code/);
-    if (near) code = near[1];
-  }
-  if (!code) throw new Error(`No code emailed to ${email}`);
   return code;
 }
 

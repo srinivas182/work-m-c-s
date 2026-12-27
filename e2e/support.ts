@@ -50,6 +50,20 @@ export function latestCode(e164: string): string {
   return code;
 }
 
+/** E2E mail goes to the log (MAIL_MAILER=log); the newest code emailed to this address (131). */
+export function latestEmailCode(email: string): string {
+  const log = readFileSync('storage/logs/laravel.log', 'utf8');
+  let code: string | undefined;
+  for (let at = log.indexOf(email); at !== -1; at = log.indexOf(email, at + 1)) {
+    const near = log
+      .slice(Math.max(0, at - 600), at + 600)
+      .match(/Subject: (\d{6}) is your WURK code/);
+    if (near) code = near[1];
+  }
+  if (!code) throw new Error(`No code emailed to ${email}`);
+  return code;
+}
+
 /** Signs up a new business on the Start trial and returns its handle, signed in as its owner. */
 export async function signUpBusiness(
   page: Page,
@@ -69,12 +83,20 @@ export async function signUpBusiness(
   // Sprint 27: You → Your business → Your look → Go live.
   await page.getByLabel(/^First name/).fill('Thandi');
   await page.getByLabel(/^Last name/).fill('Mokoena');
-  await page.getByLabel(/^Email or mobile number/).fill(`082${digits}`);
+  // 131: an email and a mobile number, each confirmed with its own code.
+  const email = `${handle}@example.com`;
+  await page.getByLabel(/^Email/).fill(email);
+  await page.getByLabel(/^Mobile number/).fill(`082${digits}`);
   await page.getByLabel(/^Choose a password/).fill('sunny days in durban');
-  await page.getByRole('button', { name: 'Send my code' }).click();
+  await page.getByRole('button', { name: 'Send my codes' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Check it’s you' })).toBeVisible();
   await page
-    .getByRole('group', { name: 'One-time code' })
+    .getByRole('group', { name: 'Email code' })
+    .getByRole('textbox')
+    .first()
+    .fill(latestEmailCode(email));
+  await page
+    .getByRole('group', { name: 'Mobile code' })
     .getByRole('textbox')
     .first()
     .fill(latestCode(e164));
