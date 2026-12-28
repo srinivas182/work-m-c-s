@@ -3,41 +3,58 @@
   "key": "law-firm",
   "name": "Law firm",
   "position": 1,
-  "description": "Signature editorial: a law firm — a full-screen photo with the practice areas along the bottom, how a first consultation works, fees explained, the attorneys and a consultation to book.",
+  "description": "A law firm: a numbered “What do you need help with?” index beside a full-height photo, practice areas, the first consultation, what to bring, fees, the attorneys and a secure document upload.",
   "definition": {
     "branding": {
-      "primary": "#1E2A47",
-      "secondary": "#B8923B",
-      "font_pairing": "classic",
+      "primary": "#5A1E2B",
+      "secondary": "#D8C3A5",
+      "font_pairing": "atelier",
       "corners": "square",
       "style": "luxury"
     },
     "menus": {
       "header": [
         {
-          "label": "Family law",
+          "label": "Practice areas",
           "type": "page",
-          "page": "family"
+          "page": "family",
+          "children": [
+            {
+              "label": "Family & divorce",
+              "type": "page",
+              "page": "family"
+            },
+            {
+              "label": "Property & transfers",
+              "type": "page",
+              "page": "property"
+            },
+            {
+              "label": "Wills & estates",
+              "type": "page",
+              "page": "estates"
+            },
+            {
+              "label": "Labour & employment",
+              "type": "page",
+              "page": "labour"
+            },
+            {
+              "label": "Business & contracts",
+              "type": "page",
+              "page": "business"
+            }
+          ]
         },
         {
-          "label": "Property",
+          "label": "Fees",
           "type": "page",
-          "page": "property"
+          "page": "fees"
         },
         {
-          "label": "Labour law",
+          "label": "Team",
           "type": "page",
-          "page": "labour"
-        },
-        {
-          "label": "Wills & estates",
-          "type": "page",
-          "page": "estates"
-        },
-        {
-          "label": "About",
-          "type": "page",
-          "page": "about"
+          "page": "team"
         },
         {
           "label": "FAQs",
@@ -47,14 +64,14 @@
       ],
       "footer": [
         {
-          "label": "FAQs",
+          "label": "Send documents",
           "type": "page",
-          "page": "faqs"
+          "page": "documents"
         },
         {
-          "label": "Consultation",
+          "label": "Book",
           "type": "page",
-          "page": "consult"
+          "page": "booking"
         },
         {
           "label": "Privacy policy",
@@ -79,8 +96,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Attorneys in Umhlanga,  — family law, conveyancing and labour law | {{business}}",
-        "seo_description": "Divorce and custody, property transfers, dismissals and estates. Clear advice and fixed fees from  attorneys.",
+        "seo_title": "Attorneys in Durban and  — {{business}}",
+        "seo_description": "Family, property, wills and estates, labour and business law. Plain-language advice, written fee estimates and secure document upload.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -90,10 +107,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
+                "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -101,44 +117,66 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
-                "heading": "Clear legal advice, when it matters most.",
-                "text": "Divorce and custody, property transfers, dismissals and estates — handled by attorneys who explain your options plainly and tell you what it will cost.",
+                "layout": "counsel",
+                "heading": "Clear legal advice, from the first conversation.",
+                "text": "Family, property, estates, labour and business law in Durban. We explain your options in plain language, tell you what it will cost, and then we act.",
                 "primaryLabel": "Book a consultation",
-                "primaryHref": "/consult",
-                "secondaryLabel": "Practice areas",
-                "secondaryHref": "/family",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
                     "text": "Family & divorce"
                   },
                   {
-                    "text": "Property & conveyancing"
+                    "text": "Property & transfers"
+                  },
+                  {
+                    "text": "Wills & estates"
                   },
                   {
                     "text": "Labour & employment"
+                  },
+                  {
+                    "text": "Business & contracts"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/law-firm/hero-1600.webp",
-                    "alt": "An attorney at his desk with the scales of justice"
+                    "src": "/images/templates/law-firm/robe-1600.webp",
+                    "alt": "An advocate in court dress"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Attorneys · Umhlanga, Durban"
+                "kicker": "Attorneys · Umhlanga, Durban",
+                "factsLabel": "What do you need help with?"
               }
             },
             {
-              "id": "promise",
-              "type": "Statement",
+              "id": "facts",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "kicker": "Our promise",
-                "text": "You’ll understand your options before you decide anything, you’ll know the likely cost before we start, and you’ll get an answer to every message within one working day.",
-                "signature": "",
-                "linkLabel": "About the firm",
-                "linkHref": "/about"
+                "heading": "Before you call",
+                "note": "",
+                "items": [
+                  {
+                    "value": "30 min",
+                    "label": "first consultation"
+                  },
+                  {
+                    "value": "48 hrs",
+                    "label": "to a written fee estimate"
+                  },
+                  {
+                    "value": "Online",
+                    "label": "or in Umhlanga"
+                  },
+                  {
+                    "value": "Secure",
+                    "label": "document upload"
+                  }
+                ]
               }
             },
             {
@@ -147,130 +185,139 @@
               "version": 1,
               "props": {
                 "kicker": "Practice areas",
-                "heading": "How we can help",
-                "intro": "",
+                "heading": "How we can help.",
+                "intro": "Tap an area to see what to expect, what to bring and how fees work.",
                 "items": [
                   {
                     "title": "Family & divorce",
-                    "text": "Divorce, custody, maintenance and protection orders.",
-                    "image": "/images/templates/law-firm/partners-1600.webp",
-                    "imageAlt": "Two attorneys discussing a matter",
+                    "text": "Divorce, maintenance, custody and parenting plans.",
+                    "image": "/images/templates/law-firm/listen-1600.webp",
+                    "imageAlt": "Taking notes while a client explains",
                     "price": 0,
                     "linkHref": "/family"
                   },
                   {
-                    "title": "Property & conveyancing",
-                    "text": "Transfers, bonds and sectional title.",
+                    "title": "Property & transfers",
+                    "text": "Transfers, bonds, leases and disputes.",
                     "image": "/images/templates/law-firm/documents-1600.webp",
                     "imageAlt": "Working through a client’s documents",
                     "price": 0,
                     "linkHref": "/property"
                   },
                   {
+                    "title": "Wills & estates",
+                    "text": "Wills, trusts and winding up an estate.",
+                    "image": "/images/templates/law-firm/notes-1600.webp",
+                    "imageAlt": "An attorney thinking through a client’s matter",
+                    "price": 0,
+                    "linkHref": "/estates"
+                  },
+                  {
                     "title": "Labour & employment",
-                    "text": "Dismissals, CCMA and contracts.",
+                    "text": "Dismissals, CCMA, contracts and policies.",
                     "image": "/images/templates/law-firm/court-1600.webp",
                     "imageAlt": "Two advocates preparing in court",
                     "price": 0,
                     "linkHref": "/labour"
+                  },
+                  {
+                    "title": "Business & contracts",
+                    "text": "Agreements, company matters and debt recovery.",
+                    "image": "/images/templates/law-firm/counsel-1600.webp",
+                    "imageAlt": "An attorney on a call outside the courts",
+                    "price": 0,
+                    "linkHref": "/business"
                   }
-                ]
+                ],
+                "layout": "mosaic"
               }
             },
             {
               "id": "first",
-              "type": "ImageText",
-              "version": 1,
-              "props": {
-                "heading": "Your first consultation",
-                "text": "Thirty minutes with an attorney, in our office or on video. Bring any documents you have; we’ll explain where you stand, what your options are and what each would cost — so you can decide with a clear head.",
-                "image": "/images/templates/law-firm/desk-1600.webp",
-                "imageAlt": "An attorney reviewing documents at her desk",
-                "imageSide": "left",
-                "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
-                "layout": "overlap",
-                "kicker": "Getting started",
-                "image2": "/images/templates/law-firm/statue-1600.webp",
-                "image2Alt": "A bronze Lady Justice statue"
-              }
-            },
-            {
-              "id": "fees",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Fees, explained",
-                "intro": "Most matters are quoted as a fixed fee or a capped estimate before we start.",
-                "note": "",
-                "items": [
-                  {
-                    "name": "First consultation",
-                    "description": "30 minutes, in person or video.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Uncontested divorce",
-                    "description": "With a signed settlement, from.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Will",
-                    "description": "Drafted and signed.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "CCMA representation",
-                    "description": "Per hearing, from.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Conveyancing",
-                    "description": "On the Law Society’s scale.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ],
-                "layout": "menu",
-                "kicker": "Fees",
-                "image": "/images/templates/law-firm/scales-1600.webp",
-                "imageAlt": "Golden scales of justice on a dark desk"
-              }
-            },
-            {
-              "id": "process",
               "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "How a matter runs",
+                "heading": "Your first consultation",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Consultation",
-                    "text": "Your options and their cost."
+                    "title": "Book",
+                    "text": "Online, by phone or WhatsApp — in person or on video."
                   },
                   {
-                    "title": "Mandate & quote",
-                    "text": "In writing, before work starts."
+                    "title": "Tell us",
+                    "text": "What happened, what you want, and your questions."
                   },
                   {
-                    "title": "Progress",
-                    "text": "Updates at every step, by email or WhatsApp."
+                    "title": "Your options",
+                    "text": "In plain language, with the risks."
                   },
                   {
-                    "title": "Resolution",
-                    "text": "Settled, transferred or decided."
+                    "title": "A fee estimate",
+                    "text": "In writing, within 48 hours."
                   }
                 ]
+              }
+            },
+            {
+              "id": "plain",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "Plain language, from day one",
+                "text": "Legal problems are stressful enough. We tell you where you stand, what it will cost and how long it takes — and we answer your messages.",
+                "image": "/images/templates/law-firm/consult-1600.webp",
+                "imageAlt": "An attorney listening to a client in a first consultation",
+                "imageSide": "right",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "layout": "overlap",
+                "kicker": "How we work",
+                "image2": "/images/templates/law-firm/desk-1600.webp",
+                "image2Alt": "An attorney reviewing documents at her desk"
+              }
+            },
+            {
+              "id": "bring",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What to bring to your consultation",
+                "intro": "You can also upload documents before we meet.",
+                "items": [
+                  {
+                    "icon": "check",
+                    "title": "Your ID",
+                    "text": "And the other person’s details, if there is one."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Letters & messages",
+                    "text": "Anything you’ve received or sent."
+                  },
+                  {
+                    "icon": "calendar",
+                    "title": "Dates",
+                    "text": "When things happened, roughly is fine."
+                  },
+                  {
+                    "icon": "star",
+                    "title": "Your questions",
+                    "text": "Write them down so nothing is missed."
+                  }
+                ],
+                "layout": "icons",
+                "kicker": "Be prepared"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "Our attorneys",
+                "intro": "Admitted attorneys who explain, and answer.",
+                "people": []
               }
             },
             {
@@ -281,20 +328,8 @@
                 "heading": "Clients say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "band",
+                "layout": "cards",
                 "kicker": "Reviews"
-              }
-            },
-            {
-              "id": "team",
-              "type": "Team",
-              "version": 1,
-              "props": {
-                "heading": "Our attorneys",
-                "intro": "Admitted attorneys with a combined 45 years in practice.",
-                "people": [],
-                "layout": "portraits",
-                "kicker": "Attorneys"
               }
             },
             {
@@ -302,26 +337,43 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Good to know",
                 "items": [
                   {
-                    "question": "Do you do legal aid?",
-                    "answer": "No, but we offer fixed fees and payment plans for many matters."
+                    "question": "What does a first consultation cost?",
+                    "answer": "We tell you the fee when you book — and it’s deducted if you instruct us."
                   },
                   {
                     "question": "Can we meet online?",
-                    "answer": "Yes — on video, anywhere in South Africa."
+                    "answer": "Yes, on video, anywhere in South Africa."
                   },
                   {
-                    "question": "Is the first consultation confidential?",
-                    "answer": "Completely, whether or not you instruct us."
+                    "question": "Do you do legal aid or contingency work?",
+                    "answer": "Ask us — some matters qualify, and we’ll tell you honestly."
                   }
                 ],
                 "layout": "split",
-                "kicker": "Good to know",
-                "intro": "Fees, online meetings and confidentiality.",
+                "kicker": "Questions",
+                "intro": "Fees, online meetings and contingency.",
                 "linkLabel": "All questions",
                 "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "book",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Start with one consultation.",
+                "text": "Thirty minutes to understand where you stand. Upload documents beforehand if you like.",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "layout": "photo",
+                "kicker": "Talk to an attorney",
+                "image": "/images/templates/law-firm/office-1600.webp",
+                "imageAlt": "An attorney talking a client through her options",
+                "secondaryLabel": "Send documents",
+                "secondaryHref": "/documents"
               }
             },
             {
@@ -330,7 +382,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
               }
             }
           ]
@@ -338,7 +390,7 @@
       },
       {
         "key": "family",
-        "title": "Family law",
+        "title": "Family & divorce",
         "slug": "family",
         "is_home": false,
         "seo_title": null,
@@ -352,10 +404,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
+                "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -363,72 +414,108 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
+                "layout": "counsel",
                 "heading": "Family & divorce",
-                "text": "Divorce, custody, maintenance and protection orders — handled with care.",
+                "text": "Divorce, maintenance and children — handled with care, and with your future in mind.",
                 "primaryLabel": "Book a consultation",
-                "primaryHref": "/consult",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Family & divorce"
+                    "text": "Divorce"
                   },
                   {
-                    "text": "Property & conveyancing"
+                    "text": "Maintenance"
                   },
                   {
-                    "text": "Labour & employment"
+                    "text": "Children"
+                  },
+                  {
+                    "text": "Protection orders"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/law-firm/partners-1600.webp",
-                    "alt": "Two attorneys discussing a matter"
+                    "src": "/images/templates/law-firm/listen-1600.webp",
+                    "alt": "Taking notes while a client explains"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "We help with"
               }
             },
             {
-              "id": "family",
+              "id": "help",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "We help with",
+                "heading": "How we help",
                 "intro": "",
                 "items": [
                   {
-                    "icon": "heart",
+                    "icon": "check",
                     "title": "Divorce",
-                    "text": "Contested and uncontested."
+                    "text": "Uncontested and contested."
                   },
                   {
-                    "icon": "smile",
-                    "title": "Custody & contact",
-                    "text": "Parenting plans that work."
-                  },
-                  {
-                    "icon": "wallet",
+                    "icon": "check",
                     "title": "Maintenance",
-                    "text": "For children and spouses."
+                    "text": "Claims, increases and enforcement."
                   },
                   {
-                    "icon": "shield",
+                    "icon": "check",
+                    "title": "Children",
+                    "text": "Custody, contact and parenting plans."
+                  },
+                  {
+                    "icon": "check",
                     "title": "Protection orders",
-                    "text": "Urgent, the same day."
+                    "text": "Urgent help when you need it."
                   }
                 ]
               }
             },
             {
-              "id": "mediation",
-              "type": "Text",
+              "id": "expect",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "Mediation first",
-                "text": "Where it’s safe, we suggest mediation before court. It’s faster, cheaper and kinder — especially for children — and our attorneys are accredited family mediators."
+                "heading": "What to expect",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Consultation",
+                    "text": "Your situation and options."
+                  },
+                  {
+                    "title": "Strategy",
+                    "text": "Settle or go to court — your choice."
+                  },
+                  {
+                    "title": "Papers",
+                    "text": "Drafted, served and filed."
+                  },
+                  {
+                    "title": "Outcome",
+                    "text": "A settlement or an order."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bring",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "What to bring",
+                "text": "Your ID, your marriage certificate, any court orders, and a list of income and expenses. If there are children, their birth certificates.",
+                "image": "/images/templates/law-firm/consult-1600.webp",
+                "imageAlt": "An attorney listening to a client in a first consultation",
+                "imageSide": "right",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking?service=Family%20%26%20divorce"
               }
             },
             {
@@ -437,7 +524,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
               }
             }
           ]
@@ -445,7 +532,7 @@
       },
       {
         "key": "property",
-        "title": "Property",
+        "title": "Property & transfers",
         "slug": "property",
         "is_home": false,
         "seo_title": null,
@@ -459,10 +546,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
+                "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -470,22 +556,25 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
-                "heading": "Property & conveyancing",
-                "text": "Transfers, bond registrations and sectional title — registered without surprises.",
+                "layout": "counsel",
+                "heading": "Property & transfers",
+                "text": "Transfers, bonds and leases — on time, with updates every week.",
                 "primaryLabel": "Book a consultation",
-                "primaryHref": "/consult",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Family & divorce"
+                    "text": "Transfers"
                   },
                   {
-                    "text": "Property & conveyancing"
+                    "text": "Bonds"
                   },
                   {
-                    "text": "Labour & employment"
+                    "text": "Leases"
+                  },
+                  {
+                    "text": "Disputes"
                   }
                 ],
                 "images": [
@@ -495,24 +584,56 @@
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "We help with"
               }
             },
             {
-              "id": "transfer",
-              "type": "Steps",
+              "id": "help",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "A property transfer",
+                "heading": "How we help",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Offer signed",
-                    "text": "We receive the instruction."
+                    "icon": "check",
+                    "title": "Transfers",
+                    "text": "Buying or selling, start to registration."
                   },
                   {
-                    "title": "Documents & clearances",
-                    "text": "Rates, levies and compliance."
+                    "icon": "check",
+                    "title": "Bonds",
+                    "text": "Registration and cancellation."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Leases",
+                    "text": "Drafted and checked."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Disputes",
+                    "text": "Evictions and defects."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "expect",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "What to expect",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Instruction",
+                    "text": "From the estate agent or you."
+                  },
+                  {
+                    "title": "Documents",
+                    "text": "FICA, rates and clearances."
                   },
                   {
                     "title": "Lodgement",
@@ -520,125 +641,23 @@
                   },
                   {
                     "title": "Registration",
-                    "text": "Usually 8 to 12 weeks."
+                    "text": "Keys and a final statement."
                   }
                 ]
               }
             },
             {
-              "id": "fees",
-              "type": "Text",
+              "id": "bring",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Transfer costs",
-                "text": "Conveyancing fees follow the Law Society’s guideline tariff, and transfer duty is set by SARS. We send a full cost estimate on the day we’re instructed."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "labour",
-        "title": "Labour law",
-        "slug": "labour",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
+                "heading": "What to bring",
+                "text": "Your ID, proof of address, the offer to purchase and your bond approval, if you have one.",
+                "image": "/images/templates/law-firm/consult-1600.webp",
+                "imageAlt": "An attorney listening to a client in a first consultation",
+                "imageSide": "right",
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
-                "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "editorial",
-                "heading": "Labour & employment",
-                "text": "Dismissals, CCMA cases and contracts — for employees and employers.",
-                "primaryLabel": "Book a consultation",
-                "primaryHref": "/consult",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [
-                  {
-                    "text": "Family & divorce"
-                  },
-                  {
-                    "text": "Property & conveyancing"
-                  },
-                  {
-                    "text": "Labour & employment"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/law-firm/court-1600.webp",
-                    "alt": "Two advocates preparing in court"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "labour",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "We help with",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "shield",
-                    "title": "Unfair dismissal",
-                    "text": "CCMA and Labour Court."
-                  },
-                  {
-                    "icon": "check",
-                    "title": "Disciplinary hearings",
-                    "text": "Chairing and representation."
-                  },
-                  {
-                    "icon": "message",
-                    "title": "Contracts & policies",
-                    "text": "Drafted and reviewed."
-                  },
-                  {
-                    "icon": "users",
-                    "title": "Retrenchments",
-                    "text": "Section 189 done properly."
-                  }
-                ]
-              }
-            },
-            {
-              "id": "time",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Time limits",
-                "text": "You have 30 days from a dismissal to refer it to the CCMA. If you’ve been dismissed, book a consultation now — don’t wait."
+                "buttonHref": "/booking?service=Property%20%26%20transfers"
               }
             },
             {
@@ -647,7 +666,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
               }
             }
           ]
@@ -669,10 +688,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
+                "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -680,74 +698,108 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
+                "layout": "counsel",
                 "heading": "Wills & estates",
-                "text": "Wills, estate administration and trusts.",
+                "text": "Your wishes in writing, and help for families when someone passes away.",
                 "primaryLabel": "Book a consultation",
-                "primaryHref": "/consult",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Family & divorce"
+                    "text": "Wills"
                   },
                   {
-                    "text": "Property & conveyancing"
+                    "text": "Trusts"
                   },
                   {
-                    "text": "Labour & employment"
+                    "text": "Winding up estates"
+                  },
+                  {
+                    "text": "Disputes"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/law-firm/robe-1600.webp",
-                    "alt": "An advocate in court dress"
+                    "src": "/images/templates/law-firm/notes-1600.webp",
+                    "alt": "An attorney thinking through a client’s matter"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "We help with"
               }
             },
             {
-              "id": "fees",
-              "type": "ServicesPrices",
+              "id": "help",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Fees",
+                "heading": "How we help",
                 "intro": "",
-                "note": "",
                 "items": [
                   {
-                    "name": "Simple will",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "check",
+                    "title": "Wills",
+                    "text": "Drafted and kept safe."
                   },
                   {
-                    "name": "Mirror wills for a couple",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "check",
+                    "title": "Trusts",
+                    "text": "Family and testamentary trusts."
                   },
                   {
-                    "name": "Estate administration",
-                    "description": "Per the tariff, capped.",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "icon": "check",
+                    "title": "Winding up estates",
+                    "text": "From reporting to final account."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Disputes",
+                    "text": "When a will is challenged."
                   }
                 ]
               }
             },
             {
-              "id": "keep",
-              "type": "Text",
+              "id": "expect",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "We keep your will safe",
-                "text": "Your signed will is kept in our strongroom at no charge, and we send you a copy. We’ll remind you to review it every five years, or when your family changes."
+                "heading": "What to expect",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Talk",
+                    "text": "What you have and who it’s for."
+                  },
+                  {
+                    "title": "Draft",
+                    "text": "Your will, in plain language."
+                  },
+                  {
+                    "title": "Sign",
+                    "text": "With witnesses, at our office."
+                  },
+                  {
+                    "title": "Safekeeping",
+                    "text": "We keep the original safe."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bring",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "What to bring",
+                "text": "Your ID, a list of what you own and owe, and the names of the people you want to look after things.",
+                "image": "/images/templates/law-firm/consult-1600.webp",
+                "imageAlt": "An attorney listening to a client in a first consultation",
+                "imageSide": "right",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking?service=Wills%20%26%20estates"
               }
             },
             {
@@ -756,16 +808,16 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
               }
             }
           ]
         }
       },
       {
-        "key": "about",
-        "title": "About",
-        "slug": "about",
+        "key": "labour",
+        "title": "Labour & employment",
+        "slug": "labour",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -778,10 +830,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
+                "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -789,95 +840,352 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
-                "heading": "About the firm",
-                "text": "Independent attorneys in Umhlanga since 2009.",
+                "layout": "counsel",
+                "heading": "Labour & employment",
+                "text": "For employees and employers — dismissals, the CCMA and contracts.",
                 "primaryLabel": "Book a consultation",
-                "primaryHref": "/consult",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
-                    "text": "Family & divorce"
+                    "text": "Unfair dismissal"
                   },
                   {
-                    "text": "Property & conveyancing"
+                    "text": "Disciplinary hearings"
                   },
                   {
-                    "text": "Labour & employment"
+                    "text": "Contracts & policies"
+                  },
+                  {
+                    "text": "Retrenchments"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/law-firm/flag-1600.webp",
-                    "alt": "An attorney at his desk in a book-lined office"
+                    "src": "/images/templates/law-firm/court-1600.webp",
+                    "alt": "Two advocates preparing in court"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "We help with"
               }
             },
             {
-              "id": "story",
-              "type": "Statement",
+              "id": "help",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "kicker": "Our story",
-                "text": "We started the firm to be the attorneys we wished our own families had found — clear, fair and on your side. Fifteen years later, most of our clients come from referrals.",
-                "signature": "Nokuthula Dube & Kevin Naidoo",
-                "linkLabel": "",
-                "linkHref": ""
-              }
-            },
-            {
-              "id": "accreditations",
-              "type": "Accreditations",
-              "version": 1,
-              "props": {
-                "heading": "Admitted",
+                "heading": "How we help",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Legal Practice Council",
-                    "logo": "",
-                    "detail": "All attorneys admitted and registered"
+                    "icon": "check",
+                    "title": "Unfair dismissal",
+                    "text": "At the CCMA and Labour Court."
                   },
                   {
-                    "name": "Conveyancers",
-                    "logo": "",
-                    "detail": "Admitted conveyancers"
+                    "icon": "check",
+                    "title": "Disciplinary hearings",
+                    "text": "Representation and chairing."
                   },
                   {
-                    "name": "Fidelity Fund",
-                    "logo": "",
-                    "detail": "Current certificate"
+                    "icon": "check",
+                    "title": "Contracts & policies",
+                    "text": "For employers."
+                  },
+                  {
+                    "icon": "check",
+                    "title": "Retrenchments",
+                    "text": "Done fairly and lawfully."
                   }
                 ]
               }
             },
             {
-              "id": "office",
-              "type": "Gallery",
+              "id": "expect",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "heading": "The firm",
+                "heading": "What to expect",
                 "intro": "",
+                "items": [
+                  {
+                    "title": "Consultation",
+                    "text": "Your case, and your chances."
+                  },
+                  {
+                    "title": "Papers",
+                    "text": "Referral or response."
+                  },
+                  {
+                    "title": "CCMA",
+                    "text": "Conciliation and arbitration."
+                  },
+                  {
+                    "title": "Outcome",
+                    "text": "Settlement or award."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bring",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "What to bring",
+                "text": "Your contract, payslips, any warnings or letters, and the dismissal letter if you have one.",
+                "image": "/images/templates/law-firm/consult-1600.webp",
+                "imageAlt": "An attorney listening to a client in a first consultation",
+                "imageSide": "right",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking?service=Labour%20%26%20employment"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "business",
+        "title": "Business & contracts",
+        "slug": "business",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "counsel",
+                "heading": "Business & contracts",
+                "text": "Agreements, company matters and getting paid what you’re owed.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
+                "facts": [
+                  {
+                    "text": "Contracts"
+                  },
+                  {
+                    "text": "Shareholders"
+                  },
+                  {
+                    "text": "Debt recovery"
+                  },
+                  {
+                    "text": "Compliance"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/law-firm/pipe-1600.webp",
-                    "alt": "Scales of justice on a lawyer’s desk"
+                    "src": "/images/templates/law-firm/counsel-1600.webp",
+                    "alt": "An attorney on a call outside the courts"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "We help with"
+              }
+            },
+            {
+              "id": "help",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "How we help",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "check",
+                    "title": "Contracts",
+                    "text": "Drafted, checked and negotiated."
                   },
                   {
-                    "src": "/images/templates/law-firm/statue-1600.webp",
-                    "alt": "A bronze Lady Justice statue"
+                    "icon": "check",
+                    "title": "Shareholders",
+                    "text": "Agreements and disputes."
                   },
                   {
-                    "src": "/images/templates/law-firm/deal-1600.webp",
-                    "alt": "Celebrating a settled matter with clients"
+                    "icon": "check",
+                    "title": "Debt recovery",
+                    "text": "Letters of demand to judgment."
                   },
                   {
-                    "src": "/images/templates/law-firm/robe-1600.webp",
-                    "alt": "An advocate in court dress"
+                    "icon": "check",
+                    "title": "Compliance",
+                    "text": "POPIA and consumer law."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "expect",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "What to expect",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Consultation",
+                    "text": "What you need and why."
+                  },
+                  {
+                    "title": "Quote",
+                    "text": "A fixed fee where we can."
+                  },
+                  {
+                    "title": "Draft",
+                    "text": "Clear terms, negotiated."
+                  },
+                  {
+                    "title": "Sign",
+                    "text": "And we keep a copy."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bring",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "What to bring",
+                "text": "Any existing agreements, your company documents and the correspondence so far.",
+                "image": "/images/templates/law-firm/consult-1600.webp",
+                "imageAlt": "An attorney listening to a client in a first consultation",
+                "imageSide": "right",
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking?service=Business%20%26%20contracts"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "fees",
+        "title": "Fees",
+        "slug": "fees",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "counsel",
+                "heading": "How our fees work",
+                "text": "A written estimate before we start, and fixed fees where we can.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
+                "facts": [
+                  {
+                    "text": "Family & divorce"
+                  },
+                  {
+                    "text": "Property & transfers"
+                  },
+                  {
+                    "text": "Wills & estates"
+                  },
+                  {
+                    "text": "Labour & employment"
+                  },
+                  {
+                    "text": "Business & contracts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/law-firm/office-1600.webp",
+                    "alt": "An attorney talking a client through her options"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need help with?"
+              }
+            },
+            {
+              "id": "fees",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Clear fees",
+                "text": "We tell you the consultation fee when you book. After it, you get a written fee estimate within 48 hours — a fixed fee for wills, transfers and many contracts, and an hourly estimate with a cap for litigation."
+              }
+            },
+            {
+              "id": "feeq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Fee questions",
+                "items": [
+                  {
+                    "question": "Do I pay a deposit?",
+                    "answer": "For litigation, yes — shown in your estimate."
+                  },
+                  {
+                    "question": "Can I pay in instalments?",
+                    "answer": "Ask us; we often agree a plan."
+                  },
+                  {
+                    "question": "Will costs change?",
+                    "answer": "Only after we’ve told you why, in writing."
                   }
                 ]
               }
@@ -888,7 +1196,223 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "team",
+        "title": "Our team",
+        "slug": "team",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "counsel",
+                "heading": "Our team",
+                "text": "Admitted attorneys, a conveyancer and a notary.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
+                "facts": [
+                  {
+                    "text": "Family & divorce"
+                  },
+                  {
+                    "text": "Property & transfers"
+                  },
+                  {
+                    "text": "Wills & estates"
+                  },
+                  {
+                    "text": "Labour & employment"
+                  },
+                  {
+                    "text": "Business & contracts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/law-firm/counsel-1600.webp",
+                    "alt": "An attorney on a call outside the courts"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need help with?"
+              }
+            },
+            {
+              "id": "team",
+              "type": "Team",
+              "version": 1,
+              "props": {
+                "heading": "The team",
+                "intro": "The people who’ll handle your matter.",
+                "people": []
+              }
+            },
+            {
+              "id": "office",
+              "type": "Gallery",
+              "version": 1,
+              "props": {
+                "heading": "Our offices",
+                "intro": "",
+                "images": [
+                  {
+                    "src": "/images/templates/law-firm/court-1600.webp",
+                    "alt": "Two advocates preparing in court"
+                  },
+                  {
+                    "src": "/images/templates/law-firm/consult-1600.webp",
+                    "alt": "An attorney listening to a client in a first consultation"
+                  },
+                  {
+                    "src": "/images/templates/law-firm/deal-1600.webp",
+                    "alt": "Celebrating a settled matter with clients"
+                  },
+                  {
+                    "src": "/images/templates/law-firm/notes-1600.webp",
+                    "alt": "An attorney thinking through a client’s matter"
+                  }
+                ],
+                "layout": "strip"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "documents",
+        "title": "Send documents",
+        "slug": "documents",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a consultation",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "counsel",
+                "heading": "Send us your documents",
+                "text": "Letters, contracts or court papers — sent safely, straight to your attorney.",
+                "primaryLabel": "Book a consultation",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
+                "facts": [
+                  {
+                    "text": "Sent only to your attorney"
+                  },
+                  {
+                    "text": "Photos or PDFs"
+                  },
+                  {
+                    "text": "We confirm we’ve received them"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/law-firm/notes-1600.webp",
+                    "alt": "An attorney thinking through a client’s matter"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Good to know"
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Send your documents",
+                "intro": "Attach photos or PDFs. Only your attorney sees them.",
+                "services": [
+                  {
+                    "name": "Family & divorce"
+                  },
+                  {
+                    "name": "Property & transfers"
+                  },
+                  {
+                    "name": "Wills & estates"
+                  },
+                  {
+                    "name": "Labour & employment"
+                  },
+                  {
+                    "name": "Business & contracts"
+                  }
+                ],
+                "detailsLabel": "Anything we should know?",
+                "submitLabel": "Send securely",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Your documents",
+                    "type": "file",
+                    "choices": "",
+                    "required": "yes"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "centered",
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
               }
             }
           ]
@@ -910,10 +1434,9 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
+                "buttonHref": "/booking",
                 "sticky": true,
-                "mobileBar": true,
-                "layout": "overlay"
+                "mobileBar": true
               }
             },
             {
@@ -921,32 +1444,39 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "editorial",
+                "layout": "counsel",
                 "heading": "FAQs",
-                "text": "Fees, consultations, online meetings and time limits.",
+                "text": "Fees, consultations, online meetings and confidentiality.",
                 "primaryLabel": "Book a consultation",
-                "primaryHref": "/consult",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "primaryHref": "/booking",
+                "secondaryLabel": "How our fees work",
+                "secondaryHref": "/fees",
                 "facts": [
                   {
                     "text": "Family & divorce"
                   },
                   {
-                    "text": "Property & conveyancing"
+                    "text": "Property & transfers"
+                  },
+                  {
+                    "text": "Wills & estates"
                   },
                   {
                     "text": "Labour & employment"
+                  },
+                  {
+                    "text": "Business & contracts"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/law-firm/phone-1600.webp",
-                    "alt": "An attorney on a call with a client"
+                    "src": "/images/templates/law-firm/desk-1600.webp",
+                    "alt": "An attorney reviewing documents at her desk"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need help with?"
               }
             },
             {
@@ -958,27 +1488,27 @@
                 "items": [
                   {
                     "question": "What does a consultation cost?",
-                    "answer": "R850 for 30 minutes."
+                    "answer": "We tell you when you book."
                   },
                   {
                     "question": "Can we meet online?",
-                    "answer": "Yes."
+                    "answer": "Yes, on video."
                   },
                   {
-                    "question": "Do you offer payment plans?",
-                    "answer": "For many matters, yes."
+                    "question": "Is what I tell you confidential?",
+                    "answer": "Yes — protected by attorney–client privilege."
                   },
                   {
-                    "question": "How quickly do you reply?",
-                    "answer": "Within one working day."
+                    "question": "How long will my matter take?",
+                    "answer": "We give you a realistic timeline in your fee estimate."
                   },
                   {
-                    "question": "Do you handle criminal matters?",
-                    "answer": "Bail and minor matters; we refer serious cases."
+                    "question": "Do you work outside Durban?",
+                    "answer": "Yes, across KwaZulu-Natal, and online."
                   },
                   {
-                    "question": "Which areas do you serve?",
-                    "answer": "All of KwaZulu-Natal, and online nationally."
+                    "question": "Can I pay in instalments?",
+                    "answer": "Often — ask us."
                   }
                 ]
               }
@@ -989,16 +1519,16 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
               }
             }
           ]
         }
       },
       {
-        "key": "consult",
-        "title": "Consultation",
-        "slug": "consult",
+        "key": "booking",
+        "title": "Book",
+        "slug": "booking",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -1011,7 +1541,7 @@
               "version": 1,
               "props": {
                 "buttonLabel": "Book a consultation",
-                "buttonHref": "/consult",
+                "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
               }
@@ -1023,7 +1553,7 @@
               "props": {
                 "mode": "appointments",
                 "heading": "Book a consultation",
-                "intro": "30 minutes with an attorney, in Umhlanga or on video.",
+                "intro": "Choose the matter and a time — in Umhlanga or on video.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -1034,8 +1564,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the firm",
-                "intro": "For urgent matters, call.",
+                "heading": "Contact us",
+                "intro": "Urgent? Call or WhatsApp.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -1048,7 +1578,7 @@
               "version": 1,
               "props": {
                 "layout": "centered",
-                "text": "Family, property, labour and estate law in Durban — practical advice from attorneys who explain things plainly."
+                "text": "Family, property, estates, labour and business law in Durban — practical advice from attorneys who explain things plainly."
               }
             }
           ]
@@ -1056,209 +1586,201 @@
       }
     ],
     "sample": {
-      "business": "Dube Naidoo Attorneys",
-      "place": "Durban",
+      "business": "Mokoena Dube Attorneys",
+      "place": "Umhlanga",
       "blocks": {
         "home:areas": {
           "items": [
             {
               "title": "Family & divorce",
-              "text": "Divorce, custody, maintenance and protection orders.",
-              "image": "/images/templates/law-firm/partners-1600.webp",
-              "imageAlt": "Two attorneys discussing a matter",
+              "text": "Divorce, maintenance, custody and parenting plans.",
+              "image": "/images/templates/law-firm/listen-1600.webp",
+              "imageAlt": "Taking notes while a client explains",
               "price": 0,
               "linkHref": "/family"
             },
             {
-              "title": "Property & conveyancing",
-              "text": "Transfers, bonds and sectional title.",
+              "title": "Property & transfers",
+              "text": "Transfers, bonds, leases and disputes.",
               "image": "/images/templates/law-firm/documents-1600.webp",
               "imageAlt": "Working through a client’s documents",
               "price": 0,
               "linkHref": "/property"
             },
             {
+              "title": "Wills & estates",
+              "text": "Wills, trusts and winding up an estate.",
+              "image": "/images/templates/law-firm/notes-1600.webp",
+              "imageAlt": "An attorney thinking through a client’s matter",
+              "price": 0,
+              "linkHref": "/estates"
+            },
+            {
               "title": "Labour & employment",
-              "text": "Dismissals, CCMA and contracts.",
+              "text": "Dismissals, CCMA, contracts and policies.",
               "image": "/images/templates/law-firm/court-1600.webp",
               "imageAlt": "Two advocates preparing in court",
               "price": 0,
               "linkHref": "/labour"
+            },
+            {
+              "title": "Business & contracts",
+              "text": "Agreements, company matters and debt recovery.",
+              "image": "/images/templates/law-firm/counsel-1600.webp",
+              "imageAlt": "An attorney on a call outside the courts",
+              "price": 0,
+              "linkHref": "/business"
             }
           ]
         },
-        "home:fees": {
-          "items": [
+        "home:team": {
+          "people": [
             {
-              "name": "First consultation",
-              "description": "30 minutes, in person or video.",
-              "duration": "",
-              "price": 85000,
-              "from": false
+              "name": "Lindiwe Mokoena",
+              "role": "Director · Family & estates",
+              "bio": "Twenty years in family law and estates.",
+              "photo": "/images/templates/law-firm/notes-1600.webp"
             },
             {
-              "name": "Uncontested divorce",
-              "description": "With a signed settlement, from.",
-              "duration": "",
-              "price": 950000,
-              "from": true
+              "name": "Sipho Dube",
+              "role": "Director · Property & business",
+              "bio": "Conveyancer and notary.",
+              "photo": "/images/templates/law-firm/documents-1600.webp"
             },
             {
-              "name": "Will",
-              "description": "Drafted and signed.",
-              "duration": "",
-              "price": 180000,
-              "from": false
-            },
-            {
-              "name": "CCMA representation",
-              "description": "Per hearing, from.",
-              "duration": "",
-              "price": 650000,
-              "from": true
-            },
-            {
-              "name": "Conveyancing",
-              "description": "On the Law Society’s scale.",
-              "duration": "",
-              "price": 0,
-              "from": false
+              "name": "Zinhle Ndlovu",
+              "role": "Associate · Labour",
+              "bio": "CCMA and Labour Court matters.",
+              "photo": "/images/templates/law-firm/robe-1600.webp"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "Ms Dube explained my divorce options in half an hour better than anyone had in a year.",
-              "name": "Client",
+              "quote": "They explained my divorce options so clearly that I finally slept that night.",
+              "name": "Nomsa K.",
               "detail": "Family law",
               "rating": 5
             },
             {
-              "quote": "Our transfer registered in seven weeks, with updates every step.",
-              "name": "The Govenders",
-              "detail": "Conveyancing",
+              "quote": "Our transfer went through on time and they kept us updated every week.",
+              "name": "The Govender family",
+              "detail": "Property transfer",
               "rating": 5
             },
             {
-              "quote": "They won my CCMA case and never made me feel small.",
-              "name": "Sipho N.",
-              "detail": "Unfair dismissal",
+              "quote": "Honest about my CCMA chances, and right.",
+              "name": "Bongani M.",
+              "detail": "Labour",
               "rating": 5
             }
           ],
           "real": "yes"
         },
-        "home:team": {
-          "people": [
-            {
-              "name": "Nokuthula Dube",
-              "role": "Director",
-              "bio": "Family law and divorce.",
-              "photo": "/images/templates/law-firm/desk-1600.webp"
-            },
-            {
-              "name": "Kevin Naidoo",
-              "role": "Director",
-              "bio": "Conveyancing and property.",
-              "photo": "/images/templates/law-firm/flag-1600.webp"
-            },
-            {
-              "name": "Thando Mkhize",
-              "role": "Associate",
-              "bio": "Labour law and the CCMA.",
-              "photo": "/images/templates/law-firm/phone-1600.webp"
-            }
-          ]
-        },
         "home:footer": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
-        },
-        "home:promise": {
-          "signature": "Nokuthula Dube, director"
         },
         "family:footer": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
         "property:footer": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "estates:footer": {
+          "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
+          "phone": "031 000 0040",
+          "whatsapp": "071 000 0040",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
         "labour:footer": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
-        "estates:fees": {
-          "items": [
+        "business:footer": {
+          "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
+          "phone": "031 000 0040",
+          "whatsapp": "071 000 0040",
+          "email": "consult@mokoenadube.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "fees:footer": {
+          "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
+          "phone": "031 000 0040",
+          "whatsapp": "071 000 0040",
+          "email": "consult@mokoenadube.co.za",
+          "hours": "Mon–Fri 08:00–17:00"
+        },
+        "team:team": {
+          "people": [
             {
-              "name": "Simple will",
-              "description": "",
-              "duration": "",
-              "price": 180000,
-              "from": false
+              "name": "Lindiwe Mokoena",
+              "role": "Director · Family & estates",
+              "bio": "Twenty years in family law and estates.",
+              "photo": "/images/templates/law-firm/notes-1600.webp"
             },
             {
-              "name": "Mirror wills for a couple",
-              "description": "",
-              "duration": "",
-              "price": 290000,
-              "from": false
+              "name": "Sipho Dube",
+              "role": "Director · Property & business",
+              "bio": "Conveyancer and notary.",
+              "photo": "/images/templates/law-firm/documents-1600.webp"
             },
             {
-              "name": "Estate administration",
-              "description": "Per the tariff, capped.",
-              "duration": "",
-              "price": 0,
-              "from": false
+              "name": "Zinhle Ndlovu",
+              "role": "Associate · Labour",
+              "bio": "CCMA and Labour Court matters.",
+              "photo": "/images/templates/law-firm/robe-1600.webp"
             }
           ]
         },
-        "estates:footer": {
+        "team:footer": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
-        "about:footer": {
+        "documents:footer": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
         "faqs:footer": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         },
-        "consult:contact": {
-          "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
-          "phone": "071 000 0040",
-          "whatsapp": "071 000 0040",
-          "email": ""
-        },
-        "consult:footer": {
+        "booking:contact": {
           "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
           "phone": "031 000 0040",
           "whatsapp": "071 000 0040",
-          "email": "consult@dubenaidoo.co.za",
+          "email": "consult@mokoenadube.co.za"
+        },
+        "booking:footer": {
+          "address": "8th Floor, 2 Ncondo Place, Umhlanga Ridge, Durban",
+          "phone": "031 000 0040",
+          "whatsapp": "071 000 0040",
+          "email": "consult@mokoenadube.co.za",
           "hours": "Mon–Fri 08:00–17:00"
         }
       }

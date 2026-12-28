@@ -3572,9 +3572,9 @@
     }
   },
   "law-firm": {
-    "hero": {
-      "shows": "An attorney at work (landscape)",
-      "search": "black lawyer desk scales of justice"
+    "robe": {
+      "shows": "Court dress (portrait)",
+      "search": "woman lawyer court dress portrait"
     },
     "desk": {
       "shows": "An attorney (portrait)",
@@ -3588,37 +3588,29 @@
       "shows": "In court (landscape)",
       "search": "female lawyers courtroom"
     },
-    "robe": {
-      "shows": "Court dress (portrait)",
-      "search": "woman lawyer court dress portrait"
-    },
-    "partners": {
-      "shows": "The partners (portrait)",
-      "search": "black woman colleague law firm justice scale"
-    },
-    "phone": {
-      "shows": "On a call (portrait)",
-      "search": "lawyer formal suit gavel netbook"
-    },
-    "flag": {
-      "shows": "In the office (portrait)",
-      "search": "attorney blue suit documents"
+    "counsel": {
+      "shows": "On the move (portrait)",
+      "search": "businessman formal attire phone outdoors"
     },
     "deal": {
       "shows": "A matter settled (portrait)",
       "search": "business professionals celebrate deal office"
     },
-    "scales": {
-      "shows": "The scales (landscape)",
-      "search": "scales of justice desk"
+    "consult": {
+      "shows": "A consultation (landscape)",
+      "search": "lawyer client consultation table"
     },
-    "statue": {
-      "shows": "Lady Justice (portrait)",
-      "search": "lady justice statue desk"
+    "listen": {
+      "shows": "Taking notes (landscape)",
+      "search": "consultant notes client table"
     },
-    "pipe": {
-      "shows": "On the desk (landscape)",
-      "search": "justice scales lawyer desk"
+    "notes": {
+      "shows": "Thinking it through (portrait)",
+      "search": "woman consultant thinking client"
+    },
+    "office": {
+      "shows": "Options explained (landscape)",
+      "search": "consultant explaining client table"
     }
   },
   "accounting-practice": {
@@ -3687,10 +3679,6 @@
     "laptop": {
       "shows": "Online application (landscape)",
       "search": "businessman suit documents laptop"
-    },
-    "dakar": {
-      "shows": "On the move (portrait)",
-      "search": "businessman formal attire phone outdoors"
     },
     "street": {
       "shows": "Partners (landscape)",

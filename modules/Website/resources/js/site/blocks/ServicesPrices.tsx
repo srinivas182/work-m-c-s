@@ -22,6 +22,8 @@ export interface ServicesPricesProps extends Record<string, unknown> {
   layout?: 'list' | 'menu' | 'columns' | 'board' | 'bookable';
   /** Sprint 133b (bookable look): where each service's “Book” goes; the service is chosen there (?service=). */
   bookHref?: string;
+  /** Sprint 135b (bookable look): the button's word — “Book” by default, “Order” for services you order. */
+  bookLabel?: string;
   kicker?: string;
   image?: string;
   imageAlt?: string;
@@ -87,10 +89,10 @@ function Bookable({ p, editing }: { p: ServicesPricesProps; editing: boolean }) 
                 </div>
                 <a
                   href={editing ? undefined : bookFor(href, item.name)}
-                  aria-label={`Book ${item.name}`}
+                  aria-label={`${p.bookLabel || 'Book'} ${item.name}`}
                   className="s-btn inline-flex min-h-11 shrink-0 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-5 text-sm font-semibold text-[var(--s-on-brand)]"
                 >
-                  Book
+                  {p.bookLabel || 'Book'}
                 </a>
               </li>
             ))}
@@ -272,6 +274,7 @@ export const ServicesPrices: BlockDefinition<ServicesPricesProps> = {
     image: { kind: 'image', label: 'Photo (menu card look)' },
     imageAlt: { kind: 'text', label: 'Describe the photo', max: 140 },
     bookHref: { kind: 'link', label: 'Book buttons go to (bookable look)' },
+    bookLabel: { kind: 'text', label: 'Button word (bookable look), e.g. Book or Order', max: 16 },
   },
   isEmpty: (p) => p.items.length === 0,
   defaults: {
