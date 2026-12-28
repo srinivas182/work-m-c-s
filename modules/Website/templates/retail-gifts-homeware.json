@@ -3,12 +3,12 @@
   "key": "retail-gifts-homeware",
   "name": "Gifts & homeware",
   "position": 3,
-  "description": "Signature halo: an online homeware and gift shop of African makers — three photos with the middle one arched, new in, baskets and ceramics, corporate gifts and hampers, the makers and delivery.",
+  "description": "A gifts and homeware shop: gifts by occasion on the first screen, bestsellers, the makers behind each piece, gift wrapping and nationwide delivery, and corporate gifts.",
   "definition": {
     "branding": {
-      "primary": "#0F5257",
-      "secondary": "#E07A5F",
-      "font_pairing": "editorial",
+      "primary": "#7C4A2D",
+      "secondary": "#E9C46A",
+      "font_pairing": "clean",
       "corners": "round",
       "style": "minimal"
     },
@@ -30,21 +30,31 @@
           "page": "ceramics"
         },
         {
-          "label": "Gifts & hampers",
-          "type": "page",
-          "page": "gifting"
-        },
-        {
-          "label": "Our makers",
+          "label": "Makers",
           "type": "page",
           "page": "makers"
+        },
+        {
+          "label": "Corporate",
+          "type": "page",
+          "page": "corporate"
+        },
+        {
+          "label": "Contact",
+          "type": "page",
+          "page": "contact"
         }
       ],
       "footer": [
         {
-          "label": "Delivery & returns",
+          "label": "Delivery",
           "type": "page",
           "page": "delivery"
+        },
+        {
+          "label": "FAQs",
+          "type": "page",
+          "page": "faqs"
         },
         {
           "label": "Contact",
@@ -74,8 +84,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Handmade African homeware and gifts — baskets, ceramics and beadwork",
-        "seo_description": "Handwoven baskets, ceramics and beadwork from African makers, gift-wrapped and delivered across South Africa.",
+        "seo_title": "Handmade South African gifts & homeware — {{business}}",
+        "seo_description": "Woven baskets, ceramics and beadwork from 40 makers. Free gift wrapping, delivered nationwide.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -84,7 +94,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop the collection",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
@@ -96,7 +106,7 @@
               "version": 1,
               "props": {
                 "text": "",
-                "linkLabel": "Shop now",
+                "linkLabel": "Shop gifts",
                 "linkHref": "/shop",
                 "starts": "",
                 "ends": ""
@@ -107,93 +117,86 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "halo",
-                "heading": "Beautiful things, made by hand.",
-                "text": "Baskets, ceramics and beadwork from makers in KwaZulu-Natal, Nigeria and The Gambia — for your home, or for someone you love.",
-                "primaryLabel": "Shop the collection",
+                "layout": "picker",
+                "heading": "Gifts with a story behind them.",
+                "text": "Woven baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape. Gift-wrapped and delivered nationwide.",
+                "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
                 "secondaryLabel": "Meet the makers",
                 "secondaryHref": "/makers",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/retail-gifts-homeware/plates-1600.webp",
-                    "alt": "Woven wall plates on an orange wall"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/lidded-1600.webp",
-                    "alt": "A pair of lidded woven baskets"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/ceramics-1600.webp",
-                    "alt": "Painted pottery stacked for sale"
+                    "src": "/images/templates/retail-gifts-homeware/africa-1600.webp",
+                    "alt": "A signature woven piece"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Handmade homeware & gifts"
+                "kicker": "Handmade in South Africa",
+                "factsLabel": "Shop by occasion"
               }
             },
             {
-              "id": "new",
+              "id": "best",
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "New in",
-                "intro": "One-of-a-kind pieces — when they’re gone, they’re gone.",
+                "heading": "Loved by our customers.",
+                "intro": "",
                 "category": "",
                 "limit": "up-to-6",
-                "layout": "shelf",
-                "kicker": "Shop",
-                "linkLabel": "Shop everything",
-                "linkHref": "/shop"
+                "layout": "feature",
+                "kicker": "Bestsellers"
               }
             },
             {
-              "id": "collections",
+              "id": "ways",
               "type": "ServiceCards",
               "version": 1,
               "props": {
-                "kicker": "Collections",
-                "heading": "For every room",
+                "kicker": "Find a gift",
+                "heading": "For every person on your list.",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Baskets & storage",
-                    "text": "Woven by hand from ilala palm and sisal.",
+                    "title": "For the home",
+                    "text": "Baskets, ceramics and wall plates.",
                     "image": "/images/templates/retail-gifts-homeware/bowls-1600.webp",
-                    "imageAlt": "Woven bowls in many colours",
+                    "imageAlt": "Woven bowls on a table",
                     "price": 0,
-                    "linkHref": "/baskets"
+                    "linkHref": "/shop?service=For%20the%20home"
                   },
                   {
-                    "title": "Ceramics",
-                    "text": "Bowls, vases and serving pieces.",
+                    "title": "Under R500",
+                    "text": "Thoughtful and affordable.",
                     "image": "/images/templates/retail-gifts-homeware/painted-1600.webp",
-                    "imageAlt": "Brightly painted pottery with patterns",
+                    "imageAlt": "Painted pots",
                     "price": 0,
-                    "linkHref": "/ceramics"
+                    "linkHref": "/shop?service=Gifts%20under%20R500"
                   },
                   {
-                    "title": "Gifts & hampers",
-                    "text": "Wrapped, carded and delivered.",
-                    "image": "/images/templates/retail-gifts-homeware/calabash-1600.webp",
-                    "imageAlt": "Calabashes and baskets on display",
+                    "title": "Plants & pots",
+                    "text": "Hand-thrown planters.",
+                    "image": "/images/templates/retail-gifts-homeware/planter-1600.webp",
+                    "imageAlt": "Potting plants in handmade planters",
                     "price": 0,
-                    "linkHref": "/gifting"
+                    "linkHref": "/shop?service=Plants%20%26%20pots"
                   }
-                ]
-              }
-            },
-            {
-              "id": "promise",
-              "type": "Statement",
-              "version": 1,
-              "props": {
-                "kicker": "Our promise",
-                "text": "We pay our makers before we sell a single piece, and we tell you who made what. Every purchase keeps a craft — and a family income — alive.",
-                "signature": "",
-                "linkLabel": "Meet the makers",
-                "linkHref": "/makers"
+                ],
+                "layout": "mosaic"
               }
             },
             {
@@ -201,17 +204,44 @@
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Meet the makers",
-                "text": "Our baskets come from women’s co-operatives in Hlabisa and weavers in Daura; our pots from family workshops near Abuja. Each piece carries a card with the maker’s name and village.",
-                "image": "/images/templates/retail-gifts-homeware/weaving-1600.webp",
-                "imageAlt": "Hands weaving a basket in Daura",
+                "heading": "Made by hand, paid fairly",
+                "text": "Every basket and bowl comes from a maker we know by name. We pay upfront and fairly, and each piece comes with a card telling you who made it and where.",
+                "image": "/images/templates/retail-gifts-homeware/weaver-1600.webp",
+                "imageAlt": "A maker with her baskets",
                 "imageSide": "left",
                 "buttonLabel": "Meet the makers",
                 "buttonHref": "/makers",
                 "layout": "overlap",
                 "kicker": "The makers",
-                "image2": "/images/templates/retail-gifts-homeware/potter-1600.webp",
-                "image2Alt": "A potter shaping clay pots at his stall"
+                "image2": "/images/templates/retail-gifts-homeware/weaving-1600.webp",
+                "image2Alt": "A weaver at work"
+              }
+            },
+            {
+              "id": "gift",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Gifting, made easy",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Choose",
+                    "text": "Online or in the shop."
+                  },
+                  {
+                    "title": "Add a message",
+                    "text": "Handwritten on a card."
+                  },
+                  {
+                    "title": "We wrap it",
+                    "text": "Free, in recycled paper."
+                  },
+                  {
+                    "title": "Delivered",
+                    "text": "Nationwide in 2–5 days."
+                  }
+                ]
               }
             },
             {
@@ -223,23 +253,42 @@
                 "intro": "",
                 "items": [
                   {
+                    "icon": "heart",
+                    "title": "Handmade",
+                    "text": "Every piece, by a maker we know."
+                  },
+                  {
                     "icon": "gift",
-                    "title": "Gift-wrapped",
-                    "text": "Every order, with a handwritten card."
+                    "title": "Free wrapping",
+                    "text": "With a handwritten card."
                   },
                   {
                     "icon": "truck",
-                    "title": "Free delivery",
-                    "text": "Over R750 in South Africa."
+                    "title": "Nationwide delivery",
+                    "text": "2–5 working days."
                   },
                   {
-                    "icon": "heart",
-                    "title": "Fairly made",
-                    "text": "Makers paid upfront, always."
+                    "icon": "star",
+                    "title": "One of a kind",
+                    "text": "Small differences are part of the charm."
                   }
                 ],
-                "layout": "numbered",
-                "kicker": "Good to know"
+                "layout": "icons",
+                "kicker": "Our promise"
+              }
+            },
+            {
+              "id": "corporate",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Corporate gifts with meaning",
+                "text": "Branded hampers and year-end gifts from 10 pieces — each with the maker’s story.",
+                "buttonLabel": "Ask about corporate gifts",
+                "buttonHref": "/corporate",
+                "kicker": "Corporate",
+                "image": "/images/templates/retail-gifts-homeware/market-1600.webp",
+                "imageAlt": "Baskets in natural colours"
               }
             },
             {
@@ -250,45 +299,52 @@
                 "heading": "Customers say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "spotlight",
+                "layout": "cards",
                 "kicker": "Reviews"
               }
             },
             {
-              "id": "home",
-              "type": "Gallery",
+              "id": "faq",
+              "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "From the workshops and markets",
-                "intro": "",
-                "images": [
+                "heading": "Good to know",
+                "items": [
                   {
-                    "src": "/images/templates/retail-gifts-homeware/market-1600.webp",
-                    "alt": "Rows of natural woven baskets"
+                    "question": "Do you deliver nationwide?",
+                    "answer": "Yes, in 2–5 working days."
                   },
                   {
-                    "src": "/images/templates/retail-gifts-homeware/pots-1600.webp",
-                    "alt": "Lidded baskets and pots in bright colours"
+                    "question": "Is gift wrapping free?",
+                    "answer": "Always, with a handwritten card."
                   },
                   {
-                    "src": "/images/templates/retail-gifts-homeware/weaver-1600.webp",
-                    "alt": "A basket weaver at his market stall"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/beadwork-1600.webp",
-                    "alt": "Beadwork in progress on white cloth"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/trays-1600.webp",
-                    "alt": "Round woven trays stacked at the market"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/weaving-1600.webp",
-                    "alt": "Hands weaving a basket in Daura"
+                    "question": "Can I visit the shop?",
+                    "answer": "Yes, on Florida Road."
                   }
                 ],
-                "layout": "editorial",
-                "kicker": "Gallery"
+                "layout": "split",
+                "kicker": "Questions",
+                "intro": "Delivery, wrapping and the shop.",
+                "linkLabel": "All questions",
+                "linkHref": "/faqs"
+              }
+            },
+            {
+              "id": "shop",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Find the perfect gift.",
+                "text": "Wrapped, carded and delivered nationwide.",
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "layout": "photo",
+                "kicker": "Shop",
+                "image": "/images/templates/retail-gifts-homeware/pots-1600.webp",
+                "imageAlt": "Lidded baskets",
+                "secondaryLabel": "Corporate gifts",
+                "secondaryHref": "/corporate"
               }
             },
             {
@@ -296,8 +352,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
               }
             }
           ]
@@ -318,7 +374,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop the collection",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
@@ -329,30 +385,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "halo",
-                "heading": "Shop everything",
-                "text": "Baskets, ceramics, beadwork and gifts — new pieces every week.",
-                "primaryLabel": "Shop the collection",
+                "layout": "picker",
+                "heading": "Shop",
+                "text": "Baskets, ceramics, beadwork and planters.",
+                "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
                 "images": [
                   {
                     "src": "/images/templates/retail-gifts-homeware/market-1600.webp",
-                    "alt": "Rows of natural woven baskets"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/africa-1600.webp",
-                    "alt": "A woven basket with a map of Africa"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/painted-1600.webp",
-                    "alt": "Brightly painted pottery with patterns"
+                    "alt": "Baskets in natural colours"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
               }
             },
             {
@@ -363,9 +425,8 @@
                 "heading": "Everything",
                 "intro": "",
                 "category": "",
-                "limit": "up-to-12",
-                "layout": "feature",
-                "kicker": "Shop"
+                "limit": "all",
+                "layout": "grid"
               }
             },
             {
@@ -373,8 +434,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
               }
             }
           ]
@@ -395,7 +456,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop the collection",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
@@ -406,30 +467,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "halo",
-                "heading": "Baskets & storage",
-                "text": "Ilala palm and sisal, woven by hand — each one a little different.",
-                "primaryLabel": "Shop baskets",
+                "layout": "picker",
+                "heading": "Baskets & weaving",
+                "text": "Ilala palm and grass, woven in KwaZulu-Natal.",
+                "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/retail-gifts-homeware/bowls-1600.webp",
-                    "alt": "Woven bowls in many colours"
-                  },
-                  {
                     "src": "/images/templates/retail-gifts-homeware/lidded-1600.webp",
-                    "alt": "A pair of lidded woven baskets"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/trays-1600.webp",
-                    "alt": "Round woven trays stacked at the market"
+                    "alt": "Lidded baskets in a row"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
               }
             },
             {
@@ -441,30 +508,32 @@
                 "intro": "",
                 "images": [
                   {
-                    "src": "/images/templates/retail-gifts-homeware/plates-1600.webp",
-                    "alt": "Woven wall plates on an orange wall"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/bowls-1600.webp",
-                    "alt": "Woven bowls in many colours"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/market-1600.webp",
-                    "alt": "Rows of natural woven baskets"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/trays-1600.webp",
-                    "alt": "Round woven trays stacked at the market"
+                    "src": "/images/templates/retail-gifts-homeware/lidded-1600.webp",
+                    "alt": "Lidded baskets in a row"
                   },
                   {
                     "src": "/images/templates/retail-gifts-homeware/pots-1600.webp",
-                    "alt": "Lidded baskets and pots in bright colours"
+                    "alt": "Lidded baskets"
                   },
                   {
-                    "src": "/images/templates/retail-gifts-homeware/lidded-1600.webp",
-                    "alt": "A pair of lidded woven baskets"
+                    "src": "/images/templates/retail-gifts-homeware/plates-1600.webp",
+                    "alt": "Woven wall plates in natural colours"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/bowls-1600.webp",
+                    "alt": "Woven bowls on a table"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/trays-1600.webp",
+                    "alt": "Woven trays"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/market-1600.webp",
+                    "alt": "Baskets in natural colours"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Woven"
               }
             },
             {
@@ -472,8 +541,8 @@
               "type": "Text",
               "version": 1,
               "props": {
-                "heading": "Caring for your basket",
-                "text": "Keep baskets out of direct sun and away from damp. Dust with a soft brush; if a basket gets wet, dry it in the shade. A light mist of water once a year keeps the fibres supple."
+                "heading": "Caring for baskets",
+                "text": "Keep out of direct sun and damp, dust with a dry brush, and they’ll last for generations."
               }
             },
             {
@@ -481,8 +550,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
               }
             }
           ]
@@ -503,7 +572,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop the collection",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
@@ -514,30 +583,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "halo",
+                "layout": "picker",
                 "heading": "Ceramics",
-                "text": "Hand-thrown and hand-painted bowls, vases and serving pieces.",
-                "primaryLabel": "Shop ceramics",
+                "text": "Hand-thrown bowls, planters and painted pots.",
+                "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/retail-gifts-homeware/painted-1600.webp",
-                    "alt": "Brightly painted pottery with patterns"
-                  },
-                  {
                     "src": "/images/templates/retail-gifts-homeware/ceramics-1600.webp",
-                    "alt": "Painted pottery stacked for sale"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/potter-1600.webp",
-                    "alt": "A potter shaping clay pots at his stall"
+                    "alt": "Handmade ceramics"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
               }
             },
             {
@@ -550,135 +625,31 @@
                 "images": [
                   {
                     "src": "/images/templates/retail-gifts-homeware/ceramics-1600.webp",
-                    "alt": "Painted pottery stacked for sale"
+                    "alt": "Handmade ceramics"
                   },
                   {
                     "src": "/images/templates/retail-gifts-homeware/painted-1600.webp",
-                    "alt": "Brightly painted pottery with patterns"
+                    "alt": "Painted pots"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/planter-1600.webp",
+                    "alt": "Potting plants in handmade planters"
+                  },
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/calabash-1600.webp",
+                    "alt": "Calabashes"
                   },
                   {
                     "src": "/images/templates/retail-gifts-homeware/potter-1600.webp",
-                    "alt": "A potter shaping clay pots at his stall"
+                    "alt": "A potter at the wheel"
                   },
                   {
-                    "src": "/images/templates/retail-gifts-homeware/calabash-1600.webp",
-                    "alt": "Calabashes and baskets on display"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "care",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Caring for your ceramics",
-                "text": "Our painted pieces are food-safe and dishwasher-safe on a gentle cycle, but they’ll last longest washed by hand."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "gifting",
-        "title": "Gifts & hampers",
-        "slug": "gifting",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Shop the collection",
-                "buttonHref": "/shop",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "halo",
-                "heading": "Gifts & corporate hampers",
-                "text": "Wrapped, carded and delivered — for one person or five hundred.",
-                "primaryLabel": "Ask for a quote",
-                "primaryHref": "/contact",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [],
-                "images": [
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/calabash-1600.webp",
-                    "alt": "Calabashes and baskets on display"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/beadwork-1600.webp",
-                    "alt": "Beadwork in progress on white cloth"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/lidded-1600.webp",
-                    "alt": "A pair of lidded woven baskets"
+                    "src": "/images/templates/retail-gifts-homeware/africa-1600.webp",
+                    "alt": "A signature woven piece"
                   }
                 ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "hampers",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Hampers",
-                "intro": "",
-                "items": [
-                  {
-                    "name": "Thank-you basket",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "A small woven basket\nRooibos & honey\nHandwritten card",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Order",
-                    "buttonHref": "/contact"
-                  },
-                  {
-                    "name": "Welcome home",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Lidded basket\nPainted bowl\nCandle",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Order",
-                    "buttonHref": "/contact"
-                  },
-                  {
-                    "name": "Corporate, from 20",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Your logo on the card\nDelivered to each address",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Ask for a quote",
-                    "buttonHref": "/contact"
-                  }
-                ]
+                "layout": "editorial",
+                "kicker": "Clay"
               }
             },
             {
@@ -686,8 +657,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
               }
             }
           ]
@@ -695,7 +666,7 @@
       },
       {
         "key": "makers",
-        "title": "Our makers",
+        "title": "Makers",
         "slug": "makers",
         "is_home": false,
         "seo_title": null,
@@ -708,7 +679,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop the collection",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
@@ -719,30 +690,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "halo",
-                "heading": "Our makers",
-                "text": "Co-operatives and family workshops in three countries.",
-                "primaryLabel": "Shop their work",
+                "layout": "picker",
+                "heading": "Meet the makers",
+                "text": "40 makers across KwaZulu-Natal and the Eastern Cape.",
+                "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/retail-gifts-homeware/weaving-1600.webp",
-                    "alt": "Hands weaving a basket in Daura"
-                  },
-                  {
                     "src": "/images/templates/retail-gifts-homeware/weaver-1600.webp",
-                    "alt": "A basket weaver at his market stall"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/potter-1600.webp",
-                    "alt": "A potter shaping clay pots at his stall"
+                    "alt": "A maker with her baskets"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
               }
             },
             {
@@ -750,47 +727,39 @@
               "type": "Statement",
               "version": 1,
               "props": {
-                "kicker": "Why makers come first",
-                "text": "When Imbali began, I bought baskets from my aunt’s co-operative in Hlabisa to sell to friends. Now we work with eleven groups — and every one is paid before their work goes on sale.",
-                "signature": "Zodwa Ngcobo, founder",
+                "kicker": "Our story",
+                "text": "We started buying baskets from three weavers in Hlabisa in 2016. Today we work with 40 makers, pay upfront, and tell their story with every piece we sell.",
+                "signature": "Zodwa & Ben, founders",
                 "linkLabel": "",
                 "linkHref": ""
               }
             },
             {
-              "id": "makers",
-              "type": "Gallery",
+              "id": "weaving",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "At work",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/weaving-1600.webp",
-                    "alt": "Hands weaving a basket in Daura"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/weaver-1600.webp",
-                    "alt": "A basket weaver at his market stall"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/potter-1600.webp",
-                    "alt": "A potter shaping clay pots at his stall"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/beadwork-1600.webp",
-                    "alt": "Beadwork in progress on white cloth"
-                  }
-                ]
+                "heading": "Weaving",
+                "text": "Ilala palm is harvested, dyed with natural colours and woven by hand — a large basket takes up to three weeks.",
+                "image": "/images/templates/retail-gifts-homeware/weaving-1600.webp",
+                "imageAlt": "A weaver at work",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
-              "id": "fair",
-              "type": "Text",
+              "id": "clay",
+              "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "How we work with makers",
-                "text": "We agree prices with each group before an order is made, pay half upfront and the rest on collection — never on consignment. Twice a year we visit every workshop, and we never ask a maker to cut their price to meet a sale."
+                "heading": "Clay",
+                "text": "Our potters throw and fire every bowl by hand, so no two are quite the same.",
+                "image": "/images/templates/retail-gifts-homeware/potter-1600.webp",
+                "imageAlt": "A potter at the wheel",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -798,8 +767,114 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "corporate",
+        "title": "Corporate gifts",
+        "slug": "corporate",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Corporate gifts",
+                "text": "Branded hampers and year-end gifts from 10 pieces.",
+                "primaryLabel": "Shop gifts",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/market-1600.webp",
+                    "alt": "Baskets in natural colours"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "How it works",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tell us",
+                    "text": "How many, your budget and the date."
+                  },
+                  {
+                    "title": "Choose",
+                    "text": "We suggest pieces and a card."
+                  },
+                  {
+                    "title": "Brand it",
+                    "text": "Your logo on the card and wrap."
+                  },
+                  {
+                    "title": "Delivered",
+                    "text": "To one office or to each person."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "order",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Ordering",
+                "text": "From 10 gifts. Allow three weeks for orders over 50. We invoice your company."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
               }
             }
           ]
@@ -807,7 +882,7 @@
       },
       {
         "key": "delivery",
-        "title": "Delivery & returns",
+        "title": "Delivery",
         "slug": "delivery",
         "is_home": false,
         "seo_title": null,
@@ -820,7 +895,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop the collection",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
@@ -831,30 +906,124 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "halo",
-                "heading": "Delivery & returns",
-                "text": "Free over R750, two to four days across South Africa.",
-                "primaryLabel": "Shop the collection",
+                "layout": "picker",
+                "heading": "Delivery & wrapping",
+                "text": "Gift-wrapped and delivered nationwide.",
+                "primaryLabel": "Shop gifts",
                 "primaryHref": "/shop",
                 "secondaryLabel": "",
                 "secondaryHref": "",
-                "facts": [],
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
                 "images": [
                   {
-                    "src": "/images/templates/retail-gifts-homeware/trays-1600.webp",
-                    "alt": "Round woven trays stacked at the market"
-                  },
-                  {
                     "src": "/images/templates/retail-gifts-homeware/pots-1600.webp",
-                    "alt": "Lidded baskets and pots in bright colours"
-                  },
-                  {
-                    "src": "/images/templates/retail-gifts-homeware/market-1600.webp",
-                    "alt": "Rows of natural woven baskets"
+                    "alt": "Lidded baskets"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
+              }
+            },
+            {
+              "id": "delivery",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Delivery",
+                "text": "Nationwide in 2–5 working days; free over R900. Durban orders can be collected from the shop."
+              }
+            },
+            {
+              "id": "wrap",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Gift wrapping",
+                "text": "Every order is wrapped in recycled paper with a handwritten card — free."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Shop gifts",
+                "buttonHref": "/shop",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "FAQs",
+                "text": "Delivery, wrapping, returns and corporate orders.",
+                "primaryLabel": "Shop gifts",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Gifts under R500"
+                  },
+                  {
+                    "text": "For her"
+                  },
+                  {
+                    "text": "For the home"
+                  },
+                  {
+                    "text": "Corporate gifts"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-gifts-homeware/beadwork-1600.webp",
+                    "alt": "Colourful beadwork"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
               }
             },
             {
@@ -865,28 +1034,28 @@
                 "heading": "Questions",
                 "items": [
                   {
-                    "question": "How long does delivery take?",
-                    "answer": "Two to four working days."
+                    "question": "How long is delivery?",
+                    "answer": "2–5 working days."
                   },
                   {
-                    "question": "Is delivery free?",
-                    "answer": "Over R750; otherwise R95."
+                    "question": "Is wrapping free?",
+                    "answer": "Yes, always."
                   },
                   {
-                    "question": "Can I return something?",
+                    "question": "Can I return a gift?",
                     "answer": "Within 14 days, unused."
                   },
                   {
-                    "question": "Do you ship overseas?",
-                    "answer": "Yes — ask us for a quote."
+                    "question": "Are pieces identical to the photos?",
+                    "answer": "Handmade, so each one is slightly different."
                   },
                   {
-                    "question": "Is everything gift-wrapped?",
-                    "answer": "Yes, with a handwritten card."
+                    "question": "Do you do corporate gifts?",
+                    "answer": "From 10 pieces."
                   },
                   {
                     "question": "Can I visit?",
-                    "answer": "The studio opens on Saturday mornings."
+                    "answer": "Yes, on Florida Road."
                   }
                 ]
               }
@@ -896,8 +1065,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
               }
             }
           ]
@@ -918,51 +1087,47 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Shop the collection",
+                "buttonLabel": "Shop gifts",
                 "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
               }
             },
             {
-              "id": "quote",
-              "type": "QuoteForm",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "Ask about gifts & hampers",
-                "intro": "Tell us how many, for whom and by when.",
-                "services": [
+                "layout": "picker",
+                "heading": "Visit or contact us",
+                "text": "Florida Road, Durban.",
+                "primaryLabel": "Shop gifts",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "name": "Personal gift"
+                    "text": "Gifts under R500"
                   },
                   {
-                    "name": "Corporate hampers"
+                    "text": "For her"
                   },
                   {
-                    "name": "Wedding favours"
+                    "text": "For the home"
                   },
                   {
-                    "name": "Something else"
+                    "text": "Corporate gifts"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Send",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
+                "images": [
                   {
-                    "label": "How many?",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Needed by",
-                    "type": "date",
-                    "choices": "",
-                    "required": "no"
+                    "src": "/images/templates/retail-gifts-homeware/africa-1600.webp",
+                    "alt": "A signature woven piece"
                   }
-                ]
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "Shop by occasion"
               }
             },
             {
@@ -970,8 +1135,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Visit the studio",
-                "intro": "Saturday mornings.",
+                "heading": "Contact",
+                "intro": "WhatsApp for gift advice and corporate orders.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -979,12 +1144,32 @@
               }
             },
             {
+              "id": "hours",
+              "type": "OpeningHours",
+              "version": 1,
+              "props": {
+                "heading": "Opening hours",
+                "note": "Public holidays: please check with us."
+              }
+            },
+            {
+              "id": "directions",
+              "type": "Directions",
+              "version": 1,
+              "props": {
+                "heading": "Find us",
+                "address": "",
+                "landmark": "Between the café and the bookshop on Florida Road",
+                "showMap": true
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "signature",
-                "text": "Baskets, ceramics, beadwork and gifts, handmade by African makers and delivered across South Africa."
+                "layout": "columns",
+                "text": "Handmade baskets, ceramics and throws from 40 makers across KwaZulu-Natal and the Eastern Cape — gift-wrapped and delivered nationwide."
               }
             }
           ]
@@ -992,253 +1177,261 @@
       }
     ],
     "sample": {
-      "business": "Imbali Home & Gifts",
+      "business": "Weave & Clay",
       "place": "Durban",
       "blocks": {
-        "home:new": {
+        "home:best": {
           "samples": [
             {
-              "name": "Woven wall plate set",
-              "price_cents": 89000,
-              "compare_at_cents": null,
-              "photo": "/images/templates/retail-gifts-homeware/plates-1600.webp"
-            },
-            {
-              "name": "Lidded storage basket",
-              "price_cents": 65000,
+              "name": "Ilala palm basket",
+              "price_cents": 54000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-gifts-homeware/lidded-1600.webp"
             },
             {
-              "name": "Painted serving bowl",
+              "name": "Terracotta planter set",
+              "price_cents": 65000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/planter-1600.webp"
+            },
+            {
+              "name": "Woven wall plate",
               "price_cents": 42000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-gifts-homeware/painted-1600.webp"
+              "photo": "/images/templates/retail-gifts-homeware/plates-1600.webp"
             },
             {
-              "name": "Africa map basket",
-              "price_cents": 98000,
-              "compare_at_cents": 115000,
-              "photo": "/images/templates/retail-gifts-homeware/africa-1600.webp"
+              "name": "Hand-thrown bowl",
+              "price_cents": 38000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/ceramics-1600.webp"
             },
             {
-              "name": "Beaded table runner",
-              "price_cents": 76000,
+              "name": "Beaded coasters, set of 4",
+              "price_cents": 26000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-gifts-homeware/beadwork-1600.webp"
             },
             {
-              "name": "Nesting trays, set of 3",
-              "price_cents": 59000,
+              "name": "Woven tray",
+              "price_cents": 48000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-gifts-homeware/trays-1600.webp"
             }
           ]
         },
-        "home:collections": {
+        "home:ways": {
           "items": [
             {
-              "title": "Baskets & storage",
-              "text": "Woven by hand from ilala palm and sisal.",
+              "title": "For the home",
+              "text": "Baskets, ceramics and wall plates.",
               "image": "/images/templates/retail-gifts-homeware/bowls-1600.webp",
-              "imageAlt": "Woven bowls in many colours",
-              "price": 29000,
-              "linkHref": "/baskets"
+              "imageAlt": "Woven bowls on a table",
+              "price": 0,
+              "linkHref": "/shop?service=For%20the%20home"
             },
             {
-              "title": "Ceramics",
-              "text": "Bowls, vases and serving pieces.",
+              "title": "Under R500",
+              "text": "Thoughtful and affordable.",
               "image": "/images/templates/retail-gifts-homeware/painted-1600.webp",
-              "imageAlt": "Brightly painted pottery with patterns",
-              "price": 22000,
-              "linkHref": "/ceramics"
+              "imageAlt": "Painted pots",
+              "price": 0,
+              "linkHref": "/shop?service=Gifts%20under%20R500"
             },
             {
-              "title": "Gifts & hampers",
-              "text": "Wrapped, carded and delivered.",
-              "image": "/images/templates/retail-gifts-homeware/calabash-1600.webp",
-              "imageAlt": "Calabashes and baskets on display",
-              "price": 45000,
-              "linkHref": "/gifting"
+              "title": "Plants & pots",
+              "text": "Hand-thrown planters.",
+              "image": "/images/templates/retail-gifts-homeware/planter-1600.webp",
+              "imageAlt": "Potting plants in handmade planters",
+              "price": 0,
+              "linkHref": "/shop?service=Plants%20%26%20pots"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "The basket arrived wrapped like a present, with the weaver’s name on a card. I cried a little.",
-              "name": "Jenna R.",
-              "detail": "Lidded storage basket",
+              "quote": "The basket was even more beautiful in person, and the card about the maker made the gift.",
+              "name": "Anita",
+              "detail": "Johannesburg",
               "rating": 5
             },
             {
-              "quote": "Our corporate year-end hampers were the talk of the office.",
-              "name": "Sizwe D.",
-              "detail": "Corporate gifts",
+              "quote": "Ordered on Monday, wrapped beautifully, delivered to Cape Town by Thursday.",
+              "name": "Siya",
+              "detail": "Cape Town",
               "rating": 5
             },
             {
-              "quote": "Ordered on Sunday, delivered in Cape Town on Wednesday.",
-              "name": "Amina P.",
-              "detail": "Painted bowls",
+              "quote": "Our year-end gifts were the talk of the office.",
+              "name": "Megan",
+              "detail": "Durban",
               "rating": 5
             }
           ],
           "real": "yes"
         },
         "home:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
-        },
-        "home:promise": {
-          "signature": "Zodwa Ngcobo, founder"
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
         },
         "shop:all": {
           "samples": [
             {
-              "name": "Woven wall plate set",
-              "price_cents": 89000,
-              "compare_at_cents": null,
-              "photo": "/images/templates/retail-gifts-homeware/plates-1600.webp"
-            },
-            {
-              "name": "Lidded storage basket",
-              "price_cents": 65000,
+              "name": "Ilala palm basket",
+              "price_cents": 54000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-gifts-homeware/lidded-1600.webp"
             },
             {
-              "name": "Painted serving bowl",
+              "name": "Terracotta planter set",
+              "price_cents": 65000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/planter-1600.webp"
+            },
+            {
+              "name": "Woven wall plate",
               "price_cents": 42000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-gifts-homeware/painted-1600.webp"
+              "photo": "/images/templates/retail-gifts-homeware/plates-1600.webp"
             },
             {
-              "name": "Africa map basket",
-              "price_cents": 98000,
-              "compare_at_cents": 115000,
-              "photo": "/images/templates/retail-gifts-homeware/africa-1600.webp"
+              "name": "Hand-thrown bowl",
+              "price_cents": 38000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/ceramics-1600.webp"
             },
             {
-              "name": "Beaded table runner",
-              "price_cents": 76000,
+              "name": "Beaded coasters, set of 4",
+              "price_cents": 26000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-gifts-homeware/beadwork-1600.webp"
             },
             {
-              "name": "Nesting trays, set of 3",
-              "price_cents": 59000,
+              "name": "Woven tray",
+              "price_cents": 48000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-gifts-homeware/trays-1600.webp"
             },
             {
               "name": "Calabash bowl",
-              "price_cents": 35000,
+              "price_cents": 32000,
               "compare_at_cents": null,
               "photo": "/images/templates/retail-gifts-homeware/calabash-1600.webp"
             },
             {
-              "name": "Market basket",
-              "price_cents": 48000,
+              "name": "Painted pot",
+              "price_cents": 45000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-gifts-homeware/market-1600.webp"
+              "photo": "/images/templates/retail-gifts-homeware/painted-1600.webp"
+            },
+            {
+              "name": "Lidded basket",
+              "price_cents": 59000,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-gifts-homeware/pots-1600.webp"
             }
           ]
         },
         "shop:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
         },
         "baskets:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
         },
         "ceramics:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
         },
-        "gifting:hampers": {
-          "items": [
+        "makers:footer": {
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
+        },
+        "corporate:footer": {
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
+        },
+        "delivery:footer": {
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
+        },
+        "faqs:footer": {
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
+        },
+        "contact:contact": {
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "email": ""
+        },
+        "contact:hours": {
+          "hours": [
             {
-              "name": "Thank-you basket",
-              "price": 45000,
-              "from": false,
-              "inclusions": "A small woven basket\nRooibos & honey\nHandwritten card",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Order",
-              "buttonHref": "/contact"
+              "opens": "09:00",
+              "closes": "17:00"
             },
             {
-              "name": "Welcome home",
-              "price": 95000,
-              "from": false,
-              "inclusions": "Lidded basket\nPainted bowl\nCandle",
-              "validUntil": "",
-              "highlight": true,
-              "buttonLabel": "Order",
-              "buttonHref": "/contact"
+              "opens": "09:00",
+              "closes": "17:00"
             },
             {
-              "name": "Corporate, from 20",
-              "price": 38000,
-              "from": false,
-              "inclusions": "Your logo on the card\nDelivered to each address",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Ask for a quote",
-              "buttonHref": "/contact"
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "opens": "09:00",
+              "closes": "14:00"
+            },
+            {
+              "opens": "",
+              "closes": ""
             }
           ]
         },
-        "gifting:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
-        },
-        "makers:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
-        },
-        "delivery:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
-        },
-        "contact:contact": {
-          "address": "8 Station Drive, Durban",
-          "phone": "071 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": ""
-        },
         "contact:footer": {
-          "address": "Online, with a studio at 8 Station Drive, Durban",
-          "phone": "031 000 0030",
-          "whatsapp": "071 000 0030",
-          "email": "hello@imbalihome.co.za",
-          "hours": "Orders every day\nStudio Sat 09:00–13:00"
+          "address": "Florida Road, Durban",
+          "phone": "031 000 0635",
+          "whatsapp": "086 000 0635",
+          "instagram": "weaveandclay",
+          "hours": "Mon–Fri 09:00–17:00\nSat 09:00–14:00"
         },
         "home:promo": {
-          "text": "Free delivery over R750 — and every order gift-wrapped with a handwritten card."
+          "text": "Free gift wrapping on every order — and a handwritten card."
         }
       }
     }

@@ -1,13 +1,13 @@
 {
   "category": "retail",
   "key": "retail-general-store",
-  "name": "General dealer",
+  "name": "Corner shop & grocer",
   "position": 2,
-  "description": "Signature aisles: a general dealer — “Shop by aisle” from the first screen, groceries, building and hardware, household, farm and garden, airtime and services, and the store’s hours.",
+  "description": "A corner shop and grocer that delivers: aisle choices on the first screen, this week’s specials, how WhatsApp orders work, airtime and prepaid electricity, the delivery area and opening hours.",
   "definition": {
     "branding": {
-      "primary": "#9A3412",
-      "secondary": "#FCD34D",
+      "primary": "#B91C1C",
+      "secondary": "#FACC15",
       "font_pairing": "bold",
       "corners": "round",
       "style": "bold"
@@ -15,46 +15,56 @@
     "menus": {
       "header": [
         {
-          "label": "Groceries",
+          "label": "Shop",
           "type": "page",
-          "page": "groceries"
+          "page": "shop"
         },
         {
-          "label": "Building & hardware",
+          "label": "Specials",
           "type": "page",
-          "page": "hardware"
+          "page": "specials"
         },
         {
-          "label": "Household",
+          "label": "How to order",
           "type": "page",
-          "page": "household"
+          "page": "order"
         },
         {
-          "label": "Farm & garden",
+          "label": "Delivery",
           "type": "page",
-          "page": "farm"
+          "page": "delivery"
         },
         {
-          "label": "Services",
+          "label": "Airtime & electricity",
           "type": "page",
-          "page": "services"
+          "page": "prepaid"
         },
         {
-          "label": "About",
+          "label": "Visit",
           "type": "page",
-          "page": "about"
+          "page": "visit"
         }
       ],
       "footer": [
         {
-          "label": "Visit & order",
+          "label": "About",
           "type": "page",
-          "page": "visit"
+          "page": "about"
         },
         {
-          "label": "Services",
+          "label": "FAQs",
           "type": "page",
-          "page": "services"
+          "page": "faqs"
+        },
+        {
+          "label": "Delivery",
+          "type": "page",
+          "page": "delivery"
+        },
+        {
+          "label": "Visit",
+          "type": "page",
+          "page": "visit"
         },
         {
           "label": "Privacy policy",
@@ -79,8 +89,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "General dealer — groceries, building supplies, farm and household | {{business}}",
-        "seo_description": "Groceries and bulk, cement and hardware, seed and fertiliser, airtime and electricity. Same-day delivery within 20 km.",
+        "seo_title": "Corner shop & grocery delivery — {{business}}",
+        "seo_description": "Groceries delivered in about an hour, airtime and prepaid electricity, open every day 06:00–21:00.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -89,8 +99,8 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
               }
@@ -101,8 +111,8 @@
               "version": 1,
               "props": {
                 "text": "",
-                "linkLabel": "See specials",
-                "linkHref": "/groceries",
+                "linkLabel": "Start my order",
+                "linkHref": "/shop",
                 "starts": "",
                 "ends": ""
               }
@@ -112,76 +122,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "chooser",
-                "heading": "Everything for home, farm and build — under one roof.",
-                "text": "Groceries and bulk buys, cement and roofing, seed and fertiliser, airtime and electricity — and we deliver within 20 km.",
-                "primaryLabel": "WhatsApp an order",
-                "primaryHref": "/visit",
-                "secondaryLabel": "See our aisles",
-                "secondaryHref": "/groceries",
+                "layout": "picker",
+                "heading": "Your groceries, delivered in an hour.",
+                "text": "Bread, milk, airtime, electricity and the full week’s shop — from your corner shop, to your door.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "WhatsApp a list",
+                "secondaryHref": "/order",
                 "facts": [
                   {
-                    "text": "Groceries & bulk"
+                    "text": "Bread & dairy"
                   },
                   {
-                    "text": "Building & hardware"
+                    "text": "Meat"
                   },
                   {
-                    "text": "Farm & garden"
+                    "text": "Fruit & veg"
+                  },
+                  {
+                    "text": "Airtime & electricity"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/retail-general-store/hero-1600.webp",
-                    "alt": "The owner standing in his well-stocked store"
+                    "alt": "The owner smiling behind the counter of her shop"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "General dealer · Bushbuckridge",
-                "factsLabel": "Shop by aisle"
-              }
-            },
-            {
-              "id": "services",
-              "type": "FeatureGrid",
-              "version": 1,
-              "props": {
-                "heading": "More than a shop",
-                "intro": "",
-                "items": [
-                  {
-                    "icon": "phone",
-                    "title": "Airtime & data",
-                    "text": "All networks, any amount."
-                  },
-                  {
-                    "icon": "home",
-                    "title": "Prepaid electricity",
-                    "text": "Eskom and municipal."
-                  },
-                  {
-                    "icon": "wallet",
-                    "title": "Send & receive money",
-                    "text": "Money transfers and grant collections."
-                  },
-                  {
-                    "icon": "truck",
-                    "title": "Parcel pick-up",
-                    "text": "Collect your online orders here."
-                  },
-                  {
-                    "icon": "calendar",
-                    "title": "Lay-bys",
-                    "text": "Pay over three months."
-                  },
-                  {
-                    "icon": "car",
-                    "title": "Local delivery",
-                    "text": "Within 20 km, from R50."
-                  }
-                ],
-                "layout": "numbered",
-                "kicker": "Services"
+                "kicker": "Open every day · deliveries until 19:00",
+                "factsLabel": "What do you need?"
               }
             },
             {
@@ -189,14 +159,62 @@
               "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "This month’s specials",
-                "intro": "Prices valid until month-end, while stock lasts.",
+                "heading": "This week’s specials.",
+                "intro": "Tap to add. Send your order when you’re ready.",
                 "category": "",
                 "limit": "up-to-6",
-                "layout": "shelf",
-                "kicker": "Specials",
-                "linkLabel": "All groceries",
-                "linkHref": "/groceries"
+                "layout": "grid",
+                "kicker": "Specials"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Order in three steps",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Tap what you need",
+                    "text": "Or write a list."
+                  },
+                  {
+                    "title": "Send it on WhatsApp",
+                    "text": "We confirm the total."
+                  },
+                  {
+                    "title": "Pay at the door",
+                    "text": "Cash or card when it arrives."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "facts",
+              "type": "Stats",
+              "version": 1,
+              "props": {
+                "heading": "Good to know",
+                "note": "",
+                "items": [
+                  {
+                    "value": "1 hour",
+                    "label": "delivery, most orders"
+                  },
+                  {
+                    "value": "3 km",
+                    "label": "delivery area"
+                  },
+                  {
+                    "value": "24/7",
+                    "label": "airtime & electricity"
+                  },
+                  {
+                    "value": "06–21",
+                    "label": "open every day"
+                  }
+                ]
               }
             },
             {
@@ -204,65 +222,66 @@
               "type": "ServiceCards",
               "version": 1,
               "props": {
-                "kicker": "Aisles",
-                "heading": "What we stock",
-                "intro": "If we don’t have it, we’ll order it — usually by Friday.",
+                "kicker": "In the shop",
+                "heading": "Everything for the week.",
+                "intro": "",
                 "items": [
                   {
-                    "title": "Groceries & bulk",
-                    "text": "Staples by the bag and by the case.",
+                    "title": "Groceries",
+                    "text": "Maize meal, rice, oil, tins and spices.",
+                    "image": "/images/templates/retail-general-store/pantry-1600.webp",
+                    "imageAlt": "The grocery aisle",
+                    "price": 0,
+                    "linkHref": "/shop?service=Groceries"
+                  },
+                  {
+                    "title": "Fresh",
+                    "text": "Bread, milk, meat, fruit and veg.",
                     "image": "/images/templates/retail-general-store/shopper-1600.webp",
-                    "imageAlt": "A customer choosing groceries",
+                    "imageAlt": "A shopper choosing groceries",
                     "price": 0,
-                    "linkHref": "/groceries"
+                    "linkHref": "/shop?service=Fresh"
                   },
                   {
-                    "title": "Building & hardware",
-                    "text": "Cement, roofing, plumbing and tools.",
-                    "image": "/images/templates/retail-general-store/plumbing-1600.webp",
-                    "imageAlt": "Taps, fittings and plumbing tools",
+                    "title": "Household",
+                    "text": "Cleaning, toiletries and paraffin.",
+                    "image": "/images/templates/retail-general-store/household-1600.webp",
+                    "imageAlt": "Cleaning and household goods",
                     "price": 0,
-                    "linkHref": "/hardware"
-                  },
-                  {
-                    "title": "Farm & garden",
-                    "text": "Seed, fertiliser, feed and tools.",
-                    "image": "/images/templates/retail-general-store/garden-1600.webp",
-                    "imageAlt": "Spades, forks and rakes outside the shop",
-                    "price": 0,
-                    "linkHref": "/farm"
+                    "linkHref": "/shop?service=Household"
                   }
-                ]
+                ],
+                "layout": "mosaic"
               }
             },
             {
-              "id": "promise",
-              "type": "Statement",
-              "version": 1,
-              "props": {
-                "kicker": "Since 1998",
-                "text": "My father opened this shop with one shelf and a paraffin pump. We still know most customers by name — and we still give credit to the families who’ve shopped here for twenty years.",
-                "signature": "",
-                "linkLabel": "Our story",
-                "linkHref": "/about"
-              }
-            },
-            {
-              "id": "delivery",
+              "id": "airtime",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "Delivered to your door",
-                "text": "WhatsApp your list before 12:00 and we’ll deliver the same afternoon within 20 km — building materials on the bakkie, groceries on the bike. Pay with cash, card or EFT on delivery.",
-                "image": "/images/templates/retail-general-store/delivery-1600.webp",
-                "imageAlt": "A motorbike ready for local deliveries",
+                "heading": "Airtime, data & electricity",
+                "text": "Buy prepaid electricity, airtime and data at the counter or by WhatsApp — any time we’re open, for any network.",
+                "image": "/images/templates/retail-general-store/counter-1600.webp",
+                "imageAlt": "The counter with sweets and airtime",
                 "imageSide": "left",
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
+                "buttonLabel": "How to order",
+                "buttonHref": "/order",
                 "layout": "overlap",
-                "kicker": "Delivery",
-                "image2": "/images/templates/retail-general-store/counter-1600.webp",
-                "image2Alt": "Our shop assistant leaning on the counter"
+                "kicker": "Prepaid",
+                "image2": "/images/templates/retail-general-store/clipboard-1600.webp",
+                "image2Alt": "Checking stock with a clipboard"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Where we deliver",
+                "intro": "Within 3 km of the shop.",
+                "areas": [],
+                "note": "R15 delivery, free over R300.",
+                "mapQuery": ""
               }
             },
             {
@@ -270,38 +289,11 @@
               "type": "Testimonials",
               "version": 1,
               "props": {
-                "heading": "Customers say",
+                "heading": "Neighbours say",
                 "items": [],
                 "real": "not-yet",
-                "layout": "spotlight",
+                "layout": "cards",
                 "kicker": "Reviews"
-              }
-            },
-            {
-              "id": "faq",
-              "type": "Faq",
-              "version": 1,
-              "props": {
-                "heading": "Questions",
-                "items": [
-                  {
-                    "question": "Do you deliver?",
-                    "answer": "Within 20 km, the same afternoon if you order before 12:00."
-                  },
-                  {
-                    "question": "Can I order something you don’t stock?",
-                    "answer": "Yes — most special orders arrive by Friday."
-                  },
-                  {
-                    "question": "Do you take card?",
-                    "answer": "Cash, card, EFT and SnapScan."
-                  }
-                ],
-                "layout": "split",
-                "kicker": "Good to know",
-                "intro": "Delivery, orders and payment.",
-                "linkLabel": "Visit & contact",
-                "linkHref": "/visit"
               }
             },
             {
@@ -309,32 +301,49 @@
               "type": "OpeningHours",
               "version": 1,
               "props": {
-                "heading": "On Main Road, next to the taxi rank",
+                "heading": "Pop in any day",
                 "note": "Public holidays: please check with us.",
                 "layout": "visit",
-                "kicker": "Visit us",
-                "image": "/images/templates/retail-general-store/busy-1600.webp",
-                "imageAlt": "Customers outside the shop on a busy morning",
+                "kicker": "Visit",
+                "image": "/images/templates/retail-general-store/aisle-1600.webp",
+                "imageAlt": "A trolley in a long, bright aisle",
                 "linkLabel": "Get directions",
                 "linkHref": "/visit"
               }
             },
             {
+              "id": "order",
+              "type": "CallToAction",
+              "version": 1,
+              "props": {
+                "heading": "Hungry? Out of bread?",
+                "text": "Order now — it’s usually at your door within an hour.",
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
+                "layout": "photo",
+                "kicker": "Order now",
+                "image": "/images/templates/retail-general-store/delivery-1600.webp",
+                "imageAlt": "A delivery on its way",
+                "secondaryLabel": "WhatsApp a list",
+                "secondaryHref": "/order"
+              }
+            },
+            {
               "id": "footer",
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
               }
             }
           ]
         }
       },
       {
-        "key": "groceries",
-        "title": "Groceries",
-        "slug": "groceries",
+        "key": "shop",
+        "title": "Shop",
+        "slug": "shop",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -346,8 +355,8 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
               }
@@ -357,342 +366,48 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "chooser",
-                "heading": "Groceries & bulk",
-                "text": "Staples by the bag and by the case — for the house, the spaza and the stokvel.",
-                "primaryLabel": "WhatsApp an order",
-                "primaryHref": "/visit",
-                "secondaryLabel": "See our aisles",
-                "secondaryHref": "/groceries",
+                "layout": "picker",
+                "heading": "Shop",
+                "text": "Tap to add — pay cash or card at the door.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Groceries & bulk"
+                    "text": "Bread & dairy"
                   },
                   {
-                    "text": "Building & hardware"
+                    "text": "Meat"
                   },
                   {
-                    "text": "Farm & garden"
+                    "text": "Fruit & veg"
+                  },
+                  {
+                    "text": "Airtime & electricity"
                   }
                 ],
                 "images": [
-                  {
-                    "src": "/images/templates/retail-general-store/pantry-1600.webp",
-                    "alt": "Wooden shelves stacked with groceries"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}",
-                "factsLabel": "Shop by aisle"
-              }
-            },
-            {
-              "id": "staples",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Everyday prices",
-                "intro": "",
-                "note": "Stokvel and bulk orders: ask for a quote.",
-                "items": [
-                  {
-                    "name": "Maize meal",
-                    "description": "12.5 kg",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Rice",
-                    "description": "10 kg",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Sugar",
-                    "description": "10 kg",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Cooking oil",
-                    "description": "5 L",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Flour",
-                    "description": "12.5 kg",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Tinned fish, case",
-                    "description": "24 tins",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "stokvel",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Stokvel orders",
-                "text": "Send us your group’s list in November and we’ll hold December prices, pack each member’s share separately and deliver on the day you choose."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "hardware",
-        "title": "Building & hardware",
-        "slug": "hardware",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "chooser",
-                "heading": "Building & hardware",
-                "text": "Cement, bricks, roofing, plumbing, paint and tools — delivered to site.",
-                "primaryLabel": "WhatsApp an order",
-                "primaryHref": "/visit",
-                "secondaryLabel": "See our aisles",
-                "secondaryHref": "/groceries",
-                "facts": [
-                  {
-                    "text": "Groceries & bulk"
-                  },
-                  {
-                    "text": "Building & hardware"
-                  },
-                  {
-                    "text": "Farm & garden"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/retail-general-store/plumbing-1600.webp",
-                    "alt": "Taps, fittings and plumbing tools"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}",
-                "factsLabel": "Shop by aisle"
-              }
-            },
-            {
-              "id": "build",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Building materials",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Cement",
-                    "description": "25 kg bag",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "River sand",
-                    "description": "per cube",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "IBR roof sheet",
-                    "description": "3 m",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Bricks",
-                    "description": "per 1,000",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "PVC pipe",
-                    "description": "50 mm, 6 m",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Paint",
-                    "description": "20 L",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "tools",
-              "type": "Gallery",
-              "version": 1,
-              "props": {
-                "heading": "Tools & fittings",
-                "intro": "",
-                "images": [
-                  {
-                    "src": "/images/templates/retail-general-store/tools-1600.webp",
-                    "alt": "Pliers, screwdrivers and spanners on the wall"
-                  },
-                  {
-                    "src": "/images/templates/retail-general-store/plumbing-1600.webp",
-                    "alt": "Taps, fittings and plumbing tools"
-                  },
-                  {
-                    "src": "/images/templates/retail-general-store/household-1600.webp",
-                    "alt": "Buckets, brooms and cleaning supplies"
-                  },
                   {
                     "src": "/images/templates/retail-general-store/shelves-1600.webp",
-                    "alt": "Shelves of goods behind the counter"
-                  }
-                ]
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "household",
-        "title": "Household",
-        "slug": "household",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "chooser",
-                "heading": "Household",
-                "text": "Cleaning, kitchen, bedding and small appliances — with lay-bys.",
-                "primaryLabel": "WhatsApp an order",
-                "primaryHref": "/visit",
-                "secondaryLabel": "See our aisles",
-                "secondaryHref": "/groceries",
-                "facts": [
-                  {
-                    "text": "Groceries & bulk"
-                  },
-                  {
-                    "text": "Building & hardware"
-                  },
-                  {
-                    "text": "Farm & garden"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/retail-general-store/household-1600.webp",
-                    "alt": "Buckets, brooms and cleaning supplies"
+                    "alt": "Well-stocked shelves"
                   }
                 ],
                 "autoplay": false,
                 "kicker": "{{business}}",
-                "factsLabel": "Shop by aisle"
+                "factsLabel": "What do you need?"
               }
             },
             {
-              "id": "house",
-              "type": "FeatureGrid",
+              "id": "all",
+              "type": "ProductGrid",
               "version": 1,
               "props": {
-                "heading": "In store",
+                "heading": "Everything",
                 "intro": "",
-                "items": [
-                  {
-                    "icon": "home",
-                    "title": "Cleaning",
-                    "text": "Buckets, mops, soaps and bleach."
-                  },
-                  {
-                    "icon": "star",
-                    "title": "Kitchen",
-                    "text": "Pots, plastics and gas cookers."
-                  },
-                  {
-                    "icon": "heart",
-                    "title": "Bedding",
-                    "text": "Blankets, sheets and mattresses."
-                  },
-                  {
-                    "icon": "wallet",
-                    "title": "Lay-bys",
-                    "text": "Pay over three months."
-                  }
-                ]
+                "category": "",
+                "limit": "all",
+                "layout": "grid"
               }
             },
             {
@@ -700,17 +415,17 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
               }
             }
           ]
         }
       },
       {
-        "key": "farm",
-        "title": "Farm & garden",
-        "slug": "farm",
+        "key": "specials",
+        "title": "Specials",
+        "slug": "specials",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -722,8 +437,8 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
               }
@@ -733,171 +448,319 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "chooser",
-                "heading": "Farm & garden",
-                "text": "Seed, fertiliser, animal feed, wire and tools — for the yard and the field.",
-                "primaryLabel": "WhatsApp an order",
-                "primaryHref": "/visit",
-                "secondaryLabel": "See our aisles",
-                "secondaryHref": "/groceries",
+                "layout": "picker",
+                "heading": "This week’s specials",
+                "text": "New specials every Monday.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Groceries & bulk"
+                    "text": "Bread & dairy"
                   },
                   {
-                    "text": "Building & hardware"
+                    "text": "Meat"
                   },
                   {
-                    "text": "Farm & garden"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/retail-general-store/garden-1600.webp",
-                    "alt": "Spades, forks and rakes outside the shop"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}",
-                "factsLabel": "Shop by aisle"
-              }
-            },
-            {
-              "id": "farm",
-              "type": "ServicesPrices",
-              "version": 1,
-              "props": {
-                "heading": "Farm prices",
-                "intro": "",
-                "note": "",
-                "items": [
-                  {
-                    "name": "Maize seed",
-                    "description": "10 kg",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
+                    "text": "Fruit & veg"
                   },
                   {
-                    "name": "Fertiliser 2:3:2",
-                    "description": "50 kg",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Layer mash",
-                    "description": "50 kg",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Barbed wire",
-                    "description": "50 kg roll",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Wheelbarrow",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  },
-                  {
-                    "name": "Garden fork",
-                    "description": "",
-                    "duration": "",
-                    "price": 0,
-                    "from": false
-                  }
-                ]
-              }
-            },
-            {
-              "id": "season",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Planting season",
-                "text": "From October we stock seed and fertiliser for the season, and bring in extra wheelbarrows, hoes and wire. Pre-order in September to lock in the price."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "services",
-        "title": "Airtime & services",
-        "slug": "services",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "chooser",
-                "heading": "Airtime & services",
-                "text": "Airtime, electricity, money transfers and parcel pick-ups at the counter.",
-                "primaryLabel": "WhatsApp an order",
-                "primaryHref": "/visit",
-                "secondaryLabel": "See our aisles",
-                "secondaryHref": "/groceries",
-                "facts": [
-                  {
-                    "text": "Groceries & bulk"
-                  },
-                  {
-                    "text": "Building & hardware"
-                  },
-                  {
-                    "text": "Farm & garden"
+                    "text": "Airtime & electricity"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/retail-general-store/counter-1600.webp",
-                    "alt": "Our shop assistant leaning on the counter"
+                    "alt": "The counter with sweets and airtime"
                   }
                 ],
                 "autoplay": false,
                 "kicker": "{{business}}",
-                "factsLabel": "Shop by aisle"
+                "factsLabel": "What do you need?"
               }
             },
             {
-              "id": "counter",
+              "id": "specials",
+              "type": "ProductGrid",
+              "version": 1,
+              "props": {
+                "heading": "Specials",
+                "intro": "",
+                "category": "",
+                "limit": "up-to-6",
+                "layout": "grid"
+              }
+            },
+            {
+              "id": "when",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "When specials change",
+                "text": "Every Monday morning, while stocks last. WhatsApp us to get the week’s specials on your phone."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "order",
+        "title": "How to order",
+        "slug": "order",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "How to order",
+                "text": "Online, on WhatsApp, or pop in.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Bread & dairy"
+                  },
+                  {
+                    "text": "Meat"
+                  },
+                  {
+                    "text": "Fruit & veg"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/clipboard-1600.webp",
+                    "alt": "Checking stock with a clipboard"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "how",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Three ways to order",
+                "intro": "",
+                "items": [
+                  {
+                    "title": "Online",
+                    "text": "Tap what you need in the shop."
+                  },
+                  {
+                    "title": "WhatsApp a list",
+                    "text": "Type or photograph your list."
+                  },
+                  {
+                    "title": "Pop in",
+                    "text": "We’re open 06:00–21:00."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "pay",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Paying",
+                "text": "Pay cash or card at the door, or by SnapScan. Stokvel and bulk orders: ask for a quote."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "delivery",
+        "title": "Delivery",
+        "slug": "delivery",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Delivery",
+                "text": "Within 3 km — usually in about an hour.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Bread & dairy"
+                  },
+                  {
+                    "text": "Meat"
+                  },
+                  {
+                    "text": "Fruit & veg"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/delivery-1600.webp",
+                    "alt": "A delivery on its way"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "areas",
+              "type": "ServiceAreas",
+              "version": 1,
+              "props": {
+                "heading": "Delivery areas",
+                "intro": "Within 3 km of the shop.",
+                "areas": [],
+                "note": "R15 delivery, free over R300.",
+                "mapQuery": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "prepaid",
+        "title": "Airtime & electricity",
+        "slug": "prepaid",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "Airtime & electricity",
+                "text": "Any network, any time we’re open.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Bread & dairy"
+                  },
+                  {
+                    "text": "Meat"
+                  },
+                  {
+                    "text": "Fruit & veg"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/counter-1600.webp",
+                    "alt": "The counter with sweets and airtime"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "prepaid",
               "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "At the counter",
+                "heading": "Prepaid",
                 "intro": "",
                 "items": [
                   {
@@ -906,30 +769,21 @@
                     "text": "All networks."
                   },
                   {
-                    "icon": "home",
-                    "title": "Prepaid electricity",
-                    "text": "Eskom and municipal."
+                    "icon": "star",
+                    "title": "Electricity",
+                    "text": "Prepaid tokens, any amount."
                   },
                   {
                     "icon": "wallet",
-                    "title": "Money transfers",
-                    "text": "Send and receive."
+                    "title": "Bills",
+                    "text": "Pay selected accounts."
                   },
                   {
-                    "icon": "truck",
-                    "title": "Parcel pick-up",
-                    "text": "For online orders."
+                    "icon": "message",
+                    "title": "By WhatsApp",
+                    "text": "Send your meter number."
                   }
                 ]
-              }
-            },
-            {
-              "id": "hours",
-              "type": "Text",
-              "version": 1,
-              "props": {
-                "heading": "Service hours",
-                "text": "Counter services run during all shop hours. Money transfers close 30 minutes before the shop."
               }
             },
             {
@@ -937,8 +791,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
               }
             }
           ]
@@ -946,7 +800,7 @@
       },
       {
         "key": "about",
-        "title": "Our story",
+        "title": "About",
         "slug": "about",
         "is_home": false,
         "seo_title": null,
@@ -959,8 +813,8 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
               }
@@ -970,33 +824,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "chooser",
-                "heading": "Our story",
-                "text": "A family shop on Main Road since 1998.",
-                "primaryLabel": "WhatsApp an order",
-                "primaryHref": "/visit",
-                "secondaryLabel": "See our aisles",
-                "secondaryHref": "/groceries",
+                "layout": "picker",
+                "heading": "About us",
+                "text": "Your neighbourhood shop since 2008.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
                 "facts": [
                   {
-                    "text": "Groceries & bulk"
+                    "text": "Bread & dairy"
                   },
                   {
-                    "text": "Building & hardware"
+                    "text": "Meat"
                   },
                   {
-                    "text": "Farm & garden"
+                    "text": "Fruit & veg"
+                  },
+                  {
+                    "text": "Airtime & electricity"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/retail-general-store/clipboard-1600.webp",
-                    "alt": "Checking stock with a clipboard"
+                    "src": "/images/templates/retail-general-store/busy-1600.webp",
+                    "alt": "A busy morning in the shop"
                   }
                 ],
                 "autoplay": false,
                 "kicker": "{{business}}",
-                "factsLabel": "Shop by aisle"
+                "factsLabel": "What do you need?"
               }
             },
             {
@@ -1005,8 +862,8 @@
               "version": 1,
               "props": {
                 "kicker": "Our story",
-                "text": "My father, Joseph Mathebula, opened the shop with one shelf, a paraffin pump and credit from the wholesaler. Today we employ twelve people from the village — and we still give credit to the families who stood by us.",
-                "signature": "Lucky Mathebula",
+                "text": "Mama Thandi opened with one fridge and a shelf of bread in 2008. Today her family runs the shop seven days a week, with delivery on two bikes.",
+                "signature": "The Ndlovu family",
                 "linkLabel": "",
                 "linkHref": ""
               }
@@ -1021,19 +878,19 @@
                 "images": [
                   {
                     "src": "/images/templates/retail-general-store/hero-1600.webp",
-                    "alt": "The owner standing in his well-stocked store"
+                    "alt": "The owner smiling behind the counter of her shop"
                   },
                   {
                     "src": "/images/templates/retail-general-store/shelves-1600.webp",
-                    "alt": "Shelves of goods behind the counter"
+                    "alt": "Well-stocked shelves"
                   },
                   {
-                    "src": "/images/templates/retail-general-store/busy-1600.webp",
-                    "alt": "Customers outside the shop on a busy morning"
+                    "src": "/images/templates/retail-general-store/aisle-1600.webp",
+                    "alt": "A trolley in a long, bright aisle"
                   },
                   {
-                    "src": "/images/templates/retail-general-store/clipboard-1600.webp",
-                    "alt": "Checking stock with a clipboard"
+                    "src": "/images/templates/retail-general-store/stock-1600.webp",
+                    "alt": "Shelves of stock in the storeroom"
                   }
                 ]
               }
@@ -1043,8 +900,121 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs",
+        "title": "FAQs",
+        "slug": "faqs",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "picker",
+                "heading": "FAQs",
+                "text": "Delivery, paying, airtime and bulk orders.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
+                  {
+                    "text": "Bread & dairy"
+                  },
+                  {
+                    "text": "Meat"
+                  },
+                  {
+                    "text": "Fruit & veg"
+                  },
+                  {
+                    "text": "Airtime & electricity"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/retail-general-store/stock-1600.webp",
+                    "alt": "Shelves of stock in the storeroom"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
+              }
+            },
+            {
+              "id": "faq",
+              "type": "Faq",
+              "version": 1,
+              "props": {
+                "heading": "Questions",
+                "items": [
+                  {
+                    "question": "How fast is delivery?",
+                    "answer": "Most orders arrive within an hour; on month-end Fridays it can take a little longer, and we’ll tell you when you order."
+                  },
+                  {
+                    "question": "Is there a minimum order?",
+                    "answer": "No minimum — but delivery is free once your order is over R300 within 3 km."
+                  },
+                  {
+                    "question": "How do I pay?",
+                    "answer": "Cash or card at the door, or SnapScan. We bring a card machine on every delivery."
+                  },
+                  {
+                    "question": "Can I order on WhatsApp?",
+                    "answer": "Yes — type your list or send a photo of it, and we reply with the total before we pack."
+                  },
+                  {
+                    "question": "Do you do bulk or stokvel orders?",
+                    "answer": "Yes. Send us your list a week ahead and we’ll quote a bulk price and deliver on the day you choose."
+                  },
+                  {
+                    "question": "Can I buy electricity late at night?",
+                    "answer": "Any time until 21:00, at the counter or on WhatsApp with your meter number."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "bulk",
+              "type": "Text",
+              "version": 1,
+              "props": {
+                "heading": "Stokvels, funerals and big events",
+                "text": "Planning for a stokvel, a funeral or a family celebration? Send us your list and the date, and we’ll put it aside, quote a fair bulk price and deliver it in one go — maize meal, oil, rice, chicken, cooldrinks and everything else on your list."
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
               }
             }
           ]
@@ -1052,7 +1022,7 @@
       },
       {
         "key": "visit",
-        "title": "Visit & order",
+        "title": "Visit",
         "slug": "visit",
         "is_home": false,
         "seo_title": null,
@@ -1065,60 +1035,47 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "WhatsApp an order",
-                "buttonHref": "/visit",
+                "buttonLabel": "Start my order",
+                "buttonHref": "/shop",
                 "sticky": true,
                 "mobileBar": true
               }
             },
             {
-              "id": "quote",
-              "type": "QuoteForm",
-              "version": 1,
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
               "props": {
-                "heading": "WhatsApp us your order",
-                "intro": "Send your list — we confirm the total and delivery time.",
-                "services": [
+                "layout": "picker",
+                "heading": "Visit us",
+                "text": "Tsamaya Avenue, Mamelodi East — open every day.",
+                "primaryLabel": "Start my order",
+                "primaryHref": "/shop",
+                "secondaryLabel": "",
+                "secondaryHref": "",
+                "facts": [
                   {
-                    "name": "Groceries"
+                    "text": "Bread & dairy"
                   },
                   {
-                    "name": "Building materials"
+                    "text": "Meat"
                   },
                   {
-                    "name": "Farm & garden"
+                    "text": "Fruit & veg"
                   },
                   {
-                    "name": "Household"
-                  },
-                  {
-                    "name": "Special order"
+                    "text": "Airtime & electricity"
                   }
                 ],
-                "detailsLabel": "Tell us more",
-                "submitLabel": "Send my order",
-                "leads": "yes",
-                "askNews": "yes",
-                "questions": [
+                "images": [
                   {
-                    "label": "Delivery or collection",
-                    "type": "choice",
-                    "choices": "Delivery, Collection",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Your area",
-                    "type": "short",
-                    "choices": "",
-                    "required": "yes"
-                  },
-                  {
-                    "label": "Your list",
-                    "type": "long",
-                    "choices": "",
-                    "required": "yes"
+                    "src": "/images/templates/retail-general-store/aisle-1600.webp",
+                    "alt": "A trolley in a long, bright aisle"
                   }
-                ]
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What do you need?"
               }
             },
             {
@@ -1126,8 +1083,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact the shop",
-                "intro": "WhatsApp is quickest.",
+                "heading": "Contact",
+                "intro": "WhatsApp orders until 19:00.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -1159,8 +1116,8 @@
               "type": "Footer",
               "version": 1,
               "props": {
-                "layout": "columns",
-                "text": "Groceries, building supplies, farm and household goods, airtime and money transfers — under one roof in Bushbuckridge since 1998."
+                "layout": "signature",
+                "text": "Your corner shop in Mamelodi East — groceries delivered in about an hour, airtime and electricity any time."
               }
             }
           ]
@@ -1168,95 +1125,114 @@
       }
     ],
     "sample": {
-      "business": "Ubuntu General Dealer",
-      "place": "Bushbuckridge",
+      "business": "Mama Thandi’s",
+      "place": "Mamelodi East",
       "blocks": {
         "home:specials": {
           "samples": [
             {
-              "name": "Maize meal, 12.5 kg",
-              "price_cents": 10900,
-              "compare_at_cents": 12900,
+              "name": "2 L milk + 700 g bread",
+              "price_cents": 4999,
+              "compare_at_cents": 5698,
               "photo": "/images/templates/retail-general-store/pantry-1600.webp"
             },
             {
-              "name": "Cement, 25 kg",
-              "price_cents": 9900,
-              "compare_at_cents": 11500,
-              "photo": "/images/templates/retail-general-store/busy-1600.webp"
-            },
-            {
-              "name": "Cooking oil, 5 L",
-              "price_cents": 13900,
-              "compare_at_cents": null,
+              "name": "10 kg maize meal",
+              "price_cents": 12999,
+              "compare_at_cents": 14999,
               "photo": "/images/templates/retail-general-store/shelves-1600.webp"
             },
             {
-              "name": "Hand tool set",
-              "price_cents": 34900,
-              "compare_at_cents": 39900,
-              "photo": "/images/templates/retail-general-store/tools-1600.webp"
+              "name": "2 kg chicken pieces",
+              "price_cents": 8999,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/busy-1600.webp"
             },
             {
-              "name": "Garden fork",
-              "price_cents": 18900,
+              "name": "5 kg potatoes",
+              "price_cents": 5999,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-general-store/garden-1600.webp"
+              "photo": "/images/templates/retail-general-store/shopper-1600.webp"
             },
             {
-              "name": "Mop & bucket set",
-              "price_cents": 15900,
-              "compare_at_cents": null,
+              "name": "Washing powder 2 kg",
+              "price_cents": 7998,
+              "compare_at_cents": 9299,
               "photo": "/images/templates/retail-general-store/household-1600.webp"
+            },
+            {
+              "name": "2 L cooldrink",
+              "price_cents": 2499,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/counter-1600.webp"
             }
           ]
         },
         "home:aisles": {
           "items": [
             {
-              "title": "Groceries & bulk",
-              "text": "Staples by the bag and by the case.",
+              "title": "Groceries",
+              "text": "Maize meal, rice, oil, tins and spices.",
+              "image": "/images/templates/retail-general-store/pantry-1600.webp",
+              "imageAlt": "The grocery aisle",
+              "price": 0,
+              "linkHref": "/shop?service=Groceries"
+            },
+            {
+              "title": "Fresh",
+              "text": "Bread, milk, meat, fruit and veg.",
               "image": "/images/templates/retail-general-store/shopper-1600.webp",
-              "imageAlt": "A customer choosing groceries",
+              "imageAlt": "A shopper choosing groceries",
               "price": 0,
-              "linkHref": "/groceries"
+              "linkHref": "/shop?service=Fresh"
             },
             {
-              "title": "Building & hardware",
-              "text": "Cement, roofing, plumbing and tools.",
-              "image": "/images/templates/retail-general-store/plumbing-1600.webp",
-              "imageAlt": "Taps, fittings and plumbing tools",
+              "title": "Household",
+              "text": "Cleaning, toiletries and paraffin.",
+              "image": "/images/templates/retail-general-store/household-1600.webp",
+              "imageAlt": "Cleaning and household goods",
               "price": 0,
-              "linkHref": "/hardware"
+              "linkHref": "/shop?service=Household"
+            }
+          ]
+        },
+        "home:areas": {
+          "areas": [
+            {
+              "name": "Mamelodi East"
             },
             {
-              "title": "Farm & garden",
-              "text": "Seed, fertiliser, feed and tools.",
-              "image": "/images/templates/retail-general-store/garden-1600.webp",
-              "imageAlt": "Spades, forks and rakes outside the shop",
-              "price": 0,
-              "linkHref": "/farm"
+              "name": "Nellmapius"
+            },
+            {
+              "name": "Mamelodi Gardens"
+            },
+            {
+              "name": "Stanza Bopape"
+            },
+            {
+              "name": "Phomolong"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "They delivered 40 bags of cement to my site the same day. Better price than town.",
-              "name": "Sibusiso N.",
-              "detail": "Building a house",
+              "quote": "I WhatsApp my list before work and it’s at my door when I get home.",
+              "name": "Lerato",
+              "detail": "Nellmapius",
               "rating": 5
             },
             {
-              "quote": "I buy my month’s groceries, my airtime and my seed in one place.",
-              "name": "Gogo Mnisi",
-              "detail": "Customer since 2001",
+              "quote": "Fair prices and the freshest bread around.",
+              "name": "Mr Mahlangu",
+              "detail": "Mamelodi East",
               "rating": 5
             },
             {
-              "quote": "The lay-by helped me buy a stove for my mother.",
-              "name": "Thandiwe K.",
-              "detail": "Lay-by",
+              "quote": "Electricity at 20:30 when everything else is closed. Lifesaver.",
+              "name": "Precious",
+              "detail": "Stanza Bopape",
               "rating": 5
             }
           ],
@@ -1265,273 +1241,246 @@
         "home:hours": {
           "hours": [
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "08:00",
-              "closes": "14:00"
+              "opens": "06:00",
+              "closes": "21:00"
             }
-          ],
-          "address": "Main Road\nBushbuckridge"
+          ]
         },
         "home:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
-        "home:promise": {
-          "signature": "Lucky Mathebula, owner"
-        },
-        "groceries:staples": {
-          "items": [
+        "shop:all": {
+          "samples": [
             {
-              "name": "Maize meal",
-              "description": "12.5 kg",
-              "duration": "",
-              "price": 10900,
-              "from": false
+              "name": "2 L milk + 700 g bread",
+              "price_cents": 4999,
+              "compare_at_cents": 5698,
+              "photo": "/images/templates/retail-general-store/pantry-1600.webp"
             },
             {
-              "name": "Rice",
-              "description": "10 kg",
-              "duration": "",
-              "price": 16500,
-              "from": false
+              "name": "10 kg maize meal",
+              "price_cents": 12999,
+              "compare_at_cents": 14999,
+              "photo": "/images/templates/retail-general-store/shelves-1600.webp"
             },
             {
-              "name": "Sugar",
-              "description": "10 kg",
-              "duration": "",
-              "price": 18900,
-              "from": false
+              "name": "2 kg chicken pieces",
+              "price_cents": 8999,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/busy-1600.webp"
             },
             {
-              "name": "Cooking oil",
-              "description": "5 L",
-              "duration": "",
-              "price": 13900,
-              "from": false
+              "name": "5 kg potatoes",
+              "price_cents": 5999,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/shopper-1600.webp"
             },
             {
-              "name": "Flour",
-              "description": "12.5 kg",
-              "duration": "",
-              "price": 15900,
-              "from": false
+              "name": "Washing powder 2 kg",
+              "price_cents": 7998,
+              "compare_at_cents": 9299,
+              "photo": "/images/templates/retail-general-store/household-1600.webp"
             },
             {
-              "name": "Tinned fish, case",
-              "description": "24 tins",
-              "duration": "",
-              "price": 42000,
-              "from": false
+              "name": "2 L cooldrink",
+              "price_cents": 2499,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/counter-1600.webp"
+            },
+            {
+              "name": "White bread 700 g",
+              "price_cents": 1898,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/pantry-1600.webp"
+            },
+            {
+              "name": "Eggs, 18",
+              "price_cents": 5499,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/shopper-1600.webp"
+            },
+            {
+              "name": "Rice 2 kg",
+              "price_cents": 3999,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/shelves-1600.webp"
             }
           ]
         },
-        "groceries:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        "shop:footer": {
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
-        "hardware:build": {
-          "items": [
+        "specials:specials": {
+          "samples": [
             {
-              "name": "Cement",
-              "description": "25 kg bag",
-              "duration": "",
-              "price": 9900,
-              "from": false
+              "name": "2 L milk + 700 g bread",
+              "price_cents": 4999,
+              "compare_at_cents": 5698,
+              "photo": "/images/templates/retail-general-store/pantry-1600.webp"
             },
             {
-              "name": "River sand",
-              "description": "per cube",
-              "duration": "",
-              "price": 65000,
-              "from": false
+              "name": "10 kg maize meal",
+              "price_cents": 12999,
+              "compare_at_cents": 14999,
+              "photo": "/images/templates/retail-general-store/shelves-1600.webp"
             },
             {
-              "name": "IBR roof sheet",
-              "description": "3 m",
-              "duration": "",
-              "price": 28900,
-              "from": false
+              "name": "2 kg chicken pieces",
+              "price_cents": 8999,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/busy-1600.webp"
             },
             {
-              "name": "Bricks",
-              "description": "per 1,000",
-              "duration": "",
-              "price": 260000,
-              "from": false
+              "name": "5 kg potatoes",
+              "price_cents": 5999,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/shopper-1600.webp"
             },
             {
-              "name": "PVC pipe",
-              "description": "50 mm, 6 m",
-              "duration": "",
-              "price": 14900,
-              "from": false
+              "name": "Washing powder 2 kg",
+              "price_cents": 7998,
+              "compare_at_cents": 9299,
+              "photo": "/images/templates/retail-general-store/household-1600.webp"
             },
             {
-              "name": "Paint",
-              "description": "20 L",
-              "duration": "",
-              "price": 69000,
-              "from": false
+              "name": "2 L cooldrink",
+              "price_cents": 2499,
+              "compare_at_cents": null,
+              "photo": "/images/templates/retail-general-store/counter-1600.webp"
             }
           ]
         },
-        "hardware:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        "specials:footer": {
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
-        "household:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        "order:footer": {
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
-        "farm:farm": {
-          "items": [
+        "delivery:areas": {
+          "areas": [
             {
-              "name": "Maize seed",
-              "description": "10 kg",
-              "duration": "",
-              "price": 62000,
-              "from": false
+              "name": "Mamelodi East"
             },
             {
-              "name": "Fertiliser 2:3:2",
-              "description": "50 kg",
-              "duration": "",
-              "price": 54000,
-              "from": false
+              "name": "Nellmapius"
             },
             {
-              "name": "Layer mash",
-              "description": "50 kg",
-              "duration": "",
-              "price": 39500,
-              "from": false
+              "name": "Mamelodi Gardens"
             },
             {
-              "name": "Barbed wire",
-              "description": "50 kg roll",
-              "duration": "",
-              "price": 98000,
-              "from": false
+              "name": "Stanza Bopape"
             },
             {
-              "name": "Wheelbarrow",
-              "description": "",
-              "duration": "",
-              "price": 79000,
-              "from": false
-            },
-            {
-              "name": "Garden fork",
-              "description": "",
-              "duration": "",
-              "price": 18900,
-              "from": false
+              "name": "Phomolong"
             }
           ]
         },
-        "farm:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        "delivery:footer": {
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
-        "services:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+        "prepaid:footer": {
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
         "about:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
+        },
+        "faqs:footer": {
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
         "visit:contact": {
-          "address": "Main Road, Bushbuckridge",
-          "phone": "071 000 0029",
-          "whatsapp": "071 000 0029",
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
           "email": ""
         },
         "visit:hours": {
           "hours": [
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "07:00",
-              "closes": "19:00"
+              "opens": "06:00",
+              "closes": "21:00"
             },
             {
-              "opens": "08:00",
-              "closes": "14:00"
+              "opens": "06:00",
+              "closes": "21:00"
             }
           ]
         },
         "visit:footer": {
-          "address": "Main Road, Bushbuckridge, Mpumalanga",
-          "phone": "013 000 0029",
-          "whatsapp": "071 000 0029",
-          "email": "orders@ubuntugeneral.co.za",
-          "hours": "Mon–Sat 07:00–19:00\nSun 08:00–14:00"
+          "address": "Tsamaya Avenue, Mamelodi East, Pretoria",
+          "phone": "012 000 0634",
+          "whatsapp": "085 000 0634",
+          "hours": "Every day 06:00–21:00\nDeliveries until 19:00"
         },
         "home:promo": {
-          "text": "Month-end specials: 12.5 kg maize meal R109 and 25 kg cement R99 — while stock lasts."
+          "text": "Free delivery over R300 within 3 km — every day until 19:00."
         }
       }
     }

@@ -699,98 +699,114 @@
   },
   "retail-boutique": {
     "hero-a": {
-      "shows": "Customers shopping together (portrait)",
-      "search": "women shopping boutique abuja"
+      "shows": "A dress in motion (portrait)",
+      "search": "woman green dress flowing"
     },
     "hero-b": {
       "shows": "A happy customer (portrait)",
-      "search": "black woman shopping bags mall"
+      "search": "happy customer outfit"
     },
     "rails": {
-      "shows": "The dress rails (landscape)",
-      "search": "woman browsing colorful clothes boutique"
+      "shows": "The rails (landscape)",
+      "search": "dress rails boutique"
     },
     "choose": {
-      "shows": "Choosing an outfit (landscape)",
-      "search": "african american woman choosing clothes"
+      "shows": "Choosing (landscape)",
+      "search": "choosing outfit boutique"
     },
     "street": {
       "shows": "A styled look (portrait)",
-      "search": "woman afro shopping bags city"
+      "search": "styled look street"
     },
     "sunny": {
       "shows": "Out shopping (portrait)",
-      "search": "woman afro smiling shopping bags"
+      "search": "shopping sunny day"
     },
     "scarves": {
-      "shows": "Accessories on display (portrait)",
-      "search": "mannequin busts headscarves store"
+      "shows": "Accessories (portrait)",
+      "search": "scarves accessories display"
     },
     "jewellery": {
       "shows": "Jewellery (landscape)",
-      "search": "handmade african jewelry display"
+      "search": "gold jewellery"
     },
     "bracelets": {
       "shows": "Bracelets (portrait)",
-      "search": "beaded bracelets colorful"
+      "search": "bracelets wrist"
     },
     "earrings": {
       "shows": "Earrings (portrait)",
-      "search": "handcrafted earrings display abuja"
+      "search": "statement earrings"
     },
     "bag": {
       "shows": "A handbag (portrait)",
-      "search": "african woven handbag"
+      "search": "leather handbag"
+    },
+    "shirts": {
+      "shows": "Linen (landscape)",
+      "search": "linen shirts hangers"
+    },
+    "studio": {
+      "shows": "The studio (landscape)",
+      "search": "bright clothing studio plants"
+    },
+    "denim": {
+      "shows": "Denim (portrait)",
+      "search": "folded denim stack"
+    },
+    "model": {
+      "shows": "Basics (portrait)",
+      "search": "woman white tee golden hour"
+    },
+    "mono": {
+      "shows": "The collection (landscape)",
+      "search": "clothing rail black white"
     }
   },
   "retail-general-store": {
     "hero": {
       "shows": "The shop and its owner (landscape)",
-      "search": "shopkeeper small local store africa"
+      "search": "shop owner counter smiling"
     },
     "counter": {
       "shows": "The counter (portrait)",
-      "search": "young man market counter abuja"
+      "search": "shop counter"
     },
     "clipboard": {
       "shows": "Stock-taking (portrait)",
-      "search": "man clipboard grocery store mozambique"
+      "search": "shop stock clipboard"
     },
     "busy": {
       "shows": "A busy morning (portrait)",
-      "search": "busy urban shop customers africa"
+      "search": "busy shop morning"
     },
     "shelves": {
       "shows": "The shelves (portrait)",
-      "search": "products shelves behind counter store"
+      "search": "shop shelves stocked"
     },
     "pantry": {
-      "shows": "The grocery aisle (portrait)",
-      "search": "food wooden shelves store"
+      "shows": "The aisle (portrait)",
+      "search": "grocery aisle"
     },
     "shopper": {
       "shows": "A shopper (landscape)",
-      "search": "black woman supermarket shopping"
-    },
-    "tools": {
-      "shows": "Hand tools (landscape)",
-      "search": "hardware tools display store"
-    },
-    "plumbing": {
-      "shows": "Plumbing (portrait)",
-      "search": "plumbing fixtures hardware store"
-    },
-    "garden": {
-      "shows": "Farm & garden tools (portrait)",
-      "search": "gardening tools shop display"
+      "search": "shopper groceries"
     },
     "household": {
-      "shows": "Household goods (portrait)",
-      "search": "cleaning supplies hardware store street"
+      "shows": "Household (portrait)",
+      "search": "household cleaning goods"
     },
     "delivery": {
-      "shows": "Local delivery (landscape)",
-      "search": "motorcycle outside hardware shop"
+      "shows": "Delivery (landscape)",
+      "search": "grocery delivery"
+    },
+    "aisle": {
+      "shows": "The aisles (portrait)",
+      "search": "supermarket aisle trolley"
+    },
+    "stock": {
+      "shows": "The storeroom (portrait)",
+      "search": "storeroom shelves stock"
     }
   },
   "salon-hair-braids": {
@@ -3764,60 +3780,64 @@
   },
   "retail-gifts-homeware": {
     "plates": {
-      "shows": "Woven wall plates (portrait)",
-      "search": "woven baskets orange wall"
+      "shows": "Wall plates (portrait)",
+      "search": "woven wall plates"
     },
     "bowls": {
-      "shows": "Woven bowls (landscape)",
-      "search": "traditional woven baskets intricate"
+      "shows": "Bowls (landscape)",
+      "search": "woven bowls"
     },
     "market": {
-      "shows": "Baskets in natural colours (landscape)",
-      "search": "handmade baskets trays abuja"
+      "shows": "Baskets (landscape)",
+      "search": "baskets natural colours"
     },
     "trays": {
-      "shows": "Woven trays (landscape)",
-      "search": "woven baskets outdoor market"
+      "shows": "Trays (landscape)",
+      "search": "woven trays"
     },
     "pots": {
       "shows": "Lidded baskets (portrait)",
-      "search": "colorful woven baskets gambia"
+      "search": "lidded baskets"
     },
     "calabash": {
       "shows": "Calabashes (portrait)",
-      "search": "nigerian calabashes baskets"
+      "search": "calabashes"
     },
     "ceramics": {
       "shows": "Ceramics (portrait)",
-      "search": "handcrafted african pottery stacked"
+      "search": "handmade ceramics"
     },
     "painted": {
       "shows": "Painted pots (landscape)",
-      "search": "african pottery colorful patterns"
+      "search": "painted pots"
     },
     "potter": {
-      "shows": "A potter at work (landscape)",
-      "search": "african artisan clay pots"
+      "shows": "A potter (landscape)",
+      "search": "potter wheel"
     },
     "africa": {
       "shows": "A signature piece (landscape)",
-      "search": "woven basket africa motif hands"
+      "search": "woven signature piece"
     },
     "beadwork": {
       "shows": "Beadwork (landscape)",
-      "search": "beaded art intricate patterns"
+      "search": "beadwork colourful"
     },
     "lidded": {
-      "shows": "Lidded baskets (portrait)",
-      "search": "stack traditional woven baskets"
+      "shows": "Baskets (portrait)",
+      "search": "lidded baskets row"
     },
     "weaving": {
-      "shows": "A weaver at work (landscape)",
-      "search": "basket weaving nigeria"
+      "shows": "Weaving (landscape)",
+      "search": "weaver at work"
     },
     "weaver": {
       "shows": "A maker (landscape)",
-      "search": "nigerian basket weaver market"
+      "search": "maker baskets"
+    },
+    "planter": {
+      "shows": "Plants & pots (portrait)",
+      "search": "potting plants planters"
     }
   },
   "fitness-yoga-dance": {
