@@ -44,7 +44,10 @@ export type HeroLayout =
   | 'reserve'
   | 'session'
   | 'trust'
-  | 'showreel';
+  | 'showreel'
+  | 'counsel'
+  | 'plans'
+  | 'express';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -118,6 +121,9 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   session: 1,
   trust: 1,
   showreel: 3,
+  counsel: 1,
+  plans: 1,
+  express: 1,
 };
 
 function AddPhotos({
@@ -1730,6 +1736,199 @@ function Showreel({ p, site, photos }: { p: HeroProps; site: SiteContext; photos
 }
 
 /**
+ * Signature — counsel (Sprint 135b): the law firm's opening — a panel in the brand colour holding the promise and a
+ * numbered index of matters (the facts: “Family & divorce”, “Property & transfers”…), each opening the consultation
+ * booking with that matter chosen; beside it a full-height photo. Formal without scales or columns.
+ */
+function Counsel({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  const rule = 'border-[color-mix(in_srgb,var(--s-on-brand)_25%,transparent)]';
+  return (
+    <section className="s-hero-counsel grid bg-[var(--s-brand)] text-[var(--s-on-brand)] lg:grid-cols-2">
+      <div className="relative min-h-[300px] lg:order-2 lg:min-h-[680px]">
+        {heroImg(
+          photo,
+          'absolute inset-0 size-full object-cover object-top',
+          '(min-width: 1024px) 50vw, 100vw',
+        )}
+      </div>
+      <div className="px-5 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+        <Kicker>{p.kicker}</Kicker>
+        <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty">{p.text}</p>
+        {p.facts.length > 0 && (
+          <nav className="mt-10" aria-label={p.factsLabel || 'What do you need help with?'}>
+            <p className="s-kicker">{p.factsLabel || 'What do you need help with?'}</p>
+            <ol className={`mt-3 border-t ${rule}`}>
+              {p.facts.map((f, i) => (
+                <li key={i} className={`border-b ${rule}`}>
+                  <a
+                    href={site.editing ? undefined : withService(p.primaryHref, f.text)}
+                    className="group flex min-h-13 items-center gap-5 py-3 font-semibold"
+                  >
+                    <span
+                      aria-hidden
+                      className="w-7 font-[family-name:var(--s-font-display)] text-sm tabular-nums"
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="flex-1">{f.text}</span>
+                    <span aria-hidden className="transition group-hover:translate-x-1">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          {p.primaryLabel && (
+            <a
+              href={site.editing ? undefined : p.primaryHref}
+              className="s-btn inline-flex min-h-13 items-center rounded-[var(--s-radius)] bg-[var(--s-on-brand)] px-8 font-semibold text-[var(--s-brand)] hover:brightness-95"
+            >
+              {p.primaryLabel}
+            </a>
+          )}
+          {p.secondaryLabel && (
+            <a
+              href={site.editing ? undefined : p.secondaryHref}
+              className="s-link-arrow s-btn inline-flex min-h-12 items-center gap-3 font-semibold"
+            >
+              {p.secondaryLabel}
+              <span aria-hidden className="s-arrow">
+                →
+              </span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — plans (Sprint 135b): the accounting practice's opening — a centred heading, then three large “I need…”
+ * choices (the facts: “Personal tax”, “Sole trader”, “Small company”) that open the packages or booking with that
+ * choice, and a wide photo beneath. Feels like choosing a plan, not reading a brochure.
+ */
+function Plans({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-plans px-5 pt-12 pb-16 sm:px-8 sm:pt-20 sm:pb-24">
+      <div className="mx-auto max-w-6xl text-center">
+        <Kicker className="justify-center text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+        <h1 className="s-display s-display-lg mx-auto mt-6 max-w-4xl text-balance">{p.heading}</h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+          {p.text}
+        </p>
+        {p.facts.length > 0 && (
+          <nav className="mt-10" aria-label={p.factsLabel || 'What do you need?'}>
+            <p className="text-sm font-semibold">{p.factsLabel || 'What do you need?'}</p>
+            <ul className="mt-4 grid gap-3 text-left sm:grid-cols-3">
+              {p.facts.slice(0, 3).map((f, i) => (
+                <li key={i}>
+                  <a
+                    href={site.editing ? undefined : withService(p.primaryHref, f.text)}
+                    className="group flex h-full min-h-24 flex-col justify-between gap-4 rounded-[var(--s-radius)] border-2 border-[var(--s-border)] bg-[var(--s-bg)] p-5 transition hover:border-[var(--s-brand)] sm:p-6"
+                  >
+                    <span className="text-xs font-semibold tracking-wide text-[var(--s-brand-text)] uppercase">
+                      I need
+                    </span>
+                    <span className="flex items-end justify-between gap-3 text-xl font-semibold">
+                      {f.text}
+                      <span
+                        aria-hidden
+                        className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--s-brand)] text-base text-[var(--s-on-brand)] transition group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {p.secondaryLabel && (
+          <a
+            href={site.editing ? undefined : p.secondaryHref}
+            className="s-link-arrow s-btn mt-8 inline-flex min-h-12 items-center gap-3 font-semibold text-[var(--s-fg)]"
+          >
+            {p.secondaryLabel}
+            <span aria-hidden className="s-arrow">
+              →
+            </span>
+          </a>
+        )}
+        <div className="mt-12">
+          {heroImg(
+            photo,
+            'aspect-[16/9] w-full rounded-[calc(var(--s-radius)*1.5)] object-cover sm:aspect-[21/8]',
+            '(min-width: 1152px) 1152px, 100vw',
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — express (Sprint 135b): the registration service's opening — the promise and buttons beside a photo, and
+ * three numbered steps across the foot (the facts: “Choose your service”, “Send your documents”, “Done in 3 days”),
+ * joined by a line — so the visitor sees how quick it is before reading anything else.
+ */
+function Express({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-express overflow-hidden px-5 pt-10 pb-14 sm:px-8 sm:pt-16 sm:pb-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+            <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+              {p.text}
+            </p>
+            <SignatureActions p={p} site={site} onPhoto={false} />
+          </div>
+          <div className="relative">
+            <span
+              aria-hidden
+              className="absolute -top-4 -right-4 -z-10 h-3/4 w-3/4 rounded-[calc(var(--s-radius)*1.5)] bg-[var(--s-brand-soft)]"
+            />
+            {heroImg(
+              photo,
+              'aspect-[5/4] w-full rounded-[calc(var(--s-radius)*1.5)] object-cover',
+              '(min-width: 1024px) 42vw, 92vw',
+            )}
+          </div>
+        </div>
+        {p.facts.length > 0 && (
+          <ol
+            aria-label={p.factsLabel || 'How it works'}
+            className="relative mt-12 grid gap-6 rounded-[calc(var(--s-radius)*1.5)] border border-[var(--s-border)] bg-[var(--s-surface)] p-6 sm:grid-cols-3 sm:p-8"
+          >
+            {p.facts.slice(0, 3).map((f, i) => (
+              <li key={i} className="relative flex items-center gap-4 sm:flex-col sm:items-start">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--s-brand)] font-bold text-[var(--s-on-brand)]">
+                  {i + 1}
+                </span>
+                {i < Math.min(p.facts.length, 3) - 1 && (
+                  <span
+                    aria-hidden
+                    className="absolute top-[22px] left-14 hidden h-0.5 w-[calc(100%-3rem)] bg-[var(--s-border)] sm:block"
+                  />
+                )}
+                <span className="font-semibold sm:text-lg">{f.text}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
  * “Delivery or collect?” (Sprint 134a): the takeaway's first question, with the street or suburb, opening the menu
  * (?mode=&address=) — a plain GET form; checkout starts with both chosen.
  */
@@ -2559,6 +2758,20 @@ export const Hero: BlockDefinition<HeroProps> = {
           label: 'Signature — a huge heading over three captioned work photos (agencies, studios)',
         },
         {
+          value: 'counsel',
+          label:
+            'Signature — a brand-colour panel with a numbered “What do you need help with?” index beside a full-height photo',
+        },
+        {
+          value: 'plans',
+          label:
+            'Signature — a centred heading, three large “I need…” choices and a wide photo beneath',
+        },
+        {
+          value: 'express',
+          label: 'Signature — words beside a photo, with three numbered steps across the foot',
+        },
+        {
           value: 'coast',
           label: 'Signature — words with a booking card beside two photos (self-catering units)',
         },
@@ -2686,6 +2899,9 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'session') return <Session p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'trust') return <Trust p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'showreel') return <Showreel p={p} site={site} photos={photos} />;
+    if (p.layout === 'counsel') return <Counsel p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'plans') return <Plans p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'express') return <Express p={p} site={site} photo={photos[0]} />;
 
     if (p.layout === 'video' && video) {
       return (

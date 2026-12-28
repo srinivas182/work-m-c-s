@@ -276,6 +276,16 @@
               }
             },
             {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered and accountable",
+                "intro": "Our registrations and memberships — check them with each body.",
+                "items": []
+              }
+            },
+            {
               "id": "team",
               "type": "Team",
               "version": 1,
@@ -1267,6 +1277,25 @@
             }
           ],
           "real": "yes"
+        },
+        "home:accreditations": {
+          "items": [
+            {
+              "name": "FSCA authorised financial services provider",
+              "logo": "",
+              "detail": "Registration number on request"
+            },
+            {
+              "name": "Financial Planning Institute",
+              "logo": "",
+              "detail": "CFP® professionals"
+            },
+            {
+              "name": "Information Regulator",
+              "logo": "",
+              "detail": "POPIA-registered"
+            }
+          ]
         },
         "home:team": {
           "people": [

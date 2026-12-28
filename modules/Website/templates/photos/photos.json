@@ -2542,13 +2542,6 @@
   },
   {
     "template": "law-firm",
-    "slot": "hero",
-    "link": "https://images.pexels.com/photos/6077961/pexels-photo-6077961.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6077961/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
     "slot": "desk",
     "link": "https://images.pexels.com/photos/8111888/pexels-photo-8111888.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/8111888/",
@@ -2577,51 +2570,9 @@
   },
   {
     "template": "law-firm",
-    "slot": "partners",
-    "link": "https://images.pexels.com/photos/5668806/pexels-photo-5668806.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/5668806/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
-    "slot": "phone",
-    "link": "https://images.pexels.com/photos/5668791/pexels-photo-5668791.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/5668791/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
-    "slot": "flag",
-    "link": "https://images.pexels.com/photos/7841442/pexels-photo-7841442.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7841442/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
     "slot": "deal",
     "link": "https://images.pexels.com/photos/7875867/pexels-photo-7875867.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/7875867/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
-    "slot": "scales",
-    "link": "https://images.pexels.com/photos/6077861/pexels-photo-6077861.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/6077861/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
-    "slot": "statue",
-    "link": "https://images.pexels.com/photos/7876148/pexels-photo-7876148.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7876148/",
-    "licence": "Pexels licence"
-  },
-  {
-    "template": "law-firm",
-    "slot": "pipe",
-    "link": "https://images.pexels.com/photos/7781900/pexels-photo-7781900.jpeg?auto=compress&cs=tinysrgb&w=1920",
-    "source": "https://www.pexels.com/photo/7781900/",
     "licence": "Pexels licence"
   },
   {
@@ -2737,8 +2688,8 @@
     "licence": "Pexels licence"
   },
   {
-    "template": "business-services",
-    "slot": "dakar",
+    "template": "law-firm",
+    "slot": "counsel",
     "link": "https://images.pexels.com/photos/12179670/pexels-photo-12179670.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/12179670/",
     "licence": "Pexels licence"
@@ -7907,6 +7858,34 @@
     "slot": "lights",
     "link": "https://images.pexels.com/photos/6873084/pexels-photo-6873084.jpeg?auto=compress&cs=tinysrgb&w=1920",
     "source": "https://www.pexels.com/photo/6873084/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "consult",
+    "link": "https://images.pexels.com/photos/5699479/pexels-photo-5699479.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5699479/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "listen",
+    "link": "https://images.pexels.com/photos/5699476/pexels-photo-5699476.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5699476/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "notes",
+    "link": "https://images.pexels.com/photos/5699484/pexels-photo-5699484.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5699484/",
+    "licence": "Pexels licence"
+  },
+  {
+    "template": "law-firm",
+    "slot": "office",
+    "link": "https://images.pexels.com/photos/5699473/pexels-photo-5699473.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "source": "https://www.pexels.com/photo/5699473/",
     "licence": "Pexels licence"
   }
 ]

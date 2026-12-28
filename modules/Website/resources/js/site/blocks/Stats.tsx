@@ -42,7 +42,7 @@ export const Stats: BlockDefinition<StatsProps> = {
             <div key={i} className="border-t-2 border-[var(--s-brand)] pt-5">
               <dt className="sr-only">{item.label}</dt>
               <dd
-                className={`font-[family-name:var(--s-font-display)] text-4xl leading-none font-[var(--s-heading-weight,700)] ${item.value.length <= 8 ? 'whitespace-nowrap' : ''} tracking-[var(--s-heading-tracking,-0.02em)] text-[var(--s-brand-text)] sm:text-5xl lg:text-6xl`}
+                className={`font-[family-name:var(--s-font-display)] text-4xl leading-none font-[var(--s-heading-weight,700)] ${item.value.length <= 6 ? 'whitespace-nowrap' : ''} tracking-[var(--s-heading-tracking,-0.02em)] text-[var(--s-brand-text)] sm:text-5xl lg:text-6xl`}
               >
                 {item.value}
               </dd>

@@ -325,6 +325,20 @@
               }
             },
             {
+              "id": "video",
+              "type": "Video",
+              "version": 1,
+              "props": {
+                "heading": "Meet Naledi",
+                "text": "Two minutes on how I work and who I work best with.",
+                "video": {
+                  "src": "",
+                  "poster": ""
+                },
+                "description": "A short welcome video from the coach"
+              }
+            },
+            {
               "id": "belief",
               "type": "Statement",
               "version": 1,
