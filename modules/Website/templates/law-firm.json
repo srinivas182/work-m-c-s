@@ -311,6 +311,16 @@
               }
             },
             {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Admitted and regulated",
+                "intro": "Check our registrations with each body.",
+                "items": []
+              }
+            },
+            {
               "id": "team",
               "type": "Team",
               "version": 1,
@@ -1630,6 +1640,25 @@
               "imageAlt": "An attorney on a call outside the courts",
               "price": 0,
               "linkHref": "/business"
+            }
+          ]
+        },
+        "home:accreditations": {
+          "items": [
+            {
+              "name": "Legal Practice Council",
+              "logo": "",
+              "detail": "Admitted attorneys"
+            },
+            {
+              "name": "KwaZulu-Natal Law Society",
+              "logo": "",
+              "detail": "Members"
+            },
+            {
+              "name": "Conveyancer & notary",
+              "logo": "",
+              "detail": "Admitted by the High Court"
             }
           ]
         },

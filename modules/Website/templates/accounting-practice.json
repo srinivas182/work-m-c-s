@@ -340,6 +340,16 @@
               }
             },
             {
+              "id": "accreditations",
+              "type": "Accreditations",
+              "version": 1,
+              "props": {
+                "heading": "Registered with",
+                "intro": "Our professional registrations — ask to see our numbers.",
+                "items": []
+              }
+            },
+            {
               "id": "team",
               "type": "Team",
               "version": 1,
@@ -1339,6 +1349,25 @@
             }
           ],
           "real": "yes"
+        },
+        "home:accreditations": {
+          "items": [
+            {
+              "name": "SARS registered tax practitioners",
+              "logo": "",
+              "detail": "Through a recognised controlling body"
+            },
+            {
+              "name": "SAIPA",
+              "logo": "",
+              "detail": "Professional accountants"
+            },
+            {
+              "name": "SAIBA",
+              "logo": "",
+              "detail": "Bookkeepers"
+            }
+          ]
         },
         "home:team": {
           "people": [

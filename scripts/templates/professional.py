@@ -34,6 +34,13 @@ def closing(id, kicker, heading, text, photo, label, href, second=('', '')):
     return b
 
 
+def members(t, page, heading, intro, rows):
+    """Memberships and registrations: empty for owners (only their own real ones); the example shows (name, detail)."""
+    b = blk('accreditations', 'Accreditations', heading=heading, intro=intro, items=[])
+    t.sb(page, 'accreditations', items=[{'name': n, 'logo': '', 'detail': d} for n, d in rows])
+    return b
+
+
 def cases(t, page, id, heading, intro, rows):
     """Case studies: empty for owners (their own work only); the example shows (title, category, story, outcome, photo)."""
     b = blk(id, 'Portfolio', heading=heading, intro=intro, projects=[])
@@ -100,6 +107,7 @@ t.page('home', 'Home', [
         ('Three months in, I stopped dreading Monday meetings. My team noticed before I did.', 'Kagiso M.', 'Head of operations · Lead Well', 5),
         ('Naledi helped me say yes to the promotion — and no to everything that came with it that didn’t matter.', 'Ayesha P.', 'Finance manager · One-to-one', 5),
         ('Our leadership team finally talks about the real issues. Best day we’ve spent together.', 'Themba N.', 'MD · Leadership offsite', 5)]), layout='spotlight', kicker='Stories'),
+    video('Meet Naledi', 'Two minutes on how I work and who I work best with.', 'A short welcome video from the coach'),  # 135a+: shows once the owner adds a video
     statement('belief', 'What I believe', 'You don’t need to become someone else to lead well. You need to know what you stand for, and practise saying it out loud.', signature='Naledi Khumalo'),
     sig(faq('faq', 'Before you book', [('Online or in person?', 'Both — video sessions anywhere, or in Rosebank.'), ('Can my company pay?', 'Yes. We send the invoice to your company and what we talk about stays between us.'),
                                        ('How do I know it’s right for me?', 'Book the free 20-minute call. If it isn’t, I’ll say so and suggest someone who is.')]),
@@ -228,6 +236,8 @@ t.page('home', 'Home', [
         ('For the first time we understand our retirement numbers — and we sleep better for it.', 'Johan & Lerato V.', 'Clients since 2019', 5),
         ('They told me not to buy a policy I didn’t need. That’s when I knew I could trust them.', 'Sibusiso M.', 'Business owner', 5),
         ('Patient, clear and always available when something changes.', 'Fatima A.', 'Retirement planning', 5)]), layout='band', kicker='Reviews'),
+    members(t, 'home', 'Registered and accountable', 'Our registrations and memberships — check them with each body.', [
+        ('FSCA authorised financial services provider', 'Registration number on request'), ('Financial Planning Institute', 'CFP® professionals'), ('Information Regulator', 'POPIA-registered')]),
     crew(t, 'home', 'Your advisers', 'Qualified, experienced and on your side of the table.', [
         ('Dineo Mahlangu', 'Senior adviser', 'Retirement and estate planning for families.', 'glasses'), ('Zanele Nkosi', 'Adviser', 'Investments and tax-efficient saving.', 'files'),
         ('Refilwe Moloi', 'Practice manager', 'Your first call for anything you need.', 'manager')]),

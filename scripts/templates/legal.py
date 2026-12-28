@@ -30,6 +30,13 @@ def bookable(t, page, id, kicker, heading, rows, intro='', note='', book='/booki
     return b
 
 
+def members(t, page, heading, intro, rows):
+    """Registrations and memberships: empty for owners (only their own real ones); the example shows (name, detail)."""
+    b = blk('accreditations', 'Accreditations', heading=heading, intro=intro, items=[])
+    t.sb(page, 'accreditations', items=[{'name': n, 'logo': '', 'detail': d} for n, d in rows])
+    return b
+
+
 def closing(id, kicker, heading, text, photo, label, href, second=('', '')):
     b = sig(cta(id, heading, text, label, href), layout='photo', kicker=kicker, image=photo['src'], imageAlt=photo['alt'])
     b['props'].update(secondaryLabel=second[0], secondaryHref=second[1])
@@ -84,6 +91,7 @@ t.page('home', 'Home', [
         ('check', 'Your ID', 'And the other person’s details, if there is one.'), ('message', 'Letters & messages', 'Anything you’ve received or sent.'),
         ('calendar', 'Dates', 'When things happened, roughly is fine.'), ('star', 'Your questions', 'Write them down so nothing is missed.')]),
         layout='icons', kicker='Be prepared', intro='You can also upload documents before we meet.'),
+    members(t, 'home', 'Admitted and regulated', 'Check our registrations with each body.', [('Legal Practice Council', 'Admitted attorneys'), ('KwaZulu-Natal Law Society', 'Members'), ('Conveyancer & notary', 'Admitted by the High Court')]),
     crew(t, 'home', 'Our attorneys', 'Admitted attorneys who explain, and answer.', [
         ('Lindiwe Mokoena', 'Director · Family & estates', 'Twenty years in family law and estates.', 'notes'),
         ('Sipho Dube', 'Director · Property & business', 'Conveyancer and notary.', 'documents'),
@@ -235,6 +243,7 @@ t.page('home', 'Home', [
         ('I used to dread SARS letters. Now I forward them on WhatsApp and forget about them.', 'Thabo M.', 'Sole trader', 5),
         ('Our books are finally up to date, and the monthly fee means no surprises.', 'Leanne & Sipho D.', 'Small company', 5),
         ('Refund paid in two weeks. First time ever.', 'Precious N.', 'Personal tax', 5)]), layout='spotlight', kicker='Reviews'),
+    members(t, 'home', 'Registered with', 'Our professional registrations — ask to see our numbers.', [('SARS registered tax practitioners', 'Through a recognised controlling body'), ('SAIPA', 'Professional accountants'), ('SAIBA', 'Bookkeepers')]),
     crew(t, 'home', 'Your accountants', 'Registered tax practitioners and bookkeepers.', [
         ('Ntsika Dlamini', 'Founder · Tax practitioner', 'Personal and small-business tax.', 'suit'), ('Naledi Sithole', 'Accountant', 'Companies, VAT and financial statements.', 'woman'),
         ('Karabo Molefe', 'Bookkeeper', 'Monthly books and payroll.', 'plaid')]),
