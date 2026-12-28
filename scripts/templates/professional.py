@@ -1,28 +1,197 @@
-"""Professional services — Signature (Sprint 52): advisory practice, agency, consultant & coach.
+"""Professional services — Sprint 135a: consultants, advisers and agencies, redesigned. Three designs, each its own:
 
-Judged against the leading consultancy and agency themes (ThemeForest's Consulting, Finance Pro and Avada business demos;
-Awwwards-style studio sites; and the personal-brand coach sites built on Kajabi and Squarespace). Three looks, each its
-own: an advisory practice in deep spruce and brass opening on an arched photo (Apothecary type, the Luxury ground); a
-creative agency in black and electric coral whose opening is a single huge statement with a round team photo (Market
-type, the Dark look); and a leadership coach in lilac and plum with a tall portrait and results beside it (Couture
-type, modern minimal).
-Example content (prices, reviews, team, addresses) is shown only in previews.
+A  Consultant & coach (Naledi Khumalo Coaching, Rosebank) — Editorial minimal, deep green and apricot: "What would you
+   like help with?" goals that open booking with the session chosen, sessions and programmes with prices and Book
+   buttons, how coaching works, client stories, and a free 20-minute call.
+B  Advisory practice (Kopano Wealth Partners, Menlyn) — Classic and calm, navy and soft gold: a brand-colour band with
+   the promise and the credentials beneath, what we help with, your first meeting, how we're paid, the advisers, and a
+   secure place to send documents.
+C  Agency (Northbound Studio, Woodstock) — Dark and technical, ink and lime: a huge heading over three work photos,
+   case studies with results, services with "from" prices, how a project runs, packages and a short brief form.
+
+Judged against Squarespace and Wix consultant templates, ThemeForest's consulting and agency packs, and Kajabi-style
+coach pages: they lean on overseas stock photos, send booking and payment to other tools, and say little about
+results. Prices, reviews, team, clients and addresses are the example business's and show only in previews; owners
+start with "Ask us", no reviews and their own name. The three keys are rebuilt in place (same photos, same places).
 """
 from lib import *
 
-# ───────────────────────── Advisory practice — Signature arch ─────────────────────────
+
+def bookable(t, page, id, kicker, heading, rows, intro='', note=''):
+    """A price list in groups with Book buttons: (group, name, description, duration, rand, from?)."""
+    b = sig(priced(t, page, id, heading, [(n, d, du, r, f) for g, n, d, du, r, f in rows], intro=intro, note=note),
+            layout='bookable', kicker=kicker, bookHref='/booking')
+    for item, row in zip(b['props']['items'], rows):
+        item['group'] = row[0]
+    for item, row in zip(t.sample_doc['blocks'][f'{page}:{id}']['items'], rows):
+        item['group'] = row[0]
+    return b
+
+
+def closing(id, kicker, heading, text, photo, label, href, second=('', '')):
+    b = sig(cta(id, heading, text, label, href), layout='photo', kicker=kicker, image=photo['src'], imageAlt=photo['alt'])
+    b['props'].update(secondaryLabel=second[0], secondaryHref=second[1])
+    return b
+
+
+def cases(t, page, id, heading, intro, rows):
+    """Case studies: empty for owners (their own work only); the example shows (title, category, story, outcome, photo)."""
+    b = blk(id, 'Portfolio', heading=heading, intro=intro, projects=[])
+    t.sb(page, id, projects=[{'title': ti, 'category': c, 'story': s, 'outcome': o, 'photo': ph['src'], 'photoAlt': ph['alt']} for ti, c, s, o, ph in rows])
+    return b
+
+
+# ───────────────────────── A · Consultant & coach — Naledi Khumalo Coaching (Editorial minimal) ─────────────────────────
+t = T('professional-services', 'professional-consultant', 'Consultant & coach', 3,
+      'A coach or consultant: “What would you like help with?” goals that open booking with the session chosen, '
+      'sessions and programmes with prices, how coaching works, client stories and a free first call.',
+      '#1F4D3F', '#F2A65A', 'editorial', 'round')
+t.branding['style'] = 'minimal'
+t.signature = True
+t.footer_layout = 'columns'
+t.footer_text = 'Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa.'
+t.button = ('Book a session', '/booking')
+t.sample('Naledi Khumalo Coaching', 'Rosebank')
+t.footer_contact = dict(address='Online, and at 12 Cradock Avenue, Rosebank, Johannesburg', phone='011 000 0039', whatsapp='071 000 0039',
+                        email='hello@nalediKhumalo.co.za'.lower(), hours='Mon–Thu 08:00–18:00\nFri 08:00–14:00')
+portrait = t.img('portrait', 'Naledi in a red dress, reading in her office', 'The coach (portrait)', 'woman red dress office reading', 'user')
+tablet = t.img('tablet', 'Naledi with her tablet between sessions', 'Between sessions (portrait)', 'woman red dress tablet', 'user')
+pink = t.img('pink', 'Preparing for a client session', 'Preparation (landscape)', 'woman pink outfit files office', 'briefcase')
+lilac = t.img('lilac', 'Writing a programme at her laptop', 'Writing (portrait)', 'woman lilac suit laptop office', 'briefcase')
+table = t.img('table', 'Reviewing a client’s goals', 'Planning (landscape)', 'professional woman business meeting', 'briefcase')
+home = t.img('home', 'Working from her home office', 'Home office (portrait)', 'businesswoman laptop home desk', 'home')
+group = t.img('group', 'A team workshop with four women leaders', 'A workshop (landscape)', 'african women professionals laptop', 'users')
+duo = t.img('duo', 'A coaching session in progress', 'A session (landscape)', 'two professional women office', 'message-circle')
+talk = t.img('talk', 'A one-to-one conversation at the table', 'One-to-one (landscape)', 'two women discussing business', 'message-circle')
+event = t.img('event', 'Speaking at a leadership conference', 'Speaking (portrait)', 'professionals corporate event badges', 'award')
+scarf = t.img('scarf', 'A client celebrating a promotion with his team', 'A client win (landscape)', 'smiling man scarf colleagues office', 'star')
+cheer = t.img('cheer', 'A team celebrating together', 'Celebration (landscape)', 'professionals celebrating office', 'star')
+
+A_GOALS = ['Step into a leadership role', 'Change career', 'Lead my team better', 'Find balance again']
+A_SESSIONS = [
+    ('One-to-one', 'Coaching session', 'Sixty focused minutes on what matters this month, with actions you choose.', '60 min', 1200, False),
+    ('One-to-one', 'Career clarity session', 'Your strengths, options and a 90-day plan — for a move, a promotion or a new field.', '90 min', 1650, False),
+    ('Programmes', 'New manager launch', 'Six sessions over six weeks for your first 100 days leading people.', '6 weeks', 5400, False),
+    ('Programmes', 'Lead Well', 'Twelve weeks: confidence, delegation, hard conversations and energy.', '12 weeks', 9500, True),
+    ('Teams', 'Team workshop', 'A half-day on trust, feedback or working styles, for up to 20 people.', 'Half day', 14000, True),
+    ('Teams', 'Leadership offsite', 'A full day for your leaders: strategy, roles and how you’ll work together.', '1 day', 26000, True),
+]
+
+t.page('home', 'Home', [
+    promo('promo', 'Lead Well starts on 3 February — four places left in the next group.', 'See the programme', '/programmes'),
+    sig(hero('session', 'Lead with clarity. Grow without burning out.',
+             'Coaching for managers, founders and people at a turning point — practical, confidential and built around your real week, in Rosebank or online.',
+             ('Book a session', '/booking'), ('Start with a free 20-minute call', '/booking?service=Discovery%20call'), images=[tablet], facts=A_GOALS),
+        kicker='Leadership & career coaching · Johannesburg & online', factsLabel='What would you like help with?'),
+    stats('facts', 'How it works, in numbers', [('20 min', 'free first call'), ('60 min', 'focused sessions'), ('12 weeks', 'to real change'), ('Online', 'or in Rosebank')]),
+    bookable(t, 'home', 'sessions', 'Sessions & programmes', 'Choose how we work together.', A_SESSIONS,
+             intro='Book a single session, or a programme with sessions spread over weeks. Prices include VAT; companies can be invoiced.'),
+    steps('how', 'How coaching works', [('A free call', 'Twenty minutes to see if we’re a good fit.'), ('Your goals', 'We agree what “better” looks like, in your words.'),
+                                         ('Sessions & actions', 'Every session ends with one or two things you’ll do.'), ('Review', 'We look back at what changed, and what’s next.')],
+          intro='No jargon and no homework you won’t do — just a clear plan and someone in your corner.'),
+    sig(image_text('about', 'I’ve sat in your chair', 'Fifteen years leading teams in banking taught me what nobody tells new managers. Now I help leaders find their voice, make the hard calls and still have something left for home.',
+                   portrait, side='left', button=('About Naledi', '/about')),
+        layout='overlap', kicker='About me', image2=talk['src'], image2Alt=talk['alt']),
+    sig(features('who', 'Who I work with', [
+        ('users', 'New managers', 'Your first team, without losing yourself.'), ('award', 'Women leaders', 'Taking up space in the room.'),
+        ('star', 'Founders', 'From doing everything to leading people.'), ('pin', 'Career changers', 'A clear next step, and the courage to take it.')]),
+        layout='icons', kicker='Clients'),
+    sig(said(t, 'home', 'Clients say', [
+        ('Three months in, I stopped dreading Monday meetings. My team noticed before I did.', 'Kagiso M.', 'Head of operations · Lead Well', 5),
+        ('Naledi helped me say yes to the promotion — and no to everything that came with it that didn’t matter.', 'Ayesha P.', 'Finance manager · One-to-one', 5),
+        ('Our leadership team finally talks about the real issues. Best day we’ve spent together.', 'Themba N.', 'MD · Leadership offsite', 5)]), layout='spotlight', kicker='Stories'),
+    statement('belief', 'What I believe', 'You don’t need to become someone else to lead well. You need to know what you stand for, and practise saying it out loud.', signature='Naledi Khumalo'),
+    sig(faq('faq', 'Before you book', [('Online or in person?', 'Both — video sessions anywhere, or in Rosebank.'), ('Can my company pay?', 'Yes. We send the invoice to your company and what we talk about stays between us.'),
+                                       ('How do I know it’s right for me?', 'Book the free 20-minute call. If it isn’t, I’ll say so and suggest someone who is.')]),
+        layout='split', kicker='Questions', intro='Online sessions, company invoices and confidentiality.', linkLabel='All questions', linkHref='/faqs'),
+    closing('book', 'Free first call', 'Start with twenty minutes.', 'Tell me what’s going on. You’ll leave the call with one useful next step — whether or not we work together.',
+            table, 'Book my free call', '/booking?service=Discovery%20call', ('See sessions & prices', '/coaching')),
+], seo_title='Leadership and career coach in Johannesburg — Naledi Khumalo Coaching',
+   seo_description='Coaching for managers, founders and career changers. Free 20-minute call, sessions and 12-week programmes, in Rosebank or online.')
+
+
+def a_hero(heading, text, photo, goals=A_GOALS, label='What would you like help with?'):
+    return sig(hero('session', heading, text, ('Book a session', '/booking'), ('Start with a free 20-minute call', '/booking?service=Discovery%20call'),
+                    images=[photo], facts=goals), kicker='Naledi Khumalo Coaching', factsLabel=label)
+
+
+t.page('coaching', 'One-to-one', [
+    a_hero('One-to-one coaching', 'Sessions built around your week — book one at a time, or a block of six.', talk),
+    bookable(t, 'coaching', 'sessions', 'Sessions', 'One-to-one sessions', A_SESSIONS[:2] + [('One-to-one', 'Block of six sessions', 'Six coaching sessions to use over three months.', '6 × 60 min', 6500, False)],
+             note='Reschedule free with 24 hours’ notice.'),
+    image_text('room', 'A session, step by step', 'We start with what’s on your mind, find the real question underneath it, and end with one or two actions you choose. Between sessions you can WhatsApp me a quick question.', table, side='right'),
+    sig(features('topics', 'What we often work on', [('check', 'Priorities', 'Saying no to the wrong things.'), ('message-circle', 'Hard conversations', 'Feedback, conflict and difficult bosses.'),
+                                                       ('heart', 'Energy', 'Working hard without running empty.'), ('sparkles', 'Next steps', 'Promotions, moves and new roles.')]), layout='icons'),
+])
+
+t.page('programmes', 'Programmes', [
+    a_hero('Programmes', 'Structured coaching over weeks, with a small group or on your own.', lilac),
+    sig(offers(t, 'programmes', 'programmes', 'Choose a programme', [
+        ('Spark', ['Four one-to-one sessions', 'Goals and a 90-day plan', 'WhatsApp between sessions'], 4400, False, 'Book Spark', '/booking?service=Spark'),
+        ('Lead Well', ['Twelve weeks, six sessions', 'Strengths assessment', 'Feedback from your team', 'A small-group session each month'], 9500, True, 'Book Lead Well', '/booking?service=Lead%20Well'),
+        ('Executive', ['Six months of sessions', '360° feedback', 'Two sessions with your team', 'Priority WhatsApp'], 18500, False, 'Book Executive', '/booking?service=Executive')],
+        intro='Prices include VAT. Your company can pay; what we discuss stays confidential.')),
+    steps('journey', 'Inside Lead Well', [('Weeks 1–2', 'Your strengths and what your team needs from you.'), ('Weeks 3–6', 'Delegation, priorities and saying no.'),
+                                           ('Weeks 7–10', 'Hard conversations and feedback.'), ('Weeks 11–12', 'Your leadership plan for the year.')]),
+])
+
+t.page('teams', 'Teams', [
+    a_hero('Workshops for teams', 'Half-days and offsites that leave your team talking — and doing things differently.', group,
+           goals=['Build trust', 'Give better feedback', 'Plan the year', 'Work better together'], label='What does your team need?'),
+    bookable(t, 'teams', 'workshops', 'Workshops', 'Team workshops & offsites', A_SESSIONS[4:] + [('Teams', 'Lunch & learn', 'A one-hour talk for your staff, in person or online.', '1 hour', 6500, False)],
+             note='Travel outside Gauteng is quoted separately.'),
+    image_text('day', 'How a workshop day runs', 'A short call with you first, a questionnaire for the team, the day itself, and a one-page summary of what you agreed — so the change lasts beyond the day.', cheer, side='left'),
+])
+
+t.page('speaking', 'Speaking', [
+    a_hero('Speaking', 'Keynotes and panels on leadership, women in leadership and burnout.', event, goals=['Keynote', 'Panel', 'Women’s Month event', 'Year-end function'], label='What’s the occasion?'),
+    features('talks', 'Popular talks', [('message', 'Lead without losing yourself', 'For new and rising managers.'), ('award', 'Take up space', 'For Women’s Month and women’s networks.'),
+                                       ('heart', 'Busy is not a strategy', 'On energy, priorities and burnout.')]),
+    quote('Book Naledi to speak', 'Tell me about your event — I’ll reply within two working days.', ['Keynote', 'Panel', 'Workshop'],
+          questions=[('Event date', 'date', '', 'yes'), ('Audience size', 'choice', ['Under 50', '50–200', 'Over 200'], 'no')], details='About your event', submit='Send my request'),
+])
+
+t.page('about', 'About', [
+    a_hero('About Naledi', 'Fifteen years leading teams in banking, nine years coaching leaders across Africa.', home),
+    statement('story', 'My story', 'I was the youngest manager in my division and I had no idea what I was doing. I learnt the hard way. Coaching is how I make that path easier for the next person.', signature='Naledi Khumalo'),
+    sig(gallery('moments', 'Moments', [event, group, scarf, cheer, pink, home]), layout='editorial', kicker='Moments'),
+])
+
+t.page('faqs', 'FAQs', [
+    a_hero('FAQs', 'Sessions, payment, confidentiality and online coaching.', pink),
+    faq('faq', 'Questions', [('Online or in person?', 'Both — video sessions anywhere, or in Rosebank.'), ('Can my company pay?', 'Yes, with an invoice to your company.'),
+                             ('Is it confidential?', 'Completely — even when your company pays. Your manager hears only what you choose to share.'),
+                             ('How long are sessions?', 'Sixty or ninety minutes.'), ('What if I need to reschedule?', 'Free with 24 hours’ notice.'),
+                             ('How do I pay?', 'Online when you book, or by EFT for programmes.')]),
+])
+
+t.page('booking', 'Book', [
+    book('Book a session', 'Choose a session and a time — or start with the free 20-minute call.'),
+    reach(t, 'booking', 'Questions first?', 'WhatsApp or email — I reply the same day.', '12 Cradock Avenue, Rosebank, Johannesburg', '071 000 0039', email='hello@naledikhumalo.co.za'),
+], menu=False)
+
+t.page('contact', 'Contact', [
+    a_hero('Contact', 'WhatsApp, email or book straight into my diary.', duo),
+    reach(t, 'contact', 'Get in touch', 'For workshops and speaking, tell me about your team or event.', '12 Cradock Avenue, Rosebank, Johannesburg', '071 000 0039', email='hello@naledikhumalo.co.za'),
+])
+menu_items(t, [('One-to-one', 'coaching'), ('Programmes', 'programmes'), ('Teams', 'teams'), ('Speaking', 'speaking'), ('About', 'about'), ('FAQs', 'faqs')])
+footer_links(t, [('FAQs', 'faqs'), ('Book', 'booking')])
+t.write()
+
+
+# ───────────────────────── B · Advisory practice — Kopano Wealth Partners (Classic, calm) ─────────────────────────
 t = T('professional-services', 'professional-advisory', 'Advisory practice', 1,
-      'Signature arch: a financial advisory practice — an arched photo and a calm promise, planning services, how the '
-      'first meeting works, fees explained, the advisers, and a meeting to book.',
-      '#1F3A3D', '#C8A96A', 'apothecary', 'soft')
+      'A financial planning or advisory practice: a calm brand-colour opening with the credentials beneath, what we help '
+      'with, the first meeting, how we’re paid, the advisers, and a secure way to send documents.',
+      '#14304A', '#C9A45C', 'classic', 'soft')
 t.branding['style'] = 'luxury'
 t.signature = True
 t.footer_layout = 'centered'
-t.footer_text = 'Independent financial planning for families and business owners in Sandton — retirement, investments, cover and estate planning.'
+t.footer_text = 'Financial planning for families and business owners in Pretoria — retirement, investments, cover and estate planning, explained clearly.'
 t.button = ('Book a first meeting', '/booking')
-t.sample('Mosaic Wealth Advisers', 'Sandton')
-t.footer_contact = dict(address='3rd Floor, 15 Alice Lane, Sandton', phone='011 000 0037', whatsapp='071 000 0037',
-                        email='hello@mosaicwealth.co.za', hours='Mon–Fri 08:00–17:00')
+t.sample('Kopano Wealth Partners', 'Menlyn')
+t.footer_contact = dict(address='2nd Floor, 30 Lois Avenue, Menlyn, Pretoria', phone='012 000 0037', whatsapp='071 000 0037',
+                        email='plan@kopanowealth.co.za', hours='Mon–Fri 08:00–17:00')
 hero_img = t.img('hero', 'Our adviser on the phone in her office', 'An adviser at her desk (portrait)', 'african woman office phone call', 'briefcase')
 review = t.img('review', 'Reviewing a plan at the desk', 'Planning at the desk (portrait)', 'businesswoman paperwork desk', 'briefcase')
 laptop = t.img('laptop', 'An adviser working at her laptop', 'At work (landscape)', 'african woman laptop office', 'briefcase')
@@ -36,106 +205,122 @@ meeting = t.img('meeting', 'A planning meeting with a client', 'A client meeting
 couple = t.img('couple', 'An adviser talking through options with a client', 'A client conversation (landscape)', 'african man woman professional discussion', 'users')
 colleagues = t.img('colleagues', 'Two colleagues discussing a client’s plan', 'Working together (landscape)', 'colleagues business discussion office', 'users')
 
+B_FACTS = ('First meeting free', 'Fees agreed before we start', 'Your plan reviewed every year', 'In Menlyn or online')
+
 t.page('home', 'Home', [
-    sig(hero('arch', 'Clear advice. A plan you can live with.', 'Independent financial planning for families and business owners — retirement, investments, cover and estate planning, explained in plain language and reviewed every year.',
-             ('Book a first meeting', '/booking'), ('How we work', '/process'), [hero_img, review], facts=('Independent — no product quotas', 'CFP® professionals', 'First meeting free')),
-        kicker='Financial planning · Sandton'),
-    statement('promise', 'Our promise', 'We’re paid for advice, not for selling products. If the best thing for you is to change nothing, that’s what we’ll tell you.',
-              link=('How we’re paid', '/fees')),
-    cards(t, 'home', 'services', 'Services', 'Planning for every stage', [
-        ('Retirement planning', 'How much, by when, and what to do now.', charts, 0, '/retirement'),
-        ('Investments', 'Low-cost, diversified and reviewed every year.', laptop, 0, '/investments'),
-        ('Cover & estate planning', 'Life, disability, wills and trusts.', couple, 0, '/estate'),
-    ]),
-    sig(image_text('first', 'Your first meeting is free', 'An hour, in our office or online. We’ll listen to what matters to you, look at what you already have, and tell you honestly whether we can help — with no forms to sign and nothing to buy.', glasses, side='left',
-                   button=('Book a first meeting', '/booking')),
+    sig(hero('trust', 'Advice you can understand. A plan you can keep.',
+             'Financial planning for families and business owners — retirement, investments, cover and estate planning, explained in plain language and reviewed with you every year.',
+             ('Book a free first meeting', '/booking'), ('How we’re paid', '/fees'), images=[review], facts=B_FACTS),
+        kicker='Financial planning · Pretoria'),
+    statement('belief', 'Our approach', 'Good advice starts with listening. We want you to understand every recommendation we make — and to feel free to say no to any of them.', signature='The Kopano team'),
+    sig(features('help', 'What we help with', [
+        ('wallet', 'Retirement', 'How much you need, by when, and what to do now.'), ('sparkles', 'Investments', 'Low-cost and diversified, matched to your goals.'),
+        ('shield', 'Life & disability cover', 'Enough cover, not too much — reviewed as life changes.'), ('home', 'Wills & estates', 'Your wishes in writing, and your family looked after.'),
+        ('users', 'Business owners', 'Key-person cover, buy-and-sell and staff benefits.'), ('star', 'Saving tax', 'Retirement annuities and tax-free savings, used well.')]),
+        layout='numbered', kicker='Services', intro='One plan that brings everything together, instead of six products from six people.'),
+    sig(image_text('first', 'Your first meeting', 'An hour, free and without obligation. We listen to what you want for your family and your money, look at what you already have, and tell you honestly whether we can help.',
+                   couple, side='right', button=('Book a first meeting', '/booking')),
         layout='overlap', kicker='Getting started', image2=tablet['src'], image2Alt=tablet['alt']),
-    steps('process', 'How we work', [('Listen', 'A free first meeting.'), ('Plan', 'A written plan with clear choices.'),
-                                     ('Act', 'We implement what you approve.'), ('Review', 'Every year, and when life changes.')]),
-    sig(priced(t, 'home', 'fees', 'Fees, upfront', [
-        ('First meeting', 'An hour, no obligation.', '', 0), ('Financial plan', 'Written plan and presentation.', '', 9500),
-        ('Ongoing advice', 'Per year, on assets we manage.', '', 0), ('Estate plan & will', 'Drafted and reviewed.', '', 4500)],
-        intro='Ongoing advice is 0.75% a year on investments we manage, capped — we’ll show you the rand amount before you agree.'), layout='menu', kicker='Fees', image=files['src'], imageAlt=files['alt']),
-    sig(said(t, 'home', 'Clients say', [('For the first time I know exactly when I can retire, and what it will feel like.', 'Lindiwe & Peter', 'Retirement plan', 5),
-                                        ('They told us not to move our investments. Honest advice is rare.', 'Rajesh M.', 'Second opinion', 5),
-                                        ('After my husband died they made everything simple.', 'Mrs Molefe', 'Estate', 5)]), layout='spotlight', kicker='Reviews'),
-    sig(crew(t, 'home', 'Your advisers', 'Qualified, independent and here for the long run.', [('Nandi Khumalo', 'CFP®, founder', 'Retirement and business owners.', 'glasses'),
-                                                                                               ('Ayanda Mthembu', 'CFP®, adviser', 'Young families and investments.', 'files'),
-                                                                                               ('Zola Ndaba', 'Practice manager', 'Your first call, and every call after.', 'manager')]),
-        layout='portraits', kicker='Team'),
-    sig(faq('faq', 'Questions', [('Are you independent?', 'Yes — we’re not tied to any product provider and have no sales quotas.'),
-                                 ('Is my money safe with you?', 'Your investments sit with large regulated platforms in your name, never with us.'),
-                                 ('Are you an authorised FSP?', 'Yes — our FSP number is on every page and document.')]),
-        layout='split', kicker='Good to know', intro='Independence, safety and regulation.', linkLabel='All questions', linkHref='/faqs'),
-], seo_title='Independent financial planner in Sandton — retirement, investments and estate planning', seo_description='Independent, fee-based financial planning by CFP® professionals in Sandton. Retirement, investments, cover and estate planning. First meeting free.')
-t.sb('home', 'promise', signature='Nandi Khumalo, CFP®')
+    steps('how', 'How we work', [('Listen', 'Your goals, worries and what you already have.'), ('Plan', 'A written plan in plain language, with the costs.'),
+                                 ('Act', 'We put it in place — only what you agree to.'), ('Review', 'Every year, or when life changes.')]),
+    stats('facts', 'What you can expect', [('Free', 'first meeting, one hour'), ('Yearly', 'a full plan review'), ('1 fee', 'agreed upfront, in writing'), ('Online', 'or in Menlyn')]),
+    sig(said(t, 'home', 'Clients say', [
+        ('For the first time we understand our retirement numbers — and we sleep better for it.', 'Johan & Lerato V.', 'Clients since 2019', 5),
+        ('They told me not to buy a policy I didn’t need. That’s when I knew I could trust them.', 'Sibusiso M.', 'Business owner', 5),
+        ('Patient, clear and always available when something changes.', 'Fatima A.', 'Retirement planning', 5)]), layout='band', kicker='Reviews'),
+    crew(t, 'home', 'Your advisers', 'Qualified, experienced and on your side of the table.', [
+        ('Dineo Mahlangu', 'Senior adviser', 'Retirement and estate planning for families.', 'glasses'), ('Zanele Nkosi', 'Adviser', 'Investments and tax-efficient saving.', 'files'),
+        ('Refilwe Moloi', 'Practice manager', 'Your first call for anything you need.', 'manager')]),
+    sig(faq('faq', 'Good to know', [('How are you paid?', 'A fee we agree with you upfront, shown in writing before anything is signed.'),
+                                     ('Do I have to move my investments?', 'No. We often keep what works and only change what doesn’t.'),
+                                     ('Can we meet online?', 'Yes — on video, or at our office in Menlyn.')]),
+        layout='split', kicker='Questions', intro='Fees, existing investments and meeting online.', linkLabel='All questions', linkHref='/faqs'),
+    sig(cta('book', 'Start with one conversation.', 'An hour, free. You’ll leave with a clearer picture — whether or not you become a client.', 'Book a free first meeting', '/booking'),
+        layout='card', kicker='First meeting'),
+], seo_title='Financial planner in Pretoria — Kopano Wealth Partners',
+   seo_description='Retirement, investments, cover and estate planning for families and business owners. Free first meeting, fees agreed upfront.')
 
 
-def adv_hero(heading, text, photos, button=('Book a first meeting', '/booking')):
-    return sig(hero('arch', heading, text, button, images=photos, facts=('Independent — no product quotas', 'CFP® professionals', 'First meeting free')), kicker='Mosaic Wealth Advisers')
+def b_hero(heading, text, photo, facts=B_FACTS):
+    return sig(hero('trust', heading, text, ('Book a free first meeting', '/booking'), ('How we’re paid', '/fees'), images=[photo], facts=facts), kicker='Kopano Wealth Partners')
 
 
 t.page('retirement', 'Retirement', [
-    adv_hero('Retirement planning', 'How much you need, by when, and what to do now.', [charts, meeting]),
-    steps('steps', 'Your retirement plan', [('Where you are', 'Everything you own and owe.'), ('Where you’re going', 'The life you want, in rand.'),
-                                            ('The gap', 'What it takes to get there.'), ('The plan', 'Contributions, tax and investments.')]),
-    text('two-pot', 'The two-pot system', 'Since 2024, part of your retirement contributions can be withdrawn before retirement. We’ll help you decide whether — and when — that makes sense, without undoing your plan.'),
+    b_hero('Retirement planning', 'How much you need, by when — and what to do about it now.', charts),
+    image_text('number', 'Your retirement number', 'We work out what you’ll need each month in retirement, what you’re on track for, and the smallest changes that close the gap.', review, side='right'),
+    features('ret', 'What’s included', [('wallet', 'Your number', 'What you need, in today’s rand.'), ('sparkles', 'Your path', 'Contributions and growth, year by year.'),
+                                         ('star', 'Tax savings', 'Retirement annuities used well.'), ('calendar', 'Yearly review', 'Adjusted as life changes.')]),
 ])
 
 t.page('investments', 'Investments', [
-    adv_hero('Investments', 'Low-cost, diversified and reviewed every year.', [laptop, tablet]),
-    features('approach', 'Our approach', [('wallet', 'Low cost', 'Index funds where they make sense.'), ('shield', 'Diversified', 'Across South Africa and the world.'),
-                                          ('calendar', 'Reviewed', 'Every year, and when markets move.'), ('check', 'Tax-efficient', 'TFSAs, RAs and endowments used well.')]),
-    text('platforms', 'Where your money sits', 'Your investments are held in your name on large, regulated investment platforms. We give advice and manage the portfolio; we never hold your money.'),
+    b_hero('Investments', 'Low-cost, diversified and matched to what the money is for.', laptop),
+    text('how', 'How we invest', 'We start with what each rand is for — an emergency fund, school fees, retirement — and only then choose where it goes. We prefer low-cost, diversified funds and we explain every cost.'),
+    steps('process', 'From cash to a plan', [('Goals', 'What the money is for, and when.'), ('Mix', 'Shares, bonds and cash in the right balance.'), ('Costs', 'Every fee shown in rand.'), ('Review', 'Rebalanced every year.')]),
 ])
 
-t.page('estate', 'Cover & estate', [
-    adv_hero('Cover & estate planning', 'Life, disability and illness cover, wills and trusts — so your family is looked after.', [couple, colleagues]),
-    features('estate', 'What we plan', [('shield', 'Life cover', 'The right amount, not the most.'), ('heart', 'Disability & illness', 'Income protection that pays.'),
-                                        ('pin', 'Wills', 'Drafted and kept safe.'), ('users', 'Trusts', 'Where they genuinely help.')]),
+t.page('cover', 'Cover & estates', [
+    b_hero('Cover & estate planning', 'Life, disability and illness cover, wills and estates — so your family is looked after.', walk),
+    features('cov', 'We look at', [('shield', 'Life cover', 'Enough to settle debts and support your family.'), ('heart', 'Disability & illness', 'Income if you can’t work.'),
+                                    ('home', 'Your will', 'Up to date, with an executor you trust.'), ('users', 'Guardians & trusts', 'For children and family members.')]),
+    image_text('estate', 'An estate plan, in plain words', 'We show you what happens to your estate today, the costs your family would face, and simple ways to make it easier for them.', files, side='left'),
 ])
 
-t.page('fees', 'Fees', [
-    adv_hero('How we’re paid', 'Fees you can see, agreed before we start.', [files, review]),
-    priced(t, 'fees', 'fees', 'Our fees', [('First meeting', 'No obligation.', '', 0), ('Financial plan', 'Once-off.', '', 9500), ('Estate plan & will', 'Once-off.', '', 4500),
-                                           ('Ongoing advice', '0.75% a year on assets we manage, capped at R45,000.', '', 0)]),
-    text('commission', 'What about commission?', 'Where a product pays commission — usually life cover — we tell you the amount upfront, and it’s shown on your plan.'),
+t.page('business', 'Business owners', [
+    b_hero('For business owners', 'Protect the business you built, and the people who depend on it.', meeting),
+    features('biz', 'How we help', [('star', 'Key-person cover', 'If someone essential can’t work.'), ('users', 'Buy-and-sell', 'Partners protected if one passes away.'),
+                                     ('heart', 'Staff benefits', 'Retirement and medical cover for your team.'), ('wallet', 'Your own plan', 'Business and personal money, planned together.')]),
 ])
 
-t.page('process', 'How we work', [
-    adv_hero('How we work', 'Listen, plan, act and review — every year.', [walk, meeting]),
-    steps('steps', 'Step by step', [('First meeting', 'Free, an hour.'), ('Your plan', 'Written and presented within three weeks.'),
-                                    ('Implementation', 'Only what you approve.'), ('Annual review', 'And whenever life changes.')]),
+t.page('fees', 'How we’re paid', [
+    b_hero('How we’re paid', 'Fees you can see, agreed in writing before we start.', colleagues),
+    text('fees', 'Clear fees', 'Your first meeting is free. If you become a client, we agree a planning fee and, where we manage investments, an annual advice fee — shown in rand, in writing, before anything is signed.'),
+    faq('feeq', 'Fee questions', [('Is the first meeting really free?', 'Yes, with no obligation.'), ('Do you earn commission?', 'Where a product pays commission, we tell you how much before you decide.'),
+                                  ('Can I stop at any time?', 'Yes, with written notice.')]),
+])
+
+t.page('team', 'Our team', [
+    b_hero('Our team', 'Advisers who explain, and a practice manager who answers.', walk),
+    crew(t, 'team', 'The team', 'Meet the people who’ll look after your plan.', [
+        ('Dineo Mahlangu', 'Senior adviser', 'Fifteen years planning for families and business owners.', 'glasses'), ('Zanele Nkosi', 'Adviser', 'Investments and tax-efficient saving.', 'files'),
+        ('Refilwe Moloi', 'Practice manager', 'Appointments, paperwork and your questions.', 'manager')]),
+    sig(gallery('office', 'Our office', [hero_img, review, walk, colleagues]), layout='strip'),
+])
+
+t.page('documents', 'Send documents', [
+    b_hero('Send us your documents', 'Policy schedules, statements or your will — sent safely, straight to your adviser.', files, facts=('Sent only to your adviser', 'Photos or PDFs', 'We confirm we’ve received them')),
+    quote('Send your documents', 'Attach photos or PDFs. Only your adviser sees them.', ['Retirement', 'Investments', 'Cover & estate', 'Business'],
+          questions=[('Your documents', 'file', '', 'yes')], details='Anything we should know?', submit='Send securely'),
 ])
 
 t.page('faqs', 'FAQs', [
-    adv_hero('FAQs', 'Independence, fees, safety and regulation.', [manager, files]),
-    faq('faq', 'Questions', [('Are you independent?', 'Yes.'), ('What does it cost?', 'The first meeting is free; fees are agreed upfront.'),
-                             ('Where is my money held?', 'In your name, on regulated platforms.'), ('Can you work with my existing products?', 'Yes — we often keep them.'),
-                             ('Do you meet online?', 'Yes, or in Sandton.'), ('Are you registered?', 'An authorised FSP; details on every document.')]),
+    b_hero('FAQs', 'Fees, your existing investments, meeting online and your information.', manager),
+    faq('faq', 'Questions', [('How are you paid?', 'An agreed fee, in writing upfront.'), ('Do I have to move my investments?', 'No — we keep what works.'),
+                             ('Can we meet online?', 'Yes, on video.'), ('How often do we meet?', 'At least once a year, and whenever life changes.'),
+                             ('Is my information safe?', 'Yes — kept confidential and used only to advise you.'), ('Do you help with wills?', 'Yes, and we keep a copy safe for you.')]),
 ])
 
 t.page('booking', 'Book', [
-    book('Book a first meeting', 'An hour, in Sandton or online — free.'),
-    reach(t, 'booking', 'Contact the practice', 'Prefer to talk first? Call or WhatsApp.', '3rd Floor, 15 Alice Lane, Sandton', '071 000 0037'),
+    book('Book a free first meeting', 'Choose a time — in Menlyn or on video.'),
+    reach(t, 'booking', 'Contact us', 'Questions before you book? Call or WhatsApp.', '2nd Floor, 30 Lois Avenue, Menlyn, Pretoria', '012 000 0037', '071 000 0037', 'plan@kopanowealth.co.za'),
 ], menu=False)
-menu_items(t, [('Retirement', 'retirement'), ('Investments', 'investments'), ('Cover & estate', 'estate'), ('Fees', 'fees'), ('How we work', 'process'), ('FAQs', 'faqs')])
-footer_links(t, [('Fees', 'fees'), ('Book', 'booking')])
+menu_items(t, [('Retirement', 'retirement'), ('Investments', 'investments'), ('Cover & estates', 'cover'), ('Business owners', 'business'), ('Fees', 'fees'), ('Team', 'team'), ('FAQs', 'faqs')])
+footer_links(t, [('Send documents', 'documents'), ('Book', 'booking')])
 t.write()
 
-# ───────────────────────── Agency — Signature manifesto ─────────────────────────
+
+# ───────────────────────── C · Agency — Northbound Studio (Dark, technical) ─────────────────────────
 t = T('professional-services', 'professional-agency', 'Agency / consultancy', 2,
-      'Signature manifesto: a creative agency — one huge statement and a round team photo, the work, services and '
-      'packages, how projects run, the team and a brief to send.',
-      '#F2545B', '#0B0B0B', 'market', 'square')
+      'A creative or digital agency: a huge heading over three work photos, case studies with results, services with '
+      '“from” prices, how a project runs, packages and a short brief form.',
+      '#C6F04D', '#7B61FF', 'technical', 'square')
 t.branding['style'] = 'dark'
 t.signature = True
 t.footer_layout = 'signature'
-t.footer_text = 'Brand, web and social for African businesses that want to be noticed — from a studio in Braamfontein.'
+t.footer_text = 'Brand, web and social for African businesses that want to be chosen — from a studio in Woodstock, Cape Town.'
 t.button = ('Start a project', '/brief')
-t.sample('Loud Studio', 'Braamfontein')
-t.footer_contact = dict(address='Studio 4, 73 Juta Street, Braamfontein', phone='011 000 0038', whatsapp='071 000 0038',
-                        email='hello@loudstudio.africa', hours='Mon–Fri 09:00–18:00')
+t.sample('Northbound Studio', 'Woodstock')
+t.footer_contact = dict(address='Unit 7, The Woodstock Exchange, 66 Albert Road, Woodstock, Cape Town', phone='021 000 0038', whatsapp='071 000 0038',
+                        email='hello@northbound.studio', hours='Mon–Fri 08:30–17:30')
 hero_img = t.img('hero', 'The team in front of a blue backdrop', 'The studio team (square)', 'young professionals blue backdrop', 'users')
 brainstorm = t.img('brainstorm', 'Brainstorming around the table', 'A brainstorm (landscape)', 'young professionals brainstorming', 'sparkles')
 huddle = t.img('huddle', 'A team huddle before a launch', 'Team huddle (portrait)', 'team huddle motivational', 'users')
@@ -145,203 +330,112 @@ desk = t.img('desk', 'Designers working side by side', 'Designers at work (lands
 table = t.img('table', 'A strategy session around a big table', 'Strategy (landscape)', 'diverse team collaborating project', 'palette')
 focus = t.img('focus', 'A designer at her screen', 'A designer (portrait)', 'african woman bantu knots computer', 'palette')
 braids = t.img('braids', 'A developer typing at her keyboard', 'A developer (portrait)', 'woman purple braids keyboard', 'palette')
-handshake = t.img('handshake', 'A handshake after a pitch', 'A new client (landscape)', 'team building exercise office', 'users')
+handshake = t.img('handshake', 'The team celebrating a launch', 'A launch (landscape)', 'team building exercise office', 'users')
 team = t.img('team', 'Colleagues talking over a laptop', 'Teamwork (landscape)', 'coworkers teamwork office', 'users')
 four = t.img('four', 'Four of the team around one laptop', 'Reviewing work (landscape)', 'four men laptop project', 'users')
 
+C_CASES = [
+    ('Mzansi Eats', 'Brand & website', 'A new name, identity and ordering website for a family restaurant group with five branches.', '+38% online orders in three months', focus),
+    ('Kopano Fitness', 'Social campaign', 'A January campaign on Instagram and TikTok, shot with real members in their own gyms.', '1,200 trial sign-ups in four weeks', headsets),
+    ('Ubuntu Legal', 'Website', 'A clear, fast website with booking for a firm that used to rely on referrals only.', 'Enquiries doubled within six months', braids),
+]
+
 t.page('home', 'Home', [
-    sig(hero('manifesto', 'We make African brands impossible to ignore.', 'Brand identity, websites and social campaigns for businesses that want to be noticed — strategy first, then work that people stop scrolling for.',
-             ('Start a project', '/brief'), ('See the work', '/work'), [hero_img], facts=('Brand', 'Web', 'Social', )),
-        kicker='Creative studio · Braamfontein'),
-    marquee('clients', ['Brand identity', 'Websites', 'Social campaigns', 'Packaging', 'Launch strategy', 'Content']),
-    sig(gallery('work', 'Selected work', [brainstorm, headsets, table, studio, desk, four]), layout='editorial', kicker='Work', linkLabel='All work', linkHref='/work'),
-    cards(t, 'home', 'services', 'Services', 'What we do', [
-        ('Brand identity', 'Strategy, name, logo, voice and guidelines.', table, 45000, '/services'),
-        ('Websites', 'Fast, beautiful sites that sell.', focus, 38000, '/services'),
-        ('Social & content', 'Monthly content, campaigns and community.', headsets, 14000, '/services'),
-    ], intro='Prices are a guide — every proposal is written for your project.'),
-    statement('promise', 'How we think', 'Every project starts with one question: what should people feel, and do, when they meet your brand? Everything else — the logo, the site, the posts — answers it.',
-              link=('How we work', '/process')),
-    sig(offers(t, 'home', 'packages', 'Popular packages', [
-        ('Launch kit', ['Logo & identity', 'One-page site', 'Launch social posts'], 35000, False, 'Start a project', '/brief'),
-        ('Brand & web', ['Full identity & guidelines', 'Five-page website', 'Copywriting'], 85000, True, 'Start a project', '/brief'),
-        ('Always on', ['Monthly content plan', '20 posts & 4 reels', 'Reporting'], 14000, False, 'Start a project', '/brief'),
-    ]), kicker='Packages') if False else offers(t, 'home', 'packages', 'Popular packages', [
-        ('Launch kit', ['Logo & identity', 'One-page site', 'Launch social posts'], 35000, False, 'Start a project', '/brief'),
-        ('Brand & web', ['Full identity & guidelines', 'Five-page website', 'Copywriting'], 85000, True, 'Start a project', '/brief'),
-        ('Always on', ['Monthly content plan', '20 posts & 4 reels', 'Reporting'], 14000, False, 'Start a project', '/brief'),
-    ]),
-    steps('process', 'How projects run', [('Brief', 'A call and a written brief.'), ('Strategy', 'Who it’s for and what it must do.'),
-                                          ('Design', 'Two rounds of concepts and refinements.'), ('Launch', 'Handover, files and a launch plan.')]),
-    sig(said(t, 'home', 'Clients say', [('They found our brand’s voice in a week. Sales in the first month doubled.', 'Neo M.', 'Founder, skincare brand', 5),
-                                        ('The site launched on time, and it’s the fastest in our industry.', 'Kabelo D.', 'Logistics company', 5),
-                                        ('Our reels went from 2,000 views to 200,000.', 'Ama O.', 'Restaurant group', 5)]), layout='band', kicker='Reviews'),
-    sig(crew(t, 'home', 'The studio', 'Twelve people who care a lot about details.', [('Thabo Ndlovu', 'Creative director', 'Brand strategy and identity.', 'focus'),
-                                                                                       ('Zanele Khoza', 'Head of web', 'Websites that load fast and sell.', 'braids'),
-                                                                                       ('Kwame Asante', 'Head of social', 'Content and campaigns.', 'huddle')]),
-        layout='portraits', kicker='Team'),
-    sig(cta('brief', 'Got a project? Let’s talk.', 'Send a brief — we reply within a day with questions, not a sales pitch.', 'Start a project', '/brief'),
-        layout='photo', kicker='Brief', image=handshake['src'], imageAlt=handshake['alt']),
-], seo_title='Creative agency in Johannesburg — brand, websites and social', seo_description='Brand identity, websites and social campaigns for African businesses, from a studio in Braamfontein.')
-t.sb('home', 'promise', signature='Thabo Ndlovu, creative director')
+    sig(hero('showreel', 'Brands that get chosen, not scrolled past.',
+             'Brand identity, websites and social campaigns for African businesses — strategy first, then work people stop for. One team from the brief to the launch.',
+             ('Start a project', '/brief'), ('See our work', '/work'), images=[desk, studio, brainstorm], facts=('Brand identity', 'Websites', 'Social campaigns')),
+        kicker='Brand · Web · Social — Cape Town'),
+    marquee('can', ['Brand strategy', 'Identity', 'Websites', 'Online shops', 'Social content', 'Campaigns', 'Photography', 'Copywriting']),
+    cases(t, 'home', 'work', 'Selected work', 'The brief, what we made, and what changed for the business.', C_CASES + [
+        ('Lekker Bakes', 'Packaging & social', 'Packaging for a home bakery moving into stores, with launch content.', 'Stocked in 14 stores in a year', hero_img)]),
+    sig(cards(t, 'home', 'services', 'Services', 'What we do, and what it costs.', [
+        ('Brand identity', 'Name, logo, colours, type and a guide your team can use.', brainstorm, 18000, '/brand'),
+        ('Websites', 'Fast, clear sites that bring in enquiries and orders.', four, 25000, '/web'),
+        ('Social', 'Monthly content and campaigns, planned and posted.', team, 9500, '/social')],
+        intro='“From” prices so you can plan — every project is quoted in writing after a short call.'), layout='mosaic'),
+    steps('process', 'How a project runs', [('Brief', 'A short call and a written scope with the price.'), ('Concepts', 'Two or three directions in two weeks.'),
+                                            ('Build', 'Design, copy and development, reviewed weekly.'), ('Launch & grow', 'We launch it with you, then measure.')]),
+    sig(image_text('studio', 'A small studio, on purpose', 'Eleven people in Woodstock — strategists, designers, writers and developers in one room. The people you meet at the pitch are the people who do the work.',
+                   table, side='left', button=('About the studio', '/about')),
+        layout='overlap', kicker='The studio', image2=huddle['src'], image2Alt=huddle['alt']),
+    sig(offers(t, 'home', 'packages', 'Ways to start', [
+        ('Launch', ['Logo and identity', 'Five-page website', 'Launch social posts'], 39000, False, 'Start with Launch', '/brief?service=Launch'),
+        ('Grow', ['Brand refresh', 'Website with booking or a shop', 'Three months of social'], 75000, True, 'Start with Grow', '/brief?service=Grow'),
+        ('Partner', ['A monthly team for brand, web and social', 'Campaign planning', 'Monthly report'], 32000, False, 'Talk about Partner', '/brief?service=Partner')],
+        intro='Prices include VAT. Partner is per month, for at least six months.')),
+    sig(said(t, 'home', 'Clients say', [
+        ('They asked better questions about our business than our own board does.', 'Lindiwe S.', 'Founder, Mzansi Eats', 5),
+        ('On time, on budget, and the campaign worked. Rare.', 'Pieter du T.', 'Marketing lead, Kopano Fitness', 5),
+        ('Our new site books consultations while we sleep.', 'Adv. Naidoo', 'Partner, Ubuntu Legal', 5)]), layout='cards', kicker='Reviews'),
+    sig(faq('faq', 'Good to know', [('How long does a website take?', 'Six to ten weeks for most sites, from the brief to launch.'),
+                                     ('Do we own the work?', 'Yes — every file and account is yours once the project is paid.'),
+                                     ('Do you work outside Cape Town?', 'Yes, across South Africa and Africa, on video.')]),
+        layout='split', kicker='Questions', intro='Timelines, ownership and working remotely.', linkLabel='All questions', linkHref='/faqs'),
+    closing('brief', 'Start a project', 'Tell us what you’re building.', 'Five questions, two minutes. We reply within one working day with next steps and a rough budget.', handshake, 'Send a brief', '/brief', ('See our work', '/work')),
+], seo_title='Branding, websites and social media agency in Cape Town — Northbound Studio',
+   seo_description='Brand identity, websites and social campaigns for African businesses. Case studies with results, clear “from” prices and a two-minute brief.')
 
 
-def ag_hero(heading, text, photo, button=('Start a project', '/brief')):
-    return sig(hero('manifesto', heading, text, button, images=[photo], facts=('Brand', 'Web', 'Social')), kicker='Loud Studio')
+def c_hero(heading, text, photos):
+    return sig(hero('showreel', heading, text, ('Start a project', '/brief'), ('See our work', '/work'), images=photos, facts=('Brand identity', 'Websites', 'Social campaigns')),
+               kicker='Northbound Studio')
 
 
 t.page('work', 'Work', [
-    ag_hero('Work that gets noticed.', 'Brands, websites and campaigns from the last two years.', studio),
-    gallery('work', 'Projects', [brainstorm, headsets, table, studio, desk, four, team, handshake]),
+    c_hero('Our work', 'The brief, what we made, and what changed.', [focus, headsets, braids]),
+    cases(t, 'work', 'all', 'Case studies', 'A few recent projects.', C_CASES + [
+        ('Lekker Bakes', 'Packaging & social', 'Packaging for a home bakery moving into stores, with launch content.', 'Stocked in 14 stores in a year', desk),
+        ('Vula Tours', 'Website & booking', 'A booking website for a tour operator that took bookings by email.', 'Booking time cut from days to minutes', team)]),
 ])
 
 t.page('services', 'Services', [
-    ag_hero('Brand, web and social.', 'Strategy first, then design that answers it.', desk),
-    priced(t, 'services', 'prices', 'Guide prices', [('Brand identity', 'Strategy to guidelines.', '6 weeks', 45000, True), ('Website', 'Five pages, copy included.', '6 weeks', 38000, True),
-                                                    ('Social & content', 'Per month.', '', 14000, True), ('Packaging', 'Per product range.', '4 weeks', 28000, True)]),
-    features('also', 'We also do', [('camera', 'Photography', 'Product and team shoots.'), ('message', 'Copywriting', 'Sites, ads and packaging.'),
-                                    ('star', 'Launch strategy', 'Plans that make noise.'), ('users', 'Workshops', 'Brand days for your team.')]),
+    c_hero('Services', 'Brand, web and social — on their own, or together.', [table, braids, headsets]),
+    sig(cards(t, 'services', 'all', 'Services', 'Everything we do.', [
+        ('Brand identity', 'Strategy, name, logo, colours and a brand guide.', focus, 18000, '/brand'), ('Websites', 'Sites, shops and booking, built to convert.', braids, 25000, '/web'),
+        ('Social', 'Content, community and paid campaigns.', headsets, 9500, '/social'), ('Photography', 'Product, team and location shoots.', studio, 7500, '/brief'),
+        ('Copywriting', 'Words for sites, ads and packaging.', desk, 4500, '/brief'), ('Strategy workshops', 'A day to agree who you are and who you’re for.', table, 12000, '/brief')]), layout='cards'),
 ])
 
-t.page('process', 'How we work', [
-    ag_hero('How we work, step by step.', 'Clear stages, fixed prices, and no surprises.', table),
-    steps('steps', 'The process', [('Brief & proposal', 'Fixed price and timeline.'), ('Discovery', 'Your customers and competitors.'),
-                                   ('Concepts', 'Two routes, presented in person.'), ('Delivery', 'Every file, and a guide to use them.')]),
-    text('pay', 'Payments', 'Half to start, half on delivery. Monthly retainers are billed at the start of each month, with a three-month minimum.'),
+t.page('brand', 'Brand', [
+    c_hero('Brand identity', 'A name, a look and a voice people remember — and a guide so it stays consistent.', [focus, desk, table]),
+    steps('brand', 'How we build a brand', [('Discover', 'Your customers, your rivals, your story.'), ('Define', 'Who you are and who you’re for.'), ('Design', 'Logo, colours, type and voice.'), ('Deliver', 'A brand guide and every file.')]),
+])
+
+t.page('web', 'Websites', [
+    c_hero('Websites', 'Fast, clear and built to bring in enquiries, bookings and orders.', [braids, four, team]),
+    features('web', 'Every site includes', [('phone', 'Phone first', 'Designed for the phone, then the laptop.'), ('sparkles', 'Fast', 'Light pages for mobile data.'),
+                                            ('eye', 'Found on Google', 'Search basics done properly.'), ('star', 'Measured', 'See where enquiries come from.')]),
+])
+
+t.page('social', 'Social', [
+    c_hero('Social media', 'Monthly content and campaigns, planned with you and posted for you.', [headsets, studio, huddle]),
+    sig(offers(t, 'social', 'plans', 'Social plans', [
+        ('Starter', ['12 posts a month', 'Two platforms', 'Monthly report'], 9500, False, 'Start Starter', '/brief?service=Social%20Starter'),
+        ('Growth', ['20 posts and 4 short videos', 'Three platforms', 'Community replies', 'Monthly report'], 16500, True, 'Start Growth', '/brief?service=Social%20Growth')],
+        intro='Per month, including VAT. Ad spend is paid directly to the platforms.')),
 ])
 
 t.page('about', 'About', [
-    ag_hero('Twelve people. One loud studio.', 'Founded in Braamfontein in 2018.', huddle),
-    statement('story', 'Our story', 'We started Loud because African brands were being designed to look like everyone else. Our work is proudly from here — and built to compete anywhere.',
-              signature='Thabo Ndlovu'),
-    gallery('studio', 'The studio', [focus, braids, desk, team]),
-])
-
-t.page('careers', 'Careers', [
-    ag_hero('Come and make noise with us.', 'We hire designers, developers and writers twice a year.', team, ('Send your portfolio', '/brief')),
-    text('jobs', 'Working at Loud', 'We hire for curiosity and craft. Juniors get a mentor, a real project in their first month and Friday afternoons for their own work. Everyone gets a learning budget, two studio days a week and a proper December break. Send your portfolio any time — we read every one.'),
+    c_hero('About the studio', 'Eleven people, one room, and work we’re proud to put our name on.', [hero_img, huddle, table]),
+    statement('story', 'Our story', 'We started Northbound because great African businesses deserved brands as good as their products. We stay small so every client gets our best people.', signature='Thabo & Amira, founders'),
+    sig(gallery('studio', 'The studio', [studio, desk, brainstorm, huddle, four, team]), layout='mosaic'),
 ])
 
 t.page('faqs', 'FAQs', [
-    ag_hero('Questions, answered.', 'Budgets, timelines and how we work.', four),
-    faq('faq', 'Questions', [('What’s your minimum budget?', 'R25,000 for a project.'), ('How long does a brand take?', 'About six weeks.'),
-                             ('Do you work outside Johannesburg?', 'Across Africa, online.'), ('Do you do retainers?', 'Yes, from R14,000 a month.'),
-                             ('Who owns the work?', 'You do, on final payment.'), ('Can you work with our team?', 'Yes — we often do.')]),
+    c_hero('FAQs', 'Timelines, budgets, ownership and how we work.', [four, team, desk]),
+    faq('faq', 'Questions', [('How long does a website take?', 'Six to ten weeks.'), ('What budget do we need?', 'Brand from R18 000, websites from R25 000, social from R9 500 a month.'),
+                             ('Do we own the work?', 'Yes, once paid.'), ('How do we pay?', 'A deposit to start, then by milestone.'),
+                             ('Can you work with our team?', 'Yes — we often work alongside in-house marketers.'), ('Do you work outside Cape Town?', 'Yes, on video.')]),
 ])
 
 t.page('brief', 'Start a project', [
-    quote('Start a project', 'Tell us about it — we reply within a day with questions.', ['Brand identity', 'Website', 'Social & content', 'Packaging', 'Something else'],
-          questions=[('Company', 'short', [], True), ('Budget', 'choice', ['Under R50,000', 'R50,000–R150,000', 'Over R150,000'], True), ('Launch date', 'date', [], False)],
-          details='Tell us about the project', submit='Send brief'),
-    reach(t, 'brief', 'Visit the studio', 'Coffee’s on us.', 'Studio 4, 73 Juta Street, Braamfontein', '071 000 0038'),
+    quote('Start a project', 'Five questions, two minutes. We reply within one working day.', ['Brand identity', 'Website', 'Social', 'Not sure yet'],
+          questions=[('Budget', 'choice', ['Under R25 000', 'R25 000–R75 000', 'Over R75 000', 'Not sure'], 'no'), ('When do you need it?', 'date', '', 'no')],
+          details='What are you building?', submit='Send my brief'),
+    reach(t, 'brief', 'Rather talk?', 'Call or WhatsApp the studio.', 'Unit 7, The Woodstock Exchange, 66 Albert Road, Woodstock, Cape Town', '021 000 0038', '071 000 0038', 'hello@northbound.studio'),
 ], menu=False)
-menu_items(t, [('Work', 'work'), ('Services', 'services'), ('How we work', 'process'), ('About', 'about'), ('Careers', 'careers')])
+menu_items(t, [('Work', 'work'), ('Services', [('Brand', 'brand'), ('Websites', 'web'), ('Social', 'social'), ('All services', 'services')]), ('About', 'about'), ('FAQs', 'faqs')])
 footer_links(t, [('FAQs', 'faqs'), ('Start a project', 'brief')])
-t.write()
-
-# ───────────────────────── Consultant & coach — Signature portrait ─────────────────────────
-t = T('professional-services', 'professional-consultant', 'Consultant & coach', 3,
-      'Signature portrait: a coach or consultant — a tall portrait with results beside it, programmes and prices, '
-      'speaking, the method, client stories and a discovery call.',
-      '#6B2D5C', '#C9B6E4', 'couture', 'round')
-t.branding['style'] = 'minimal'
-t.signature = True
-t.footer_layout = 'columns'
-t.footer_text = 'Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online.'
-t.button = ('Book a discovery call', '/booking')
-t.sample('Thandeka Moyo Coaching', 'Johannesburg')
-t.footer_contact = dict(address='Online, and at 44 Stanley Avenue, Milpark, Johannesburg', phone='011 000 0039', whatsapp='071 000 0039',
-                        email='hello@thandekamoyo.co.za', hours='Mon–Fri 08:00–18:00')
-portrait = t.img('portrait', 'Thandeka in a red dress, reading in her office', 'The coach (portrait)', 'woman red dress office reading', 'user')
-tablet = t.img('tablet', 'Thandeka with her tablet between sessions', 'Between sessions (portrait)', 'woman red dress tablet', 'user')
-pink = t.img('pink', 'Preparing for a client session', 'Preparation (landscape)', 'woman pink outfit files office', 'briefcase')
-lilac = t.img('lilac', 'Writing a programme at her laptop', 'Writing (portrait)', 'woman lilac suit laptop office', 'briefcase')
-table = t.img('table', 'Reviewing a client’s goals', 'Planning (landscape)', 'professional woman business meeting', 'briefcase')
-home = t.img('home', 'Working from her home office', 'Home office (portrait)', 'businesswoman laptop home desk', 'home')
-group = t.img('group', 'A team workshop with four women leaders', 'A workshop (landscape)', 'african women professionals laptop', 'users')
-duo = t.img('duo', 'A coaching session in progress', 'A session (landscape)', 'two professional women office', 'message-circle')
-talk = t.img('talk', 'A one-to-one conversation at the table', 'One-to-one (landscape)', 'two women discussing business', 'message-circle')
-event = t.img('event', 'Speaking at a leadership conference', 'Speaking (portrait)', 'professionals corporate event badges', 'award')
-scarf = t.img('scarf', 'A client celebrating a promotion with his team', 'A client win (landscape)', 'smiling man scarf colleagues office', 'star')
-cheer = t.img('cheer', 'A team celebrating together', 'Celebration (landscape)', 'professionals celebrating office', 'star')
-
-t.page('home', 'Home', [
-    sig(hero('portrait', 'Lead with clarity. Grow with confidence.', 'Leadership coaching for women stepping into bigger roles — and workshops for the teams they lead. One-to-one in Johannesburg or online.',
-             ('Book a discovery call', '/booking'), ('Programmes', '/programmes'), [portrait, tablet], facts=('300+ leaders coached', '90% promoted within a year', 'ICF certified')),
-        kicker='Leadership coach · Johannesburg'),
-    statement('promise', 'Why I coach', 'I spent fifteen years as the only woman in the boardroom. Now I help the next generation get there faster — and stay there on their own terms.',
-              signature='Thandeka Moyo', link=('My story', '/about')),
-    sig(offers(t, 'home', 'programmes', 'Programmes', [
-        ('Clarity session', ['90 minutes, one-to-one', 'A written action plan'], 2500, False, 'Book', '/booking'),
-        ('Leadership programme', ['Six months, twelve sessions', 'WhatsApp support between sessions', '360° feedback'], 36000, True, 'Book a call', '/booking'),
-        ('Team workshop', ['A full day for up to 20', 'Pre-work and follow-up'], 28000, False, 'Enquire', '/booking'),
-    ], intro='Companies can pay for programmes; I’ll send an invoice to your HR team.')),
-    cards(t, 'home', 'ways', 'Ways to work together', 'One-to-one, teams and stages', [
-        ('One-to-one coaching', 'For new managers, directors and founders.', duo, 2500, '/programmes'),
-        ('Team workshops', 'Trust, feedback and difficult conversations.', group, 28000, '/workshops'),
-        ('Speaking', 'Keynotes on women in leadership.', event, 0, '/speaking'),
-    ]),
-    sig(image_text('method', 'The CLEAR method', 'Every programme follows five steps: Clarity about where you are, Leverage in your strengths, Energy you protect, Action you commit to, and Review you can measure. Simple to remember, hard to fake.', lilac, side='left',
-                   button=('How it works', '/method')),
-        layout='overlap', kicker='The method', image2=talk['src'], image2Alt=talk['alt']),
-    stats('numbers', 'Results', [('300+', 'leaders coached'), ('90%', 'promoted within a year'), ('40+', 'companies'), ('12', 'countries')]),
-    sig(said(t, 'home', 'Clients say', [('Six months with Thandeka and I walked into my director interview knowing I’d get it. I did.', 'Naledi K.', 'Director, financial services', 5),
-                                        ('The best team day we’ve ever had — and the changes stuck.', 'Peter M.', 'Head of operations', 5),
-                                        ('She asks the questions nobody else dares to.', 'Amina B.', 'Founder', 5)]), layout='spotlight', kicker='Reviews'),
-    sig(faq('faq', 'Questions', [('Can my company pay?', 'Yes — I invoice HR directly.'), ('Do you coach online?', 'Yes, most clients meet on video.'),
-                                 ('How do I know it’s a fit?', 'The discovery call is free, 30 minutes, and honest.')]),
-        layout='split', kicker='Good to know', intro='Payment, online sessions and fit.', linkLabel='All questions', linkHref='/faqs'),
-    sig(cta('call', 'Let’s talk about where you’re going.', 'A free, 30-minute discovery call.', 'Book a discovery call', '/booking'),
-        layout='photo', kicker='Start', image=cheer['src'], imageAlt=cheer['alt']),
-], seo_title='Leadership coach in Johannesburg — coaching for women leaders and teams', seo_description='Leadership coaching for women stepping into bigger roles, and team workshops. ICF certified, in Johannesburg and online.')
-
-
-def co_hero(heading, text, photos, button=('Book a discovery call', '/booking')):
-    return sig(hero('portrait', heading, text, button, images=photos, facts=('300+ leaders coached', '90% promoted within a year', 'ICF certified')), kicker='Thandeka Moyo Coaching')
-
-
-t.page('programmes', 'Programmes', [
-    co_hero('Programmes', 'One session, six months, or a team — choose your starting point.', [lilac, duo]),
-    offers(t, 'programmes', 'programmes', 'Programmes', [('Clarity session', ['90 minutes', 'Action plan'], 2500, False, 'Book', '/booking'),
-                                                        ('Leadership programme', ['Six months', 'Twelve sessions'], 36000, True, 'Book a call', '/booking'),
-                                                        ('Founder intensive', ['Three months', 'Weekly sessions'], 24000, False, 'Book a call', '/booking')]),
-])
-
-t.page('workshops', 'Team workshops', [
-    co_hero('Team workshops', 'Trust, feedback and difficult conversations — for teams of up to twenty.', [group, table]),
-    features('topics', 'Popular topics', [('users', 'Building trust', 'Why teams stall, and how to restart.'), ('message', 'Feedback that lands', 'Give it, take it, use it.'),
-                                          ('heart', 'Difficult conversations', 'Say the hard thing kindly.'), ('star', 'Leading women', 'For managers of growing teams.')]),
-])
-
-t.page('speaking', 'Speaking', [
-    co_hero('Speaking', 'Keynotes on women in leadership, for conferences and company days.', [event, pink], ('Enquire about a date', '/booking')),
-    text('talks', 'Talks', '“The only one in the room” — on leading when you’re different. “Promote yourself” — on visibility without arrogance. “Teams that tell the truth” — on feedback cultures. Each runs 30 to 60 minutes, with Q&A, and can be followed by a half-day workshop for the leadership team so the ideas turn into habits.'),
-])
-
-t.page('method', 'The method', [
-    co_hero('The CLEAR method', 'Five steps, measured from the first session to the last.', [lilac, talk]),
-    steps('clear', 'CLEAR', [('Clarity', 'Where you are, honestly.'), ('Leverage', 'Your strengths, used on purpose.'), ('Energy', 'What you protect and drop.'), ('Action & review', 'Commitments you measure.')]),
-])
-
-t.page('about', 'About', [
-    co_hero('About Thandeka', 'From the boardroom to coaching — fifteen years in banking, nine years coaching.', [portrait, home]),
-    statement('story', 'My story', 'I left a director’s role at a bank to do the work I loved most: helping people find their voice. I’m ICF-certified, a mother of two, and I still answer my own WhatsApps.',
-              signature='Thandeka Moyo'),
-    gallery('moments', 'Moments', [event, group, scarf, home]),
-])
-
-t.page('faqs', 'FAQs', [
-    co_hero('FAQs', 'Payment, online sessions and confidentiality.', [home, pink]),
-    faq('faq', 'Questions', [('Can my company pay?', 'Yes.'), ('Is it confidential?', 'Completely — even when your company pays.'), ('Online or in person?', 'Both.'),
-                             ('How long are sessions?', '60 to 90 minutes.'), ('What if I need to reschedule?', 'Free with 24 hours’ notice.'), ('Are you certified?', 'ICF PCC.')]),
-])
-
-t.page('booking', 'Book', [
-    book('Book a discovery call', 'Thirty minutes, free, on video.'),
-    reach(t, 'booking', 'Contact Thandeka', 'For workshops and speaking, WhatsApp or email.', '44 Stanley Avenue, Milpark, Johannesburg', '071 000 0039'),
-], menu=False)
-menu_items(t, [('Programmes', 'programmes'), ('Workshops', 'workshops'), ('Speaking', 'speaking'), ('Method', 'method'), ('About', 'about'), ('FAQs', 'faqs')])
-footer_links(t, [('FAQs', 'faqs'), ('Book', 'booking')])
 t.write()
 
 if __name__ == '__main__':

@@ -57,5 +57,6 @@ return [
         '1.0.0-rc.37' => ['jobs:repair-switched-off', 'website:footer-links', 'website:retire-sample-claims'], // Sprint 113: workshops stored as "jobs off" by mistake get jobs back (quote form, "Track my job"); old design claims (hours, "hair included") leave existing sites; on-site quote forms ask for the street address
         '1.0.0-rc.38' => ['website:retire-sample-claims'], // Sprint 114: again — 113 corrected drafts but couldn't change live pages (published versions are kept as they were), and missed the braids menu; the corrected copy now goes live as a new version
         '1.0.0-rc.39' => ['website:install-templates'], // Sprints 133–134a: the 21 redesigned designs (stays, salons, food, trades, health, retail, car services), the two replaced ones retired, the solar calculator, takeaway order box and boutique sizes
+        '1.0.0-rc.40' => ['website:install-templates'], // Sprint 135a: consultant & coach, advisory practice and agency redesigned (session, trust and showreel openings)
     ],
 ];

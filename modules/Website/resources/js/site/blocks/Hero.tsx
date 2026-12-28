@@ -41,7 +41,10 @@ export type HeroLayout =
   | 'host'
   | 'coast'
   | 'picker'
-  | 'reserve';
+  | 'reserve'
+  | 'session'
+  | 'trust'
+  | 'showreel';
 
 export interface HeroProps extends Record<string, unknown> {
   layout: HeroLayout;
@@ -112,6 +115,9 @@ const PHOTOS_USED: Record<HeroLayout, number> = {
   coast: 2,
   picker: 1,
   reserve: 1,
+  session: 1,
+  trust: 1,
+  showreel: 3,
 };
 
 function AddPhotos({
@@ -1517,6 +1523,213 @@ const withService = (href: string, service: string) =>
  * client starts booking from the first screen instead of hunting for the price list.
  */
 /**
+ * Signature — session (Sprint 135a): the coach's opening — an editorial heading and “What would you like help with?”
+ * goals (the facts) that open booking with that session chosen; beside it a portrait in an offset frame with a note
+ * card for the second link (“Start with a free 20-minute call →”).
+ */
+function Session({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  return (
+    <section className="s-hero-session overflow-hidden px-5 pt-10 pb-20 sm:px-8 sm:pt-16 sm:pb-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div>
+          <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+          <h1 className="s-display s-display-xl mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          {p.facts.length > 0 && (
+            <nav className="mt-9" aria-label={p.factsLabel || 'What would you like help with?'}>
+              <p className="text-sm font-semibold">
+                {p.factsLabel || 'What would you like help with?'}
+              </p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {p.facts.map((f, i) => (
+                  <li key={i}>
+                    <a
+                      href={site.editing ? undefined : withService(p.primaryHref, f.text)}
+                      className="group flex min-h-13 items-center justify-between gap-3 rounded-[var(--s-radius)] border border-[var(--s-border)] bg-[var(--s-bg)] px-5 font-semibold transition hover:border-[var(--s-brand)] hover:bg-[var(--s-brand-softer)]"
+                    >
+                      {f.text}
+                      <span
+                        aria-hidden
+                        className="text-[var(--s-brand-text)] transition group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          {p.primaryLabel && (
+            <a
+              href={site.editing ? undefined : p.primaryHref}
+              className="s-btn mt-8 inline-flex min-h-13 items-center rounded-[var(--s-radius)] bg-[var(--s-brand)] px-8 font-semibold text-[var(--s-on-brand)] hover:brightness-110"
+            >
+              {p.primaryLabel}
+            </a>
+          )}
+        </div>
+        <div className="relative isolate mx-auto w-full max-w-[440px]">
+          <span
+            aria-hidden
+            className="absolute inset-0 -z-10 translate-x-4 translate-y-4 rounded-[calc(var(--s-radius)*1.6)] border-2 border-[var(--s-brand)] sm:translate-x-6 sm:translate-y-6"
+          />
+          {heroImg(
+            photo,
+            'aspect-[4/5] w-full rounded-[calc(var(--s-radius)*1.6)] object-cover',
+            '(min-width: 1024px) 36vw, 90vw',
+          )}
+          {p.secondaryLabel && (
+            <a
+              href={site.editing ? undefined : p.secondaryHref}
+              className="s-care-card absolute -bottom-8 left-4 flex max-w-[85%] items-center gap-3 font-semibold sm:-left-10"
+            >
+              <span aria-hidden className="size-2.5 shrink-0 rounded-full bg-[var(--s-brand)]" />
+              {p.secondaryLabel}
+              <span aria-hidden>→</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Signature — trust (Sprint 135a): the advisory practice's opening — a calm band in the brand colour with the promise
+ * on the left, a photo rising from its foot on the right, and the credentials (the facts) in a ruled row beneath —
+ * the quiet confidence of a private bank rather than a sales page.
+ */
+const TRUST_COLS: Record<number, string> = {
+  2: 'sm:grid-cols-2',
+  3: 'sm:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+};
+
+function Trust({ p, site, photo }: { p: HeroProps; site: SiteContext; photo?: Photo }) {
+  const rule = 'border-[color-mix(in_srgb,var(--s-on-brand)_28%,transparent)]';
+  return (
+    <section className="s-hero-trust bg-[var(--s-brand)] px-5 pt-12 text-[var(--s-on-brand)] sm:px-8 sm:pt-20">
+      <div className="mx-auto grid max-w-6xl items-end gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div className="pb-4 lg:pb-20">
+          <Kicker>{p.kicker}</Kicker>
+          <h1 className="s-display s-display-lg mt-6 text-balance">{p.heading}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty sm:text-xl">{p.text}</p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            {p.primaryLabel && (
+              <a
+                href={site.editing ? undefined : p.primaryHref}
+                className="s-btn inline-flex min-h-13 items-center rounded-[var(--s-radius)] bg-[var(--s-on-brand)] px-8 font-semibold text-[var(--s-brand)] hover:brightness-95"
+              >
+                {p.primaryLabel}
+              </a>
+            )}
+            {p.secondaryLabel && (
+              <a
+                href={site.editing ? undefined : p.secondaryHref}
+                className="s-link-arrow s-btn inline-flex min-h-12 items-center gap-3 font-semibold"
+              >
+                {p.secondaryLabel}
+                <span aria-hidden className="s-arrow">
+                  →
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="mx-auto w-full max-w-[480px]">
+          {heroImg(
+            photo,
+            'aspect-[4/4.6] w-full rounded-t-[calc(var(--s-radius)*1.4)] object-cover object-top',
+            '(min-width: 1024px) 40vw, 92vw',
+          )}
+        </div>
+      </div>
+      {p.facts.length > 0 && (
+        <ul
+          aria-label="Why clients trust us"
+          className={`mx-auto grid max-w-6xl border-t ${rule} ${TRUST_COLS[Math.min(p.facts.length, 4)] ?? ''}`}
+        >
+          {p.facts.map((f, i) => (
+            <li
+              key={i}
+              className={`flex items-center gap-3 py-5 text-sm font-semibold sm:px-5 sm:first:pl-0 ${i > 0 ? `border-t sm:border-t-0 sm:border-l ${rule}` : ''}`}
+            >
+              <span
+                aria-hidden
+                className="grid size-6 shrink-0 place-items-center rounded-full border border-current text-xs"
+              >
+                ✓
+              </span>
+              {f.text}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Signature — showreel (Sprint 135a): the agency's opening — a huge, tight heading across the page, the promise and
+ * the buttons beneath it, then three work photos in a staggered row, each captioned (the facts: “Brand · Mzansi Eats”).
+ */
+function Showreel({ p, site, photos }: { p: HeroProps; site: SiteContext; photos: Photo[] }) {
+  const tiles = [0, 1, 2];
+  const shape = [
+    'aspect-[4/3] col-span-2 lg:col-span-1',
+    'aspect-[4/5] lg:mt-16',
+    'aspect-[4/5] lg:-mt-8',
+  ];
+  return (
+    <section className="s-hero-showreel overflow-hidden px-5 pt-10 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+      <div className="mx-auto max-w-7xl">
+        <Kicker className="text-[var(--s-brand-text)]">{p.kicker}</Kicker>
+        <h1
+          className="s-display mt-6 max-w-6xl leading-[0.94] tracking-[-0.04em] text-balance"
+          style={{ fontSize: 'clamp(2.75rem, 8.5vw, 8rem)' }}
+        >
+          {p.heading}
+        </h1>
+        <div className="mt-8 grid items-end gap-6 lg:grid-cols-[1fr_auto] lg:gap-12">
+          <p className="max-w-xl text-lg leading-relaxed text-pretty text-[var(--s-fg-muted)] sm:text-xl">
+            {p.text}
+          </p>
+          <div className="-mt-10 lg:mt-0">
+            <SignatureActions p={p} site={site} onPhoto={false} />
+          </div>
+        </div>
+        <ul
+          className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-16 lg:grid-cols-[1.35fr_1fr_1fr]"
+          aria-label="Recent work"
+        >
+          {tiles.map((i) => (
+            <li
+              key={i}
+              className={`relative overflow-hidden rounded-[var(--s-radius)] ${shape[i]}`}
+            >
+              {heroImg(
+                photos[i],
+                'absolute inset-0 size-full object-cover',
+                '(min-width: 1024px) 33vw, 50vw',
+                3,
+              )}
+              {p.facts[i]?.text && (
+                <span className="absolute bottom-3 left-3 max-w-[90%] rounded-full bg-[var(--s-bg)] px-3 py-1.5 text-xs font-semibold text-[var(--s-fg)] sm:text-sm">
+                  {p.facts[i]?.text}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/**
  * “Delivery or collect?” (Sprint 134a): the takeaway's first question, with the street or suburb, opening the menu
  * (?mode=&address=) — a plain GET form; checkout starts with both chosen.
  */
@@ -2332,6 +2545,20 @@ export const Hero: BlockDefinition<HeroProps> = {
           label: 'Signature — words with “What are you booking?” choices, beside a tall photo',
         },
         {
+          value: 'session',
+          label:
+            'Signature — “What would you like help with?” goals beside a framed portrait (coaches)',
+        },
+        {
+          value: 'trust',
+          label:
+            'Signature — a calm brand-colour band, a photo rising from it and credentials beneath',
+        },
+        {
+          value: 'showreel',
+          label: 'Signature — a huge heading over three captioned work photos (agencies, studios)',
+        },
+        {
           value: 'coast',
           label: 'Signature — words with a booking card beside two photos (self-catering units)',
         },
@@ -2456,6 +2683,9 @@ export const Hero: BlockDefinition<HeroProps> = {
     if (p.layout === 'host') return <Host p={p} site={site} photo={photos[0]} />;
     if (p.layout === 'coast') return <Coast p={p} site={site} photos={photos} />;
     if (p.layout === 'picker') return <Picker p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'session') return <Session p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'trust') return <Trust p={p} site={site} photo={photos[0]} />;
+    if (p.layout === 'showreel') return <Showreel p={p} site={site} photos={photos} />;
 
     if (p.layout === 'video' && video) {
       return (

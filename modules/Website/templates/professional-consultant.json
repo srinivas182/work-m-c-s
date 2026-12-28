@@ -3,36 +3,36 @@
   "key": "professional-consultant",
   "name": "Consultant & coach",
   "position": 3,
-  "description": "Signature portrait: a coach or consultant — a tall portrait with results beside it, programmes and prices, speaking, the method, client stories and a discovery call.",
+  "description": "A coach or consultant: “What would you like help with?” goals that open booking with the session chosen, sessions and programmes with prices, how coaching works, client stories and a free first call.",
   "definition": {
     "branding": {
-      "primary": "#6B2D5C",
-      "secondary": "#C9B6E4",
-      "font_pairing": "couture",
+      "primary": "#1F4D3F",
+      "secondary": "#F2A65A",
+      "font_pairing": "editorial",
       "corners": "round",
       "style": "minimal"
     },
     "menus": {
       "header": [
         {
+          "label": "One-to-one",
+          "type": "page",
+          "page": "coaching"
+        },
+        {
           "label": "Programmes",
           "type": "page",
           "page": "programmes"
         },
         {
-          "label": "Workshops",
+          "label": "Teams",
           "type": "page",
-          "page": "workshops"
+          "page": "teams"
         },
         {
           "label": "Speaking",
           "type": "page",
           "page": "speaking"
-        },
-        {
-          "label": "Method",
-          "type": "page",
-          "page": "method"
         },
         {
           "label": "About",
@@ -79,8 +79,8 @@
         "title": "Home",
         "slug": "home",
         "is_home": true,
-        "seo_title": "Leadership coach — coaching for women leaders and teams | {{business}}",
-        "seo_description": "Leadership coaching for women stepping into bigger roles, and team workshops. ICF certified, and online.",
+        "seo_title": "Leadership and career coach in Johannesburg — {{business}}",
+        "seo_description": "Coaching for managers, founders and career changers. Free 20-minute call, sessions and 12-week programmes, or online.",
         "content": {
           "schema": 1,
           "blocks": [
@@ -89,10 +89,22 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a discovery call",
+                "buttonLabel": "Book a session",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
+              }
+            },
+            {
+              "id": "promo",
+              "type": "PromotionBanner",
+              "version": 1,
+              "props": {
+                "text": "",
+                "linkLabel": "See the programme",
+                "linkHref": "/programmes",
+                "starts": "",
+                "ends": ""
               }
             },
             {
@@ -100,170 +112,204 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "portrait",
-                "heading": "Lead with clarity. Grow with confidence.",
-                "text": "Leadership coaching for women stepping into bigger roles — and workshops for the teams they lead. One-to-one in Johannesburg or online.",
-                "primaryLabel": "Book a discovery call",
+                "layout": "session",
+                "heading": "Lead with clarity. Grow without burning out.",
+                "text": "Coaching for managers, founders and people at a turning point — practical, confidential and built around your real week, in Rosebank or online.",
+                "primaryLabel": "Book a session",
                 "primaryHref": "/booking",
-                "secondaryLabel": "Programmes",
-                "secondaryHref": "/programmes",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
                 "facts": [
                   {
-                    "text": "300+ leaders coached"
+                    "text": "Step into a leadership role"
                   },
                   {
-                    "text": "90% promoted within a year"
+                    "text": "Change career"
                   },
                   {
-                    "text": "ICF certified"
+                    "text": "Lead my team better"
+                  },
+                  {
+                    "text": "Find balance again"
                   }
                 ],
                 "images": [
                   {
-                    "src": "/images/templates/professional-consultant/portrait-1600.webp",
-                    "alt": "Thandeka in a red dress, reading in her office"
-                  },
-                  {
                     "src": "/images/templates/professional-consultant/tablet-1600.webp",
-                    "alt": "Thandeka with her tablet between sessions"
+                    "alt": "Naledi with her tablet between sessions"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "Leadership coach · Johannesburg"
+                "kicker": "Leadership & career coaching · Johannesburg & online",
+                "factsLabel": "What would you like help with?"
               }
             },
             {
-              "id": "promise",
-              "type": "Statement",
+              "id": "facts",
+              "type": "Stats",
               "version": 1,
               "props": {
-                "kicker": "Why I coach",
-                "text": "I spent fifteen years as the only woman in the boardroom. Now I help the next generation get there faster — and stay there on their own terms.",
-                "signature": "Thandeka Moyo",
-                "linkLabel": "My story",
-                "linkHref": "/about"
-              }
-            },
-            {
-              "id": "programmes",
-              "type": "Packages",
-              "version": 1,
-              "props": {
-                "heading": "Programmes",
-                "intro": "Companies can pay for programmes; I’ll send an invoice to your HR team.",
+                "heading": "How it works, in numbers",
+                "note": "",
                 "items": [
                   {
-                    "name": "Clarity session",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "90 minutes, one-to-one\nA written action plan",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/booking"
+                    "value": "20 min",
+                    "label": "free first call"
                   },
                   {
-                    "name": "Leadership programme",
+                    "value": "60 min",
+                    "label": "focused sessions"
+                  },
+                  {
+                    "value": "12 weeks",
+                    "label": "to real change"
+                  },
+                  {
+                    "value": "Online",
+                    "label": "or in Rosebank"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "sessions",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "Choose how we work together.",
+                "intro": "Book a single session, or a programme with sessions spread over weeks. Prices include VAT; companies can be invoiced.",
+                "note": "",
+                "items": [
+                  {
+                    "name": "Coaching session",
+                    "description": "Sixty focused minutes on what matters this month, with actions you choose.",
+                    "duration": "60 min",
                     "price": 0,
                     "from": false,
-                    "inclusions": "Six months, twelve sessions\nWhatsApp support between sessions\n360° feedback",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Book a call",
-                    "buttonHref": "/booking"
+                    "group": "One-to-one"
+                  },
+                  {
+                    "name": "Career clarity session",
+                    "description": "Your strengths, options and a 90-day plan — for a move, a promotion or a new field.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "One-to-one"
+                  },
+                  {
+                    "name": "New manager launch",
+                    "description": "Six sessions over six weeks for your first 100 days leading people.",
+                    "duration": "6 weeks",
+                    "price": 0,
+                    "from": false,
+                    "group": "Programmes"
+                  },
+                  {
+                    "name": "Lead Well",
+                    "description": "Twelve weeks: confidence, delegation, hard conversations and energy.",
+                    "duration": "12 weeks",
+                    "price": 0,
+                    "from": false,
+                    "group": "Programmes"
                   },
                   {
                     "name": "Team workshop",
+                    "description": "A half-day on trust, feedback or working styles, for up to 20 people.",
+                    "duration": "Half day",
                     "price": 0,
                     "from": false,
-                    "inclusions": "A full day for up to 20\nPre-work and follow-up",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Enquire",
-                    "buttonHref": "/booking"
+                    "group": "Teams"
+                  },
+                  {
+                    "name": "Leadership offsite",
+                    "description": "A full day for your leaders: strategy, roles and how you’ll work together.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false,
+                    "group": "Teams"
                   }
-                ]
+                ],
+                "layout": "bookable",
+                "kicker": "Sessions & programmes",
+                "bookHref": "/booking"
               }
             },
             {
-              "id": "ways",
-              "type": "ServiceCards",
+              "id": "how",
+              "type": "Steps",
               "version": 1,
               "props": {
-                "kicker": "Ways to work together",
-                "heading": "One-to-one, teams and stages",
-                "intro": "",
+                "heading": "How coaching works",
+                "intro": "No jargon and no homework you won’t do — just a clear plan and someone in your corner.",
                 "items": [
                   {
-                    "title": "One-to-one coaching",
-                    "text": "For new managers, directors and founders.",
-                    "image": "/images/templates/professional-consultant/duo-1600.webp",
-                    "imageAlt": "A coaching session in progress",
-                    "price": 0,
-                    "linkHref": "/programmes"
+                    "title": "A free call",
+                    "text": "Twenty minutes to see if we’re a good fit."
                   },
                   {
-                    "title": "Team workshops",
-                    "text": "Trust, feedback and difficult conversations.",
-                    "image": "/images/templates/professional-consultant/group-1600.webp",
-                    "imageAlt": "A team workshop with four women leaders",
-                    "price": 0,
-                    "linkHref": "/workshops"
+                    "title": "Your goals",
+                    "text": "We agree what “better” looks like, in your words."
                   },
                   {
-                    "title": "Speaking",
-                    "text": "Keynotes on women in leadership.",
-                    "image": "/images/templates/professional-consultant/event-1600.webp",
-                    "imageAlt": "Speaking at a leadership conference",
-                    "price": 0,
-                    "linkHref": "/speaking"
+                    "title": "Sessions & actions",
+                    "text": "Every session ends with one or two things you’ll do."
+                  },
+                  {
+                    "title": "Review",
+                    "text": "We look back at what changed, and what’s next."
                   }
                 ]
               }
             },
             {
-              "id": "method",
+              "id": "about",
               "type": "ImageText",
               "version": 1,
               "props": {
-                "heading": "The CLEAR method",
-                "text": "Every programme follows five steps: Clarity about where you are, Leverage in your strengths, Energy you protect, Action you commit to, and Review you can measure. Simple to remember, hard to fake.",
-                "image": "/images/templates/professional-consultant/lilac-1600.webp",
-                "imageAlt": "Writing a programme at her laptop",
+                "heading": "I’ve sat in your chair",
+                "text": "Fifteen years leading teams in banking taught me what nobody tells new managers. Now I help leaders find their voice, make the hard calls and still have something left for home.",
+                "image": "/images/templates/professional-consultant/portrait-1600.webp",
+                "imageAlt": "Naledi in a red dress, reading in her office",
                 "imageSide": "left",
-                "buttonLabel": "How it works",
-                "buttonHref": "/method",
+                "buttonLabel": "About Naledi",
+                "buttonHref": "/about",
                 "layout": "overlap",
-                "kicker": "The method",
+                "kicker": "About me",
                 "image2": "/images/templates/professional-consultant/talk-1600.webp",
                 "image2Alt": "A one-to-one conversation at the table"
               }
             },
             {
-              "id": "numbers",
-              "type": "Stats",
+              "id": "who",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Results",
-                "note": "",
+                "heading": "Who I work with",
+                "intro": "",
                 "items": [
                   {
-                    "value": "300+",
-                    "label": "leaders coached"
+                    "icon": "users",
+                    "title": "New managers",
+                    "text": "Your first team, without losing yourself."
                   },
                   {
-                    "value": "90%",
-                    "label": "promoted within a year"
+                    "icon": "award",
+                    "title": "Women leaders",
+                    "text": "Taking up space in the room."
                   },
                   {
-                    "value": "40+",
-                    "label": "companies"
+                    "icon": "star",
+                    "title": "Founders",
+                    "text": "From doing everything to leading people."
                   },
                   {
-                    "value": "12",
-                    "label": "countries"
+                    "icon": "pin",
+                    "title": "Career changers",
+                    "text": "A clear next step, and the courage to take it."
                   }
-                ]
+                ],
+                "layout": "icons",
+                "kicker": "Clients"
               }
             },
             {
@@ -275,7 +321,19 @@
                 "items": [],
                 "real": "not-yet",
                 "layout": "spotlight",
-                "kicker": "Reviews"
+                "kicker": "Stories"
+              }
+            },
+            {
+              "id": "belief",
+              "type": "Statement",
+              "version": 1,
+              "props": {
+                "kicker": "What I believe",
+                "text": "You don’t need to become someone else to lead well. You need to know what you stand for, and practise saying it out loud.",
+                "signature": "Naledi Khumalo",
+                "linkLabel": "",
+                "linkHref": ""
               }
             },
             {
@@ -283,41 +341,43 @@
               "type": "Faq",
               "version": 1,
               "props": {
-                "heading": "Questions",
+                "heading": "Before you book",
                 "items": [
                   {
+                    "question": "Online or in person?",
+                    "answer": "Both — video sessions anywhere, or in Rosebank."
+                  },
+                  {
                     "question": "Can my company pay?",
-                    "answer": "Yes — I invoice HR directly."
+                    "answer": "Yes. We send the invoice to your company and what we talk about stays between us."
                   },
                   {
-                    "question": "Do you coach online?",
-                    "answer": "Yes, most clients meet on video."
-                  },
-                  {
-                    "question": "How do I know it’s a fit?",
-                    "answer": "The discovery call is free, 30 minutes, and honest."
+                    "question": "How do I know it’s right for me?",
+                    "answer": "Book the free 20-minute call. If it isn’t, I’ll say so and suggest someone who is."
                   }
                 ],
                 "layout": "split",
-                "kicker": "Good to know",
-                "intro": "Payment, online sessions and fit.",
+                "kicker": "Questions",
+                "intro": "Online sessions, company invoices and confidentiality.",
                 "linkLabel": "All questions",
                 "linkHref": "/faqs"
               }
             },
             {
-              "id": "call",
+              "id": "book",
               "type": "CallToAction",
               "version": 1,
               "props": {
-                "heading": "Let’s talk about where you’re going.",
-                "text": "A free, 30-minute discovery call.",
-                "buttonLabel": "Book a discovery call",
-                "buttonHref": "/booking",
+                "heading": "Start with twenty minutes.",
+                "text": "Tell me what’s going on. You’ll leave the call with one useful next step — whether or not we work together.",
+                "buttonLabel": "Book my free call",
+                "buttonHref": "/booking?service=Discovery%20call",
                 "layout": "photo",
-                "kicker": "Start",
-                "image": "/images/templates/professional-consultant/cheer-1600.webp",
-                "imageAlt": "A team celebrating together"
+                "kicker": "Free first call",
+                "image": "/images/templates/professional-consultant/table-1600.webp",
+                "imageAlt": "Reviewing a client’s goals",
+                "secondaryLabel": "See sessions & prices",
+                "secondaryHref": "/coaching"
               }
             },
             {
@@ -326,7 +386,162 @@
               "version": 1,
               "props": {
                 "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "coaching",
+        "title": "One-to-one",
+        "slug": "coaching",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a session",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "session",
+                "heading": "One-to-one coaching",
+                "text": "Sessions built around your week — book one at a time, or a block of six.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
+                "facts": [
+                  {
+                    "text": "Step into a leadership role"
+                  },
+                  {
+                    "text": "Change career"
+                  },
+                  {
+                    "text": "Lead my team better"
+                  },
+                  {
+                    "text": "Find balance again"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/talk-1600.webp",
+                    "alt": "A one-to-one conversation at the table"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What would you like help with?"
+              }
+            },
+            {
+              "id": "sessions",
+              "type": "ServicesPrices",
+              "version": 1,
+              "props": {
+                "heading": "One-to-one sessions",
+                "intro": "",
+                "note": "Reschedule free with 24 hours’ notice.",
+                "items": [
+                  {
+                    "name": "Coaching session",
+                    "description": "Sixty focused minutes on what matters this month, with actions you choose.",
+                    "duration": "60 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "One-to-one"
+                  },
+                  {
+                    "name": "Career clarity session",
+                    "description": "Your strengths, options and a 90-day plan — for a move, a promotion or a new field.",
+                    "duration": "90 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "One-to-one"
+                  },
+                  {
+                    "name": "Block of six sessions",
+                    "description": "Six coaching sessions to use over three months.",
+                    "duration": "6 × 60 min",
+                    "price": 0,
+                    "from": false,
+                    "group": "One-to-one"
+                  }
+                ],
+                "layout": "bookable",
+                "kicker": "Sessions",
+                "bookHref": "/booking"
+              }
+            },
+            {
+              "id": "room",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "A session, step by step",
+                "text": "We start with what’s on your mind, find the real question underneath it, and end with one or two actions you choose. Between sessions you can WhatsApp me a quick question.",
+                "image": "/images/templates/professional-consultant/table-1600.webp",
+                "imageAlt": "Reviewing a client’s goals",
+                "imageSide": "right",
+                "buttonLabel": "",
+                "buttonHref": ""
+              }
+            },
+            {
+              "id": "topics",
+              "type": "FeatureGrid",
+              "version": 1,
+              "props": {
+                "heading": "What we often work on",
+                "intro": "",
+                "items": [
+                  {
+                    "icon": "check",
+                    "title": "Priorities",
+                    "text": "Saying no to the wrong things."
+                  },
+                  {
+                    "icon": "message",
+                    "title": "Hard conversations",
+                    "text": "Feedback, conflict and difficult bosses."
+                  },
+                  {
+                    "icon": "heart",
+                    "title": "Energy",
+                    "text": "Working hard without running empty."
+                  },
+                  {
+                    "icon": "sparkles",
+                    "title": "Next steps",
+                    "text": "Promotions, moves and new roles."
+                  }
+                ],
+                "layout": "icons"
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
               }
             }
           ]
@@ -347,7 +562,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a discovery call",
+                "buttonLabel": "Book a session",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -358,36 +573,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "portrait",
+                "layout": "session",
                 "heading": "Programmes",
-                "text": "One session, six months, or a team — choose your starting point.",
-                "primaryLabel": "Book a discovery call",
+                "text": "Structured coaching over weeks, with a small group or on your own.",
+                "primaryLabel": "Book a session",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
                 "facts": [
                   {
-                    "text": "300+ leaders coached"
+                    "text": "Step into a leadership role"
                   },
                   {
-                    "text": "90% promoted within a year"
+                    "text": "Change career"
                   },
                   {
-                    "text": "ICF certified"
+                    "text": "Lead my team better"
+                  },
+                  {
+                    "text": "Find balance again"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/professional-consultant/lilac-1600.webp",
                     "alt": "Writing a programme at her laptop"
-                  },
-                  {
-                    "src": "/images/templates/professional-consultant/duo-1600.webp",
-                    "alt": "A coaching session in progress"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What would you like help with?"
               }
             },
             {
@@ -395,38 +610,65 @@
               "type": "Packages",
               "version": 1,
               "props": {
-                "heading": "Programmes",
+                "heading": "Choose a programme",
+                "intro": "Prices include VAT. Your company can pay; what we discuss stays confidential.",
+                "items": [
+                  {
+                    "name": "Spark",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Four one-to-one sessions\nGoals and a 90-day plan\nWhatsApp between sessions",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book Spark",
+                    "buttonHref": "/booking?service=Spark"
+                  },
+                  {
+                    "name": "Lead Well",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Twelve weeks, six sessions\nStrengths assessment\nFeedback from your team\nA small-group session each month",
+                    "validUntil": "",
+                    "highlight": true,
+                    "buttonLabel": "Book Lead Well",
+                    "buttonHref": "/booking?service=Lead%20Well"
+                  },
+                  {
+                    "name": "Executive",
+                    "price": 0,
+                    "from": false,
+                    "inclusions": "Six months of sessions\n360° feedback\nTwo sessions with your team\nPriority WhatsApp",
+                    "validUntil": "",
+                    "highlight": false,
+                    "buttonLabel": "Book Executive",
+                    "buttonHref": "/booking?service=Executive"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "journey",
+              "type": "Steps",
+              "version": 1,
+              "props": {
+                "heading": "Inside Lead Well",
                 "intro": "",
                 "items": [
                   {
-                    "name": "Clarity session",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "90 minutes\nAction plan",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book",
-                    "buttonHref": "/booking"
+                    "title": "Weeks 1–2",
+                    "text": "Your strengths and what your team needs from you."
                   },
                   {
-                    "name": "Leadership programme",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Six months\nTwelve sessions",
-                    "validUntil": "",
-                    "highlight": true,
-                    "buttonLabel": "Book a call",
-                    "buttonHref": "/booking"
+                    "title": "Weeks 3–6",
+                    "text": "Delegation, priorities and saying no."
                   },
                   {
-                    "name": "Founder intensive",
-                    "price": 0,
-                    "from": false,
-                    "inclusions": "Three months\nWeekly sessions",
-                    "validUntil": "",
-                    "highlight": false,
-                    "buttonLabel": "Book a call",
-                    "buttonHref": "/booking"
+                    "title": "Weeks 7–10",
+                    "text": "Hard conversations and feedback."
+                  },
+                  {
+                    "title": "Weeks 11–12",
+                    "text": "Your leadership plan for the year."
                   }
                 ]
               }
@@ -437,16 +679,16 @@
               "version": 1,
               "props": {
                 "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
               }
             }
           ]
         }
       },
       {
-        "key": "workshops",
-        "title": "Team workshops",
-        "slug": "workshops",
+        "key": "teams",
+        "title": "Teams",
+        "slug": "teams",
         "is_home": false,
         "seo_title": null,
         "seo_description": null,
@@ -458,7 +700,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a discovery call",
+                "buttonLabel": "Book a session",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -469,67 +711,89 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "portrait",
-                "heading": "Team workshops",
-                "text": "Trust, feedback and difficult conversations — for teams of up to twenty.",
-                "primaryLabel": "Book a discovery call",
+                "layout": "session",
+                "heading": "Workshops for teams",
+                "text": "Half-days and offsites that leave your team talking — and doing things differently.",
+                "primaryLabel": "Book a session",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
                 "facts": [
                   {
-                    "text": "300+ leaders coached"
+                    "text": "Build trust"
                   },
                   {
-                    "text": "90% promoted within a year"
+                    "text": "Give better feedback"
                   },
                   {
-                    "text": "ICF certified"
+                    "text": "Plan the year"
+                  },
+                  {
+                    "text": "Work better together"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/professional-consultant/group-1600.webp",
                     "alt": "A team workshop with four women leaders"
-                  },
-                  {
-                    "src": "/images/templates/professional-consultant/table-1600.webp",
-                    "alt": "Reviewing a client’s goals"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What does your team need?"
               }
             },
             {
-              "id": "topics",
-              "type": "FeatureGrid",
+              "id": "workshops",
+              "type": "ServicesPrices",
               "version": 1,
               "props": {
-                "heading": "Popular topics",
+                "heading": "Team workshops & offsites",
                 "intro": "",
+                "note": "Travel outside Gauteng is quoted separately.",
                 "items": [
                   {
-                    "icon": "users",
-                    "title": "Building trust",
-                    "text": "Why teams stall, and how to restart."
+                    "name": "Team workshop",
+                    "description": "A half-day on trust, feedback or working styles, for up to 20 people.",
+                    "duration": "Half day",
+                    "price": 0,
+                    "from": false,
+                    "group": "Teams"
                   },
                   {
-                    "icon": "message",
-                    "title": "Feedback that lands",
-                    "text": "Give it, take it, use it."
+                    "name": "Leadership offsite",
+                    "description": "A full day for your leaders: strategy, roles and how you’ll work together.",
+                    "duration": "1 day",
+                    "price": 0,
+                    "from": false,
+                    "group": "Teams"
                   },
                   {
-                    "icon": "heart",
-                    "title": "Difficult conversations",
-                    "text": "Say the hard thing kindly."
-                  },
-                  {
-                    "icon": "star",
-                    "title": "Leading women",
-                    "text": "For managers of growing teams."
+                    "name": "Lunch & learn",
+                    "description": "A one-hour talk for your staff, in person or online.",
+                    "duration": "1 hour",
+                    "price": 0,
+                    "from": false,
+                    "group": "Teams"
                   }
-                ]
+                ],
+                "layout": "bookable",
+                "kicker": "Workshops",
+                "bookHref": "/booking"
+              }
+            },
+            {
+              "id": "day",
+              "type": "ImageText",
+              "version": 1,
+              "props": {
+                "heading": "How a workshop day runs",
+                "text": "A short call with you first, a questionnaire for the team, the day itself, and a one-page summary of what you agreed — so the change lasts beyond the day.",
+                "image": "/images/templates/professional-consultant/cheer-1600.webp",
+                "imageAlt": "A team celebrating together",
+                "imageSide": "left",
+                "buttonLabel": "",
+                "buttonHref": ""
               }
             },
             {
@@ -538,7 +802,7 @@
               "version": 1,
               "props": {
                 "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
               }
             }
           ]
@@ -559,7 +823,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a discovery call",
+                "buttonLabel": "Book a session",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -570,140 +834,98 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "portrait",
+                "layout": "session",
                 "heading": "Speaking",
-                "text": "Keynotes on women in leadership, for conferences and company days.",
-                "primaryLabel": "Enquire about a date",
+                "text": "Keynotes and panels on leadership, women in leadership and burnout.",
+                "primaryLabel": "Book a session",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
                 "facts": [
                   {
-                    "text": "300+ leaders coached"
+                    "text": "Keynote"
                   },
                   {
-                    "text": "90% promoted within a year"
+                    "text": "Panel"
                   },
                   {
-                    "text": "ICF certified"
+                    "text": "Women’s Month event"
+                  },
+                  {
+                    "text": "Year-end function"
                   }
                 ],
                 "images": [
                   {
                     "src": "/images/templates/professional-consultant/event-1600.webp",
                     "alt": "Speaking at a leadership conference"
-                  },
-                  {
-                    "src": "/images/templates/professional-consultant/pink-1600.webp",
-                    "alt": "Preparing for a client session"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What’s the occasion?"
               }
             },
             {
               "id": "talks",
-              "type": "Text",
+              "type": "FeatureGrid",
               "version": 1,
               "props": {
-                "heading": "Talks",
-                "text": "“The only one in the room” — on leading when you’re different. “Promote yourself” — on visibility without arrogance. “Teams that tell the truth” — on feedback cultures. Each runs 30 to 60 minutes, with Q&A, and can be followed by a half-day workshop for the leadership team so the ideas turn into habits."
-              }
-            },
-            {
-              "id": "footer",
-              "type": "Footer",
-              "version": 1,
-              "props": {
-                "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
-              }
-            }
-          ]
-        }
-      },
-      {
-        "key": "method",
-        "title": "The method",
-        "slug": "method",
-        "is_home": false,
-        "seo_title": null,
-        "seo_description": null,
-        "content": {
-          "schema": 1,
-          "blocks": [
-            {
-              "id": "header",
-              "type": "Header",
-              "version": 1,
-              "props": {
-                "buttonLabel": "Book a discovery call",
-                "buttonHref": "/booking",
-                "sticky": true,
-                "mobileBar": true
-              }
-            },
-            {
-              "id": "hero",
-              "type": "Hero",
-              "version": 2,
-              "props": {
-                "layout": "portrait",
-                "heading": "The CLEAR method",
-                "text": "Five steps, measured from the first session to the last.",
-                "primaryLabel": "Book a discovery call",
-                "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
-                "facts": [
-                  {
-                    "text": "300+ leaders coached"
-                  },
-                  {
-                    "text": "90% promoted within a year"
-                  },
-                  {
-                    "text": "ICF certified"
-                  }
-                ],
-                "images": [
-                  {
-                    "src": "/images/templates/professional-consultant/lilac-1600.webp",
-                    "alt": "Writing a programme at her laptop"
-                  },
-                  {
-                    "src": "/images/templates/professional-consultant/talk-1600.webp",
-                    "alt": "A one-to-one conversation at the table"
-                  }
-                ],
-                "autoplay": false,
-                "kicker": "{{business}}"
-              }
-            },
-            {
-              "id": "clear",
-              "type": "Steps",
-              "version": 1,
-              "props": {
-                "heading": "CLEAR",
+                "heading": "Popular talks",
                 "intro": "",
                 "items": [
                   {
-                    "title": "Clarity",
-                    "text": "Where you are, honestly."
+                    "icon": "message",
+                    "title": "Lead without losing yourself",
+                    "text": "For new and rising managers."
                   },
                   {
-                    "title": "Leverage",
-                    "text": "Your strengths, used on purpose."
+                    "icon": "award",
+                    "title": "Take up space",
+                    "text": "For Women’s Month and women’s networks."
                   },
                   {
-                    "title": "Energy",
-                    "text": "What you protect and drop."
+                    "icon": "heart",
+                    "title": "Busy is not a strategy",
+                    "text": "On energy, priorities and burnout."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "quote",
+              "type": "QuoteForm",
+              "version": 1,
+              "props": {
+                "heading": "Book Naledi to speak",
+                "intro": "Tell me about your event — I’ll reply within two working days.",
+                "services": [
+                  {
+                    "name": "Keynote"
                   },
                   {
-                    "title": "Action & review",
-                    "text": "Commitments you measure."
+                    "name": "Panel"
+                  },
+                  {
+                    "name": "Workshop"
+                  }
+                ],
+                "detailsLabel": "About your event",
+                "submitLabel": "Send my request",
+                "leads": "yes",
+                "askNews": "yes",
+                "questions": [
+                  {
+                    "label": "Event date",
+                    "type": "date",
+                    "choices": "",
+                    "required": "yes"
+                  },
+                  {
+                    "label": "Audience size",
+                    "type": "choice",
+                    "choices": "Under 50, 50–200, Over 200",
+                    "required": "no"
                   }
                 ]
               }
@@ -714,7 +936,7 @@
               "version": 1,
               "props": {
                 "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
               }
             }
           ]
@@ -735,7 +957,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a discovery call",
+                "buttonLabel": "Book a session",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -746,36 +968,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "portrait",
-                "heading": "About Thandeka",
-                "text": "From the boardroom to coaching — fifteen years in banking, nine years coaching.",
-                "primaryLabel": "Book a discovery call",
+                "layout": "session",
+                "heading": "About Naledi",
+                "text": "Fifteen years leading teams in banking, nine years coaching leaders across Africa.",
+                "primaryLabel": "Book a session",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
                 "facts": [
                   {
-                    "text": "300+ leaders coached"
+                    "text": "Step into a leadership role"
                   },
                   {
-                    "text": "90% promoted within a year"
+                    "text": "Change career"
                   },
                   {
-                    "text": "ICF certified"
+                    "text": "Lead my team better"
+                  },
+                  {
+                    "text": "Find balance again"
                   }
                 ],
                 "images": [
-                  {
-                    "src": "/images/templates/professional-consultant/portrait-1600.webp",
-                    "alt": "Thandeka in a red dress, reading in her office"
-                  },
                   {
                     "src": "/images/templates/professional-consultant/home-1600.webp",
                     "alt": "Working from her home office"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What would you like help with?"
               }
             },
             {
@@ -784,8 +1006,8 @@
               "version": 1,
               "props": {
                 "kicker": "My story",
-                "text": "I left a director’s role at a bank to do the work I loved most: helping people find their voice. I’m ICF-certified, a mother of two, and I still answer my own WhatsApps.",
-                "signature": "Thandeka Moyo",
+                "text": "I was the youngest manager in my division and I had no idea what I was doing. I learnt the hard way. Coaching is how I make that path easier for the next person.",
+                "signature": "Naledi Khumalo",
                 "linkLabel": "",
                 "linkHref": ""
               }
@@ -811,10 +1033,20 @@
                     "alt": "A client celebrating a promotion with his team"
                   },
                   {
+                    "src": "/images/templates/professional-consultant/cheer-1600.webp",
+                    "alt": "A team celebrating together"
+                  },
+                  {
+                    "src": "/images/templates/professional-consultant/pink-1600.webp",
+                    "alt": "Preparing for a client session"
+                  },
+                  {
                     "src": "/images/templates/professional-consultant/home-1600.webp",
                     "alt": "Working from her home office"
                   }
-                ]
+                ],
+                "layout": "editorial",
+                "kicker": "Moments"
               }
             },
             {
@@ -823,7 +1055,7 @@
               "version": 1,
               "props": {
                 "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
               }
             }
           ]
@@ -844,7 +1076,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a discovery call",
+                "buttonLabel": "Book a session",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -855,36 +1087,36 @@
               "type": "Hero",
               "version": 2,
               "props": {
-                "layout": "portrait",
+                "layout": "session",
                 "heading": "FAQs",
-                "text": "Payment, online sessions and confidentiality.",
-                "primaryLabel": "Book a discovery call",
+                "text": "Sessions, payment, confidentiality and online coaching.",
+                "primaryLabel": "Book a session",
                 "primaryHref": "/booking",
-                "secondaryLabel": "",
-                "secondaryHref": "",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
                 "facts": [
                   {
-                    "text": "300+ leaders coached"
+                    "text": "Step into a leadership role"
                   },
                   {
-                    "text": "90% promoted within a year"
+                    "text": "Change career"
                   },
                   {
-                    "text": "ICF certified"
+                    "text": "Lead my team better"
+                  },
+                  {
+                    "text": "Find balance again"
                   }
                 ],
                 "images": [
-                  {
-                    "src": "/images/templates/professional-consultant/home-1600.webp",
-                    "alt": "Working from her home office"
-                  },
                   {
                     "src": "/images/templates/professional-consultant/pink-1600.webp",
                     "alt": "Preparing for a client session"
                   }
                 ],
                 "autoplay": false,
-                "kicker": "{{business}}"
+                "kicker": "{{business}}",
+                "factsLabel": "What would you like help with?"
               }
             },
             {
@@ -895,28 +1127,28 @@
                 "heading": "Questions",
                 "items": [
                   {
+                    "question": "Online or in person?",
+                    "answer": "Both — video sessions anywhere, or in Rosebank."
+                  },
+                  {
                     "question": "Can my company pay?",
-                    "answer": "Yes."
+                    "answer": "Yes, with an invoice to your company."
                   },
                   {
                     "question": "Is it confidential?",
-                    "answer": "Completely — even when your company pays."
-                  },
-                  {
-                    "question": "Online or in person?",
-                    "answer": "Both."
+                    "answer": "Completely — even when your company pays. Your manager hears only what you choose to share."
                   },
                   {
                     "question": "How long are sessions?",
-                    "answer": "60 to 90 minutes."
+                    "answer": "Sixty or ninety minutes."
                   },
                   {
                     "question": "What if I need to reschedule?",
                     "answer": "Free with 24 hours’ notice."
                   },
                   {
-                    "question": "Are you certified?",
-                    "answer": "ICF PCC."
+                    "question": "How do I pay?",
+                    "answer": "Online when you book, or by EFT for programmes."
                   }
                 ]
               }
@@ -927,7 +1159,7 @@
               "version": 1,
               "props": {
                 "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
               }
             }
           ]
@@ -948,7 +1180,7 @@
               "type": "Header",
               "version": 1,
               "props": {
-                "buttonLabel": "Book a discovery call",
+                "buttonLabel": "Book a session",
                 "buttonHref": "/booking",
                 "sticky": true,
                 "mobileBar": true
@@ -960,8 +1192,8 @@
               "version": 1,
               "props": {
                 "mode": "appointments",
-                "heading": "Book a discovery call",
-                "intro": "Thirty minutes, free, on video.",
+                "heading": "Book a session",
+                "intro": "Choose a session and a time — or start with the free 20-minute call.",
                 "fallbackText": "Call or message us to book.",
                 "fallbackLabel": "Contact us",
                 "fallbackHref": "/contact"
@@ -972,8 +1204,8 @@
               "type": "Contact",
               "version": 1,
               "props": {
-                "heading": "Contact Thandeka",
-                "intro": "For workshops and speaking, WhatsApp or email.",
+                "heading": "Questions first?",
+                "intro": "WhatsApp or email — I reply the same day.",
                 "address": "",
                 "phone": "",
                 "whatsapp": "",
@@ -986,7 +1218,90 @@
               "version": 1,
               "props": {
                 "layout": "columns",
-                "text": "Leadership coaching and team workshops for women and teams across Africa — in Johannesburg and online."
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "key": "contact",
+        "title": "Contact",
+        "slug": "contact",
+        "is_home": false,
+        "seo_title": null,
+        "seo_description": null,
+        "content": {
+          "schema": 1,
+          "blocks": [
+            {
+              "id": "header",
+              "type": "Header",
+              "version": 1,
+              "props": {
+                "buttonLabel": "Book a session",
+                "buttonHref": "/booking",
+                "sticky": true,
+                "mobileBar": true
+              }
+            },
+            {
+              "id": "hero",
+              "type": "Hero",
+              "version": 2,
+              "props": {
+                "layout": "session",
+                "heading": "Contact",
+                "text": "WhatsApp, email or book straight into my diary.",
+                "primaryLabel": "Book a session",
+                "primaryHref": "/booking",
+                "secondaryLabel": "Start with a free 20-minute call",
+                "secondaryHref": "/booking?service=Discovery%20call",
+                "facts": [
+                  {
+                    "text": "Step into a leadership role"
+                  },
+                  {
+                    "text": "Change career"
+                  },
+                  {
+                    "text": "Lead my team better"
+                  },
+                  {
+                    "text": "Find balance again"
+                  }
+                ],
+                "images": [
+                  {
+                    "src": "/images/templates/professional-consultant/duo-1600.webp",
+                    "alt": "A coaching session in progress"
+                  }
+                ],
+                "autoplay": false,
+                "kicker": "{{business}}",
+                "factsLabel": "What would you like help with?"
+              }
+            },
+            {
+              "id": "contact",
+              "type": "Contact",
+              "version": 1,
+              "props": {
+                "heading": "Get in touch",
+                "intro": "For workshops and speaking, tell me about your team or event.",
+                "address": "",
+                "phone": "",
+                "whatsapp": "",
+                "email": ""
+              }
+            },
+            {
+              "id": "footer",
+              "type": "Footer",
+              "version": 1,
+              "props": {
+                "layout": "columns",
+                "text": "Leadership and career coaching for managers, founders and teams — in Rosebank and online, across Africa."
               }
             }
           ]
@@ -994,189 +1309,251 @@
       }
     ],
     "sample": {
-      "business": "Thandeka Moyo Coaching",
-      "place": "Johannesburg",
+      "business": "Naledi Khumalo Coaching",
+      "place": "Rosebank",
       "blocks": {
-        "home:programmes": {
+        "home:sessions": {
           "items": [
             {
-              "name": "Clarity session",
-              "price": 250000,
+              "name": "Coaching session",
+              "description": "Sixty focused minutes on what matters this month, with actions you choose.",
+              "duration": "60 min",
+              "price": 120000,
               "from": false,
-              "inclusions": "90 minutes, one-to-one\nA written action plan",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Book",
-              "buttonHref": "/booking"
+              "group": "One-to-one"
             },
             {
-              "name": "Leadership programme",
-              "price": 3600000,
+              "name": "Career clarity session",
+              "description": "Your strengths, options and a 90-day plan — for a move, a promotion or a new field.",
+              "duration": "90 min",
+              "price": 165000,
               "from": false,
-              "inclusions": "Six months, twelve sessions\nWhatsApp support between sessions\n360° feedback",
-              "validUntil": "",
-              "highlight": true,
-              "buttonLabel": "Book a call",
-              "buttonHref": "/booking"
+              "group": "One-to-one"
+            },
+            {
+              "name": "New manager launch",
+              "description": "Six sessions over six weeks for your first 100 days leading people.",
+              "duration": "6 weeks",
+              "price": 540000,
+              "from": false,
+              "group": "Programmes"
+            },
+            {
+              "name": "Lead Well",
+              "description": "Twelve weeks: confidence, delegation, hard conversations and energy.",
+              "duration": "12 weeks",
+              "price": 950000,
+              "from": true,
+              "group": "Programmes"
             },
             {
               "name": "Team workshop",
-              "price": 2800000,
-              "from": false,
-              "inclusions": "A full day for up to 20\nPre-work and follow-up",
-              "validUntil": "",
-              "highlight": false,
-              "buttonLabel": "Enquire",
-              "buttonHref": "/booking"
-            }
-          ]
-        },
-        "home:ways": {
-          "items": [
-            {
-              "title": "One-to-one coaching",
-              "text": "For new managers, directors and founders.",
-              "image": "/images/templates/professional-consultant/duo-1600.webp",
-              "imageAlt": "A coaching session in progress",
-              "price": 250000,
-              "linkHref": "/programmes"
+              "description": "A half-day on trust, feedback or working styles, for up to 20 people.",
+              "duration": "Half day",
+              "price": 1400000,
+              "from": true,
+              "group": "Teams"
             },
             {
-              "title": "Team workshops",
-              "text": "Trust, feedback and difficult conversations.",
-              "image": "/images/templates/professional-consultant/group-1600.webp",
-              "imageAlt": "A team workshop with four women leaders",
-              "price": 2800000,
-              "linkHref": "/workshops"
-            },
-            {
-              "title": "Speaking",
-              "text": "Keynotes on women in leadership.",
-              "image": "/images/templates/professional-consultant/event-1600.webp",
-              "imageAlt": "Speaking at a leadership conference",
-              "price": 0,
-              "linkHref": "/speaking"
+              "name": "Leadership offsite",
+              "description": "A full day for your leaders: strategy, roles and how you’ll work together.",
+              "duration": "1 day",
+              "price": 2600000,
+              "from": true,
+              "group": "Teams"
             }
           ]
         },
         "home:reviews": {
           "items": [
             {
-              "quote": "Six months with Thandeka and I walked into my director interview knowing I’d get it. I did.",
-              "name": "Naledi K.",
-              "detail": "Director, financial services",
+              "quote": "Three months in, I stopped dreading Monday meetings. My team noticed before I did.",
+              "name": "Kagiso M.",
+              "detail": "Head of operations · Lead Well",
               "rating": 5
             },
             {
-              "quote": "The best team day we’ve ever had — and the changes stuck.",
-              "name": "Peter M.",
-              "detail": "Head of operations",
+              "quote": "Naledi helped me say yes to the promotion — and no to everything that came with it that didn’t matter.",
+              "name": "Ayesha P.",
+              "detail": "Finance manager · One-to-one",
               "rating": 5
             },
             {
-              "quote": "She asks the questions nobody else dares to.",
-              "name": "Amina B.",
-              "detail": "Founder",
+              "quote": "Our leadership team finally talks about the real issues. Best day we’ve spent together.",
+              "name": "Themba N.",
+              "detail": "MD · Leadership offsite",
               "rating": 5
             }
           ],
           "real": "yes"
         },
         "home:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "011 000 0039",
           "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
+        },
+        "coaching:sessions": {
+          "items": [
+            {
+              "name": "Coaching session",
+              "description": "Sixty focused minutes on what matters this month, with actions you choose.",
+              "duration": "60 min",
+              "price": 120000,
+              "from": false,
+              "group": "One-to-one"
+            },
+            {
+              "name": "Career clarity session",
+              "description": "Your strengths, options and a 90-day plan — for a move, a promotion or a new field.",
+              "duration": "90 min",
+              "price": 165000,
+              "from": false,
+              "group": "One-to-one"
+            },
+            {
+              "name": "Block of six sessions",
+              "description": "Six coaching sessions to use over three months.",
+              "duration": "6 × 60 min",
+              "price": 650000,
+              "from": false,
+              "group": "One-to-one"
+            }
+          ]
+        },
+        "coaching:footer": {
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
         },
         "programmes:programmes": {
           "items": [
             {
-              "name": "Clarity session",
-              "price": 250000,
+              "name": "Spark",
+              "price": 440000,
               "from": false,
-              "inclusions": "90 minutes\nAction plan",
+              "inclusions": "Four one-to-one sessions\nGoals and a 90-day plan\nWhatsApp between sessions",
               "validUntil": "",
               "highlight": false,
-              "buttonLabel": "Book",
-              "buttonHref": "/booking"
+              "buttonLabel": "Book Spark",
+              "buttonHref": "/booking?service=Spark"
             },
             {
-              "name": "Leadership programme",
-              "price": 3600000,
+              "name": "Lead Well",
+              "price": 950000,
               "from": false,
-              "inclusions": "Six months\nTwelve sessions",
+              "inclusions": "Twelve weeks, six sessions\nStrengths assessment\nFeedback from your team\nA small-group session each month",
               "validUntil": "",
               "highlight": true,
-              "buttonLabel": "Book a call",
-              "buttonHref": "/booking"
+              "buttonLabel": "Book Lead Well",
+              "buttonHref": "/booking?service=Lead%20Well"
             },
             {
-              "name": "Founder intensive",
-              "price": 2400000,
+              "name": "Executive",
+              "price": 1850000,
               "from": false,
-              "inclusions": "Three months\nWeekly sessions",
+              "inclusions": "Six months of sessions\n360° feedback\nTwo sessions with your team\nPriority WhatsApp",
               "validUntil": "",
               "highlight": false,
-              "buttonLabel": "Book a call",
-              "buttonHref": "/booking"
+              "buttonLabel": "Book Executive",
+              "buttonHref": "/booking?service=Executive"
             }
           ]
         },
         "programmes:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "011 000 0039",
           "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
         },
-        "workshops:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+        "teams:workshops": {
+          "items": [
+            {
+              "name": "Team workshop",
+              "description": "A half-day on trust, feedback or working styles, for up to 20 people.",
+              "duration": "Half day",
+              "price": 1400000,
+              "from": true,
+              "group": "Teams"
+            },
+            {
+              "name": "Leadership offsite",
+              "description": "A full day for your leaders: strategy, roles and how you’ll work together.",
+              "duration": "1 day",
+              "price": 2600000,
+              "from": true,
+              "group": "Teams"
+            },
+            {
+              "name": "Lunch & learn",
+              "description": "A one-hour talk for your staff, in person or online.",
+              "duration": "1 hour",
+              "price": 650000,
+              "from": false,
+              "group": "Teams"
+            }
+          ]
+        },
+        "teams:footer": {
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "011 000 0039",
           "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
         },
         "speaking:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "011 000 0039",
           "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
-        },
-        "method:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
-          "phone": "011 000 0039",
-          "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
         },
         "about:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "011 000 0039",
           "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
         },
         "faqs:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "011 000 0039",
           "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
         },
         "booking:contact": {
-          "address": "44 Stanley Avenue, Milpark, Johannesburg",
+          "address": "12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "071 000 0039",
           "whatsapp": "071 000 0039",
-          "email": ""
+          "email": "hello@naledikhumalo.co.za"
         },
         "booking:footer": {
-          "address": "Online, and at 44 Stanley Avenue, Milpark, Johannesburg",
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
           "phone": "011 000 0039",
           "whatsapp": "071 000 0039",
-          "email": "hello@thandekamoyo.co.za",
-          "hours": "Mon–Fri 08:00–18:00"
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
+        },
+        "contact:contact": {
+          "address": "12 Cradock Avenue, Rosebank, Johannesburg",
+          "phone": "071 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@naledikhumalo.co.za"
+        },
+        "contact:footer": {
+          "address": "Online, and at 12 Cradock Avenue, Rosebank, Johannesburg",
+          "phone": "011 000 0039",
+          "whatsapp": "071 000 0039",
+          "email": "hello@naledikhumalo.co.za",
+          "hours": "Mon–Thu 08:00–18:00\nFri 08:00–14:00"
+        },
+        "home:promo": {
+          "text": "Lead Well starts on 3 February — four places left in the next group."
         }
       }
     }
