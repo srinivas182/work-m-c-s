@@ -1186,25 +1186,51 @@
               "name": "Emerald wrap dress",
               "price_cents": 89000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/hero-a-1600.webp"
+              "photo": "/images/templates/retail-boutique/hero-a-1600.webp",
+              "sizes": [
+                "8",
+                "10",
+                "12",
+                "14",
+                "16"
+              ]
             },
             {
               "name": "Linen relaxed shirt",
               "price_cents": 62000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/shirts-1600.webp"
+              "photo": "/images/templates/retail-boutique/shirts-1600.webp",
+              "sizes": [
+                "S",
+                "M",
+                "L",
+                "XL"
+              ]
             },
             {
               "name": "High-rise straight jeans",
               "price_cents": 75000,
               "compare_at_cents": 99000,
-              "photo": "/images/templates/retail-boutique/denim-1600.webp"
+              "photo": "/images/templates/retail-boutique/denim-1600.webp",
+              "sizes": [
+                "28",
+                "30",
+                "32",
+                "34"
+              ]
             },
             {
               "name": "Everyday white tee",
               "price_cents": 28000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/model-1600.webp"
+              "photo": "/images/templates/retail-boutique/model-1600.webp",
+              "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L",
+                "XL"
+              ]
             },
             {
               "name": "Gold hoop earrings",
@@ -1284,25 +1310,51 @@
               "name": "Emerald wrap dress",
               "price_cents": 89000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/hero-a-1600.webp"
+              "photo": "/images/templates/retail-boutique/hero-a-1600.webp",
+              "sizes": [
+                "8",
+                "10",
+                "12",
+                "14",
+                "16"
+              ]
             },
             {
               "name": "Linen relaxed shirt",
               "price_cents": 62000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/shirts-1600.webp"
+              "photo": "/images/templates/retail-boutique/shirts-1600.webp",
+              "sizes": [
+                "S",
+                "M",
+                "L",
+                "XL"
+              ]
             },
             {
               "name": "High-rise straight jeans",
               "price_cents": 75000,
               "compare_at_cents": 99000,
-              "photo": "/images/templates/retail-boutique/denim-1600.webp"
+              "photo": "/images/templates/retail-boutique/denim-1600.webp",
+              "sizes": [
+                "28",
+                "30",
+                "32",
+                "34"
+              ]
             },
             {
               "name": "Everyday white tee",
               "price_cents": 28000,
               "compare_at_cents": null,
-              "photo": "/images/templates/retail-boutique/model-1600.webp"
+              "photo": "/images/templates/retail-boutique/model-1600.webp",
+              "sizes": [
+                "XS",
+                "S",
+                "M",
+                "L",
+                "XL"
+              ]
             },
             {
               "name": "Gold hoop earrings",

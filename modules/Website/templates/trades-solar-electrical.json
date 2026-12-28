@@ -192,6 +192,21 @@
               }
             },
             {
+              "id": "savings",
+              "type": "Savings",
+              "version": 1,
+              "props": {
+                "heading": "How much could solar save you?",
+                "intro": "Slide to your monthly electricity bill — see the system you’d need and what you could save.",
+                "rate": "3.40",
+                "sunHours": "5",
+                "costPerKw": "",
+                "note": "An estimate only, based on Gauteng sun and today’s tariffs. We confirm the size and price at your free site assessment.",
+                "ctaLabel": "Get my exact quote",
+                "ctaHref": "/assessment"
+              }
+            },
+            {
               "id": "how",
               "type": "Steps",
               "version": 1,
@@ -458,11 +473,17 @@
             },
             {
               "id": "size",
-              "type": "Text",
+              "type": "Savings",
               "version": 1,
               "props": {
                 "heading": "Not sure which?",
-                "text": "Tell us your monthly bill and what must keep running in an outage — we’ll suggest a size, and confirm it at your free site assessment."
+                "intro": "Slide to your monthly bill for a first idea — we confirm it at your free site assessment.",
+                "rate": "3.40",
+                "sunHours": "5",
+                "costPerKw": "",
+                "note": "An estimate only. Batteries are sized to what must keep running in an outage.",
+                "ctaLabel": "Book my free assessment",
+                "ctaHref": "/assessment"
               }
             },
             {

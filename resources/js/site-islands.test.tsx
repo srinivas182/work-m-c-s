@@ -6,7 +6,7 @@ import { SiteRenderer } from '@modules/Website/resources/js/site/SiteRenderer';
 import type { Branding, ContentDocument } from '@modules/Website/resources/js/site/types';
 
 (window as { __noAutoIslands?: boolean }).__noAutoIslands = true;
-const { addFromLink, keepFocusClearOfDock, prefill, productFilter, startIslands } =
+const { addFromLink, keepFocusClearOfDock, orderPref, prefill, productFilter, startIslands } =
   await import('./site-islands');
 
 const branding: Branding = {
@@ -970,6 +970,43 @@ describe('prefill (Sprint 133a: “Book this room”)', () => {
     const other = document.querySelector('form') as HTMLElement;
     prefill(other, '?room=River%20Suite');
     expect(other.querySelector('textarea')?.value).toBe('We’d like the River Suite.');
+  });
+});
+
+describe('Sprint 134a: the solar calculator and the takeaway order box', () => {
+  it('notes the bill from “Get my exact quote” in an empty message', () => {
+    document.body.innerHTML = `<form><textarea name="message"></textarea></form>`;
+    const form = document.querySelector('form') as HTMLElement;
+    prefill(form, '?bill=2500');
+    expect(form.querySelector('textarea')?.value).toBe(
+      'My electricity bill is about R2 500 a month.',
+    );
+    document.body.innerHTML = `<form><textarea name="message">Hi</textarea></form>`;
+    prefill(document.querySelector('form') as HTMLElement, '?bill=<b>');
+    expect(document.querySelector('textarea')?.value).toBe('Hi');
+  });
+
+  it('remembers delivery or collect and the address for checkout, for this visit', () => {
+    sessionStorage.clear();
+    expect(orderPref('')).toEqual({});
+    expect(orderPref('?mode=delivery&address=12%20Broadway')).toEqual({
+      mode: 'delivery',
+      address: '12 Broadway',
+    });
+    expect(orderPref('')).toEqual({ mode: 'delivery', address: '12 Broadway' }); // later pages: from this visit
+    expect(orderPref('?mode=teleport')).toEqual({ mode: 'delivery', address: '12 Broadway' });
+  });
+
+  it('updates the savings estimate and the quote link as the bill slides', () => {
+    document.body.innerHTML = `<div data-island="savings" data-rate="3.40" data-sun="5" data-cost=""><input data-sv-range type="range" min="500" max="10000" value="2500"><output data-sv-bill></output><span data-sv-kw></span><span data-sv-panels></span><span data-sv-amount></span><a data-sv-cta href="/assessment?bill=2500"></a></div>`;
+    startIslands();
+    const range = document.querySelector('input') as HTMLInputElement;
+    range.value = '6000';
+    range.dispatchEvent(new Event('input'));
+    expect(document.querySelector('[data-sv-bill]')?.textContent).toBe('R6 000');
+    expect(document.querySelector('[data-sv-kw]')?.textContent).toBe('10.5 kW');
+    expect(document.querySelector('[data-sv-amount]')?.textContent).toBe('R3 600–R4 800');
+    expect(document.querySelector('a')?.getAttribute('href')).toBe('/assessment?bill=6000');
   });
 });
 

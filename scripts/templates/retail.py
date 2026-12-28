@@ -54,8 +54,9 @@ model = t.img('model', 'A woman in a white tee at golden hour', 'Basics (portrai
 mono = t.img('mono', 'A rail of clothes in black and white', 'The collection (landscape)', 'clothing rail black white', 'shirt')
 
 A_CATS = ['Dresses', 'Tops & linen', 'Denim', 'Accessories']
-A_BEST = [('Emerald wrap dress', 890, None, 'hero-a'), ('Linen relaxed shirt', 620, None, 'shirts'), ('High-rise straight jeans', 750, 990, 'denim'),
-          ('Everyday white tee', 280, None, 'model'), ('Gold hoop earrings', 340, None, 'earrings'), ('Leather tote', 1450, None, 'bag')]
+A_BEST = [('Emerald wrap dress', 890, None, 'hero-a', ('8', '10', '12', '14', '16')), ('Linen relaxed shirt', 620, None, 'shirts', ('S', 'M', 'L', 'XL')),
+          ('High-rise straight jeans', 750, 990, 'denim', ('28', '30', '32', '34')), ('Everyday white tee', 280, None, 'model', ('XS', 'S', 'M', 'L', 'XL')),
+          ('Gold hoop earrings', 340, None, 'earrings'), ('Leather tote', 1450, None, 'bag')]  # 134a: sizes in stock on the cards
 
 t.page('home', 'Home', [
     promo('promo', 'Free delivery over R800 · Easy 30-day returns · Pay with card, EFT or SnapScan.', 'Shop new in', '/new-in'),

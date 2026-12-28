@@ -35,12 +35,15 @@ export const Stats: BlockDefinition<StatsProps> = {
         <EmptyHint editing={site.editing}>Add two to four numbers, like “12 years open”.</EmptyHint>
       ) : (
         <dl
-          className={`grid gap-8 sm:grid-cols-2 ${p.items.length >= 4 ? 'lg:grid-cols-4' : p.items.length === 3 ? 'lg:grid-cols-3' : ''} ${p.heading ? 'mt-12' : ''}`}
+          // 134a: short numbers sit two to a row on a phone, and a number never breaks over two lines.
+          className={`grid gap-x-6 gap-y-8 ${p.items.every((it) => it.value.length <= 6) ? 'grid-cols-2' : ''} sm:grid-cols-2 ${p.items.length >= 4 ? 'lg:grid-cols-4' : p.items.length === 3 ? 'lg:grid-cols-3' : ''} ${p.heading ? 'mt-12' : ''}`}
         >
           {p.items.map((item, i) => (
             <div key={i} className="border-t-2 border-[var(--s-brand)] pt-5">
               <dt className="sr-only">{item.label}</dt>
-              <dd className="font-[family-name:var(--s-font-display)] text-5xl leading-none font-[var(--s-heading-weight,700)] tracking-[var(--s-heading-tracking,-0.02em)] text-[var(--s-brand-text)] sm:text-6xl">
+              <dd
+                className={`font-[family-name:var(--s-font-display)] text-4xl leading-none font-[var(--s-heading-weight,700)] ${item.value.length <= 8 ? 'whitespace-nowrap' : ''} tracking-[var(--s-heading-tracking,-0.02em)] text-[var(--s-brand-text)] sm:text-5xl lg:text-6xl`}
+              >
                 {item.value}
               </dd>
               <dd aria-hidden className="mt-3 text-[var(--s-fg-muted)]">

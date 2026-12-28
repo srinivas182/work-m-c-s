@@ -193,6 +193,7 @@ t.page('home', 'Home', [
     sig(image_text('dentist', 'Meet Dr Thandi Nkosi', 'Twelve years of gentle dentistry, with a special interest in nervous patients and natural-looking cosmetic work. She explains every option and its cost before you decide.', dentist, side='right', button=('Our team', '/team')),
         layout='overlap', kicker='Your dentist', image2=model['src'], image2Alt=model['alt']),
     text('plans', 'Spread the cost', 'Treatment over R3 000 can be spread over 6–12 months with an agreed payment plan, and we bill your medical aid directly — you pay only any gap.'),
+    before_after('Before & after', 'Slide to see the smile — your own before and after photos (with patients’ consent) go here.'),  # 134a: slider for the owner's own photos
     sig(said(t, 'home', 'Patients say', [('I hadn’t been to a dentist in eight years. They made it easy.', 'Megan R.', 'Menlyn · Check-up', 5),
                                          ('Explained everything and I didn’t feel the filling.', 'Sipho D.', 'Garsfontein · Filling', 5),
                                          ('My son actually looks forward to his check-ups.', 'Fatima A.', 'Lynnwood · Family', 5)]), layout='spotlight', kicker='Reviews'),

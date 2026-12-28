@@ -5,6 +5,12 @@ import { dockAfterFirstScreen } from './site-dock';
  * Mirrors the React behaviour of BeforeAfter, HeroSlideshow and PromotionBanner.
  */
 import { money } from '@/i18n';
+import {
+  BILL_MAX as SAVINGS_MAX,
+  estimate as savingsEstimate,
+  quoteHref,
+  rands,
+} from '@modules/Website/resources/js/site/savings';
 
 const ACTIVE = ['w-5', 'bg-[var(--s-brand)]'];
 const INACTIVE = ['w-1.5', 'bg-[var(--s-border)]'];
@@ -387,14 +393,28 @@ async function booking(root: HTMLElement): Promise<void> {
       consent,
       el('label', { htmlFor: consent.id }, 'I agree to be contacted about my booking.'),
     ),
+    // Sprint 134a: a shorter form — the optional extras fold away until the customer wants them.
     el(
-      'div',
-      { class: 'flex items-start gap-2' },
-      news,
-      el('label', { htmlFor: news.id }, 'Send me news and offers (optional).'),
+      'details',
+      { class: 'rounded-[var(--s-radius)] border border-[var(--s-border)] px-4 py-3' },
+      el(
+        'summary',
+        { class: 'cursor-pointer font-medium' },
+        'Coupon, birthday treat or news (optional)',
+      ),
+      el(
+        'div',
+        { class: 'mt-3 grid gap-4' },
+        el(
+          'div',
+          { class: 'flex items-start gap-2' },
+          news,
+          el('label', { htmlFor: news.id }, 'Send me news and offers (optional).'),
+        ),
+        birthday.row,
+        bookCoupon.row,
+      ),
     ),
-    birthday.row,
-    bookCoupon.row,
     bookWallet.row,
     trapWrap,
     submit,
@@ -1665,6 +1685,30 @@ function recentlyViewed(root: HTMLElement): void {
 }
 
 /* The cart and checkout (/cart). */
+/**
+ * Sprint 134a: the takeaway's order box opens the menu as ?mode=delivery&address=… — remembered for this visit, so
+ * checkout starts with delivery (or collection) chosen and the address filled in.
+ */
+export function orderPref(search: string = location.search): { mode?: string; address?: string } {
+  const key = 'wurk-order-pref';
+  const q = new URLSearchParams(search);
+  const mode = q.get('mode') ?? '';
+  const address = (q.get('address') ?? '').trim().slice(0, 200);
+  try {
+    if (/^(delivery|collection)$/.test(mode)) {
+      sessionStorage.setItem(key, JSON.stringify({ mode, address }));
+      return { mode, address };
+    }
+    const saved = JSON.parse(sessionStorage.getItem(key) ?? '{}') as {
+      mode?: string;
+      address?: string;
+    };
+    return saved && typeof saved === 'object' ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
 async function checkout(root: HTMLElement): Promise<void> {
   type Priced = {
     variant: string;
@@ -2135,6 +2179,15 @@ async function checkout(root: HTMLElement): Promise<void> {
   branchPick.addEventListener('change', () => void reprice());
   collect.input.addEventListener('change', () => void reprice());
   deliver.input.addEventListener('change', () => void reprice());
+  // Sprint 134a: what they chose in the takeaway's “Delivery or collect?” box carries through to checkout.
+  const pref = orderPref();
+  if (pref.mode === 'collection' && s.collection) collect.input.checked = true;
+  if (pref.mode === 'delivery' && s.delivery) deliver.input.checked = true;
+  if (pref.address && !address.value) {
+    address.value = pref.address;
+    to.street.value ||= pref.address;
+    near.value ||= pref.address;
+  }
   branchRow.hidden = !several || delivering();
 
   const form = el(
@@ -2503,6 +2556,13 @@ export function prefill(root: HTMLElement, search: string = location.search): vo
     else if (note && !note.value && !arrive && !leave && !guests)
       note.value = `We’d like the ${room}.`;
   }
+  // Sprint 134a: the solar savings calculator's “Get my exact quote” (?bill=2500) notes the bill in the message.
+  const bill = q.get('bill') ?? '';
+  if (/^\d{3,6}$/.test(bill)) {
+    const note = root.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (note && !note.value)
+      note.value = `My electricity bill is about ${rands(Number(bill))} a month.`;
+  }
   if (!arrive && !leave && !guests) return;
   const iso = /^\d{4}-\d{2}-\d{2}$/;
   const dates = [...root.querySelectorAll<HTMLInputElement>('input[type="date"]')];
@@ -2601,7 +2661,46 @@ function openNow(root: HTMLElement): void {
   }
 }
 
+/** Sprint 134a: the solar savings calculator — the bill slider updates the estimate and the quote button. */
+function savings(root: HTMLElement): void {
+  const range = root.querySelector<HTMLInputElement>('[data-sv-range]');
+  if (!range) return;
+  const p = {
+    rate: root.dataset.rate ?? '',
+    sunHours: root.dataset.sun ?? '',
+    costPerKw: root.dataset.cost ?? '',
+  };
+  const set = (sel: string, text: string) => {
+    const n = root.querySelector<HTMLElement>(sel);
+    if (n) n.textContent = text;
+  };
+  const rand = rands;
+  // The button's own link (a preview rewrites it), without the bill it was drawn with.
+  const base = (
+    root.querySelector<HTMLAnchorElement>('[data-sv-cta]')?.getAttribute('href') ??
+    root.dataset.href ??
+    '#quote'
+  )
+    .replace(/([?&])bill=\d+&?/, '$1')
+    .replace(/[?&](#|$)/, '$1');
+  const update = () => {
+    const bill = Number(range.value);
+    const e = savingsEstimate(bill, p);
+    set('[data-sv-bill]', bill >= SAVINGS_MAX ? `${rand(bill)}+` : rand(bill));
+    set('[data-sv-kw]', `${e.kw} kW`);
+    set('[data-sv-panels]', String(e.panels));
+    set('[data-sv-amount]', `${rand(e.low)}–${rand(e.high)}`);
+    if (e.payback !== null)
+      set('[data-sv-payback]', `Pays for itself in about ${e.payback.toFixed(1)} years`);
+    const cta = root.querySelector<HTMLAnchorElement>('[data-sv-cta]');
+    if (cta) cta.setAttribute('href', quoteHref(base, bill));
+  };
+  range.addEventListener('input', update);
+  update();
+}
+
 const ISLANDS: Record<string, (root: HTMLElement) => void> = {
+  savings,
   'open-now': openNow,
   'product-filter': (root) => productFilter(root),
   prefill: (root) => prefill(root),
@@ -2627,6 +2726,7 @@ export function startIsland(root: HTMLElement): void {
 }
 
 export function startIslands(scope: ParentNode = document): void {
+  if (scope === document && typeof location !== 'undefined') orderPref(); // 134a: remember the order box's choice
   scope
     .querySelectorAll<HTMLElement>('[data-island]')
     .forEach((root) => ISLANDS[root.dataset.island ?? '']?.(root));

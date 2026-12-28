@@ -195,6 +195,7 @@ t.page('home', 'Home', [
     track(engine3, 'Car with us?'),
     sig(image_text('private', 'Paying privately?', 'Small dents and scratches often cost less than your excess. Send photos and we’ll give you a private price — many smart repairs are done in a day.', wheel_b, side='left', button=('Private repairs', '/private')),
         layout='overlap', kicker='Private repairs', image2=taillight['src'], image2Alt=taillight['alt']),
+    before_after('Before & after', 'Slide to see the repair — your own before and after photos go here.'),  # 134a: slider for the owner's own photos
     sig(said(t, 'home', 'Customers say', [('They dealt with my insurer from start to finish — I just collected my car.', 'Nomsa P.', 'Walmer · Insurance claim', 5),
                                           ('You can’t see where the dent was. Done in a day.', 'Grant L.', 'Summerstrand · Dent repair', 5),
                                           ('Photos on the job card every day. Very reassuring.', 'Ayesha M.', 'Newton Park · Collision', 5)]), layout='cards', kicker='Reviews'),
@@ -307,6 +308,7 @@ t.page('home', 'Home', [
     track(lights, 'Detailing booked?'),
     sig(features('club', 'The wash club', [('star', '4 washes a month', 'For the price of three.'), ('calendar', 'Priority times', 'Book before everyone else.'),
                                            ('gift', 'Birthday valet', 'Free in your birthday month.'), ('wallet', 'Monthly debit', 'Cancel any time.')]), layout='icons', kicker='Members'),
+    before_after('Before & after', 'Slide to see the shine — your own before and after photos go here.'),  # 134a: slider for the owner's own photos
     sig(said(t, 'home', 'Drivers say', [('Booked, had a coffee, car was ready in 40 minutes. No queue.', 'Kagiso', 'Wash & vac', 5),
                                         ('The polish made my five-year-old car look new.', 'Leigh', 'Machine polish', 5),
                                         ('They come to the office every Friday. Brilliant.', 'Imraan', 'Mobile valet', 5)]), layout='cards', kicker='Reviews'),
